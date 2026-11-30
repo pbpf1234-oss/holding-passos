@@ -254,11 +254,18 @@ function r1() {
   <div class="card"><h2>Atual vs. Banda <small class="mut">(escala 0–50%)</small></h2>${bars}
     <div class="sm mut">▮ faixa clara = banda · linha branca = meta · 🟢 dentro · 🟡 abaixo (priorizar aporte) · 🔴 acima (segurar)</div></div>
   <div class="card"><h2>Exposição por setor <small class="mut">(teto ${cap}% · linha vermelha)</small></h2>${sbars}</div>
+  <div class="card"><h2>Cotações automáticas</h2><div class="row"><button class="btn" id="qGo">🔄 Atualizar preços agora</button><button class="btn ghost sm" id="qBtc">BTC: informar qtd real</button></div>
+    <label style="margin-top:8px">Token brapi.dev (grátis) — ações e FIIs<input id="qTok" value="${esc(S.settings.token || '')}" placeholder="cole o token aqui"></label>
+    <p class="sm mut" id="qSt">${S.ultCot ? 'Última atualização: ' + new Date(S.ultCot.ts).toLocaleString('pt-BR') + ' — ' + esc(S.ultCot.msg) : 'Ainda não atualizado.'}</p>
+    <p class="sm mut">Automático: ações/FIIs (brapi), câmbio US$ e BTC (AwesomeAPI). <b>Manual:</b> Tesouro e preço em US$ dos ETFs (SPHQ/VOO).</p></div>
   <div class="card"><h2>Atualizar após compra</h2><div class="row">${S.classes.map(c => `<button class="btn ghost sm" data-ed="${c.id}">✎ ${esc(c.nome)}</button>`).join('')}</div>
     <h3>Backup</h3><div class="row"><button class="btn sm" id="bExp">⬇ Exportar JSON</button><button class="btn ghost sm" id="bImp">⬆ Importar JSON</button><button class="btn ghost sm" id="bRst">Restaurar padrão</button></div>
     <input type="file" id="fImp" accept="application/json,.json" hidden>
     <p class="sm mut">Dados ficam só neste aparelho (localStorage). Exporte o backup de vez em quando.</p></div>`;
   $$('[data-ed]').forEach(b => b.onclick = () => editClass(b.dataset.ed));
+  $('#qGo').onclick = () => atualizarPrecos(true);
+  $('#qTok').onchange = e => { S.settings.token = e.target.value.trim(); save(); };
+  $('#qBtc').onclick = () => { const q = num(prompt('Quantidade real de BTC que você possui (ex.: 0,0002):')); const a = S.ativos.find(k => k.ticker === 'BTC'); if (!(q > 0) || !a) return; a.preco = vAt(a) / q; a.qtd = q; a.nota1 = false; changed(); toast('BTC ajustado — agora atualiza sozinho'); };
   $('#bExp').onclick = exportar; $('#bImp').onclick = () => $('#fImp').click();
   $('#fImp').onchange = e => importar(e.target.files[0]);
   $('#bRst').onclick = () => { if (confirm('Restaurar a carteira inicial? Isso apaga suas alterações e pareceres.')) { S = seed(); changed(); toast('Carteira restaurada'); } };
@@ -509,6 +516,29 @@ async function alertasAoAbrir() {
   save();
 }
 
+
+// ───────────────────────── COTAÇÕES ─────────────────────────
+async function getJSON(u) { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }
+async function atualizarPrecos(manual) {
+  const ok = [], fail = [];
+  const set = (a, p) => { if (p > 0 && Number.isFinite(p)) { a.preco = p; ok.push(a.ticker); } else fail.push(a.ticker); };
+  const tok = S.settings.token;
+  try {
+    const j = await getJSON('https://economia.awesomeapi.com.br/json/last/USD-BRL,BTC-BRL');
+    const fx = parseFloat(j.USDBRL && j.USDBRL.bid); if (fx > 0) { S.fx = fx; ok.push('câmbio'); } else fail.push('câmbio');
+    const btc = S.ativos.find(a => a.ticker === 'BTC'), pb = parseFloat(j.BTCBRL && j.BTCBRL.bid);
+    if (btc && !btc.nota1) set(btc, pb);
+  } catch (e) { fail.push('câmbio/BTC'); }
+  if (!tok) fail.push('ações/FIIs (falta token brapi)');
+  else for (const a of S.ativos.filter(k => k.classe === 'acoes' || k.classe === 'fiis')) {
+    try { const j = await getJSON(`https://brapi.dev/api/quote/${encodeURIComponent(a.ticker)}?token=${encodeURIComponent(tok)}`); set(a, j.results && j.results[0] && j.results[0].regularMarketPrice); }
+    catch (e) { fail.push(a.ticker); }
+  }
+  const msg = `${ok.length} atualizados` + (fail.length ? ` · falhas: ${fail.join(', ')}` : '');
+  S.ultCot = { ts: new Date().toISOString(), msg }; changed();
+  if (manual) toast(msg.slice(0, 120));
+}
+
 // ───────────────────────── INIT ─────────────────────────
 function init() {
   S = load(); S.settings = { ...seed().settings, ...S.settings }; S.custom = S.custom || []; S.notified = S.notified || {}; S.lembretes = S.lembretes || [];
@@ -517,6 +547,7 @@ function init() {
   go(clamp(t, 0, 3)); refreshHeader();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(pushAlertsToSW).catch(() => {});
   setTimeout(alertasAoAbrir, 1500);
+  if (!S.ultCot || Date.now() - new Date(S.ultCot.ts) > 30 * 60 * 1000) setTimeout(() => atualizarPrecos(false), 2500);
   if (S.settings.url) { buscarURL(false); setInterval(() => buscarURL(false), 15 * 60 * 1000); }
   window.__hpp = { get S() { return S; }, resumo, plan, gerarAlertas, relatorio };
 }
