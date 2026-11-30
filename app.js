@@ -720,7 +720,22 @@ async function alertasAoAbrir() {
 
 
 // ───────────────────────── COTAÇÕES ─────────────────────────
-async function getJSON(u) { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }
+async function getJSON(u, ms = 15000) { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); try { const r = await fetch(u, { cache: 'no-store', signal: c.signal }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); } finally { clearTimeout(t); } }
+// Lote: /api/quote/T1,T2,...,T10 (1 requisição por até 10 tickers)
+async function brapiBatch(tks, tok) {
+  const base = 'https://brapi.dev/api/quote/' + tks.map(encodeURIComponent).join(','), tk = 'token=' + encodeURIComponent(tok);
+  let err;
+  for (const q of ['modules=summaryProfile,defaultKeyStatistics&dividends=true&', 'dividends=true&', '']) {
+    try {
+      const r = await fetch(base + '?' + q + tk, { cache: 'no-store' });
+      if (r.status === 429) throw new Error('limite');
+      if (r.status === 401 || r.status === 403) throw new Error('token');
+      if (!r.ok) { err = new Error('HTTP ' + r.status); continue; }
+      const j = await r.json(); if (Array.isArray(j.results) && j.results.length) return j.results;
+    } catch (e) { if (e.message === 'limite' || e.message === 'token') throw e; err = e; }
+  }
+  throw err || new Error('sem dados');
+}
 async function brapiQuote(t, tok) {
   const base = 'https://brapi.dev/api/quote/' + encodeURIComponent(t), tk = 'token=' + encodeURIComponent(tok);
   let err;
@@ -759,15 +774,26 @@ async function atualizarPrecos(manual) {
       try { let p; try { p = (await getJSON('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=brl')).bitcoin.brl; } catch (e) { p = parseFloat((await getJSON('https://economia.awesomeapi.com.br/json/last/BTC-BRL')).BTCBRL.bid); } if (!(p > 0)) throw 0; btc.preco = p; ok.push('BTC'); } catch (e) { fail.push('BTC'); }
     }
     for (const a of S.ativos.filter(k => k.classe === 'etfs')) {
-      try { const t = await (await fetch(`https://stooq.com/q/l/?s=${a.ticker.toLowerCase()}.us&f=sd2t2ohlcv&h&e=csv`, { cache: 'no-store' })).text(); const c = parseFloat(t.split('\n')[1].split(',')[6]); if (!(c > 0)) throw 0; a.preco = c; ok.push(a.ticker); } catch (e) { fail.push(a.ticker + ' (manual)'); }
+      try {
+        const j = await getJSON('https://corsproxy.io/?' + encodeURIComponent(`https://query1.finance.yahoo.com/v8/finance/chart/${a.ticker}`), 12000);
+        const m = j.chart.result[0].meta, c = num(m.regularMarketPrice); if (!(c > 0)) throw 0;
+        a.preco = c; const pv = num(m.chartPreviousClose ?? m.previousClose); a.prev = pv > 0 ? pv : null; ok.push(a.ticker); // preço em US$; o saldo em R$ = qtd × US$ × USD-BRL (S.fx)
+      } catch (e) {
+        try { const t = await (await fetch(`https://stooq.com/q/l/?s=${a.ticker.toLowerCase()}.us&f=sd2t2ohlcv&h&e=csv`, { cache: 'no-store' })).text(); const c = parseFloat(t.split('\n')[1].split(',')[6]); if (!(c > 0)) throw 0; a.preco = c; ok.push(a.ticker + ' (Stooq)'); } catch (e2) { fail.push(a.ticker + ' (manual)'); }
+      }
     }
     const tok = S.settings.token;
     if (!tok) fail.push('B3 (falta token Brapi em ⚙)');
     else {
-      const list = S.ativos.filter(k => k.classe === 'acoes' || k.classe === 'fiis'); let stop = null;
-      for (let i = 0; i < list.length && !stop; i += 4) await Promise.all(list.slice(i, i + 4).map(async a => {
-        try { aplicarQuote(a, await brapiQuote(a.ticker, tok)); ok.push(a.ticker); } catch (e) { if (e.message === 'limite' || e.message === 'token') stop = e.message; fail.push(a.ticker); }
-      }));
+      const list = S.ativos.filter(k => (k.classe === 'acoes' || k.classe === 'fiis') && !/\s/.test(k.ticker)); let stop = null;
+      for (let i = 0; i < list.length && !stop; i += 10) {
+        if (i) await new Promise(r => setTimeout(r, 1200));
+        const lote = list.slice(i, i + 10);
+        try {
+          const res = await brapiBatch(lote.map(a => a.ticker), tok), by = {}; res.forEach(q => by[String(q.symbol).toUpperCase()] = q);
+          for (const a of lote) { const q = by[a.ticker.toUpperCase()]; try { if (!q) throw 0; aplicarQuote(a, q); ok.push(a.ticker); } catch (e) { fail.push(a.ticker); } }
+        } catch (e) { if (e.message === 'limite' || e.message === 'token') stop = e.message; else lote.forEach(a => fail.push(a.ticker)); }
+      }
       if (stop === 'limite') fail.push('limite da Brapi atingido — tente depois');
       if (stop === 'token') fail.push('token Brapi inválido');
     }
