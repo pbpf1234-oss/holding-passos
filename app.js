@@ -81,7 +81,7 @@ function seed() {
       { id: 'cripto', nome: 'Bitcoin', meta: 3, min: 2, max: 4 }, { id: 'caixa', nome: 'Caixa / Trânsito', meta: 0, min: 0, max: 10 }],
     ativos: at, pareceres: [], custom: [], notified: {}, proventos: [], eventos: [],
     lembretes: [{ id: 'l1', texto: 'Conferir notas BTG', dia: 5, ult: null }],
-    settings: { capSetor: 15, minNota: 7, aporte: 1000, url: '', key: '', token: '', bazinPer: 6, bazinCic: 8 }
+    settings: { capSetor: 15, capAtivo: 10, minNota: 7, aporte: 1000, url: '', key: '', token: '', bazinPer: 6, bazinCic: 8 }
   };
 }
 let S;
@@ -99,14 +99,18 @@ const nNorm = a => a.nota == null ? null : a.nota / (a.notaMax || 10) * 10;
 function resumo() {
   const classes = S.classes.map(c => ({ c, val: 0, pct: 0, st: '' }));
   const byId = Object.fromEntries(classes.map(x => [x.c.id, x]));
-  const setores = {}; let total = 0;
+  const setores = {}, det = { acoes: {}, fiis: {} }; let total = 0;
   for (const a of S.ativos) {
     const v = vAt(a); total += v;
     if (byId[a.classe]) byId[a.classe].val += v;
     if (a.setor && a.setor !== '—') setores[a.setor] = (setores[a.setor] || 0) + v;
+    if ((a.classe === 'acoes' || a.classe === 'fiis') && a.setor && a.setor !== '—' && v > 0) {   // detalhe por classe → setor → ativos (Ações e FIIs NUNCA misturados na exibição)
+      const g = det[a.classe][a.setor] || (det[a.classe][a.setor] = { val: 0, ativos: [] });
+      g.val += v; g.ativos.push({ a, v });
+    }
   }
   for (const x of classes) { x.pct = total ? x.val / total * 100 : 0; x.st = x.pct < x.c.min ? 'abaixo' : x.pct > x.c.max ? 'acima' : 'dentro'; }
-  return { total, classes, setores, byId };
+  return { total, classes, setores, byId, det };
 }
 const stColor = st => st === 'dentro' ? 'ok' : st === 'abaixo' ? 'warn' : 'bad';
 const stTxt = st => st === 'dentro' ? 'dentro da banda' : st === 'abaixo' ? 'abaixo da banda' : 'acima da banda';
@@ -158,7 +162,7 @@ function plan(A) {
   rem = fill(cl.filter(x => x.pct >= x.c.min && x.pct <= x.c.max), wn, ln, rem);
   rem = fill(cl, x => x.c.meta, x => x.cap, rem); // só o que ainda mantém a classe ≤ banda máx. pós-aporte
   const compras = [], rank = {}, notas = [], secAdd = {};
-  const capS = S.settings.capSetor / 100 * Tn;
+  const capS = S.settings.capSetor / 100 * Tn, capA = (S.settings.capAtivo > 0 ? S.settings.capAtivo : 100) / 100 * Tn;   // teto por setor e por ativo (% do patrimônio pós-aporte)
   for (const x of cl) {
     x.compras = [];
     const ats = S.ativos.filter(a => a.classe === x.c.id);
@@ -192,6 +196,7 @@ function plan(A) {
           const pr = px(r.a);
           if (pr > budget + 1e-9) continue;
           if (r.a.setor && r.a.setor !== '—' && (R.setores[r.a.setor] || 0) + (secAdd[r.a.setor] || 0) + pr > capS + 1e-9) { r.capped = true; continue; }
+          if (vAt(r.a) + (bv[r.a.id] || 0) + pr > capA + 1e-9) { r.cappedA = true; continue; }   // teto por ativo
           const eff = r.score - 40 * ((bv[r.a.id] || 0) / x.got);
           if (!best || eff > best.eff) best = { r, eff };
         }
@@ -202,6 +207,7 @@ function plan(A) {
         c.un++; c.valor += pa;
       }
       x.sobra = budget;
+      el.filter(r => r.cappedA).forEach(r => notas.push(`${r.a.ticker}: aporte bloqueado pelo teto de ${S.settings.capAtivo}% do patrimônio por ativo.`));
       el.filter(r => r.capped).forEach(r => notas.push(`${r.a.ticker}: aporte bloqueado pelo teto de ${S.settings.capSetor}% do setor ${r.a.setor}.`));
       if (!el.length) notas.push(`${x.c.nome}: nenhum ativo elegível — o valor ficou como sobra. Preencha notas/preços na aba 3.`);
     } else {
@@ -237,7 +243,13 @@ function gerarAlertas() {
     if (p > cap) out.push({ id: 's-' + s, n: 'danger', t: `Setor ${s} em ${pc(p)} — ultrapassa o teto de ${cap}%`, d: 'Não aportar mais neste setor.' });
     else if (p > cap * 0.85) out.push({ id: 's-' + s, n: 'info', t: `Setor ${s} em ${pc(p)} — perto do teto de ${cap}%`, d: '' });
   }
+  const capA = S.settings.capAtivo > 0 ? S.settings.capAtivo : 100;
   for (const a of S.ativos) {
+    if ((a.classe === 'acoes' || a.classe === 'fiis') && R.total > 0) {
+      const p = vAt(a) / R.total * 100;
+      if (p > capA) out.push({ id: 'ca-' + a.id, n: 'danger', t: `${a.ticker} em ${pc(p)} — acima do teto de ${capA}% por ativo`, d: 'Não aportar mais neste ativo.' });
+      else if (p > capA * 0.85) out.push({ id: 'ca-' + a.id, n: 'info', t: `${a.ticker} em ${pc(p)} — perto do teto de ${capA}% por ativo`, d: '' });
+    }
     if (a.status === ST[2]) out.push({ id: 'f-' + a.id, n: 'danger', t: `${a.ticker}: Perda de Fundamento — Avaliar Venda`, d: 'Peça parecer Bull vs Bear ao Comitê.' });
     else if (a.status === ST[1]) out.push({ id: 'q-' + a.id, n: 'warn', t: `${a.ticker} em Quarentena`, d: 'Sem novos aportes até revisão.' });
     if (tetoEf(a) && a.preco > tetoEf(a)) out.push({ id: 't-' + a.id, n: 'warn', t: `${a.ticker} acima do preço-teto`, d: `Preço ${nf(a.preco)} > teto ${nf(tetoEf(a))}. Não comprar.` });
@@ -298,6 +310,28 @@ function donut(R) {
   }
   return `<div class="donut"><svg viewBox="0 0 42 42"><circle r="15.9155" cx="21" cy="21" fill="none" stroke="#0E1424" stroke-width="6"/>${seg}</svg><div><span>Total</span><b>${brl(R.total)}</b></div></div>`;
 }
+// Exposição por setor, SEPARADA por classe (Ações × FIIs). Toque no setor para ver os ativos e as porcentagens.
+// Dois limites: teto do SETOR (capSetor, % do patrimônio total; a política soma Ações+FIIs do mesmo setor) e teto por ATIVO (capAtivo, % do patrimônio total).
+function setorCard(R, cls, titulo) {
+  const capS = S.settings.capSetor, capA = S.settings.capAtivo > 0 ? S.settings.capAtivo : 100, T = R.total || 1;
+  const cor = (p, lim) => p > lim ? 'bad' : p > lim * .85 ? 'warn' : 'ok';
+  const bar = (p, lim, max) => `<div class="track" style="height:10px"><div class="fill c-${cor(p, lim)}" style="top:2px;bottom:2px;width:${clamp(p / max * 100, 0, 100)}%"></div><div class="cap" style="left:${clamp(lim / max * 100, 0, 100)}%"></div></div>`;
+  const classe = R.classes.find(x => x.c.id === cls), totCl = classe ? classe.val : 0;
+  const lista = Object.entries(R.det[cls]).sort((x, y) => y[1].val - x[1].val);
+  const body = lista.map(([s, g]) => {
+    const pS = (R.setores[s] || g.val) / T * 100;          // regra da política: soma de Ações + FIIs do mesmo setor
+    const pCl = g.val / T * 100;                            // só desta classe
+    const nota = Math.abs(pS - pCl) > 0.05 ? ` <span class="mut sm">(com a outra classe: ${pc(pS)})</span>` : '';
+    const ativos = g.ativos.slice().sort((x, y) => y.v - x.v).map(({ a, v }) => {
+      const p = v / T * 100;
+      return `<div style="padding:6px 0;border-top:1px solid rgba(255,255,255,.06)"><div class="row sp sm"><span><b>${esc(a.ticker)}</b> <span class="mut">${brl(v)} · ${pc(v / g.val * 100)} do setor</span></span><span class="chip ${cor(p, capA)}">${pc(p)} <small>/ teto ${capA}%</small></span></div>${bar(p, capA, Math.max(capA * 1.6, p * 1.1))}</div>`;
+    }).join('');
+    return `<details style="margin-bottom:8px"><summary style="cursor:pointer;list-style:none"><div class="bar" style="margin:0"><div class="bh"><span>${esc(s)} <small class="mut">· ${g.ativos.length} ativo(s) ▾</small></span><span class="chip ${cor(pS, capS)}">${pc(pCl)} <small>/ teto ${capS}%</small></span></div>${bar(pS, capS, 20)}</div></summary>
+      <div style="margin:6px 0 2px 6px">${ativos}<div class="sm mut" style="margin-top:6px">Setor: ${brl(g.val)} (${pc(pCl)} do patrimônio total)${nota}</div></div></details>`;
+  }).join('');
+  return `<div class="card"><div class="row sp"><h2>${titulo}</h2><span class="chip info">${brl(totCl)} · ${pc(totCl / T * 100)}</span></div>
+    <div class="sm mut" style="margin-bottom:8px">Teto do setor ${capS}% · teto por ativo ${capA}% do patrimônio · linha = teto · toque no setor para ver os ativos</div>${body || '<p class="mut sm">Sem posições.</p>'}</div>`;
+}
 function r1() {
   const R = resumo(), cap = S.settings.capSetor, AX = 50;
   const ext = R.byId.etfs ? R.byId.etfs.pct : 0;
@@ -308,8 +342,6 @@ function r1() {
     <div class="bf"><span>${c.min}% – <b style="color:#fff">meta ${c.meta}%</b> – ${c.max}%</span><span>${brl(x.val)}</span></div></div>`;
   }).join('');
   const sets = Object.entries(R.setores).map(([s, v]) => [s, v / R.total * 100]).sort((a, b) => b[1] - a[1]);
-  const sbars = sets.map(([s, p]) => `<div class="bar" style="margin-bottom:8px"><div class="bh"><span>${esc(s)}</span><span class="chip ${p > cap ? 'bad' : p > cap * .85 ? 'warn' : 'ok'}">${pc(p)}</span></div>
-    <div class="track" style="height:10px"><div class="fill ${p > cap ? 'c-bad' : p > cap * .85 ? 'c-warn' : 'c-ok'}" style="top:2px;bottom:2px;width:${clamp(p / 20 * 100, 0, 100)}%"></div><div class="cap" style="left:${cap / 20 * 100}%"></div></div></div>`).join('');
   const over = sets.filter(s => s[1] > cap);
   const dia = diaRet(R.total);
   $('#t1').innerHTML = `
@@ -322,7 +354,8 @@ function r1() {
     <div class="donutw">${donut(R)}<div class="leg">${R.classes.map(x => `<div><i style="background:${COR[x.c.id]}"></i>${esc(x.c.nome)}<b>${pc(x.pct)}</b></div>`).join('')}</div></div></div>
   <div class="card"><h2>Atual vs. Banda <small class="mut">(escala 0–50%)</small></h2>${bars}
     <div class="sm mut">▮ faixa clara = banda · linha branca = meta · 🟢 dentro · 🟡 abaixo (priorizar aporte) · 🔴 acima (segurar)</div></div>
-  <div class="card"><h2>Exposição por setor <small class="mut">(teto ${cap}% · linha vermelha)</small></h2>${sbars}</div>
+  ${setorCard(R, 'acoes', 'Ações BR por setor')}
+  ${setorCard(R, 'fiis', 'FIIs por setor')}
   <div class="card"><h2>Atualizar após compra</h2><div class="row"><button class="btn ghost sm" id="qBtc">BTC: qtd real</button>${S.classes.map(c => `<button class="btn ghost sm" data-ed="${c.id}">✎ ${esc(c.nome)}</button>`).join('')}</div>
     <h3>Backup</h3><div class="row"><button class="btn sm" id="bExp">⬇ Exportar JSON</button><button class="btn ghost sm" id="bImp">⬆ Importar JSON</button><button class="btn ghost sm" id="bRst">Restaurar padrão</button></div>
     <input type="file" id="fImp" accept="application/json,.json" hidden>
@@ -670,10 +703,10 @@ function configurar() {
   sheet('Configurações', `<label>Token Brapi (BRAPI_TOKEN)<input id="cTok" value="${esc(st.token || '')}" placeholder="cole o token grátis de brapi.dev"></label>
     <h3>Sincronização com o Maestri</h3><label>URL (Google Sheets publicado como CSV, JSON público ou Supabase REST)<input id="cUrl" value="${esc(st.url || '')}" placeholder="https://…"></label>
     <label style="margin-top:6px">Chave de API (opcional — ex.: Supabase anon key)<input id="cKey" value="${esc(st.key || '')}"></label>
-    <h3>Parâmetros</h3><div class="g3"><label>Bazin perenes %<input id="cBp" inputmode="decimal" value="${fin(st.bazinPer, 2)}"></label><label>Bazin cíclicas %<input id="cBc" inputmode="decimal" value="${fin(st.bazinCic, 2)}"></label><label>Teto setor %<input id="cCap" inputmode="decimal" value="${fin(st.capSetor, 1)}"></label><label>Nota mín. (0–10)<input id="cMin" inputmode="decimal" value="${fin(st.minNota, 1)}"></label></div>
+    <h3>Parâmetros</h3><div class="g3"><label>Bazin perenes %<input id="cBp" inputmode="decimal" value="${fin(st.bazinPer, 2)}"></label><label>Bazin cíclicas %<input id="cBc" inputmode="decimal" value="${fin(st.bazinCic, 2)}"></label><label>Teto setor %<input id="cCap" inputmode="decimal" value="${fin(st.capSetor, 1)}"></label><label>Teto por ativo %<input id="cCapA" inputmode="decimal" value="${fin(st.capAtivo, 1)}"></label><label>Nota mín. (0–10)<input id="cMin" inputmode="decimal" value="${fin(st.minNota, 1)}"></label></div>
     <p class="sm mut">Token e chaves ficam só neste aparelho. Preço-teto Bazin (só ações) = dividendos 12m ÷ yield alvo.</p>`, el => {
     st.token = $('#cTok', el).value.trim(); st.url = $('#cUrl', el).value.trim(); st.key = $('#cKey', el).value.trim();
-    st.bazinPer = num($('#cBp', el).value) > 0 ? num($('#cBp', el).value) : 6; st.bazinCic = num($('#cBc', el).value) > 0 ? num($('#cBc', el).value) : 8; st.capSetor = num($('#cCap', el).value) > 0 ? num($('#cCap', el).value) : 15; st.minNota = num($('#cMin', el).value) ?? 7;
+    st.bazinPer = num($('#cBp', el).value) > 0 ? num($('#cBp', el).value) : 6; st.bazinCic = num($('#cBc', el).value) > 0 ? num($('#cBc', el).value) : 8; st.capSetor = num($('#cCap', el).value) > 0 ? num($('#cCap', el).value) : 15; st.capAtivo = num($('#cCapA', el).value) > 0 ? num($('#cCapA', el).value) : 10; st.minNota = num($('#cMin', el).value) ?? 7;
     changed(); toast('Configurações salvas');
   });
 }
@@ -741,7 +774,7 @@ async function carregarDados(manual) {
 function aplicarDados(j) {
   if (j.fx > 0) S.fx = j.fx;
   if (Array.isArray(j.classes) && j.classes.length) S.classes = j.classes.map(c => ({ id: c.id, nome: c.nome, meta: +c.meta, min: +c.min, max: +c.max }));
-  if (j.settings) for (const k of ['capSetor', 'bazinPer', 'bazinCic', 'minNota']) if (j.settings[k] != null) S.settings[k] = +j.settings[k];
+  if (j.settings) for (const k of ['capSetor', 'capAtivo', 'bazinPer', 'bazinCic', 'minNota']) if (j.settings[k] != null) S.settings[k] = +j.settings[k];
   const ids = new Set();
   for (const u of j.ativos) {
     const id = u.id || u.ticker; ids.add(id);

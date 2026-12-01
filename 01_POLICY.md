@@ -21,6 +21,8 @@ aportes novos e com o reinvestimento de proventos. Isso evita IR, custos e decis
 - Ações e FIIs do mesmo setor somam juntos. Holdings contam no setor do ativo dominante (ITSA4 → Bancos).
 - Setor acima de 15%: aporte bloqueado nele até voltar para baixo do teto pela diluição.
 - Setor entre 12,75% e 15% (85% do teto): alerta amarelo.
+- **Teto por ativo: 10% do patrimônio total** (ação ou FII individual; configurável em `premissas.json → settings.capAtivo` e no ⚙ do app). Ativo acima do teto: aporte bloqueado nele;
+  entre 8,5% e 10% (85% do teto): alerta amarelo. No app, Ações e FIIs aparecem em seções separadas por setor; o teto do setor continua somando Ações + FIIs do mesmo setor.
 
 ## 3. Política de Renda Fixa Anticíclica
 A renda fixa da holding é **instrumento de longo prazo**, não estacionamento de caixa.
