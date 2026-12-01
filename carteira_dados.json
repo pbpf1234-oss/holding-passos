@@ -1,7 +1,7 @@
 {
-    "versao":  "2026-12-01T16:29:53",
+    "versao":  "2026-12-01T17:20:56",
     "dataBase":  "2026-12-01",
-    "aviso":  "Fundamentos (LPA, VPA, DPA, ROE, VP e rendimentos de FIIs) são estimativas do CIO com base nos últimos dados públicos conhecidos; o Comitê Mensal do dia 25 deve confirmá-los nos RIs/informes mensais antes de qualquer compra.",
+    "aviso":  "Comite Mensal de 01/12/2026: LPA/ROE/DPA recalibrados com os resultados do 3T26 (fontes: noticias); VPA e varios DPA de 12m NAO confirmados nos RIs (mantidos do comite anterior). FIIs: informes de ago-out/2026 via noticias. Confirmar nos RIs/FundosNet antes de qualquer compra.",
     "fx":  5.5803,
     "fonteFx":  "AwesomeAPI USD-BRL bid 01/12/2026 16:14",
     "classes":  [
@@ -55,9 +55,9 @@
                      "minNota":  7
                  },
     "politicaRF":  {
-                       "ipcaLongoAtual":  7.6,
+                       "ipcaLongoAtual":  7.54,
                        "regraAtual":  "Prêmio alto: 100% do aporte de RF em IPCA+ 2035/2045.",
-                       "fonteTaxa":  "taxa travada na NTN-B Principal 2032 da carteira; o Comitê Mensal deve conferir as taxas do dia no Tesouro Direto"
+                       "fonteTaxa":  "IPCA+ 2045 juros semestrais a IPCA + 7,54% (Investidor10, 04/11/2026); IPCA+ 2032 a 7,87% (28/10/2026); 2037 a 7,82%; 2040 a 7,61%. Taxa de 01/12 nao localizada: conferir no Tesouro Direto antes de comprar."
                    },
     "contas":  {
                    "brasil":  {
@@ -227,11 +227,11 @@
                        "qtd":  130,
                        "pm":  3.52,
                        "preco":  3.36,
-                       "nota":  7.1,
+                       "nota":  6.5,
                        "notaMax":  10,
-                       "teto":  1.88,
-                       "justo":  2.35,
-                       "graham":  3.7,
+                       "teto":  0.61,
+                       "justo":  0.76,
+                       "graham":  2.53,
                        "bazin":  2.12,
                        "d12":  0.17,
                        "dy":  5.1,
@@ -244,37 +244,37 @@
                                    "metodo":  "DCF FCFE 10a + perpetuidade; FCFE = LPA x (1 - g/ROE)",
                                    "premissas":  {
                                                      "ke":  0.15,
-                                                     "gIni":  0.06,
-                                                     "g":  0.035,
-                                                     "roe":  0.17,
-                                                     "lpa":  0.32,
+                                                     "gIni":  0.04,
+                                                     "g":  0.03,
+                                                     "roe":  0.08,
+                                                     "lpa":  0.15,
                                                      "vpa":  1.90,
                                                      "dpa":  0.17,
                                                      "yBazin":  8
                                                  },
-                                   "dcf":  2.35,
-                                   "pvFluxos":  1.41,
-                                   "pvTerminal":  0.94,
-                                   "pesoTerminal":  40,
+                                   "dcf":  0.76,
+                                   "pvFluxos":  0.47,
+                                   "pvTerminal":  0.29,
+                                   "pesoTerminal":  38,
                                    "fluxos":  [
-                                                  0.219,
-                                                  0.233,
-                                                  0.247,
-                                                  0.261,
-                                                  0.277,
-                                                  0.306,
-                                                  0.335,
-                                                  0.365,
-                                                  0.394,
-                                                  0.424
+                                                  0.078,
+                                                  0.081,
+                                                  0.084,
+                                                  0.088,
+                                                  0.091,
+                                                  0.099,
+                                                  0.108,
+                                                  0.117,
+                                                  0.126,
+                                                  0.135
                                               ],
-                                   "precoMaxCompra":  1.88,
-                                   "margem":  -42.8,
-                                   "pl":  10.5,
+                                   "precoMaxCompra":  0.61,
+                                   "margem":  -343.9,
+                                   "pl":  22.4,
                                    "pvp":  1.77,
                                    "bazin":  2.12,
-                                   "graham":  3.7,
-                                   "margemGraham":  9.2,
+                                   "graham":  2.53,
+                                   "margemGraham":  -32.7,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -338,17 +338,18 @@
                                                      },
                                                      {
                                                          "c":  "P/L \u003c 15 e P/VP \u003c 2 (auto)",
-                                                         "ok":  true
+                                                         "ok":  false
                                                      },
                                                      {
                                                          "c":  "Preco \u003c= DCF x 0,80 (auto)",
                                                          "ok":  false
                                                      }
                                                  ],
-                                   "pontos":  12,
+                                   "pontos":  11,
                                    "motivos":  [
+                                                   "nota abaixo de 7",
                                                    "acima do teto Bazin R$ 2,13",
-                                                   "sem margem de segurança de 20% no DCF (máx. R$ 1,88)"
+                                                   "sem margem de segurança de 20% no DCF (máx. R$ 0,61)"
                                                ],
                                    "tese":  "Única integrada de papéis para embalagem + celulose do Brasil, com florestas próprias (custo-caixa baixo) e demanda ligada a consumo e agro.",
                                    "catalisadores":  [
@@ -361,7 +362,7 @@
                                                   "Preço de celulose e câmbio",
                                                   "KLBN4 isolada tem menos liquidez que a unit KLBN11"
                                               ],
-                                   "veredito":  "MANTER"
+                                   "veredito":  "MANTER — OBSERVAÇÃO"
                                }
                    },
                    {
@@ -377,9 +378,9 @@
                        "preco":  11.44,
                        "nota":  7.1,
                        "notaMax":  10,
-                       "teto":  8.81,
-                       "justo":  11.01,
-                       "graham":  17.91,
+                       "teto":  7.02,
+                       "justo":  8.77,
+                       "graham":  16.4,
                        "bazin":  17.5,
                        "d12":  1.05,
                        "dy":  9.2,
@@ -394,35 +395,35 @@
                                                      "ke":  0.15,
                                                      "gIni":  0.03,
                                                      "g":  0.035,
-                                                     "roe":  0.17,
-                                                     "lpa":  1.55,
+                                                     "roe":  0.14,
+                                                     "lpa":  1.30,
                                                      "vpa":  9.20,
                                                      "dpa":  1.05,
                                                      "yBazin":  6
                                                  },
-                                   "dcf":  11.01,
-                                   "pvFluxos":  7.28,
-                                   "pvTerminal":  3.73,
+                                   "dcf":  8.77,
+                                   "pvFluxos":  5.81,
+                                   "pvTerminal":  2.96,
                                    "pesoTerminal":  34,
                                    "fluxos":  [
-                                                  1.315,
-                                                  1.354,
-                                                  1.395,
-                                                  1.437,
-                                                  1.48,
-                                                  1.515,
-                                                  1.552,
-                                                  1.592,
-                                                  1.634,
-                                                  1.678
+                                                  1.052,
+                                                  1.084,
+                                                  1.116,
+                                                  1.15,
+                                                  1.184,
+                                                  1.21,
+                                                  1.237,
+                                                  1.266,
+                                                  1.297,
+                                                  1.33
                                               ],
-                                   "precoMaxCompra":  8.81,
-                                   "margem":  -3.9,
-                                   "pl":  7.4,
+                                   "precoMaxCompra":  7.02,
+                                   "margem":  -30.4,
+                                   "pl":  8.8,
                                    "pvp":  1.24,
                                    "bazin":  17.5,
-                                   "graham":  17.91,
-                                   "margemGraham":  36.1,
+                                   "graham":  16.4,
+                                   "margemGraham":  30.3,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -495,7 +496,7 @@
                                                  ],
                                    "pontos":  12,
                                    "motivos":  [
-                                                   "sem margem de segurança de 20% no DCF (máx. R$ 8,81)"
+                                                   "sem margem de segurança de 20% no DCF (máx. R$ 7,02)"
                                                ],
                                    "tese":  "Geração, transmissão e distribuição em MG com dívida baixa e política de dividendos mínima de 50% do lucro — vaca leiteira de dividendos.",
                                    "catalisadores":  [
@@ -522,54 +523,54 @@
                        "qtd":  20,
                        "pm":  16.92,
                        "preco":  17.04,
-                       "nota":  8.8,
+                       "nota":  8.2,
                        "notaMax":  10,
-                       "teto":  17.5,
-                       "justo":  22.2,
-                       "graham":  53.24,
-                       "bazin":  17.5,
-                       "d12":  1.05,
-                       "dy":  6.2,
-                       "pvpAuto":  0.49,
+                       "teto":  5.46,
+                       "justo":  6.83,
+                       "graham":  36.05,
+                       "bazin":  8.33,
+                       "d12":  0.50,
+                       "dy":  2.9,
+                       "pvpAuto":  0.52,
                        "fisher":  "Médio",
                        "roic":  null,
                        "evebit":  null,
-                       "status":  "Saudável",
+                       "status":  "Quarentena",
                        "val":  {
                                    "metodo":  "DCF FCFE 10a + perpetuidade; FCFE = LPA x (1 - g/ROE)",
                                    "premissas":  {
                                                      "ke":  0.15,
-                                                     "gIni":  0.06,
-                                                     "g":  0.035,
-                                                     "roe":  0.12,
-                                                     "lpa":  3.60,
-                                                     "vpa":  35.00,
-                                                     "dpa":  1.05,
+                                                     "gIni":  0.03,
+                                                     "g":  0.03,
+                                                     "roe":  0.055,
+                                                     "lpa":  1.75,
+                                                     "vpa":  33.00,
+                                                     "dpa":  0.50,
                                                      "yBazin":  6
                                                  },
-                                   "dcf":  22.2,
-                                   "pvFluxos":  12.75,
-                                   "pvTerminal":  9.46,
-                                   "pesoTerminal":  43,
+                                   "dcf":  6.83,
+                                   "pvFluxos":  4.56,
+                                   "pvTerminal":  2.27,
+                                   "pesoTerminal":  33,
                                    "fluxos":  [
-                                                  1.908,
-                                                  2.022,
-                                                  2.144,
-                                                  2.272,
-                                                  2.409,
-                                                  2.753,
-                                                  3.113,
-                                                  3.486,
-                                                  3.867,
-                                                  4.252
+                                                  0.819,
+                                                  0.844,
+                                                  0.869,
+                                                  0.895,
+                                                  0.922,
+                                                  0.95,
+                                                  0.978,
+                                                  1.008,
+                                                  1.038,
+                                                  1.069
                                               ],
-                                   "precoMaxCompra":  17.76,
-                                   "margem":  23.3,
-                                   "pl":  4.7,
-                                   "pvp":  0.49,
-                                   "bazin":  17.5,
-                                   "graham":  53.24,
-                                   "margemGraham":  68,
+                                   "precoMaxCompra":  5.46,
+                                   "margem":  -149.6,
+                                   "pl":  9.7,
+                                   "pvp":  0.52,
+                                   "bazin":  8.33,
+                                   "graham":  36.05,
+                                   "margemGraham":  52.7,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -637,12 +638,13 @@
                                                      },
                                                      {
                                                          "c":  "Preco \u003c= DCF x 0,80 (auto)",
-                                                         "ok":  true
+                                                         "ok":  false
                                                      }
                                                  ],
-                                   "pontos":  15,
+                                   "pontos":  14,
                                    "motivos":  [
-
+                                                   "acima do teto Bazin R$ 8,33",
+                                                   "sem margem de segurança de 20% no DCF (máx. R$ 5,46)"
                                                ],
                                    "tese":  "Maior banco do agro e do funcionalismo, negociando a menos de 0,5x o patrimônio; lucro deprimido pela inadimplência do agro tende a normalizar.",
                                    "catalisadores":  [
@@ -655,8 +657,7 @@
                                                   "Inadimplência agro mais longa",
                                                   "Payout reduzido por capital (Basileia)"
                                               ],
-                                   "veredito":  "COMPRAR",
-                                   "obs":  "Elegível pelos fundamentos, mas a classe está acima da banda: sem aporte até a classe voltar para a banda."
+                                   "veredito":  "MANTER"
                                }
                    },
                    {
@@ -673,14 +674,14 @@
                        "nota":  8.2,
                        "notaMax":  10,
                        "teto":  14.67,
-                       "justo":  19.24,
-                       "graham":  14.2,
+                       "justo":  19,
+                       "graham":  14.11,
                        "bazin":  14.67,
                        "d12":  0.88,
                        "dy":  1.8,
                        "pvpAuto":  8.95,
                        "fisher":  "Forte",
-                       "roic":  30,
+                       "roic":  33,
                        "evebit":  22,
                        "status":  "Saudável",
                        "val":  {
@@ -690,34 +691,34 @@
                                                      "gIni":  0.09,
                                                      "g":  0.04,
                                                      "roe":  0.30,
-                                                     "lpa":  1.60,
+                                                     "lpa":  1.58,
                                                      "vpa":  5.60,
                                                      "dpa":  0.88,
                                                      "yBazin":  6
                                                  },
-                                   "dcf":  19.24,
-                                   "pvFluxos":  9.52,
-                                   "pvTerminal":  9.72,
+                                   "dcf":  19,
+                                   "pvFluxos":  9.4,
+                                   "pvTerminal":  9.59,
                                    "pesoTerminal":  50,
                                    "fluxos":  [
-                                                  1.221,
-                                                  1.331,
-                                                  1.45,
-                                                  1.581,
-                                                  1.723,
-                                                  1.95,
-                                                  2.181,
-                                                  2.412,
-                                                  2.639,
-                                                  2.854
+                                                  1.206,
+                                                  1.314,
+                                                  1.432,
+                                                  1.561,
+                                                  1.702,
+                                                  1.925,
+                                                  2.154,
+                                                  2.382,
+                                                  2.606,
+                                                  2.818
                                               ],
-                                   "precoMaxCompra":  15.39,
-                                   "margem":  -160.5,
-                                   "pl":  31.3,
+                                   "precoMaxCompra":  15.2,
+                                   "margem":  -163.8,
+                                   "pl":  31.7,
                                    "pvp":  8.95,
                                    "bazin":  14.67,
-                                   "graham":  14.2,
-                                   "margemGraham":  -252.9,
+                                   "graham":  14.11,
+                                   "margemGraham":  -255.1,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -791,7 +792,7 @@
                                    "pontos":  14,
                                    "motivos":  [
                                                    "acima do teto Bazin R$ 14,67",
-                                                   "sem margem de segurança de 20% no DCF (máx. R$ 15,39)"
+                                                   "sem margem de segurança de 20% no DCF (máx. R$ 15,20)"
                                                ],
                                    "tese":  "Compounder global de motores, transformadores e energia renovável, ROE ~30%, caixa líquido e mais de metade da receita fora do Brasil.",
                                    "catalisadores":  [
@@ -820,9 +821,9 @@
                        "preco":  14.28,
                        "nota":  9.4,
                        "notaMax":  10,
-                       "teto":  10.89,
-                       "justo":  13.61,
-                       "graham":  16.05,
+                       "teto":  12.07,
+                       "justo":  15.08,
+                       "graham":  16.6,
                        "bazin":  15,
                        "d12":  0.90,
                        "dy":  6.3,
@@ -837,35 +838,35 @@
                                                      "ke":  0.13,
                                                      "gIni":  0.06,
                                                      "g":  0.04,
-                                                     "roe":  0.18,
-                                                     "lpa":  1.45,
+                                                     "roe":  0.20,
+                                                     "lpa":  1.55,
                                                      "vpa":  7.90,
                                                      "dpa":  0.90,
                                                      "yBazin":  6
                                                  },
-                                   "dcf":  13.61,
-                                   "pvFluxos":  7.11,
-                                   "pvTerminal":  6.49,
-                                   "pesoTerminal":  48,
+                                   "dcf":  15.08,
+                                   "pvFluxos":  7.94,
+                                   "pvTerminal":  7.14,
+                                   "pesoTerminal":  47,
                                    "fluxos":  [
-                                                  1.025,
-                                                  1.086,
-                                                  1.151,
-                                                  1.22,
-                                                  1.294,
-                                                  1.412,
-                                                  1.533,
-                                                  1.657,
-                                                  1.782,
-                                                  1.908
+                                                  1.15,
+                                                  1.219,
+                                                  1.292,
+                                                  1.37,
+                                                  1.452,
+                                                  1.577,
+                                                  1.705,
+                                                  1.835,
+                                                  1.967,
+                                                  2.098
                                               ],
-                                   "precoMaxCompra":  10.89,
-                                   "margem":  -4.9,
-                                   "pl":  9.8,
+                                   "precoMaxCompra":  12.07,
+                                   "margem":  5.3,
+                                   "pl":  9.2,
                                    "pvp":  1.81,
                                    "bazin":  15,
-                                   "graham":  16.05,
-                                   "margemGraham":  11.1,
+                                   "graham":  16.6,
+                                   "margemGraham":  14,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -938,7 +939,7 @@
                                                  ],
                                    "pontos":  16,
                                    "motivos":  [
-                                                   "sem margem de segurança de 20% no DCF (máx. R$ 10,89)"
+                                                   "sem margem de segurança de 20% no DCF (máx. R$ 12,07)"
                                                ],
                                    "tese":  "Holding do Itaú Unibanco (o banco mais rentável do país) com desconto de holding; recebe dividendos do Itaú e repassa ao acionista.",
                                    "catalisadores":  [
@@ -1113,11 +1114,11 @@
                        "qtd":  5,
                        "pm":  16.71,
                        "preco":  14.49,
-                       "nota":  7.6,
+                       "nota":  8.2,
                        "notaMax":  10,
-                       "teto":  12.89,
-                       "justo":  16.12,
-                       "graham":  28.58,
+                       "teto":  15.8,
+                       "justo":  19.75,
+                       "graham":  30.47,
                        "bazin":  15.83,
                        "d12":  0.95,
                        "dy":  6.6,
@@ -1132,35 +1133,35 @@
                                                      "ke":  0.14,
                                                      "gIni":  0.07,
                                                      "g":  0.035,
-                                                     "roe":  0.135,
-                                                     "lpa":  2.20,
+                                                     "roe":  0.155,
+                                                     "lpa":  2.50,
                                                      "vpa":  16.50,
                                                      "dpa":  0.95,
                                                      "yBazin":  6
                                                  },
-                                   "dcf":  16.12,
-                                   "pvFluxos":  8.4,
-                                   "pvTerminal":  7.72,
-                                   "pesoTerminal":  48,
+                                   "dcf":  19.75,
+                                   "pvFluxos":  10.59,
+                                   "pvTerminal":  9.17,
+                                   "pesoTerminal":  46,
                                    "fluxos":  [
-                                                  1.133,
-                                                  1.213,
-                                                  1.298,
-                                                  1.388,
-                                                  1.486,
-                                                  1.749,
-                                                  2.027,
-                                                  2.315,
-                                                  2.608,
-                                                  2.903
+                                                  1.467,
+                                                  1.57,
+                                                  1.679,
+                                                  1.797,
+                                                  1.923,
+                                                  2.212,
+                                                  2.514,
+                                                  2.824,
+                                                  3.137,
+                                                  3.447
                                               ],
-                                   "precoMaxCompra":  12.89,
-                                   "margem":  10.1,
-                                   "pl":  6.6,
+                                   "precoMaxCompra":  15.8,
+                                   "margem":  26.6,
+                                   "pl":  5.8,
                                    "pvp":  0.88,
                                    "bazin":  15.83,
-                                   "graham":  28.58,
-                                   "margemGraham":  49.3,
+                                   "graham":  30.47,
+                                   "margemGraham":  52.4,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -1228,12 +1229,12 @@
                                                      },
                                                      {
                                                          "c":  "Preco \u003c= DCF x 0,80 (auto)",
-                                                         "ok":  false
+                                                         "ok":  true
                                                      }
                                                  ],
-                                   "pontos":  13,
+                                   "pontos":  14,
                                    "motivos":  [
-                                                   "sem margem de segurança de 20% no DCF (máx. R$ 12,89)"
+
                                                ],
                                    "tese":  "Turnaround do 2º maior banco privado: ROE saindo de ~10% em direção a 15–16%, negociando abaixo de 1x VP.",
                                    "catalisadores":  [
@@ -1246,7 +1247,8 @@
                                                   "Concorrência de bancos digitais",
                                                   "Inadimplência de pessoa física"
                                               ],
-                                   "veredito":  "MANTER"
+                                   "veredito":  "COMPRAR",
+                                   "obs":  "Elegível pelos fundamentos, mas a classe está acima da banda: sem aporte até a classe voltar para a banda."
                                }
                    },
                    {
@@ -1262,12 +1264,12 @@
                        "preco":  58.19,
                        "nota":  7.1,
                        "notaMax":  10,
-                       "teto":  43.6,
-                       "justo":  54.5,
-                       "graham":  90.82,
-                       "bazin":  53.75,
-                       "d12":  4.30,
-                       "dy":  7.4,
+                       "teto":  35.02,
+                       "justo":  43.77,
+                       "graham":  82.91,
+                       "bazin":  43.75,
+                       "d12":  3.50,
+                       "dy":  6,
                        "pvpAuto":  1.24,
                        "fisher":  "Médio",
                        "roic":  18,
@@ -1279,35 +1281,35 @@
                                                      "ke":  0.15,
                                                      "gIni":  0.02,
                                                      "g":  0.03,
-                                                     "roe":  0.17,
-                                                     "lpa":  7.80,
+                                                     "roe":  0.14,
+                                                     "lpa":  6.50,
                                                      "vpa":  47.00,
-                                                     "dpa":  4.30,
+                                                     "dpa":  3.50,
                                                      "yBazin":  8
                                                  },
-                                   "dcf":  54.5,
-                                   "pvFluxos":  37.39,
-                                   "pvTerminal":  17.11,
+                                   "dcf":  43.77,
+                                   "pvFluxos":  30.17,
+                                   "pvTerminal":  13.6,
                                    "pesoTerminal":  31,
                                    "fluxos":  [
-                                                  7.02,
-                                                  7.16,
-                                                  7.304,
-                                                  7.45,
-                                                  7.599,
-                                                  7.662,
-                                                  7.74,
-                                                  7.833,
-                                                  7.94,
-                                                  8.063
+                                                  5.683,
+                                                  5.797,
+                                                  5.912,
+                                                  6.031,
+                                                  6.151,
+                                                  6.182,
+                                                  6.223,
+                                                  6.275,
+                                                  6.337,
+                                                  6.411
                                               ],
-                                   "precoMaxCompra":  43.6,
-                                   "margem":  -6.8,
-                                   "pl":  7.5,
+                                   "precoMaxCompra":  35.02,
+                                   "margem":  -32.9,
+                                   "pl":  9,
                                    "pvp":  1.24,
-                                   "bazin":  53.75,
-                                   "graham":  90.82,
-                                   "margemGraham":  35.9,
+                                   "bazin":  43.75,
+                                   "graham":  82.91,
+                                   "margemGraham":  29.8,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -1380,8 +1382,8 @@
                                                  ],
                                    "pontos":  12,
                                    "motivos":  [
-                                                   "acima do teto Bazin R$ 53,75",
-                                                   "sem margem de segurança de 20% no DCF (máx. R$ 43,60)"
+                                                   "acima do teto Bazin R$ 43,75",
+                                                   "sem margem de segurança de 20% no DCF (máx. R$ 35,02)"
                                                ],
                                    "tese":  "Minério de ferro de alto teor com custo baixo, metais básicos (níquel, cobre) para a transição energética e forte retorno ao acionista.",
                                    "catalisadores":  [
@@ -1413,9 +1415,9 @@
                        "teto":  18.89,
                        "justo":  23.62,
                        "graham":  22.27,
-                       "bazin":  29.17,
-                       "d12":  1.75,
-                       "dy":  6.5,
+                       "bazin":  24.17,
+                       "d12":  1.45,
+                       "dy":  5.4,
                        "pvpAuto":  2.97,
                        "fisher":  "Forte",
                        "roic":  15,
@@ -1430,7 +1432,7 @@
                                                      "roe":  0.27,
                                                      "lpa":  2.45,
                                                      "vpa":  9.00,
-                                                     "dpa":  1.75,
+                                                     "dpa":  1.45,
                                                      "yBazin":  6
                                                  },
                                    "dcf":  23.62,
@@ -1453,7 +1455,7 @@
                                    "margem":  -13.3,
                                    "pl":  10.9,
                                    "pvp":  2.97,
-                                   "bazin":  29.17,
+                                   "bazin":  24.17,
                                    "graham":  22.27,
                                    "margemGraham":  -20.1,
                                    "criterios":  [
@@ -1528,6 +1530,7 @@
                                                  ],
                                    "pontos":  14,
                                    "motivos":  [
+                                                   "acima do teto Bazin R$ 24,17",
                                                    "sem margem de segurança de 20% no DCF (máx. R$ 18,89)"
                                                ],
                                    "tese":  "Maior geradora privada do país, com contratos de longo prazo indexados à inflação, payout de 55%+ e expansão em transmissão.",
@@ -1555,11 +1558,11 @@
                        "qtd":  2,
                        "pm":  23.98,
                        "preco":  23.96,
-                       "nota":  7.1,
+                       "nota":  7.6,
                        "notaMax":  10,
-                       "teto":  5.88,
-                       "justo":  7.35,
-                       "graham":  19.87,
+                       "teto":  13.33,
+                       "justo":  21.34,
+                       "graham":  27.56,
                        "bazin":  13.33,
                        "d12":  0.80,
                        "dy":  3.3,
@@ -1574,35 +1577,35 @@
                                                      "ke":  0.14,
                                                      "gIni":  0.07,
                                                      "g":  0.04,
-                                                     "roe":  0.10,
-                                                     "lpa":  1.30,
+                                                     "roe":  0.18,
+                                                     "lpa":  2.50,
                                                      "vpa":  13.50,
                                                      "dpa":  0.80,
                                                      "yBazin":  6
                                                  },
-                                   "dcf":  7.35,
-                                   "pvFluxos":  3.4,
-                                   "pvTerminal":  3.95,
-                                   "pesoTerminal":  54,
+                                   "dcf":  21.34,
+                                   "pvFluxos":  11.48,
+                                   "pvTerminal":  9.86,
+                                   "pesoTerminal":  46,
                                    "fluxos":  [
-                                                  0.417,
-                                                  0.447,
-                                                  0.478,
-                                                  0.511,
-                                                  0.547,
-                                                  0.698,
-                                                  0.862,
-                                                  1.036,
-                                                  1.22,
-                                                  1.409
+                                                  1.635,
+                                                  1.749,
+                                                  1.872,
+                                                  2.003,
+                                                  2.143,
+                                                  2.404,
+                                                  2.675,
+                                                  2.953,
+                                                  3.233,
+                                                  3.513
                                               ],
-                                   "precoMaxCompra":  5.88,
-                                   "margem":  -225.8,
-                                   "pl":  18.4,
+                                   "precoMaxCompra":  17.07,
+                                   "margem":  -12.3,
+                                   "pl":  9.6,
                                    "pvp":  1.77,
                                    "bazin":  13.33,
-                                   "graham":  19.87,
-                                   "margemGraham":  -20.6,
+                                   "graham":  27.56,
+                                   "margemGraham":  13.1,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -1666,17 +1669,17 @@
                                                      },
                                                      {
                                                          "c":  "P/L \u003c 15 e P/VP \u003c 2 (auto)",
-                                                         "ok":  false
+                                                         "ok":  true
                                                      },
                                                      {
                                                          "c":  "Preco \u003c= DCF x 0,80 (auto)",
                                                          "ok":  false
                                                      }
                                                  ],
-                                   "pontos":  12,
+                                   "pontos":  13,
                                    "motivos":  [
                                                    "acima do teto Bazin R$ 13,33",
-                                                   "sem margem de segurança de 20% no DCF (máx. R$ 5,88)"
+                                                   "sem margem de segurança de 20% no DCF (máx. R$ 17,07)"
                                                ],
                                    "tese":  "Marca premium de medicina diagnóstica com integração da Hermes Pardini e sinergias ainda sendo capturadas.",
                                    "catalisadores":  [
@@ -1705,9 +1708,9 @@
                        "preco":  44.77,
                        "nota":  8.8,
                        "notaMax":  10,
-                       "teto":  37.37,
-                       "justo":  46.71,
-                       "graham":  47.72,
+                       "teto":  33.76,
+                       "justo":  42.2,
+                       "graham":  46.67,
                        "bazin":  40,
                        "d12":  2.40,
                        "dy":  5.4,
@@ -1722,35 +1725,35 @@
                                                      "ke":  0.13,
                                                      "gIni":  0.07,
                                                      "g":  0.04,
-                                                     "roe":  0.21,
-                                                     "lpa":  4.60,
+                                                     "roe":  0.18,
+                                                     "lpa":  4.40,
                                                      "vpa":  22.00,
                                                      "dpa":  2.40,
                                                      "yBazin":  6
                                                  },
-                                   "dcf":  46.71,
-                                   "pvFluxos":  23.81,
-                                   "pvTerminal":  22.9,
-                                   "pesoTerminal":  49,
+                                   "dcf":  42.2,
+                                   "pvFluxos":  21.15,
+                                   "pvTerminal":  21.05,
+                                   "pesoTerminal":  50,
                                    "fluxos":  [
-                                                  3.281,
-                                                  3.511,
-                                                  3.757,
-                                                  4.02,
-                                                  4.301,
-                                                  4.773,
-                                                  5.257,
-                                                  5.749,
-                                                  6.241,
-                                                  6.728
+                                                  2.877,
+                                                  3.079,
+                                                  3.294,
+                                                  3.525,
+                                                  3.771,
+                                                  4.232,
+                                                  4.709,
+                                                  5.197,
+                                                  5.691,
+                                                  6.184
                                               ],
-                                   "precoMaxCompra":  37.37,
-                                   "margem":  4.2,
-                                   "pl":  9.7,
+                                   "precoMaxCompra":  33.76,
+                                   "margem":  -6.1,
+                                   "pl":  10.2,
                                    "pvp":  2.04,
                                    "bazin":  40,
-                                   "graham":  47.72,
-                                   "margemGraham":  6.2,
+                                   "graham":  46.67,
+                                   "margemGraham":  4.1,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -1824,7 +1827,7 @@
                                    "pontos":  15,
                                    "motivos":  [
                                                    "acima do teto Bazin R$ 40,00",
-                                                   "sem margem de segurança de 20% no DCF (máx. R$ 37,37)"
+                                                   "sem margem de segurança de 20% no DCF (máx. R$ 33,76)"
                                                ],
                                    "tese":  "Seguradora líder em auto e residencial com ecossistema (banco, saúde, consórcio) e ROE acima de 20%, beneficiada por juros altos.",
                                    "catalisadores":  [
@@ -1851,14 +1854,14 @@
                        "qtd":  1,
                        "pm":  52.70,
                        "preco":  42.04,
-                       "nota":  5.3,
+                       "nota":  5.9,
                        "notaMax":  10,
-                       "teto":  35.68,
-                       "justo":  44.6,
-                       "graham":  69.47,
-                       "bazin":  52.5,
-                       "d12":  4.20,
-                       "dy":  10,
+                       "teto":  43.92,
+                       "justo":  54.9,
+                       "graham":  77.07,
+                       "bazin":  56.25,
+                       "d12":  4.50,
+                       "dy":  10.7,
                        "pvpAuto":  1.27,
                        "fisher":  "Médio",
                        "roic":  20,
@@ -1871,34 +1874,34 @@
                                                      "gIni":  0.00,
                                                      "g":  0.025,
                                                      "roe":  0.20,
-                                                     "lpa":  6.50,
+                                                     "lpa":  8.00,
                                                      "vpa":  33.00,
-                                                     "dpa":  4.20,
+                                                     "dpa":  4.50,
                                                      "yBazin":  8
                                                  },
-                                   "dcf":  44.6,
-                                   "pvFluxos":  32.19,
-                                   "pvTerminal":  12.42,
+                                   "dcf":  54.9,
+                                   "pvFluxos":  39.61,
+                                   "pvTerminal":  15.28,
                                    "pesoTerminal":  28,
                                    "fluxos":  [
-                                                  6.5,
-                                                  6.5,
-                                                  6.5,
-                                                  6.5,
-                                                  6.5,
-                                                  6.369,
-                                                  6.268,
-                                                  6.195,
-                                                  6.148,
-                                                  6.126
+                                                  8,
+                                                  8,
+                                                  8,
+                                                  8,
+                                                  8,
+                                                  7.839,
+                                                  7.714,
+                                                  7.624,
+                                                  7.566,
+                                                  7.54
                                               ],
-                                   "precoMaxCompra":  35.68,
-                                   "margem":  5.7,
-                                   "pl":  6.5,
+                                   "precoMaxCompra":  43.92,
+                                   "margem":  23.4,
+                                   "pl":  5.3,
                                    "pvp":  1.27,
-                                   "bazin":  52.5,
-                                   "graham":  69.47,
-                                   "margemGraham":  39.5,
+                                   "bazin":  56.25,
+                                   "graham":  77.07,
+                                   "margemGraham":  45.5,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -1966,13 +1969,12 @@
                                                      },
                                                      {
                                                          "c":  "Preco \u003c= DCF x 0,80 (auto)",
-                                                         "ok":  false
+                                                         "ok":  true
                                                      }
                                                  ],
-                                   "pontos":  9,
+                                   "pontos":  10,
                                    "motivos":  [
-                                                   "nota abaixo de 7",
-                                                   "sem margem de segurança de 20% no DCF (máx. R$ 35,68)"
+                                                   "nota abaixo de 7"
                                                ],
                                    "tese":  "Pré-sal de custo muito baixo e alta produtividade gera caixa enorme; paga dividendos altos mesmo com o petróleo em queda.",
                                    "catalisadores":  [
@@ -2001,9 +2003,9 @@
                        "preco":  37.22,
                        "nota":  8.2,
                        "notaMax":  10,
-                       "teto":  29.5,
-                       "justo":  36.87,
-                       "graham":  20.78,
+                       "teto":  32.45,
+                       "justo":  40.56,
+                       "graham":  21.8,
                        "bazin":  56.67,
                        "d12":  3.40,
                        "dy":  9.1,
@@ -2019,34 +2021,34 @@
                                                      "gIni":  0.03,
                                                      "g":  0.035,
                                                      "roe":  0.80,
-                                                     "lpa":  4.00,
+                                                     "lpa":  4.40,
                                                      "vpa":  4.80,
                                                      "dpa":  3.40,
                                                      "yBazin":  6
                                                  },
-                                   "dcf":  36.87,
-                                   "pvFluxos":  23,
-                                   "pvTerminal":  13.87,
+                                   "dcf":  40.56,
+                                   "pvFluxos":  25.3,
+                                   "pvTerminal":  15.26,
                                    "pesoTerminal":  38,
                                    "fluxos":  [
-                                                  3.966,
-                                                  4.084,
-                                                  4.207,
-                                                  4.333,
-                                                  4.463,
-                                                  4.596,
-                                                  4.736,
-                                                  4.886,
-                                                  5.046,
-                                                  5.216
+                                                  4.362,
+                                                  4.493,
+                                                  4.628,
+                                                  4.767,
+                                                  4.91,
+                                                  5.055,
+                                                  5.21,
+                                                  5.375,
+                                                  5.551,
+                                                  5.737
                                               ],
-                                   "precoMaxCompra":  29.5,
-                                   "margem":  -0.9,
-                                   "pl":  9.3,
+                                   "precoMaxCompra":  32.45,
+                                   "margem":  8.2,
+                                   "pl":  8.5,
                                    "pvp":  7.75,
                                    "bazin":  56.67,
-                                   "graham":  20.78,
-                                   "margemGraham":  -79.1,
+                                   "graham":  21.8,
+                                   "margemGraham":  -70.7,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -2119,7 +2121,7 @@
                                                  ],
                                    "pontos":  14,
                                    "motivos":  [
-                                                   "sem margem de segurança de 20% no DCF (máx. R$ 29,50)"
+                                                   "sem margem de segurança de 20% no DCF (máx. R$ 32,45)"
                                                ],
                                    "tese":  "Máquina de dividendos (payout ~90%, ROE ~80%) com a rede de agências do Banco do Brasil como canal exclusivo de distribuição.",
                                    "catalisadores":  [
@@ -2148,17 +2150,17 @@
                        "preco":  6.86,
                        "nota":  7.1,
                        "notaMax":  10,
-                       "teto":  5.32,
+                       "teto":  5,
                        "justo":  6.66,
                        "graham":  14.58,
-                       "bazin":  6.67,
-                       "d12":  0.40,
-                       "dy":  5.8,
+                       "bazin":  5,
+                       "d12":  0.30,
+                       "dy":  4.4,
                        "pvpAuto":  0.76,
                        "fisher":  "Médio",
                        "roic":  11,
                        "evebit":  5.5,
-                       "status":  "Saudável",
+                       "status":  "Quarentena",
                        "val":  {
                                    "metodo":  "DCF FCFE 10a + perpetuidade; FCFE = LPA x (1 - g/ROE)",
                                    "premissas":  {
@@ -2168,7 +2170,7 @@
                                                      "roe":  0.12,
                                                      "lpa":  1.05,
                                                      "vpa":  9.00,
-                                                     "dpa":  0.40,
+                                                     "dpa":  0.30,
                                                      "yBazin":  6
                                                  },
                                    "dcf":  6.66,
@@ -2191,7 +2193,7 @@
                                    "margem":  -3.1,
                                    "pl":  6.5,
                                    "pvp":  0.76,
-                                   "bazin":  6.67,
+                                   "bazin":  5,
                                    "graham":  14.58,
                                    "margemGraham":  53,
                                    "criterios":  [
@@ -2266,7 +2268,7 @@
                                                  ],
                                    "pontos":  12,
                                    "motivos":  [
-                                                   "acima do teto Bazin R$ 6,67",
+                                                   "acima do teto Bazin R$ 5,00",
                                                    "sem margem de segurança de 20% no DCF (máx. R$ 5,32)"
                                                ],
                                    "tese":  "Monopólio de saneamento no Paraná, negociando abaixo do VP, com reajustes tarifários e possível privatização no radar.",
@@ -2296,12 +2298,12 @@
                        "preco":  11.1,
                        "nota":  6.5,
                        "notaMax":  10,
-                       "teto":  6.67,
-                       "justo":  8.48,
-                       "graham":  15.33,
-                       "bazin":  6.67,
-                       "d12":  0.40,
-                       "dy":  3.6,
+                       "teto":  5.05,
+                       "justo":  6.32,
+                       "graham":  13.87,
+                       "bazin":  5.33,
+                       "d12":  0.32,
+                       "dy":  2.9,
                        "pvpAuto":  1.17,
                        "fisher":  "Médio",
                        "roic":  10,
@@ -2313,35 +2315,35 @@
                                                      "ke":  0.13,
                                                      "gIni":  0.04,
                                                      "g":  0.035,
-                                                     "roe":  0.12,
-                                                     "lpa":  1.10,
+                                                     "roe":  0.10,
+                                                     "lpa":  0.90,
                                                      "vpa":  9.50,
-                                                     "dpa":  0.40,
+                                                     "dpa":  0.32,
                                                      "yBazin":  6
                                                  },
-                                   "dcf":  8.48,
-                                   "pvFluxos":  4.83,
-                                   "pvTerminal":  3.65,
+                                   "dcf":  6.32,
+                                   "pvFluxos":  3.58,
+                                   "pvTerminal":  2.74,
                                    "pesoTerminal":  43,
                                    "fluxos":  [
-                                                  0.763,
-                                                  0.793,
-                                                  0.825,
-                                                  0.858,
-                                                  0.892,
-                                                  0.939,
-                                                  0.986,
-                                                  1.035,
-                                                  1.085,
-                                                  1.137
+                                                  0.562,
+                                                  0.584,
+                                                  0.607,
+                                                  0.632,
+                                                  0.657,
+                                                  0.694,
+                                                  0.732,
+                                                  0.772,
+                                                  0.812,
+                                                  0.854
                                               ],
-                                   "precoMaxCompra":  6.79,
-                                   "margem":  -30.9,
-                                   "pl":  10.1,
+                                   "precoMaxCompra":  5.05,
+                                   "margem":  -75.8,
+                                   "pl":  12.3,
                                    "pvp":  1.17,
-                                   "bazin":  6.67,
-                                   "graham":  15.33,
-                                   "margemGraham":  27.6,
+                                   "bazin":  5.33,
+                                   "graham":  13.87,
+                                   "margemGraham":  20,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -2415,8 +2417,8 @@
                                    "pontos":  11,
                                    "motivos":  [
                                                    "nota abaixo de 7",
-                                                   "acima do teto Bazin R$ 6,67",
-                                                   "sem margem de segurança de 20% no DCF (máx. R$ 6,79)"
+                                                   "acima do teto Bazin R$ 5,33",
+                                                   "sem margem de segurança de 20% no DCF (máx. R$ 5,05)"
                                                ],
                                    "tese":  "Transmissora privada com receitas (RAP) indexadas à inflação e sem risco de demanda; fase de maturação dos projetos libera dividendos.",
                                    "catalisadores":  [
@@ -2445,12 +2447,12 @@
                        "preco":  8.06,
                        "nota":  9,
                        "notaMax":  13,
-                       "teto":  7.49,
-                       "justo":  9.36,
+                       "teto":  6.19,
+                       "justo":  7.74,
                        "vp":  10.30,
-                       "rec":  0.075,
-                       "naoRec":  0.010,
-                       "rendPago":  0.085,
+                       "rec":  0.062,
+                       "naoRec":  0.028,
+                       "rendPago":  0.090,
                        "pvp":  0.78,
                        "status":  "Saudável",
                        "val":  {
@@ -2458,20 +2460,20 @@
                                    "premissas":  {
                                                      "ke":  0.14,
                                                      "g":  0.04,
-                                                     "recMensal":  0.075,
-                                                     "naoRecMensal":  0.010,
-                                                     "pagoMensal":  0.085,
+                                                     "recMensal":  0.062,
+                                                     "naoRecMensal":  0.028,
+                                                     "pagoMensal":  0.090,
                                                      "vp":  10.30
                                                  },
-                                   "dcf":  9.36,
-                                   "precoMaxCompra":  7.49,
-                                   "margem":  13.9,
-                                   "dyRec":  11.2,
-                                   "dyPago":  12.7,
+                                   "dcf":  7.74,
+                                   "precoMaxCompra":  6.19,
+                                   "margem":  -4.2,
+                                   "dyRec":  9.2,
+                                   "dyPago":  13.4,
                                    "pvp":  0.78,
-                                   "pffo":  9,
-                                   "cobertura":  88,
-                                   "vacancia":  2,
+                                   "pffo":  10.8,
+                                   "cobertura":  69,
+                                   "vacancia":  9.7,
                                    "liquidezMi":  2.5,
                                    "cri":  "Possui CRIs de alavancagem para aquisições — monitorar LTV.",
                                    "criterios":  [
@@ -2530,8 +2532,8 @@
                                                  ],
                                    "pontos":  9,
                                    "motivos":  [
-                                                   "dividendo não coberto pelo recorrente (88%)",
-                                                   "sem margem de segurança de 20% (máx. R$ 7,49)"
+                                                   "dividendo não coberto pelo recorrente (69%)",
+                                                   "sem margem de segurança de 20% (máx. R$ 6,19)"
                                                ],
                                    "tese":  "Agências bancárias e varejo com contratos atípicos longos; desconto relevante sobre o VP.",
                                    "catalisadores":  [
@@ -2557,35 +2559,35 @@
                        "qtd":  1,
                        "pm":  156.06,
                        "preco":  152.32,
-                       "nota":  13,
+                       "nota":  12,
                        "notaMax":  13,
-                       "teto":  104.59,
-                       "justo":  130.74,
-                       "vp":  161.00,
-                       "rec":  1.00,
-                       "naoRec":  0.00,
-                       "rendPago":  1.00,
-                       "pvp":  0.95,
+                       "teto":  98.31,
+                       "justo":  122.89,
+                       "vp":  163.18,
+                       "rec":  0.94,
+                       "naoRec":  0.16,
+                       "rendPago":  1.10,
+                       "pvp":  0.93,
                        "status":  "Saudável",
                        "val":  {
                                    "metodo":  "Gordon sobre o rendimento recorrente: Rec x 12 x (1+g) / (Ke - g)",
                                    "premissas":  {
                                                      "ke":  0.13,
                                                      "g":  0.035,
-                                                     "recMensal":  1.00,
-                                                     "naoRecMensal":  0.00,
-                                                     "pagoMensal":  1.00,
-                                                     "vp":  161.00
+                                                     "recMensal":  0.94,
+                                                     "naoRecMensal":  0.16,
+                                                     "pagoMensal":  1.10,
+                                                     "vp":  163.18
                                                  },
-                                   "dcf":  130.74,
-                                   "precoMaxCompra":  104.59,
-                                   "margem":  -16.5,
-                                   "dyRec":  7.9,
-                                   "dyPago":  7.9,
-                                   "pvp":  0.95,
-                                   "pffo":  12.7,
-                                   "cobertura":  100,
-                                   "vacancia":  5,
+                                   "dcf":  122.89,
+                                   "precoMaxCompra":  98.31,
+                                   "margem":  -23.9,
+                                   "dyRec":  7.4,
+                                   "dyPago":  8.7,
+                                   "pvp":  0.93,
+                                   "pffo":  13.5,
+                                   "cobertura":  85,
+                                   "vacancia":  2,
                                    "liquidezMi":  8.0,
                                    "cri":  "Sem exposição relevante a CRIs.",
                                    "criterios":  [
@@ -2627,7 +2629,7 @@
                                                      },
                                                      {
                                                          "c":  "Recorrente cobre 100% (auto)",
-                                                         "ok":  true
+                                                         "ok":  false
                                                      },
                                                      {
                                                          "c":  "Taxa adm \u003c= 1%",
@@ -2642,9 +2644,10 @@
                                                          "ok":  true
                                                      }
                                                  ],
-                                   "pontos":  13,
+                                   "pontos":  12,
                                    "motivos":  [
-                                                   "sem margem de segurança de 20% (máx. R$ 104,59)"
+                                                   "dividendo não coberto pelo recorrente (85%)",
+                                                   "sem margem de segurança de 20% (máx. R$ 98,31)"
                                                ],
                                    "tese":  "Fundo híbrido (lajes AAA + galpões) da Kinea, sem alavancagem, gestão conservadora e rendimento estável.",
                                    "catalisadores":  [
@@ -2671,12 +2674,12 @@
                        "preco":  145.5,
                        "nota":  11,
                        "notaMax":  13,
-                       "teto":  113.15,
-                       "justo":  141.44,
+                       "teto":  105.39,
+                       "justo":  131.73,
                        "vp":  156.00,
-                       "rec":  1.02,
-                       "naoRec":  0.08,
-                       "rendPago":  1.10,
+                       "rec":  0.95,
+                       "naoRec":  0.22,
+                       "rendPago":  1.17,
                        "pvp":  0.93,
                        "status":  "Saudável",
                        "val":  {
@@ -2684,20 +2687,20 @@
                                    "premissas":  {
                                                      "ke":  0.13,
                                                      "g":  0.04,
-                                                     "recMensal":  1.02,
-                                                     "naoRecMensal":  0.08,
-                                                     "pagoMensal":  1.10,
+                                                     "recMensal":  0.95,
+                                                     "naoRecMensal":  0.22,
+                                                     "pagoMensal":  1.17,
                                                      "vp":  156.00
                                                  },
-                                   "dcf":  141.44,
-                                   "precoMaxCompra":  113.15,
-                                   "margem":  -2.9,
-                                   "dyRec":  8.4,
-                                   "dyPago":  9.1,
+                                   "dcf":  131.73,
+                                   "precoMaxCompra":  105.39,
+                                   "margem":  -10.5,
+                                   "dyRec":  7.8,
+                                   "dyPago":  9.6,
                                    "pvp":  0.93,
-                                   "pffo":  11.9,
-                                   "cobertura":  93,
-                                   "vacancia":  6,
+                                   "pffo":  12.8,
+                                   "cobertura":  81,
+                                   "vacancia":  3.6,
                                    "liquidezMi":  9.0,
                                    "cri":  "Caixa parcialmente em CRIs high grade.",
                                    "criterios":  [
@@ -2756,8 +2759,8 @@
                                                  ],
                                    "pontos":  11,
                                    "motivos":  [
-                                                   "dividendo não coberto pelo recorrente (93%)",
-                                                   "sem margem de segurança de 20% (máx. R$ 113,15)"
+                                                   "dividendo não coberto pelo recorrente (81%)",
+                                                   "sem margem de segurança de 20% (máx. R$ 105,39)"
                                                ],
                                    "tese":  "Maior e mais tradicional FII de galpões, portfólio AAA no eixo SP com histórico de reciclagem lucrativa de ativos.",
                                    "catalisadores":  [
@@ -2782,35 +2785,35 @@
                        "qtd":  2,
                        "pm":  62.52,
                        "preco":  59.95,
-                       "nota":  10,
+                       "nota":  12,
                        "notaMax":  13,
-                       "teto":  45.42,
-                       "justo":  56.78,
-                       "vp":  88.00,
-                       "rec":  0.48,
-                       "naoRec":  0.02,
+                       "teto":  47.31,
+                       "justo":  59.14,
+                       "vp":  103.10,
+                       "rec":  0.50,
+                       "naoRec":  0.00,
                        "rendPago":  0.50,
-                       "pvp":  0.68,
+                       "pvp":  0.58,
                        "status":  "Saudável",
                        "val":  {
                                    "metodo":  "Gordon sobre o rendimento recorrente: Rec x 12 x (1+g) / (Ke - g)",
                                    "premissas":  {
                                                      "ke":  0.14,
                                                      "g":  0.035,
-                                                     "recMensal":  0.48,
-                                                     "naoRecMensal":  0.02,
+                                                     "recMensal":  0.50,
+                                                     "naoRecMensal":  0.00,
                                                      "pagoMensal":  0.50,
-                                                     "vp":  88.00
+                                                     "vp":  103.10
                                                  },
-                                   "dcf":  56.78,
-                                   "precoMaxCompra":  45.42,
-                                   "margem":  -5.6,
-                                   "dyRec":  9.6,
+                                   "dcf":  59.14,
+                                   "precoMaxCompra":  47.31,
+                                   "margem":  -1.4,
+                                   "dyRec":  10,
                                    "dyPago":  10,
-                                   "pvp":  0.68,
-                                   "pffo":  10.4,
-                                   "cobertura":  96,
-                                   "vacancia":  14,
+                                   "pvp":  0.58,
+                                   "pffo":  10,
+                                   "cobertura":  100,
+                                   "vacancia":  2.9,
                                    "liquidezMi":  2.0,
                                    "cri":  "Sem CRIs relevantes.",
                                    "criterios":  [
@@ -2832,7 +2835,7 @@
                                                      },
                                                      {
                                                          "c":  "Vacancia \u003c 10%",
-                                                         "ok":  false
+                                                         "ok":  true
                                                      },
                                                      {
                                                          "c":  "\u003e 5 imoveis",
@@ -2852,7 +2855,7 @@
                                                      },
                                                      {
                                                          "c":  "Recorrente cobre 100% (auto)",
-                                                         "ok":  false
+                                                         "ok":  true
                                                      },
                                                      {
                                                          "c":  "Taxa adm \u003c= 1%",
@@ -2867,10 +2870,9 @@
                                                          "ok":  true
                                                      }
                                                  ],
-                                   "pontos":  10,
+                                   "pontos":  12,
                                    "motivos":  [
-                                                   "dividendo não coberto pelo recorrente (96%)",
-                                                   "sem margem de segurança de 20% (máx. R$ 45,42)"
+                                                   "sem margem de segurança de 20% (máx. R$ 47,31)"
                                                ],
                                    "tese":  "Lajes corporativas AAA em São Paulo (JK, Faria Lima) com grande desconto sobre o VP.",
                                    "catalisadores":  [
@@ -2895,35 +2897,35 @@
                        "qtd":  1,
                        "pm":  117.79,
                        "preco":  114.21,
-                       "nota":  10,
+                       "nota":  11,
                        "notaMax":  13,
-                       "teto":  68.13,
-                       "justo":  85.17,
-                       "vp":  140.00,
-                       "rec":  0.72,
-                       "naoRec":  0.06,
-                       "rendPago":  0.78,
-                       "pvp":  0.82,
+                       "teto":  75.7,
+                       "justo":  94.63,
+                       "vp":  147.56,
+                       "rec":  0.80,
+                       "naoRec":  0.05,
+                       "rendPago":  0.85,
+                       "pvp":  0.77,
                        "status":  "Saudável",
                        "val":  {
                                    "metodo":  "Gordon sobre o rendimento recorrente: Rec x 12 x (1+g) / (Ke - g)",
                                    "premissas":  {
                                                      "ke":  0.14,
                                                      "g":  0.035,
-                                                     "recMensal":  0.72,
-                                                     "naoRecMensal":  0.06,
-                                                     "pagoMensal":  0.78,
-                                                     "vp":  140.00
+                                                     "recMensal":  0.80,
+                                                     "naoRecMensal":  0.05,
+                                                     "pagoMensal":  0.85,
+                                                     "vp":  147.56
                                                  },
-                                   "dcf":  85.17,
-                                   "precoMaxCompra":  68.13,
-                                   "margem":  -34.1,
-                                   "dyRec":  7.6,
-                                   "dyPago":  8.2,
-                                   "pvp":  0.82,
-                                   "pffo":  13.2,
-                                   "cobertura":  92,
-                                   "vacancia":  16,
+                                   "dcf":  94.63,
+                                   "precoMaxCompra":  75.7,
+                                   "margem":  -20.7,
+                                   "dyRec":  8.4,
+                                   "dyPago":  8.9,
+                                   "pvp":  0.77,
+                                   "pffo":  11.9,
+                                   "cobertura":  94,
+                                   "vacancia":  5.8,
                                    "liquidezMi":  2.0,
                                    "cri":  "Sem CRIs relevantes.",
                                    "criterios":  [
@@ -2945,7 +2947,7 @@
                                                      },
                                                      {
                                                          "c":  "Vacancia \u003c 10%",
-                                                         "ok":  false
+                                                         "ok":  true
                                                      },
                                                      {
                                                          "c":  "\u003e 5 imoveis",
@@ -2980,11 +2982,10 @@
                                                          "ok":  true
                                                      }
                                                  ],
-                                   "pontos":  10,
+                                   "pontos":  11,
                                    "motivos":  [
-                                                   "dividendo não coberto pelo recorrente (92%)",
-                                                   "sem margem de segurança de 20% (máx. R$ 68,13)",
-                                                   "vacância alta (16%)"
+                                                   "dividendo não coberto pelo recorrente (94%)",
+                                                   "sem margem de segurança de 20% (máx. R$ 75,70)"
                                                ],
                                    "tese":  "Lajes corporativas diversificadas com desconto ao VP e gestão ativa de vendas.",
                                    "catalisadores":  [
@@ -3013,11 +3014,11 @@
                        "notaMax":  13,
                        "teto":  88.75,
                        "justo":  110.93,
-                       "vp":  113.00,
+                       "vp":  120.11,
                        "rec":  0.80,
                        "naoRec":  0.00,
                        "rendPago":  0.80,
-                       "pvp":  0.91,
+                       "pvp":  0.85,
                        "status":  "Saudável",
                        "val":  {
                                    "metodo":  "Gordon sobre o rendimento recorrente: Rec x 12 x (1+g) / (Ke - g)",
@@ -3027,17 +3028,17 @@
                                                      "recMensal":  0.80,
                                                      "naoRecMensal":  0.00,
                                                      "pagoMensal":  0.80,
-                                                     "vp":  113.00
+                                                     "vp":  120.11
                                                  },
                                    "dcf":  110.93,
                                    "precoMaxCompra":  88.75,
                                    "margem":  7.7,
                                    "dyRec":  9.4,
                                    "dyPago":  9.4,
-                                   "pvp":  0.91,
+                                   "pvp":  0.85,
                                    "pffo":  10.7,
                                    "cobertura":  100,
-                                   "vacancia":  4,
+                                   "vacancia":  1,
                                    "liquidezMi":  4.0,
                                    "cri":  "Sem CRIs relevantes.",
                                    "criterios":  [
@@ -3123,33 +3124,33 @@
                        "preco":  99.38,
                        "nota":  12,
                        "notaMax":  13,
-                       "teto":  82.09,
-                       "justo":  102.61,
-                       "vp":  101.00,
-                       "rec":  0.74,
-                       "naoRec":  0.04,
-                       "rendPago":  0.78,
-                       "pvp":  0.98,
+                       "teto":  86.53,
+                       "justo":  108.16,
+                       "vp":  102.47,
+                       "rec":  0.78,
+                       "naoRec":  0.03,
+                       "rendPago":  0.81,
+                       "pvp":  0.97,
                        "status":  "Saudável",
                        "val":  {
                                    "metodo":  "Gordon sobre o rendimento recorrente: Rec x 12 x (1+g) / (Ke - g)",
                                    "premissas":  {
                                                      "ke":  0.13,
                                                      "g":  0.04,
-                                                     "recMensal":  0.74,
-                                                     "naoRecMensal":  0.04,
-                                                     "pagoMensal":  0.78,
-                                                     "vp":  101.00
+                                                     "recMensal":  0.78,
+                                                     "naoRecMensal":  0.03,
+                                                     "pagoMensal":  0.81,
+                                                     "vp":  102.47
                                                  },
-                                   "dcf":  102.61,
-                                   "precoMaxCompra":  82.09,
-                                   "margem":  3.2,
-                                   "dyRec":  8.9,
-                                   "dyPago":  9.4,
-                                   "pvp":  0.98,
-                                   "pffo":  11.2,
-                                   "cobertura":  95,
-                                   "vacancia":  2,
+                                   "dcf":  108.16,
+                                   "precoMaxCompra":  86.53,
+                                   "margem":  8.1,
+                                   "dyRec":  9.4,
+                                   "dyPago":  9.8,
+                                   "pvp":  0.97,
+                                   "pffo":  10.6,
+                                   "cobertura":  96,
+                                   "vacancia":  1.2,
                                    "liquidezMi":  6.0,
                                    "cri":  "Usa CRIs para financiar aquisições — LTV baixo.",
                                    "criterios":  [
@@ -3208,8 +3209,8 @@
                                                  ],
                                    "pontos":  12,
                                    "motivos":  [
-                                                   "dividendo não coberto pelo recorrente (95%)",
-                                                   "sem margem de segurança de 20% (máx. R$ 82,09)"
+                                                   "dividendo não coberto pelo recorrente (96%)",
+                                                   "sem margem de segurança de 20% (máx. R$ 86,53)"
                                                ],
                                    "tese":  "Portfólio logístico grande e diversificado, muitos contratos atípicos, gestão ativa de reciclagem.",
                                    "catalisadores":  [
@@ -3236,33 +3237,33 @@
                        "preco":  98.26,
                        "nota":  12,
                        "notaMax":  13,
-                       "teto":  77.6,
-                       "justo":  96.99,
-                       "vp":  108.00,
-                       "rec":  0.82,
+                       "teto":  94.63,
+                       "justo":  118.29,
+                       "vp":  118.98,
+                       "rec":  1.00,
                        "naoRec":  0.00,
-                       "rendPago":  0.80,
-                       "pvp":  0.91,
+                       "rendPago":  1.00,
+                       "pvp":  0.83,
                        "status":  "Saudável",
                        "val":  {
                                    "metodo":  "Gordon sobre o rendimento recorrente: Rec x 12 x (1+g) / (Ke - g)",
                                    "premissas":  {
                                                      "ke":  0.14,
                                                      "g":  0.035,
-                                                     "recMensal":  0.82,
+                                                     "recMensal":  1.00,
                                                      "naoRecMensal":  0.00,
-                                                     "pagoMensal":  0.80,
-                                                     "vp":  108.00
+                                                     "pagoMensal":  1.00,
+                                                     "vp":  118.98
                                                  },
-                                   "dcf":  96.99,
-                                   "precoMaxCompra":  77.6,
-                                   "margem":  -1.3,
-                                   "dyRec":  10,
-                                   "dyPago":  9.8,
-                                   "pvp":  0.91,
-                                   "pffo":  10,
-                                   "cobertura":  102,
-                                   "vacancia":  4,
+                                   "dcf":  118.29,
+                                   "precoMaxCompra":  94.63,
+                                   "margem":  16.9,
+                                   "dyRec":  12.2,
+                                   "dyPago":  12.2,
+                                   "pvp":  0.83,
+                                   "pffo":  8.2,
+                                   "cobertura":  100,
+                                   "vacancia":  3,
                                    "liquidezMi":  2.0,
                                    "cri":  "Sem CRIs relevantes.",
                                    "criterios":  [
@@ -3321,7 +3322,7 @@
                                                  ],
                                    "pontos":  12,
                                    "motivos":  [
-                                                   "sem margem de segurança de 20% (máx. R$ 77,60)"
+                                                   "sem margem de segurança de 20% (máx. R$ 94,63)"
                                                ],
                                    "tese":  "Participações em shoppings dominantes em suas regiões, com vendas crescendo acima da inflação.",
                                    "catalisadores":  [
@@ -3348,12 +3349,12 @@
                        "preco":  76.21,
                        "nota":  8,
                        "notaMax":  13,
-                       "teto":  65.89,
-                       "justo":  82.37,
+                       "teto":  70.89,
+                       "justo":  88.61,
                        "vp":  96.00,
-                       "rec":  0.66,
+                       "rec":  0.71,
                        "naoRec":  0.04,
-                       "rendPago":  0.70,
+                       "rendPago":  0.75,
                        "pvp":  0.79,
                        "status":  "Saudável",
                        "val":  {
@@ -3361,19 +3362,19 @@
                                    "premissas":  {
                                                      "ke":  0.14,
                                                      "g":  0.04,
-                                                     "recMensal":  0.66,
+                                                     "recMensal":  0.71,
                                                      "naoRecMensal":  0.04,
-                                                     "pagoMensal":  0.70,
+                                                     "pagoMensal":  0.75,
                                                      "vp":  96.00
                                                  },
-                                   "dcf":  82.37,
-                                   "precoMaxCompra":  65.89,
-                                   "margem":  7.5,
-                                   "dyRec":  10.4,
-                                   "dyPago":  11,
+                                   "dcf":  88.61,
+                                   "precoMaxCompra":  70.89,
+                                   "margem":  14,
+                                   "dyRec":  11.2,
+                                   "dyPago":  11.8,
                                    "pvp":  0.79,
-                                   "pffo":  9.6,
-                                   "cobertura":  94,
+                                   "pffo":  8.9,
+                                   "cobertura":  95,
                                    "vacancia":  9,
                                    "liquidezMi":  1.5,
                                    "cri":  "Obrigações de aquisição/CRIs a pagar — acompanhar.",
@@ -3434,8 +3435,8 @@
                                    "pontos":  8,
                                    "motivos":  [
                                                    "nota abaixo de 9/13",
-                                                   "dividendo não coberto pelo recorrente (94%)",
-                                                   "sem margem de segurança de 20% (máx. R$ 65,89)"
+                                                   "dividendo não coberto pelo recorrente (95%)",
+                                                   "sem margem de segurança de 20% (máx. R$ 70,89)"
                                                ],
                                    "tese":  "Galpões com desconto grande ao VP; potencial de reprecificação se a vacância cair.",
                                    "catalisadores":  [
@@ -3461,15 +3462,15 @@
                        "qtd":  4,
                        "pm":  18.19,
                        "preco":  17.74,
-                       "nota":  12,
+                       "nota":  11,
                        "notaMax":  13,
                        "teto":  14.19,
                        "justo":  17.74,
-                       "vp":  21.00,
+                       "vp":  20.96,
                        "rec":  0.150,
-                       "naoRec":  0.00,
-                       "rendPago":  0.150,
-                       "pvp":  0.84,
+                       "naoRec":  0.02,
+                       "rendPago":  0.170,
+                       "pvp":  0.85,
                        "status":  "Saudável",
                        "val":  {
                                    "metodo":  "Gordon sobre o rendimento recorrente: Rec x 12 x (1+g) / (Ke - g)",
@@ -3477,18 +3478,18 @@
                                                      "ke":  0.14,
                                                      "g":  0.035,
                                                      "recMensal":  0.150,
-                                                     "naoRecMensal":  0.00,
-                                                     "pagoMensal":  0.150,
-                                                     "vp":  21.00
+                                                     "naoRecMensal":  0.02,
+                                                     "pagoMensal":  0.170,
+                                                     "vp":  20.96
                                                  },
                                    "dcf":  17.74,
                                    "precoMaxCompra":  14.19,
                                    "margem":  0,
                                    "dyRec":  10.1,
-                                   "dyPago":  10.1,
-                                   "pvp":  0.84,
+                                   "dyPago":  11.5,
+                                   "pvp":  0.85,
                                    "pffo":  9.9,
-                                   "cobertura":  100,
+                                   "cobertura":  88,
                                    "vacancia":  5,
                                    "liquidezMi":  3.0,
                                    "cri":  "Sem CRIs relevantes.",
@@ -3531,7 +3532,7 @@
                                                      },
                                                      {
                                                          "c":  "Recorrente cobre 100% (auto)",
-                                                         "ok":  true
+                                                         "ok":  false
                                                      },
                                                      {
                                                          "c":  "Taxa adm \u003c= 1%",
@@ -3546,8 +3547,9 @@
                                                          "ok":  true
                                                      }
                                                  ],
-                                   "pontos":  12,
+                                   "pontos":  11,
                                    "motivos":  [
+                                                   "dividendo não coberto pelo recorrente (88%)",
                                                    "sem margem de segurança de 20% (máx. R$ 14,19)"
                                                ],
                                    "tese":  "Portfólio de shoppings maduros em SP e outras capitais, com desconto ao VP.",
@@ -3573,14 +3575,14 @@
                        "qtd":  4,
                        "pm":  9.95,
                        "preco":  9.95,
-                       "nota":  12,
+                       "nota":  11,
                        "notaMax":  13,
-                       "teto":  9.1,
-                       "justo":  11.37,
-                       "vp":  10.80,
-                       "rec":  0.082,
-                       "naoRec":  0.00,
-                       "rendPago":  0.082,
+                       "teto":  9.21,
+                       "justo":  11.51,
+                       "vp":  10.78,
+                       "rec":  0.083,
+                       "naoRec":  0.001,
+                       "rendPago":  0.084,
                        "pvp":  0.92,
                        "status":  "Saudável",
                        "val":  {
@@ -3588,19 +3590,19 @@
                                    "premissas":  {
                                                      "ke":  0.13,
                                                      "g":  0.04,
-                                                     "recMensal":  0.082,
-                                                     "naoRecMensal":  0.00,
-                                                     "pagoMensal":  0.082,
-                                                     "vp":  10.80
+                                                     "recMensal":  0.083,
+                                                     "naoRecMensal":  0.001,
+                                                     "pagoMensal":  0.084,
+                                                     "vp":  10.78
                                                  },
-                                   "dcf":  11.37,
-                                   "precoMaxCompra":  9.1,
-                                   "margem":  12.5,
-                                   "dyRec":  9.9,
-                                   "dyPago":  9.9,
+                                   "dcf":  11.51,
+                                   "precoMaxCompra":  9.21,
+                                   "margem":  13.5,
+                                   "dyRec":  10,
+                                   "dyPago":  10.1,
                                    "pvp":  0.92,
-                                   "pffo":  10.1,
-                                   "cobertura":  100,
+                                   "pffo":  10,
+                                   "cobertura":  99,
                                    "vacancia":  0,
                                    "liquidezMi":  2.5,
                                    "cri":  "CRIs de alavancagem com LTV moderado.",
@@ -3643,7 +3645,7 @@
                                                      },
                                                      {
                                                          "c":  "Recorrente cobre 100% (auto)",
-                                                         "ok":  true
+                                                         "ok":  false
                                                      },
                                                      {
                                                          "c":  "Taxa adm \u003c= 1%",
@@ -3658,9 +3660,10 @@
                                                          "ok":  true
                                                      }
                                                  ],
-                                   "pontos":  12,
+                                   "pontos":  11,
                                    "motivos":  [
-                                                   "sem margem de segurança de 20% (máx. R$ 9,10)"
+                                                   "dividendo não coberto pelo recorrente (99%)",
+                                                   "sem margem de segurança de 20% (máx. R$ 9,21)"
                                                ],
                                    "tese":  "Imóveis com contratos atípicos de longo prazo (logística, data center, educação), vacância zero e rendimento previsível.",
                                    "catalisadores":  [
@@ -3808,20 +3811,28 @@
                         "nivel":  "info",
                         "titulo":  "Sistema da Holding instalado",
                         "texto":  "Valuation de 26 ativos, robô das 18:30 e radar de crise ativos. Plano de aporte de dezembro na aba Alertas → Boletim."
+                    },
+                    {
+                        "id":  "comite-2026-12-01",
+                        "nivel":  "info",
+                        "titulo":  "Comitê Mensal: plano de aporte pronto",
+                        "texto":  "BBAS3 (ROE 2,8%, guidance cortado) e SAPR4 (sem JCP no 1S26) em Quarentena. Aporte de R$ 1.267,28 vai para RF (IPCA+ 7,54%), Internacional e Bitcoin; Ações e FIIs seguem acima da banda.",
+                        "data":  "2026-12-01"
                     }
                 ],
     "eventos":  [
 
                 ],
     "boletim":  {
-                    "tipo":  "setup",
+                    "tipo":  "mensal",
                     "data":  "2026-12-01",
-                    "texto":  "Comitê de instalação: carteira consolidada do BTG (R$ 4.713,68 com o offshore a US$/R$ 5,5803).\nAções (42,4%) e FIIs (25,0%) acima da banda; Renda Fixa (15,4%), Internacional (9,7%) e Bitcoin (1,6%) abaixo do mínimo.\nPlano: R$ 1.000 + R$ 267,28 de caixa → RF R$ 555 (IPCA+ 2035/2045 se ≥ 7% real), Internacional R$ 634 (VOO + SPHQ), BTC R$ 78. Sem vendas.\nValuation conservador: só BBAS3 passa no teste de compra, mas a classe Ações está acima da banda.",
+                    "texto":  "Comitê Mensal de 01/12/2026: BBAS3 e SAPR4 em Quarentena (guidance/dividendos cortados). BBDC3 passa nos filtros, mas Ações e FIIs estão acima da banda: aporte zero nessas classes. Renda Fixa: IPCA+ longo a 7,54% (faixa de prêmio alto) = 100% do aporte de RF em IPCA+ 2035/2045. Confirmar taxas do dia e VPA/DPA nos RIs antes de comprar.",
                     "itens":  [
-                                  "RF: IPCA+ 2032 travado a 7,60% real — manter até o vencimento",
-                                  "PETR4, ALUP4 e HSLG11 em observação (nota abaixo do mínimo)",
-                                  "HGLG11, HGRE11, RBVA11, BTLG11, JSRE11: dividendo acima do recorrente",
-                                  "Detalhes em relatorio_aporte_mensal.md"
+                                  "Renda Fixa R$ 555,20: Tesouro IPCA+ 2045 (ou 2035, o de maior taxa; conferir taxa do dia)",
+                                  "Internacional R$ 634,40 (~US$ 113,70): VOO ~US$ 71,90 + SPHQ ~US$ 41,80",
+                                  "Bitcoin R$ 77,70",
+                                  "Ações e FIIs: R$ 0,00 (classes acima da banda)",
+                                  "BBAS3 e SAPR4 em Quarentena: sem aporte até revisão"
                               ]
                 }
 }
