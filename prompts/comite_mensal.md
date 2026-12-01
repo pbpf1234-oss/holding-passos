@@ -12,6 +12,7 @@ Você, CIO, está **PROIBIDO de fazer a análise fundamentalista sozinho**. As s
    Peça a cada um: dados com fonte e data, o que não foi confirmado, e os campos de `premissas.json` que propõe alterar.
 2. **Fase 2:** com os 3 pareceres em mãos, chame o 4º `Agent`: **Advogado do Diabo** (contesta premissas otimistas, dividend traps, governança/estatais, CRIs e falhas de margem de segurança de cada ativo recomendado).
 3. **Fase 3:** só então grave `premissas.json`, rode o motor (seção 3), faça a auditoria numérica (o motor vence) e decida.
+3b. **Validador obrigatório:** depois do motor, rode `powershell -NoProfile -ExecutionPolicy Bypass -File validar_dados.ps1` até dar `ZERO DIVERGENCIAS`. Use `validar_dados.ps1 -Tabelas` para colar as tabelas de valuation no relatório (não digite números). `lpa/vpa/dpa` são POR AÇÃO do ticker da custódia (nunca unit); informe `roe5a` (média 5 anos) em cada ação — o ROE 12m é calculado (LPA/VPA).
 4. O `relatorio_aporte_mensal.md` DEVE ter a seção `## Parecer do Advogado do Diabo` (ataque, veredito e decisão final do CIO por ativo recomendado). Sem ela o robô descarta tudo.
 Se a ferramenta `Agent` falhar, ABORTE sem alterar arquivos. Nunca improvise a análise sozinho.
 

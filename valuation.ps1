@@ -6,9 +6,9 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $inv = [Globalization.CultureInfo]::InvariantCulture
 function U([string]$s) { [regex]::Unescape($s) }
-function Rnd([double]$v, [int]$d = 2) { [math]::Round($v, $d) }
+function Rnd([double]$v, [int]$d = 2) { [math]::Round($v, $d, [MidpointRounding]::AwayFromZero) }  # arredondamento UNICO (nunca banker's)
 function ReadJson($p) { [IO.File]::ReadAllText($p, [Text.Encoding]::UTF8) | ConvertFrom-Json }
-function Brl([double]$v) { 'R$ ' + $v.ToString('N2', [Globalization.CultureInfo]'pt-BR') }
+function Brl([double]$v) { 'R$ ' + (Rnd $v 2).ToString('N2', [Globalization.CultureInfo]'pt-BR') }  # texto sempre do valor ja arredondado
 
 $P = ReadJson (Join-Path $root 'premissas.json')
 $outPath = Join-Path $root 'carteira_dados.json'
@@ -26,8 +26,12 @@ $CRIT_F = @('> 5 anos', 'PL > R$ 1 bi', 'Liquidez > R$ 1 mi/dia', 'Gestora de 1a
   'Inquilino <= 25% receita', 'Atipicos / WALT > 5a', 'Imoveis AAA/A', 'Recorrente cobre 100% (auto)', 'Taxa adm <= 1%', 'Sem alavancagem / CRIs ok', 'P/VP <= 1,00 (auto)')
 
 function DcfAcao($a) {
-  $ke = [math]::Max([double]$a.ke, $KE_MIN); $g = [math]::Min([double]$a.g, $G_MAX); $gi = [double]$a.gIni; $roe = [double]$a.roe
-  if ($gi -ge $roe) { throw "$($a.ticker): gIni >= ROE (reinvestimento > 100%)" }
+  $ke = [double]$a.ke; $g = [double]$a.g
+  if ($ke -lt $KE_MIN -or $ke -gt 0.15) { throw "$($a.ticker): ke $ke fora de 0,13-0,15" }
+  if ($g -gt $G_MAX) { throw "$($a.ticker): g $g acima de 0,04" }
+  $gi = [double]$a.gIni; $roe = [double]$a.lpa / [double]$a.vpa   # ROE 12m = LPA / VPA (o ROE medio 5a e outro campo: roe5a)
+  if ($gi -ge $roe) { throw "$($a.ticker): gIni >= ROE 12m (reinvestimento > 100%)" }
+  if ($g -ge $roe) { throw "$($a.ticker): g >= ROE 12m (valor terminal negativo)" }
   $lpa = [double]$a.lpa; $pv = 0.0; $fluxos = @()
   for ($t = 1; $t -le 10; $t++) {
     $gt = if ($t -le 5) { $gi } else { $gi + ($g - $gi) * ($t - 5) / 5 }
@@ -43,15 +47,18 @@ function DcfAcao($a) {
 # ---------------- ACOES ----------------
 foreach ($a in $P.acoes) {
   if ($a.cerrado.Length -ne 15) { throw "$($a.ticker): campo cerrado precisa de 15 digitos" }
+  if ($null -eq $a.roe5a) { throw "$($a.ticker): falta roe5a (ROE medio 5 anos, fracao)" }
+  if ($a.PSObject.Properties.Name -contains 'roe') { throw "$($a.ticker): campo ambiguo 'roe' - use roe5a (o ROE 12m e calculado = LPA/VPA)" }
   $d = DcfAcao $a; $preco = [double]$a.preco
   $yA = if ($a.perfil -eq 'ciclica') { [double]$P.settings.bazinCic } else { [double]$P.settings.bazinPer }
   $bazin = [double]$a.dpa / ($yA / 100)
   $graham = [math]::Sqrt(22.5 * [double]$a.lpa * [double]$a.vpa)
-  $maxC = $d.justo * (1 - $MS)
+  $maxC = (Rnd $d.justo 2) * (1 - $MS)  # preco maximo = DCF EXIBIDO x 0,80 (reproduzivel na tela)
   $teto = [math]::Min($bazin, $maxC)
   $pl = $preco / [double]$a.lpa; $pvp = $preco / [double]$a.vpa
   $c16 = ($pl -lt 15 -and $pvp -lt 2); $c17 = ($preco -le $maxC)
   $bits = @($a.cerrado.ToCharArray() | ForEach-Object { $_ -eq '1' }) + @($c16, $c17)
+  $bits[0] = ([double]$a.roe5a -gt 0.15)   # criterio 1 (ROE 5a > 15%) e AUTOMATICO a partir de roe5a
   $pts = @($bits | Where-Object { $_ }).Count
   $nota = Rnd ($pts / 17 * 10) 1
   $margem = ($d.justo - $preco) / $d.justo
@@ -59,18 +66,19 @@ foreach ($a in $P.acoes) {
   if ($nota -lt 7) { $motivos += (U 'nota abaixo de 7') }
   if ($preco -gt $bazin) { $motivos += ((U 'acima do teto Bazin ') + (Brl $bazin)) }
   if (-not $c17) { $motivos += ((U 'sem margem de segurança de 20% no DCF (máx. ') + (Brl $maxC) + ')') }
+  if ($a.status -and $a.status -ne (U 'Saudável')) { $motivos += ('status: ' + $a.status + (U ' (sem aporte até revisão)')) }
   $ver = if (-not $motivos.Count) { 'COMPRAR' } elseif ($nota -ge 7) { 'MANTER' } else { (U 'MANTER — OBSERVAÇÃO') }
   $crit = @(); for ($i = 0; $i -lt 17; $i++) { $crit += [ordered]@{ c = $CRIT_A[$i]; ok = [bool]$bits[$i] } }
   $obj = [ordered]@{
     id = $a.ticker; ticker = $a.ticker; nome = $a.nome; classe = 'acoes'; setor = $a.setor; perfil = $a.perfil; moeda = 'BRL'
     qtd = $a.qtd; pm = $a.pm; preco = $preco; nota = $nota; notaMax = 10; teto = (Rnd $teto); justo = (Rnd $d.justo); graham = (Rnd $graham)
-    bazin = (Rnd $bazin); d12 = $a.dpa; dy = (Rnd ($a.dpa / $preco * 100) 1); pvpAuto = (Rnd $pvp); fisher = $a.fisher; roic = $a.roic; evebit = $a.evebit
+    bazin = (Rnd $bazin); d12 = $a.dpa; dy = (Rnd ($a.dpa / $preco * 100) 1); pvp = (Rnd $pvp); fisher = $a.fisher; roic = $a.roic; evebit = $a.evebit
     status = $(if ($a.status) { $a.status } else { (U 'Saudável') })
     val = [ordered]@{
       metodo = 'DCF FCFE 10a + perpetuidade; FCFE = LPA x (1 - g/ROE)'
-      premissas = [ordered]@{ ke = $d.ke; gIni = $a.gIni; g = $d.g; roe = $a.roe; lpa = $a.lpa; vpa = $a.vpa; dpa = $a.dpa; yBazin = $yA }
+      premissas = [ordered]@{ ke = $d.ke; gIni = $a.gIni; g = $d.g; roe12m = (Rnd ([double]$a.lpa / [double]$a.vpa) 4); roe5a = $a.roe5a; lpa = $a.lpa; vpa = $a.vpa; dpa = $a.dpa; yBazin = $yA }
       dcf = (Rnd $d.justo); pvFluxos = (Rnd $d.pvFluxos); pvTerminal = (Rnd $d.pvTerminal); pesoTerminal = (Rnd ($d.pvTerminal / $d.justo * 100) 0); fluxos = $d.fluxos
-      precoMaxCompra = (Rnd $maxC); margem = (Rnd ($margem * 100) 1); pl = (Rnd $pl 1); pvp = (Rnd $pvp); bazin = (Rnd $bazin); graham = (Rnd $graham)
+      precoMaxCompra = (Rnd $maxC); teto = (Rnd $teto); dy = (Rnd ($a.dpa / $preco * 100) 1); margem = (Rnd ($margem * 100) 1); pl = (Rnd $pl 1); pvp = (Rnd $pvp); bazin = (Rnd $bazin); graham = (Rnd $graham)
       margemGraham = (Rnd (($graham - $preco) / $graham * 100) 1); criterios = $crit; pontos = $pts; motivos = $motivos
       tese = $a.tese; catalisadores = $a.catalisadores; riscos = $a.riscos; veredito = $ver
     }
@@ -82,9 +90,11 @@ foreach ($a in $P.acoes) {
 # ---------------- FIIs ----------------
 foreach ($f in $P.fiis) {
   if ($f.cerrado.Length -ne 11) { throw "$($f.ticker): campo cerrado precisa de 11 digitos" }
-  $ke = [math]::Max([double]$f.ke, $KE_MIN); $g = [math]::Min([double]$f.g, $G_MAX); $preco = [double]$f.preco
+  $ke = [double]$f.ke; $g = [double]$f.g; $preco = [double]$f.preco
+  if ($ke -lt $KE_MIN -or $ke -gt 0.15) { throw "$($f.ticker): ke $ke fora de 0,13-0,15" }
+  if ($g -gt $G_MAX) { throw "$($f.ticker): g $g acima de 0,04" }
   $recA = [double]$f.rec * 12
-  $justo = $recA * (1 + $g) / ($ke - $g); $maxC = $justo * (1 - $MS)
+  $justo = $recA * (1 + $g) / ($ke - $g); $maxC = (Rnd $justo 2) * (1 - $MS)
   $pvp = $preco / [double]$f.vp; $cob = [double]$f.rec / [double]$f.pago
   $c10 = ($cob -ge 1); $c13 = ($pvp -le 1.0)
   $m = $f.cerrado.ToCharArray() | ForEach-Object { $_ -eq '1' }
@@ -96,6 +106,7 @@ foreach ($f in $P.fiis) {
   if (-not $c10) { $motivos += ((U 'dividendo não coberto pelo recorrente (') + (Rnd ($cob * 100) 0) + '%)') }
   if ($preco -gt $maxC) { $motivos += ((U 'sem margem de segurança de 20% (máx. ') + (Brl $maxC) + ')') }
   if ([double]$f.vacancia -ge 15) { $motivos += ((U 'vacância alta (') + $f.vacancia + '%)') }
+  if ($f.status -and $f.status -ne (U 'Saudável')) { $motivos += ('status: ' + $f.status + (U ' (sem aporte até revisão)')) }
   $ver = if (-not $motivos.Count) { 'COMPRAR' } elseif ($nota -ge 9) { 'MANTER' } else { (U 'MANTER — OBSERVAÇÃO') }
   $crit = @(); for ($i = 0; $i -lt 13; $i++) { $crit += [ordered]@{ c = $CRIT_F[$i]; ok = [bool]$bits[$i] } }
   $obj = [ordered]@{
@@ -107,7 +118,7 @@ foreach ($f in $P.fiis) {
       premissas = [ordered]@{ ke = $ke; g = $g; recMensal = $f.rec; naoRecMensal = $f.naoRec; pagoMensal = $f.pago; vp = $f.vp }
       dcf = (Rnd $justo); precoMaxCompra = (Rnd $maxC); margem = (Rnd (($justo - $preco) / $justo * 100) 1)
       dyRec = (Rnd ($recA / $preco * 100) 1); dyPago = (Rnd ([double]$f.pago * 12 / $preco * 100) 1); pvp = (Rnd $pvp); pffo = (Rnd ($preco / $recA) 1)
-      cobertura = (Rnd ($cob * 100) 0); vacancia = $f.vacancia; liquidezMi = $f.liquidezMi; cri = $f.cri
+      cobertura = (Rnd ($cob * 100) 0); coberto = [bool]$c10; vacancia = $f.vacancia; liquidezMi = $f.liquidezMi; cri = $f.cri
       criterios = $crit; pontos = $nota; motivos = $motivos
       tese = $f.tese; catalisadores = $f.catalisadores; riscos = $f.riscos; veredito = $ver
     }

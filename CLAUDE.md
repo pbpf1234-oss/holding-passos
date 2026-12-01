@@ -70,6 +70,42 @@ Só depois do parecer do Advogado do Diabo o CIO: (a) grava os números em `prem
 conta dos subagentes); (b) audita: limites rígidos (Ke 0,13–0,15; g ≤ 0,04; margem 20%), consistência entre parecer e motor, dados sem fonte
 (manter o valor anterior e marcar "não confirmado"); (c) decide, registrando onde acatou ou rejeitou o Advogado e por quê.
 
+### Execução no Maestri: cards isolados (padrão quando há Maestri; `orquestrador_maestri.ps1`)
+O **01. CIO NUNCA pesquisa nem calcula fundamentos sozinho**: ele só despacha ordens e audita. Cada especialista roda no **seu próprio card/terminal** (contexto isolado, sem enxergar os outros):
+| Card | Papel | Ordem (arquivo) | Parecer gravado em `pareceres/` |
+|---|---|---|---|
+| 02. MOTOR QUANTITATIVO | auditoria matemática do motor/validador, sensibilidade, consistência | `prompts/ordem_02_quant.md` | `parecer_02_quant.md` |
+| 03. MESA ACOES E FIIS | pesquisa e dados das 15 ações + 11 FIIs (LPA/VPA/DPA por ação, roe5a, VP, rec/naoRec, CRI, Cerrado) | `prompts/ordem_03_acoes_fiis.md` | `parecer_03_acoes_fiis.md` (+ `dados_03_acoes_fiis.json`) |
+| 04. EXTERIOR, RF E BALANCOS | taxas do Tesouro, exterior, agenda, rebalanceamento | `prompts/ordem_04_macro_rf.md` | `parecer_04_macro_rf.md` (+ `dados_04_macro_rf.json`) |
+| 05. ADVOGADO DO DIABO | contesta os 3 pareceres e o estado consolidado | `prompts/ordem_05_advogado.md` | `parecer_05_advogado.md` |
+Fluxo (cada passo só começa quando o anterior passou):
+1. `orquestrador_maestri.ps1 -Fase despachar` → envia a ordem **em paralelo** aos cards 02, 03, 04 (`maestri ask --batch`) e confere que os 3 pareceres foram gravados **completos** (última linha `## FIM DO PARECER`, mais novos que o despacho).
+2. CIO transcreve os dados (`aplicar_pareceres.ps1` lê `pareceres/dados_*.json` → `premissas.json`; nenhuma análise) e roda `valuation.ps1`.
+3. `orquestrador_maestri.ps1 -Fase auditar` → aciona o **05** e roda `validar_dados.ps1`; o CIO responde por escrito a cada **VETA/REBAIXA**.
+4. Só depois consolida `carteira_dados.json`/relatório (tabelas com `validar_dados.ps1 -Tabelas`, seção `## Parecer do Advogado do Diabo`) e `orquestrador_maestri.ps1 -Fase publicar` (exige pareceres 02–05 completos + validador ZERO → `git pull --rebase`, add, commit, push, ntfy).
+`-Fase status` mostra o estado dos pareceres. Despacho parcial (`-Cards 02`) não reinicia a rodada. Sem Maestri (ex.: servidor headless, exit 10) → **fallback: ferramenta `Agent`** com os mesmos 4 papéis.
+Detalhes técnicos descobertos: o CLI é `$env:MAESTRI_CLI` (pipe `MAESTRI_PIPE`); `ask` bloqueia até o card ficar ocioso; **não reenviar** ordem após timeout (usar `maestri check`);
+no `--batch`, o JSON **não aceita barra invertida** (use `/` nos caminhos) nem `ConvertTo-Json` do PS 5.1 (monte o JSON à mão e escape as aspas com `\"`); o texto digitado e não enviado nos cards pertence ao usuário (não apagar).
+
+### Validador OBRIGATÓRIO (`validar_dados.ps1`) — roda em TODA varredura e em TODO Comitê
+Depois do `valuation.ps1` e **antes de qualquer commit**, rodar `powershell -NoProfile -ExecutionPolicy Bypass -File validar_dados.ps1`.
+Ele recalcula de forma independente os 15 ativos de ações e os 11 FIIs e compara com `premissas.json`, `carteira_dados.json` e o relatório:
+ticker exato da custódia (KLBN4/SAPR4/ALUP4, **nunca units** KLBN11/SAPR11/ALUP11), LPA 12m, VPA, P/L = preço/LPA, P/VP = preço/VPA,
+Graham = √(22,5×LPA×VPA), Bazin = DPA ÷ DY mínimo (6% perene / 8% cíclica), preço máximo = DCF × 0,80, teto = min(Bazin, DCF × 0,80),
+**ROE 12m (= LPA/VPA) separado do ROE médio 5 anos (`roe5a`)**, nota/checklist do Cerrado, veredito, e as tabelas e o texto do relatório.
+- Saída `ZERO DIVERGENCIAS` (exit 0) é condição para publicar. Qualquer divergência → corrigir a **fonte** (premissas/motor), nunca "ajustar o número na mão".
+- `validar_dados.ps1 -Tabelas` imprime as tabelas markdown canônicas: **colar no relatório em vez de digitar números**.
+- O `varredura_noturna.ps1` roda o validador e **descarta tudo** (e avisa no ntfy) se houver divergência.
+
+### Campos canônicos e frontend (`app.js`)
+- Todo número de valuation é calculado **uma única vez** pelo `valuation.ps1` e gravado em `carteira_dados.json`. O `app.js` só **lê** (`a.val`,
+  função `F()` de formatação única): topo, linha de resumo, "Valuation do Comitê", checklist do Cerrado e rodapé usam os mesmos campos.
+- **Proibido** no frontend: recalcular P/L, P/VP, Graham, Bazin, DY, DCF, margens; ou gravar nesses campos dados da Brapi/Yahoo. A cotação ao vivo
+  vai só para `precoVivo` (patrimônio e variação do dia); o valuation sempre usa o preço-base do Comitê (`preco`, `dataBase`).
+- Em `premissas.json`: `lpa`, `vpa`, `dpa` **por ação do ticker da custódia** (nunca por unit); `roe5a` = média de 5 anos (entrada); o ROE 12m é calculado = LPA/VPA.
+  O critério 1 do Cerrado (ROE 5a > 15%) é **automático** a partir de `roe5a`.
+- Arredondamento único: `AwayFromZero` (`Rnd` no motor). Nunca misturar `[math]::Round` padrão com `ToString('N2')`.
+
 ### Fase 4 — Registro e publicação
 - **Comitê Mensal:** `relatorio_aporte_mensal.md` deve conter a seção **`## Parecer do Advogado do Diabo`** (por ativo recomendado: ataque,
   veredito, decisão final do CIO).

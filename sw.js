@@ -1,5 +1,5 @@
 'use strict';
-const V = 'hpp-v6';
+const V = 'hpp-v7';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -8,11 +8,11 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== 'hpp-data').map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
-// stale-while-revalidate para arquivos do próprio app
+// stale-while-revalidate para arquivos do prÃ³prio app
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
-  // dados do Comitê/robô: rede primeiro (sempre a versão mais nova), cache só offline
+  // dados do ComitÃª/robÃ´: rede primeiro (sempre a versÃ£o mais nova), cache sÃ³ offline
   if (new URL(r.url).pathname.endsWith('carteira_dados.json')) {
     e.respondWith(caches.open('hpp-data').then(c => fetch(r, { cache: 'no-store' }).then(res => { if (res.ok) c.put('/__carteira', res.clone()); return res; }).catch(() => c.match('/__carteira'))));
     return;
@@ -27,7 +27,7 @@ self.addEventListener('fetch', e => {
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch { d = { body: e.data && e.data.text() }; }
   e.waitUntil(self.registration.showNotification(d.title || 'Holding Paulo Passos', {
-    body: d.body || 'Nova atualização do Maestre.', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: d.tag || 'hpp-push'
+    body: d.body || 'Nova atualizaÃ§Ã£o do Maestre.', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: d.tag || 'hpp-push'
   }));
 });
 self.addEventListener('notificationclick', e => {
@@ -45,7 +45,7 @@ self.addEventListener('periodicsync', e => {
   e.waitUntil((async () => {
     const c = await caches.open('hpp-data'); const r = await c.match('/__alerts'); if (!r) return;
     const al = await r.json(); if (!al.length) return;
-    await self.registration.showNotification('Holding Paulo Passos — ' + al.length + ' alerta(s)', {
+    await self.registration.showNotification('Holding Paulo Passos â€” ' + al.length + ' alerta(s)', {
       body: al.slice(0, 3).join('\n'), icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'hpp-periodic'
     });
   })());

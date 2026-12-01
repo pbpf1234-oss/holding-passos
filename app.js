@@ -14,19 +14,27 @@ const iso = d => { if (!d) return null; const m = String(d).match(/^\d{4}-\d{2}-
 const addMonths = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setMonth(d.getMonth() + n); return d.toISOString().slice(0, 10); };
 const dBR = s => s && s !== '—' ? s.split('-').reverse().join('/') : '—';
 const daysTo = s => Math.round((new Date(s + 'T12:00:00') - new Date(today() + 'T12:00:00')) / 864e5);
-const pvEf = a => isFII(a) && a.vp > 0 && a.preco > 0 ? a.preco / a.vp : (a.pvp ?? a.pvpAuto ?? null); // FII: P/VP real = cotação ÷ VP oficial
 const isAcao = a => a.classe === 'acoes', isFII = a => a.classe === 'fiis';
-// Bazin/Barsi: SÓ ações. Perenes 6–7% a.a. (padrão 6), cíclicas 8%+ (padrão 8). FIIs nunca usam Bazin.
+// ── CAMPOS CANÔNICOS ────────────────────────────────────────────────────────────────────────
+// REGRA DA CASA: todo número de valuation (P/L, P/VP, DCF, preço máx., Bazin, Graham, DY, ROE, cobertura...) é calculado
+// UMA ÚNICA VEZ pelo valuation.ps1 e lido daqui de carteira_dados.json (a.val). O frontend NUNCA recalcula nem sobrescreve
+// esses campos (nem com cotações da Brapi). Ativo sem a.val (ex.: lista-alvo manual) mostra "—".
+const KV = a => (a.val && typeof a.val === 'object') ? a.val : {};
+const KP = a => KV(a).premissas || {};
+const pvEf = a => KV(a).pvp ?? null;
 const perfilOf = a => a.perfil || (a.setor === 'Commodity' ? 'ciclica' : 'perene');
-const yAlvo = a => perfilOf(a) === 'ciclica' ? S.settings.bazinCic : S.settings.bazinPer;
-const bazinOf = a => isAcao(a) && a.d12 > 0 ? a.d12 / (yAlvo(a) / 100) : null;
-const tetoEf = a => a.teto ?? bazinOf(a);
-const grahamMg = a => isAcao(a) && a.graham > 0 && a.preco > 0 ? (a.graham - a.preco) / a.graham * 100 : null;
-// FIIs: recorrência + duplo P/VP
-const rendPago = a => a.rendPago ?? (a.divs && a.divs[0] ? a.divs[0].v : null);
-const yRec = a => a.rec > 0 && a.preco > 0 ? a.rec * 12 / a.preco * 100 : null;
-const pFFO = a => a.rec > 0 && a.preco > 0 ? a.preco / (a.rec * 12) : null;
-const cobertura = a => a.rec > 0 && rendPago(a) > 0 ? a.rec / rendPago(a) : null;
+const yAlvo = a => KP(a).yBazin ?? (perfilOf(a) === 'ciclica' ? S.settings.bazinCic : S.settings.bazinPer);
+const bazinOf = a => isAcao(a) ? (KV(a).bazin ?? null) : null;
+const tetoEf = a => a.teto ?? null;
+const grahamMg = a => isAcao(a) ? (KV(a).margemGraham ?? null) : null;
+// FIIs: recorrência + duplo P/VP (tudo vem pronto do motor)
+const rendPago = a => a.rendPago ?? KP(a).pagoMensal ?? null;
+const yRec = a => KV(a).dyRec ?? null;
+const pFFO = a => KV(a).pffo ?? null;
+const cobertura = a => KV(a).cobertura != null ? KV(a).cobertura / 100 : null;
+const descoberto = a => KV(a).coberto === false;
+// Preço: a.preco = base do Comitê (é o preço usado em TODO o valuation). a.precoVivo = cotação ao vivo, só p/ patrimônio e variação do dia.
+const px = a => (a.precoVivo > 0 ? a.precoVivo : a.preco);
 const highGrade = a => a.nota != null && a.nota / (a.notaMax || 13) >= 11 / 13;
 const tipoFII = a => a.tipoF || (a.setor === 'Papel' ? 'Papel' : 'Tijolo');
 function num(s) {
@@ -85,8 +93,8 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2400); }
 
 // ───────────────────────── CÁLCULOS ─────────────────────────
-const vAt = a => (a.qtd || 0) * (a.preco || 0) * (a.moeda === 'USD' ? S.fx : 1);
-const pBRL = a => (a.preco || 0) * (a.moeda === 'USD' ? S.fx : 1);
+const vAt = a => (a.qtd || 0) * (px(a) || 0) * (a.moeda === 'USD' ? S.fx : 1);
+const pBRL = a => (px(a) || 0) * (a.moeda === 'USD' ? S.fx : 1);
 const nNorm = a => a.nota == null ? null : a.nota / (a.notaMax || 10) * 10;
 function resumo() {
   const classes = S.classes.map(c => ({ c, val: 0, pct: 0, st: '' }));
@@ -167,7 +175,7 @@ function plan(A) {
           else if (a.preco > tetoEf(a)) r.reasons.push('acima do Preço-Teto' + (a.teto == null ? ' Bazin ' + nf(yAlvo(a), 0) + '%' : '') + ' (' + nf(tetoEf(a)) + ')');
         } else if (isFII(a)) {
           if (a.teto && a.preco > a.teto) r.reasons.push('acima do preço-teto (' + nf(a.teto) + ')');
-          const c = cobertura(a); if (c != null && c < 1) r.reasons.push('dividendo não coberto pelo recorrente (' + nf(c * 100, 0) + '%)');
+          const c = cobertura(a); if (descoberto(a)) r.reasons.push('dividendo não coberto pelo recorrente (' + nf(c * 100, 0) + '%)');
         }
         r.ok = !r.reasons.length; if (r.ok) r.score = isAcao(a) ? scoreAcao(a, mr) : scoreFII(a);
         return r;
@@ -181,17 +189,17 @@ function plan(A) {
       for (let i = 0; i < 300; i++) {
         let best = null;
         for (const r of el) {
-          const pr = r.a.preco;
+          const pr = px(r.a);
           if (pr > budget + 1e-9) continue;
           if (r.a.setor && r.a.setor !== '—' && (R.setores[r.a.setor] || 0) + (secAdd[r.a.setor] || 0) + pr > capS + 1e-9) { r.capped = true; continue; }
           const eff = r.score - 40 * ((bv[r.a.id] || 0) / x.got);
           if (!best || eff > best.eff) best = { r, eff };
         }
         if (!best) break;
-        const a = best.r.a; budget -= a.preco; bv[a.id] = (bv[a.id] || 0) + a.preco;
-        secAdd[a.setor] = (secAdd[a.setor] || 0) + a.preco;
+        const a = best.r.a, pa = px(a); budget -= pa; bv[a.id] = (bv[a.id] || 0) + pa;
+        secAdd[a.setor] = (secAdd[a.setor] || 0) + pa;
         let c = x.compras.find(k => k.a.id === a.id); if (!c) x.compras.push(c = { a, un: 0, valor: 0 });
-        c.un++; c.valor += a.preco;
+        c.un++; c.valor += pa;
       }
       x.sobra = budget;
       el.filter(r => r.capped).forEach(r => notas.push(`${r.a.ticker}: aporte bloqueado pelo teto de ${S.settings.capSetor}% do setor ${r.a.setor}.`));
@@ -233,7 +241,7 @@ function gerarAlertas() {
     if (a.status === ST[2]) out.push({ id: 'f-' + a.id, n: 'danger', t: `${a.ticker}: Perda de Fundamento — Avaliar Venda`, d: 'Peça parecer Bull vs Bear ao Comitê.' });
     else if (a.status === ST[1]) out.push({ id: 'q-' + a.id, n: 'warn', t: `${a.ticker} em Quarentena`, d: 'Sem novos aportes até revisão.' });
     if (tetoEf(a) && a.preco > tetoEf(a)) out.push({ id: 't-' + a.id, n: 'warn', t: `${a.ticker} acima do preço-teto`, d: `Preço ${nf(a.preco)} > teto ${nf(tetoEf(a))}. Não comprar.` });
-    if (isFII(a) && a.qtd > 0 && cobertura(a) != null && cobertura(a) < 1) out.push({ id: 'c-' + a.id, n: 'warn', t: `${a.ticker}: dividendo não coberto pelo recorrente (${nf(cobertura(a) * 100, 0)}%)`, d: 'Parte do rendimento é não recorrente (ganho de capital/giro de CRI).' });
+    if (isFII(a) && a.qtd > 0 && descoberto(a)) out.push({ id: 'c-' + a.id, n: 'warn', t: `${a.ticker}: dividendo não coberto pelo recorrente (${nf(cobertura(a) * 100, 0)}%)`, d: 'Parte do rendimento é não recorrente (ganho de capital/giro de CRI).' });
     if (a.nota == null && (a.qtd > 0 && (a.classe === 'acoes' || a.classe === 'fiis'))) out.push({ id: 'n-' + a.id, n: 'info', t: `${a.ticker}: sem Nota do Cerrado`, d: 'Preencha na aba 3 para entrar no ranking.' });
   }
   const PV = provCalc();
@@ -397,7 +405,7 @@ function calcular() {
   const comp = P.compras.length ? P.compras.map(c => {
     const a = c.a, sym = a.moeda === 'USD' ? 'US$' : 'R$', qtxt = a.nota1 ? brl(c.valor) : (c.frac ? nf(c.un, 4) : c.un) + ' un.';
     return `<div class="buy"><div><b>${esc(a.ticker)}</b> <span class="mut sm">${esc(c.classe)}${a.setor !== '—' ? ' · ' + esc(a.setor) : ''}</span><div class="sm mut">${a.nota != null ? 'Nota ' + nf(a.nota, 1) + '/' + a.notaMax : ''}${pvEf(a) != null ? ' · P/VP ' + nf(pvEf(a)) : ''}${tetoEf(a) ? ' · teto ' + nf(tetoEf(a)) : ''}${escolas(a) ? '<br>' + escolas(a) : ''}</div></div>
-      <div style="text-align:right"><b>${qtxt}</b><div class="sm mut">${c.frac || a.nota1 ? '' : '@ ' + sym + ' ' + nf(a.preco) + ' = '}${a.nota1 ? '' : brl(c.valor)}</div></div></div>`;
+      <div style="text-align:right"><b>${qtxt}</b><div class="sm mut">${c.frac || a.nota1 ? '' : '@ ' + sym + ' ' + nf(px(a)) + ' = '}${a.nota1 ? '' : brl(c.valor)}</div></div></div>`;
   }).join('') : '<p class="mut">Nenhuma compra sugerida.</p>';
   const rk = ['acoes', 'fiis'].map(id => {
     const r = P.rank[id]; if (!r) return '';
@@ -478,20 +486,24 @@ function lista() {
   $('#list').innerHTML = items.map(a => {
     const t = tetoEf(a), over = t && a.preco > t, sym = a.moeda === 'USD' ? 'US$' : 'R$';
     let body = '', info = '';
-    if (isAcao(a)) {
-      const g = grahamMg(a), m = magicRanks()[a.id];
-      body = `<div class="ag">${I(a, 'nota', 'Nota')}${I(a, 'notaMax', 'de', 0)}${I(a, 'teto', 'Preço-teto', 2, bazinOf(a) ? nf(bazinOf(a)) + ' (Bazin)' : '')}${I(a, 'pvp', 'P/VP', 2, a.pvpAuto != null ? nf(a.pvpAuto) : '')}</div>
-      <div class="g2">${I(a, 'preco', 'Preço atual (' + sym + ')', 4)}${I(a, 'justo', 'Preço justo DCF (' + sym + ')')}</div>
-      <div class="g3" style="margin-top:6px">${I(a, 'roic', 'ROIC % (Greenblatt)', 1)}${I(a, 'evebit', 'EV/EBIT', 1)}${SEL(a, 'fisher', 'Moat (Fisher)', [['', '—'], ['Forte', 'Forte'], ['Médio', 'Médio'], ['Fraco', 'Fraco']], a.fisher || '')}</div>
-      <div class="g2" style="margin-top:6px">${SEL(a, 'perfil', 'Perfil (Bazin)', [['perene', 'Perene — DY ' + S.settings.bazinPer + '%'], ['ciclica', 'Cíclica — DY ' + S.settings.bazinCic + '%']], perfilOf(a))}${stSel(a)}</div>`;
-      info = `Bazin ${bazinOf(a) ? nf(bazinOf(a)) + ' (' + nf(yAlvo(a), 0) + '%)' : '—'} · DY 12m ${a.dy != null ? nf(a.dy, 1) + '%' : '—'} · Graham ${a.graham ? nf(a.graham) : '—'}${g != null ? ' (margem ' + nf(g, 0) + '%)' : ''}${m ? ' · Mágica ' + m.pos + '/' + m.n : ''}${a.justo && a.preco ? ' · DCF ' + nf((a.justo / a.preco - 1) * 100, 0) + '%' : ''}`;
-    } else if (isFII(a)) {
-      const y = yRec(a), c = cobertura(a), nr = a.naoRec > 0;
-      body = `<div class="ag">${I(a, 'nota', 'Nota')}${I(a, 'notaMax', 'de', 0)}${I(a, 'teto', 'Preço-teto', 2)}${I(a, 'pvp', 'P/VP (auto)', 2, a.pvpAuto != null ? nf(a.pvpAuto) : '')}</div>
-      <div class="g2">${I(a, 'preco', 'Preço atual (R$)', 4)}${I(a, 'vp', 'VP/cota oficial (R$)', 2)}</div>
-      <div class="g3" style="margin-top:6px">${I(a, 'rec', 'Recorrente /cota/mês', 3)}${I(a, 'naoRec', 'Não recorr. /cota/mês', 3)}${I(a, 'rendPago', 'Pago /cota/mês', 3, rendPago(a) != null ? nf(rendPago(a), 3) : '')}</div>
-      <div class="g2" style="margin-top:6px">${SEL(a, 'tipoF', 'Tipo', [['Tijolo', 'Tijolo'], ['Papel', 'Papel']], tipoFII(a))}${stSel(a)}</div>`;
-      info = `${highGrade(a) ? '<b style="color:var(--ok)">HIGH GRADE</b> · ' : ''}P/VP real ${a.vp > 0 ? nf(pvEf(a)) : '— (informe o VP)'} · P/FFO rec. ${pFFO(a) ? nf(pFFO(a), 1) : '—'} · Yield rec. ${y != null ? nf(y, 1) + '%' : '—'} <span class="mut">(≈ cap rate implícito, aproximação)</span> · Cobertura ${c != null ? '<b style="color:var(' + (c >= 1 ? '--ok' : '--bad') + ')">' + nf(c * 100, 0) + '%</b>' : '—'}${nr ? ' · não recorrente ' + nf(a.naoRec, 3) + '/cota' : ''}`;
+    const canon = (isAcao(a) || isFII(a)) && a.val;
+    if (canon) {
+      // Topo + linha de resumo leem os MESMOS campos canônicos (F) do bloco "Valuation do Comitê". Sem inputs e sem cálculo local.
+      const f = F(a), m = isAcao(a) ? magicRanks()[a.id] : null;
+      const cell = (lb, v) => `<div style="background:var(--card2);border-radius:8px;padding:6px 8px"><small class="mut" style="display:block;font-size:10px">${lb}</small><b style="font-size:13px">${v}</b></div>`;
+      const grid = cs => `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0">${cs.join('')}</div>`;
+      if (isAcao(a)) {
+        body = grid([cell('Nota', f.nota), cell('Preço (base Comitê)', f.preco), cell('Preço-teto', f.teto), cell('P/VP', f.pvp)])
+          + grid([cell('DCF (justo)', f.dcf), cell('Máx. compra', f.max), cell('Graham', f.graham), cell('Bazin', f.bazin)])
+          + grid([cell('Moat (Fisher)', esc(a.fisher || '—')), cell('ROIC', a.roic != null ? nf(a.roic, 1) + '%' : '—'), cell('EV/EBIT', a.evebit != null ? nf(a.evebit, 1) : '—'), cell('Status', esc(a.status))]);
+        info = `P/L ${f.pl} · P/VP ${f.pvp} · Bazin ${f.bazin} (${f.yb}) · Graham ${f.graham} (margem ${f.mgraham}) · DY 12m ${f.dy} · ROE 12m ${f.roe12} · ROE médio 5a ${f.roe5} · margem DCF ${f.margem}${m ? ' · Mágica ' + m.pos + '/' + m.n : ''}`;
+      } else {
+        body = grid([cell('Nota', f.nota), cell('Preço (base Comitê)', f.preco), cell('Preço-teto', f.teto), cell('P/VP real', f.pvp)])
+          + grid([cell('VP/cota (oficial)', f.vp), cell('Valor justo', f.dcf), cell('Máx. compra', f.max), cell('Cobertura', f.cob)])
+          + grid([cell('Recorrente/mês', f.rec), cell('Não recorr./mês', f.naoRec), cell('Pago/mês', f.pago), cell('Status', esc(a.status))]);
+        info = `${highGrade(a) ? '<b style="color:var(--ok)">HIGH GRADE</b> · ' : ''}${tipoFII(a)} · P/VP real ${f.pvp} · P/FFO rec. ${f.pffo} · Yield rec. ${f.dyRec} · Yield pago ${f.dyPago} · Cobertura ${f.cob} · vacância ${f.vac} · margem DCF ${f.margem}`;
+      }
+      if (a.precoVivo > 0 && Math.abs(a.precoVivo - a.preco) > 0.004) info += `<br><span class="mut">Cotação ao vivo ${brl(a.precoVivo)} — todo o valuation acima usa o preço-base do Comitê (${brl(a.preco)}${S.dados && S.dados.dataBase ? ', ' + dBR(S.dados.dataBase) : ''}).</span>`;
     } else {
       body = `<div class="g2">${I(a, 'preco', 'Preço atual (' + sym + ')', 4)}${stSel(a)}</div>`;
     }
@@ -508,20 +520,35 @@ function lista() {
 const verCls = v => /^COMPRAR/.test(v || '') ? 'ok' : /OBSERVA|QUARENT|VENDA/i.test(v || '') ? 'warn' : 'info';
 const pp = v => v == null ? '—' : nf(v * 100, 1) + '%';
 const lis = (t, arr) => (arr = Array.isArray(arr) ? arr : arr ? [arr] : []).length ? `<div class="sm" style="margin-top:6px"><b>${t}</b><ul style="margin:2px 0 0 18px;padding:0">${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
+// Formatação ÚNICA dos números canônicos: topo, linha de resumo e bloco do Comitê usam esta função → não há como divergir.
+function F(a) {
+  const v = KV(a), p = KP(a);
+  const n = (x, d = 2) => x == null ? '—' : nf(x, d), r = x => x == null ? '—' : brl(x), q = (x, d = 1) => x == null ? '—' : nf(x * 100, d) + '%', pt = (x, d = 1) => x == null ? '—' : nf(x, d) + '%';
+  return {
+    nota: a.nota == null ? '—' : nf(a.nota, 1) + '/' + (a.notaMax || 10), preco: r(a.preco), teto: r(a.teto), pvp: n(v.pvp), pl: n(v.pl, 1),
+    dcf: r(v.dcf), max: r(v.precoMaxCompra), margem: pt(v.margem), bazin: r(v.bazin), yb: pt(p.yBazin, 0), graham: r(v.graham), mgraham: pt(v.margemGraham, 0),
+    lpa: n(p.lpa), vpa: n(p.vpa), dpa: n(p.dpa), dy: pt(v.dy), roe12: q(p.roe12m), roe5: q(p.roe5a), ke: q(p.ke), g: q(p.g), gIni: q(p.gIni),
+    terminal: v.pesoTerminal == null ? '—' : nf(v.pesoTerminal, 0) + '%',
+    vp: r(p.vp), dyRec: pt(v.dyRec), dyPago: pt(v.dyPago), cob: v.cobertura == null ? '—' : nf(v.cobertura, 0) + '%', pffo: n(v.pffo, 1), vac: v.vacancia == null ? '—' : nf(v.vacancia, 1) + '%', liq: n(v.liquidezMi, 1),
+    rec: n(p.recMensal, 3), naoRec: n(p.naoRecMensal, 3), pago: n(p.pagoMensal, 3)
+  };
+}
 function valHTML(a) {
   const v = a.val; if (!v) return '';
   const ver = v.veredito ? `<span class="chip ${verCls(v.veredito)}">${esc(v.veredito)}</span>` : '';
   const crit = v.criterios ? `<div class="sm" style="margin-top:6px"><b>Diagrama do Cerrado — ${v.pontos}/${v.criterios.length}</b><div style="columns:2;column-gap:12px;margin-top:2px">${v.criterios.map(c => `<div style="color:var(${c.ok ? '--ok' : '--mut'})">${c.ok ? '✔' : '✕'} ${esc(c.c)}</div>`).join('')}</div></div>` : '';
   let nums = '';
   if (isAcao(a)) {
-    const p = v.premissas || {};
-    nums = `<div class="sm"><b>DCF conservador:</b> ${brl(v.dcf)} · Ke ${pp(p.ke)} · g 1–5a ${pp(p.gIni)} → perpetuidade ${pp(p.g)} · ROE ${pp(p.roe)} · reinvestimento = g/ROE · valor terminal ${nf(v.pesoTerminal, 0)}% do total</div>
-      <div class="sm"><b>Preço máx. de compra (DCF × 0,80):</b> ${brl(v.precoMaxCompra)} · margem atual ${nf(v.margem, 1)}%</div>
-      <div class="sm"><b>Bazin</b> (DPA ${nf(p.dpa)} ÷ ${nf(p.yBazin, 0)}%): ${brl(v.bazin)} · <b>Graham</b> √(22,5×${nf(p.lpa)}×${nf(p.vpa)}): ${brl(v.graham)} (margem ${nf(v.margemGraham, 0)}%) · P/L ${nf(v.pl, 1)} · P/VP ${nf(v.pvp)}</div>`;
+    const f = F(a);
+    nums = `<div class="sm"><b>DCF conservador:</b> ${f.dcf} · Ke ${f.ke} · g 1–5a ${f.gIni} → perpetuidade ${f.g} · ROE 12m ${f.roe12} (= LPA ÷ VPA) · reinvestimento = g/ROE · valor terminal ${f.terminal} do total</div>
+      <div class="sm"><b>Preço máx. de compra (DCF × 0,80):</b> ${f.max} · margem atual ${f.margem}</div>
+      <div class="sm"><b>Bazin</b> (DPA ${f.dpa} ÷ ${f.yb}): ${f.bazin} · <b>Graham</b> √(22,5×${f.lpa}×${f.vpa}): ${f.graham} (margem ${f.mgraham}) · P/L ${f.pl} · P/VP ${f.pvp}</div>
+      <div class="sm"><b>Qualidade:</b> ROE 12m ${f.roe12} · ROE médio 5a ${f.roe5} (critério do Cerrado: &gt; 15%) · DY 12m ${f.dy}</div>`;
   } else if (isFII(a)) {
-    const p = v.premissas || {};
-    nums = `<div class="sm"><b>Valor justo (Gordon s/ recorrente):</b> ${brl(v.dcf)} · Ke ${pp(p.ke)} · g ${pp(p.g)} · <b>máx. compra</b> ${brl(v.precoMaxCompra)} (margem ${nf(v.margem, 1)}%)</div>
-      <div class="sm">DY recorrente ${nf(v.dyRec, 1)}% · DY pago ${nf(v.dyPago, 1)}% · cobertura ${nf(v.cobertura, 0)}% · P/VP real ${nf(v.pvp)} · P/FFO ${nf(v.pffo, 1)} · vacância ${nf(v.vacancia, 0)}% · liquidez R$ ${nf(v.liquidezMi, 1)} mi/dia</div>
+    const f = F(a);
+    nums = `<div class="sm"><b>Valor justo (Gordon s/ recorrente):</b> ${f.dcf} · Ke ${f.ke} · g ${f.g} · <b>máx. compra</b> ${f.max} (margem ${f.margem})</div>
+      <div class="sm">Recorrente ${f.rec}/mês · não recorrente ${f.naoRec}/mês · pago ${f.pago}/mês · VP/cota ${f.vp}</div>
+      <div class="sm">DY recorrente ${f.dyRec} · DY pago ${f.dyPago} · cobertura ${f.cob} · P/VP real ${f.pvp} · P/FFO ${f.pffo} · vacância ${f.vac} · liquidez R$ ${f.liq} mi/dia</div>
       ${v.cri ? `<div class="sm"><b>CRIs/alavancagem:</b> ${esc(v.cri)}</div>` : ''}`;
   } else {
     nums = `<div class="sm">${esc(v.info || '')}${v.investido != null ? ` · investido ${brl(v.investido)} → saldo ${brl(v.saldo)}` : ''}</div>`;
@@ -541,7 +568,7 @@ function pareceres() {
 const ehJCP = t => /JCP|JUROS/.test(t);
 function diaRet(total) {
   let v = 0;
-  for (const a of S.ativos) if (a.prev > 0 && a.preco > 0 && a.qtd) v += a.qtd * (a.preco - a.prev) * (a.moeda === 'USD' ? S.fx : 1);
+  for (const a of S.ativos) if (a.prev > 0 && px(a) > 0 && a.qtd) v += a.qtd * (px(a) - a.prev) * (a.moeda === 'USD' ? S.fx : 1);
   const base = total - v; return { v, p: base > 0 ? v / base * 100 : 0 };
 }
 function provCalc() {
@@ -721,7 +748,10 @@ function aplicarDados(j) {
     let a = S.ativos.find(k => k.id === id) || S.ativos.find(k => k.ticker === u.ticker);
     if (!a) { a = mk(u.ticker, u.classe, u.setor || '—', 0, 0, null, u.notaMax || 10); S.ativos.push(a); }
     const keep = { divs: a.divs, prev: a.prev };
+    // Campos legados (Brapi) nunca sobrevivem: o JSON do Comitê é a única fonte dos números de valuation.
+    for (const k of ['graham', 'pvpAuto', 'dy', 'd12', 'justo', 'bazin', 'pvp']) delete a[k];
     Object.assign(a, u, { id });
+    a.precoVivo = null; // dado novo do Comitê substitui a cotação ao vivo antiga
     a.divs = u.divs || keep.divs || []; a.prev = keep.prev ?? null;
   }
   S.ativos = S.ativos.filter(a => ids.has(a.id) || (a.alvo && !(a.qtd > 0))); // posições fora do arquivo saem; lista-alvo fica
@@ -823,15 +853,11 @@ async function brapiQuote(t, tok) {
 }
 function aplicarQuote(a, q) {
   const p = num(q.regularMarketPrice); if (!(p > 0)) throw new Error('preço inválido');
-  a.preco = p; const pv = num(q.regularMarketPreviousClose); a.prev = pv > 0 ? pv : null;
-  const ks = q.defaultKeyStatistics || {}, pb = num(ks.priceToBook); if (pb > 0) a.pvpAuto = pb;
-  const eps = num(ks.trailingEps ?? q.earningsPerShare), bv = num(ks.bookValue) ?? (pb > 0 ? p / pb : null);
-  a.graham = eps > 0 && bv > 0 ? Math.sqrt(22.5 * eps * bv) : null;
+  // Cotação ao vivo: SÓ patrimônio, variação do dia e agenda de proventos. NUNCA grava preco/P-VP/Graham/Bazin/DY (campos canônicos do Comitê).
+  a.precoVivo = p; const pv = num(q.regularMarketPreviousClose); a.prev = pv > 0 ? pv : null;
   const cd = (q.dividendsData && q.dividendsData.cashDividends) || [];
   if (cd.length) {
-    const ds = cd.map(d => ({ t: String(d.label || d.type || 'DIVIDENDO').toUpperCase(), com: iso(d.lastDatePrior), pag: iso(d.paymentDate), v: num(d.rate) })).filter(d => d.pag && d.v > 0).sort((x, y) => y.pag.localeCompare(x.pag)).slice(0, 40);
-    a.divs = ds; const lim = addMonths(today(), -12), s12 = ds.filter(d => d.pag >= lim && d.pag <= today()).reduce((s, d) => s + d.v, 0);
-    a.dy = s12 > 0 ? s12 / p * 100 : null; a.d12 = s12;
+    a.divs = cd.map(d => ({ t: String(d.label || d.type || 'DIVIDENDO').toUpperCase(), com: iso(d.lastDatePrior), pag: iso(d.paymentDate), v: num(d.rate) })).filter(d => d.pag && d.v > 0).sort((x, y) => y.pag.localeCompare(x.pag)).slice(0, 40);
   }
 }
 async function atualizarPrecos(manual) {

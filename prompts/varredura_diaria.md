@@ -10,6 +10,7 @@ Você, CIO, está **PROIBIDO de fazer a análise sozinho**. A pesquisa da seçã
    (3) Especialista Exterior + Renda Fixa Anticíclica + Rebalanceamento (ETFs, Bitcoin, taxas IPCA+ do dia, bandas). Cada um devolve fatos do dia com fonte e data.
 2. **Fase 2:** com os 3 pareceres, chame o 4º `Agent`: **Advogado do Diabo**, para contestar cada fato/alerta e cada ativo que você pretende marcar (Quarentena, alerta danger/warn), apontando dividend traps, governança/estatais e CRIs.
 3. **Fase 3:** só então atualize `premissas.json`, rode o motor e a auditoria numérica, e decida. Grave em `boletim` o campo `"advogado": "<parecer resumido do Advogado do Diabo e sua decisão>"` — sem ele o robô descarta tudo.
+3b. **Validador obrigatório:** depois do motor, rode `powershell -NoProfile -ExecutionPolicy Bypass -File validar_dados.ps1 -SemRelatorio` até dar `ZERO DIVERGENCIAS`; se não der, corrija a fonte (premissas) ou reverta sua alteração.
 Se a ferramenta `Agent` falhar, ABORTE sem alterar arquivos. Nunca improvise a análise sozinho.
 
 ## 1. O que fazer (cobertura diária — NÃO refaça o DCF) — executado pelos Especialistas (Fase 1)
