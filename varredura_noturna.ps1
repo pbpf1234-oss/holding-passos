@@ -1,0 +1,97 @@
+# varredura_noturna.ps1 - Robo CIO da Holding Paulo Passos (roda 18:30, seg-sex, via Agendador de Tarefas)
+#   Dia comum      -> cobertura diaria (noticias, fatos relevantes, proventos; sem refazer DCF)
+#   Dia 25         -> Comite Mensal completo (DCF, Bazin, Graham, Cerrado, bandas, RF) + relatorio_aporte_mensal.md
+#                     (se o dia 25 cair no sabado/domingo, roda na sexta anterior)
+# Uso manual: powershell -ExecutionPolicy Bypass -File varredura_noturna.ps1 [-Modo auto|diario|mensal] [-SemPush]
+param([ValidateSet('auto', 'diario', 'mensal')][string]$Modo = 'auto', [switch]$SemPush)
+
+$ErrorActionPreference = 'Continue'
+$root = Split-Path -Parent $MyInvocation.MyCommand.Path
+Set-Location $root
+$TOPIC = 'https://ntfy.sh/'
+$TOPIC_NAME = 'holding-paulo-passos-9842'
+$APP = 'https://pbpf1234-oss.github.io/holding-passos/'
+$utf8 = New-Object Text.UTF8Encoding $false
+[Console]::OutputEncoding = $utf8; $OutputEncoding = $utf8
+
+New-Item -ItemType Directory -Force (Join-Path $root 'logs') | Out-Null
+New-Item -ItemType Directory -Force (Join-Path $root 'saida') | Out-Null
+$hoje = Get-Date
+$log = Join-Path $root ('logs\robo_' + $hoje.ToString('yyyy-MM-dd') + '.log')
+function Log($m) { $l = (Get-Date).ToString('HH:mm:ss') + ' ' + $m; Add-Content -Path $log -Value $l -Encoding UTF8; Write-Host $l }
+
+function Send-Ntfy([string]$title, [string]$msg, [int]$prio = 3, [string[]]$tags = @('bar_chart')) {
+  $body = [ordered]@{ topic = $TOPIC_NAME; title = $title; message = $msg; priority = $prio; tags = $tags; click = $APP } | ConvertTo-Json -Depth 3
+  try {
+    Invoke-RestMethod -Uri $TOPIC -Method Post -ContentType 'application/json; charset=utf-8' -Body $utf8.GetBytes($body) | Out-Null
+    Log 'ntfy enviado'
+  } catch { Log ('ntfy falhou: ' + $_.Exception.Message) }
+}
+
+function Test-DiaComite([datetime]$d) {
+  $fds = @('Saturday', 'Sunday')
+  if ($d.Day -eq 25 -and $fds -notcontains $d.DayOfWeek.ToString()) { return $true }
+  if ($d.DayOfWeek -eq 'Friday' -and ($d.AddDays(1).Day -eq 25 -or $d.AddDays(2).Day -eq 25)) { return $true }
+  return $false
+}
+
+# ---------- decidir o modo ----------
+if ($Modo -eq 'auto') {
+  if (@('Saturday', 'Sunday') -contains $hoje.DayOfWeek.ToString()) { Log 'Fim de semana - nada a fazer.'; exit 0 }
+  $Modo = if (Test-DiaComite $hoje) { 'mensal' } else { 'diario' }
+}
+Log "Inicio - modo $Modo"
+
+# ---------- localizar o claude ----------
+$claude = Join-Path $env:USERPROFILE '.local\bin\claude.exe'
+if (-not (Test-Path $claude)) { $c = Get-Command claude -ErrorAction SilentlyContinue; if ($c) { $claude = $c.Source } else { Log 'claude nao encontrado'; Send-Ntfy 'Holding PP - robo falhou' 'Claude Code nao encontrado no PATH.' 4 @('warning'); exit 1 } }
+
+# ---------- sincronizar repo ----------
+git pull --rebase --autostash 2>&1 | ForEach-Object { Log ('git: ' + $_) }
+
+# ---------- montar prompt ----------
+$dias = @{ Monday = 'segunda-feira'; Tuesday = 'terca-feira'; Wednesday = 'quarta-feira'; Thursday = 'quinta-feira'; Friday = 'sexta-feira'; Saturday = 'sabado'; Sunday = 'domingo' }
+$arq = if ($Modo -eq 'mensal') { 'prompts\comite_mensal.md' } else { 'prompts\varredura_diaria.md' }
+$prompt = [IO.File]::ReadAllText((Join-Path $root $arq), [Text.Encoding]::UTF8)
+$prompt = $prompt.Replace('{{DATA}}', $hoje.ToString('dd/MM/yyyy')).Replace('{{DATA_ISO}}', $hoje.ToString('yyyy-MM-dd')).Replace('{{DIA_SEMANA}}', $dias[$hoje.DayOfWeek.ToString()]).Replace('{{PASTA}}', $root)
+$resumoPath = Join-Path $root 'saida\resumo_ntfy.txt'
+if (Test-Path $resumoPath) { Remove-Item $resumoPath -Force }
+
+# ---------- rodar o Claude Code (headless) ----------
+$ini = Get-Date
+$out = $prompt | & $claude -p --dangerously-skip-permissions --output-format text 2>&1
+$rc = $LASTEXITCODE
+Add-Content -Path $log -Value ($out | Out-String) -Encoding UTF8
+Log ("claude terminou rc=$rc em " + [int]((Get-Date) - $ini).TotalMinutes + ' min')
+
+if ($rc -ne 0) {
+  Send-Ntfy 'Holding PP - robo 18h30 falhou' ("O Claude Code saiu com codigo $rc. Veja logs\robo_" + $hoje.ToString('yyyy-MM-dd') + '.log no PC.') 4 @('warning')
+  exit $rc
+}
+
+# ---------- validar JSON gerado ----------
+try { [IO.File]::ReadAllText((Join-Path $root 'carteira_dados.json'), [Text.Encoding]::UTF8) | ConvertFrom-Json | Out-Null }
+catch {
+  Log 'carteira_dados.json invalido - revertendo'; git checkout -- carteira_dados.json premissas.json 2>&1 | Out-Null
+  Send-Ntfy 'Holding PP - dados invalidos' 'O robo gerou um carteira_dados.json invalido; alteracoes descartadas. Veja o log.' 4 @('warning'); exit 2
+}
+
+# ---------- commit + push ----------
+$tipo = if ($Modo -eq 'mensal') { 'Comite Mensal' } else { 'Cobertura diaria' }
+if (-not $SemPush) {
+  git add -A -- carteira_dados.json premissas.json relatorio_aporte_mensal.md 2>&1 | Out-Null
+  git diff --cached --quiet
+  if ($LASTEXITCODE -ne 0) {
+    git commit -m ("Robo CIO: $tipo " + $hoje.ToString('dd/MM/yyyy')) 2>&1 | ForEach-Object { Log ('git: ' + $_) }
+    git push 2>&1 | ForEach-Object { Log ('git: ' + $_) }
+    if ($LASTEXITCODE -ne 0) { git pull --rebase --autostash 2>&1 | Out-Null; git push 2>&1 | ForEach-Object { Log ('git: ' + $_) } }
+  } else { Log 'Sem mudancas para commitar.' }
+}
+
+# ---------- notificacao ----------
+$resumo = if (Test-Path $resumoPath) { [IO.File]::ReadAllText($resumoPath, [Text.Encoding]::UTF8).Trim() } else { 'Robo concluido, mas sem resumo gerado. Abra o app.' }
+if ($resumo.Length -gt 3500) { $resumo = $resumo.Substring(0, 3500) + '...' }
+$resumo += "`n`nApp: $APP"
+$titulo = if ($Modo -eq 'mensal') { 'Holding PP - Comite Mensal ' + $hoje.ToString('dd/MM') } else { 'Holding PP - Cobertura 18h30 ' + $hoje.ToString('dd/MM') }
+Send-Ntfy $titulo $resumo 3 $(if ($Modo -eq 'mensal') { @('moneybag', 'bar_chart') } else { @('bar_chart') })
+Log 'Fim'

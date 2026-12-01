@@ -1,0 +1,65 @@
+# 01 — Política de Investimentos (IPS) da Holding Paulo Passos
+
+## 1. Bandas de alocação
+| Classe | Meta | Mínimo | Máximo | Ação quando fora da banda |
+|---|---|---|---|---|
+| Ações BR | 30% | 25% | 35% | Abaixo: prioridade de aporte. Acima: aporte zero na classe. |
+| Renda Fixa | 25% | 20% | 30% | Idem — ver Política Anticíclica (seção 3). |
+| Internacional (ETFs em US$) | 22% | 17% | 27% | Idem. |
+| FIIs | 20% | 16% | 24% | Idem. |
+| Bitcoin | 3% | 2% | 4% | Idem. Nunca acima de 4%. |
+
+**Ordem de prioridade do aporte**: (1) classes abaixo do mínimo, proporcional à distância da meta;
+(2) classes dentro da banda e abaixo da meta; (3) nenhuma classe pode passar do máximo após o aporte.
+O que não couber fica em caixa para o mês seguinte.
+
+**Rebalanceamento sem girar patrimônio**: não vendemos para rebalancear. Desvios se corrigem com
+aportes novos e com o reinvestimento de proventos. Isso evita IR, custos e decisões emocionais.
+
+## 2. Teto setorial de 15%
+- Nenhum setor (ex.: Bancos, Energia Elétrica, Logística) pode passar de **15% do patrimônio total**.
+- Ações e FIIs do mesmo setor somam juntos. Holdings contam no setor do ativo dominante (ITSA4 → Bancos).
+- Setor acima de 15%: aporte bloqueado nele até voltar para baixo do teto pela diluição.
+- Setor entre 12,75% e 15% (85% do teto): alerta amarelo.
+
+## 3. Política de Renda Fixa Anticíclica
+A renda fixa da holding é **instrumento de longo prazo**, não estacionamento de caixa.
+
+| Tesouro IPCA+ longo pagando… | Ação |
+|---|---|
+| **≥ IPCA + 8,0% a.a.** | Prêmio excepcional: 100% do aporte de RF em IPCA+ longo (2045 preferencial). Pode antecipar aportes da classe até o máximo da banda (30%). |
+| **≥ IPCA + 7,0% a.a.** | Prêmio alto: 100% do aporte de RF em IPCA+ (2035/2045). |
+| **≥ IPCA + 6,5% a.a.** | Prêmio bom: travar taxa real longa — IPCA+ 2032/2035/2045, em vez de pós-fixado. |
+| **Entre IPCA + 5,5% e 6,5%** | Neutro: dividir entre IPCA+ 2032/2035 e Tesouro Selic conforme a reserva tática. |
+| **< IPCA + 5,5% a.a.** | Prêmio baixo: usar **Tesouro Selic / CDI** e esperar nova abertura de taxa. |
+
+- **Não concentrar em pós-fixado** (Selic/CDI) enquanto IPCA+ pagar acima de 6,5% real: a Selic alta
+  é temporária; a taxa real travada por 10–20 anos é o que protege a aposentadoria.
+- **Selic/CDI só para**: (a) reserva tática (até ~5% do patrimônio para oportunidades/crises);
+  (b) quando o IPCA+ cair abaixo de IPCA + 5,5% a.a.
+- **Escada de vencimentos**: 2032 (curto/médio), 2035 (médio), 2045 (longo). Preferir o vértice com
+  maior taxa real; empate → o mais longo.
+- Posição atual: Tesouro IPCA+ 2032 travado em **IPCA + 7,60% a.a.** — manter até o vencimento.
+  Marcação a mercado negativa **não** é motivo de venda.
+- Tesouro Direto: mínimo ~R$ 30 por compra; aportes menores acumulam em caixa.
+
+## 4. Regras de compra (resumo — detalhes em 02 e 03)
+Para **ações**: Nota do Cerrado ≥ 7/10, preço ≤ Preço-Teto (o **menor** entre Bazin e DCF × 0,80),
+status "Saudável" e setor abaixo do teto.
+Para **FIIs**: nota ≥ 9/13 (≈ 7/10), P/VP real ≤ 1,05, dividendo coberto pelo resultado recorrente,
+preço ≤ valor justo × 0,80, status "Saudável".
+
+## 5. Status de fundamento e venda
+| Status | Gatilho | Consequência |
+|---|---|---|
+| Saudável | padrão | pode receber aporte |
+| Quarentena | fato relevante negativo, corte de dividendo, guidance ruim, nota cai abaixo de 7 | sem aporte até revisão no Comitê |
+| Perda de Fundamento — Avaliar Venda | fraude, RJ, default, quebra de tese, 2 comitês seguidos em quarentena | parecer Bull vs. Bear; venda só com decisão explícita |
+
+Queda de preço **sozinha** nunca é motivo de venda.
+
+## 6. Governança e rotina
+- **Diário (18:30, seg–sex)**: cobertura de notícias/fatos relevantes/proventos — sem refazer DCF.
+- **Mensal (dia 25, ou sexta anterior)**: Comitê completo — DCF, Bazin, Graham, Cerrado, bandas, RF.
+- **Intradiário (10h–17h)**: radar de crise na nuvem, apenas eventos graves.
+- Toda mudança de número passa por `premissas.json` → `valuation.ps1` → commit.

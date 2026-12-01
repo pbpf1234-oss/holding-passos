@@ -1,0 +1,37 @@
+name: Radar de Crise (intradiario)
+
+on:
+  schedule:
+    # 10:00 a 17:00 BRT (UTC-3) = 13:00 a 20:00 UTC, segunda a sexta, de hora em hora
+    - cron: "0 13-20 * * 1-5"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar-crise
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Varrer noticias graves da carteira
+        run: python radar_crise.py
+
+      - name: Salvar estado (evita alertas repetidos)
+        run: |
+          git config user.name "radar-crise-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add radar_estado.json
+          if git diff --cached --quiet; then echo "estado inalterado"; exit 0; fi
+          git commit -m "Radar de crise: estado $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

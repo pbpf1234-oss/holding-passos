@@ -1,5 +1,5 @@
 'use strict';
-const V = 'hpp-v5';
+const V = 'hpp-v6';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -12,6 +12,11 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
+  // dados do Comitê/robô: rede primeiro (sempre a versão mais nova), cache só offline
+  if (new URL(r.url).pathname.endsWith('carteira_dados.json')) {
+    e.respondWith(caches.open('hpp-data').then(c => fetch(r, { cache: 'no-store' }).then(res => { if (res.ok) c.put('/__carteira', res.clone()); return res; }).catch(() => c.match('/__carteira'))));
+    return;
+  }
   e.respondWith(caches.open(V).then(async c => {
     const hit = await c.match(r, { ignoreSearch: true });
     const net = fetch(r).then(res => { if (res.ok) c.put(r, res.clone()); return res; }).catch(() => hit);
