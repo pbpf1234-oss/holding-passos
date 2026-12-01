@@ -1,209 +1,952 @@
 {
-  "data": "2026-12-01",
-  "fonteFx": "AwesomeAPI USD-BRL bid 01/12/2026 16:14",
-  "fx": 5.5803,
-  "aviso": "Comite Mensal de 01/12/2026: LPA/ROE/DPA recalibrados com os resultados do 3T26 (fontes: noticias); VPA e varios DPA de 12m NAO confirmados nos RIs (mantidos do comite anterior). FIIs: informes de ago-out/2026 via noticias. Confirmar nos RIs/FundosNet antes de qualquer compra.",
-  "classes": [
-    { "id": "acoes",   "nome": "Ações BR",      "meta": 30, "min": 25, "max": 35 },
-    { "id": "tesouro", "nome": "Renda Fixa",    "meta": 25, "min": 20, "max": 30 },
-    { "id": "etfs",    "nome": "Internacional", "meta": 22, "min": 17, "max": 27 },
-    { "id": "fiis",    "nome": "FIIs",          "meta": 20, "min": 16, "max": 24 },
-    { "id": "cripto",  "nome": "Bitcoin",       "meta": 3,  "min": 2,  "max": 4 },
-    { "id": "caixa",   "nome": "Caixa / Trânsito", "meta": 0, "min": 0, "max": 10 }
-  ],
-  "settings": { "capSetor": 15, "bazinPer": 6, "bazinCic": 8, "minNota": 7 },
-  "politicaRF": {
-    "ipcaLongoAtual": 7.54,
-    "fonteTaxa": "IPCA+ 2045 juros semestrais a IPCA + 7,54% (Investidor10, 04/11/2026); IPCA+ 2032 a 7,87% (28/10/2026); 2037 a 7,82%; 2040 a 7,61%. Taxa de 01/12 nao localizada: conferir no Tesouro Direto antes de comprar.",
-    "faixas": [
-      { "min": 8.0, "acao": "Prêmio excepcional: 100% do aporte de RF em IPCA+ longo (2045 preferencial); pode antecipar até o máximo da banda." },
-      { "min": 7.0, "acao": "Prêmio alto: 100% do aporte de RF em IPCA+ 2035/2045." },
-      { "min": 6.5, "acao": "Prêmio bom: travar taxa real longa em IPCA+ 2032/2035/2045, não pós-fixado." },
-      { "min": 5.5, "acao": "Neutro: dividir entre IPCA+ e Tesouro Selic conforme reserva tática." },
-      { "min": -99, "acao": "Prêmio baixo: usar Tesouro Selic/CDI e aguardar abertura de taxa." }
-    ]
-  },
-  "contas": {
-    "brasil": { "total": 4257.62, "caixa": 267.28, "transito": 10.84 },
-    "offshore": { "totalUSD": 81.62, "investidoUSD": 86.00 }
-  },
-  "aReceber": [
-    { "mes": "2026-12", "valor": 9.25 },
-    { "mes": "2027-01", "valor": 0.26 },
-    { "mes": "2027-04", "valor": 1.33 }
-  ],
-  "acoes": [
-    { "ticker": "KLBN4", "nome": "Klabin", "setor": "Papel e Celulose", "perfil": "ciclica", "qtd": 130, "pm": 3.52, "preco": 3.36,
-      "lpa": 0.15, "vpa": 1.90, "dpa": 0.17, "roe": 0.08, "gIni": 0.04, "g": 0.03, "ke": 0.15, "fisher": "Médio", "roic": 10, "evebit": 9.5,
-      "cerrado": "110011011111101",
-      "tese": "Única integrada de papéis para embalagem + celulose do Brasil, com florestas próprias (custo-caixa baixo) e demanda ligada a consumo e agro.",
-      "catalisadores": ["Fim do ciclo de capex do Puma II e desalavancagem", "Alta da celulose fibra curta", "Venda de ativos florestais"],
-      "riscos": ["Alavancagem acima de 3x dív.líq./EBITDA", "Preço de celulose e câmbio", "KLBN4 isolada tem menos liquidez que a unit KLBN11"] },
-    { "ticker": "CMIG4", "nome": "Cemig", "setor": "Energia Elétrica", "perfil": "perene", "qtd": 30, "pm": 9.99, "preco": 11.44,
-      "lpa": 1.30, "vpa": 9.20, "dpa": 1.05, "roe": 0.14, "gIni": 0.03, "g": 0.035, "ke": 0.15, "fisher": "Médio", "roic": 14, "evebit": 5.5,
-      "cerrado": "111111111000110",
-      "tese": "Geração, transmissão e distribuição em MG com dívida baixa e política de dividendos mínima de 50% do lucro — vaca leiteira de dividendos.",
-      "catalisadores": ["Venda de ativos não estratégicos", "Discussão de privatização pelo governo de MG", "Renovação de concessões de distribuição"],
-      "riscos": ["Interferência política do controlador estadual", "Vencimento de concessões de usinas", "Dividendos extraordinários não recorrentes inflam o DY"] },
-    { "ticker": "BBAS3", "nome": "Banco do Brasil", "setor": "Bancos", "perfil": "perene", "qtd": 20, "pm": 16.92, "preco": 17.04,
-      "status": "Quarentena", "lpa": 1.75, "vpa": 33.00, "dpa": 0.50, "roe": 0.055, "gIni": 0.03, "g": 0.03, "ke": 0.15, "fisher": "Médio", "roic": null, "evebit": null,
-      "cerrado": "111011111110111",
-      "tese": "Maior banco do agro e do funcionalismo, negociando a menos de 0,5x o patrimônio; lucro deprimido pela inadimplência do agro tende a normalizar.",
-      "catalisadores": ["Queda da inadimplência do agro e normalização do ROE para 15%+", "Retomada do payout de 40%", "Corte da Selic"],
-      "riscos": ["Uso político do banco (crédito subsidiado)", "Inadimplência agro mais longa", "Payout reduzido por capital (Basileia)"] },
-    { "ticker": "WEGE3", "nome": "WEG", "setor": "Bens de Capital", "perfil": "perene", "qtd": 6, "pm": 46.13, "preco": 50.11,
-      "lpa": 1.58, "vpa": 5.60, "dpa": 0.88, "roe": 0.30, "gIni": 0.09, "g": 0.04, "ke": 0.13, "fisher": "Forte", "roic": 33, "evebit": 22,
-      "cerrado": "111111011111111",
-      "tese": "Compounder global de motores, transformadores e energia renovável, ROE ~30%, caixa líquido e mais de metade da receita fora do Brasil.",
-      "catalisadores": ["Eletrificação, data centers e transmissão (transformadores)", "Aquisições no exterior", "Real fraco melhora margens"],
-      "riscos": ["Valuation muito exigente (P/L ~30x)", "Tarifas comerciais nos EUA", "Desaceleração de T&D e GTD"] },
-    { "ticker": "ITSA4", "nome": "Itaúsa", "setor": "Bancos", "perfil": "perene", "qtd": 6, "pm": 14.66, "preco": 14.28,
-      "lpa": 1.55, "vpa": 7.90, "dpa": 0.90, "roe": 0.20, "gIni": 0.06, "g": 0.04, "ke": 0.13, "fisher": "Forte", "roic": null, "evebit": null,
-      "cerrado": "111111111111111",
-      "tese": "Holding do Itaú Unibanco (o banco mais rentável do país) com desconto de holding; recebe dividendos do Itaú e repassa ao acionista.",
-      "catalisadores": ["ROE do Itaú acima de 22%", "Redução do desconto de holding", "Dividendos extraordinários do Itaú"],
-      "riscos": ["Concentração em um único banco", "Ciclo de crédito", "Alocação de capital em não-financeiras (Alpargatas, Aegea)"] },
-    { "ticker": "ABEV3", "nome": "Ambev", "setor": "Bebidas", "perfil": "perene", "qtd": 5, "pm": 15.59, "preco": 16.01,
-      "lpa": 0.95, "vpa": 6.10, "dpa": 0.85, "roe": 0.16, "gIni": 0.04, "g": 0.035, "ke": 0.13, "fisher": "Forte", "roic": 22, "evebit": 10.5,
-      "cerrado": "111111011111111",
-      "tese": "Líder absoluta em cerveja no Brasil e América Latina, com caixa líquido, distribuição imbatível e geração de caixa estável.",
-      "catalisadores": ["Premiumização e ganho de margem", "Recompras e dividendos extraordinários", "Câmbio e custo de alumínio favoráveis"],
-      "riscos": ["Volume estagnado de cerveja", "Reforma tributária (imposto seletivo)", "Concorrência da Heineken no premium"] },
-    { "ticker": "BBDC3", "nome": "Bradesco ON", "setor": "Bancos", "perfil": "perene", "qtd": 5, "pm": 16.71, "preco": 14.49,
-      "lpa": 2.50, "vpa": 16.50, "dpa": 0.95, "roe": 0.155, "gIni": 0.07, "g": 0.035, "ke": 0.14, "fisher": "Médio", "roic": null, "evebit": null,
-      "cerrado": "001011111111111",
-      "tese": "Turnaround do 2º maior banco privado: ROE saindo de ~10% em direção a 15–16%, negociando abaixo de 1x VP.",
-      "catalisadores": ["Execução do plano de reestruturação (custos, agências)", "Seguradora forte (Bradesco Seguros)", "Melhora da qualidade de crédito"],
-      "riscos": ["Turnaround mais lento que o prometido", "Concorrência de bancos digitais", "Inadimplência de pessoa física"] },
-    { "ticker": "VALE3", "nome": "Vale", "setor": "Mineração", "perfil": "ciclica", "qtd": 1, "pm": 61.80, "preco": 58.19,
-      "lpa": 6.50, "vpa": 47.00, "dpa": 3.50, "roe": 0.14, "gIni": 0.02, "g": 0.03, "ke": 0.15, "fisher": "Médio", "roic": 18, "evebit": 5.0,
-      "cerrado": "111000111111101",
-      "tese": "Minério de ferro de alto teor com custo baixo, metais básicos (níquel, cobre) para a transição energética e forte retorno ao acionista.",
-      "catalisadores": ["Expansão de cobre (Vale Base Metals)", "Acordo definitivo de Mariana encerrando passivo", "Recompras"],
-      "riscos": ["Desaceleração da construção civil na China", "Passivos ambientais (Mariana/Brumadinho)", "Interferência governamental na sucessão"] },
-    { "ticker": "EGIE3", "nome": "Engie Brasil", "setor": "Energia Elétrica", "perfil": "perene", "qtd": 2, "pm": 29.80, "preco": 26.75,
-      "lpa": 2.45, "vpa": 9.00, "dpa": 1.45, "roe": 0.27, "gIni": 0.04, "g": 0.035, "ke": 0.13, "fisher": "Forte", "roic": 15, "evebit": 9.0,
-      "cerrado": "110111111111111",
-      "tese": "Maior geradora privada do país, com contratos de longo prazo indexados à inflação, payout de 55%+ e expansão em transmissão.",
-      "catalisadores": ["Entrada em operação de linhas de transmissão", "Recontratação de energia a preços melhores", "Queda de juros reduz custo da dívida"],
-      "riscos": ["Alavancagem crescente com os projetos", "Preço de energia no mercado livre baixo (curtailment)", "Risco hidrológico"] },
-    { "ticker": "FLRY3", "nome": "Fleury", "setor": "Saúde", "perfil": "perene", "qtd": 2, "pm": 23.98, "preco": 23.96,
-      "lpa": 2.50, "vpa": 13.50, "dpa": 0.80, "roe": 0.18, "gIni": 0.07, "g": 0.04, "ke": 0.14, "fisher": "Médio", "roic": 11, "evebit": 9.0,
-      "cerrado": "001111011111111",
-      "tese": "Marca premium de medicina diagnóstica com integração da Hermes Pardini e sinergias ainda sendo capturadas.",
-      "catalisadores": ["Sinergias com Pardini", "Envelhecimento da população", "Desalavancagem e aumento de payout"],
-      "riscos": ["Pressão de preço das operadoras de saúde (verticalização)", "Concorrência da Dasa e de laboratórios de operadoras", "ROE baixo (~10%)"] },
-    { "ticker": "PSSA3", "nome": "Porto Seguro", "setor": "Seguros", "perfil": "perene", "qtd": 1, "pm": 48.29, "preco": 44.77,
-      "lpa": 4.40, "vpa": 22.00, "dpa": 2.40, "roe": 0.18, "gIni": 0.07, "g": 0.04, "ke": 0.13, "fisher": "Forte", "roic": null, "evebit": null,
-      "cerrado": "111111111111111",
-      "tese": "Seguradora líder em auto e residencial com ecossistema (banco, saúde, consórcio) e ROE acima de 20%, beneficiada por juros altos.",
-      "catalisadores": ["Crescimento de Porto Saúde e Porto Bank", "Juros altos elevam o resultado financeiro", "Disciplina de subscrição"],
-      "riscos": ["Sinistralidade de auto (roubo, enchentes)", "Inadimplência no cartão do Porto Bank", "Corte de juros reduz resultado financeiro"] },
-    { "ticker": "PETR4", "nome": "Petrobras PN", "setor": "Petróleo e Gás", "perfil": "ciclica", "qtd": 1, "pm": 52.70, "preco": 42.04,
-      "lpa": 8.00, "vpa": 33.00, "dpa": 4.50, "roe": 0.20, "gIni": 0.00, "g": 0.025, "ke": 0.15, "fisher": "Médio", "roic": 20, "evebit": 3.8,
-      "cerrado": "111000111100100",
-      "tese": "Pré-sal de custo muito baixo e alta produtividade gera caixa enorme; paga dividendos altos mesmo com o petróleo em queda.",
-      "catalisadores": ["Novos FPSOs elevando a produção", "Margem Equatorial", "Petróleo acima de US$ 70"],
-      "riscos": ["Interferência política (preços, capex em refino, fertilizantes)", "Queda do Brent", "Corte de dividendos para financiar capex"] },
-    { "ticker": "BBSE3", "nome": "BB Seguridade", "setor": "Seguros", "perfil": "perene", "qtd": 1, "pm": 41.20, "preco": 37.22,
-      "lpa": 4.40, "vpa": 4.80, "dpa": 3.40, "roe": 0.80, "gIni": 0.03, "g": 0.035, "ke": 0.14, "fisher": "Forte", "roic": null, "evebit": null,
-      "cerrado": "111111111110111",
-      "tese": "Máquina de dividendos (payout ~90%, ROE ~80%) com a rede de agências do Banco do Brasil como canal exclusivo de distribuição.",
-      "catalisadores": ["Juros altos elevam o resultado financeiro", "Previdência (Brasilprev) e seguro rural", "Payout extraordinário"],
-      "riscos": ["Renovação/condições do contrato de distribuição com o BB", "Controle estatal", "Sinistralidade do seguro rural (clima)"] },
-    { "ticker": "SAPR4", "nome": "Sanepar PN", "setor": "Saneamento", "perfil": "perene", "qtd": 5, "pm": 6.70, "preco": 6.86,
-      "status": "Quarentena", "lpa": 1.05, "vpa": 9.00, "dpa": 0.30, "roe": 0.12, "gIni": 0.04, "g": 0.035, "ke": 0.15, "fisher": "Médio", "roic": 11, "evebit": 5.5,
-      "cerrado": "011111011110011",
-      "tese": "Monopólio de saneamento no Paraná, negociando abaixo do VP, com reajustes tarifários e possível privatização no radar.",
-      "catalisadores": ["Discussão de privatização/desestatização pelo governo do PR", "Reajustes tarifários pela Agepar", "Marco do saneamento"],
-      "riscos": ["Interferência política em reajustes", "Capex elevado para universalização até 2033", "Baixa liquidez da PN"] },
-    { "ticker": "ALUP4", "nome": "Alupar PN", "setor": "Energia Elétrica", "perfil": "perene", "qtd": 2, "pm": 10.77, "preco": 11.10,
-      "lpa": 0.90, "vpa": 9.50, "dpa": 0.32, "roe": 0.10, "gIni": 0.04, "g": 0.035, "ke": 0.13, "fisher": "Médio", "roic": 10, "evebit": 9.0,
-      "cerrado": "010111010111011",
-      "tese": "Transmissora privada com receitas (RAP) indexadas à inflação e sem risco de demanda; fase de maturação dos projetos libera dividendos.",
-      "catalisadores": ["Fim do ciclo de construção e aumento do payout", "Novos leilões de transmissão", "Queda de juros"],
-      "riscos": ["Dívida alta e indexada ao IPCA/CDI", "Baixa liquidez da PN (preferir unit ALUP11)", "Atrasos de obras"] }
-  ],
-  "fiis": [
-    { "ticker": "RBVA11", "nome": "Rio Bravo Renda Varejo", "setor": "Renda Urbana", "tipo": "Tijolo", "qtd": 20, "pm": 8.59, "preco": 8.06,
-      "vp": 10.30, "rec": 0.062, "naoRec": 0.028, "pago": 0.090, "vacancia": 9.7, "liquidezMi": 2.5, "cri": "Possui CRIs de alavancagem para aquisições — monitorar LTV.",
-      "ke": 0.14, "g": 0.04, "cerrado": "11111101010",
-      "tese": "Agências bancárias e varejo com contratos atípicos longos; desconto relevante sobre o VP.",
-      "catalisadores": ["Venda de agências com ganho de capital", "Reciclagem para varejo essencial"],
-      "riscos": ["Fechamento de agências bancárias (Santander)", "Parte do rendimento vem de vendas (não recorrente)", "Alavancagem via CRI"] },
-    { "ticker": "KNRI11", "nome": "Kinea Renda Imobiliária", "setor": "Híbrido", "tipo": "Tijolo", "qtd": 1, "pm": 156.06, "preco": 152.32,
-      "vp": 163.18, "rec": 0.94, "naoRec": 0.16, "pago": 1.10, "vacancia": 2, "liquidezMi": 8.0, "cri": "Sem exposição relevante a CRIs.",
-      "ke": 0.13, "g": 0.035, "cerrado": "11111111111",
-      "tese": "Fundo híbrido (lajes AAA + galpões) da Kinea, sem alavancagem, gestão conservadora e rendimento estável.",
-      "catalisadores": ["Redução da vacância das lajes", "Revisionais de aluguel em galpões"],
-      "riscos": ["Ciclo de lajes corporativas em SP", "Pouco crescimento do rendimento"] },
-    { "ticker": "HGLG11", "nome": "Pátria Log (CSHG Logística)", "setor": "Logística", "tipo": "Tijolo", "qtd": 1, "pm": 147.17, "preco": 145.50,
-      "vp": 156.00, "rec": 0.95, "naoRec": 0.22, "pago": 1.17, "vacancia": 3.6, "liquidezMi": 9.0, "cri": "Caixa parcialmente em CRIs high grade.",
-      "ke": 0.13, "g": 0.04, "cerrado": "11111110111",
-      "tese": "Maior e mais tradicional FII de galpões, portfólio AAA no eixo SP com histórico de reciclagem lucrativa de ativos.",
-      "catalisadores": ["Demanda de e-commerce e varejo por galpões", "Vendas com ganho de capital"],
-      "riscos": ["Parte do rendimento depende de venda de imóveis (não recorrente)", "Novo estoque de galpões em SP"] },
-    { "ticker": "JSRE11", "nome": "JS Real Estate Multigestão", "setor": "Lajes Corporativas", "tipo": "Tijolo", "qtd": 2, "pm": 62.52, "preco": 59.95,
-      "vp": 103.10, "rec": 0.50, "naoRec": 0.00, "pago": 0.50, "vacancia": 2.9, "liquidezMi": 2.0, "cri": "Sem CRIs relevantes.",
-      "ke": 0.14, "g": 0.035, "cerrado": "11111110111",
-      "tese": "Lajes corporativas AAA em São Paulo (JK, Faria Lima) com grande desconto sobre o VP.",
-      "catalisadores": ["Locação das áreas vagas", "Venda de ativo acima do VP destravando valor"],
-      "riscos": ["Vacância alta", "Laudo de VP pode estar otimista"] },
-    { "ticker": "HGRE11", "nome": "Pátria Escritórios (CSHG Real Estate)", "setor": "Lajes Corporativas", "tipo": "Tijolo", "qtd": 1, "pm": 117.79, "preco": 114.21,
-      "vp": 147.56, "rec": 0.80, "naoRec": 0.05, "pago": 0.85, "vacancia": 5.8, "liquidezMi": 2.0, "cri": "Sem CRIs relevantes.",
-      "ke": 0.14, "g": 0.035, "cerrado": "11111110111",
-      "tese": "Lajes corporativas diversificadas com desconto ao VP e gestão ativa de vendas.",
-      "catalisadores": ["Venda de ativos com ganho", "Redução de vacância"],
-      "riscos": ["Vacância elevada", "Rendimento depende de ganhos não recorrentes"] },
-    { "ticker": "LVBI11", "nome": "VBI Logístico", "setor": "Logística", "tipo": "Tijolo", "qtd": 1, "pm": 97.05, "preco": 102.43,
-      "vp": 120.11, "rec": 0.80, "naoRec": 0.00, "pago": 0.80, "vacancia": 1, "liquidezMi": 4.0, "cri": "Sem CRIs relevantes.",
-      "ke": 0.13, "g": 0.04, "cerrado": "11111110111",
-      "tese": "Galpões logísticos modernos (classe A) próximos a SP, com inquilinos de primeira linha.",
-      "catalisadores": ["Reajustes por inflação", "Novas aquisições"],
-      "riscos": ["Concentração regional em SP", "Novo estoque de galpões"] },
-    { "ticker": "BTLG11", "nome": "BTG Pactual Logística", "setor": "Logística", "tipo": "Tijolo", "qtd": 1, "pm": 99.38, "preco": 99.38,
-      "vp": 102.47, "rec": 0.78, "naoRec": 0.03, "pago": 0.81, "vacancia": 1.2, "liquidezMi": 6.0, "cri": "Usa CRIs para financiar aquisições — LTV baixo.",
-      "ke": 0.13, "g": 0.04, "cerrado": "11111111111",
-      "tese": "Portfólio logístico grande e diversificado, muitos contratos atípicos, gestão ativa de reciclagem.",
-      "catalisadores": ["Desenvolvimentos built-to-suit", "Vendas com ganho de capital"],
-      "riscos": ["Rendimento apoiado em ganhos de venda", "P/VP perto de 1"] },
-    { "ticker": "PMLL11", "nome": "Pátria Malls", "setor": "Shoppings", "tipo": "Tijolo", "qtd": 1, "pm": 105.00, "preco": 98.26,
-      "vp": 118.98, "rec": 1.00, "naoRec": 0.00, "pago": 1.00, "vacancia": 3, "liquidezMi": 2.0, "cri": "Sem CRIs relevantes.",
-      "ke": 0.14, "g": 0.035, "cerrado": "11111110111",
-      "tese": "Participações em shoppings dominantes em suas regiões, com vendas crescendo acima da inflação.",
-      "catalisadores": ["Crescimento de vendas/m² e aluguel percentual", "Aquisições"],
-      "riscos": ["Consumo sensível a juros altos", "Concorrência do e-commerce"] },
-    { "ticker": "HSLG11", "nome": "HSI Logística", "setor": "Logística", "tipo": "Tijolo", "qtd": 1, "pm": 83.02, "preco": 76.21,
-      "vp": 96.00, "rec": 0.71, "naoRec": 0.04, "pago": 0.75, "vacancia": 9, "liquidezMi": 1.5, "cri": "Obrigações de aquisição/CRIs a pagar — acompanhar.",
-      "ke": 0.14, "g": 0.04, "cerrado": "11110110010",
-      "tese": "Galpões com desconto grande ao VP; potencial de reprecificação se a vacância cair.",
-      "catalisadores": ["Locação de áreas vagas", "Redução de obrigações de aquisição"],
-      "riscos": ["Alavancagem", "Ativos fora do raio premium de SP", "Liquidez baixa"] },
-    { "ticker": "HGBS11", "nome": "Hedge Brasil Shopping", "setor": "Shoppings", "tipo": "Tijolo", "qtd": 4, "pm": 18.19, "preco": 17.74,
-      "vp": 20.96, "rec": 0.150, "naoRec": 0.02, "pago": 0.170, "vacancia": 5, "liquidezMi": 3.0, "cri": "Sem CRIs relevantes.",
-      "ke": 0.14, "g": 0.035, "cerrado": "11111110111",
-      "tese": "Portfólio de shoppings maduros em SP e outras capitais, com desconto ao VP.",
-      "catalisadores": ["Crescimento de NOI", "Venda de participações com ganho"],
-      "riscos": ["Consumo e juros", "Shoppings mais antigos"] },
-    { "ticker": "ALZR11", "nome": "Alianza Trust Renda Imobiliária", "setor": "Renda Urbana", "tipo": "Tijolo", "qtd": 4, "pm": 9.95, "preco": 9.95,
-      "vp": 10.78, "rec": 0.083, "naoRec": 0.001, "pago": 0.084, "vacancia": 0, "liquidezMi": 2.5, "cri": "CRIs de alavancagem com LTV moderado.",
-      "ke": 0.13, "g": 0.04, "cerrado": "11111101111",
-      "tese": "Imóveis com contratos atípicos de longo prazo (logística, data center, educação), vacância zero e rendimento previsível.",
-      "catalisadores": ["Reajustes pela inflação", "Novas aquisições sale-leaseback"],
-      "riscos": ["Concentração em poucos inquilinos", "Custo da alavancagem"] }
-  ],
-  "outros": [
-    { "id": "TD-IPCA2032", "ticker": "Tesouro IPCA+ 2032", "classe": "tesouro", "qtd": 0.23, "investido": 713.05, "saldo": 726.98,
-      "info": "NTN-B Principal · IPCA + 7,60% a.a. travado · vencimento 15/08/2032", "veredito": "Manter até o vencimento (taxa real excepcional)." },
-    { "ticker": "SPHQ", "classe": "etfs", "moeda": "USD", "qtd": 0.67138758, "investido": 58.00, "saldo": 55.84,
-      "info": "Invesco S&P 500 Quality — ações americanas de alta qualidade", "veredito": "Aportar pela banda (classe abaixo da meta)." },
-    { "ticker": "VOO", "classe": "etfs", "moeda": "USD", "qtd": 0.03814158, "investido": 28.00, "saldo": 25.78,
-      "info": "Vanguard S&P 500 — núcleo passivo do exterior", "veredito": "Aportar pela banda (classe abaixo da meta)." },
-    { "ticker": "BTC", "classe": "cripto", "qtd": 0.0002158, "investido": 97.03, "saldo": 73.17,
-      "info": "Bitcoin — reserva de valor descorrelacionada", "veredito": "Completar até 3% via aporte." },
-    { "id": "CAIXA", "ticker": "Caixa BTG", "classe": "caixa", "qtd": 1, "investido": 267.28, "saldo": 267.28,
-      "info": "Conta Investimento — disponível para o próximo aporte", "veredito": "Alocar no próximo aporte conforme o motor." },
-    { "id": "TRANSITO", "ticker": "Proventos em trânsito", "classe": "caixa", "qtd": 1, "investido": 10.84, "saldo": 10.84,
-      "info": "Dez/2026 R$ 9,25 · Jan/2027 R$ 0,26 · Abr/2027 R$ 1,33", "veredito": "Reinvestir quando cair." }
-  ]
+    "data":  "2026-12-01",
+    "fonteFx":  "AwesomeAPI USD-BRL bid 01/12/2026 16:14",
+    "fx":  5.5803,
+    "aviso":  "Comite Mensal de 01/12/2026: LPA/ROE/DPA recalibrados com os resultados do 3T26 (fontes: noticias); VPA e varios DPA de 12m NAO confirmados nos RIs (mantidos do comite anterior). FIIs: informes de ago-out/2026 via noticias. Confirmar nos RIs/FundosNet antes de qualquer compra.",
+    "classes":  [
+                    {
+                        "id":  "acoes",
+                        "nome":  "Ações BR",
+                        "meta":  30,
+                        "min":  25,
+                        "max":  35
+                    },
+                    {
+                        "id":  "tesouro",
+                        "nome":  "Renda Fixa",
+                        "meta":  25,
+                        "min":  20,
+                        "max":  30
+                    },
+                    {
+                        "id":  "etfs",
+                        "nome":  "Internacional",
+                        "meta":  22,
+                        "min":  17,
+                        "max":  27
+                    },
+                    {
+                        "id":  "fiis",
+                        "nome":  "FIIs",
+                        "meta":  20,
+                        "min":  16,
+                        "max":  24
+                    },
+                    {
+                        "id":  "cripto",
+                        "nome":  "Bitcoin",
+                        "meta":  3,
+                        "min":  2,
+                        "max":  4
+                    },
+                    {
+                        "id":  "caixa",
+                        "nome":  "Caixa / Trânsito",
+                        "meta":  0,
+                        "min":  0,
+                        "max":  10
+                    }
+                ],
+    "settings":  {
+                     "capSetor":  15,
+                     "bazinPer":  6,
+                     "bazinCic":  8,
+                     "minNota":  7
+                 },
+    "politicaRF":  {
+                       "ipcaLongoAtual":  7.52,
+                       "fonteTaxa":  "IPCA+ 2045 (juros semestrais) a IPCA + 7,52% em 17/11/2026 (InvestNews/Tesouro Nacional); 05/11: 2045 a 7,59%. IPCA+ 2032 a 7,78% (17/11). O IPCA+ 2035 não é ofertado hoje. Taxa de 01/12 NÃO confirmada: conferir no Tesouro Direto antes de comprar.",
+                       "faixas":  [
+                                      {
+                                          "min":  8.0,
+                                          "acao":  "Prêmio excepcional: 100% do aporte de RF em IPCA+ longo (2045 preferencial); pode antecipar até o máximo da banda."
+                                      },
+                                      {
+                                          "min":  7.0,
+                                          "acao":  "Prêmio alto: 100% do aporte de RF em IPCA+ 2035/2045."
+                                      },
+                                      {
+                                          "min":  6.5,
+                                          "acao":  "Prêmio bom: travar taxa real longa em IPCA+ 2032/2035/2045, não pós-fixado."
+                                      },
+                                      {
+                                          "min":  5.5,
+                                          "acao":  "Neutro: dividir entre IPCA+ e Tesouro Selic conforme reserva tática."
+                                      },
+                                      {
+                                          "min":  -99,
+                                          "acao":  "Prêmio baixo: usar Tesouro Selic/CDI e aguardar abertura de taxa."
+                                      }
+                                  ]
+                   },
+    "contas":  {
+                   "brasil":  {
+                                  "total":  4257.62,
+                                  "caixa":  267.28,
+                                  "transito":  10.84
+                              },
+                   "offshore":  {
+                                    "totalUSD":  81.62,
+                                    "investidoUSD":  86.00
+                                }
+               },
+    "aReceber":  [
+                     {
+                         "mes":  "2026-12",
+                         "valor":  9.25
+                     },
+                     {
+                         "mes":  "2027-01",
+                         "valor":  0.26
+                     },
+                     {
+                         "mes":  "2027-04",
+                         "valor":  1.33
+                     }
+                 ],
+    "acoes":  [
+                  {
+                      "ticker":  "KLBN4",
+                      "nome":  "Klabin",
+                      "setor":  "Papel e Celulose",
+                      "perfil":  "ciclica",
+                      "qtd":  130,
+                      "pm":  3.52,
+                      "preco":  3.36,
+                      "lpa":  0.14,
+                      "vpa":  1.58,
+                      "dpa":  0.18,
+                      "gIni":  0.04,
+                      "g":  0.03,
+                      "ke":  0.15,
+                      "fisher":  "Médio",
+                      "roic":  10,
+                      "evebit":  9.5,
+                      "cerrado":  "100001111111101",
+                      "tese":  "Única integrada de papéis para embalagem + celulose do Brasil, com florestas próprias (custo-caixa baixo) e demanda ligada a consumo e agro.",
+                      "catalisadores":  [
+                                            "Fim do ciclo de capex do Puma II e desalavancagem",
+                                            "Alta da celulose fibra curta",
+                                            "Venda de ativos florestais"
+                                        ],
+                      "riscos":  [
+                                     "Alavancagem acima de 3x dív.líq./EBITDA",
+                                     "Preço de celulose e câmbio",
+                                     "KLBN4 isolada tem menos liquidez que a unit KLBN11"
+                                 ],
+                      "roe5a":  0.289,
+                      "status":  "Quarentena"
+                  },
+                  {
+                      "ticker":  "CMIG4",
+                      "nome":  "Cemig",
+                      "setor":  "Energia Elétrica",
+                      "perfil":  "perene",
+                      "qtd":  30,
+                      "pm":  9.99,
+                      "preco":  11.44,
+                      "lpa":  1.3,
+                      "vpa":  10.73,
+                      "dpa":  0.88,
+                      "gIni":  0.03,
+                      "g":  0.03,
+                      "ke":  0.15,
+                      "fisher":  "Médio",
+                      "roic":  14,
+                      "evebit":  5.5,
+                      "cerrado":  "111111111000110",
+                      "tese":  "Geração, transmissão e distribuição em MG com dívida baixa e política de dividendos mínima de 50% do lucro — vaca leiteira de dividendos.",
+                      "catalisadores":  [
+                                            "Venda de ativos não estratégicos",
+                                            "Discussão de privatização pelo governo de MG",
+                                            "Renovação de concessões de distribuição"
+                                        ],
+                      "riscos":  [
+                                     "Interferência política do controlador estadual",
+                                     "Vencimento de concessões de usinas",
+                                     "Dividendos extraordinários não recorrentes inflam o DY"
+                                 ],
+                      "roe5a":  0.209
+                  },
+                  {
+                      "ticker":  "BBAS3",
+                      "nome":  "Banco do Brasil",
+                      "setor":  "Bancos",
+                      "perfil":  "perene",
+                      "qtd":  20,
+                      "pm":  16.92,
+                      "preco":  17.04,
+                      "status":  "Quarentena",
+                      "lpa":  1.75,
+                      "vpa":  31.63,
+                      "dpa":  0.68,
+                      "gIni":  0.03,
+                      "g":  0.03,
+                      "ke":  0.15,
+                      "fisher":  "Médio",
+                      "roic":  null,
+                      "evebit":  null,
+                      "cerrado":  "111011111110111",
+                      "tese":  "Maior banco do agro e do funcionalismo, negociando a menos de 0,5x o patrimônio; lucro deprimido pela inadimplência do agro tende a normalizar.",
+                      "catalisadores":  [
+                                            "Queda da inadimplência do agro e normalização do ROE para 15%+",
+                                            "Retomada do payout de 40%",
+                                            "Corte da Selic"
+                                        ],
+                      "riscos":  [
+                                     "Uso político do banco (crédito subsidiado)",
+                                     "Inadimplência agro mais longa",
+                                     "Payout reduzido por capital (Basileia)"
+                                 ],
+                      "roe5a":  0.169
+                  },
+                  {
+                      "ticker":  "WEGE3",
+                      "nome":  "WEG",
+                      "setor":  "Bens de Capital",
+                      "perfil":  "perene",
+                      "qtd":  6,
+                      "pm":  46.13,
+                      "preco":  50.11,
+                      "lpa":  1.49,
+                      "vpa":  4.75,
+                      "dpa":  0.76,
+                      "gIni":  0.09,
+                      "g":  0.04,
+                      "ke":  0.13,
+                      "fisher":  "Forte",
+                      "roic":  33,
+                      "evebit":  22,
+                      "cerrado":  "111111011111111",
+                      "tese":  "Compounder global de motores, transformadores e energia renovável, ROE ~30%, caixa líquido e mais de metade da receita fora do Brasil.",
+                      "catalisadores":  [
+                                            "Eletrificação, data centers e transmissão (transformadores)",
+                                            "Aquisições no exterior",
+                                            "Real fraco melhora margens"
+                                        ],
+                      "riscos":  [
+                                     "Valuation muito exigente (P/L ~30x)",
+                                     "Tarifas comerciais nos EUA",
+                                     "Desaceleração de T\u0026D e GTD"
+                                 ],
+                      "roe5a":  0.302
+                  },
+                  {
+                      "ticker":  "ITSA4",
+                      "nome":  "Itaúsa",
+                      "setor":  "Bancos",
+                      "perfil":  "perene",
+                      "qtd":  6,
+                      "pm":  14.66,
+                      "preco":  14.28,
+                      "lpa":  1.65,
+                      "vpa":  8.74,
+                      "dpa":  0.96,
+                      "gIni":  0.06,
+                      "g":  0.04,
+                      "ke":  0.13,
+                      "fisher":  "Forte",
+                      "roic":  null,
+                      "evebit":  null,
+                      "cerrado":  "111111111111111",
+                      "tese":  "Holding do Itaú Unibanco (o banco mais rentável do país) com desconto de holding; recebe dividendos do Itaú e repassa ao acionista.",
+                      "catalisadores":  [
+                                            "ROE do Itaú acima de 22%",
+                                            "Redução do desconto de holding",
+                                            "Dividendos extraordinários do Itaú"
+                                        ],
+                      "riscos":  [
+                                     "Concentração em um único banco",
+                                     "Ciclo de crédito",
+                                     "Alocação de capital em não-financeiras (Alpargatas, Aegea)"
+                                 ],
+                      "roe5a":  0.174
+                  },
+                  {
+                      "ticker":  "ABEV3",
+                      "nome":  "Ambev",
+                      "setor":  "Bebidas",
+                      "perfil":  "perene",
+                      "qtd":  5,
+                      "pm":  15.59,
+                      "preco":  16.01,
+                      "lpa":  1,
+                      "vpa":  5.87,
+                      "dpa":  0.6,
+                      "gIni":  0.04,
+                      "g":  0.035,
+                      "ke":  0.13,
+                      "fisher":  "Forte",
+                      "roic":  22,
+                      "evebit":  10.5,
+                      "cerrado":  "111111011111111",
+                      "tese":  "Líder absoluta em cerveja no Brasil e América Latina, com caixa líquido, distribuição imbatível e geração de caixa estável.",
+                      "catalisadores":  [
+                                            "Premiumização e ganho de margem",
+                                            "Recompras e dividendos extraordinários",
+                                            "Câmbio e custo de alumínio favoráveis"
+                                        ],
+                      "riscos":  [
+                                     "Volume estagnado de cerveja",
+                                     "Reforma tributária (imposto seletivo)",
+                                     "Concorrência da Heineken no premium"
+                                 ],
+                      "roe5a":  0.17
+                  },
+                  {
+                      "ticker":  "BBDC3",
+                      "nome":  "Bradesco ON",
+                      "setor":  "Bancos",
+                      "perfil":  "perene",
+                      "qtd":  5,
+                      "pm":  16.71,
+                      "preco":  14.49,
+                      "lpa":  2.29,
+                      "vpa":  16.83,
+                      "dpa":  1.3,
+                      "gIni":  0.06,
+                      "g":  0.035,
+                      "ke":  0.14,
+                      "fisher":  "Médio",
+                      "roic":  null,
+                      "evebit":  null,
+                      "cerrado":  "011011111111111",
+                      "tese":  "Turnaround do 2º maior banco privado: ROE saindo de ~10% em direção a 15–16%, negociando abaixo de 1x VP.",
+                      "catalisadores":  [
+                                            "Execução do plano de reestruturação (custos, agências)",
+                                            "Seguradora forte (Bradesco Seguros)",
+                                            "Melhora da qualidade de crédito"
+                                        ],
+                      "riscos":  [
+                                     "Turnaround mais lento que o prometido",
+                                     "Concorrência de bancos digitais",
+                                     "Inadimplência de pessoa física"
+                                 ],
+                      "roe5a":  0.128
+                  },
+                  {
+                      "ticker":  "VALE3",
+                      "nome":  "Vale",
+                      "setor":  "Mineração",
+                      "perfil":  "ciclica",
+                      "qtd":  1,
+                      "pm":  61.80,
+                      "preco":  58.19,
+                      "lpa":  7,
+                      "vpa":  43.87,
+                      "dpa":  4.05,
+                      "gIni":  0.02,
+                      "g":  0.03,
+                      "ke":  0.15,
+                      "fisher":  "Médio",
+                      "roic":  18,
+                      "evebit":  5.0,
+                      "cerrado":  "111000111111100",
+                      "tese":  "Minério de ferro de alto teor com custo baixo, metais básicos (níquel, cobre) para a transição energética e forte retorno ao acionista.",
+                      "catalisadores":  [
+                                            "Expansão de cobre (Vale Base Metals)",
+                                            "Acordo definitivo de Mariana encerrando passivo",
+                                            "Recompras"
+                                        ],
+                      "riscos":  [
+                                     "Desaceleração da construção civil na China",
+                                     "Passivos ambientais (Mariana/Brumadinho)",
+                                     "Interferência governamental na sucessão"
+                                 ],
+                      "roe5a":  0.304
+                  },
+                  {
+                      "ticker":  "EGIE3",
+                      "nome":  "Engie Brasil",
+                      "setor":  "Energia Elétrica",
+                      "perfil":  "perene",
+                      "qtd":  2,
+                      "pm":  29.80,
+                      "preco":  26.75,
+                      "lpa":  1.85,
+                      "vpa":  15.05,
+                      "dpa":  1.12,
+                      "gIni":  0.04,
+                      "g":  0.035,
+                      "ke":  0.13,
+                      "fisher":  "Forte",
+                      "roic":  15,
+                      "evebit":  9.0,
+                      "cerrado":  "110111111111111",
+                      "tese":  "Maior geradora privada do país, com contratos de longo prazo indexados à inflação, payout de 55%+ e expansão em transmissão.",
+                      "catalisadores":  [
+                                            "Entrada em operação de linhas de transmissão",
+                                            "Recontratação de energia a preços melhores",
+                                            "Queda de juros reduz custo da dívida"
+                                        ],
+                      "riscos":  [
+                                     "Alavancagem crescente com os projetos",
+                                     "Preço de energia no mercado livre baixo (curtailment)",
+                                     "Risco hidrológico"
+                                 ],
+                      "roe5a":  0.284
+                  },
+                  {
+                      "ticker":  "FLRY3",
+                      "nome":  "Fleury",
+                      "setor":  "Saúde",
+                      "perfil":  "perene",
+                      "qtd":  2,
+                      "pm":  23.98,
+                      "preco":  23.96,
+                      "lpa":  1.43,
+                      "vpa":  10,
+                      "dpa":  0.7,
+                      "gIni":  0.07,
+                      "g":  0.04,
+                      "ke":  0.14,
+                      "fisher":  "Médio",
+                      "roic":  11,
+                      "evebit":  9.0,
+                      "cerrado":  "001111011111111",
+                      "tese":  "Marca premium de medicina diagnóstica com integração da Hermes Pardini e sinergias ainda sendo capturadas.",
+                      "catalisadores":  [
+                                            "Sinergias com Pardini",
+                                            "Envelhecimento da população",
+                                            "Desalavancagem e aumento de payout"
+                                        ],
+                      "riscos":  [
+                                     "Pressão de preço das operadoras de saúde (verticalização)",
+                                     "Concorrência da Dasa e de laboratórios de operadoras",
+                                     "ROE baixo (~10%)"
+                                 ],
+                      "roe5a":  0.123
+                  },
+                  {
+                      "ticker":  "PSSA3",
+                      "nome":  "Porto Seguro",
+                      "setor":  "Seguros",
+                      "perfil":  "perene",
+                      "qtd":  1,
+                      "pm":  48.29,
+                      "preco":  44.77,
+                      "lpa":  4.4,
+                      "vpa":  25.84,
+                      "dpa":  3,
+                      "gIni":  0.07,
+                      "g":  0.04,
+                      "ke":  0.13,
+                      "fisher":  "Forte",
+                      "roic":  null,
+                      "evebit":  null,
+                      "cerrado":  "101111111111111",
+                      "tese":  "Seguradora líder em auto e residencial com ecossistema (banco, saúde, consórcio) e ROE acima de 20%, beneficiada por juros altos.",
+                      "catalisadores":  [
+                                            "Crescimento de Porto Saúde e Porto Bank",
+                                            "Juros altos elevam o resultado financeiro",
+                                            "Disciplina de subscrição"
+                                        ],
+                      "riscos":  [
+                                     "Sinistralidade de auto (roubo, enchentes)",
+                                     "Inadimplência no cartão do Porto Bank",
+                                     "Corte de juros reduz resultado financeiro"
+                                 ],
+                      "roe5a":  0.173
+                  },
+                  {
+                      "ticker":  "PETR4",
+                      "nome":  "Petrobras PN",
+                      "setor":  "Petróleo e Gás",
+                      "perfil":  "ciclica",
+                      "qtd":  1,
+                      "pm":  52.70,
+                      "preco":  42.04,
+                      "lpa":  8,
+                      "vpa":  39.16,
+                      "dpa":  3.62,
+                      "gIni":  0,
+                      "g":  0.025,
+                      "ke":  0.15,
+                      "fisher":  "Médio",
+                      "roic":  20,
+                      "evebit":  3.8,
+                      "cerrado":  "111000111110100",
+                      "tese":  "Pré-sal de custo muito baixo e alta produtividade gera caixa enorme; paga dividendos altos mesmo com o petróleo em queda.",
+                      "catalisadores":  [
+                                            "Novos FPSOs elevando a produção",
+                                            "Margem Equatorial",
+                                            "Petróleo acima de US$ 70"
+                                        ],
+                      "riscos":  [
+                                     "Interferência política (preços, capex em refino, fertilizantes)",
+                                     "Queda do Brent",
+                                     "Corte de dividendos para financiar capex"
+                                 ],
+                      "roe5a":  0.297
+                  },
+                  {
+                      "ticker":  "BBSE3",
+                      "nome":  "BB Seguridade",
+                      "setor":  "Seguros",
+                      "perfil":  "perene",
+                      "qtd":  1,
+                      "pm":  41.20,
+                      "preco":  37.22,
+                      "lpa":  4.73,
+                      "vpa":  6.94,
+                      "dpa":  4.53,
+                      "gIni":  0.03,
+                      "g":  0.035,
+                      "ke":  0.14,
+                      "fisher":  "Forte",
+                      "roic":  null,
+                      "evebit":  null,
+                      "cerrado":  "111111111110111",
+                      "tese":  "Máquina de dividendos (payout ~90%, ROE ~80%) com a rede de agências do Banco do Brasil como canal exclusivo de distribuição.",
+                      "catalisadores":  [
+                                            "Juros altos elevam o resultado financeiro",
+                                            "Previdência (Brasilprev) e seguro rural",
+                                            "Payout extraordinário"
+                                        ],
+                      "riscos":  [
+                                     "Renovação/condições do contrato de distribuição com o BB",
+                                     "Controle estatal",
+                                     "Sinistralidade do seguro rural (clima)"
+                                 ],
+                      "roe5a":  0.782
+                  },
+                  {
+                      "ticker":  "SAPR4",
+                      "nome":  "Sanepar PN",
+                      "setor":  "Saneamento",
+                      "perfil":  "perene",
+                      "qtd":  5,
+                      "pm":  6.70,
+                      "preco":  6.86,
+                      "status":  "Quarentena",
+                      "lpa":  0.97,
+                      "vpa":  8.21,
+                      "dpa":  0.11,
+                      "gIni":  0.04,
+                      "g":  0.035,
+                      "ke":  0.15,
+                      "fisher":  "Médio",
+                      "roic":  11,
+                      "evebit":  5.5,
+                      "cerrado":  "011111011110011",
+                      "tese":  "Monopólio de saneamento no Paraná, negociando abaixo do VP, com reajustes tarifários e possível privatização no radar.",
+                      "catalisadores":  [
+                                            "Discussão de privatização/desestatização pelo governo do PR",
+                                            "Reajustes tarifários pela Agepar",
+                                            "Marco do saneamento"
+                                        ],
+                      "riscos":  [
+                                     "Interferência política em reajustes",
+                                     "Capex elevado para universalização até 2033",
+                                     "Baixa liquidez da PN"
+                                 ],
+                      "roe5a":  0.149
+                  },
+                  {
+                      "ticker":  "ALUP4",
+                      "nome":  "Alupar PN",
+                      "setor":  "Energia Elétrica",
+                      "perfil":  "perene",
+                      "qtd":  2,
+                      "pm":  10.77,
+                      "preco":  11.10,
+                      "lpa":  1.04,
+                      "vpa":  9.78,
+                      "dpa":  0.33,
+                      "gIni":  0.04,
+                      "g":  0.035,
+                      "ke":  0.14,
+                      "fisher":  "Médio",
+                      "roic":  10,
+                      "evebit":  9.0,
+                      "cerrado":  "110111010111011",
+                      "tese":  "Transmissora privada com receitas (RAP) indexadas à inflação e sem risco de demanda; fase de maturação dos projetos libera dividendos.",
+                      "catalisadores":  [
+                                            "Fim do ciclo de construção e aumento do payout",
+                                            "Novos leilões de transmissão",
+                                            "Queda de juros"
+                                        ],
+                      "riscos":  [
+                                     "Dívida alta e indexada ao IPCA/CDI",
+                                     "Baixa liquidez da PN (preferir unit ALUP11)",
+                                     "Atrasos de obras"
+                                 ],
+                      "roe5a":  0.155
+                  }
+              ],
+    "fiis":  [
+                 {
+                     "ticker":  "RBVA11",
+                     "nome":  "Rio Bravo Renda Varejo",
+                     "setor":  "Renda Urbana",
+                     "tipo":  "Tijolo",
+                     "qtd":  20,
+                     "pm":  8.59,
+                     "preco":  8.06,
+                     "vp":  10.62,
+                     "rec":  0.062,
+                     "naoRec":  0.028,
+                     "pago":  0.09,
+                     "vacancia":  9.7,
+                     "liquidezMi":  2.1,
+                     "cri":  "CRIs de alavancagem/aquisição = 11,4% do PL (out/26); passivo de CRIs a pagar chegou a ~17% do PL em jun/26. LTV, indexador e rating não confirmados. Cobertura de 69%: rendimento pago acima do recorrente.",
+                     "ke":  0.14,
+                     "g":  0.03,
+                     "cerrado":  "11111101010",
+                     "tese":  "Agências bancárias e varejo com contratos atípicos longos; desconto relevante sobre o VP.",
+                     "catalisadores":  [
+                                           "Venda de agências com ganho de capital",
+                                           "Reciclagem para varejo essencial"
+                                       ],
+                     "riscos":  [
+                                    "Fechamento de agências bancárias (Santander)",
+                                    "Parte do rendimento vem de vendas (não recorrente)",
+                                    "Alavancagem via CRI"
+                                ],
+                     "status":  "Quarentena"
+                 },
+                 {
+                     "ticker":  "KNRI11",
+                     "nome":  "Kinea Renda Imobiliária",
+                     "setor":  "Híbrido",
+                     "tipo":  "Tijolo",
+                     "qtd":  1,
+                     "pm":  156.06,
+                     "preco":  152.32,
+                     "vp":  163.18,
+                     "rec":  0.94,
+                     "naoRec":  0.16,
+                     "pago":  1.1,
+                     "vacancia":  1.9,
+                     "liquidezMi":  7.15,
+                     "cri":  "Sem exposição relevante a CRIs (não confirmado). Distribuição de out/26 sustentada por R$ 4,65 mi de reservas.",
+                     "ke":  0.13,
+                     "g":  0.035,
+                     "cerrado":  "11111110101",
+                     "tese":  "Fundo híbrido (lajes AAA + galpões) da Kinea, sem alavancagem, gestão conservadora e rendimento estável.",
+                     "catalisadores":  [
+                                           "Redução da vacância das lajes",
+                                           "Revisionais de aluguel em galpões"
+                                       ],
+                     "riscos":  [
+                                    "Ciclo de lajes corporativas em SP",
+                                    "Pouco crescimento do rendimento"
+                                ]
+                 },
+                 {
+                     "ticker":  "HGLG11",
+                     "nome":  "Pátria Log (CSHG Logística)",
+                     "setor":  "Logística",
+                     "tipo":  "Tijolo",
+                     "qtd":  1,
+                     "pm":  147.17,
+                     "preco":  145.50,
+                     "vp":  165.02,
+                     "rec":  0.96,
+                     "naoRec":  0.21,
+                     "pago":  1.17,
+                     "vacancia":  2.9,
+                     "liquidezMi":  14.8,
+                     "cri":  "CRIs emitidos de R$ 502,9 mi (CDI+1,8%, ~6,6% do PL), tratados como temporários; LTV e rating não confirmados. Reserva de apenas R$ 0,55/cota. Incorporação do LVBI11 prevista.",
+                     "ke":  0.13,
+                     "g":  0.035,
+                     "cerrado":  "11111110111",
+                     "tese":  "Maior e mais tradicional FII de galpões, portfólio AAA no eixo SP com histórico de reciclagem lucrativa de ativos.",
+                     "catalisadores":  [
+                                           "Demanda de e-commerce e varejo por galpões",
+                                           "Vendas com ganho de capital"
+                                       ],
+                     "riscos":  [
+                                    "Parte do rendimento depende de venda de imóveis (não recorrente)",
+                                    "Novo estoque de galpões em SP"
+                                ]
+                 },
+                 {
+                     "ticker":  "JSRE11",
+                     "nome":  "JS Real Estate Multigestão",
+                     "setor":  "Lajes Corporativas",
+                     "tipo":  "Tijolo",
+                     "qtd":  2,
+                     "pm":  62.52,
+                     "preco":  59.95,
+                     "vp":  101.74,
+                     "rec":  0.5,
+                     "naoRec":  0,
+                     "pago":  0.5,
+                     "vacancia":  2.9,
+                     "liquidezMi":  3.7,
+                     "cri":  "Carteira de CRI com 1 papel (Atacadão, ~2,6% do PL). 18,5% do PL em cotas subordinadas de FIIs (renda intra-estrutura). Sem dívida em CRI.",
+                     "ke":  0.14,
+                     "g":  0.03,
+                     "cerrado":  "11111110111",
+                     "tese":  "Lajes corporativas AAA em São Paulo (JK, Faria Lima) com grande desconto sobre o VP.",
+                     "catalisadores":  [
+                                           "Locação das áreas vagas",
+                                           "Venda de ativo acima do VP destravando valor"
+                                       ],
+                     "riscos":  [
+                                    "Vacância alta",
+                                    "Laudo de VP pode estar otimista"
+                                ]
+                 },
+                 {
+                     "ticker":  "HGRE11",
+                     "nome":  "Pátria Escritórios (CSHG Real Estate)",
+                     "setor":  "Lajes Corporativas",
+                     "tipo":  "Tijolo",
+                     "qtd":  1,
+                     "pm":  117.79,
+                     "preco":  114.21,
+                     "vp":  150.7,
+                     "rec":  0.85,
+                     "naoRec":  0,
+                     "pago":  0.85,
+                     "vacancia":  5.9,
+                     "liquidezMi":  1.9,
+                     "cri":  "Sem CRIs relevantes. Compra de 2 edifícios por R$ 205,4 mi em 27/11/26: forma de financiamento não confirmada. Reserva de R$ 3,03/cota.",
+                     "ke":  0.14,
+                     "g":  0.03,
+                     "cerrado":  "11111110111",
+                     "tese":  "Lajes corporativas diversificadas com desconto ao VP e gestão ativa de vendas.",
+                     "catalisadores":  [
+                                           "Venda de ativos com ganho",
+                                           "Redução de vacância"
+                                       ],
+                     "riscos":  [
+                                    "Vacância elevada",
+                                    "Rendimento depende de ganhos não recorrentes"
+                                ]
+                 },
+                 {
+                     "ticker":  "LVBI11",
+                     "nome":  "VBI Logístico",
+                     "setor":  "Logística",
+                     "tipo":  "Tijolo",
+                     "qtd":  1,
+                     "pm":  97.05,
+                     "preco":  102.43,
+                     "vp":  120.08,
+                     "rec":  0.78,
+                     "naoRec":  0.02,
+                     "pago":  0.8,
+                     "vacancia":  0,
+                     "liquidezMi":  6.4,
+                     "cri":  "Sem CRIs/dívida informados. Incorporação ao HGLG11 em andamento (relação de troca não confirmada).",
+                     "ke":  0.13,
+                     "g":  0.035,
+                     "cerrado":  "11111110111",
+                     "tese":  "Galpões logísticos modernos (classe A) próximos a SP, com inquilinos de primeira linha.",
+                     "catalisadores":  [
+                                           "Reajustes por inflação",
+                                           "Novas aquisições"
+                                       ],
+                     "riscos":  [
+                                    "Concentração regional em SP",
+                                    "Novo estoque de galpões"
+                                ]
+                 },
+                 {
+                     "ticker":  "BTLG11",
+                     "nome":  "BTG Pactual Logística",
+                     "setor":  "Logística",
+                     "tipo":  "Tijolo",
+                     "qtd":  1,
+                     "pm":  99.38,
+                     "preco":  99.38,
+                     "vp":  106.14,
+                     "rec":  0.78,
+                     "naoRec":  0.03,
+                     "pago":  0.81,
+                     "vacancia":  1.2,
+                     "liquidezMi":  22.1,
+                     "cri":  "Nenhum CRI/alavancagem localizado no relatório (premissa antiga não confirmada). Oferta de R$ 1,81 bi aguardando compra de 3 galpões (~R$ 918,5 mi); vacância física não confirmada (1,2% = dado anterior).",
+                     "ke":  0.13,
+                     "g":  0.035,
+                     "cerrado":  "11111110111",
+                     "tese":  "Portfólio logístico grande e diversificado, muitos contratos atípicos, gestão ativa de reciclagem.",
+                     "catalisadores":  [
+                                           "Desenvolvimentos built-to-suit",
+                                           "Vendas com ganho de capital"
+                                       ],
+                     "riscos":  [
+                                    "Rendimento apoiado em ganhos de venda",
+                                    "P/VP perto de 1"
+                                ]
+                 },
+                 {
+                     "ticker":  "PMLL11",
+                     "nome":  "Pátria Malls",
+                     "setor":  "Shoppings",
+                     "tipo":  "Tijolo",
+                     "qtd":  1,
+                     "pm":  105.00,
+                     "preco":  98.26,
+                     "vp":  118.73,
+                     "rec":  1,
+                     "naoRec":  0,
+                     "pago":  1,
+                     "vacancia":  3.8,
+                     "liquidezMi":  5.1,
+                     "cri":  "Sem CRIs/alavancagem localizados. Base de cotas alterada por emissão e incorporação do RBR Malls; troca de administrador.",
+                     "ke":  0.14,
+                     "g":  0.035,
+                     "cerrado":  "11111110111",
+                     "tese":  "Participações em shoppings dominantes em suas regiões, com vendas crescendo acima da inflação.",
+                     "catalisadores":  [
+                                           "Crescimento de vendas/m² e aluguel percentual",
+                                           "Aquisições"
+                                       ],
+                     "riscos":  [
+                                    "Consumo sensível a juros altos",
+                                    "Concorrência do e-commerce"
+                                ]
+                 },
+                 {
+                     "ticker":  "HSLG11",
+                     "nome":  "HSI Logística",
+                     "setor":  "Logística",
+                     "tipo":  "Tijolo",
+                     "qtd":  1,
+                     "pm":  83.02,
+                     "preco":  76.21,
+                     "vp":  110.16,
+                     "rec":  0.62,
+                     "naoRec":  0.03,
+                     "pago":  0.65,
+                     "vacancia":  0,
+                     "liquidezMi":  1.7,
+                     "cri":  "Alavancagem líquida ~20%; CRI de R$ 75 mi (CDI+1,85/1,90%). Casas Bahia (27% da receita) em recuperação judicial com atraso de aluguel; rendimento cortado de 0,75 para 0,65.",
+                     "ke":  0.14,
+                     "g":  0.02,
+                     "cerrado":  "11111100010",
+                     "tese":  "Galpões com desconto grande ao VP; potencial de reprecificação se a vacância cair.",
+                     "catalisadores":  [
+                                           "Locação de áreas vagas",
+                                           "Redução de obrigações de aquisição"
+                                       ],
+                     "riscos":  [
+                                    "Alavancagem",
+                                    "Ativos fora do raio premium de SP",
+                                    "Liquidez baixa"
+                                ],
+                     "status":  "Quarentena"
+                 },
+                 {
+                     "ticker":  "HGBS11",
+                     "nome":  "Hedge Brasil Shopping",
+                     "setor":  "Shoppings",
+                     "tipo":  "Tijolo",
+                     "qtd":  4,
+                     "pm":  18.19,
+                     "preco":  17.74,
+                     "vp":  20.71,
+                     "rec":  0.15,
+                     "naoRec":  0.02,
+                     "pago":  0.17,
+                     "vacancia":  4.7,
+                     "liquidezMi":  6.4,
+                     "cri":  "CRI de ~R$ 216 mi para o Shopping Jaraguá Araraquara (~6,7% do PL); LTV não confirmado. Rec/naoRec NÃO CONFIRMADOS (valores antigos mantidos).",
+                     "ke":  0.14,
+                     "g":  0.03,
+                     "cerrado":  "11111110111",
+                     "tese":  "Portfólio de shoppings maduros em SP e outras capitais, com desconto ao VP.",
+                     "catalisadores":  [
+                                           "Crescimento de NOI",
+                                           "Venda de participações com ganho"
+                                       ],
+                     "riscos":  [
+                                    "Consumo e juros",
+                                    "Shoppings mais antigos"
+                                ]
+                 },
+                 {
+                     "ticker":  "ALZR11",
+                     "nome":  "Alianza Trust Renda Imobiliária",
+                     "setor":  "Renda Urbana",
+                     "tipo":  "Tijolo",
+                     "qtd":  4,
+                     "pm":  9.95,
+                     "preco":  9.95,
+                     "vp":  10.75,
+                     "rec":  0.0829,
+                     "naoRec":  0.0028,
+                     "pago":  0.085,
+                     "vacancia":  0,
+                     "liquidezMi":  3.5,
+                     "cri":  "Alavancagem (passivo/ativo) de 18% em set/26; carteira, LTV e devedores de CRIs não confirmados.",
+                     "ke":  0.13,
+                     "g":  0.035,
+                     "cerrado":  "11111101111",
+                     "tese":  "Imóveis com contratos atípicos de longo prazo (logística, data center, educação), vacância zero e rendimento previsível.",
+                     "catalisadores":  [
+                                           "Reajustes pela inflação",
+                                           "Novas aquisições sale-leaseback"
+                                       ],
+                     "riscos":  [
+                                    "Concentração em poucos inquilinos",
+                                    "Custo da alavancagem"
+                                ]
+                 }
+             ],
+    "outros":  [
+                   {
+                       "id":  "TD-IPCA2032",
+                       "ticker":  "Tesouro IPCA+ 2032",
+                       "classe":  "tesouro",
+                       "qtd":  0.23,
+                       "investido":  713.05,
+                       "saldo":  726.98,
+                       "info":  "NTN-B Principal · IPCA + 7,60% a.a. travado · vencimento 15/08/2032",
+                       "veredito":  "Manter até o vencimento (taxa real excepcional)."
+                   },
+                   {
+                       "ticker":  "SPHQ",
+                       "classe":  "etfs",
+                       "moeda":  "USD",
+                       "qtd":  0.67138758,
+                       "investido":  58.00,
+                       "saldo":  55.84,
+                       "info":  "Invesco S\u0026P 500 Quality — ações americanas de alta qualidade",
+                       "veredito":  "Aportar pela banda (classe abaixo da meta)."
+                   },
+                   {
+                       "ticker":  "VOO",
+                       "classe":  "etfs",
+                       "moeda":  "USD",
+                       "qtd":  0.03814158,
+                       "investido":  28.00,
+                       "saldo":  25.78,
+                       "info":  "Vanguard S\u0026P 500 — núcleo passivo do exterior",
+                       "veredito":  "Aportar pela banda (classe abaixo da meta)."
+                   },
+                   {
+                       "ticker":  "BTC",
+                       "classe":  "cripto",
+                       "qtd":  0.0002158,
+                       "investido":  97.03,
+                       "saldo":  73.17,
+                       "info":  "Bitcoin — reserva de valor descorrelacionada",
+                       "veredito":  "Completar até 3% via aporte."
+                   },
+                   {
+                       "id":  "CAIXA",
+                       "ticker":  "Caixa BTG",
+                       "classe":  "caixa",
+                       "qtd":  1,
+                       "investido":  267.28,
+                       "saldo":  267.28,
+                       "info":  "Conta Investimento — disponível para o próximo aporte",
+                       "veredito":  "Alocar no próximo aporte conforme o motor."
+                   },
+                   {
+                       "id":  "TRANSITO",
+                       "ticker":  "Proventos em trânsito",
+                       "classe":  "caixa",
+                       "qtd":  1,
+                       "investido":  10.84,
+                       "saldo":  10.84,
+                       "info":  "Dez/2026 R$ 9,25 · Jan/2027 R$ 0,26 · Abr/2027 R$ 1,33",
+                       "veredito":  "Reinvestir quando cair."
+                   }
+               ]
 }

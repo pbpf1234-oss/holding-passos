@@ -1,21 +1,21 @@
-# Relatório de Aporte — Comitê Mensal (01/12/2026)
+# Relatório de Aporte — Comitê Mensal (01/12/2026) — protocolo multi-agentes
 
-> Comitê Mensal completo, executado sob demanda em 01/12/2026 (não no dia 25). Os resultados do 3T26 e os informes
-> de FIIs (ago–out/2026) foram pesquisados na web, em **notícias e agregadores**, e não nos RIs/FundosNet.
-> ⚠ **Não confirmado nos documentos oficiais:** VPA das ações, DPA de 12 meses de várias ações (mantidos do comitê anterior)
-> e VP dos FIIs HGLG11 e HSLG11. Confirmar antes de executar qualquer compra de ações/FIIs.
+> **Como este comitê foi feito:** pesquisa e dados por especialistas isolados (Ações BR e FIIs BR pela ferramenta `Agent`; Exterior/RF idem), **auditoria quantitativa pelo card 02. MOTOR QUANTITATIVO**
+> e **contestação pelo card 05. ADVOGADO DO DIABO** (Maestri, `orquestrador_maestri.ps1`). Pareceres em `pareceres/`. O CIO só consolidou. As tabelas de valuation abaixo foram
+> **geradas por `validar_dados.ps1 -Tabelas`** (não digitadas) e o validador fechou em **ZERO DIVERGÊNCIAS** (1.461 verificações em 15 ações + 11 FIIs).
+> ⚠ **Fontes 100% secundárias** (Fundamentus, dadosdemercado, fiis.com.br, Funds Explorer, notícias do 3T26). VPA/PL dos controladores, lucro recorrente 12m, DPA ordinário e vários VPs de FIIs
+> **NÃO foram confirmados em RI/FundosNet**. Confirmar antes de qualquer compra de ações/FIIs.
 
 ## 1. Resumo executivo
 - Patrimônio consolidado: **R$ 4.713,68** (Brasil R$ 4.258,22 + offshore US$ 81,62 × 5,5803 = R$ 455,46). Sem mudança de posições.
-- **Mudança mais importante: BBAS3 saiu da lista de compra.** O 3T26 veio com lucro ajustado de R$ 1,3 bi (−66,5%), ROE de 2,8%,
-  guidance de 2026 cortado de R$ 18–22 bi para **R$ 9–11 bi**, payout reduzido de 30% para 25% e nenhum dividendo intermediário em 2027.
-  Foi para **Quarentena** (sem aporte até revisão). O DCF caiu de R$ 22,20 para R$ 6,83 porque o motor usa o ROE atual (5,5%) — se o ROE voltar a 12%, o valor volta perto do antigo.
-- **SAPR4 também em Quarentena:** o conselho decidiu não distribuir JCP do 1º semestre de 2026 e o lucro de 9M26 caiu 91% por efeitos
-  extraordinários (disputa tributária e passivo regulatório). O 3T26 sozinho foi bom (R$ 302,6 mi; pró-forma R$ 398 mi).
-- Único ativo que passa em todos os filtros de compra: **BBDC3** (nota 8,2, preço R$ 14,49 ≤ máx. R$ 15,80 e ≤ Bazin R$ 15,83) — mas
-  a classe Ações está **acima da banda**, então não recebe aporte.
-- Renda Fixa: IPCA+ longo paga **IPCA + 7,54%** (2045) — faixa de **prêmio alto** (≥ 7,0%): 100% do aporte de RF em IPCA+ 2035/2045.
-- Regra de ouro mantida: **nada de vender para rebalancear**; o aporte vai para RF, Internacional e Bitcoin.
+- **Nenhuma ação e nenhum FII tem COMPRAR válido neste comitê.** Os dois COMPRAR que apareceram nos pareceres (PSSA3 e PETR4) foram **vetados pelo Advogado do Diabo** e o que o relatório de hoje cedo trazia para BBDC3 saiu.
+  PSSA3 só era COMPRAR com um LPA de 5,51 não recorrente (com 4,40 o DCF é R$ 41,21 e o preço R$ 44,77); PETR4 tem nota 6,5 < 7 (regra rígida da política).
+- Ações (42,4%) e FIIs (25,0%) estão **acima da banda**: aporte zero nessas classes, de qualquer forma. Nada é vendido.
+- **Quarentenas:** BBAS3 (ROE 2,8%, guidance cortado a R$ 9–11 bi, payout 25%), SAPR4 (sem JCP em 2026, prejuízo extraordinário no 2T26), KLBN4 (payout > 100% do LPA, dívida líquida 3,3x o EBITDA),
+  RBVA11 (cobertura 69%, vacância 9,7%, CRIs de 11,4% do PL) e HSLG11 (Casas Bahia, 27% da receita, em recuperação judicial; rendimento já cortado).
+- **Correção importante nos dados:** os valores do app para KLBN4 estavam errados por misturar dados de **unit** e de ação (VPA correto da KLBN4 = R$ 1,58; P/VP 2,13; Graham R$ 2,23).
+  Agora há um único cálculo (`valuation.ps1`) e o app só lê o resultado; o validador reprova qualquer divergência.
+- Renda Fixa: IPCA+ longo a **7,52%** (2045, cotação de 17/11 — a de 01/12 **não foi localizada**) = faixa de prêmio alto: 100% do aporte de RF em IPCA+ longo.
 
 ## 2. Bandas
 | Classe | Valor | Atual | Meta | Banda | Situação |
@@ -27,143 +27,125 @@
 | Bitcoin | R$ 73,17 | 1,6% | 3% | 2–4% | 🟡 abaixo — prioridade |
 | Caixa + trânsito | R$ 278,12 | 5,9% | — | — | munição |
 
-Setores: Bancos 10,6% · Papel e Celulose 9,3% · Logística 9,0% · Energia Elétrica 8,9% · Bens de Capital 6,4%. Nenhum acima do teto de 15%
-(Bancos é o mais próximo, abaixo do alerta amarelo de 12,75%).
+Setores: Bancos 10,6% · Papel e Celulose 9,3% · Logística 9,0% · Energia Elétrica 8,9% · Bens de Capital 6,4%. Nenhum acima do teto de 15%. **Atenção (Advogado):** somando Bancos + Seguros
+(BBSE3 e PSSA3 dependem de bancos) o total é 12,3%, perto do alerta amarelo de 12,75%; a política não diz se seguradora ligada a banco conta como Bancos (ver pendências).
 
 ## 3. Renda Fixa — decisão anticíclica
-| Título | Taxa real | Data da cotação |
-|---|---|---|
-| IPCA+ 2032 | 7,87% | 28/10/2026 |
-| IPCA+ 2037 (juros semestrais) | 7,82% | 04/11/2026 |
-| IPCA+ 2040 | 7,61% | 04/11/2026 |
-| **IPCA+ 2045 (juros semestrais)** | **7,54%** | 04/11/2026 |
-| IPCA+ 2050 | 7,40% | 04/11/2026 |
-| IPCA+ 2035 | não localizada | — |
+- Taxas encontradas: IPCA+ 2045 (juros semestrais) **7,52%** em 17/11/2026 (7,59% em 05/11); IPCA+ 2032 **7,78%** em 17/11. **O IPCA+ 2035 não é ofertado hoje.** Taxa de 01/12: **NÃO confirmada** — conferir no Tesouro Direto antes de comprar.
+- Faixa ≥ 7,0% e < 8,0%: prêmio alto → **100% do aporte de RF em IPCA+ longo (2035/2045), nada em Selic**. Não se antecipa aporte além do necessário (isso só vale a partir de 8,0%).
+- **Decisão do CIO (registrada por exigência do Advogado):** a regra "preferir a maior taxa" apontaria o 2032 (7,78%), mas a tabela de faixas manda 2035/2045 e a carteira **já tem o 2032 travado a 7,60%**;
+  decide-se pelo **IPCA+ 2045** para estender o prazo. Formato: preferir a versão **sem cupom (principal)** se estiver ofertada a taxa semelhante — o cupom semestral gera IR e risco de reinvestimento; senão, a com juros semestrais.
+- Marcação a mercado negativa do IPCA+ 2032 atual **não** é motivo de venda.
 
-- Gravado em `politicaRF.ipcaLongoAtual`: **7,54%** (vértice mais recente entre 2032/2035/2045 da política). Faixa **≥ 7,0%**: **100% em IPCA+ 2035/2045, nada em Selic**.
-- ⚠ **As taxas de 01/12 não foram localizadas.** Antes de comprar, conferir no Tesouro Direto. Se o IPCA+ 2035 estiver acima do 2045, comprar o 2035 (a regra prefere a maior taxa; empate → o mais longo). Abaixo de IPCA + 5,5% usaria Selic; hoje estamos longe disso.
-- A posição atual (IPCA+ 2032 a 7,60% travado) continua para manter até o vencimento. Marcação a mercado negativa não é motivo de venda.
-
-## 4. Plano de aporte (R$ 1.000,00 novos + R$ 267,28 de caixa = R$ 1.267,28)
-Como as posições não mudaram desde o comitê anterior, a distribuição proporcional ao que falta para a meta é a mesma:
+## 4. Plano de aporte (R$ 1.000,00 novos + R$ 267,28 de caixa = R$ 1.267,28) — *ordens sugeridas; nada foi comprado*
+Distribuição proporcional ao que falta para cada classe abaixo do mínimo chegar à meta (patrimônio pós-aporte R$ 5.713,68):
 
 | Classe | Falta para a meta | Aporte | Ordem sugerida |
 |---|---|---|---|
-| Renda Fixa | R$ 701,44 | **R$ 555,20** | Tesouro IPCA+ 2045 (ou 2035, o de maior taxa, confirmando a taxa do dia) |
-| Internacional | R$ 801,55 | **R$ 634,40** (≈ US$ 113,70) | VOO ≈ US$ 71,90 + SPHQ ≈ US$ 41,80 |
-| Bitcoin | R$ 98,24 | **R$ 77,70** | BTC |
+| Renda Fixa | R$ 701,44 | **R$ 555,14** | Tesouro IPCA+ 2045 (confirmar a taxa do dia e o formato) |
+| Internacional | R$ 801,55 | **R$ 634,38** (≈ US$ 113,68) | VOO ≈ US$ 71,90 + SPHQ ≈ US$ 41,80 (equaliza os dois ETFs). Alternativa por custo: VOO 60% / SPHQ 40% (SPHQ cobra 0,15% contra 0,03% do VOO) |
+| Bitcoin | R$ 98,24 | **R$ 77,76** | BTC |
 | Ações / FIIs | — | R$ 0,00 | acima da banda |
 
-Depois do aporte (aprox.): Ações 35,0% · RF 22,4% · Internacional 19,1% · FIIs 20,7% · BTC 2,6% · Caixa 0,2%.
-Os R$ 10,84 em trânsito entram no próximo aporte. **Estas são ordens sugeridas — nada foi comprado.**
+Depois do aporte (aprox.): Ações 35,0% (exatamente no teto, só pela diluição) · RF 22,4% · Internacional 19,1% · FIIs 20,7% · BTC 2,6% · Caixa 0,2%.
+Os R$ 10,84 em trânsito entram no próximo aporte. **Custos a considerar:** câmbio (o 5,5803 pode estar defasado: o parecer 04 viu R$ 5,65 a 5,87 em 13–18/11), IOF e spread da remessa; e a reserva tática de ~5% da política,
+que fica em 0,2% depois deste aporte.
 
 ## 5. Valuation completo (DCF conservador, Bazin, Graham, Cerrado)
-Ações: DCF FCFE 10 anos + perpetuidade, FCFE = LPA × (1 − g/ROE), Ke 13–15%, g ≤ 4%, margem de segurança de 20% (máx. compra = DCF × 0,80).
-Teto = menor entre Bazin e DCF × 0,80. FIIs: Gordon sobre o rendimento recorrente (Ke 13–14%, g 3,5–4%), máx. compra = valor justo × 0,80.
+Ações: DCF FCFE 10 anos + perpetuidade, FCFE = LPA × (1 − g/ROE), **ROE 12m = LPA ÷ VPA** (o ROE médio de 5 anos é campo separado, `roe5a`, e só alimenta o critério 1 do Cerrado), Ke 13–15%, g ≤ 4%,
+preço máximo = DCF × 0,80, teto = menor entre Bazin e DCF × 0,80, Bazin = DPA ÷ 6% (perene) ou 8% (cíclica), Graham = √(22,5 × LPA × VPA). LPA, VPA e DPA **por ação do ticker da custódia** (nunca por unit).
+FIIs: Gordon sobre o recorrente (Ke 13–14%, g 2–3,5%), preço máximo = valor justo × 0,80.
 
-### Ações
-| Ativo | Preço | Valor justo (DCF) | Máx. compra | Bazin | Graham | Status | Margem | Nota | Veredito |
+### Acoes
+| Ativo | Preco | Valor justo (DCF) | Max. compra | Bazin | Graham | Status | Margem | Nota | Veredito |
 |---|---|---|---|---|---|---|---|---|---|
-| KLBN4 | 3,36 | 0,76 | 0,61 | 2,12 | 2,53 | Saudável | −343,9% | 6,5 | MANTER — OBSERVAÇÃO |
-| CMIG4 | 11,44 | 8,77 | 7,02 | 17,50 | 16,40 | Saudável | −30,4% | 7,1 | MANTER |
-| BBAS3 | 17,04 | 6,83 | 5,46 | 8,33 | 36,05 | **Quarentena** | −149,6% | 8,2 | MANTER |
-| WEGE3 | 50,11 | 19,00 | 14,67 | 14,67 | 14,11 | Saudável | −163,8% | 8,2 | MANTER |
-| ITSA4 | 14,28 | 15,08 | 12,07 | 15,00 | 16,60 | Saudável | 5,3% | 9,4 | MANTER |
-| ABEV3 | 16,01 | 8,15 | 6,52 | 14,17 | 11,42 | Saudável | −96,4% | 8,2 | MANTER |
-| BBDC3 | 14,49 | 19,75 | 15,80 | 15,83 | 30,47 | Saudável | 26,6% | 8,2 | **COMPRAR*** |
-| VALE3 | 58,19 | 43,77 | 35,02 | 43,75 | 82,91 | Saudável | −32,9% | 7,1 | MANTER |
-| EGIE3 | 26,75 | 23,62 | 18,89 | 24,17 | 22,27 | Saudável | −13,3% | 8,2 | MANTER |
-| FLRY3 | 23,96 | 21,34 | 13,33 | 13,33 | 27,56 | Saudável | −12,3% | 7,6 | MANTER |
-| PSSA3 | 44,77 | 42,20 | 33,76 | 40,00 | 46,67 | Saudável | −6,1% | 8,8 | MANTER |
-| PETR4 | 42,04 | 54,90 | 43,92 | 56,25 | 77,07 | Saudável | 23,4% | 5,9 | MANTER — OBSERVAÇÃO |
-| BBSE3 | 37,22 | 40,56 | 32,45 | 56,67 | 21,80 | Saudável | 8,2% | 8,2 | MANTER |
-| SAPR4 | 6,86 | 6,66 | 5,00 | 5,00 | 14,58 | **Quarentena** | −3,1% | 7,1 | MANTER |
-| ALUP4 | 11,10 | 6,32 | 5,05 | 5,33 | 13,87 | Saudável | −75,8% | 6,5 | MANTER — OBSERVAÇÃO |
-
-\* BBDC3 passa nos filtros, mas **não recebe aporte** enquanto Ações estiver acima de 35%.
+| KLBN4 | 3,36 | 0,76 | 0,61 | 2,25 | 2,23 | Quarentena | -341,8% | 5,9 | MANTER — OBSERVAÇÃO |
+| CMIG4 | 11,44 | 8,40 | 6,72 | 14,67 | 17,72 | Saudável | -36,3% | 7,1 | MANTER |
+| BBAS3 | 17,04 | 6,88 | 5,50 | 11,33 | 35,29 | Quarentena | -147,8% | 8,2 | MANTER |
+| WEGE3 | 50,11 | 18,11 | 14,49 | 12,67 | 12,62 | Saudável | -176,7% | 8,2 | MANTER |
+| ITSA4 | 14,28 | 15,75 | 12,60 | 16,00 | 18,01 | Saudável | 9,3% | 9,4 | MANTER |
+| ABEV3 | 16,01 | 8,74 | 6,99 | 10,00 | 11,49 | Saudável | -83,2% | 8,2 | MANTER |
+| BBDC3 | 14,49 | 16,85 | 13,48 | 21,67 | 29,45 | Saudável | 14,0% | 8,2 | MANTER |
+| VALE3 | 58,19 | 48,37 | 38,70 | 50,63 | 83,12 | Saudável | -20,3% | 6,5 | MANTER — OBSERVAÇÃO |
+| EGIE3 | 26,75 | 14,42 | 11,54 | 18,67 | 25,03 | Saudável | -85,5% | 8,8 | MANTER |
+| FLRY3 | 23,96 | 10,87 | 8,70 | 11,67 | 17,94 | Saudável | -120,3% | 7,1 | MANTER |
+| PSSA3 | 44,77 | 41,21 | 32,97 | 50,00 | 50,58 | Saudável | -8,6% | 8,8 | MANTER |
+| PETR4 | 42,04 | 54,96 | 43,97 | 45,25 | 83,96 | Saudável | 23,5% | 6,5 | MANTER — OBSERVAÇÃO |
+| BBSE3 | 37,22 | 43,28 | 34,62 | 75,50 | 27,18 | Saudável | 14,0% | 8,2 | MANTER |
+| SAPR4 | 6,86 | 6,11 | 4,89 | 1,83 | 13,39 | Quarentena | -12,4% | 7,1 | MANTER |
+| ALUP4 | 11,10 | 6,82 | 5,46 | 5,50 | 15,13 | Saudável | -62,8% | 7,1 | MANTER |
 
 ### FIIs
-| Ativo | Preço | Valor justo | Máx. compra | DY recorrente | P/VP | Cobertura | Margem | Nota | Veredito |
+| Ativo | Preco | Valor justo | Max. compra | DY recorrente | P/VP | Cobertura | Margem | Nota | Veredito |
 |---|---|---|---|---|---|---|---|---|---|
-| RBVA11 | 8,06 | 7,74 | 6,19 | 9,2% | 0,78 | 69% | −4,2% | 9/13 | MANTER |
-| KNRI11 | 152,32 | 122,89 | 98,31 | 7,4% | 0,93 | 85% | −23,9% | 12/13 | MANTER |
-| HGLG11 | 145,50 | 131,73 | 105,39 | 7,8% | 0,93 | 81% | −10,5% | 11/13 | MANTER |
-| JSRE11 | 59,95 | 59,14 | 47,31 | 10,0% | 0,58 | 100% | −1,4% | 12/13 | MANTER |
-| HGRE11 | 114,21 | 94,63 | 75,70 | 8,4% | 0,77 | 94% | −20,7% | 11/13 | MANTER |
-| LVBI11 | 102,43 | 110,93 | 88,75 | 9,4% | 0,85 | 100% | 7,7% | 12/13 | MANTER |
-| BTLG11 | 99,38 | 108,16 | 86,53 | 9,4% | 0,97 | 96% | 8,1% | 12/13 | MANTER |
+| RBVA11 | 8,06 | 6,97 | 5,58 | 9,2% | 0,76 | 69% | -15,7% | 9/13 | MANTER |
+| KNRI11 | 152,32 | 122,89 | 98,31 | 7,4% | 0,93 | 85% | -23,9% | 10/13 | MANTER |
+| HGLG11 | 145,50 | 125,51 | 100,41 | 7,9% | 0,88 | 82% | -15,9% | 11/13 | MANTER |
+| JSRE11 | 59,95 | 56,18 | 44,94 | 10,0% | 0,59 | 100% | -6,7% | 12/13 | MANTER |
+| HGRE11 | 114,21 | 95,51 | 76,41 | 8,9% | 0,76 | 100% | -19,6% | 12/13 | MANTER |
+| LVBI11 | 102,43 | 101,97 | 81,58 | 9,1% | 0,85 | 98% | -0,4% | 11/13 | MANTER |
+| BTLG11 | 99,38 | 101,97 | 81,58 | 9,4% | 0,94 | 96% | 2,5% | 11/13 | MANTER |
 | PMLL11 | 98,26 | 118,29 | 94,63 | 12,2% | 0,83 | 100% | 16,9% | 12/13 | MANTER |
-| HSLG11 | 76,21 | 88,61 | 70,89 | 11,2% | 0,79 | 95% | 14,0% | 8/13 | MANTER — OBSERVAÇÃO |
-| HGBS11 | 17,74 | 17,74 | 14,19 | 10,1% | 0,85 | 88% | 0,0% | 11/13 | MANTER |
-| ALZR11 | 9,95 | 11,51 | 9,21 | 10,0% | 0,92 | 99% | 13,5% | 11/13 | MANTER |
+| HSLG11 | 76,21 | 63,24 | 50,59 | 9,8% | 0,69 | 95% | -20,5% | 8/13 | MANTER — OBSERVAÇÃO |
+| HGBS11 | 17,74 | 16,85 | 13,48 | 10,1% | 0,86 | 88% | -5,3% | 11/13 | MANTER |
+| ALZR11 | 9,95 | 10,84 | 8,67 | 10,0% | 0,93 | 98% | 8,2% | 11/13 | MANTER |
 
-Nenhum FII tem preço ≤ máx. de compra, então nenhum é "COMPRAR" (todos também estão bloqueados pela classe acima da banda).
+Margem negativa = preço acima do valor justo conservador (não é ordem de venda: é sinal para não comprar). Nenhum ativo tem preço ≤ preço máximo de compra com nota ≥ 7 e status Saudável; por isso **não há COMPRAR**.
+Fragilidade registrada pelo card 02: BBDC3, PSSA3 e BBSE3 só passariam com Ke 13%; PMLL11 só com Ke 13% e g 4% (fora da política).
 
 ## 6. O que mudou nos fundamentos (3T26 e informes recentes)
-**Ações — fonte: notícias dos resultados do 3T26; números por ação são estimativas do CIO a partir do lucro e da quantidade de ações.**
-
-| Ativo | O que os resultados mostraram | Ajuste nas premissas |
+| Ativo | Dado novo | Efeito |
 |---|---|---|
-| BBAS3 | Lucro ajustado R$ 1,3 bi (−66,5%), ROE 2,8%, guidance 2026 R$ 9–11 bi, payout 25%, sem dividendos intercalares em 2027 | LPA 3,60→1,75; VPA 35→33; DPA 1,05→0,50; ROE 12%→5,5%; **Quarentena** |
-| KLBN4 | Lucro 3T R$ 393 mi (−18%), 9M R$ 283 mi (−81%), dívida líq./EBITDA 3,3x, caixa livre 3T R$ 73 mi | LPA 0,32→0,15 (normalizado); ROE 17%→8%; g 3,5%→3% |
-| CMIG4 | Lucro reportado R$ 1,72 bi, mas **ajustado R$ 922,8 mi** (reversões de provisões de R$ 1,07 bi) | LPA 1,55→1,30 (base ajustada); ROE 17%→14% |
-| WEGE3 | Lucro R$ 1,665 bi (+0,9%), abaixo do consenso; margem EBITDA 21,6% (menor desde 1T25); ROIC 33,2% | LPA 1,60→1,58; ROIC 33 |
-| ITSA4 | Lucro recorrente recorde R$ 5,06 bi (+24,8%), ROE recorrente 21,1%; dívida líquida R$ 901 mi (+29%) | LPA 1,45→1,55; ROE 18%→20% |
-| ABEV3 | Lucro ajustado R$ 4,39 bi (+14%), mas **sem dividendos no 3T**; conselho aprovou recompra de até 190 mi ações | Sem alteração (DPA 0,85 **não confirmado** — risco de queda) |
-| BBDC3 | Lucro recorrente R$ 7,11 bi (+14,6%), ROAE 15,6–16,1%, 9M R$ 20,97 bi; capital principal 12,1% | LPA 2,20→2,50; ROE 13,5%→15,5% |
-| VALE3 | Lucro US$ 1,25 bi (−54%), minério US$ 85,1/t, dívida líq. expandida acima de US$ 15 bi → extras improváveis; prioridade à recompra | LPA 7,80→6,50; DPA 4,30→3,50; ROE 17%→14% |
-| EGIE3 | Lucro ajustado R$ 716 mi (−2,1%), receita +9,8%, dívida líquida R$ 25,3 bi; dividendos 12m de R$ 1,45 (página sem data) | DPA 1,75→1,45 |
-| FLRY3 | Lucro R$ 264,3 mi (+42,9%), 9M R$ 687 mi (+33%), alavancagem 1,0x | LPA 1,30→2,50; ROE 10%→18% (**o valor antigo estava muito baixo**) |
-| PSSA3 | Lucro reportado R$ 839 mi; **recorrente R$ 713 mi (−14%)**, ROAE recorrente 17,6%; sinistralidade Saúde 82%, perdas do Porto Bank +48% | LPA 4,60→4,40; ROE 21%→18% |
-| PETR4 | Lucro R$ 39,8 bi (+21,5%; ajustado R$ 47,9 bi), Brent −7%, dividendos de R$ 15,3 bi (R$ 1,1873/ação), dívida líq. US$ 57,8 bi | LPA 6,50→8,00 (normalizado, abaixo do ritmo do 3T); DPA 4,20→4,50 |
-| BBSE3 | Lucro gerencial R$ 2,43 bi (−5,1%), 9M R$ 6,8 bi; projeção de prêmios da Brasilseg cortada | LPA 4,00→4,40 |
-| SAPR4 | Lucro 3T R$ 302,6 mi (+22,8%), 9M R$ 150 mi (−91%) por extraordinários; **sem JCP no 1S26** | DPA 0,40→0,30; **Quarentena** |
-| ALUP4 | Lucro regulatório R$ 214 mi (−2,6%), societário R$ 133,5 mi; dividendo do 3T R$ 69,2 mi (R$ 0,07/ação) vs R$ 98,9 mi no 3T25 | LPA 1,10→0,90; DPA 0,40→0,32; ROE 12%→10% |
+| KLBN4 | VPA correto R$ 1,58 (6,24 bi ações; PL R$ 9,88 bi); lucro 3T26 R$ 393 mi, 9M −81%; dívida/EBITDA 3,3x | LPA 0,14 (normalizado); **Quarentena** |
+| CMIG4 | Lucro reportado R$ 1,72 bi inclui reversão de provisões; ajustado R$ 922,8 mi | LPA 1,30 (base ajustada); VPA 10,73 |
+| BBAS3 | ROE 2,8% no 3T26; guidance 2026 R$ 9–11 bi; payout 25% | LPA 1,75; **Quarentena** |
+| WEGE3 | Lucro R$ 1,665 bi (+0,9%); dividendo extraordinário de dez/25 em 3 parcelas | LPA 1,49; DPA 0,76 (sem extraordinário) |
+| EGIE3 | Bonificação 1:2,5 + follow-on (1,416 bi ações) | LPA 1,85; VPA 15,05 |
+| FLRY3 | 547 mi de ações (a estimativa anterior de LPA 2,50 estava errada) | LPA 1,43 |
+| PSSA3 | Recorrente 3T26 R$ 713 mi (−14%) | LPA 4,40 (conservador, decisão do CIO) |
+| PETR4 | Lucro R$ 39,8 bi; R$ 15,3 bi em proventos (R$ 1,187/ação) | LPA normalizado 8,00; nota 6,5 |
+| SAPR4 | Prejuízo extraordinário no 2T26; sem JCP em 2026 | LPA 0,97 (ajustado); DPA 0,11; **Quarentena** |
+| HSLG11 / RBVA11 | VP real R$ 110,16 (era 96) / rendimento pago acima do recorrente | **Quarentena** em ambos |
 
-**FIIs — fonte: relatórios gerenciais de ago–out/2026 reportados por notícias.**
+## 7. Parecer do Advogado do Diabo (card 05) e decisão final do CIO
+O Advogado atacou todos os ativos com argumento de compra e o plano de aporte (parecer completo em `pareceres/parecer_05_advogado.md`). **Resultado: nenhum COMPRAR sobrevive.**
 
-| FII | Dados novos | Ajuste |
-|---|---|---|
-| RBVA11 | Resultado out. R$ 0,079/cota, distribuição R$ 0,09 (yield 13,3%); recorrente estimado R$ 0,062; vacância 9,7%; inadimplência Fan Foods e PBKids; venda de ativo por R$ 88,7 mi em negociação | rec 0,075→0,062; pago 0,085→0,09; vacância 2→9,7%. **Cobertura 69%: a distribuição consome reservas/ganhos** |
-| KNRI11 | Out.: resultado R$ 0,94/cota, distribuição R$ 1,10; VP R$ 163,18; vacância física 1,9% | rec 1,00→0,94; pago 1,00→1,10; VP 161→163,18 |
-| HGLG11 | Set.: resultado R$ 0,89, distribuição R$ 1,17 (impulsionada pela venda do ativo Itapevi); guidance R$ 1,17 no 2S26; vacância projetada 3,6% | rec 1,02→0,95; não rec. 0,08→0,22; pago 1,10→1,17. **VP não confirmado** |
-| JSRE11 | Vacância física caiu para 2,9% (set.); resultado R$ 0,50; guidance R$ 0,50–0,53; cota patrimonial R$ 103,10 (mai.) | vacância 14→2,9%; VP 88→103,10; Cerrado: vacância < 10% agora ✓ |
-| HGRE11 | Resultado set. R$ 1,03; distribuição R$ 0,85 mantida; R$ 1,50 em jul. veio de reservas; VP R$ 147,56 (abr.); vacância física 5,8% | rec 0,72→0,80; pago 0,78→0,85; VP 140→147,56; vacância 16→5,8%; Cerrado: vacância ✓ |
-| LVBI11 | Distribuição R$ 0,80, guidance 2S26 R$ 0,80; VP R$ 120,11 (mar.); vacância 0,4–1,1%; **incorporação pelo HGLG11 aguarda CVM** | VP 113→120,11; vacância 4→1% |
-| BTLG11 | Set.: resultado R$ 0,78, distribuição R$ 0,81; VP R$ 102,47 (abr.); vacância 1,2%; compra de 3 galpões por R$ 920 mi em andamento | rec 0,74→0,78; pago 0,78→0,81; VP 101→102,47 |
-| PMLL11 | Distribuição R$ 1,00 (guidance 2S26); resultado set. R$ 1,12 (fonte única); VP R$ 118,98 (jul.); ocupação ~97% | rec 0,82→1,00 (conservador); pago 0,80→1,00; VP 108→118,98 |
-| HSLG11 | Distribuição R$ 0,75; resultado jul. R$ 0,71; reserva R$ 1,29/cota; **VP não confirmado** (fontes inconsistentes) | rec 0,66→0,71; pago 0,70→0,75; VP mantido 96 |
-| HGBS11 | Distribuição R$ 0,17; resultado set. R$ 0,237 (inclui venda de fatia do Jardim Sul); VP R$ 20,96 | pago 0,15→0,17; não rec. 0,02; VP 21→20,96 |
-| ALZR11 | Resultado ago. R$ 0,0887 (recorrente 0,0859); set. R$ 13,5 mi (≈ R$ 0,082); distribuição R$ 0,084; recompra com ~7% de desconto; VP R$ 10,78 | rec 0,082→0,083; pago 0,082→0,084 |
+| Ativo | Ataque do Advogado | Veredito | Decisão final do CIO |
+|---|---|---|---|
+| **PSSA3** | COMPRAR dependia de LPA 5,51 não recorrente; recorrente −14%, sinistralidade da Saúde 82%, perdas do Porto Bank +48% | **VETA** | **Acatado.** LPA 4,40; DCF R$ 41,21 < preço. MANTER, sem aporte |
+| **PETR4** | "Comprar condicionado" com nota 6,5 < 7 fere a política; estatal; LPA normalizado escolhido sem série de meio de ciclo | **VETA** | **Acatado.** MANTER — OBSERVAÇÃO |
+| **BBDC3** | Relatório antigo dizia COMPRAR* com LPA 2,50; ROE 5a 12,8% reprova o critério 1; só passa com Ke 13% | REBAIXA | **Acatado.** MANTER; COMPRAR* removido |
+| **ITSA4** | DPA inclui antecipação de dez/25; margem 9,3% < 20% | MANTÉM | MANTER, sem aporte; recalcular o Bazin sem extraordinário no próximo comitê |
+| **BBSE3** | Contágio do BB em Quarentena; payout 96%; Bazin R$ 75,50 usa divisor de estatal perene | REBAIXA | **Acatado como alerta** (observação qualitativa); veredito do motor segue MANTER |
+| **CMIG4** | LPA 1,50 incluía reversão de provisões | MANTÉM | **Acatado:** LPA corrigido para 1,30 (ajustado) |
+| **PMLL11** | "Candidato" não passa no preço máximo (R$ 94,63 < R$ 98,26); rec 1,00 é guidance; base de cotas e administrador mudaram | REBAIXA | **Acatado:** MANTER, observar o próximo informe |
+| **HGLG11** | Dividend trap em formação: paga 1,17 com recorrente 0,96 (cobertura 82%), reserva de R$ 0,55/cota, CRIs de R$ 503 mi | REBAIXA | **Acatado como alerta de provável corte de rendimento**; sem aporte |
+| **KNRI11** | Paga 1,10 com recorrente 0,94 (85%); R$ 4,65 mi de reservas sustentaram out/26 | REBAIXA | **Acatado como alerta**; sem aporte |
+| **HGRE11** | Nota 12/13 só com rec = guidance (0,85); medido pode ser menor; financiamento da compra de 27/11 não confirmado | MANTÉM | **Parcial:** rec 0,85 mantido (resultado de set/26 R$ 1,03 com extras ≈ 0,90) mas **marcado NÃO CONFIRMADO**; sem aporte de qualquer forma |
+| **JSRE11, LVBI11, BTLG11, HGBS11, ALZR11** | VP/vacância não confirmados; incorporação LVBI11→HGLG11; caixa parado do BTLG11; rec/naoRec antigos do HGBS11 | MANTÉM | MANTER, itens marcados como não confirmados |
+| **KLBN4** | Payout de 129–225%; status "Saudável" incoerente | REBAIXA | **Acatado:** Quarentena |
+| **Tesouro IPCA+** | Taxa de 17/11, conflito 2032 × 2045, duration, cupom, reserva tática | MANTÉM condicionado | Decidido por escrito na seção 3 (2045; sem cupom se possível); taxa do dia a confirmar |
+| **VOO / SPHQ / BTC** | S&P a ~22x, câmbio defasado, IOF/spread; BTC −24,6% | MANTÉM | Aporte por banda; custos de remessa informados na seção 4 |
 
-**Risco de CRI:** RBVA11, BTLG11, HSLG11 e ALZR11 usam CRIs de alavancagem/aquisição (LTV não confirmado nos informes pesquisados — monitorar).
-Nenhum dos 11 FIIs apresentou evento de crédito (default de CRI) nas fontes consultadas.
+**Contradições entre pareceres resolvidas:** PSSA3 e PETR4 (COMPRAR dos pareceres 02/03 × veredito do motor); BBDC3 e HSLG11 (texto antigo do relatório); FLRY3 (o texto antigo dizia que o LPA subira para 2,50 — o correto é 1,43);
+HGRE11 (três números para o recorrente: adotado 0,85, não confirmado); taxa de RF (7,54% → 7,52%).
+**Correções de engenharia do parecer 02 aplicadas:** validador lê o sinal "−" Unicode; tolerância fixa de R$ 0,005 em rec + naoRec = pago; checagem morta de vacância removida; motor reprova (em vez de corrigir em silêncio) Ke fora de 0,13–0,15, g > 0,04 e g ≥ ROE;
+status Quarentena passou a entrar no veredito; novos avisos de payout > 100% e de ROE 12m × ROE 5a (> 10 p.p.). Avisos atuais: KLBN4, BBAS3, VALE3, EGIE3 e BBSE3 (ROE 12m muito diferente do ROE de 5 anos) e payout da KLBN4.
 
-## 7. Mudanças de nota/status vs. o comitê anterior
-- **BBAS3:** Saudável → **Quarentena** (guidance cortado + payout reduzido); veredito COMPRAR* → MANTER.
-- **SAPR4:** Saudável → **Quarentena** (sem JCP no 1S26).
-- **BBDC3:** MANTER → COMPRAR* (LPA e ROE maiores); nota 7,6 → 8,2.
-- **KLBN4:** nota 7,1 → 6,5 → **MANTER — OBSERVAÇÃO** (lucro normalizado cai e P/L passa de 15).
-- **FLRY3:** nota 7,1 → 7,6. **PETR4:** 5,3 → 5,9 (segue em observação). **ALUP4:** 6,5 (segue em observação).
-- **JSRE11:** 10 → 12/13; **HGRE11:** 10 → 11/13 (vacância caiu abaixo de 10%); RBVA11 9/13; HGLG11 11/13.
-- **Duas quarentenas seguidas = "Perda de Fundamento — Avaliar Venda".** Se BBAS3 ou SAPR4 continuarem em quarentena no comitê de 25/12, será preciso o parecer Bull vs. Bear. Não há decisão de venda agora.
+## 8. Pendências para decisão do usuário (política)
+1. **Divisor do Bazin para estatais** (CMIG4, BBSE3, SAPR4, BBAS3, PETR4 usam 6% de perene; a casa não definiu um divisor maior para risco político).
+2. **Seguradora ligada a banco conta no setor Bancos?** (hoje não; somando fica 12,3%).
+3. **Campo de risco do FII (High Grade / Middle)** em `premissas.json`, para a regra de 75–85% em High Grade poder ser auditada.
+4. **Conflito de redação da política de RF:** "maior taxa real" (2032) × lista 2035/2045 da faixa de prêmio alto.
+5. `contas.brasil.total` (R$ 4.257,62) difere em R$ 0,60 da soma das partes (R$ 4.258,22) — origem desconhecida.
+6. Confirmar nos RIs/FundosNet: VPA dos controladores, lucro recorrente 12m, DPA ordinário, Basileia dos bancos; nos FIIs, VP oficial, reserva por cota, LTV dos CRIs e a vacância física do BTLG11.
 
-## 8. Riscos do mês
-- Concentração em Ações BR + FIIs (67% do patrimônio): o plano de aporte continua atacando isso.
-- **Bancos estatais e agro:** BBAS3 (ROE 2,8%) e BBSE3 (Brasilseg cortou projeção de prêmios) dependem do mesmo ciclo do agro.
-- **Estatais** (BBAS3, CMIG4, PETR4, BBSE3, SAPR4): R$ 798 (17%) — risco político e cortes de proventos (BBAS3 e SAPR4 já cortaram).
-- **Dividendos mais fracos:** ABEV3 sem provento no 3T, VALE3 sem extras, ALUP4 com dividendo menor, KLBN4 com caixa livre quase zero.
-- **FIIs pagando mais do que geram de forma recorrente:** RBVA11 (cobertura 69%), HGLG11 (81%), KNRI11 (85%), HGBS11 (88%) — risco de corte da distribuição quando as reservas acabarem.
-- Juros: Tesouro com prefixados acima de 15% e Selic em 13,75% (expectativa de manutenção) favorecem a renda fixa frente à renda variável.
-
-## 9. Próximos eventos
-- PETR4: definição entre dividendos e JCP até **10/12/2026**; pagamento em 22/02/2027 e 22/03/2027.
-- Comitê Mensal regular em **25/12/2026** (confirmar VPA e DPA de 12m nos RIs).
-- LVBI11/HGLG11: decisão da CVM sobre a incorporação. BTLG11: conclusão da compra dos 3 galpões.
-- BBAS3: acompanhar o 4T26 e o guidance de 2027 (decide a saída da quarentena).
+## 9. Riscos e próximos eventos
+- Concentração em Ações BR + FIIs (67% do patrimônio); estatais (BBAS3, CMIG4, PETR4, BBSE3, SAPR4) em torno de 17%.
+- **Dividendos mais fracos:** BBAS3 (payout 25%), ABEV3 sem provento no 3T, VALE3 sem extras, KLBN4 e SAPR4; FIIs com cobertura < 100% (RBVA11 69%, HGLG11 82%, KNRI11 85%, HGBS11 88%): risco de corte quando as reservas acabarem.
+- PETR4: definição entre dividendos e JCP até **10/12/2026** (pagamento em 22/02 e 22/03/2027). Copom e Focus de dezembro. Incorporação LVBI11→HGLG11 e compra dos 3 galpões do BTLG11. Comitê regular em 25/12/2026.
 
 ## 10. Limitações
-- Os números vêm de portais de notícia; podem ter pequenas divergências do release oficial. Onde as fontes divergiram, usamos a leitura mais conservadora.
-- LPA/DPA por ação são **estimativas do CIO** (lucro dividido pelo número de ações), não valores reportados.
-- Taxas do Tesouro de 01/12/2026, VPA das ações e VP de HGLG11/HSLG11 **não foram confirmados**.
-- Preços e câmbio de `premissas.json` (01/12/2026 16:14) foram mantidos.
+- Todas as fontes são secundárias; o Advogado do Diabo desta rodada **não pesquisou na web** (trabalhou com os arquivos da casa). Os especialistas de Ações/FIIs/RF desta rodada rodaram pela ferramenta `Agent`;
+  o card 02 e o card 05 rodaram pelo Maestri. Nenhuma taxa do Tesouro, cotação de ETF/Bitcoin ou câmbio de 01/12 foi confirmada de forma independente.
+- LPA/DPA por ação são estimativas a partir de dados públicos secundários. Preços de ações/FIIs em `premissas.json` (01/12/2026 16:14) foram mantidos.
