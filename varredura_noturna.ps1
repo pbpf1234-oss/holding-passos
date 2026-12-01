@@ -94,6 +94,19 @@ if (-not $advOk) {
   Send-Ntfy 'Holding PP - protocolo multi-agentes violado' 'O robo terminou sem o Parecer do Advogado do Diabo (Arquitetura Multi-Agentes obrigatoria). Alteracoes descartadas; nada foi publicado. Veja o log.' 4 @('warning'); exit 3
 }
 
+# ---------- trava do validador: qualquer divergencia numerica descarta tudo ----------
+$valArgs = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $root 'validar_dados.ps1'))
+if ($Modo -ne 'mensal') { $valArgs += '-SemRelatorio' }
+$valOut = & powershell @valArgs 2>&1 | Out-String
+$valRc = $LASTEXITCODE
+Add-Content -Path $log -Value $valOut -Encoding UTF8
+if ($valRc -ne 0) {
+  Log 'validar_dados.ps1 encontrou divergencias - descartando alteracoes'
+  git checkout -- carteira_dados.json premissas.json relatorio_aporte_mensal.md 2>&1 | Out-Null
+  Send-Ntfy 'Holding PP - validador reprovou os dados' 'validar_dados.ps1 encontrou divergencias numericas. Alteracoes descartadas; nada foi publicado. Veja o log.' 4 @('warning'); exit 4
+}
+Log 'validar_dados.ps1: ZERO DIVERGENCIAS'
+
 # ---------- commit + push ----------
 $tipo = if ($Modo -eq 'mensal') { 'Comite Mensal' } else { 'Cobertura diaria' }
 if (-not $SemPush) {
