@@ -5,7 +5,17 @@ Pasta de trabalho: {{PASTA}}. Trabalhe só nela.
 Leia `CLAUDE.md`, `01_POLICY.md`, `02_PHILOSOPHY.md`, `03_DIAGRAMA_CERRADO.md`, `premissas.json`, `carteira_dados.json`
 e o `relatorio_aporte_mensal.md` anterior (se existir).
 
-## 1. Revisão de fundamentos (todas as 15 ações e 11 FIIs)
+## 0.5 ARQUITETURA MULTI-AGENTES OBRIGATÓRIA (leia a seção "Arquitetura Multi-Agentes" do `CLAUDE.md`)
+Você, CIO, está **PROIBIDO de fazer a análise fundamentalista sozinho**. As seções 1 e 2 abaixo são executadas pelos subagentes:
+1. **Fase 1:** na MESMA mensagem, chame a ferramenta `Agent` três vezes em paralelo (contextos isolados, sem passar opinião sua nem de outro): (1) Especialista Ações BR (15 ativos: DCF Ke 13–15%, g ≤ 4%, margem ≥ 20%, Bazin, Graham, Cerrado 17 critérios);
+   (2) Especialista FIIs BR (11 ativos: recorrente × não recorrente, risco de CRI, P/VP, Cerrado 13 critérios); (3) Especialista Exterior + Renda Fixa Anticíclica (IPCA+ longo > 6,5%) + Rebalanceamento.
+   Peça a cada um: dados com fonte e data, o que não foi confirmado, e os campos de `premissas.json` que propõe alterar.
+2. **Fase 2:** com os 3 pareceres em mãos, chame o 4º `Agent`: **Advogado do Diabo** (contesta premissas otimistas, dividend traps, governança/estatais, CRIs e falhas de margem de segurança de cada ativo recomendado).
+3. **Fase 3:** só então grave `premissas.json`, rode o motor (seção 3), faça a auditoria numérica (o motor vence) e decida.
+4. O `relatorio_aporte_mensal.md` DEVE ter a seção `## Parecer do Advogado do Diabo` (ataque, veredito e decisão final do CIO por ativo recomendado). Sem ela o robô descarta tudo.
+Se a ferramenta `Agent` falhar, ABORTE sem alterar arquivos. Nunca improvise a análise sozinho.
+
+## 1. Revisão de fundamentos (todas as 15 ações e 11 FIIs) — executada pelos Especialistas (Fase 1)
 Pesquise na web (RI das empresas, CVM, FundosNet, informes mensais dos FIIs, portais financeiros) e atualize `premissas.json`:
 - Ações: `preco`, `lpa` (lucro recorrente 12m ou normalizado de meio de ciclo para commodities), `vpa`, `dpa` (dividendos+JCP 12m,
   sem extraordinários pontuais), `roe`, `roic`, `evebit`, `gIni`, `g`, `ke`, `fisher`, `cerrado` (15 dígitos), `tese`, `catalisadores`, `riscos`.

@@ -76,6 +76,24 @@ catch {
   Send-Ntfy 'Holding PP - dados invalidos' 'O robo gerou um carteira_dados.json invalido; alteracoes descartadas. Veja o log.' 4 @('warning'); exit 2
 }
 
+# ---------- trava multi-agentes: sem Parecer do Advogado do Diabo, descarta tudo ----------
+$advOk = $false
+try {
+  if ($Modo -eq 'mensal') {
+    $relPath = Join-Path $root 'relatorio_aporte_mensal.md'
+    $rel = [IO.File]::ReadAllText($relPath, [Text.Encoding]::UTF8)
+    $advOk = ((Get-Item $relPath).LastWriteTime -ge $ini) -and ($rel -match 'Parecer do Advogado do Diabo')
+  } else {
+    $cj = [IO.File]::ReadAllText((Join-Path $root 'carteira_dados.json'), [Text.Encoding]::UTF8) | ConvertFrom-Json
+    $advOk = ($cj.boletim -and $cj.boletim.data -eq $hoje.ToString('yyyy-MM-dd') -and -not [string]::IsNullOrWhiteSpace([string]$cj.boletim.advogado))
+  }
+} catch { $advOk = $false }
+if (-not $advOk) {
+  Log 'Protocolo multi-agentes NAO cumprido (sem Parecer do Advogado do Diabo) - descartando alteracoes'
+  git checkout -- carteira_dados.json premissas.json relatorio_aporte_mensal.md 2>&1 | Out-Null
+  Send-Ntfy 'Holding PP - protocolo multi-agentes violado' 'O robo terminou sem o Parecer do Advogado do Diabo (Arquitetura Multi-Agentes obrigatoria). Alteracoes descartadas; nada foi publicado. Veja o log.' 4 @('warning'); exit 3
+}
+
 # ---------- commit + push ----------
 $tipo = if ($Modo -eq 'mensal') { 'Comite Mensal' } else { 'Cobertura diaria' }
 if (-not $SemPush) {

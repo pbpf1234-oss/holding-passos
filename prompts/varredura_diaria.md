@@ -4,7 +4,15 @@ Pasta de trabalho: {{PASTA}}. Trabalhe só nela.
 ## 0. Contexto obrigatório
 Leia `CLAUDE.md`, `01_POLICY.md`, `02_PHILOSOPHY.md`, `03_DIAGRAMA_CERRADO.md`, `premissas.json` e `carteira_dados.json`.
 
-## 1. O que fazer (cobertura diária — NÃO refaça o DCF)
+## 0.5 ARQUITETURA MULTI-AGENTES OBRIGATÓRIA (leia a seção "Arquitetura Multi-Agentes" do `CLAUDE.md`)
+Você, CIO, está **PROIBIDO de fazer a análise sozinho**. A pesquisa da seção 1 é feita por subagentes:
+1. **Fase 1:** na MESMA mensagem, chame a ferramenta `Agent` três vezes em paralelo (contextos isolados): (1) Especialista Ações BR (os 15 ativos); (2) Especialista FIIs BR (os 11 ativos; recorrente × não recorrente e risco de CRI);
+   (3) Especialista Exterior + Renda Fixa Anticíclica + Rebalanceamento (ETFs, Bitcoin, taxas IPCA+ do dia, bandas). Cada um devolve fatos do dia com fonte e data.
+2. **Fase 2:** com os 3 pareceres, chame o 4º `Agent`: **Advogado do Diabo**, para contestar cada fato/alerta e cada ativo que você pretende marcar (Quarentena, alerta danger/warn), apontando dividend traps, governança/estatais e CRIs.
+3. **Fase 3:** só então atualize `premissas.json`, rode o motor e a auditoria numérica, e decida. Grave em `boletim` o campo `"advogado": "<parecer resumido do Advogado do Diabo e sua decisão>"` — sem ele o robô descarta tudo.
+Se a ferramenta `Agent` falhar, ABORTE sem alterar arquivos. Nunca improvise a análise sozinho.
+
+## 1. O que fazer (cobertura diária — NÃO refaça o DCF) — executado pelos Especialistas (Fase 1)
 Para **cada uma das 15 ações e 11 FIIs** de `premissas.json`, pesquise na web (WebSearch/WebFetch) o que saiu **hoje** (e ontem após 18h):
 - Fatos relevantes e comunicados ao mercado (CVM/RI/B3), resultados trimestrais, guidance.
 - Dividendos/JCP/rendimentos anunciados: valor por cota/ação, data-com, data de pagamento.
