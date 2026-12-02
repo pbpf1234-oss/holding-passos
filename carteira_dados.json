@@ -1,9 +1,9 @@
 {
-    "versao":  "2026-12-01T16:29:53",
-    "dataBase":  "2026-12-01",
+    "versao":  "2026-12-02T18:31:40",
+    "dataBase":  "2026-12-02",
     "aviso":  "Fundamentos (LPA, VPA, DPA, ROE, VP e rendimentos de FIIs) são estimativas do CIO com base nos últimos dados públicos conhecidos; o Comitê Mensal do dia 25 deve confirmá-los nos RIs/informes mensais antes de qualquer compra.",
-    "fx":  5.5803,
-    "fonteFx":  "AwesomeAPI USD-BRL bid 01/12/2026 16:14",
+    "fx":  5.5917,
+    "fonteFx":  "AwesomeAPI USD-BRL bid 02/12/2026 18:29",
     "classes":  [
                     {
                         "id":  "acoes",
@@ -85,7 +85,7 @@
                      }
                  ],
     "resumo":  {
-                   "total":  4713.68,
+                   "total":  4714.61,
                    "totalUSD":  81.62,
                    "classes":  [
                                    {
@@ -107,7 +107,7 @@
                                    {
                                        "id":  "etfs",
                                        "nome":  "Internacional",
-                                       "valor":  455.46,
+                                       "valor":  456.39,
                                        "pct":  9.7,
                                        "meta":  22,
                                        "st":  "abaixo"
@@ -3803,6 +3803,13 @@
                ],
     "alertas":  [
                     {
+                        "id":  "carteira-2026-12-02-1",
+                        "data":  "2026-12-02",
+                        "nivel":  "info",
+                        "titulo":  "Cobertura diária: sem fato relevante verificado",
+                        "texto":  "Buscas na web (Bora Investir/B3, Genial, Suno) não retornaram fatos relevantes, resultados nem proventos datados de hoje para as 15 ações e 11 FIIs. Preços de fechamento não foram atualizados por falta de fonte confiável; só o câmbio (AwesomeAPI) foi atualizado. Proventos já previstos: R$ 9,25 em dez/2026."
+                    },
+                    {
                         "id":  "setup-2026-12-01",
                         "data":  "2026-12-01",
                         "nivel":  "info",
@@ -3814,14 +3821,13 @@
 
                 ],
     "boletim":  {
-                    "tipo":  "setup",
-                    "data":  "2026-12-01",
-                    "texto":  "Comitê de instalação: carteira consolidada do BTG (R$ 4.713,68 com o offshore a US$/R$ 5,5803).\nAções (42,4%) e FIIs (25,0%) acima da banda; Renda Fixa (15,4%), Internacional (9,7%) e Bitcoin (1,6%) abaixo do mínimo.\nPlano: R$ 1.000 + R$ 267,28 de caixa → RF R$ 555 (IPCA+ 2035/2045 se ≥ 7% real), Internacional R$ 634 (VOO + SPHQ), BTC R$ 78. Sem vendas.\nValuation conservador: só BBAS3 passa no teste de compra, mas a classe Ações está acima da banda.",
+                    "tipo":  "diario",
+                    "data":  "2026-12-02",
+                    "texto":  "Cobertura diária de 02/12/2026: não encontrei, em fontes verificáveis, fato relevante, resultado, rebaixamento de rating ou novo provento datado de hoje para as 15 ações e 11 FIIs.\nNenhum risco de CRI (atraso, default, LTV) foi noticiado; nenhum ativo entrou em Quarentena.\nPreços de fechamento não foram atualizados (sem fonte confiável do dia); permanecem os de 01/12.\nCâmbio atualizado: US$/R$ 5,5917 (AwesomeAPI, 18:29). Patrimônio estimado: R$ 4.714,61.\nPróximo provento já previsto: R$ 9,25 em dez/2026. Aporte segue o plano do Comitê (sem vendas).",
                     "itens":  [
-                                  "RF: IPCA+ 2032 travado a 7,60% real — manter até o vencimento",
-                                  "PETR4, ALUP4 e HSLG11 em observação (nota abaixo do mínimo)",
-                                  "HGLG11, HGRE11, RBVA11, BTLG11, JSRE11: dividendo acima do recorrente",
-                                  "Detalhes em relatorio_aporte_mensal.md"
+                                  "Carteira: sem fatos relevantes verificados hoje",
+                                  "FX: US$/R$ 5,5917 (era 5,5803)",
+                                  "Proventos a receber: R$ 9,25 em dez/2026"
                               ]
                 }
 }
