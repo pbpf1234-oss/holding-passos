@@ -25,7 +25,7 @@
 
   function planoAporte(inp) {
     const fx = inp.fx || 1, st = inp.settings || {}, A = +inp.aporte || 0;
-    const nfMinN2 = st.nfMinN2 != null ? +st.nfMinN2 : 6.5;
+    const nfMinN2 = st.nfMinN2 != null ? +st.nfMinN2 : 0;
     const capAPct = st.capAtivo > 0 ? st.capAtivo : 10, capSPct = st.capSetor > 0 ? st.capSetor : 15, minNota = st.minNota != null ? st.minNota : 7;
     const px = a => (a.precoVivo > 0 ? a.precoVivo : a.preco) || 0;
     const pB = a => px(a) * (a.moeda === 'USD' ? fx : 1);
