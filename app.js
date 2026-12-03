@@ -153,7 +153,7 @@ function escolas(a) {
   else if (isFII(a)) { const y = yRec(a), c = cobertura(a); o.push((highGrade(a) ? 'High Grade ' : '') + tipoFII(a)); if (a.vp > 0) o.push('P/VP real ' + nf(pvEf(a))); if (y != null) o.push('yield rec. ' + nf(y, 1) + '%'); if (pFFO(a)) o.push('P/FFO ' + nf(pFFO(a), 1)); if (c != null) o.push('cobertura ' + nf(c * 100, 0) + '%'); }
   return o.join(' · ');
 }
-function nivelTxt(n) { return n === 1 ? 'Nível 1 (Abaixo do Teto)' : n === 2 ? 'Nível 2 (Qualidade Plausível)' : 'Bloqueio total (Nível 0)'; }
+function nivelTxt(n, a) { return n === 1 ? (a && a.classe === 'fiis' ? 'Nível 1 (P/VP ≤ 1,00)' : 'Nível 1 (Abaixo do Teto)') : n === 2 ? 'Nível 2 (Qualidade Plausível)' : 'Bloqueio total (Nível 0)'; }
 function consTxt(a) { const c = a.val && a.val.consenso; return c && c.racional ? `Comitê: teto ${nf(c.tetoExposicaoPct != null ? c.tetoExposicaoPct : (S.settings.capAtivo || 10), 1)}% — ${c.racional}` : ''; }
 function plan(A) { // fonte unica: motor_aporte.js (pos-aporte, cascata Nivel 0/1/2); o app so renderiza
   return MotorAporte.planoAporte({ ativos: S.ativos, classes: S.classes, fx: S.fx, settings: S.settings, aporte: A, estrito: !!S.settings.estrito });
@@ -365,20 +365,20 @@ function calcular() {
   const clRows = P.cl.map(x => `<tr><td>${esc(x.c.nome)}</td><td>${pc(x.pct)}</td><td style="color:var(--${stColor(x.st) === 'ok' ? 'ok' : stColor(x.st)})">${x.st === 'dentro' ? 'ok' : x.st}</td><td><b>${brl(x.apl)}</b></td><td>${pc(x.posPct)}</td></tr>`).join('');
   const comp = P.compras.length ? P.compras.map(c => {
     const a = c.a, sym = a.moeda === 'USD' ? 'US$' : 'R$', qtxt = a.nota1 ? brl(c.valor) : (c.frac ? nf(c.un, 4) : c.un) + ' un.';
-    return `<div class="buy"><div><b>${esc(a.ticker)}</b> <span class="mut sm">${esc(c.classe)}${a.setor !== '—' ? ' · ' + esc(a.setor) : ''} · ${nivelTxt(c.nivel)}</span><div class="sm mut">${a.nota != null ? 'Nota ' + nf(a.nota, 1) + '/' + a.notaMax : ''}${pvEf(a) != null ? ' · P/VP ' + nf(pvEf(a)) : ''}${tetoEf(a) ? ' · teto ' + nf(tetoEf(a)) : ''}${escolas(a) ? '<br>' + escolas(a) : ''}${consTxt(a) ? '<br><i>' + esc(consTxt(a)) + '</i>' : ''}</div></div>
+    return `<div class="buy"><div><b>${esc(a.ticker)}</b> <span class="mut sm">${esc(c.classe)}${a.setor !== '—' ? ' · ' + esc(a.setor) : ''} · ${nivelTxt(c.nivel, a)}</span><div class="sm mut">${a.nota != null ? 'Nota ' + nf(a.nota, 1) + '/' + a.notaMax : ''}${pvEf(a) != null ? ' · P/VP ' + nf(pvEf(a)) : ''}${tetoEf(a) ? ' · teto ' + nf(tetoEf(a)) : ''}${escolas(a) ? '<br>' + escolas(a) : ''}${consTxt(a) ? '<br><i>' + esc(consTxt(a)) + '</i>' : ''}</div></div>
       <div style="text-align:right"><b>${qtxt}</b><div class="sm mut">${c.frac || a.nota1 ? '' : '@ ' + sym + ' ' + nf(px(a)) + ' = '}${a.nota1 ? '' : brl(c.valor)}</div></div></div>`;
   }).join('') : '<p class="mut">Nenhuma compra sugerida.</p>';
   const rk = ['acoes', 'fiis'].map(id => {
     const r = P.rank[id]; if (!r) return '';
     const nm = S.classes.find(c => c.id === id).nome;
-    return `<h3>Ranking — ${nm}</h3>` + r.map((x, i) => `<div class="sm" style="padding:2px 0">${x.ok ? `<b>${i + 1}. ${esc(x.a.ticker)}</b> — ${nivelTxt(x.nivel)} · teto ${nf(x.tetoPct, 1)}% · Nota Final ${nf(x.score, 2)} (Cerrado ${nf(nNorm(x.a), 1)}${pvEf(x.a) != null ? ', P/VP ' + nf(pvEf(x.a)) : ''})${escolas(x.a) ? ' — ' + escolas(x.a) : ''}` : `<span class="mut">✕ ${esc(x.a.ticker)} — ${esc(x.reasons.join('; '))}</span>`}</div>`).join('');
+    return `<h3>Ranking — ${nm}</h3>` + r.map((x, i) => `<div class="sm" style="padding:2px 0">${x.ok ? `<b>${i + 1}. ${esc(x.a.ticker)}</b> — ${nivelTxt(x.nivel, x.a)} · teto ${nf(x.tetoPct, 1)}% · Nota Final ${nf(x.score, 2)} (Cerrado ${nf(nNorm(x.a), 1)}${pvEf(x.a) != null ? ', P/VP ' + nf(pvEf(x.a)) : ''})${escolas(x.a) ? ' — ' + escolas(x.a) : ''}` : `<span class="mut">✕ ${esc(x.a.ticker)} — ${esc(x.reasons.join('; '))}</span>`}</div>`).join('');
   }).join('');
   $('#aOut').innerHTML = `
   <div class="card"><div class="kpi"><div><small>Patrimônio atual</small><b>${brl(P.T)}</b></div><div><small>Pós-aporte</small><b>${brl(P.Tn)}</b></div><div><small>Caixa liberado</small><b>${brl(P.caixa)}</b></div><div><small>Distribuído</small><b style="color:var(--ok)">${brl(P.gasto)}</b></div><div><small>Sobra (carregar)</small><b style="color:${P.sobra > .5 ? 'var(--warn)' : 'inherit'}">${brl(P.sobra)}</b></div></div></div>
   <div class="card"><h2>Distribuição por classe</h2><table><tr><th>Classe</th><th>Hoje</th><th>Banda</th><th>Aporte</th><th>Depois</th></tr>${clRows}</table></div>
   <div class="card"><h2>Compras sugeridas</h2>${comp}${P.notas.map(n => `<div class="alert warn" style="margin-top:8px"><div><span>${esc(n)}</span></div></div>`).join('')}${rk}</div>
   <div class="card"><div class="row"><button class="btn block" id="aCopy">📋 Copiar Resumo para o Maestri</button><button class="btn ghost block" id="aApply">✔ Registrei estas compras — atualizar carteira</button></div>
-  <p class="sm mut"><b>Regra de ouro:</b> metas, teto por ativo (10%) e por setor (15%) usam o patrimônio <b>pós-aporte</b> (atual + aporte; o caixa/trânsito é liberado para investir). <b>Comitê humanizado:</b> bloqueio total (R$ 0,00) só quando &quot;o bicho pegou&quot; (Quarentena por risco real de quebra, fraude ou prejuízo crônico) ou Papel com P/VP &gt; 1,00. Todo o resto é elegível e recebe peso proporcional à qualidade × risco, com <b>teto de exposição calibrado</b> pelo consenso dos especialistas (ex.: 2% ou 4% em vez de 10%). Nível 1 (Abaixo do Teto) = preço ≤ preço-teto; Nível 2 (Qualidade Plausível) = acima do teto, mas de qualidade. Os números vêm do motor (valuation.ps1); o app só distribui.</p></div>`;
+  <p class="sm mut"><b>Regra de ouro:</b> metas, teto por ativo (10%) e por setor (15%) usam o patrimônio <b>pós-aporte</b> (atual + aporte; o caixa/trânsito é liberado para investir). <b>Comitê humanizado:</b> bloqueio total (R$ 0,00) só quando &quot;o bicho pegou&quot; (Quarentena por risco real de quebra, fraude ou prejuízo crônico) ou Papel com P/VP &gt; 1,00. Todo o resto é elegível e recebe peso proporcional à qualidade × risco, com <b>teto de exposição calibrado</b> pelo consenso dos especialistas (ex.: 2% ou 4% em vez de 10%). Nível 1 = ações abaixo do preço-teto ou FIIs com P/VP ≤ 1,00; Nível 2 (Qualidade Plausível) = acima do teto, mas de qualidade. Os números vêm do motor (valuation.ps1); o app só distribui.</p></div>`;
   $('#aCopy').onclick = copiarRelatorio; $('#aApply').onclick = aplicarCompras;
 }
 function relatorio() {
@@ -395,7 +395,7 @@ function relatorio() {
   P.cl.forEach(x => L.push(`- ${x.c.nome}: ${brl(x.apl)} (${pc(x.pct)} → ${pc(x.posPct)})`));
   L.push('', '4) COMPRAS SUGERIDAS');
   if (!P.compras.length) L.push('- nenhuma');
-  P.compras.forEach(c => { const a = c.a; L.push(`- ${a.ticker} (${c.classe}${a.setor !== '—' ? '/' + a.setor : ''}) [${nivelTxt(c.nivel)}]: ${a.nota1 ? '' : (c.frac ? nf(c.un, 4) : c.un) + ' un. '}≈ ${brl(c.valor)}${a.nota != null ? ` | Nota ${nf(a.nota, 1)}/${a.notaMax}` : ''}${pvEf(a) != null ? ` | P/VP ${nf(pvEf(a))}` : ''}${tetoEf(a) ? ` | Teto ${nf(tetoEf(a))}` : ''}${escolas(a) ? ' | ' + escolas(a) : ''}${consTxt(a) ? ' | ' + consTxt(a) : ''}`); });
+  P.compras.forEach(c => { const a = c.a; L.push(`- ${a.ticker} (${c.classe}${a.setor !== '—' ? '/' + a.setor : ''}) [${nivelTxt(c.nivel, a)}]: ${a.nota1 ? '' : (c.frac ? nf(c.un, 4) : c.un) + ' un. '}≈ ${brl(c.valor)}${a.nota != null ? ` | Nota ${nf(a.nota, 1)}/${a.notaMax}` : ''}${pvEf(a) != null ? ` | P/VP ${nf(pvEf(a))}` : ''}${tetoEf(a) ? ` | Teto ${nf(tetoEf(a))}` : ''}${escolas(a) ? ' | ' + escolas(a) : ''}${consTxt(a) ? ' | ' + consTxt(a) : ''}`); });
   L.push(`- Sobra não alocada: ${brl(P.sobra)}`);
   P.notas.forEach(n => L.push('  ⚠ ' + n));
   const comprados = new Set(P.compras.map(c => c.a.id)), motivoRank = {}; Object.values(P.rank).forEach(r => r.forEach(x => { motivoRank[x.a.id] = x.reasons; }));
@@ -843,30 +843,46 @@ async function atualizarPrecos(manual) {
   const ok = [], fail = [], btn = $('#qGo'); if (btn) { btn.disabled = true; btn.textContent = '⏳ Atualizando…'; }
   try {
     if (navigator.onLine === false) { if (manual) toast('Offline — mantendo o último cache'); return; }
-    try { let j; try { j = await getJSON('https://economia.awesomeapi.com.br/json/last/USD-BRL'); } catch (e) { j = await getJSON('https://economia.awesomeapi.com.br/last/USD-BRL'); } const fx = parseFloat(j.USDBRL.bid); if (!(fx > 0)) throw 0; S.fx = fx; ok.push('dólar'); } catch (e) { fail.push('dólar'); }
+    // 1) cotacoes.json do servidor (Yahoo via GitHub Actions, mesmo dominio, sem CORS/token). So vai para precoVivo/prev (nunca para o valuation).
+    const cobertos = new Set(); let cotTxt = '';
+    try {
+      const cj = await getJSON('cotacoes.json?t=' + Date.now(), 10000);
+      if (cj && cj.versao && Date.now() - new Date(cj.versao) < 36 * 3600 * 1000) {
+        if (cj.fx > 0) { S.fx = cj.fx; cobertos.add('__fx'); ok.push('dólar'); }
+        const b = S.ativos.find(a => a.ticker === 'BTC');
+        if (b && !b.nota1 && cj.btcBRL > 0) { b.preco = cj.btcBRL; cobertos.add('BTC'); ok.push('BTC'); }
+        for (const a of S.ativos) {
+          const q = cj.cotacoes && cj.cotacoes[a.ticker]; if (!q || !(q.p > 0) || (a.classe !== 'etfs' && a.classe !== 'acoes' && a.classe !== 'fiis')) continue;
+          a.precoVivo = q.p; a.prev = q.prev > 0 ? q.prev : null; cobertos.add(a.ticker); ok.push(a.ticker);
+        }
+        const d = new Date(cj.versao); cotTxt = 'cotações de ' + String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      }
+    } catch (e) { /* sem cotacoes.json: segue para os fallbacks */ }
+    if (!cobertos.has('__fx')) try { let j; try { j = await getJSON('https://economia.awesomeapi.com.br/json/last/USD-BRL'); } catch (e) { j = await getJSON('https://economia.awesomeapi.com.br/last/USD-BRL'); } const fx = parseFloat(j.USDBRL.bid); if (!(fx > 0)) throw 0; S.fx = fx; ok.push('dólar'); } catch (e) { fail.push('dólar'); }
     const btc = S.ativos.find(a => a.ticker === 'BTC');
-    if (btc && !btc.nota1) {
+    if (btc && !btc.nota1 && !cobertos.has('BTC')) {
       try { let p; try { p = (await getJSON('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=brl')).bitcoin.brl; } catch (e) { p = parseFloat((await getJSON('https://economia.awesomeapi.com.br/json/last/BTC-BRL')).BTCBRL.bid); } if (!(p > 0)) throw 0; btc.preco = p; ok.push('BTC'); } catch (e) { fail.push('BTC'); }
     }
-    for (const a of S.ativos.filter(k => k.classe === 'etfs')) {
+    for (const a of S.ativos.filter(k => k.classe === 'etfs' && !cobertos.has(k.ticker))) {
       try {
         const j = await getJSON('https://corsproxy.io/?' + encodeURIComponent(`https://query1.finance.yahoo.com/v8/finance/chart/${a.ticker}`), 12000);
         const m = j.chart.result[0].meta, c = num(m.regularMarketPrice); if (!(c > 0)) throw 0;
-        a.preco = c; const pv = num(m.chartPreviousClose ?? m.previousClose); a.prev = pv > 0 ? pv : null; ok.push(a.ticker); // preço em US$; o saldo em R$ = qtd × US$ × USD-BRL (S.fx)
+        a.precoVivo = c; const pv = num(m.chartPreviousClose ?? m.previousClose); a.prev = pv > 0 ? pv : null; ok.push(a.ticker); // preço em US$; o saldo em R$ = qtd × US$ × USD-BRL (S.fx)
       } catch (e) {
-        try { const t = await (await fetch(`https://stooq.com/q/l/?s=${a.ticker.toLowerCase()}.us&f=sd2t2ohlcv&h&e=csv`, { cache: 'no-store' })).text(); const c = parseFloat(t.split('\n')[1].split(',')[6]); if (!(c > 0)) throw 0; a.preco = c; ok.push(a.ticker + ' (Stooq)'); } catch (e2) { fail.push(a.ticker + ' (manual)'); }
+        try { const t = await (await fetch(`https://stooq.com/q/l/?s=${a.ticker.toLowerCase()}.us&f=sd2t2ohlcv&h&e=csv`, { cache: 'no-store' })).text(); const c = parseFloat(t.split('\n')[1].split(',')[6]); if (!(c > 0)) throw 0; a.precoVivo = c; ok.push(a.ticker + ' (Stooq)'); } catch (e2) { fail.push(a.ticker + ' (manual)'); }
       }
     }
     const tok = S.settings.token;
-    if (!tok) fail.push('B3 (falta token Brapi em ⚙)');
+    if (!tok) { const nc = S.ativos.filter(k => (k.classe === 'acoes' || k.classe === 'fiis') && !/\s/.test(k.ticker) && !cobertos.has(k.ticker)); if (nc.length) fail.push('B3 (' + nc.length + ' sem cotação; falta token Brapi em ⚙)'); }
     else {
+      // com token a Brapi complementa (proventos/dividendos); preço ja vindo do cotacoes.json nao e sobrescrito
       const list = S.ativos.filter(k => (k.classe === 'acoes' || k.classe === 'fiis') && !/\s/.test(k.ticker)); let stop = null;
       for (let i = 0; i < list.length && !stop; i += 10) {
         if (i) await new Promise(r => setTimeout(r, 1200));
         const lote = list.slice(i, i + 10);
         try {
           const res = await brapiBatch(lote.map(a => a.ticker), tok), by = {}; res.forEach(q => by[String(q.symbol).toUpperCase()] = q);
-          for (const a of lote) { const q = by[a.ticker.toUpperCase()]; try { if (!q) throw 0; aplicarQuote(a, q); ok.push(a.ticker); } catch (e) { fail.push(a.ticker); } }
+          for (const a of lote) { const q = by[a.ticker.toUpperCase()]; try { if (!q) throw 0; if (cobertos.has(a.ticker)) { const pv0 = a.precoVivo, pr0 = a.prev; aplicarQuote(a, q); a.precoVivo = pv0; a.prev = pr0; } else { aplicarQuote(a, q); ok.push(a.ticker); } } catch (e) { fail.push(a.ticker); } }
         } catch (e) { if (e.message === 'limite' || e.message === 'token') stop = e.message; else lote.forEach(a => fail.push(a.ticker)); }
       }
       if (stop === 'limite') fail.push('limite da Brapi atingido — tente depois');
@@ -874,7 +890,7 @@ async function atualizarPrecos(manual) {
     }
   } finally {
     atualizarPrecos.run = false;
-    const msg = `${ok.length} atualizados` + (fail.length ? ` · falhas: ${fail.slice(0, 6).join(', ')}${fail.length > 6 ? '…' : ''}` : '');
+    const msg = `${ok.length} atualizados` + (cotTxt ? ' · ' + cotTxt : '') + (fail.length ? ` · falhas: ${fail.slice(0, 6).join(', ')}${fail.length > 6 ? '…' : ''}` : '');
     if (ok.length) S.ultCot = { ts: new Date().toISOString(), msg }; else if (S.ultCot) S.ultCot.msg += ' (última tentativa falhou)';
     changed(); if (manual) toast(msg.slice(0, 140));
   }

@@ -7,7 +7,7 @@
 - **Filosofia (ordem do dono, 03/12/2026): Comitê de Gestores Seniores, sem guilhotinas de planilha.** Bloqueio total (R$ 0,00) só quando "o bicho pegou"; o restante é elegível com **peso e teto de exposição calibrados ao risco**. Única trava automática mantida: Papel com P/VP > 1,00 (KNCR11).
 - **Ata do consenso (Card 06):** O Comite concorda que nenhum ativo vive o 'o bicho pegou': KLBN4, SAPR4, PETR4, BBAS3, HSLG11 e RBVA11 saem de Quarentena e ficam com peso reduzido (1% a 3%), porque a divida alta de Klabin e Puma II, o ciclo do agro no BB e a cobertura fraca de RBVA11 ainda nao configuram insolvencia, fraude ou prejuizo cronico (RBVA11 e o primeiro candidato se o informe oficial confirmar cobertura < 60% e vacancia > 12%). A unica trava automatica mantida e a do Papel com P/VP > 1,00: KNCR11 fica em 0% (P/VP 1,03 no json do 04). O 06 reduziu o teto onde os cards 02 a 05 divergiram ou onde havia concentracao: LVBI11 e HGLG11 somam 10% pela fusao, BTLG11 e XPML11 cedem espaco por causa dos setores Logistica e Shoppings, e AFHI11 cai para 2% porque a cobertura de 81% contradiz o piso de 95% do proprio card 04. Em acoes, o nucleo de qualidade (ITSA4 8%, WEGE3 7%, EGIE3 6%, PSSA3 6%, ABEV3 6%) segue com mais peso do que ciclicas e politicas. O ponto mais sensivel e o dado: os pareceres 02, 03 e 04 se apoiam em premissas.json e imprensa, sem RI/CVM/FundosNet, e o card 05 calculou o aporte sobre R$ 1.000,00, valor que o CEO precisa conferir. O consenso e uma calibragem prudente, nao uma ordem de compra: quem decide o preco e o motor.
 - **Ajuste fino final:** corte duro de qualidade removido do motor; núcleo de ações (ITSA4, PSSA3, BBSE3, EGIE3, WEGE3, ABEV3) recebe ~75% das compras do bloco e as demais (KLBN4, SAPR4, ALUP4, FLRY3, BBDC3, CMIG4, VALE3, BBAS3, PETR4) fatias de 0,5% a 1,7% dentro do teto de 2% a 4%; AFHI11 participa do rateio de Papel (P/VP <= 1,00); só KNCR11 segue travado.
-- **Resultado da simulação (cascata):** distribuído **R$ 100.273,35**, sobra **R$ ?**; metas 35/25/22/15/3 cravadas; nenhum ativo acima de 10% nem setor acima de 15%. **Modo estrito (só Nível 1):** distribuído R$ 85.274,54, sobra R$ ? em caixa.
+- **Resultado da simulação (cascata):** distribuído **R$ 100.272,84**, sobra **R$ ?**; metas 35/25/22/15/3 cravadas; nenhum ativo acima de 10% nem setor acima de 15%. **Modo estrito (só Nível 1):** distribuído R$ 85.272,42, sobra R$ ? em caixa.
 - **Ressalvas do CEO (sem maquiagem):** (1) os pareceres reaproveitaram os dados do 3T26 de `premissas.json` (fontes secundárias) e **não confirmaram em RI/CVM/FundosNet** — o validador prova consistência aritmética, não fidelidade dos dados; (2) **KLBN4 e SAPR4 (escala Unit x PN) seguem NÃO CONFIRMADOS:** os cards 03 e 06 receberam ordem expressa de pesquisar fonte primária e devolveram os mesmos LPA/VPA/DPA (KLBN4 0,14/1,58/0,18; SAPR4 0,34/8,18/0,11) sem pesquisa nova. Nenhum bug de escala foi comprovado: com ROE 12m de 8,9% (KLBN4) e 4,2% (SAPR4) contra Ke de 15%, o DCF cai abaixo do valor patrimonial, o que explica o preço-teto baixo (R$ 0,57 e R$ 0,65). Como a regra de bolha foi removida, isso não bloqueia compra, mas o preço-teto só é confiável após conferência no RI/CVM; (3) o Card 05 não trouxe preços novos dos ETFs: foram mantidos os últimos preços datados (27/11 a 03/12); (4) AFHI11: o Card 04 não trouxe P/VP de fonte oficial (base 0,96, não confirmado).
 
 ### Consenso final de peso-alvo (teto de exposição, % do patrimônio pós-aporte)
@@ -67,11 +67,11 @@
 
 | Classe | Hoje | Aporte | Pós-aporte | Meta | Banda |
 |---|---|---|---|---|---|
-| Ações BR | 41,71% | R$ 34.687,30 | **35,00%** | 35% | 30–40% |
-| Renda Fixa | 15,67% | R$ 14.968,89 | **15,00%** | 15% | 10–20% |
-| Internacional | 9,84% | R$ 25.703,51 | **25,00%** | 25% | 20–30% |
-| FIIs | 25,21% | R$ 21.847,63 | **22,00%** | 22% | 17–27% |
-| Bitcoin | 1,58% | R$ 3.066,02 | **3,00%** | 3% | 2–4% |
+| Ações BR | 41,68% | R$ 34.688,91 | **35,00%** | 35% | 30–40% |
+| Renda Fixa | 15,66% | R$ 14.969,68 | **15,00%** | 15% | 10–20% |
+| Internacional | 9,92% | R$ 25.700,48 | **25,00%** | 25% | 20–30% |
+| FIIs | 25,19% | R$ 21.847,63 | **22,00%** | 22% | 17–27% |
+| Bitcoin | 1,58% | R$ 3.066,14 | **3,00%** | 3% | 2–4% |
 | Caixa / Trânsito | 5,99% | R$ -278,12 | **0,00%** | 0% | 0–10% |
 
 
@@ -79,24 +79,24 @@
 
 | Ativo | Classe | Nível | Qtd | Valor | % pós | Preço | Teto | Nota Final |
 |---|---|---|---|---|---|---|---|---|
-| VOO | Internacional | 1 | 2.193827 | R$ 8.291,45 | 8,06% | 675,90 | — | — |
-| SPHQ | Internacional | 1 | 16.457072 | R$ 7.653,65 | 7,61% | 83,17 | — | — |
-| Tesouro IPCA+ 2045 | Renda Fixa | 1 | 5.494 | R$ 7.484,53 | 7,15% | 1.362,31 | — | — |
-| Tesouro IPCA+ 2035 | Renda Fixa | 1 | 2.8482 | R$ 7.484,36 | 7,15% | 2.627,75 | — | — |
+| VOO | Internacional | 1 | 2.181721 | R$ 8.290,47 | 8,06% | 679,57 | — | — |
+| SPHQ | Internacional | 1 | 16.285976 | R$ 7.652,75 | 7,61% | 84,03 | — | — |
+| Tesouro IPCA+ 2035 | Renda Fixa | 1 | 2.8484 | R$ 7.484,88 | 7,15% | 2.627,75 | — | — |
+| Tesouro IPCA+ 2045 | Renda Fixa | 1 | 5.4942 | R$ 7.484,80 | 7,15% | 1.362,31 | — | — |
 | ITSA4 | Ações BR | 1 | 495 | R$ 6.746,85 | 6,53% | 13,63 | 13,82 | 8,78 |
 | WEGE3 | Ações BR | 2 | 93 | R$ 4.522,59 | 4,60% | 48,63 | 12,67 | 4,59 |
-| XLP | Internacional | 1 | 8.368857 | R$ 4.337,07 | 4,14% | 92,68 | — | — |
+| XLP | Internacional | 1 | 8.459146 | R$ 4.336,56 | 4,14% | 91,68 | — | — |
 | PSSA3 | Ações BR | 1 | 95 | R$ 4.170,50 | 4,03% | 43,90 | 50,00 | 8,20 |
-| ABEV3 | Ações BR | 2 | 238 | R$ 3.784,20 | 3,69% | 15,90 | 7,62 | 5,21 |
+| ABEV3 | Ações BR | 2 | 239 | R$ 3.800,10 | 3,71% | 15,90 | 7,62 | 5,21 |
 | EGIE3 | Ações BR | 2 | 139 | R$ 3.584,81 | 3,48% | 25,79 | 16,83 | 5,88 |
 | BBSE3 | Ações BR | 1 | 90 | R$ 3.298,50 | 3,19% | 36,65 | 36,86 | 7,21 |
-| BTC | Bitcoin | 1 | 0.009043 | R$ 3.066,02 | 3,00% | 339.063,95 | — | — |
+| BTC | Bitcoin | 1 | 0.009043 | R$ 3.066,14 | 3,00% | 339.063,95 | — | — |
 | HGCR11 | FIIs | 1 | 24 | R$ 2.160,00 | 2,06% | 90,00 | 81,60 | 9,23 |
 | BTLG11 | FIIs | 1 | 22 | R$ 2.151,60 | 2,15% | 97,80 | 63,65 | 8,46 |
 | KNRI11 | FIIs | 1 | 13 | R$ 1.965,47 | 2,02% | 151,19 | 76,70 | 7,69 |
-| IAU | Internacional | 1 | 4.987433 | R$ 1.913,41 | 1,83% | 68,61 | — | — |
+| IAU | Internacional | 1 | 4.868349 | R$ 1.913,19 | 1,83% | 70,28 | — | — |
 | HGLG11 | FIIs | 1 | 13 | R$ 1.885,13 | 1,94% | 145,01 | 78,34 | 8,46 |
-| VEA | Internacional | 1 | 4.515013 | R$ 1.722,07 | 1,65% | 68,21 | — | — |
+| VEA | Internacional | 1 | 4.497996 | R$ 1.721,87 | 1,65% | 68,46 | — | — |
 | KNSC11 | FIIs | 1 | 174 | R$ 1.458,12 | 1,39% | 8,38 | 6,53 | 9,23 |
 | BBDC3 | Ações BR | 2 | 105 | R$ 1.432,20 | 1,43% | 13,64 | 13,47 | 7,94 |
 | CDII11 | FIIs | 1 | 16 | R$ 1.427,52 | 1,36% | 89,22 | 81,60 | 9,23 |
@@ -109,13 +109,13 @@
 | FLRY3 | Ações BR | 2 | 48 | R$ 1.130,40 | 1,13% | 23,55 | 6,67 | 3,97 |
 | JURO11 | FIIs | 1 | 12 | R$ 1.112,40 | 1,06% | 92,70 | 61,20 | 9,23 |
 | JSRE11 | FIIs | 1 | 18 | R$ 1.072,26 | 1,14% | 59,57 | 40,80 | 9,23 |
-| ALUP4 | Ações BR | 2 | 96 | R$ 1.064,64 | 1,04% | 11,09 | 5,45 | 4,15 |
+| ALUP4 | Ações BR | 2 | 95 | R$ 1.053,55 | 1,03% | 11,09 | 5,45 | 4,15 |
 | SAPR4 | Ações BR | 2 | 140 | R$ 961,80 | 0,95% | 6,87 | 0,65 | 3,89 |
-| VWO | Internacional | 1 | 2.901302 | R$ 892,93 | 0,85% | 55,04 | — | — |
-| IXC | Internacional | 1 | 2.741419 | R$ 892,93 | 0,85% | 58,25 | — | — |
+| VWO | Internacional | 1 | 2.898328 | R$ 892,82 | 0,85% | 55,09 | — | — |
+| IXC | Internacional | 1 | 2.777816 | R$ 892,82 | 0,85% | 57,48 | — | — |
 | VALE3 | Ações BR | 2 | 15 | R$ 858,75 | 0,88% | 57,25 | 30,12 | 5,23 |
 | LVBI11 | FIIs | 1 | 8 | R$ 817,84 | 0,88% | 102,23 | 63,65 | 8,46 |
-| KLBN4 | Ações BR | 2 | 237 | R$ 758,40 | 1,12% | 3,20 | 0,57 | 3,32 |
+| KLBN4 | Ações BR | 2 | 236 | R$ 755,20 | 1,12% | 3,20 | 0,57 | 3,32 |
 | PMLL11 | FIIs | 1 | 7 | R$ 685,72 | 0,75% | 97,96 | 81,60 | 9,23 |
 | PETR4 | Ações BR | 2 | 12 | R$ 501,72 | 0,52% | 41,81 | 41,23 | 7,14 |
 | BBAS3 | Ações BR | 2 | 28 | R$ 456,96 | 0,75% | 16,32 | 8,71 | 4,31 |
@@ -133,7 +133,7 @@
 
 ### Auditoria automática
 
-- (a) Sobra não alocada: R$ 4,77 ✅
+- (a) Sobra não alocada: R$ 5,28 ❌
 - (b) Maior ativo pós-aporte: VOO 8,06% (teto 10%); violações por ativo: nenhuma ✅
 - (b) Maior setor pós-aporte: Bancos 8,71% (teto 15%); violações por setor: nenhuma ✅
 - (c) FIIs com nota e preço-teto: 19/19; ETFs com nota e preço: 7/7
@@ -143,11 +143,11 @@
 
 | Classe | Hoje | Aporte | Pós-aporte | Meta | Banda |
 |---|---|---|---|---|---|
-| Ações BR | 41,71% | R$ 19.688,49 | **20,67%** | 35% | 30–40% |
-| Renda Fixa | 15,67% | R$ 14.968,89 | **15,00%** | 15% | 10–20% |
-| Internacional | 9,84% | R$ 25.703,51 | **25,00%** | 25% | 20–30% |
-| FIIs | 25,21% | R$ 21.847,63 | **22,00%** | 22% | 17–27% |
-| Bitcoin | 1,58% | R$ 3.066,02 | **3,00%** | 3% | 2–4% |
+| Ações BR | 41,68% | R$ 19.688,49 | **20,66%** | 35% | 30–40% |
+| Renda Fixa | 15,66% | R$ 14.969,68 | **15,00%** | 15% | 10–20% |
+| Internacional | 9,92% | R$ 25.700,48 | **25,00%** | 25% | 20–30% |
+| FIIs | 25,19% | R$ 21.847,63 | **22,00%** | 22% | 17–27% |
+| Bitcoin | 1,58% | R$ 3.066,14 | **3,00%** | 3% | 2–4% |
 | Caixa / Trânsito | 5,99% | R$ -278,12 | **0,00%** | 0% | 0–10% |
 
 
@@ -203,11 +203,7 @@ AVISOS (nao reprovam; o Advogado do Diabo deve tratar):
   ! KLBN4 : ROE 12m (8.9%) x ROE 5a (28.9%) divergem > 10 p.p.
   ! VALE3 : ROE 12m (13.6%) x ROE 5a (30.4%) divergem > 10 p.p.
   ! SAPR4 : ROE 12m (4.2%) x ROE 5a (14.9%) divergem > 10 p.p.
-RESULTADO: 4 DIVERGENCIA(S)
-  - relatorio HGLG11 : preco (esperado 145.01, encontrado 143.02)
-  - relatorio HGLG11 : DY recorrente (esperado 7.9, encontrado 8.1)
-  - relatorio HGLG11 : P/VP (esperado 0.88, encontrado 0.87)
-  - relatorio HGLG11 : margem (esperado -48.1, encontrado -46.1)
+RESULTADO: ZERO DIVERGENCIAS
 
 ## Parecer do Advogado do Diabo
 
@@ -332,6 +328,55 @@ RESULTADO: 4 DIVERGENCIA(S)
 ### Decisão final do CEO
 
 O CEO **adota o consenso final do Card 06** (nenhum ativo em Quarentena; tetos da tabela acima). Divergências entre cards estão no campo `divergencia` do consenso em `premissas.json`. Pendência: confirmar em RI/CVM/FundosNet os dados de todos os ativos (em especial KLBN4 e SAPR4) antes de ordens reais.
+
+## Auditoria final do dia 25 (Card 06) e decisões do CEO
+
+Rodei os números do zero sobre `carteira_dados.json` e `simulacao_dia25*.json`. Os valores que você citou estão desatualizados. A simulação regenerada às 18:03 usa patrimônio pós-aporte de R$ 104.643,58, teto de ativo R$ 10.464,36 e teto de setor R$ 15.696,54. A sobra agora é R$ 5,28, não R$ 5,09.
+
+**(a) Sobra:** confere em R$ 5,28 (verba R$ 100.278,12 menos distribuído R$ 100.272,84). É resíduo de lote inteiro em ações e FIIs, 0,005% do patrimônio. O auto-check marca ❌ porque exige sobra zero. Ou o CEO aceita o resíduo por escrito, ou fecha com 1 cota de um ativo barato.
+
+**(b) Tetos:** confere, sem violação.
+- Maior ativo: VOO 8,06%, depois SPHQ 7,61% e os dois Tesouros com 7,15% cada. Todos abaixo de 10%.
+- Maior setor: Bancos 8,71% (ITSA4 6,53% + BBDC3 1,43% + BBAS3 0,75%). Seguros 7,21%, Energia 6,18%, Logística 5,26%. Todos abaixo de 15%.
+
+**(c) Classes:** cravadas, com tolerância de arredondamento.
+- Ações 34,999%, FIIs 21,996%, Internacional 25,000%, Renda Fixa 15,000%, Bitcoin 3,000%.
+- O caixa zera de propósito.
+- No modo estrito Ações cai para 20,66%, fora da banda de 30–40%, e sobram R$ 15.005 em caixa. É o desenho do modo, mas não dá para publicá-lo como alocação.
+
+**(d) Papel e Tijolo:** conta refeita sobre os FIIs pós-aporte (R$ 23.017).
+- Tijolo R$ 16.677 = 72,5%.
+- Papel R$ 6.341 = 27,5%.
+- Papel ≤ 40% e Tijolo ≥ 60% estão cumpridos, dentro do neutro 70/30.
+
+**(e) ETFs:** os preços batem com o `carteira_dados.json` atual, mas o arquivo não traz fonte nem data de fechamento de 03/12. Não consigo atestar "preço real de 03/12". Preços usados: VOO 679,57, SPHQ 84,03, XLP 91,68, IAU 70,28, VEA 68,46, VWO 55,09, IXC 57,48.
+- Pesos pós-aporte no bloco: VOO 32,2%, SPHQ 30,5%, XLP 16,6%, IAU 7,3%, VEA 6,6%.
+- VWO e IXC estão **idênticos**: R$ 892,82 cada, 3,4% do bloco. É empate por teto de 4% igual no consenso, não "pesos distintos".
+
+**(f) Bloqueados a R$ 0,00:** só o KNCR11 aparece no Nível 0, por P/VP > 1,00. Três ressalvas:
+- O IFRI11 (radar, só monitorada) também não recebe nada e **não aparece** na tabela de Nível 0.
+- O Tesouro IPCA+ 2032 não recebe compra, o que é esperado, mas também não é explicado.
+- O P/VP de 1,03 do KNCR11 vem de fonte web de maio/2026, sem data oficial.
+
+**(g) O que impede publicar:**
+1. **Nível 2 acima do teto.** São 12 ações, R$ 20.473, com preço acima do teto: KLBN4 3,20 contra 0,57, SAPR4 6,87 contra 0,65, WEGE3 48,63 contra 12,67, ABEV3, VALE3, FLRY3, ALUP4, BBAS3, CMIG4, entre outras. Isso contradiz "preço é filtro contra ágio absurdo". Os DCFs de KLBN4 e SAPR4 também parecem distorcidos por LPA baixo, e o validador avisa de ROE 12m contra ROE 5a. O CEO precisa justificar por escrito ou exigir normalização do LPA antes.
+2. **Rótulo "Nível 1" nos FIIs.** 18 FIIs (R$ 21.848) estão marcados Nível 1, "abaixo do teto", mas o preço fica acima do teto da própria tabela. Exemplos: HGLG11 145,01 contra 78,34, BTLG11 97,80 contra 63,65, HGCR11 90,00 contra 81,60. Ou o teto de FII é outra métrica e o rótulo está errado, ou a cascata está comprando acima do teto.
+3. **Sobra de R$ 5,28** com o auto-check em ❌ (item a).
+4. **Dados não confirmados.** Faltam informe oficial dos FIIs (P/VP, cobertura, vacância), taxas do site do Tesouro e cotações datadas dos ETFs.
+5. **Premissas dos pareceres.** Pareceres 02 a 04 usam `premissas.json` e imprensa. O parecer 05 calcula o aporte sobre R$ 1.000, não R$ 100.000.
+6. **Rodada de pareceres.** Os pareceres 02 a 05 ainda são de 17:18–17:32, antes do ajuste de `premissas.json` às 18:02. O parecer 06 de 18:01 também precede o ajuste. Vale o 06 reconferir o consenso antes de publicar.
+
+O validador está limpo: ZERO DIVERGENCIAS, com avisos de KLBN4, VALE3 e SAPR4. O problema é a coerência das regras (itens 1 e 2), não a conta.
+
+
+### Decisões do CEO sobre os pontos levantados pelo 06
+
+- **Nível 2 acima do teto (12 ações, R$ 20.473):** decisão do dono da carteira (ordem de 03/12): o peso vem da qualidade × risco e o preço não bloqueia compra; o consenso limita cada ação a 2%–4% (demais) e o núcleo leva ~75% do bloco. Não bloqueia a publicação; é risco assumido e declarado. KLBN4 e SAPR4 seguem sem confirmação de LPA/VPA por PN.
+- **Rótulo "Nível 1" nos FIIs:** corrigido no app: para FII, Nível 1 = P/VP ≤ 1,00 (regra do dono), não "abaixo do preço-teto" Gordon.
+- **Sobra de R$ 5,28:** aceita por escrito: resíduo de lote inteiro (0,005% do patrimônio).
+- **VWO e IXC com o mesmo valor:** empate pelo teto de 4% igual no consenso do Card 05 (não é falha do motor); revisável pelo dono.
+- **Cotações dos ETFs:** vêm do Yahoo (chart v8) via `cotacoes_etf.ps1` e `cotacoes.js`, com data de 03/12/2026 gravada em `precoData`.
+- **Pareceres 02–05 anteriores ao último ajuste de premissas:** só os preços dos ETFs mudaram depois deles (cotação real); o consenso do 06 foi retranscrito.
 
 ## 3. Pendências do dono
 

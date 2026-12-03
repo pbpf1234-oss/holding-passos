@@ -1,5 +1,5 @@
 'use strict';
-const V = 'hpp-v11';
+const V = 'hpp-v13';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'motor_aporte.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -13,6 +13,10 @@ self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
   // dados do ComitÃª/robÃ´: rede primeiro (sempre a versÃ£o mais nova), cache sÃ³ offline
+  if (new URL(r.url).pathname.endsWith('cotacoes.json')) {
+    e.respondWith(caches.open('hpp-data').then(c => fetch(r, { cache: 'no-store' }).then(res => { if (res.ok) c.put('/__cotacoes', res.clone()); return res; }).catch(() => c.match('/__cotacoes'))));
+    return;
+  }
   if (new URL(r.url).pathname.endsWith('carteira_dados.json')) {
     e.respondWith(caches.open('hpp-data').then(c => fetch(r, { cache: 'no-store' }).then(res => { if (res.ok) c.put('/__carteira', res.clone()); return res; }).catch(() => c.match('/__carteira'))));
     return;
