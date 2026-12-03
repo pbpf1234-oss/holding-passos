@@ -396,9 +396,10 @@ function relatorio() {
   P.compras.forEach(c => { const a = c.a; L.push(`- ${a.ticker} (${c.classe}${a.setor !== '—' ? '/' + a.setor : ''}): ${a.nota1 ? '' : (c.frac ? nf(c.un, 4) : c.un) + ' un. '}≈ ${brl(c.valor)}${a.nota != null ? ` | Nota ${nf(a.nota, 1)}/${a.notaMax}` : ''}${pvEf(a) != null ? ` | P/VP ${nf(pvEf(a))}` : ''}${tetoEf(a) ? ` | Teto ${nf(tetoEf(a))}` : ''}${escolas(a) ? ' | ' + escolas(a) : ''}`); });
   L.push(`- Sobra não alocada: ${brl(P.sobra)}`);
   P.notas.forEach(n => L.push('  ⚠ ' + n));
-  const fora = S.ativos.filter(a => a.status !== ST[0] || (tetoEf(a) && a.preco > tetoEf(a)));
+  const comprados = new Set(P.compras.map(c => c.a.id)), motivoRank = {}; Object.values(P.rank).forEach(r => r.forEach(x => { motivoRank[x.a.id] = x.reasons; }));
+  const fora = S.ativos.filter(a => ['acoes', 'fiis', 'etfs'].includes(a.classe) && !comprados.has(a.id));   // so quem realmente ficou SEM compra neste plano
   L.push('', '5) ATIVOS FORA DO RADAR');
-  if (!fora.length) L.push('- nenhum'); fora.forEach(a => L.push(`- ${a.ticker}: ${a.status !== ST[0] ? a.status : 'acima do preço-teto'}`));
+  if (!fora.length) L.push('- nenhum'); fora.forEach(a => L.push(`- ${a.ticker}: ${(motivoRank[a.id] && motivoRank[a.id].length) ? motivoRank[a.id].join('; ') : (a.status !== ST[0] ? a.status : 'sem verba na cascata')}`));
   const sn = S.ativos.filter(a => (a.classe === 'acoes' || a.classe === 'fiis') && a.nota == null);
   if (sn.length) L.push('', '6) SEM NOTA DO CERRADO: ' + sn.map(a => a.ticker).join(', '));
   if (S.pareceres.length) { L.push('', '7) ÚLTIMOS PARECERES (Bull vs Bear)'); S.pareceres.slice(0, 3).forEach(p => L.push(`- ${p.ticker}: ${p.concl || ''}\n  Bull: ${(p.bull || '').slice(0, 220)}\n  Bear: ${(p.bear || '').slice(0, 220)}`)); }

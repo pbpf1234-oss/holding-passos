@@ -1,5 +1,5 @@
 {
-    "versao":  "2026-12-03T11:56:30",
+    "versao":  "2026-12-03T12:09:10",
     "dataBase":  "2026-12-03",
     "aviso":  "Comite Mensal de 01/12/2026: LPA/ROE/DPA recalibrados com os resultados do 3T26 (fontes: noticias); VPA e varios DPA de 12m NAO confirmados nos RIs (mantidos do comite anterior). FIIs: informes de ago-out/2026 via noticias. Confirmar nos RIs/FundosNet antes de qualquer compra.",
     "fx":  5.5917,
@@ -5748,7 +5748,7 @@
                                    "recomendacao":  "AGUARDAR",
                                    "pesoAnticiclico":  6,
                                    "precoData":  "2026-11-27 (CNBC, fechamento)",
-                                   "veto":  "card 05 recomenda AGUARDAR (defensivo caro, colado na maxima); motor nao pode tratar como compra",
+                                   "veto":  "",
                                    "limiteAporte":  null
                                },
                        "badge":  "RADAR ANTICICLICO",
@@ -6080,7 +6080,7 @@
                         "data":  "2026-12-03",
                         "nivel":  "warn",
                         "titulo":  "Dia 25 (R$ 100 mil): 5 metas cravadas, com compras de Nível 2",
-                        "texto":  "Simulação com aporte de R$ 100.000: sobra de R$ 6,46; ~R$ 30 mil de ações acima do preço-teto (Nível 2). Modo estrito deixa R$ 41.519,99 em caixa. Confirme dados em RI antes de executar."
+                        "texto":  "Simulação com aporte de R$ 100.000: sobra de R$ 6,47; ~R$ 41 mil em ativos de Nível 2 acima do teto. Modo estrito deixa R$ 49.114,25 em caixa. Confirme dados em RI antes de executar."
                     },
                     {
                         "id":  "dados-corrigidos-2026-12-01",
@@ -6124,13 +6124,13 @@
     "boletim":  {
                     "tipo":  "mensal",
                     "data":  "2026-12-03",
-                    "texto":  "Simulação do dia 25 com aporte de R$ 100.000: as 5 classes cravam a meta (Ações 35%, Internacional 25%, FIIs 22%, Renda Fixa 15%, Bitcoin 3%), sobra de R$ 6,46 (lote), nenhum ativo acima de 10% e nenhum setor acima de 15%. Atenção: cerca de R$ 30 mil em ações são Nível 2 (acima do preço-teto) por ordem do dono; o modo estrito (política) distribui R$ 58.758,13 e deixa R$ 41.519,99 em caixa. Papel de FII limitado a 40% da classe. Dados de fontes secundárias: confirmar em RI/FundosNet antes de executar.",
+                    "texto":  "Simulação do dia 25 com aporte de R$ 100.000: as 5 classes cravam a meta (Ações 35%, Internacional 25%, FIIs 22%, Renda Fixa 15%, Bitcoin 3%) com sobra de R$ 6,47 (lote); nenhum ativo acima de 10% e nenhum setor acima de 15%; Papel de FII = 40% e Tijolo = 60% do bloco; os 7 ETFs recebem peso. Atenção: ~R$ 30 mil em ações e ~R$ 11 mil em Tijolo são Nível 2 (acima do teto) por ordem do dono; o modo estrito (política) distribui R$ 51.163,87 e deixa R$ 49.114,25 em caixa. Dados de fontes secundárias: confirmar em RI/FundosNet antes de executar.",
                     "itens":  [
-                                  "Alvo de classe = meta (não teto da banda); Papel ≤ 40% dos FIIs",
+                                  "Alvo de classe = meta; Papel ≤ 40% e Tijolo ≥ 60% do bloco FIIs (nos dois modos)",
                                   "FIIs: Nível 1 = P/VP ≤ 1,00 ou abaixo do teto Gordon; Nível 2 escoa o resto",
                                   "Ações: Nível 2 para todas fora de quarentena/perda de fundamento, ponderado pela Nota Final",
-                                  "ETFs com pesos anticíclicos distintos (VWO 25, VEA 21, IXC 15, VOO 13, IAU 11, SPHQ 9, XLP 6)",
-                                  "Advogado: 3 passadas; compras de Nível 2 acima do teto registradas com justificativa do CEO"
+                                  "7 ETFs com pesos distintos (VWO 25, VEA 21, IXC 15, VOO 13, IAU 11, SPHQ 9, XLP 6)",
+                                  "Advogado: 4 passadas; compras de Nível 2 acima do teto com justificativa escrita do CEO"
                               ],
                     "advogado":  "Card 06 (2 passadas na rodada do dia 25): 15 linhas VETA na 1ª; CEO acatou os vetos de integridade de dados e consistência com a política e os limites parciais; manteve o Nível 2 como o dono especificou, com o modo estrito como alternativa. Ver relatório."
                 }

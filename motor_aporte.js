@@ -154,7 +154,17 @@
     const verba = {}; for (const id in need) verba[id] = need[id] * escala;
     let sobra = investivel - Object.values(verba).reduce((s, x) => s + x, 0);
     const sobraCl = {};
-    for (const id of ORDEM) { if (verba[id] == null) continue; sobraCl[id] = rodarClasse(id, verba[id]); }
+    // banda Tijolo x Papel na composicao REAL pos-aporte: Papel <= 40% do bloco FIIs (= 2/3 do Tijolo); o excedente de Papel volta ao caixa
+    function aparaPapel() {
+      for (let g = 0; g < 400; g++) {
+        const cf = Object.values(compras).filter(c => c.a.classe === 'fiis'), pap = cf.filter(c => tipo(c.a) === 'Papel');
+        const papV = setAtual['G:Papel'] + pap.reduce((s, c) => s + c.valor, 0), totV = (clsVal.fiis || 0) + cf.reduce((s, c) => s + c.valor, 0), tijV = totV - papV;
+        if (papV <= 2 / 3 * tijV + 1e-6) return;
+        const c = pap.filter(x => x.un > 0).sort((p, q) => q.valor - p.valor)[0]; if (!c) return;
+        const p = pB(c.a); c.un -= 1; c.valor -= p; if (c.n2 >= c.n1) c.n2 -= p; else c.n1 -= p; ctx.bv[c.a.id] -= p; for (const s of keysDe(c.a)) ctx.secAdd[s] -= p; sobraCl.fiis += p;
+      }
+    }
+    for (const id of ORDEM) { if (verba[id] == null) continue; sobraCl[id] = rodarClasse(id, verba[id]); if (id === 'fiis') aparaPapel(); }
     let left = sobra + Object.values(sobraCl).reduce((s, x) => s + x, 0);
     // ---------- cascata entre classes (so ate a META: cravar as metas, nunca estourar classe; o que nao couber fica em caixa) ----------
     for (let pass = 0; pass < 6 && left > 0.5 && !inp.estrito; pass++) {

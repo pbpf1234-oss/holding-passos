@@ -7,9 +7,9 @@
 - Patrimônio atual **R$ 4.637,56** (preços-base de 02–03/12; câmbio 5,5917). Simulação do dia 25: aporte **R$ 100.000,00** + caixa/trânsito de **R$ 278,12** (já incluso no patrimônio e liberado) = **pós-aporte R$ 104.637,56**; teto por ativo 10% = **R$ 10.463,76**; teto por setor 15% = **R$ 15.695,63**.
 - **Motor novo (`motor_aporte.js`, fonte única do app e da simulação):** metas, teto de 10% por ativo/título e 15% por setor usam o patrimônio **pós-aporte**; cascata Nível 0 (bloqueio), Nível 1 (abaixo do preço-teto, proporcional à Nota Final), Nível 2 (escoamento para Nota Final ≥ 7,5, penalizado pela distância acima do teto) e escoamento entre classes até a banda máxima. Renda Fixa passou a ter 3 títulos (IPCA+ 2032 em carteira, mais IPCA+ 2035 e 2045 do Tesouro Transparente de 02/12) para respeitar o teto de 10% por título.
 - **Cobertura de dados (item c):** 19 FIIs da Carteira Ideal (+ IFRI11 monitorado) e os 7 ETFs agora têm nota, preço e preço-teto no motor (FIIs de radar entram como FII normal com qtd 0).
-- **Resultado da simulação (cascata, com os vetos do Advogado acatados):** distribuído **R$ 100.271,66**, sobra **R$ 6,46**. **Modo estrito (política: sem Nível 2):** distribuído **R$ 58.758,13**, sobra **R$ 41.519,99 em caixa**.
-- **Como a sobra foi zerada (ordens do dono, 03/12):** (1) o alvo de cada classe é a **meta** (não o teto da banda); (2) FII entra no Nível 1 com **P/VP ≤ 1,00 ou abaixo do teto Gordon** (Papel só trava com P/VP > 1,00; o Papel fica limitado a 40% da classe FIIs, banda 70/30 até 60/40); FII com cobertura de 85% a 100% ou Cerrado 8/13 só entra no Nível 2 (abaixo de 85% bloqueia); (3) o Nível 2 das ações escoa para todas as fora de quarentena/perda de fundamento, ponderado pela Nota Final (mínimo do Nível 2 = 0); (4) ETFs com pesos anticíclicos distintos (card 05: VWO 25, VEA 21, IXC 15, VOO 13, IAU 11, SPHQ 9, XLP 6).
-- **O preço dessa decisão (aviso do Advogado do Diabo):** cerca de **R$ 30 mil em ações são compradas acima do preço-teto** (de +1% a +280%; ex.: WEGE3 e VALE3 muito acima do teto, VALE3 com Cerrado 5,9) e a maior parte dos FIIs de Nível 1/2 também está acima do teto Gordon. **No modo estrito (política), a sobra em caixa é de R$ 41.519,99.** A escolha entre cascata e estrito é do dono; a recomendação do CEO continua sendo o modo estrito, ou a cascata só com ordem limitada.
+- **Resultado da simulação (cascata, com os vetos do Advogado acatados):** distribuído **R$ 100.271,65**, sobra **R$ 6,47**. **Modo estrito (política: sem Nível 2):** distribuído **R$ 51.163,87**, sobra **R$ 49.114,25 em caixa**.
+- **Como a sobra foi zerada (ordens do dono, 03/12):** (1) o alvo de cada classe é a **meta** (não o teto da banda); (2) FII entra no Nível 1 com **P/VP ≤ 1,00 ou abaixo do teto Gordon** (Papel só trava com P/VP > 1,00; o Papel fica limitado a 40% do bloco FIIs pós-aporte e o Tijolo tem no mínimo 60%, banda 70/30 até 60/40); FII com cobertura de 85% a 100% ou Cerrado 8/13 só entra no Nível 2 (abaixo de 85% bloqueia); (3) o Nível 2 das ações escoa para todas as fora de quarentena/perda de fundamento, ponderado pela Nota Final (mínimo do Nível 2 = 0); (4) ETFs com pesos anticíclicos distintos (card 05: VWO 25, VEA 21, IXC 15, VOO 13, IAU 11, SPHQ 9, XLP 6).
+- **O preço dessa decisão (aviso do Advogado do Diabo):** cerca de **R$ 30 mil em ações são compradas acima do preço-teto** (de +1% a +280%; ex.: WEGE3 e VALE3 muito acima do teto, VALE3 com Cerrado 5,9) e a maior parte dos FIIs de Nível 1/2 também está acima do teto Gordon. **No modo estrito (política), a sobra em caixa é de R$ 49.114,25.** A escolha entre cascata e estrito é do dono; a recomendação do CEO continua sendo o modo estrito, ou a cascata só com ordem limitada.
 ## Simulação do dia 25 — cascata (resultado do motor)
 
 ### Classes no pós-aporte
@@ -18,7 +18,7 @@
 |---|---|---|---|---|---|
 | Ações BR | 41,73% | R$ 34.686,03 | **35,00%** | 35% | 30–40% |
 | Renda Fixa | 15,68% | R$ 14.968,75 | **15,00%** | 15% | 10–20% |
-| Internacional | 9,84% | R$ 25.703,01 | **25,00%** | 25% | 20–30% |
+| Internacional | 9,84% | R$ 25.703,00 | **25,00%** | 25% | 20–30% |
 | FIIs | 25,18% | R$ 21.847,91 | **22,00%** | 22% | 17–27% |
 | Bitcoin | 1,58% | R$ 3.065,96 | **3,00%** | 3% | 2–4% |
 | Caixa / Trânsito | 6,00% | R$ -278,12 | **0,00%** | 0% | 0–10% |
@@ -29,16 +29,16 @@
 |---|---|---|---|---|---|---|---|---|
 | Tesouro IPCA+ 2045 | Renda Fixa | 1 | 5.4939 | R$ 7.484,39 | 7,15% | 1.362,31 | — | — |
 | Tesouro IPCA+ 2035 | Renda Fixa | 1 | 2.8482 | R$ 7.484,36 | 7,15% | 2.627,75 | — | — |
-| VWO | Internacional | 1 | 23.798507 | R$ 7.324,40 | 7,00% | 55,04 | — | — |
+| VWO | Internacional | 1 | 22.229374 | R$ 6.841,47 | 6,54% | 55,04 | — | — |
 | EGIE3 | Ações BR | 2 | 253 | R$ 6.524,87 | 6,28% | 25,79 | 16,83 | 5,88 |
 | CMIG4 | Ações BR | 2 | 548 | R$ 6.154,04 | 6,20% | 11,23 | 6,73 | 6,73 |
-| VEA | Internacional | 1 | 16.130929 | R$ 6.152,50 | 5,88% | 68,21 | — | — |
+| VEA | Internacional | 1 | 15.067351 | R$ 5.746,84 | 5,49% | 68,21 | — | — |
 | VALE3 | Ações BR | 2 | 91 | R$ 5.209,75 | 5,03% | 57,25 | 30,12 | 5,23 |
-| IXC | Internacional | 1 | 13.492221 | R$ 4.394,64 | 4,20% | 58,25 | — | — |
 | ABEV3 | Ações BR | 2 | 274 | R$ 4.356,60 | 4,24% | 15,90 | 7,62 | 5,21 |
-| VOO | Internacional | 1 | 1.007737 | R$ 3.808,69 | 3,78% | 675,90 | — | — |
-| IAU | Internacional | 1 | 8.400273 | R$ 3.222,74 | 3,08% | 68,61 | — | — |
+| IXC | Internacional | 1 | 12.602624 | R$ 4.104,88 | 3,92% | 58,25 | — | — |
+| VOO | Internacional | 1 | 0.941293 | R$ 3.557,57 | 3,54% | 675,90 | — | — |
 | BTC | Bitcoin | 1 | 0.009042 | R$ 3.065,96 | 3,00% | 339.063,95 | — | — |
+| IAU | Internacional | 1 | 7.846409 | R$ 3.010,25 | 2,88% | 68,61 | — | — |
 | ITSA4 | Ações BR | 1 | 200 | R$ 2.726,00 | 2,68% | 13,63 | 13,82 | 8,78 |
 | ALZR11 | FIIs | 2 | 266 | R$ 2.620,10 | 2,54% | 9,85 | 8,60 | 8,46 |
 | ALUP4 | Ações BR | 2 | 232 | R$ 2.572,88 | 2,48% | 11,09 | 5,45 | 4,15 |
@@ -53,6 +53,7 @@
 | KNRI11 | FIIs | 2 | 12 | R$ 1.814,28 | 1,88% | 151,19 | 98,31 | 7,69 |
 | HGCR11 | FIIs | 1 | 20 | R$ 1.800,00 | 1,72% | 90,00 | 81,60 | 9,23 |
 | PSSA3 | Ações BR | 1 | 40 | R$ 1.756,00 | 1,72% | 43,90 | 50,00 | 8,20 |
+| XLP | Internacional | 1 | 3.168333 | R$ 1.641,95 | 1,57% | 92,68 | — | — |
 | WEGE3 | Ações BR | 2 | 32 | R$ 1.556,16 | 1,77% | 48,63 | 12,67 | 4,59 |
 | FLRY3 | Ações BR | 2 | 63 | R$ 1.483,65 | 1,46% | 23,55 | 6,67 | 3,97 |
 | PMLL11 | FIIs | 1 | 10 | R$ 979,60 | 1,03% | 97,96 | 94,63 | 9,23 |
@@ -76,11 +77,10 @@
 | RBVA11 | em quarentena; dividendo nao coberto pelo recorrente (cobertura 69%) |
 | HSLG11 | em quarentena; nota Cerrado FIIs 8/13 < 9 (so Nivel 2); dividendo nao coberto pelo recorrente (cobertura 95%) (so Nivel 2) |
 | AFHI11 | dividendo nao coberto pelo recorrente (cobertura 81%); nota Cerrado FIIs 8/13 < 9 (so Nivel 2) |
-| XLP | veto do Advogado do Diabo: card 05 recomenda AGUARDAR (defensivo caro, colado na maxima); motor nao pode tratar como  |
 
 ### Auditoria automática
 
-- (a) Sobra não alocada: R$ 6,46 ❌
+- (a) Sobra não alocada: R$ 6,47 ❌
 - (b) Maior ativo pós-aporte: Tesouro IPCA+ 2045 7,15% (teto 10%); violações por ativo: nenhuma ✅
 - (b) Maior setor pós-aporte: Energia Elétrica 14,97% (teto 15%); violações por setor: nenhuma ✅
 - (c) FIIs com nota e preço-teto: 19/19; ETFs com nota e preço: 7/7
@@ -93,8 +93,8 @@
 |---|---|---|---|
 | Ações BR | R$ 4.482,00 | 6,13% | 35% |
 | Renda Fixa | R$ 14.968,75 | 15,00% | 15% |
-| Internacional | R$ 25.703,01 | 25,00% | 25% |
-| FIIs | R$ 10.538,41 | 11,19% | 22% |
+| Internacional | R$ 25.703,00 | 25,00% | 25% |
+| FIIs | R$ 2.944,16 | 3,93% | 22% |
 | Bitcoin | R$ 3.065,96 | 3,00% | 3% |
 | Caixa / Trânsito | R$ -278,12 | 0,00% | 0% |
 
@@ -151,10 +151,12 @@ Card 06 em duas passadas (a íntegra está em `pareceres/parecer_06_advogado.md`
 | Ativo | Veredito do Advogado | Decisão do CEO |
 |---|---|---|
 | PSSA3, ITSA4, PMLL11, JSRE11, SPHQ, BBDC3 | REBAIXA (limites parciais) | **Acatado:** `limiteAporte` R$ 1.756,00 / 2.726,00 / 979,60 / 357,42 / 800,04 / 2.346,08 |
-| BBSE3, LVBI11, HGRE11, XLP | VETA | **Acatado:** Nível 0 (`vetoAdvogado`) |
+| BBSE3, LVBI11, HGRE11 | VETA | **Acatado:** Nível 0 (`vetoAdvogado`) |
+| XLP | VETA (card 05 recomenda AGUARDAR) | **Não acatado (ordem do dono):** os 7 ETFs da AUVP recebem peso; XLP entra com o menor peso (6) |
+| Tijolo de Nível 2 (ALZR11, BTLG11, HGBS11, XPML11, KNRI11): ~R$ 11,3 mil acima do teto Gordon e com cobertura de 85% a 97% | VETA | **Não acatado (justificado):** o dono ordenou Tijolo ≥ 60% do bloco FIIs com escoamento de Nível 2 nos fundos fora de quarentena; fundos com cobertura < 85% (HGLG11, HGRU11, LVBI11) continuam bloqueados. Risco: corte de rendimento; execute só após conferir o informe mensal e a cobertura |
 | Ações de Nível 2 acima do teto (EGIE3, CMIG4, VALE3, ABEV3, ALUP4, WEGE3, FLRY3) | VETA (R$ ~30 mil acima do teto; VALE3 com Cerrado 5,9 < 7) | **Não acatado (justificado):** o dono ordenou o escoamento do Nível 2 para todas as ações fora de quarentena/perda de fundamento, ponderado pela Nota Final, para cravar a meta de 35%. Cada compra está rotulada Nível 2 no app e no relatório. Risco: pagar até 3,8x o teto; executar só com ordem limitada ou usar o modo estrito |
 | JURO11, CDII11, IFRI11, KNSC11, HGCR11 (Papel) | VETA (P/VP só de agregador) | **Não acatado (justificado):** ordem do dono: Papel só trava com P/VP > 1,00. Condição de execução: confirmar o P/VP no informe oficial antes de comprar; JURO11 depende ainda da titularidade fiscal (PF × PJ) |
-| FIIs: 89% em Papel | Acima de 60/40 | **Corrigido:** teto de Papel = 40% da classe FIIs (aplicado no motor) |
+| FIIs: 89% em Papel (e 78,6% no modo estrito) | Acima de 60/40 | **Corrigido:** Papel ≤ 40% do bloco FIIs na composição real pós-aporte, nos dois modos (o excedente volta ao caixa) |
 | Pesos dos 7 ETFs iguais em pares | Rejeitado pela auditoria | **Corrigido:** card 05 reemitiu pesos distintos |
 | Relatório/boletim de R$ 50.000 desatualizados | Fonte única | **Corrigido:** relatório, boletim e alerta regenerados para R$ 100.000 |
 | Rótulo "Nível 1" nos FIIs | P/VP ≤ 1 pode estar acima do teto Gordon | **Registrado:** para FIIs, Nível 1 = P/VP ≤ 1,00 **ou** abaixo do teto Gordon || Estrutura do Nível 2 (compra acima do teto) | VETA estrutural: viola o §4 da política | **Não acatado integralmente.** A cascata foi ordenada pelo dono; por isso o app tem o **modo estrito** e este relatório traz os dois resultados. **Recomendação do CEO:** executar o modo estrito, ou a cascata somente com ordem limitada no preço-teto |
@@ -164,7 +166,7 @@ Card 06 em duas passadas (a íntegra está em `pareceres/parecer_06_advogado.md`
 
 ### Auditoria da simulação (itens a–d da ordem)
 
-- **(a) Sobra não alocada:** cascata R$ 6,46 (centavos de lote); estrito R$ 41.519,99 (política: Nível 2 desligado).
+- **(a) Sobra não alocada:** cascata R$ 6,47 (centavos de lote); estrito R$ 49.114,25 (política: Nível 2 desligado).
 - **(b) Tetos pós-aporte:** maior ativo Tesouro IPCA+ 2045 7,15% (teto 10% = R$ 10.463,76); maior setor Energia Elétrica 14,97% (teto 15% = R$ 15.695,63). Violações por ativo: nenhuma; por setor: nenhuma.
 - **(c) Notas e preços:** FIIs com nota e preço-teto 19/19; ETFs com nota e preço 7/7.
 - **(d) Fonte única de verdade:** `motor_aporte.js` calcula a distribuição para o app (`app.js`) e para a simulação (`simular_dia25.ps1`); `valuation.ps1` calcula todos os números de valuation; este relatório usa as tabelas do validador. O app usa cotação ao vivo para o patrimônio e pode diferir em centavos da simulação (que usa os preços-base do Comitê).
