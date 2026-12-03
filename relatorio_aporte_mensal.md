@@ -6,7 +6,7 @@
 > Confirmar nas fontes primárias antes de qualquer compra. Novas metas AUVP vigentes (Ações 35% · FIIs 22% · Internacional 25% · Renda Fixa 15% · Bitcoin 3%).
 
 ## 1. Resumo executivo
-- Patrimônio consolidado: **R$ 4.713,68** (preços-base de 01/12/2026; nenhuma cotação foi atualizada nesta rodada). Sem mudança de posições.
+- Patrimônio consolidado: **R$ 4.714,61** (preços-base de 01/12/2026; nenhuma cotação foi atualizada nesta rodada). Sem mudança de posições.
 - **Nenhuma ação e nenhum FII está em COMPRAR.** Os COMPRAR dos cards 02 (ITSA4, VALE3, PSSA3, BBSE3, SAPR4), 03 (PETR4) e 04 (HGRE11, JSRE11, PMLL11) foram **vetados ou rebaixados pelo Advogado do Diabo** e o **motor não os aprova** (preço acima do máximo ou nota < 7); decisão do CEO abaixo.
 - Ações (42,4%) estão **acima da banda de 30–40%**: aporte zero. FIIs (25,0%) estão dentro da banda (17–27%) mas acima da meta de 22%: sem aporte. Nada é vendido.
 - **Aporte de R$ 1.000,00 vai para as duas classes abaixo do mínimo:** Internacional (9,7% vs mínimo 20%) e Bitcoin (1,6% vs mínimo 2%).
@@ -19,7 +19,7 @@
 |---|---|---|---|---|---|
 | Ações BR | R$ 1.999,78 | 42,4% | 35% | 30–40% | 🔴 acima — aporte zero |
 | Renda Fixa | R$ 726,98 | 15,4% | 15% | 10–20% | 🟢 dentro (acima da meta) |
-| Internacional (7 ETFs) | R$ 455,46 | 9,7% | 25% | 20–30% | 🟡 abaixo do mínimo — prioridade |
+| Internacional (7 ETFs) | R$ 456,39 | 9,7% | 25% | 20–30% | 🟡 abaixo do mínimo — prioridade |
 | FIIs (19) | R$ 1.180,17 | 25,0% | 22% | 17–27% | 🟢 dentro (acima da meta) |
 | Bitcoin | R$ 73,17 | 1,6% | 3% | 2–4% | 🟡 abaixo do mínimo — prioridade |
 | Caixa + trânsito | R$ 278,12 | 5,9% | — | — | munição / reserva tática |
@@ -36,15 +36,15 @@ Setores: Bancos 10,6% · Papel e Celulose 9,3% · Logística 9,0% · Energia El�
 - Radar diário `radar_renda_fixa_10h15.ps1`: todo dia útil 10h15 diz o que procurar no secundário do BTG/AUVP (indexador, prazo, taxa mínima vs. Tesouro, só emissor com FGC) e avisa no ntfy.
 
 ## 4. Plano de aporte (R$ 1.000,00 novos) — *ordens sugeridas; nada foi comprado*
-Base: **R$ 1.000,00 novos**; o caixa de R$ 278,12 (5,9%) **fica como reserva tática** (~5% da política). Distribuição proporcional ao que falta para as classes abaixo do mínimo chegarem à meta (patrimônio pós-aporte R$ 5.713,68):
+Base: **R$ 1.000,00 novos**; o caixa de R$ 278,12 (5,9%) **fica como reserva tática** (~5% da política). Distribuição proporcional ao que falta para as classes abaixo do mínimo chegarem à meta (patrimônio pós-aporte R$ 5.714,61):
 
 | Classe | Falta para a meta | Aporte | Ordem sugerida |
 |---|---|---|---|
-| Internacional | R$ 972,96 | **R$ 908,29** (≈ US$ 162,77 a 5,5803) | VOO ≈ US$ 96,41 + SPHQ ≈ US$ 66,35 (equaliza os dois). **Antes do próximo aporte, confirmar preço de VEA/VWO** (1º e 2º do ranking anticíclico) e reavaliar o split: SPHQ+VOO são 100% EUA |
-| Bitcoin | R$ 98,24 | **R$ 91,71** | BTC (preço-base explícito: ~US$ 56 mil; fontes divergem 7%) |
+| Internacional | R$ 972,26 | **R$ 908,21** (≈ US$ 162,42 a 5,5917) | VOO ≈ US$ 96,24 + SPHQ ≈ US$ 66,18 (equaliza os dois). **Antes do próximo aporte, confirmar preço de VEA/VWO** (1º e 2º do ranking anticíclico) e reavaliar o split: SPHQ+VOO são 100% EUA |
+| Bitcoin | R$ 98,27 | **R$ 91,79** | BTC (preço-base explícito: ~US$ 56 mil; fontes divergem 7%) |
 | Renda Fixa / Ações / FIIs | — | R$ 0,00 | RF acima da meta; Ações acima da banda; FIIs acima da meta |
 
-Depois do aporte (aprox.): Ações 35,0% · FIIs 20,7% · Internacional 23,9% · RF 12,7% · BTC 2,9% · Caixa 4,9%. **Custos:** câmbio (o 5,5803 pode estar defasado; o card 05 viu 5,5872 em 02/12), IOF e spread da remessa.
+Depois do aporte (aprox.): Ações 35,0% · FIIs 20,7% · Internacional 23,9% · RF 12,7% · BTC 2,9% · Caixa 4,9%. **Custos:** câmbio (câmbio-base 5,5917, AwesomeAPI de 02/12 18:29; o card 05 viu 5,5872), IOF e spread da remessa.
 Correção de conta feita pelo CEO (apontada pelo Advogado): R$ 880 equivaleriam a **US$ 157,5**, não US$ 79.
 
 ## 5. Valuation completo (DCF conservador, Bazin, Graham, Cerrado)
