@@ -26,3 +26,11 @@ Cite fonte e data de cada número; se não confirmar, escreva "NÃO CONFIRMADO" 
 Seções `## Macro`, `## ETFs (ranking anticíclico)`, `## Renda Fixa`, `## Bitcoin`, `## Rebalanceamento`, `## Agenda`, `## Riscos e recomendações` e um bloco ```json final com
 `{ "politicaRF": {"ipcaLongoAtual": 0.0, "fonteTaxa": "", "faixa": "", "titulo": ""}, "taxasTesouro": {...}, "etfs": { "SPHQ": {"score":0,"rank":0,"recomendacao":"","porque":""}, "...": {} }, "fx": {...}, "aporte": {...} }`.
 **A última linha do arquivo deve ser exatamente:** `## FIM DO PARECER`
+
+
+## RODADA DIA 25 (simulacao 03/12/2026) - ORDEM ADICIONAL DO CEO
+O aporte simulado e de R$ 50.000,00 (patrimonio pos-aporte R$ 54.638,85; teto por ativo 10% = R$ 5.463,88; teto por setor 15% = R$ 8.195,83). O motor de aporte distribui em cascata: Nivel 1 = ativo elegivel ABAIXO do preco-teto, proporcional a Nota Final; Nivel 2 = escoamento para ativos de Nota Final >= 7,5 fora de quarentena. Por isso TODO ativo precisa de dados completos e atuais. **Pesquise de novo na web; NAO restaure nem copie parecer do arquivo.** Sobrescreva o seu parecer, termine com o bloco json e a linha ## FIM DO PARECER.
+
+### Card 05 - tarefas extras
+1. Para os **7 ETFs** (SPHQ, VOO, XLP, VWO, VEA, IXC, IAU) preencha no json `etfs`: `preco` (US$), `precoData`, `score` (0-10), `rank`, `recomendacao`, `porque` e **`pesoAnticiclico`** = % do aporte internacional que cada ETF deve receber (soma = 100; nao concentre tudo em SPHQ e VOO, siga a estrategia anticiclica: ex. VEA/VWO se o ciclo favorece fora dos EUA, IAU como hedge, IXC/XLP conforme o cenario). Justifique os pesos.
+2. Informe `btc` = {preco em US$ e em R$, data} e a taxa do Tesouro IPCA+ longo de hoje, como antes.

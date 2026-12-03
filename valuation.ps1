@@ -101,7 +101,7 @@ foreach ($a in $P.acoes) {
       margemExigida = (Rnd ($ms * 100) 0); buffett = $buf; scoreVal = $sVal; scoreBazin = $sBz; scoreMagica = (Rnd $sMag 2); notaFinal = $notaFinal
       precoMaxCompra = (Rnd $maxC); teto = (Rnd $teto); dy = (Rnd ($a.dpa / $preco * 100) 1); margem = (Rnd ($margem * 100) 1); pl = (Rnd $pl 1); pvp = (Rnd $pvp); bazin = (Rnd $bazin); graham = (Rnd $graham)
       margemGraham = (Rnd (($graham - $preco) / $graham * 100) 1); criterios = $crit; pontos = $pts; motivos = $motivos
-      tese = $a.tese; catalisadores = $a.catalisadores; riscos = $a.riscos; veredito = $ver
+      tese = $a.tese; catalisadores = $a.catalisadores; riscos = $a.riscos; veredito = $ver; veto = [string]$a.vetoAdvogado; limiteAporte = $a.limiteAporte
     }
   }
   [void]$ativos.Add($obj)
@@ -128,6 +128,8 @@ foreach ($f in $P.fiis) {
   if ($preco -gt $maxC) { $motivos += ((U 'sem margem de segurança de 20% (máx. ') + (Brl $maxC) + ')') }
   if ([double]$f.vacancia -ge 15) { $motivos += ((U 'vacância alta (') + $f.vacancia + '%)') }
   if ($f.status -and $f.status -ne (U 'Saudável')) { $motivos += ('status: ' + $f.status + (U ' (sem aporte até revisão)')) }
+  $trava = ($f.tipo -eq 'Papel' -and $pvp -gt 1.0); if ($trava) { $motivos += (U 'TRAVA: papel com P/VP acima de 1,00 não recebe aporte') }
+  if ($f.vetoAdvogado) { $motivos += ('veto do Advogado do Diabo: ' + $f.vetoAdvogado) }
   $ver = if (-not $motivos.Count) { 'COMPRAR' } elseif ($nota -ge 9) { 'MANTER' } else { (U 'MANTER — OBSERVAÇÃO') }
   $crit = @(); for ($i = 0; $i -lt 13; $i++) { $crit += [ordered]@{ c = $CRIT_F[$i]; ok = [bool]$bits[$i] } }
   $obj = [ordered]@{
@@ -141,7 +143,7 @@ foreach ($f in $P.fiis) {
       dyRec = (Rnd ($recA / $preco * 100) 1); dyPago = (Rnd ([double]$f.pago * 12 / $preco * 100) 1); pvp = (Rnd $pvp); pffo = (Rnd ($preco / $recA) 1)
       cobertura = (Rnd ($cob * 100) 0); coberto = [bool]$c10; vacancia = $f.vacancia; liquidezMi = $f.liquidezMi; cri = $f.cri
       criterios = $crit; pontos = $nota; motivos = $motivos; notaFinal = (Rnd ($nota / 13 * 10) 2); indexador = $f.indexador; wault = $f.wault
-      tese = $f.tese; catalisadores = $f.catalisadores; riscos = $f.riscos; veredito = $ver
+      tese = $f.tese; catalisadores = $f.catalisadores; riscos = $f.riscos; veredito = $ver; veto = [string]$f.vetoAdvogado; limiteAporte = $f.limiteAporte; trava = [bool]$trava; recomendacaoQual = $f.recomendacaoQual; porqueQual = $f.porqueQual
     }
   }
   [void]$ativos.Add($obj)
@@ -172,8 +174,8 @@ foreach ($r in @($P.radarEtfs)) {
   if (-not $r) { continue }
   $obj = [ordered]@{
     id = $r.ticker; ticker = $r.ticker; nome = $r.nome; classe = 'etfs'; setor = [string][char]0x2014; moeda = 'USD'
-    qtd = 0; pm = $null; preco = $null; nota = $null; notaMax = 10; teto = $null; status = (U 'Saudável'); radar = $true; score = $r.score
-    val = [ordered]@{ radar = $true; info = $r.info; veredito = 'RADAR ANTICICLICO'; tese = $r.porque; rank = $r.rank; recomendacao = $r.recomendacao }
+    qtd = 0; pm = $null; preco = $(if ($null -ne $r.preco) { [double]$r.preco } else { $null }); nota = $null; notaMax = 10; teto = $null; status = (U 'Saudável'); radar = $true; score = $r.score
+    val = [ordered]@{ radar = $true; info = $r.info; veredito = 'RADAR ANTICICLICO'; tese = $r.porque; rank = $r.rank; recomendacao = $r.recomendacao; pesoAnticiclico = $r.pesoAnticiclico; precoData = $r.precoData; veto = [string]$r.vetoAdvogado; limiteAporte = $r.limiteAporte }
   }
   [void]$ativos.Add($obj)
 }
@@ -184,8 +186,8 @@ foreach ($o in $P.outros) {
   $moeda = if ($o.moeda) { $o.moeda } else { 'BRL' }
   [void]$ativos.Add([ordered]@{
     id = $id; ticker = $o.ticker; classe = $o.classe; setor = [string][char]0x2014; moeda = $moeda; qtd = $o.qtd
-    pm = (Rnd ($o.investido / $o.qtd) 4); preco = (Rnd ($o.saldo / $o.qtd) 4); nota = $null; notaMax = 10; teto = $null; status = (U 'Saudável')
-    nota1 = $false; score = $o.score; val = [ordered]@{ info = $o.info; investido = $o.investido; saldo = $o.saldo; veredito = $o.veredito; rank = $o.rank; recomendacao = $o.recomendacao; tese = $o.porque }
+    pm = $(if ([double]$o.qtd -gt 0) { Rnd ($o.investido / $o.qtd) 4 } else { $null }); preco = $(if ([double]$o.qtd -gt 0) { Rnd ($o.saldo / $o.qtd) 4 } else { [double]$o.preco }); nota = $null; notaMax = 10; teto = $null; status = (U 'Saudável')
+    nota1 = $false; score = $o.score; val = [ordered]@{ info = $o.info; investido = $o.investido; saldo = $o.saldo; veredito = $o.veredito; rank = $o.rank; recomendacao = $o.recomendacao; tese = $o.porque; pesoAnticiclico = $o.pesoAnticiclico; pesoRF = $o.pesoRF; precoData = $o.precoData; veto = [string]$o.vetoAdvogado; limiteAporte = $o.limiteAporte }
   })
 }
 

@@ -1,6 +1,6 @@
 'use strict';
-const V = 'hpp-v9';
-const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png'];
+const V = 'hpp-v10';
+const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'motor_aporte.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

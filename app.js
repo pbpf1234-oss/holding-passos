@@ -153,83 +153,9 @@ function escolas(a) {
   else if (isFII(a)) { const y = yRec(a), c = cobertura(a); o.push((highGrade(a) ? 'High Grade ' : '') + tipoFII(a)); if (a.vp > 0) o.push('P/VP real ' + nf(pvEf(a))); if (y != null) o.push('yield rec. ' + nf(y, 1) + '%'); if (pFFO(a)) o.push('P/FFO ' + nf(pFFO(a), 1)); if (c != null) o.push('cobertura ' + nf(c * 100, 0) + '%'); }
   return o.join(' · ');
 }
-function plan(A) {
-  const R = resumo(), T = R.total, Tn = T + A;
-  const cl = R.classes.map(x => ({ ...x, need: Math.max(0, x.c.meta / 100 * Tn - x.val), cap: Math.max(0, x.c.max / 100 * Tn - x.val), got: 0 }));
-  let rem = A; const mr = magicRanks();
-  const wn = x => x.need, ln = x => Math.min(x.need, x.cap);
-  rem = fill(cl.filter(x => x.pct < x.c.min), wn, ln, rem);
-  rem = fill(cl.filter(x => x.pct >= x.c.min && x.pct <= x.c.max), wn, ln, rem);
-  rem = fill(cl, x => x.c.meta, x => x.cap, rem); // só o que ainda mantém a classe ≤ banda máx. pós-aporte
-  const compras = [], rank = {}, notas = [], secAdd = {};
-  const capS = S.settings.capSetor / 100 * Tn, capA = (S.settings.capAtivo > 0 ? S.settings.capAtivo : 100) / 100 * Tn;   // teto por setor e por ativo (% do patrimônio pós-aporte)
-  for (const x of cl) {
-    x.compras = [];
-    const ats = S.ativos.filter(a => a.classe === x.c.id);
-    const lot = x.c.id === 'acoes' || x.c.id === 'fiis';
-    if (lot) {
-      const rk = ats.map(a => {
-        const r = { a, score: 0, reasons: [] }, nn = nNorm(a);
-        if (a.status !== ST[0]) r.reasons.push(a.status === ST[1] ? 'em quarentena' : 'perda de fundamento');
-        if (nn == null) r.reasons.push('sem nota do Cerrado');
-        else if (nn < S.settings.minNota) r.reasons.push('nota ' + nf(nn, 1) + ' < mínimo ' + nf(S.settings.minNota, 1));
-        if (!(a.preco > 0)) r.reasons.push('sem preço atual');
-        else if (isAcao(a)) {
-          if (!tetoEf(a)) r.reasons.push('sem Preço-Teto (Bazin precisa de dividendos 12m — atualize cotações ou informe o teto)');
-          else if (a.preco > tetoEf(a)) r.reasons.push('acima do Preço-Teto' + (a.teto == null ? ' Bazin ' + nf(yAlvo(a), 0) + '%' : '') + ' (' + nf(tetoEf(a)) + ')');
-        } else if (isFII(a)) {
-          if (a.teto && a.preco > a.teto) r.reasons.push('acima do preço-teto (' + nf(a.teto) + ')');
-          const c = cobertura(a); if (descoberto(a)) r.reasons.push('dividendo não coberto pelo recorrente (' + nf(c * 100, 0) + '%)');
-        }
-        r.ok = !r.reasons.length; if (r.ok) r.score = isAcao(a) ? scoreAcao(a, mr) : scoreFII(a);
-        return r;
-      }).sort((p, q) => (q.ok - p.ok) || (q.score - p.score));
-      rank[x.c.id] = rk;
-    }
-    if (x.got < 0.005) continue;
-    if (lot) {
-      const rk = rank[x.c.id];
-      const el = rk.filter(r => r.ok); let budget = x.got; const bv = {};
-      for (let i = 0; i < 300; i++) {
-        let best = null;
-        for (const r of el) {
-          const pr = px(r.a);
-          if (pr > budget + 1e-9) continue;
-          if (r.a.setor && r.a.setor !== '—' && (R.setores[r.a.setor] || 0) + (secAdd[r.a.setor] || 0) + pr > capS + 1e-9) { r.capped = true; continue; }
-          if (vAt(r.a) + (bv[r.a.id] || 0) + pr > capA + 1e-9) { r.cappedA = true; continue; }   // teto por ativo
-          const eff = r.score - 40 * ((bv[r.a.id] || 0) / x.got);
-          if (!best || eff > best.eff) best = { r, eff };
-        }
-        if (!best) break;
-        const a = best.r.a, pa = px(a); budget -= pa; bv[a.id] = (bv[a.id] || 0) + pa;
-        secAdd[a.setor] = (secAdd[a.setor] || 0) + pa;
-        let c = x.compras.find(k => k.a.id === a.id); if (!c) x.compras.push(c = { a, un: 0, valor: 0 });
-        c.un++; c.valor += pa;
-      }
-      x.sobra = budget;
-      el.filter(r => r.cappedA).forEach(r => notas.push(`${r.a.ticker}: aporte bloqueado pelo teto de ${S.settings.capAtivo}% do patrimônio por ativo.`));
-      el.filter(r => r.capped).forEach(r => notas.push(`${r.a.ticker}: aporte bloqueado pelo teto de ${S.settings.capSetor}% do setor ${r.a.setor}.`));
-      if (!el.length) notas.push(`${x.c.nome}: nenhum ativo elegível — o valor ficou como sobra. Preencha notas/preços na aba 3.`);
-    } else {
-      const its = ats.filter(a => a.preco > 0).map(a => ({ a, got: 0, need: 0 }));
-      if (its.length) {
-        const cv = its.reduce((s, i) => s + vAt(i.a), 0);
-        its.forEach(i => i.need = Math.max(0, (cv + x.got) / its.length - vAt(i.a)));
-        const r = fill(its, i => i.need, i => i.need, x.got);
-        its.forEach(i => i.got += r / its.length);
-        for (const i of its) if (i.got > 0.005) x.compras.push({ a: i.a, valor: i.got, un: i.got / pBRL(i.a), frac: true });
-        if (x.c.id === 'tesouro' && x.got < 30) notas.push('Tesouro Direto: aporte abaixo do mínimo de R$ 30,00 da plataforma — acumule para o próximo mês.');
-      }
-      x.sobra = 0;
-    }
-    x.compras.forEach(c => compras.push({ ...c, classe: x.c.nome }));
-  }
-  const sobra = rem + cl.reduce((s, x) => s + (x.sobra || 0), 0);
-  const gasto = A - sobra;
-  const pos = cl.map(x => ({ ...x, apl: x.got - (x.sobra || 0), posPct: Tn ? (x.val + x.got - (x.sobra || 0)) / (T + A) * 100 : 0 }));
-  return { A, T, Tn, cl: pos, compras, rank, notas, sobra, gasto };
+function plan(A) { // fonte unica: motor_aporte.js (pos-aporte, cascata Nivel 0/1/2); o app so renderiza
+  return MotorAporte.planoAporte({ ativos: S.ativos, classes: S.classes, fx: S.fx, settings: S.settings, aporte: A, estrito: !!S.settings.estrito });
 }
-
 // ───────────────────────── ALERTAS ─────────────────────────
 function gerarAlertas() {
   const R = resumo(), out = [];
@@ -426,31 +352,31 @@ function r2() {
   $('#t3').innerHTML = `<div class="card"><h2>Motor de Aporte (Simulador CIO)</h2>
     <label>Aporte do mês (R$)<input id="aIn" inputmode="decimal" value="${nf(S.settings.aporte)}" style="font-size:20px;font-weight:700"></label>
     <div class="g2" style="margin:8px 0"><label>Nota mínima p/ comprar (0–10)<input id="aMin" inputmode="decimal" value="${fin(S.settings.minNota, 1)}"></label><label>Teto por setor (%)<input id="aCap" inputmode="decimal" value="${fin(S.settings.capSetor, 1)}"></label></div>
-    <button class="btn block" id="aGo">Calcular distribuição</button></div><div id="aOut"></div>`;
+    <label class="sm" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="aStr" ${S.settings.estrito ? 'checked' : ''}> Modo estrito da política (sem Nível 2 acima do teto; a sobra fica em caixa)</label><button class="btn block" id="aGo">Calcular distribuição</button></div><div id="aOut"></div>`;
   $('#aGo').onclick = calcular; calcular();
 }
 function calcular() {
   const A = num($('#aIn').value);
   if (A == null || A < 0) { $('#aOut').innerHTML = '<div class="alert warn"><div><b>Digite um valor de aporte válido.</b></div></div>'; return; }
-  S.settings.aporte = A; S.settings.minNota = num($('#aMin').value) ?? 7; S.settings.capSetor = num($('#aCap').value) ?? 15; save();
+  S.settings.estrito = !!$('#aStr').checked; S.settings.aporte = A; S.settings.minNota = num($('#aMin').value) ?? 7; S.settings.capSetor = num($('#aCap').value) ?? 15; save();
   const P = lastPlan = plan(A);
   const clRows = P.cl.map(x => `<tr><td>${esc(x.c.nome)}</td><td>${pc(x.pct)}</td><td style="color:var(--${stColor(x.st) === 'ok' ? 'ok' : stColor(x.st)})">${x.st === 'dentro' ? 'ok' : x.st}</td><td><b>${brl(x.apl)}</b></td><td>${pc(x.posPct)}</td></tr>`).join('');
   const comp = P.compras.length ? P.compras.map(c => {
     const a = c.a, sym = a.moeda === 'USD' ? 'US$' : 'R$', qtxt = a.nota1 ? brl(c.valor) : (c.frac ? nf(c.un, 4) : c.un) + ' un.';
-    return `<div class="buy"><div><b>${esc(a.ticker)}</b> <span class="mut sm">${esc(c.classe)}${a.setor !== '—' ? ' · ' + esc(a.setor) : ''}</span><div class="sm mut">${a.nota != null ? 'Nota ' + nf(a.nota, 1) + '/' + a.notaMax : ''}${pvEf(a) != null ? ' · P/VP ' + nf(pvEf(a)) : ''}${tetoEf(a) ? ' · teto ' + nf(tetoEf(a)) : ''}${escolas(a) ? '<br>' + escolas(a) : ''}</div></div>
+    return `<div class="buy"><div><b>${esc(a.ticker)}</b> <span class="mut sm">${esc(c.classe)}${a.setor !== '—' ? ' · ' + esc(a.setor) : ''} · Nível ${c.nivel}</span><div class="sm mut">${a.nota != null ? 'Nota ' + nf(a.nota, 1) + '/' + a.notaMax : ''}${pvEf(a) != null ? ' · P/VP ' + nf(pvEf(a)) : ''}${tetoEf(a) ? ' · teto ' + nf(tetoEf(a)) : ''}${escolas(a) ? '<br>' + escolas(a) : ''}</div></div>
       <div style="text-align:right"><b>${qtxt}</b><div class="sm mut">${c.frac || a.nota1 ? '' : '@ ' + sym + ' ' + nf(px(a)) + ' = '}${a.nota1 ? '' : brl(c.valor)}</div></div></div>`;
   }).join('') : '<p class="mut">Nenhuma compra sugerida.</p>';
   const rk = ['acoes', 'fiis'].map(id => {
     const r = P.rank[id]; if (!r) return '';
     const nm = S.classes.find(c => c.id === id).nome;
-    return `<h3>Ranking — ${nm}</h3>` + r.slice(0, 8).map((x, i) => `<div class="sm" style="padding:2px 0">${x.ok ? `<b>${i + 1}. ${esc(x.a.ticker)}</b> — score ${nf(x.score, 0)} (nota ${nf(nNorm(x.a), 1)}${pvEf(x.a) != null ? ', P/VP ' + nf(pvEf(x.a)) : ''})${escolas(x.a) ? ' — ' + escolas(x.a) : ''}` : `<span class="mut">✕ ${esc(x.a.ticker)} — ${esc(x.reasons.join('; '))}</span>`}</div>`).join('');
+    return `<h3>Ranking — ${nm}</h3>` + r.map((x, i) => `<div class="sm" style="padding:2px 0">${x.ok ? `<b>${i + 1}. ${esc(x.a.ticker)}</b> — Nível ${x.nivel} · Nota Final ${nf(x.score, 2)} (Cerrado ${nf(nNorm(x.a), 1)}${pvEf(x.a) != null ? ', P/VP ' + nf(pvEf(x.a)) : ''})${escolas(x.a) ? ' — ' + escolas(x.a) : ''}` : `<span class="mut">✕ ${esc(x.a.ticker)} — ${esc(x.reasons.join('; '))}</span>`}</div>`).join('');
   }).join('');
   $('#aOut').innerHTML = `
-  <div class="card"><div class="kpi"><div><small>Patrimônio atual</small><b>${brl(P.T)}</b></div><div><small>Pós-aporte</small><b>${brl(P.Tn)}</b></div><div><small>Distribuído</small><b style="color:var(--ok)">${brl(P.gasto)}</b></div><div><small>Sobra (carregar)</small><b style="color:${P.sobra > .5 ? 'var(--warn)' : 'inherit'}">${brl(P.sobra)}</b></div></div></div>
+  <div class="card"><div class="kpi"><div><small>Patrimônio atual</small><b>${brl(P.T)}</b></div><div><small>Pós-aporte</small><b>${brl(P.Tn)}</b></div><div><small>Caixa liberado</small><b>${brl(P.caixa)}</b></div><div><small>Distribuído</small><b style="color:var(--ok)">${brl(P.gasto)}</b></div><div><small>Sobra (carregar)</small><b style="color:${P.sobra > .5 ? 'var(--warn)' : 'inherit'}">${brl(P.sobra)}</b></div></div></div>
   <div class="card"><h2>Distribuição por classe</h2><table><tr><th>Classe</th><th>Hoje</th><th>Banda</th><th>Aporte</th><th>Depois</th></tr>${clRows}</table></div>
   <div class="card"><h2>Compras sugeridas</h2>${comp}${P.notas.map(n => `<div class="alert warn" style="margin-top:8px"><div><span>${esc(n)}</span></div></div>`).join('')}${rk}</div>
   <div class="card"><div class="row"><button class="btn block" id="aCopy">📋 Copiar Resumo para o Maestri</button><button class="btn ghost block" id="aApply">✔ Registrei estas compras — atualizar carteira</button></div>
-  <p class="sm mut"><b>Ações:</b> só abaixo do Preço-Teto (Bazin/Barsi: 6% perenes, 8% cíclicas; ou teto manual), ranqueadas por Nota + Graham (margem de segurança e P/VP) + Fisher (moat) + Fórmula Mágica (ROIC/EV-EBIT). <b>FIIs:</b> nunca Bazin; ranqueados por Nota (High Grade ≥ 11/13), P/VP real, yield recorrente e cobertura do dividendo pelo recorrente — fundo com dividendo não coberto fica de fora. Só ativos Saudáveis, respeitando o teto setorial.</p></div>`;
+  <p class="sm mut"><b>Regra de ouro:</b> metas, teto por ativo (10%) e por setor (15%) usam o patrimônio <b>pós-aporte</b> (atual + aporte; o caixa/trânsito é liberado para investir). <b>Cascata:</b> Nível 0 = bloqueio total (quarentena, veto do Advogado, Papel com P/VP &gt; 1, sem nota/preço, ativo/setor no teto); Nível 1 = compra convicta (abaixo do Preço-Teto, proporcional à Nota Final); Nível 2 = escoamento da sobra para Nota Final ≥ 7,5, penalizado pela distância acima do teto. Os números vêm do motor (valuation.ps1); o app só distribui.</p></div>`;
   $('#aCopy').onclick = copiarRelatorio; $('#aApply').onclick = aplicarCompras;
 }
 function relatorio() {

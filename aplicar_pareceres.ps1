@@ -16,6 +16,9 @@ function ParecerJson([string]$arq) {
   return ($m[$m.Count - 1].Groups[1].Value | ConvertFrom-Json)
 }
 
+# status: o mais restritivo entre os cards 02 e 03 vale (fail-closed); ausente = nao muda
+function NormSt($s) { $s = [string]$s; if (-not $s) { return $null }; if ($s -match '^Quar') { return 'Quarentena' }; if ($s -match '^Perda') { return 'Perda de Fundamento ' + [char]0x2014 + ' Avaliar Venda' }; return 'Saud' + [char]0xE1 + 'vel' }
+function MaisRestrito($x, $y) { $o = @{ 'Quarentena' = 1 }; $rk = { param($s) if (-not $s) { 0 } elseif ($s -match '^Perda') { 3 } elseif ($s -match '^Quar') { 2 } else { 1 } }; if ((& $rk $x) -ge (& $rk $y)) { return $x } else { return $y } }
 $P = RJ (Join-Path $root 'premissas.json')
 $D2 = ParecerJson 'parecer_02_qualitativo.md'
 $D3 = ParecerJson 'parecer_03_valuation.md'
@@ -41,11 +44,11 @@ foreach ($a in $P.acoes) {
   SetP $a 'notaBuffett' ([double]$q.notaBuffett); SetP $a 'moatClasse' ([string]$q.moatClasse); SetP $a 'buffett' $q.buffett
   if (Has $q 'subsetor') { SetP $a 'subsetor' ([string]$q.subsetor) }
   SetP $a 'recomendacaoQual' ([string]$q.recomendacao); SetP $a 'porqueQual' ([string]$q.porque)
-  if ($d.status) { SetP $a 'status' $d.status }
+  $s3 = NormSt $d.status; $s2 = NormSt $q.statusSugerido; $sx = if ($s3 -or $s2) { MaisRestrito $s3 $s2 } else { $null }; if ($sx) { SetP $a 'status' $sx }
   $n++
 }
 $oldR = @{}; foreach ($r0 in @($P.radarFiis)) { if ($r0) { $oldR[$r0.ticker] = $r0 } }   # campos de decisao do CEO sobrevivem a nova rodada
-$radar = @(); $custodia = @($P.fiis | ForEach-Object { $_.ticker })
+$radar = @(); $novos = @(); $custodia = @($P.fiis | ForEach-Object { $_.ticker })
 foreach ($pr in $D4.fiis.PSObject.Properties) {
   $tk = $pr.Name; $d = $pr.Value
   if ($custodia -contains $tk) {
@@ -57,6 +60,20 @@ foreach ($pr in $D4.fiis.PSObject.Properties) {
     if (Has $d 'indexador') { SetP $f 'indexador' $d.indexador }
     if (Has $d 'wault') { SetP $f 'wault' ([double]$d.wault) }
     SetP $f 'recomendacaoQual' ([string]$d.recomendacao); SetP $f 'porqueQual' ([string]$d.porque)
+    $s4 = NormSt $d.status; if ($s4) { SetP $f 'status' $s4 }
+    if (Has $d 'precoData') { SetP $f 'precoData' ([string]$d.precoData) }
+    $n++
+  } elseif ((Has $d 'vp') -and (Has $d 'rec') -and (Has $d 'pago') -and (Has $d 'preco') -and (Has $d 'ke') -and (Has $d 'g') -and ((Has $d 'cerrado11') -and ([string]$d.cerrado11).Length -eq 11)) {
+    # dados completos (card 04): o fundo de radar entra no motor como FII normal com qtd = 0 (nota, preco-teto, Gordon, cobertura, trava)
+    $nz = { param($k) if (Has $d $k) { [double]$d.$k } else { 0.0 } }
+    $st5 = NormSt $d.status
+    $novos += [pscustomobject]@{
+      ticker = $tk; nome = $d.nome; setor = $d.setor; tipo = $d.tipo; qtd = 0; pm = $null; preco = [double]$d.preco; precoData = [string]$d.precoData
+      vp = [double]$d.vp; rec = [double]$d.rec; naoRec = (& $nz 'naoRec'); pago = [double]$d.pago; vacancia = (& $nz 'vacancia'); liquidezMi = (& $nz 'liquidezMi')
+      ke = [double]$d.ke; g = [double]$d.g; cerrado = [string]$d.cerrado11; cri = $d.cri; indexador = $d.indexador; wault = $(if (Has $d 'wault') { [double]$d.wault } else { $null })
+      status = $(if ($st5) { $st5 } else { 'Saud' + [char]0xE1 + 'vel' }); vetoAdvogado = $(if ($oldR[$tk]) { $oldR[$tk].vetoAdvogado } else { $null })
+      tese = $d.porque; recomendacaoQual = [string]$d.recomendacao; porqueQual = [string]$d.porque
+    }
     $n++
   } else {
     $radar += [pscustomobject]@{
@@ -67,6 +84,7 @@ foreach ($pr in $D4.fiis.PSObject.Properties) {
     }
   }
 }
+if ($novos.Count) { SetP $P 'fiis' (@($P.fiis) + $novos) }
 SetP $P 'radarFiis' $radar
 SetP $P 'data' (Get-Date).ToString('yyyy-MM-dd')
 foreach ($f in $P.fiis) { if (-not (Has $D4.fiis.($f.ticker) 'vp')) { throw "parecer 04 sem dados do FII $($f.ticker)" } }
@@ -74,11 +92,13 @@ SetP $P.politicaRF 'ipcaLongoAtual' ([double]$D5.politicaRF.ipcaLongoAtual)
 SetP $P.politicaRF 'fonteTaxa' $D5.politicaRF.fonteTaxa
 # ETFs: SPHQ/VOO em carteira (outros); os 5 restantes viram radar
 $info = @{ XLP = 'Consumer Staples Select Sector SPDR - defensivo (consumo basico EUA)'; VWO = 'Vanguard FTSE Emerging Markets - emergentes'; VEA = 'Vanguard FTSE Developed Markets - mundo desenvolvido ex-EUA'; IXC = 'iShares Global Energy - energia global'; IAU = 'iShares Gold Trust - ouro (hedge)' }
-$rE = @()
+$rE = @(); $oldE = @{}; foreach ($e0 in @($P.radarEtfs)) { if ($e0) { $oldE[$e0.ticker] = $e0 } }
 foreach ($pr in $D5.etfs.PSObject.Properties) {
   $tk = $pr.Name; $d = $pr.Value; $o = $P.outros | Where-Object { $_.ticker -eq $tk }
-  if ($o) { SetP $o 'score' ([double]$d.score); SetP $o 'rank' ([int]$d.rank); SetP $o 'recomendacao' ([string]$d.recomendacao); SetP $o 'porque' ([string]$d.porque) }
-  else { $rE += [pscustomobject]@{ ticker = $tk; nome = $tk; info = $info[$tk]; score = [double]$d.score; rank = [int]$d.rank; recomendacao = [string]$d.recomendacao; porque = [string]$d.porque } }
+  if ($o) { SetP $o 'score' ([double]$d.score); SetP $o 'rank' ([int]$d.rank); SetP $o 'recomendacao' ([string]$d.recomendacao); SetP $o 'porque' ([string]$d.porque)
+    if (Has $d 'pesoAnticiclico') { SetP $o 'pesoAnticiclico' ([double]$d.pesoAnticiclico) }
+    if ((Has $d 'preco') -and [double]$d.preco -gt 0 -and [double]$o.qtd -gt 0) { SetP $o 'saldo' ([math]::Round([double]$o.qtd * [double]$d.preco, 2)); SetP $o 'precoData' ([string]$d.precoData) } }
+  else { $rE += [pscustomobject]@{ ticker = $tk; nome = $tk; info = $info[$tk]; score = [double]$d.score; rank = [int]$d.rank; recomendacao = [string]$d.recomendacao; porque = [string]$d.porque; preco = $(if (Has $d 'preco') { [double]$d.preco } else { $null }); precoData = $(if (Has $d 'precoData') { [string]$d.precoData } else { $null }); pesoAnticiclico = $(if (Has $d 'pesoAnticiclico') { [double]$d.pesoAnticiclico } else { $null }); vetoAdvogado = $(if ($oldE[$tk]) { $oldE[$tk].vetoAdvogado } else { $null }); limiteAporte = $(if ($oldE[$tk]) { $oldE[$tk].limiteAporte } else { $null }) } }
 }
 SetP $P 'radarEtfs' $rE
 $json = $P | ConvertTo-Json -Depth 12

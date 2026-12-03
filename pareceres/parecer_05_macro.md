@@ -1,132 +1,164 @@
-# PARECER 05 — Mesa Macro, Exterior e Renda Fixa Anticíclica
-Data do parecer: 03/12/2026. Pesquisa web via busca (sem acesso direto ao Tesouro Direto/BCB). Tudo que não foi confirmado em fonte primária está marcado **NÃO CONFIRMADO**. Nada foi editado em premissas/carteira/relatório.
+# PARECER 05 — Mesa Macro, Exterior e Renda Fixa Anticíclica (Rodada dia 25 — simulação 03/12/2026)
+Pesquisa NOVA feita em 03/12/2026 via busca web (sem acesso direto a BCB, Tesouro Direto, Vanguard ou B3). Cotações intradiárias oscilam: o CIO deve conferir preço e taxa na hora de executar. O que não foi confirmado está como **NÃO CONFIRMADO (NC)**. Nada foi editado em premissas, carteira ou relatório. Base de patrimônio: `carteira_dados.json` (versão 2026-12-03T11:09:07, total R$ 4.638,85, USD/BRL 5,5917) + aporte simulado de R$ 50.000,00 → R$ 54.638,85.
 
 ## Macro
 | Item | Valor | Fonte / data | Status |
 |---|---|---|---|
-| Fed funds (alvo) | 3,75%–4,00% (alta de 0,25 p.p. em 16/09/2026; mantido em 28/10/2026, votos 10–2, dois dissidentes pediam nova alta) | federalreserve.gov, comunicados 16/09 e 28/10/2026 | Confirmado. Data exata do FOMC de dezembro NÃO CONFIRMADA |
-| Curva EUA | NÃO CONFIRMADO | — | — |
-| Selic | Sinais conflitantes: Itaú (nov/2026) cita 13,75% mantida; Focus (Forbes, nov/2026) mediana Selic fim-2026 13,50% e 2027 12,50% | Itaú Private Insights; Forbes Brasil nov/2026 | **NÃO CONFIRMADO** o nível exato; em qualquer cenário segue alta (>12%) |
-| Focus IPCA 2026 | 5,22% (antes 5,19%) | Forbes Brasil, Focus de 03/11/2026 | Edição de novembro; a de 01/12 NÃO CONFIRMADA |
-| IPCA 12m e IPCA 2027 | NÃO CONFIRMADO | — | — |
-| Curva prefixada (DI1/Prefixado) | NÃO CONFIRMADO | — | — |
-| USD/BRL | R$ 5,5872 (fechamento de 02/12/2026; após queda do PIB e leilões de US$ 2 bi do BC) | ADVFN 02/12/2026 | Confirmado |
-| Valuation S&P 500 | P/L projetado 17,59 (StockAnalysis); P/L 12m 22,94 (Yahoo) | ~30/11/2026 | Fontes divergem; CAPE, EM e Europa NÃO CONFIRMADOS |
+| Fed funds | 3,75%–4,00% (alta de 0,25 p.p. em 16/09/2026; mantido em 28/10/2026, 10–2, dois dissidentes pediam nova alta) | federalreserve.gov, 16/09 e 28/10/2026 | Confirmado |
+| Próximo FOMC | 8–9/12/2026. Mercado precifica alta de 0,25 p.p. para 4,00–4,25% (~96% no CME FedWatch segundo Frenzycap em 03/12; outro rastreador 90,9% em 02/12; Waller admite 50 p.b. se o núcleo do CPI vier quente) | Frenzycap, Wisevoter, 02–03/12/2026 | Probabilidades de agregadores; **não** é fonte oficial |
+| Curva EUA / T-10 anos | NC | — | NC |
+| Selic | **13,75% a.a.**, mantida em 04/11/2026 (282ª reunião; interrompeu 5 cortes seguidos de 0,25 p.p.). Focus de 23/11: 13,75% para a próxima reunião | Comunicado Copom/BCB; Focus 23/11/2026 | Confirmado |
+| IPCA 12m | **4,63%** até outubro/2026 (mês +0,14%; acumulado no ano 4,1%; setembro 4,58%) | IBGE, divulgado em 12/11/2026 | Confirmado |
+| Focus IPCA 2026 / Selic | Selic fim-2026 13,50% e 2027 12,50% (Forbes, Focus de 03/11/2026). IPCA 2026 de 5,22% na mesma matéria **conflita** com os 4,1% acumulados no ano até outubro | Forbes Brasil nov/2026 | IPCA esperado: **NC**; IPCA 2027: NC |
+| Curva prefixada | Prefixado 2032 a **14,18%** e Prefixado Juros Semestrais 2037 a 14,27% (03/12, intradia); véspera: Prefixado 2032 a 14,12%. Prefixados acima da Selic em apenas ~0,4–0,5 p.p.: curva **pouco inclinada**, nem "aberta" nem invertida | InvestNews 02 e 03/12/2026 | Intradiário; DI1 NC |
+| USD/BRL | R$ 5,5872 (fechamento de 02/12, após PIB −0,4% no 3º tri e leilões de US$ 2 bi do BC); base do app R$ 5,5917 | ADVFN 02/12/2026; `carteira_dados` | Confirmado |
+| Valuation | S&P 500 (VOO): P/L 12m 22,94 (Yahoo) e projetado 17,59 (StockAnalysis), ~30/11/2026. Emergentes (VWO): P/L 14,8x (Vanguard, 31/10/2026). Desenvolvidos ex-EUA (VEA): P/L 12m 15,37 (Yahoo, 03/12). Energia global (IXC): ~14,0 (Yahoo). **CAPE e Europa isolada: NC** | páginas citadas | Fontes divergem; P/L não é homogêneo |
 
-Leitura: juros reais brasileiros muito altos, dólar a R$ 5,59 e Fed em ciclo de alta (não de corte). A RF brasileira paga prêmio alto e o S&P 500 está caro em valuation.
+Leitura do ciclo: Fed em **ciclo de alta** e S&P 500 caro (P/L 12m ≈ 23). Isso pede **diversificar o aporte para fora dos EUA** (EM a 14,8x e desenvolvidos a 15,4x, bem abaixo). No Brasil, Selic 13,75% e IPCA 12m 4,63% = juro real ex-post ≈ 8,7%, e IPCA+ longo acima de 7%.
 
 ## ETFs (ranking anticíclico)
-Confirmado: VOO a ~US$ 669,79 (Investing.com, 30/11/2026) e US$ 679,17 (Yahoo); faixa 52 semanas US$ 578,46–718,47. Drawdown do VOO: 669,79/718,47 − 1 = **−6,8%** (679,17 → −5,5%). Preço, P/L e drawdown de SPHQ, XLP, VWO, VEA, IXC e IAU: **NÃO CONFIRMADOS**. Taxas de despesa vêm de conhecimento prévio (não verificadas hoje). Scores são julgamento qualitativo, provisórios, **não** calculados sobre preços confirmados.
+Drawdown = preço ÷ máxima de 52 semanas − 1. Taxa de despesa e P/L: o que as fontes trouxeram; o que não confirmei está NC.
 
-| Rank | ETF | Taxa desp. (não verif.) | Papel | Score | Postura |
-|---|---|---|---|---|---|
-| 1 | VEA | ~0,05% | desenvolvidos ex-EUA, valuation relativo menor | 7,0 | AGUARDAR VEA porque o preço não foi confirmado; é o 1º do radar a entrar |
-| 2 | VWO | ~0,07% | emergentes, desconto vs. EUA | 6,5 | AGUARDAR VWO porque o preço não foi confirmado e há concentração na China |
-| 3 | SPHQ | ~0,15% | qualidade; em carteira | 6,5 | CHEGOU A HORA DE COMPRAR SPHQ porque é o núcleo de qualidade em carteira e a classe está 15 p.p. abaixo da meta; aporte parcelado |
-| 4 | VOO | ~0,03% | núcleo passivo EUA; em carteira | 6,0 | CHEGOU A HORA DE COMPRAR VOO porque tem custo mínimo e recuo de ~6,8% da máxima; doses pequenas dado o P/L 22,9 |
-| 5 | XLP | ~0,08% | defensivo | 5,5 | AGUARDAR XLP porque não há preço confirmado |
-| 6 | IAU | ~0,25% | hedge de crise/câmbio | 5,0 | AGUARDAR IAU porque não há preço confirmado |
-| 7 | IXC | ~0,40% | energia, já temos Petróleo e Gás BR | 4,0 | AGUARDAR IXC porque duplica exposição existente |
+| Rank | ETF | Preço US$ (data) | Máx. 52s / drawdown | P/L | Taxa | Papel | Score |
+|---|---|---|---|---|---|---|---|
+| 1 | VWO | 55,04 (Vanguard, 02/12/2026) | 61,54 → **−10,6%** | 14,8 (31/10) | 0,06% (27/02/2026) | emergentes, desconto de valuation, beta de crescimento | 8,0 |
+| 2 | VEA | 68,21 (Yahoo, 03/12/2026) | 73,79 (25/08/2026, Vanguard) → **−7,6%** | 15,4 | 0,03% | desenvolvidos ex-EUA, diversifica o dólar e o ciclo | 7,5 |
+| 3 | IXC | 54,65 (CNBC; outras fontes 59,45–59,68, **conflito**) | 64,34 (30/10/2026) → **−15,1%** (−7,6% se 59,45) | ~14,0 | ~0,40% NC | energia global, hedge de inflação e geopolítica | 7,0 |
+| 4 | VOO | 675,90 (base do Comitê, `carteira_dados`); mercado 669,79 (Investing, 30/11) a 679,17 (Yahoo) | 718,47 → **−6,8%** | 22,9 12m / 17,6 proj. | 0,03% | núcleo passivo EUA, em carteira | 6,0 |
+| 5 | IAU | 68,61 (Yahoo, 03/12/2026) | NC (ouro spot US$ 3.658–3.749/oz em 02–03/12; Kitco, GoldPrice) | n/a | 0,25% NC | hedge de crise/câmbio, descorrelacionado | 6,0 |
+| 6 | SPHQ | 83,17 (base do Comitê; cotação de mercado de hoje **NC**) | NC (fontes divergem: 81,05 a 90,36, algumas desatualizadas) | ~24 (mar/2026, desatualizado) | 0,15% (ETF.com/Investing; outras páginas 0,20–0,21%) | qualidade EUA, em carteira | 5,5 |
+| 7 | XLP | 92,68 (CNBC, fechamento 27/11/2026) | 93,48 (16/11/2026) → **−0,9%** | 25,0 12m / 20,9 proj. | ~0,08% NC | defensivo EUA | 4,5 |
 
-Divisão sugerida: 50% SPHQ, 50% VOO enquanto os 5 ETFs de radar não tiverem preço confirmado.
+Scores são julgamento anticíclico meu (desconto vs. máxima, valuation relativo, papel no ciclo de alta do Fed), não saída de fórmula. Quem mais cai e mais barato pontua mais.
+
+**Posturas de gestor**
+- **CHEGOU A HORA DE COMPRAR VWO PORQUE** está 10,6% abaixo da máxima, P/L 14,8x contra ~23x do S&P 500, e a classe internacional está 15 p.p. abaixo da meta. Risco: concentração na China e dólar forte com Fed em alta.
+- **CHEGOU A HORA DE COMPRAR VEA PORQUE** está 7,6% abaixo da máxima, P/L 15,4x e custo de 0,03%, e diversifica fora do S&P 500 caro. Risco: crescimento europeu fraco e moeda.
+- **CHEGOU A HORA DE COMPRAR IXC PORQUE** o setor negocia a ~14x e 15% abaixo da máxima (a confirmar: fontes divergem), é hedge de inflação. Risco: queda do petróleo e preço divergente entre fontes.
+- **CHEGOU A HORA DE COMPRAR VOO PORQUE** é o núcleo de custo mínimo e está 6,8% abaixo da máxima, mas **em dose menor**: com P/L 12m 22,9 e o Fed subindo, não deve ser o maior peso.
+- **CHEGOU A HORA DE COMPRAR IAU PORQUE** protege a carteira contra choque de câmbio e crise; peso moderado. Risco: juro real e dólar em alta pesam sobre o ouro; máxima de 52 semanas NC.
+- **AGUARDAR SPHQ (compra reduzida, não cheia) PORQUE** o preço de mercado de hoje e a máxima não foram confirmados, o P/L é ~24 e ele se sobrepõe ao VOO (mesmo S&P 500). Recebe o peso de núcleo, mas só ao preço confirmado na ordem.
+- **AGUARDAR XLP PORQUE** está colado na máxima de 12 meses (−0,9%) e com P/L 25; defensivo caro. Peso mínimo só para diversificação.
+
+**Peso anticíclico do aporte internacional** (soma 100): VWO 24, VEA 24, IXC 13, VOO 13, IAU 11, SPHQ 11, XLP 4. Justificativa: 48% fora dos EUA e mercados mais baratos (VWO+VEA), 13% energia, 11% ouro como hedge, e só 28% nos três ETFs de EUA (VOO, SPHQ, XLP) por causa do Fed em alta e valuation. Teto de 10% por ativo (R$ 5.463,88) respeitado: o maior peso, 24% de R$ 13.203,32 = R$ 3.168,80.
 
 ## Renda Fixa
-Taxas (imprensa; **não** o site do Tesouro; conferir antes de comprar):
-- IPCA+ 2045 juros semestrais: **IPCA + 7,15%** em 02/12/2026 (InvestNews, 02/12/2026).
-- IPCA+ 2045 principal: IPCA + 7,09% em 27/11/2026 (Calculadora.com.br, dados do Tesouro). Mínima recente 7,14% e consolidação ao redor de 7,20% (Investidor10).
-- IPCA+ 2050: IPCA + 7,10% (02/12/2026).
-- IPCA+ 2032: NÃO CONFIRMADO hoje (último no repositório: 7,78% em 17/11/2026). IPCA+ 2035: não ofertado (premissas). Prefixado 2029/2032/2035: **NÃO CONFIRMADO**.
-- `politicaRF.ipcaLongoAtual` (7,52%, de 17/11) está desatualizada; fontes recentes dão 7,0%–7,2%.
+Taxas em 02–03/12/2026 (imprensa; **o CIO deve confirmar no site do Tesouro Direto antes de comprar**):
+| Título | Taxa | Fonte / data |
+|---|---|---|
+| IPCA+ 2032 | **IPCA + 7,46%** (PU R$ 3.182,61); véspera 7,44% | InvestNews 03/12/2026 (intradia) e 02/12 |
+| IPCA+ 2035 | NC hoje (não ofertado, segundo premissas; DataBolsa traz 7,88% **sem data**: não usar) | — |
+| IPCA+ 2045 (juros semestrais) | **IPCA + 7,15%** | InvestNews 02/12/2026 (03/12: "IPCA+ recua", valor NC) |
+| IPCA+ 2045 (principal) | 7,09% em 27/11 | Calculadora.com.br, dados do Tesouro |
+| IPCA+ 2050 | 7,10% | InvestNews 02/12/2026 |
+| Prefixado 2032 | 14,18% (03/12); 14,12% (02/12) | InvestNews |
+| Prefixado 2029 / 2035 | NC | — |
 
-Seção 3 do `01_POLICY.md`: IPCA+ longo ≥ 7,0% = **prêmio alto: 100% do aporte de RF em IPCA+ longo**. Não chega a 8,0%. Taxa mínima de compra: **IPCA + 7,00%**. Abaixo disso cai para "prêmio bom" (≥ 6,5%) e o aporte segue em IPCA+ longo. Com Selic alta e curva aberta, não há razão para pós-fixado além da reserva tática.
+Enquadramento na seção 3 do `01_POLICY.md`: IPCA+ longo acima de 7,0% → **prêmio alto: 100% do aporte de RF em IPCA+ (2035/2045)**; abaixo de 8,0%, não é "excepcional". Taxa mínima de compra: **IPCA + 7,00%** no 2045 e **IPCA + 7,00%** no 2032. Pós-fixado (Selic/CDI) só para a reserva tática (caixa de R$ 278,12 já a cumpre).
 
-**CHEGOU A HORA DE COMPRAR Tesouro IPCA+ 2045 porque** paga ~IPCA+ 7,15% (faixa "prêmio alto"), trava taxa real por 19 anos e a Selic alta é temporária. Risco: marcação a mercado negativa se a taxa abrir mais (não é motivo de venda) e risco fiscal. Para acumulação, preferir o **principal** (sem cupom).
+Observação sobre o vértice: a política manda preferir o **vértice de maior taxa real**, e hoje o IPCA+ **2032 (7,46%) paga mais que o 2045 (7,15%)**; o 2035 não tem cotação confirmada. Recomendo **escada 50/50: 2032 e 2045** (principal) — o 2032 pela taxa maior, o 2045 por travar 19 anos para o horizonte de 20+ anos. Se o IPCA+ 2035 estiver ofertado a ≥ 7,5%, ele passa à frente do 2032.
+- **CHEGOU A HORA DE COMPRAR Tesouro IPCA+ (2032 e 2045) PORQUE** pagam 7,46% e 7,15% reais, acima do gatilho de 7,0%, e a Selic em 13,75% é temporária. Risco: marcação a mercado negativa se a taxa abrir mais (não é motivo de venda), risco fiscal e inflação abaixo do esperado.
+- **AGUARDAR Prefixado PORQUE** a curva está pouco inclinada (14,18% vs. Selic 13,75%) e a política pede IPCA+, que protege da inflação.
 
-Posição atual: IPCA+ 2032 R$ 726,98 (IPCA+ 7,60% travado); manter até 15/08/2032.
+Posição atual: IPCA+ 2032 de R$ 726,98 (IPCA+ 7,60% travado); manter até 15/08/2032.
 
 ## Bitcoin
-- Preço em 02–03/12/2026: US$ 56.033 (ADVFN, −6,05% no dia), 56.031 (Binance), 57.901 (Bitget), 60.047 (OKX). Faixa de trabalho ~US$ 56.000.
-- Posição no app: R$ 73,17 (1,6%). Com US$ 56.000 × 5,5872 × 0,0002158 ≈ R$ 67,5 (cálculo meu), ~1,4%. Meta 3% (banda 2%–4%): **abaixo do mínimo**.
-- Risco: volatilidade alta (−6% em um dia); o teto de 4% limita o dano.
-- **CHEGOU A HORA DE COMPRAR BTC porque** a classe está abaixo do mínimo da banda e o preço caiu forte; o aporte é pequeno.
+- Preço: base do Comitê R$ 339.063,95 por BTC (`carteira_dados`) = **US$ 60.636** a 5,5917. Mercado em 02–03/12: US$ 56.033 (ADVFN, −6,05%) a 60.047 (OKX); Binance 56.031, Bitget 57.901. Fontes divergem pelo horário.
+- Posição: R$ 73,17 = **1,58%** do patrimônio (R$ 4.638,85) vs. meta 3% (banda 2%–4%): **abaixo do mínimo**.
+- Risco: queda de ~6% em um dia; teto de 4% protege. Para chegar a 3% sobre R$ 54.638,85 faltam **R$ 1.566,00**.
+- **CHEGOU A HORA DE COMPRAR BTC PORQUE** a classe está abaixo do mínimo da banda e o preço recuou. Sugiro dividir a compra em 2–3 parcelas.
 
 ## Rebalanceamento
-Base: patrimônio R$ 4.713,68 (carteira_dados) = Brasil R$ 4.257,62 + offshore US$ 81,62 × 5,5872 (≈ R$ 456,0). Metas AUVP de `premissas.json`/`01_POLICY.md`.
+Base: aporte R$ 50.000,00 + caixa R$ 278,12 (caixa e trânsito, `carteira_dados`) = **R$ 50.278,12 de munição**. Patrimônio pós-aporte: R$ 4.638,85 + 50.000,00 = **R$ 54.638,85**. Teto por ativo 10% = R$ 5.463,88; teto por setor 15% = R$ 8.195,83.
 
-| Classe | Valor R$ | % atual | Meta | Banda | Desvio | Status |
+| Classe | Hoje R$ | % hoje | Meta | Banda | Meta em R$ (sobre 54.638,85) | Falta p/ meta R$ |
 |---|---|---|---|---|---|---|
-| Ações BR | 1.999,78 | 42,4% | 35% | 30–40 | +7,4 p.p. | **acima do máximo** → aporte zero |
-| Renda Fixa | 726,98 | 15,4% | 15% | 10–20 | +0,4 p.p. | na meta |
-| Internacional | 455,46 | 9,7% | 25% | 20–30 | −15,3 p.p. | **abaixo do mínimo** |
-| FIIs | 1.180,17 | 25,0% | 22% | 17–27 | +3,0 p.p. | dentro da banda, acima da meta |
-| Bitcoin | 73,17 | 1,6% | 3% | 2–4 | −1,4 p.p. | **abaixo do mínimo** |
-| Caixa/trânsito | 278,12 | 5,9% | — | — | — | munição |
+| Ações BR | 1.935,38 | 41,7% | 35% | 30–40 | 19.123,60 | 17.188,22 |
+| Renda Fixa | 726,98 | 15,7% | 15% | 10–20 | 8.195,83 | 7.468,85 |
+| Internacional | 456,39 | 9,8% | 25% | 20–30 | 13.659,71 | 13.203,32 |
+| FIIs | 1.168,81 | 25,2% | 22% | 17–27 | 12.020,55 | 10.851,74 |
+| Bitcoin | 73,17 | 1,6% | 3% | 2–4 | 1.639,17 | 1.566,00 |
+| Soma dos déficits | | | | | | **50.278,13** |
 
-Inconsistências: (1) `resumo.classes[].meta` em `carteira_dados.json` ainda mostra metas antigas (30/25/22/20/3), e o "Atual na ordem" do CLAUDE.md (43/17/11/27/2) não bate com o app (RF 15,4%, Internacional 9,7%, Bitcoin 1,6%). Rodar `valuation.ps1` e o validador antes de publicar. (2) Somas conferem: percentuais = 100,0%; valores 1.999,78+726,98+455,46+1.180,17+73,17+278,12 = 4.713,68.
+Conferência aritmética: a soma dos déficits (R$ 50.278,13) iguala a munição (R$ 50.000,00 + R$ 278,12 = R$ 50.278,12); a diferença de R$ 0,01 é arredondamento. Ou seja, **o aporte mais o caixa leva todas as cinco classes exatamente à meta**, sem vender nada e com todas dentro das bandas. Soma dos valores atuais: 1.935,38+726,98+456,39+1.168,81+73,17+278,12 = 4.638,85 ✔; percentuais somam 100,0% ✔. As metas do `carteira_dados` já estão atualizadas (35/15/25/22/3).
 
-Distribuição de **R$ 1.000 sem vender nada** (o caixa de R$ 278,12 já está dentro do patrimônio; só os R$ 1.000 são dinheiro novo). Pós-aporte: R$ 5.713,68. Metas em R$: Internacional 25% = 1.428,42; Bitcoin 3% = 171,41. Déficits: Internacional 972,96; Bitcoin 98,24; soma 1.071,20 > 1.000, então rateio proporcional (90,8% / 9,2%):
-- **Internacional R$ 880** (SPHQ R$ 440 + VOO R$ 440 ≈ US$ 78,7 a R$ 5,5872)
-- **Bitcoin R$ 90**
-- **Renda Fixa R$ 30** (mínimo do Tesouro; IPCA+ 2045 principal), para manter a RF na meta; já incluído (880 + 90 + 30 = 1.000). Se o CIO preferir não aportar em RF, somar os R$ 30 à Internacional.
-- Ações BR R$ 0 (acima da banda). FIIs R$ 0 (acima da meta).
-- Caixa de R$ 278,12 fica como reserva (5,9% do patrimônio, pouco acima do ~5% de reserva tática da política). Se o CIO usar o caixa também, a base vira R$ 1.278,12 e o excedente de R$ 278 vai para Internacional (pós-aporte ~26%, dentro da banda de 30%); cálculo aproximado, o motor vence.
+Distribuição proposta por classe (R$): Ações 17.188,22 | Renda Fixa 7.468,85 | Internacional 13.203,32 | FIIs 10.851,74 | Bitcoin 1.566,00. **Esta mesa só valida Internacional, RF e Bitcoin**; a divisão dentro de Ações e FIIs é das outras mesas. Se Ações/FIIs não absorverem tudo (teto de 10% por ativo, teto setorial, trava de Papel com P/VP > 1,00, ativos acima do preço-teto), a sobra volta ao caixa, e **não** deve ir para classe acima da meta.
 
-Teto setorial de 15%: maior setor hoje é Bancos 10,6% (alerta amarelo só a partir de 12,75%). Nenhum estoura; nada é aportado em setores BR nesta rodada.
+Alerta de tetos: a classe de Ações precisa de R$ 17.188 em até 15 ações com teto de R$ 5.463,88 cada (limite de absorção cheio = R$ 81.958), então o teto por ativo não limita. Por setor: R$ 8.195,83 de teto contra Bancos R$ 476,38 (10,3% hoje, ~0,9% do pós-aporte): sem risco.
 
-## Agenda
-- **FOMC** de dezembro/2026: data exata NÃO CONFIRMADA. Risco de nova alta (dois dissidentes em outubro pediam alta).
-- **Copom** de dezembro/2026: data NÃO CONFIRMADA (ver calendário do BCB).
-- **Focus** semanal (segundas-feiras). **IPCA de novembro** (IBGE, meados de dezembro) e temporada de resultados: datas NÃO CONFIRMADAS.
+Internacional (R$ 13.203,32, ≈ US$ 2.361 a 5,5917), por ETF:
+| ETF | Peso | R$ | ≈ US$ | Nº de cotas (preço da tabela) |
+|---|---|---|---|---|
+| VWO | 24% | 3.168,80 | 566,7 | ≈ 10,3 |
+| VEA | 24% | 3.168,80 | 566,7 | ≈ 8,3 |
+| IXC | 13% | 1.716,43 | 307,0 | ≈ 5,6 |
+| VOO | 13% | 1.716,43 | 307,0 | ≈ 0,45 |
+| IAU | 11% | 1.452,37 | 259,7 | ≈ 3,8 |
+| SPHQ | 11% | 1.452,37 | 259,7 | ≈ 3,1 |
+| XLP | 4% | 528,13 | 94,5 | ≈ 1,0 |
+(Cotas fracionárias dependem da corretora; conta aproximada, o motor vence.) Pós-aporte, a classe Internacional fica em R$ 13.659,71 = 25,0%, dentro da banda 20–30%.
+
+Renda Fixa (R$ 7.468,85): escada 50/50 → **R$ 3.734,43 em IPCA+ 2032 e R$ 3.734,42 em IPCA+ 2045 (principal)**; pós-aporte 15,0%.
+Bitcoin: R$ 1.566,00 → 3,0%, abaixo do teto de 4%.
+
+## Agenda (próximos 30 dias)
+- **Copom:** 8–9/12/2026, decisão em 09/12 às 18h30; ata em 15/12 às 8h (calendário BCB via buscas). Focus espera manutenção em 13,75%.
+- **FOMC:** 8–9/12/2026, com alta de 0,25 p.p. esperada (probabilidade de agregador ~96%; 50 p.b. é cauda). Data confirmada apenas por agregadores; **checar federalreserve.gov**.
+- **IPCA de novembro (IBGE):** meados de dezembro, **data NC**.
+- **Focus:** segundas-feiras (7, 14, 21/12). **Primeiras reuniões de 2027 (Copom/FOMC) e temporada de resultados: NC.**
 - Proventos em trânsito: Dez/2026 R$ 9,25 (premissas).
 
 ## Riscos e recomendações
-1. Dados críticos não confirmados: Selic exata, curva prefixada, IPCA 12m e preços dos 5 ETFs de radar. O CIO deve conferir o site do Tesouro Direto e as cotações antes de executar.
-2. `politicaRF.ipcaLongoAtual` 7,52% está desatualizada (mais recente 7,15%); a faixa segue "prêmio alto (≥ 7,0%)". Abaixo de 7,0% vira "prêmio bom".
-3. Fed em alta e S&P 500 com P/L 12m ≈ 23: aportar no exterior parcelado.
-4. Risco cambial: dólar a R$ 5,59, com leilões do BC sinalizando estresse.
-5. Bitcoin: volatilidade alta; aportar só o necessário até o mínimo de 2%.
-6. RF: marcação a mercado negativa se a taxa abrir; não é motivo de venda.
-7. Divergência entre metas/atuais do CLAUDE.md e `carteira_dados.json`: rodar `valuation.ps1` e `validar_dados.ps1`.
+1. **Decisões de 9/12 (Fed e Copom)** podem mexer em IPCA+ e dólar: se for possível, **parcelar** o aporte em 2–3 tranches (ex.: metade antes, metade depois de 9/12) para não ficar refém de um dia. Risco: demora deixa o BTC e os ETFs fugirem; custo de oportunidade pequeno.
+2. **Fed em alta e S&P 500 caro:** por isso o peso dos três ETFs dos EUA é só 28% do aporte internacional.
+3. **Dados NC que o CIO deve confirmar antes de executar:** preço de mercado de SPHQ e máxima 52s, preço correto do IXC (54,65 vs 59,45–59,68), máxima do IAU, taxa do IPCA+ 2035/Prefixado 2029 e 2035, CAPE, IPCA esperado 2026/2027.
+4. **Focus IPCA 2026 de 5,22%** é inconsistente com o IPCA acumulado de 4,1% no ano; não usar sem checar no BCB.
+5. **Risco cambial:** BRL fraco e leilões do BC; aporte internacional compra pelo câmbio do dia.
+6. **Risco de RF:** marcação a mercado negativa não é motivo de venda; o IPCA+ 2032 já em carteira está a 7,60%.
+7. **Concentração:** com R$ 50 mil entrando num patrimônio de R$ 4,6 mil, os tetos de 10% por ativo e 15% por setor passam a ser a restrição relevante; respeitar o motor de cascata.
 
 ```json
 {
   "politicaRF": {
     "ipcaLongoAtual": 7.15,
-    "fonteTaxa": "IPCA+ 2045 juros semestrais a IPCA+7,15% em 02/12/2026 (InvestNews); principal 7,09% em 27/11/2026 (Calculadora.com.br/Tesouro). Taxa do site do Tesouro hoje NAO CONFIRMADA.",
+    "fonteTaxa": "IPCA+ 2045 juros semestrais a IPCA+7,15% em 02/12/2026 (InvestNews); IPCA+ 2032 a 7,46% em 03/12/2026 (InvestNews, intradia). Taxa do site do Tesouro NAO CONFIRMADA.",
     "faixa": ">=7,0% (premio alto): 100% do aporte de RF em IPCA+ longo",
-    "titulo": "Tesouro IPCA+ 2045 (principal)"
+    "titulo": "Tesouro IPCA+ 2032 e IPCA+ 2045 principal (escada 50/50); taxa minima 7,00%"
   },
   "taxasTesouro": {
+    "ipca2032": 7.46,
+    "ipca2035": "NAO CONFIRMADO (nao ofertado segundo premissas)",
     "ipca2045": 7.15,
+    "ipca2045Principal": 7.09,
     "ipca2050": 7.10,
-    "ipca2032": "NAO CONFIRMADO (ultimo 7,78% em 17/11/2026)",
-    "ipca2035": "nao ofertado",
     "prefixado2029": "NAO CONFIRMADO",
-    "prefixado2032": "NAO CONFIRMADO",
+    "prefixado2032": 14.18,
     "prefixado2035": "NAO CONFIRMADO",
     "taxaMinimaCompra": 7.00,
-    "dataTaxa": "2026-12-02"
+    "dataTaxa": "2026-12-03",
+    "selic": 13.75,
+    "ipca12m": 4.63
   },
   "etfs": {
-    "VEA":  {"score": 7.0, "rank": 1, "recomendacao": "AGUARDAR", "porque": "Valuation relativo menor que EUA, mas preco/drawdown NAO CONFIRMADOS; 1o do radar a entrar apos conferir preco."},
-    "VWO":  {"score": 6.5, "rank": 2, "recomendacao": "AGUARDAR", "porque": "Desconto de valuation vs. EUA, mas preco NAO CONFIRMADO e concentracao em China."},
-    "SPHQ": {"score": 6.5, "rank": 3, "recomendacao": "COMPRAR", "porque": "Nucleo de qualidade ja em carteira; classe internacional 15 p.p. abaixo da meta; aporte parcelado."},
-    "VOO":  {"score": 6.0, "rank": 4, "recomendacao": "COMPRAR", "porque": "Custo minimo, ~6,8% abaixo da maxima de 52 semanas (669,79 vs 718,47); P/L 12m 22,9 pede doses."},
-    "XLP":  {"score": 5.5, "rank": 5, "recomendacao": "AGUARDAR", "porque": "Defensivo sem preco confirmado."},
-    "IAU":  {"score": 5.0, "rank": 6, "recomendacao": "AGUARDAR", "porque": "Hedge sem preco confirmado."},
-    "IXC":  {"score": 4.0, "rank": 7, "recomendacao": "AGUARDAR", "porque": "Ciclico de energia; ja ha exposicao a petroleo e gas no Brasil."}
+    "VWO":  {"preco": 55.04,  "precoData": "2026-12-02 (Vanguard)", "score": 8.0, "rank": 1, "recomendacao": "COMPRAR", "porque": "10,6% abaixo da maxima de 52s (61,54), P/L 14,8 contra ~23 do S&P 500; classe internacional 15 p.p. abaixo da meta.", "pesoAnticiclico": 24},
+    "VEA":  {"preco": 68.21,  "precoData": "2026-12-03 (Yahoo)", "score": 7.5, "rank": 2, "recomendacao": "COMPRAR", "porque": "7,6% abaixo da maxima (73,79), P/L 15,4, taxa 0,03%; diversifica fora dos EUA com Fed em alta.", "pesoAnticiclico": 24},
+    "IXC":  {"preco": 54.65,  "precoData": "2026-12-03 (CNBC; outras fontes 59,45-59,68, conflito)", "score": 7.0, "rank": 3, "recomendacao": "COMPRAR", "porque": "Energia a ~14x e ~15% abaixo da maxima (64,34), hedge de inflacao; preco divergente entre fontes, confirmar na ordem.", "pesoAnticiclico": 13},
+    "VOO":  {"preco": 675.90, "precoData": "2026-12-03 (base do Comite; mercado 669,79 em 30/11 a 679,17)", "score": 6.0, "rank": 4, "recomendacao": "COMPRAR", "porque": "Nucleo de custo minimo 6,8% abaixo da maxima, mas P/L 12m 22,9 e Fed em alta: dose menor.", "pesoAnticiclico": 13},
+    "IAU":  {"preco": 68.61,  "precoData": "2026-12-03 (Yahoo, 10:12 ET)", "score": 6.0, "rank": 5, "recomendacao": "COMPRAR", "porque": "Hedge de crise e cambio com ouro a US$ 3.658-3.749/oz; peso moderado; maxima 52s NAO CONFIRMADA.", "pesoAnticiclico": 11},
+    "SPHQ": {"preco": 83.17,  "precoData": "2026-12-03 (base do Comite; mercado de hoje NAO CONFIRMADO)", "score": 5.5, "rank": 6, "recomendacao": "AGUARDAR", "porque": "Preco de mercado e maxima NAO CONFIRMADOS, P/L ~24, sobreposto ao VOO; aporte reduzido so ao preco confirmado.", "pesoAnticiclico": 11},
+    "XLP":  {"preco": 92.68,  "precoData": "2026-11-27 (CNBC, fechamento)", "score": 4.5, "rank": 7, "recomendacao": "AGUARDAR", "porque": "Colado na maxima de 12 meses (93,48; -0,9%) com P/L 25; defensivo caro, peso minimo de diversificacao.", "pesoAnticiclico": 4}
   },
-  "fx": {"usdbrl": 5.5872, "data": "2026-12-02", "fonte": "ADVFN", "fedFunds": "3,75%-4,00%", "selic": "NAO CONFIRMADO (13,50%-13,75% segundo Focus/Itau de nov/2026)"},
+  "fx": {"usdbrl": 5.5872, "data": "2026-12-02", "fonte": "ADVFN", "usdbrlBaseApp": 5.5917, "fedFunds": "3,75%-4,00%", "selic": 13.75, "fedDezembro": "alta de 0,25 p.p. esperada em 8-9/12 (~96% agregadores)"},
+  "btc": {"precoUSD": 60636, "precoBRL": 339063.95, "data": "2026-12-03 (base do Comitê); mercado 56.033-60.047 USD em 02-03/12", "pctCarteira": 1.58, "faltaParaMetaBRL": 1566.00},
   "aporte": {
-    "base": 1000,
-    "internacional": 880,
-    "etfs": {"SPHQ": 440, "VOO": 440},
-    "bitcoin": 90,
-    "rendaFixa": 30,
-    "acoes": 0,
-    "fiis": 0,
-    "caixaReservado": 278.12,
-    "observacao": "Sem vendas; Acoes acima da banda (42,4% vs max 40%); FIIs acima da meta; RF na meta. Motor vence."
+    "base": 50000,
+    "caixaUsado": 278.12,
+    "municaoTotal": 50278.12,
+    "patrimonioPosAporte": 54638.85,
+    "porClasse": {"acoes": 17188.22, "tesouro": 7468.85, "etfs": 13203.32, "fiis": 10851.74, "cripto": 1566.00},
+    "etfsBRL": {"VWO": 3168.80, "VEA": 3168.80, "IXC": 1716.43, "VOO": 1716.43, "IAU": 1452.37, "SPHQ": 1452.37, "XLP": 528.13},
+    "rendaFixaBRL": {"IPCA2032": 3734.43, "IPCA2045": 3734.42},
+    "observacao": "Soma dos deficits (50.278,13) = municao (50.278,12): aporte+caixa levam todas as classes a meta, sem vender. Acoes/FIIs: divisao e das outras mesas; sobra volta ao caixa, nao a classe acima da meta. Motor vence."
   }
 }
 ```

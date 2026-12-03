@@ -30,3 +30,12 @@ Preencha `cerrado15` (15 dígitos 0/1 na ordem de CRIT_A, critérios 1–15; o 1
 ## Formato (Markdown)
 Resumo por ação (pilares, Cerrado, recomendação) + um bloco ```json final `{ "acoes": { "TICKER": { "buffett": {"competencia":0,"moat":0,"roe_roic":0,"ownerEarnings":0,"gestao":0,"precoValor":0}, "notaBuffett": 0.0, "moatClasse": "Forte|Medio|Fraco", "cerrado15": "15 digitos", "setor": "", "subsetor": "", "recomendacao": "COMPRAR|AGUARDAR", "porque": "" } } }`.
 **A última linha do arquivo deve ser exatamente:** `## FIM DO PARECER`
+
+
+## RODADA DIA 25 (simulacao 03/12/2026) - ORDEM ADICIONAL DO CEO
+O aporte simulado e de R$ 50.000,00 (patrimonio pos-aporte R$ 54.638,85; teto por ativo 10% = R$ 5.463,88; teto por setor 15% = R$ 8.195,83). O motor de aporte distribui em cascata: Nivel 1 = ativo elegivel ABAIXO do preco-teto, proporcional a Nota Final; Nivel 2 = escoamento para ativos de Nota Final >= 7,5 fora de quarentena. Por isso TODO ativo precisa de dados completos e atuais. **Pesquise de novo na web; NAO restaure nem copie parecer do arquivo.** Sobrescreva o seu parecer, termine com o bloco json e a linha ## FIM DO PARECER.
+
+### Card 02 - tarefas extras
+1. Reavalie a Quarentena de KLBN4, BBAS3 e SAPR4 com fatos novos (3T26): diga se SAI ou PERMANECE e por que (campo json `statusSugerido` por acao: Saudavel | Quarentena | Perda de Fundamento).
+2. **Revise o Cerrado (bits 2-15) de BBAS3 e ALUP4**, que ficaram cegos ao 3T26 (lucro -66% e -72,7%): justifique cada bit alterado ou mantido.
+3. Cubra as 15 acoes com nota Buffett atualizada.

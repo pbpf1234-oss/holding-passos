@@ -19,3 +19,15 @@ Pode pesquisar na web para confirmar ou derrubar um argumento. Seja específico 
 ## Formato (Markdown)
 `## Parecer do Advogado do Diabo` com uma tabela: Ativo | Ataque | Evidência | Veredito (MANTÉM / REBAIXA / VETA); depois `## Trava P/VP e fusão LVBI11-HGLG11`, `## Saída do validador`, `## Contradições entre pareceres` e `## Pontos que o CEO deve corrigir antes de publicar`.
 **A última linha do arquivo deve ser exatamente:** `## FIM DO PARECER`
+
+
+## RODADA DIA 25 - AUDITORIA DA SIMULACAO (ordem adicional do CEO, 03/12/2026)
+O CEO rodou o motor novo (`motor_aporte.js`, pos-aporte em cascata Nivel 0/1/2) com patrimonio R$ 4.637,56 + aporte R$ 50.000,00 (caixa de R$ 278,12 ja incluso e liberado) = pos-aporte R$ 54.637,56. Resultado em `saida/simulacao_dia25.md` e `saida/simulacao_dia25.json` (nao edite). Leia tambem `carteira_dados.json`, `premissas.json` e os pareceres 02-05 desta rodada. Sem pesquisa web obrigatoria; contas refeitas por voce. Audite e responda, na secao `## Parecer do Advogado do Diabo` (com uma linha por ativo COMPRADO na simulacao: ataque, evidencia, veredito VETA/REBAIXA/MANTEM) e em `## Auditoria da simulacao do dia 25`:
+(a) a sobra nao alocada caiu a R$ 0,00 (ou centavos de lote)?
+(b) nenhum ativo passou de 10% pos-aporte (R$ 5.463,76) e nenhum setor de 15% (R$ 8.195,63)? Refaca as somas por ativo e por setor (Acoes + FIIs do mesmo setor).
+(c) os 19 FIIs (+ IFRI11) e os 7 ETFs tem nota e preco-teto/preco validos e plausiveis vs. os pareceres?
+(d) ha fonte unica de verdade entre app (app.js + motor_aporte.js), relatorio e carteira_dados.json? Existe algum calculo duplicado ou divergente?
+(e) o Nivel 2 (cascata) compra ativo ACIMA do preco-teto penalizado pela distancia: aponte quais compras de Nivel 2 sao perigosas (dividend trap, P/VP, cobertura < 100%, concentracao) e sugira veto. Aponte tambem qualquer compra de Nivel 1 que viole a politica.
+
+## SEGUNDA PASSADA - ESTADO FINAL APOS OS VETOS (CEO, 03/12/2026)
+O CEO acatou e gravou na fonte (premissas.json -> carteira_dados.json): Nivel 0 para KNSC11, CDII11, IFRI11 (Papel sem P/VP oficial; mesmo criterio de HGCR11/JURO11), LVBI11 (fusao), HGRE11 (preco velho), XLP (card 05 AGUARDAR); regra nova de Nivel 0 para FII com cobertura do recorrente < 100%; limites parciais do seu REBAIXA (PSSA3 R$ 1.756, ITSA4 R$ 2.726, PMLL11 R$ 979,60, JSRE11 R$ 357,42, SPHQ R$ 800,04). Nao acatou o veto estrutural ao Nivel 2 (acima do teto) porque o dono da carteira o especificou; por isso ha dois resultados: `saida/simulacao_dia25.md` (cascata) e `saida/simulacao_dia25_estrito.md` (sem Nivel 2, sobra em caixa). Releia os dois e os arquivos de dados e responda em `## Auditoria da simulacao do dia 25 (2a passada)`: (a) sobra, (b) tetos de 10% por ativo e 15% por setor refeitos por voce nos DOIS modos, (c) 19 FIIs + IFRI11 e 7 ETFs com nota/teto/preco, (d) fonte unica de verdade; e mantenha `## Parecer do Advogado do Diabo` com uma linha por ativo COMPRADO nos dois modos (Nivel 2 restante: BBDC3, PMLL11, JSRE11 - mantem ou veta?). Diga tambem se algum veto ainda pendente impede publicar.

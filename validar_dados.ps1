@@ -36,7 +36,7 @@ function MargV($pa) { if ($null -eq $pa.notaBuffett) { return 0.20 }; $nb = [dou
 # ---- 1) tickers exatos ----
 $tkP = @($P.acoes | % { $_.ticker }); $tkF = @($P.fiis | % { $_.ticker })
 Chk (($tkP -join ',') -eq ($ACOES -join ',')) ("premissas.acoes difere da custodia: " + ($tkP -join ','))
-Chk (($tkF -join ',') -eq ($FIIS -join ',')) ("premissas.fiis difere da custodia: " + ($tkF -join ','))
+Chk ((@($tkF | ? { $FIIS -contains $_ }) -join ',') -eq ($FIIS -join ',')) ("premissas.fiis nao contem a custodia: " + ($tkF -join ','))
 $byId = @{}; foreach ($a in $D.ativos) { $byId[$a.ticker] = $a }
 foreach ($t in ($ACOES + $FIIS)) { Chk ($byId.ContainsKey($t)) "carteira_dados.json sem o ativo $t" }
 foreach ($a in $D.ativos) { Chk (-not ($UNITS_PROIBIDAS -contains $a.ticker)) ("ticker de UNIT na base: " + $a.ticker) }
@@ -268,7 +268,7 @@ if ($Tabelas) {
 
 # ---- resultado ----
 ''
-"validar_dados: $nChecks verificacoes em 15 acoes + 11 FIIs"
+"validar_dados: $nChecks verificacoes em 15 acoes + $(@($P.fiis).Count) FIIs (11 em custodia + radar com dados completos)"
 if ($avisos.Count) { 'AVISOS (nao reprovam; o Advogado do Diabo deve tratar):'; $avisos | % { '  ! ' + $_ } }
 if ($erros.Count -eq 0) { 'RESULTADO: ZERO DIVERGENCIAS'; exit 0 }
 "RESULTADO: $($erros.Count) DIVERGENCIA(S)"

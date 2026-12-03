@@ -139,7 +139,7 @@ if ($Fase -eq 'publicar') {
   $git = Get-Git; if (-not $git) { Say 'git nao encontrado'; exit 8 }
   Set-Location $root
   & $git pull --rebase --autostash
-  & $git add premissas.json carteira_dados.json relatorio_aporte_mensal.md pareceres CLAUDE.md 01_POLICY.md 02_PHILOSOPHY.md 03_DIAGRAMA_CERRADO.md app.js sw.js styles.css index.html valuation.ps1 validar_dados.ps1 aplicar_pareceres.ps1 orquestrador_maestri.ps1 varredura_noturna.ps1 radar_renda_fixa_10h15.ps1 instalar_agendamento.ps1 prompts
+  & $git add premissas.json carteira_dados.json relatorio_aporte_mensal.md pareceres CLAUDE.md 01_POLICY.md 02_PHILOSOPHY.md 03_DIAGRAMA_CERRADO.md app.js sw.js styles.css index.html valuation.ps1 validar_dados.ps1 aplicar_pareceres.ps1 orquestrador_maestri.ps1 varredura_noturna.ps1 motor_aporte.js simular_dia25.ps1 radar_renda_fixa_10h15.ps1 instalar_agendamento.ps1 prompts
   & $git diff --cached --quiet
   if ($LASTEXITCODE -eq 0) { Say 'Nada novo para commitar.' } else {
     & $git commit -m ("CEO multi-cards: " + $Modo + " " + (Get-Date).ToString('dd/MM/yyyy') + " (pareceres 02-06 + validador zero)")

@@ -33,3 +33,12 @@ Resumo por ação + um bloco ```json final `{ "acoes": { "TICKER": { "lpa":0,"lp
 Inclua tambem, por ativo, "preco" (fechamento mais recente confirmado, em R$) e "precoData" (AAAA-MM-DD) quando achar fonte; sem fonte, use null.
 RODADA COMPLETA: reavalie com cotações e fundamentos ATUALIZADOS e adote postura de gestor de convicção.
 **A última linha do arquivo deve ser exatamente:** `## FIM DO PARECER`
+
+
+## RODADA DIA 25 (simulacao 03/12/2026) - ORDEM ADICIONAL DO CEO
+O aporte simulado e de R$ 50.000,00 (patrimonio pos-aporte R$ 54.638,85; teto por ativo 10% = R$ 5.463,88; teto por setor 15% = R$ 8.195,83). O motor de aporte distribui em cascata: Nivel 1 = ativo elegivel ABAIXO do preco-teto, proporcional a Nota Final; Nivel 2 = escoamento para ativos de Nota Final >= 7,5 fora de quarentena. Por isso TODO ativo precisa de dados completos e atuais. **Pesquise de novo na web; NAO restaure nem copie parecer do arquivo.** Sobrescreva o seu parecer, termine com o bloco json e a linha ## FIM DO PARECER.
+
+### Card 03 - tarefas extras
+1. Recalcule cotacoes reais (preco, precoData) e premissas das 15 acoes. **Confira o ticker exato da custodia** (KLBN4/SAPR4/ALUP4, nunca units; PN/ON nao se misturam) em preco, LPA, VPA e DPA. Se o preco-teto ficou abaixo do preco de quase todas as acoes, diga se o motivo e (a) premissa conservadora legitima ou (b) erro de dado/ticker, e corrija o dado.
+2. Informe `status` (Saudavel/Quarentena) coerente com o card 02 e o seu DCF.
+3. Nao invente: dado nao confirmado = NAO CONFIRMADO.

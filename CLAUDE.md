@@ -41,6 +41,8 @@ comprando bons ativos a preços com margem de segurança e reinvestindo os prove
 |---|---|
 | `premissas.json` | **Fonte da verdade** editável: posições, premissas de valuation, critérios do Cerrado, teses. |
 | `valuation.ps1` | Motor: lê `premissas.json`, calcula DCF/Bazin/Graham/notas e gera `carteira_dados.json`. |
+| `motor_aporte.js` | **Motor de aporte pós-aporte em cascata** (fonte única do app e da simulação): base = patrimônio atual + aporte (caixa liberado); teto 10%/ativo e 15%/setor no pós-aporte; Nível 0 bloqueio (quarentena, veto do Advogado, Papel P/VP > 1 ou sem P/VP oficial, cobertura < 100%, sem nota/preço, teto atingido), Nível 1 compra convicta (abaixo do preço-teto, ∝ Nota Final), Nível 2 escoamento (Nota Final ≥ 7,5, penalizado pela distância acima do teto), modo estrito = sem Nível 2. `limiteAporte` e `vetoAdvogado` em `premissas.json` são os vetos/rebaixes do Advogado. |
+| `simular_dia25.ps1` | Roda o `motor_aporte.js` em Edge headless com o `carteira_dados.json` (`-Aporte 50000`, `-Estrito`) e grava `saida/simulacao_dia25[_estrito].md/.json` com a auditoria (sobra, tetos, notas). |
 | `carteira_dados.json` | Gerado — lido pelo app (`app.js` → `carregarDados()`). Não editar à mão, exceto `alertas`/`boletim` pelo robô. |
 | `varredura_noturna.ps1` | Robô local 18:30 (seg–sex): cobertura diária ou Comitê Mensal no dia 25 (blindado: fetch + reset --hard, PATH explícito). |
 | `radar_renda_fixa_10h15.ps1` | Robô local 10:15 (seg–sex): taxas do Tesouro + guia do mercado secundário BTG/AUVP via ntfy. |
