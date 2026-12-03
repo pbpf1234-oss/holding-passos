@@ -1,56 +1,98 @@
-# PARECER 06 — ADVOGADO DO DIABO & AUDITORIA (Comitê Mensal, 03/12/2026 — rodada dia 25, 2ª passada: estado final após os vetos)
+# PARECER 06 — ADVOGADO DO DIABO & AUDITORIA (Comitê Mensal, 03/12/2026 — rodada dia 25, 3ª passada: aporte de R$ 100.000)
 
-**Escopo e limites.** Reli `CLAUDE.md`, `01_POLICY.md`, os pareceres 02 a 05 desta rodada, `premissas.json` e `carteira_dados.json` (gravados 11:26), `motor_aporte.js` (11:26), `saida/simulacao_dia25.md/.json` (modo **cascata**) e `saida/simulacao_dia25_estrito.md/.json` (modo **estrito**, sem Nível 2). Não editei nenhum arquivo de dados nem o relatório. Sem pesquisa web (a ordem a dispensou); as contas abaixo foram refeitas por mim. Os dados de mercado dos cards 02 a 05 vêm de agregadores e imprensa, **NÃO CONFIRMADOS em RI/FundosNet**.
+**Escopo e limites.** Reli `CLAUDE.md`, `01_POLICY.md`, os pareceres 02 a 05, `premissas.json` e `carteira_dados.json` (gravados 11:49), `motor_aporte.js` (11:49), `saida/simulacao_dia25.md/.json` (modo **cascata**) e `saida/simulacao_dia25_estrito.md/.json` (modo **estrito**), todos com patrimônio R$ 4.637,56 + aporte R$ 100.000,00 = **R$ 104.637,56** (teto por ativo R$ 10.463,76; por setor R$ 15.695,63). Não editei nenhum arquivo de dados nem o relatório. Sem pesquisa web; as contas foram refeitas por mim. Os dados de mercado dos cards 02 a 05 vêm de agregadores e imprensa, **NÃO CONFIRMADOS em RI/FundosNet**.
 
 **Conclusão curta.**
-- Os vetos acatados pelo CEO funcionaram: nenhum ativo de Nível 0 é comprado, o Papel sem P/VP oficial saiu, os limites parciais (`limiteAporte`) aparecem no motor e nenhum ativo ou setor passa do teto, nos dois modos.
-- **O modo estrito é publicável do ponto de vista do Advogado.** Todas as suas compras são MANTÉM.
-- **O modo cascata não é publicável como está.** O veto a vários ativos concentrou a sobra do Nível 2 em **BBDC3 (R$ 4.992,24; o dobro da 1ª passada)**, e a cascata entre classes leva Renda Fixa, Internacional e Bitcoin a **20%, 30% e 4%**, ou seja, até o máximo da banda e acima da meta, o que a política não manda fazer.
-- **Pendências que ainda impedem publicar:** (i) BBDC3 só entra com justificativa escrita do CEO; (ii) `relatorio_aporte_mensal.md` (09:55) e o `boletim` ainda falam em aporte de R$ 1.000 e "nenhum COMPRAR"; (iii) a sobra em caixa, de R$ 11,2 mil (cascata) a R$ 23,6 mil (estrito), fica acima da banda de 10% do caixa e não tem regra de destino.
+- **A aritmética fecha:** o modo cascata cravou as cinco metas (35/15/25/22/3), a sobra é R$ 4,73 (lote), nenhum ativo passa de 10% e nenhum setor de 15%.
+- **O preço de cravar é a qualidade:** **R$ 30.204,03 (30,1% do aporte)** entram em 8 ações **acima do preço-teto** (de +1,3% a +284%), uma delas (VALE3) com nota do Cerrado 5,9, abaixo do mínimo de 7. **R$ 20.512,63 (89,1% dos FIIs)** vão para Papel, contra o limite da Carteira Ideal de 70/30 (no máximo 60/40). Todas as compras de FII estão **acima do teto Gordon**, mas o motor as rotula "Nível 1".
+- **Do ponto de vista do Advogado, o modo cascata não é publicável como está:** 7 compras de ações (EGIE3, CMIG4, VALE3, ABEV3, ALUP4, WEGE3, FLRY3) e 3 de Papel (JURO11, CDII11, IFRI11) têm veto meu e o CLAUDE.md proíbe publicar compra vetada sem justificativa escrita do CEO. **O modo estrito é publicável nos blocos de RF, Internacional, Bitcoin e Ações (ITSA4 e PSSA3)**; no bloco de FIIs só com a redução de Papel abaixo.
+- **Dois pontos que não dependem de nenhuma decisão do dono da carteira:** (i) `relatorio_aporte_mensal.md`, o `boletim` e o alerta ainda descrevem a simulação de **R$ 50.000** (R$ 30.402,71 distribuídos, sobra R$ 19.875,41), que não existe mais; (ii) os pesos dos 7 ETFs **não** são distintos (ver (d)).
 
 ## Parecer do Advogado do Diabo
 
-Uma linha por ativo comprado em **qualquer** dos dois modos. Valores: cascata / estrito. N1/N2 = nível do motor.
+Distância = preço ÷ teto − 1. Valores em R$ da cascata. Nível 1/2 como rotulado pelo motor.
+
+### Compras de Nível 2 (ações acima do teto)
 
 | Ativo | Ataque | Evidência | Veredito |
 |---|---|---|---|
-| **Tesouro IPCA+ 2045** (N1; R$ 5.100,35 / R$ 3.734,36) | Taxa com duas leituras; na cascata o valor passa da necessidade da classe. | 7,09% (principal, `premissas.json`, PU 1.362,31) × 7,15% (radar RF e card 05); acima do gatilho de 7,0%. Cascata: 9,33% do patrimônio, sob o teto de 10% por título, mas leva RF a **20,00%** (meta 15%). | **MANTÉM** no estrito (R$ 3.734,36); na cascata, **VETA o excesso de R$ 1.366,00** |
-| **Tesouro IPCA+ 2035** (N1; R$ 5.100,20 / R$ 3.734,30) | O card 05 trata o 2035 como "NC" e recomendou 2032 + 2045; o motor usa 2035 + 2045. | `premissas.json`: 7,40% (Tesouro Transparente 02/12, PU 2.627,75); a política §3 manda dividir entre 2035 e 2045. | **MANTÉM** no estrito; excesso da cascata (R$ 1.365,90) **VETA** pelo mesmo motivo |
-| **VWO** (N1; R$ 4.273,37 / R$ 3.502,01) | Concentração em China, dólar forte com Fed em alta; cascata excede a classe. | Card 05: rank 1, −10,6% da máxima, P/L 14,8, taxa 0,06% (data 27/02). Cascata leva Internacional a **30,00%** (meta 25%). | **MANTÉM** no estrito; excesso da cascata **VETA** |
-| **VEA** (N1; R$ 4.273,37 / R$ 3.502,01) | Idem; máxima de agregador. | Card 05: rank 2, −7,6% (máxima 25/08 Vanguard, preço Yahoo 03/12), P/L 15,4. | **MANTÉM** no estrito; excesso **VETA** |
-| **ITSA4** (N1; R$ 2.726,00 / R$ 2.726,00; 200 cotas) | Folga de 1,4% ao teto; DCF do motor (16,26) acima do card 03 (15,60). | Preço 13,63 × teto 13,82. Com o DCF do card 03 e margem de 15% o máximo seria 13,26, abaixo do preço. Limite parcial de R$ 2.726 registrado (`limiteAporte`); pós-aporte 5,14% (R$ 2.807,78). Qualidade alta (Itaú ROE 23,6%, Cerrado 10/10). | **MANTÉM** (ordem limitada em R$ 13,82; se o preço passar disso, vira N2 e deve esperar) |
-| **IXC** (N1; R$ 2.314,74 / R$ 1.896,92) | **Preço com conflito de 8,8% entre fontes.** | Card 05: 54,65 (CNBC) × 59,45–59,68 (outras). Se o preço real for ~59,5, a quantidade do estrito (6,207484) custa ~R$ 2.065 (+R$ 168) e o "−15% da máxima" vira −7,6%. Taxa NC. | **MANTÉM com condição:** só executar depois de confirmar o preço; dimensionar pelo preço confirmado. Excesso da cascata **VETA** |
-| **VOO** (N1; R$ 2.314,74 / R$ 1.896,92) | S&P 500 caro (P/L 12m 22,9) com Fed em alta; fração de 0,50 cota. | Card 05: "dose menor"; base do Comitê 675,90 × mercado 669,79 a 679,17; exige corretora com fracionário. | **MANTÉM** (estrito); excesso da cascata **VETA** |
-| **IAU** (N1; R$ 1.958,63 / R$ 1.605,09) | Máxima de 52 semanas e taxa NC; ativo sem fluxo de caixa. | Card 05: máxima NC, taxa 0,25% NC; hedge cambial coerente com a classe. | **MANTÉM** (estrito); excesso **VETA** |
-| **SPHQ** (N1; R$ 800,04 / R$ 800,04) | Card 05: AGUARDAR "compra reduzida"; preço de mercado do dia NC; sobrepõe o VOO. | Limite parcial de R$ 800,04 registrado e respeitado nos dois modos; pós-aporte 2,04%. | **MANTÉM** (REBAIXA acatada) |
-| **BTC** (N1; R$ 2.112,33 / R$ 1.565,96) | Na cascata, 4,00% (**o máximo da banda**, 1 p.p. acima da meta) num ativo que cai ~6% num dia. | Card 05: classe em 1,58%, meta 3%, teto 4%; preço-base do Comitê (US$ 60.636) acima do mercado (US$ 56.033 a 60.047). | **MANTÉM** no estrito (3,00%, em 2–3 parcelas); excesso da cascata (R$ 546,37) **VETA** |
-| **PSSA3** (N1; R$ 1.756,00 / R$ 1.756,00; 40 cotas) | LPA reportado sustenta o teto. | Card 02: recorrente 3T26 −14,3% (R$ 712,7 mi). Card 03: com LPA 4,40 o máximo cai a ~R$ 35 e vira AGUARDAR. Teto 50,00 (Bazin, DPA 3,00 com extras possíveis). Pós-aporte 3,29%. Limite parcial de R$ 1.756 acatado. | **MANTÉM** (REBAIXA acatada), com **condição:** o LPA recorrente do 3T26 tem de ser conferido no RI antes da ordem; abaixo de R$ 5,0, vira AGUARDAR |
-| **BBDC3** (**N2**; R$ 4.992,24 / —; 366 cotas) | Compra **acima do teto**, moat Fraco, ROE 5a < 15%, crédito piorando; na cascata é o **único ativo de Ações que sobra para receber o excesso** e pula de R$ 2.346 para R$ 4.992 (posição de R$ 5.060,44, 9,26%). | Preço 13,64 × teto 13,47 (+1,3%). Veredito do motor: **MANTER**; "sem margem de segurança de 20%". Buffett 6,3 (moat Fraco), `roe5a` 12,8%, lucro estável 5a falso. Card 02: AGUARDAR ("duas leituras com ROE > 15% sem piora de crédito"); inadimplência 4,6%, provisões +24%. Card 03: AGUARDAR. Bancos vai a **R$ 8.194,62 (14,998%; folga de R$ 1,01 ao teto de 15%)**. O CEO não aplicou `limiteAporte` ao BBDC3. | **VETA** (mantenho; a cascata concentrou dinheiro no banco mais fraco da lista) |
-| **PMLL11** (**N2**; R$ 979,60 / —; 10 cotas) | 3,5% acima do teto; preço sem data; RBR Malls e troca de administrador; **cobertura de 100% pode ser dado de entrada, não medido.** | Preço 97,96 × teto 94,63. Card 04: COMPRAR (com ressalva), P/VP 0,82 (nota 9,23), vacância 3,8%. `rec` 1,00 = `pago` 1,00 vem de `premissas.json`, "NAO CONFIRMADO". Limite parcial de R$ 979,60 acatado (pós-aporte R$ 1.077,56, 1,97%). | **MANTÉM** (R$ 979,60, 10 cotas), em uma ordem à parte e só se o informe de outubro confirmar o recorrente |
-| **JSRE11** (**N2**; R$ 357,42 / —; 6 cotas) | **32,6% acima do teto**; desconto de 41% sobre o VP pode ser laudo; fundo de fundos; liquidez baixa. | P/VP 0,59 (59,57 ÷ 101,74); teto 44,94; 18,5% do PL em cotas de FIIs; liquidez ~R$ 3,7 mi/dia (estimada). Cobertura 100% (rec = pago = 0,50, de `premissas.json`, NC). Card 04: COMPRAR. Posição pequena (R$ 476,56 pós-aporte, 0,87%). | **MANTÉM**, sob ressalva (é o N2 mais distante do teto; só pelo tamanho de teste e porque o card 04 recomenda) |
+| **EGIE3** (N2, R$ 6.524,87, 253 cotas; pós 6,29%) | Maior compra de ação do plano, **+53,2% acima do teto**, NF 5,88, lucro em queda, LPA corrigido por fonte não confirmada. | Preço 25,79 × teto 16,83. Card 03: LPA 1,85 → **2,78** "reportado, NÃO CONFIRMADO" e o card 02 cita **aumento de capital em julho/26** (diluição: o LPA TTM pode misturar bases de ações). Lucro 3T26 −3,7%, dívida líquida ~R$ 25,3 bi (3,1x EBITDA), Buffett 6,8. Energia Elétrica fica em **R$ 15.662,45 (14,97%; folga de R$ 33,18)**. | **VETA** |
+| **CMIG4** (N2, R$ 6.154,04, 548 cotas; pós 6,20%) | **+66,9% acima do teto**; estatal de MG; lucro reportado inflado. | Preço 11,23 × teto 6,73; NF 6,73; Buffett 6,0, moat **Fraco**. Card 02: lucro 3T26 +115% é **reversão de provisão de R$ 1,07 bi**, ajustado R$ 922,8 mi (+18%); Cerrado "sem estatal" = 0; "risco político binário". Card 03: LPA recorrente 1,30 (reportado 1,93). | **VETA** |
+| **VALE3** (N2, R$ 5.209,75, 91 cotas; pós 5,03%) | **Nota do Cerrado 5,9 (< 7), +90,1% acima do teto**, lucro −53%, LPA "normalizado" por julgamento. | Preço 57,25 × teto 30,12; NF 5,23. **A mesma nota 5,9 manda PETR4 e KLBN4 para Quarentena**; VALE3 fica "Saudável" e entra. Política §4: Cerrado ≥ 7 para comprar; §5: nota abaixo de 7 = Quarentena. Card 02: lucro −53%, dívida líquida expandida ~US$ 16,4 bi, sem dividendo extraordinário. Card 03: LPA reportado 0,49 × "normalizado" 6,00 (**julgamento, NC**). Validador: ROE 12m 13,6% × 5a 30,4%. | **VETA** (a mais grave: viola o gate do Cerrado e trata de forma diferente notas iguais) |
+| **ABEV3** (N2, R$ 4.356,60, 274 cotas; pós 4,24%) | **+108,7% acima do teto** (o preço é o dobro). | Preço 15,90 × teto 7,62; NF 5,21; P/L 15,6, P/VP 2,7, volume +0,8%, cerveja Brasil fraca (card 02). Boa empresa (Buffett 7,7), preço errado. | **VETA** |
+| **ALUP4** (N2, R$ 2.572,88, 232 cotas; pós 2,48%) | **+103,5% acima do teto**, NF 4,15, dívida e liquidez ruins. | Preço 11,09 × teto 5,45. Card 02: lucro IFRS −72,7% (efeito de base), dívida líquida ~R$ 9,7 bi, DY ~3%, liquidez não confirmada (bit 13 = 0), Cerrado 7,1 (por 0,1 acima do mínimo). Soma com EGIE3 e CMIG4 leva Energia a 14,97%. | **VETA** |
+| **WEGE3** (N2, R$ 1.556,16, 32 cotas; pós 1,77%) | **+283,8% acima do teto** (3,8x). | Preço 48,63 × teto 12,67; NF 4,59; P/L 32,6, P/VP 10,2; 3T26 abaixo do consenso (lucro +0,9%). | **VETA** |
+| **FLRY3** (N2, R$ 1.483,65, 63 cotas; pós 1,46%) | **+253,1% acima do teto**; lucro com fonte única. | Preço 23,55 × teto 6,67; NF 3,97; card 02: lucro +42,9% "fonte única, NC"; DPA 0,40 (DY 1,7%); P/VP 2,35. | **VETA** |
+| **BBDC3** (N2, R$ 2.346,08, 172 cotas; pós 2,31%) | Só **1,3% acima do teto**; moat Fraco e crédito piorando. | Preço 13,64 × teto 13,47; NF 7,94; Buffett 6,3; `roe5a` 12,8%; inadimplência 4,6%, provisões +24%. A distância é mínima e o tamanho é pequeno (2,3%). | **MANTÉM** (sob ressalva; antes eu vetava porque a cascata a inflava a R$ 4.992, o que não ocorre mais) |
 
-**Nível 2 restante (BBDC3, PMLL11, JSRE11): mantém ou veta?** **BBDC3: veta.** PMLL11 e JSRE11: **mantêm**, no tamanho limitado que o CEO fixou, porque somam R$ 1.337,02 (2,4% da verba), os cards 04 os recomendam e a cobertura é de 100%. O dado que os libera (`rec = pago`) é o mesmo que o validador não confere; por isso a ordem real exige o informe primário.
+**Efeito dos vetos nas ações:** R$ 30.204,03 − R$ 2.346,08 (BBDC3 mantido) = **R$ 27.857,95 voltam ao caixa**. A classe Ações fica em R$ 8.763,33 de compras (ITSA4 R$ 2.726,00, PSSA3 R$ 1.756,00, BBDC3 R$ 2.346,08 e o que já existia): ~8,4% do patrimônio, longe da meta de 35%, porque a política só admite compra dentro do teto.
 
-**Ativos bloqueados e que continuam bloqueados (concordo):** BBSE3, PETR4, VALE3, BBAS3, SAPR4, KLBN4, HGCR11, JURO11, KNCR11 (trava), KNSC11, CDII11, IFRI11, LVBI11, HGLG11, HGRE11, BTLG11, HGBS11, ALZR11, KNRI11, XPML11, HGRU11, RBVA11, HSLG11, AFHI11, XLP. A regra nova de **cobertura < 100% = Nível 0** é boa e cumpre o que pedi: derrubou 9 dos 14 FIIs que a 1ª passada comprava por cascata. Ressalva: HSLG11 aparece com cobertura de 95% e XPML11 com 93%, mas ambas as `rec` são NC (a de XPML11 é o piso da faixa projetada).
+### Compras de FIIs (rotuladas "Nível 1" mas todas acima do teto Gordon)
+
+O dono da carteira ordenou que FII entra no Nível 1 se **P/VP ≤ 1,00 OU preço ≤ teto** (motor, linha 133). Por isso todas as linhas abaixo aparecem como "Nível 1", **embora nenhuma esteja abaixo do teto**.
+
+| Ativo | Ataque | Evidência | Veredito |
+|---|---|---|---|
+| **KNSC11** (R$ 4.164,86, 497 cotas) | **+28,3% acima do teto**; P/VP de agregador, sem data; cobertura "100%" presumida. | 8,38 × 6,53; P/VP 0,958 (1,03 em fev/26). `rec` = `pago` = 0,08, de `premissas.json`; card 04: AGUARDAR, gatilho P/VP ≤ 0,92; LTV e atrasos NC; Cerrado provisório. | **REBAIXA:** até 99 cotas (R$ 829,62) |
+| **HGCR11** (R$ 4.050,00, 45 cotas) | Cotação conflitante (90,00 × 83,70), **caixa subiu de 1,5% a 6,4% após vender CRIs**, LTV e % IPCA × CDI NC; +10,3% acima do teto. | P/VP 0,92 ou 0,86 conforme a fonte; `rec` = `pago` = 1,00 presumido. Card 04: COMPRAR "com ressalva e entrada escalonada". | **REBAIXA:** até 9 cotas (R$ 810,00) |
+| **JURO11** (R$ 4.078,80, 44 cotas) | **Fundo sem distribuição em novembro** (comunicado de 30/11, motivo NC); preço **derivado** (P/VP × VP); **+51,5% acima do teto** (92,70 × 61,20); cobertura "100%" falsa na prática. | Card 04: AGUARDAR, "rebaixado de COMPRAR". `pago` 0,75 é de outubro; o fundo não pagou em novembro e o motor lê cobertura 100%. | **VETA** |
+| **CDII11** (R$ 4.104,12, 46 cotas) | CDI: renda cai na virada do ciclo; VP sem data; +9,3% acima do teto. | 89,22 × 81,60; P/VP 0,908; card 04: AGUARDAR, gatilho ≤ 0,88; Cerrado provisório. | **VETA** |
+| **IFRI11** (R$ 4.114,85, 47 cotas) | Política: "só monitorada"; CDI; VP de carta de outubro; +7,3% acima do teto. | 87,55 × 81,60; CLAUDE.md: IFRI11 só monitorada; card 04: "só substitui o CDII11 se o desconto passar de 10%" (hoje 7,7%). | **VETA** |
+| **PMLL11** (R$ 979,60, 10 cotas) | +3,5% acima do teto; preço sem data; RBR Malls; cobertura 100% presumida. | 97,96 × 94,63; card 04: COMPRAR (com ressalva); `rec` = `pago` = 1,00 de `premissas.json`, NC. | **MANTÉM** (R$ 979,60) |
+| **JSRE11** (R$ 357,42, 6 cotas) | **+32,6% acima do teto**; desconto de 41% sobre o VP pode ser laudo; fundo de fundos. | 59,57 × 44,94; P/VP 0,59; 18,5% do PL em cotas de FIIs; liquidez ~R$ 3,7 mi (estimada). | **MANTÉM** (tamanho de teste) |
+
+**Estrutura da classe FIIs (a objeção principal).** Papel pós-aporte = KNSC11 4.164,86 + IFRI11 4.114,85 + CDII11 4.104,12 + JURO11 4.078,80 + HGCR11 4.050,00 = **R$ 20.512,63 = 89,1% dos FIIs (R$ 23.017,17)** e 19,6% do patrimônio. Tijolo = R$ 2.504,54 (10,9%). A Carteira Ideal (CLAUDE.md) é **Tijolo × Papel 70/30, deslizando no máximo até 60/40**, e o card 04 recomendou 65/35 e "60/40 só após conferir spread e crédito". Com Tijolo em R$ 2.504,54, o limite de 40% de Papel é **R$ 1.669,69**. Os cinco fundos de Papel têm ainda **nota/cobertura iguais a 100% presumidas** (`rec` = `pago`), enquanto o AFHI11, que **divulga** o lucro caixa (81%), é bloqueado: o filtro de cobertura **premia quem não tem dado e pune quem tem**. Os três CDI (CDII11, IFRI11, KNCR11 travado) concentram risco na virada do ciclo; dois setores rotulados separadamente ("Papel (CRI)" 7,85% e "FI-Infra" 11,75%) escondem que, somados, o Papel passa de 15% do patrimônio (19,6%).
+
+**Efeito dos vetos nos FIIs:** retiro JURO11 (R$ 4.078,80), CDII11 (R$ 4.104,12), IFRI11 (R$ 4.114,85) e reduzo KNSC11 e HGCR11 para R$ 829,62 e R$ 810,00 (Papel total R$ 1.639,62 ≤ R$ 1.669,69): **R$ 18.873,01 voltam ao caixa**. FIIs compram R$ 2.976,64 (Papel R$ 1.639,62 + PMLL11 + JSRE11); a classe fica em ~4,0% do patrimônio.
+
+### Compras de Nível 1 sem objeção estrutural
+
+| Ativo | Ataque | Evidência | Veredito |
+|---|---|---|---|
+| **Tesouro IPCA+ 2045** (R$ 7.484,39) | Taxa com duas leituras (7,09% × 7,15%). | Acima do gatilho de 7,0%; 7,15% do pós-aporte, sob o teto de 10%. | **MANTÉM** (confirmar no Tesouro; taxa mínima 7,00%) |
+| **Tesouro IPCA+ 2035** (R$ 7.484,36) | Card 05 chama o 2035 de "NC" e recomendou 2032 + 2045. | `premissas.json`: 7,40% (Tesouro Transparente 02/12); a política manda dividir 2035 e 2045. | **MANTÉM** |
+| **VWO / VEA** (R$ 7.031,42 cada) | Concentração em China (VWO); dólar forte com Fed em alta; **pesos iguais** (ver (d)). | Card 05: ranks 1 e 2; −10,6% e −7,6% da máxima; P/L 14,8 e 15,4. | **MANTÉM** |
+| **IXC** (R$ 3.808,69) | **Preço conflitante** (54,65 × 59,45–59,68). | Se o preço for ~59,5, a quantidade 12,463537 custa ~R$ 4.140 (+R$ 330). Taxa NC. | **MANTÉM com condição:** confirmar o preço antes de dimensionar |
+| **VOO** (R$ 3.808,69) | S&P 500 caro (P/L 22,9) com Fed em alta; peso igual ao do IXC. | Card 05: "dose menor"; base 675,90 × mercado 669,79 a 679,17. | **MANTÉM** |
+| **IAU** (R$ 3.222,74) | Máxima de 52 semanas e taxa NC. | Card 05: máxima NC; hedge coerente. | **MANTÉM** |
+| **SPHQ** (R$ 800,04) | Card 05: AGUARDAR "compra reduzida"; preço NC; sobrepõe o VOO. | Limite parcial de R$ 800,04 respeitado. | **MANTÉM** |
+| **BTC** (R$ 3.065,96) | Volatilidade (~6% num dia); base do Comitê acima do mercado. | 3,00% do pós-aporte (meta). | **MANTÉM** (2–3 parcelas) |
+| **ITSA4** (R$ 2.726,00, 200 cotas) | Folga de 1,4% ao teto; DCF do motor (16,26) × card 03 (15,60). | 13,63 × 13,82; limite parcial acatado; pós 2,68%. | **MANTÉM** (ordem limitada em R$ 13,82) |
+| **PSSA3** (R$ 1.756,00, 40 cotas) | LPA reportado sustenta o teto. | Card 02: recorrente 3T26 −14,3%; card 03: com LPA 4,40 vira AGUARDAR. | **MANTÉM** com condição: conferir LPA recorrente ≥ R$ 5,0 no RI antes da ordem |
+
+**Nível 0 que eu concordo em manter:** BBSE3 (payout 96%, dependência do BB), BBAS3 (perda de fundamento), PETR4, SAPR4, KLBN4 (quarentena), HGRE11 (preço de 05/08, aquisições sem financiamento), LVBI11 (fusão), HGLG11 (cobertura 82%), HGRU11 (84%), AFHI11 (81%), RBVA11 (69%), HSLG11, KNCR11 (trava), XLP (card 05 AGUARDAR).
+
+### Impacto líquido se o CEO acatar os vetos
+
+| Bloco | Cascata | Após vetos |
+|---|---|---|
+| Ações | R$ 34.686,03 | R$ 6.828,08 (ITSA4 + PSSA3 + BBDC3) |
+| FIIs | R$ 21.849,65 | R$ 2.976,64 |
+| Internacional | R$ 25.703,00 | R$ 25.703,00 |
+| Renda Fixa | R$ 14.968,75 | R$ 14.968,75 |
+| Bitcoin | R$ 3.065,96 | R$ 3.065,96 |
+| **Comprado / Caixa** | R$ 100.273,39 / R$ 4,73 | **R$ 53.542,43 / R$ 46.735,69** |
+
+(R$ 27.857,95 de ações + R$ 18.873,01 de FIIs = R$ 46.730,96 devolvidos ao caixa.) O caixa de R$ 46,7 mil (46,6% da verba) é a consequência de a política só admitir compra dentro do teto e de a carteira de FIIs ideal depender de fundos cuja cobertura e P/VP ninguém confirmou. **Não é falha do plano**: é o que a política manda fazer (§4, "o que não couber fica em caixa"). Mas exige uma regra de destino do caixa (ver pontos a corrigir).
 
 ## Trava P/VP e fusão LVBI11-HGLG11
 
 **Trava P/VP > 1,00 (Papel).**
-- **KNCR11:** travado (P/VP ≈ 1,004, VP derivado de 103,88 ÷ 1,02). Nível 0 nos dois modos. ✓ O dado é frágil (VP não confirmado): qualquer VP real acima de 102,29 libera a trava.
-- **KNSC11 (0,958), CDII11 (0,908), IFRI11 (0,923):** agora Nível 0 pelo mesmo critério de HGCR11 e JURO11 ("P/VP de agregador, sem data = não confirmado", política §4 e `fiis.obs`). **Corrigido.** Nenhum Papel é comprado nos dois modos: Papel pós-aporte = 0% dos FIIs.
-- **Banda Tijolo × Papel:** com Papel em 0%, o neutro de 30% não é preenchido. Isso é coerente com `fiis.obs` ("30% reservado, sem distribuição por nota até o informe liberar a trava"). Para liberar, o CEO precisa dos informes mensais de HGCR11, KNSC11, CDII11 e IFRI11 (VP e LTV) e uma checagem de crédito.
-- **Risco para o CEO:** o P/VP 1,004 do KNCR11 e o 0,958 do KNSC11 oscilam em torno de 1,00; quando abrir a trava, o preço pode já ter mudado.
+- **KNCR11:** travado (P/VP ≈ 1,004; VP derivado de 103,88 ÷ 1,02: dado frágil). Nível 0. ✓
+- **KNSC11 (0,96), CDII11 (0,91), IFRI11 (0,92), HGCR11 (0,92 ou 0,86), JURO11 (0,93):** o dono da carteira removeu os vetos de P/VP não oficial e a trava agora é só aritmética (> 1,00). **Passam**, mas **nenhum P/VP veio de informe primário**: são de agregadores, vários sem data, e o do JURO11 é derivado. Registro que a política §4 e o `fiis.obs` ("sem dado = travado") exigiam P/VP confirmado, e que o dono da carteira decidiu o contrário. Está registrado; **não é mais veto meu**, mas segue como risco.
+- **P/VP < 1,00 em Papel não é desconto de graça:** é a leitura de risco de crédito. HGCR11 vendeu CRIs e subiu o caixa; JURO11 não distribuiu em novembro. Esse sinal é o que a "regra do P/VP" deixa de ver.
+- **Banda Tijolo × Papel:** 89,1% de Papel pós-aporte (ver acima), contra 70/30 e 60/40 máximo.
 
 **Fusão LVBI11 → HGLG11** (alerta permanente).
-1. **Estado:** assembleias aprovaram em 30/12/2025; CVM dispensou o reembolso em 03/11/2026; condições cumpridas (fato relevante de 06/11). **Faltam** data-base, relação de troca oficial, data de implementação e frações (card 04, agregadores/imprensa, nada de FundosNet). Estimativa não oficial: ~0,728 cota de HGLG11 por LVBI11.
-2. **Economia da troca (conta refeita):** troca por VP. LVBI11 a P/VP 0,851 (102,23 ÷ 120,08), HGLG11 a 0,867 (143,02 ÷ 165,02): o titular do LVBI11 recebe R$ 120,08 de VP em cotas que valem 0,867 do VP, ou R$ 104,1 de mercado por R$ 102,23 (conferência: 0,728 × 143,02 = R$ 104,12): **ganho de cerca de +1,8%**; o desconto relativo quase some. É pequeno e sensível à data-base.
-3. **Rendimento:** R$ 1,00 do LVBI11 (pgto 07/12) inclui extraordinário de venda de ativo; recorrente 0,78 (cobertura **78%**). HGLG11: cobertura 82%, reserva de R$ 0,55/cota.
-4. **Vacância e teto:** vacância consolidada sobe levemente (0% × 2,9%); logística (HGLG11 + LVBI11 + BTLG11 + HSLG11) pós-aporte fica só nos R$ 419,26 atuais (0,77%) nos dois modos, sem risco de teto setorial.
-5. **Resultado desta rodada:** **LVBI11 (veto de fusão e cobertura 78%) e HGLG11 (cobertura 82%) estão em Nível 0**; nenhuma compra nos dois modos. ✓ Manter até sair a relação de troca oficial e a cobertura do HGLG11 passar de 100%.
+1. **Estado:** assembleias aprovaram em 30/12/2025; CVM dispensou o reembolso em 03/11/2026; condições cumpridas (06/11). **Faltam** data-base, relação de troca oficial, data de implementação e frações (agregadores/imprensa, nenhum FundosNet). Estimativa não oficial: ~0,728 cota de HGLG11 por LVBI11.
+2. **Economia da troca (conta refeita):** troca por VP. LVBI11 a P/VP 0,851 (102,23 ÷ 120,08); HGLG11 a 0,867 (143,02 ÷ 165,02). O titular recebe R$ 120,08 de VP em cotas que valem 0,867 do VP: R$ 104,1 de mercado por R$ 102,23 (conferência: 0,728 × 143,02 = R$ 104,12). **Ganho de cerca de +1,8%**; o desconto relativo quase some. Pequeno e sensível à data-base.
+3. **Rendimento:** R$ 1,00 do LVBI11 inclui extraordinário; recorrente 0,78 (cobertura **78%**). HGLG11: cobertura 82%, reserva R$ 0,55/cota.
+4. **Vacância e teto:** vacância consolidada sobe levemente (0% × 2,9%); logística pós-aporte permanece em R$ 419,26 (0,40%), sem risco de teto.
+5. **Resultado:** LVBI11 e HGLG11 seguem em **Nível 0** nos dois modos; nenhuma compra. ✓ Manter até a relação de troca oficial.
 
 ## Saída do validador
 
-Comando: `powershell -NoProfile -ExecutionPolicy Bypass -File validar_dados.ps1 -SemRelatorio` (executado por mim após as gravações de 11:26; saída literal):
+Comando: `powershell -NoProfile -ExecutionPolicy Bypass -File validar_dados.ps1 -SemRelatorio` (executado por mim após as gravações de 11:49; saída literal):
 
 ```
 validar_dados: 1654 verificacoes em 15 acoes + 20 FIIs (11 em custodia + radar com dados completos)
@@ -62,97 +104,86 @@ AVISOS (nao reprovam; o Advogado do Diabo deve tratar):
 RESULTADO: ZERO DIVERGENCIAS
 ```
 
-**Leitura.** KLBN4, VALE3 e SAPR4 estão em Nível 0 (os avisos não afetam compra). **O validador não cobre** `motor_aporte.js`, `limiteAporte`, `simulacao_dia25*.json`, a regra de cobertura nem as somas por ativo e setor (`validar_dados.ps1` foi modificado pela última vez às 11:17, antes das mudanças do motor). Portanto o "ZERO DIVERGENCIAS" atesta o valuation, **não** o plano de aporte. E confere consistência aritmética, não a fidelidade de LPA, VPA e DPA (derivados do Fundamentus).
+**Leitura.** O aviso de VALE3 (ROE 12m 13,6% × 5a 30,4%) agora importa: a ação **é comprada na cascata** (R$ 5.209,75), com Cerrado 5,9 e `roe5a` inflado que faz o critério 1 passar. KLBN4 e SAPR4 estão em quarentena. **O validador não cobre** `motor_aporte.js`, as simulações, o `limiteAporte`, as regras de cobertura e de Nível 2 (modificado pela última vez às 11:17), então o "ZERO DIVERGENCIAS" atesta o valuation e **não** o plano de aporte. Também não confere a fidelidade de LPA, VPA e DPA (derivados do Fundamentus).
 
-## Auditoria da simulacao do dia 25 (2a passada)
+## Auditoria da simulacao de R$ 100.000
 
-Base: patrimônio R$ 4.637,56 + aporte R$ 50.000,00 = **R$ 54.637,56**; verba investível R$ 50.278,12 (inclui o caixa de R$ 278,12); teto por ativo R$ 5.463,76; teto por setor R$ 8.195,63.
+Base: R$ 104.637,56 pós-aporte; verba investível R$ 100.278,12 (aporte + caixa R$ 278,12).
 
-**(a) Sobra não alocada.** Nenhum dos dois modos zera a sobra, e isso é diferente da 1ª passada (−R$ 0,01):
+**(a) Sobra.**
 
-| Modo | Distribuído | Sobra (caixa) | % do pós-aporte | Banda do caixa (0–10%) |
-|---|---|---|---|---|
-| Cascata | R$ 39.059,03 | **R$ 11.219,09** | 20,5% | **fora (acima)** |
-| Estrito | R$ 26.719,61 | **R$ 23.558,51** | 43,1% | **fora (acima)** |
+| Modo | Distribuído | Sobra | % do pós-aporte |
+|---|---|---|---|
+| Cascata | R$ 100.273,39 | **R$ 4,73** (lote) ✅ | 0,0% |
+| Estrito | R$ 70.069,36 | **R$ 30.208,76** ❌ | 28,9% (banda do caixa: 0–10%) |
 
-Conferência: 9.474,24 + 10.200,55 + 15.934,89 + 1.337,02 + 2.112,33 = 39.059,03 (cascata); 4.482,00 + 7.468,66 + 13.202,99 + 0 + 1.565,96 = 26.719,61 (estrito). O motor marca ❌ nos dois, e está correto. **Isso não é erro de política:** o `01_POLICY.md` §4 manda deixar em caixa o que não couber. Mas o caixa passa muito da banda de 10% e **não há regra de destino**: o CEO deve registrar onde o dinheiro espera (por exemplo, Tesouro Selic/CDB de liquidez diária, contado como caixa e não como Renda Fixa; a política §3 só autoriza Selic/CDI como reserva tática de até ~5%) e o gatilho para liberá-lo (preço ≤ teto, trava de Papel liberada pelo informe, relação de troca).
+Conferência: 34.686,03 + 14.968,75 + 25.703,00 + 21.849,65 + 3.065,96 = 100.273,39 (cascata). A sobra do estrito (R$ 30.208,76) é essencialmente os R$ 30.204,03 de ações de Nível 2 mais o lote. Ela excede a banda de 10% do caixa e **não tem regra de destino**. Zerar o caixa (R$ 278,12) elimina também a reserva tática da política §3.
 
-**(b) Tetos por ativo e por setor, refeitos nos dois modos.**
+**(b) Tetos refeitos por mim.**
 
 | Item | Cascata | Estrito |
 |---|---|---|
-| **Maior ativo** | Tesouro IPCA+ 2045 R$ 5.100,35 + 0 atual = 9,33%; IPCA+ 2035 R$ 5.100,20 = 9,33%; **BBDC3 R$ 5.060,44 = 9,26%**; VWO/VEA R$ 4.273,37 = 7,82% | IPCA+ 2045/2035 R$ 3.734,36/3.734,30 = 6,83%; VWO/VEA R$ 3.502,01 = 6,41% |
-| **ITSA4** | R$ 2.807,78 (5,14%) | idem |
-| **PSSA3** | R$ 1.799,90 (3,29%) | idem |
-| Violação de 10%? | **Nenhuma** (folga de BBDC3: R$ 403,32) | **Nenhuma** |
-| **Bancos** (ITSA4 + BBDC3 + BBAS3) | 2.807,78 + 5.060,44 + 326,40 = **R$ 8.194,62 = 14,998% (folga R$ 1,01)** | 2.807,78 + 68,20 + 326,40 = R$ 3.202,38 = 5,86% |
-| Seguros (PSSA3 + BBSE3) | R$ 1.836,55 (3,36%) | idem |
-| Shoppings (PMLL11 + HGBS11) | R$ 1.145,52 (2,10%) | R$ 165,92 (0,30%) |
-| Lajes (JSRE11 + HGRE11) | R$ 590,77 (1,08%) | R$ 233,35 (0,43%) |
-| Violação de 15%? | **Nenhuma**, mas **Bancos no limite** | **Nenhuma** |
+| Maior ativo | Tesouro IPCA+ 2045 R$ 7.484,39 (7,15%); IPCA+ 2035 R$ 7.484,36; **EGIE3 R$ 6.576,45 (6,29%)**; CMIG4 R$ 6.490,94 (6,20%); VALE3 R$ 5.267,00 (5,03%) | IPCA+ 2045 7,15%; VWO/VEA 6,72% |
+| Violação de 10% (R$ 10.463,76)? | **Nenhuma** | **Nenhuma** |
+| Energia Elétrica (EGIE3 + CMIG4 + ALUP4) | 6.576,45 + 6.490,94 + 2.595,06 = **R$ 15.662,45 (14,97%; folga R$ 33,18)** | R$ 410,66 (0,39%) |
+| Bancos (ITSA4 + BBDC3 + BBAS3) | 2.807,78 + 2.414,28 + 326,40 = R$ 5.548,46 (5,30%) | 2.807,78 + 68,20 + 326,40 = R$ 3.202,38 (3,06%) |
+| Mineração / Bebidas | VALE3 R$ 5.267,00 (5,03%); ABEV3 R$ 4.436,10 (4,24%) | R$ 57,25; R$ 79,50 |
+| Seguros (PSSA3 + BBSE3) | R$ 1.836,55 (1,76%) | idem |
+| FI-Infra (CDII11 + IFRI11 + JURO11) | R$ 12.297,77 (**11,75%**) | idem (maior setor do estrito) |
+| Papel (CRI) (KNSC11 + HGCR11) | R$ 8.214,86 (7,85%) | idem |
+| **Papel somado** (CRI + FI-Infra) | **R$ 20.512,63 = 19,60%** | idem |
+| Violação de 15%? | **Nenhuma pelos rótulos do motor**; Energia no limite; **Papel somado passa de 15%** se for tratado como um setor | Nenhuma pelos rótulos; Papel somado 19,6% |
 
-Na cascata, Bancos fica a **R$ 1,01** do teto e BBDC3 chega a 9,26%; BBDC3 sobe de preço 0,02% e o setor passa de 15%. Na cascata, **três ativos (IPCA+ 2045, IPCA+ 2035, BBDC3) estão acima de 9%**, na faixa amarela (> 8,5%). O estrito não tem nenhuma faixa amarela.
+Na cascata, Energia fica a **R$ 33,18** do teto (EGIE3, CMIG4 e ALUP4 comprados acima do teto e dimensionados pelo teto setorial, não pela qualidade). O motor soma "setor" pelo rótulo; **não enxerga a exposição por transparência** (os FI-Infra de CDII11, IFRI11 e JURO11 têm debêntures de energia, saneamento e transporte, que se somam a Energia e Saneamento). O limite de 15% é mais frouxo do que parece.
 
-**Classes pós-aporte (violação da política: aporte só em classe abaixo da meta):**
+**(c) As cinco classes cravaram 35/25/22/15/3?**
 
-| Classe | Meta | Cascata | Estrito | Observação |
-|---|---|---|---|---|
-| Ações | 35% (30–40) | 20,88% | 11,75% | abaixo da banda nos dois (falta de ativo dentro do teto) |
-| Renda Fixa | 15% (10–20) | **20,00%** | 15,00% | cascata: **+R$ 2.731,90 acima da meta**, no máximo da banda |
-| Internacional | 25% (20–30) | **30,00%** | 25,00% | cascata: **+R$ 2.731,89 acima da meta**, no máximo da banda |
-| FIIs | 22% (17–27) | 4,58% | 2,14% | abaixo da banda nos dois |
-| Bitcoin | 3% (2–4) | **4,00%** | 3,00% | cascata: **+R$ 546,37 acima da meta**, no máximo da banda |
+| Classe | Meta | Cascata | Estrito |
+|---|---|---|---|
+| Ações | 35% | **35,00%** (R$ 36.621,41) | 6,13% |
+| Renda Fixa | 15% | **15,00%** (R$ 15.695,73) | 15,00% |
+| Internacional | 25% | **25,00%** (R$ 26.159,39) | 25,00% |
+| FIIs | 22% | **22,00%** (R$ 23.017,17) | 22,00% |
+| Bitcoin | 3% | **3,00%** (R$ 3.139,13) | 3,00% |
 
-A cascata entre classes joga R$ 6.010 em classes que já estão na meta ou acima (RF, Internacional, Bitcoin), todas no **máximo da banda**; qualquer queda das demais classes as coloca fora da banda. O card 05 manda: "a sobra volta ao caixa, e **não** deve ir para classe acima da meta". **O modo estrito leva as três classes exatamente à meta (15,00%, 25,00%, 3,00%).**
+**Sim, a cascata crava as cinco metas** (conferido por mim: 36.621,41 ÷ 104.637,56 = 35,00%, etc.). O estrito crava quatro e deixa Ações em 6,13%. **Mas as metas de Ações e FIIs só fecham porque R$ 30.204,03 (ações) e R$ 20.512,63 (Papel) entram acima do teto e/ou fora da estrutura**: a meta foi cumprida, a política de compra não. Pontos de qualidade: 87% do aporte de Ações (R$ 30.204 de R$ 34.686) é Nível 2.
 
-**(c) Notas e preços-teto de 19 FIIs + IFRI11 e dos 7 ETFs.**
-- **FIIs:** 19/19 têm nota e teto (motor), e apenas **dois** passam todos os filtros: **PMLL11** (nota 9,23, preço 97,96, teto 94,63) e **JSRE11** (nota 9,23, preço 59,57, teto 44,94). Os outros 18 estão em Nível 0 (quarentena, trava, vetos, cobertura < 100%, Cerrado < 9).
-- **Fragilidade do filtro novo:** a cobertura de 100% de PMLL11 e JSRE11 vem de `rec = pago` (1,00 e 0,50) em `premissas.json`, marcados NC pelo card 04. O filtro de cobertura depende do dado que ninguém confirmou. HSLG11 (95%) e XPML11 (93%) ficam bloqueados por `rec` igualmente NC.
-- **Nota de FII só reflete o Cerrado:** 9,23 idêntica para PMLL11, JSRE11, IFRI11, KNSC11, CDII11 e HGRE11 (12/13 pontos). Nos fundos de radar o `cerrado11` é **provisório**.
-- **Preços sem data ou velhos:** BTLG11, ALZR11, KNRI11, PMLL11, KNSC11 (sem data), HGBS11 (outubro), HGRE11 e HSLG11 (`premissas.json`; o primeiro com último achado de 05/08) e JURO11 (derivado). Entre os dois comprados, **PMLL11 tem preço "data n/i"**; o lote de 10 cotas parte desse preço.
-- **ETFs:** 7/7 com nota e preço; XLP bloqueado (card 05 AGUARDAR). **Não há teto de preço para ETF** (o motor usa o peso anticíclico do card 05). Preço de IXC em conflito; SPHQ de mercado NC; VOO com base do Comitê dentro da faixa de mercado (669,79 a 679,17).
-- **Tetos de ações:** coerentes com a política §4 (menor entre Bazin e DCF × (1 − margem dinâmica)): ITSA4 13,82 = 16,26 × 0,85; PSSA3 50,00 (Bazin); BBDC3 13,47 = 16,84 × 0,80. O ponto fraco é a entrada (LPA reportado de PSSA3; DCF do motor × DCF do card 03).
+**(d) Os 7 ETFs têm pesos distintos?** **Não.** Pesos do card 05 e do motor: VWO 24, VEA 24, IXC 13, VOO 13, IAU 11, SPHQ 11, XLP 4 (os `pesoAnticiclico` em `carteira_dados.json` são exatamente esses). Resultado da cascata: VWO e VEA **R$ 7.031,42 cada (27,36%)**; IXC e VOO **R$ 3.808,69 cada (14,82%)**; IAU R$ 3.222,74 (12,54%); SPHQ R$ 800,04 (limite parcial); XLP zero (veto). São **três valores para cinco ETFs com peso livre**: os pares VWO = VEA e IXC = VOO são iguais, embora o card 05 os ranqueie em 8,0 × 7,5 e 7,0 × 6,0. A ordem do CEO diz que os pesos seriam distintos; **os dados não foram alterados**. As quantidades de ETFs são fracionárias (22,846566 cotas de VWO etc.), o que depende de corretora com fracionário; IXC com preço conflitante.
 
-**(d) Fonte única de verdade.**
-1. **Melhorou:** vetos e `limiteAporte` agora estão na fonte (`premissas.json` → `valuation.ps1` → `carteira_dados.json`), e o motor os lê (`motor_aporte.js`, linhas 46–47 e 66). Os dois modos usam o mesmo arquivo; a regra de cobertura e o modo estrito (`inp.estrito`) existem no mesmo motor que o `app.js` chama.
-2. **Preço:** `motor_aporte.js` (linha 29) ainda usa `precoVivo` quando existe, e o `CLAUDE.md` manda usar o preço-base do Comitê (`preco`) no valuation e `precoVivo` só para patrimônio. As simulações coincidem porque `precoVivo` está vazio no arquivo. **No app, com cotação ao vivo, os níveis e os lotes mudam** (ITSA4 com folga de 1,4%: se subir, deixa de ser N1; BBDC3 e PMLL11 já são N2).
-3. **Relatório e boletim desatualizados:** `relatorio_aporte_mensal.md` (modificado 09:55:08) não tem simulação, e `carteira_dados.json → boletim` ainda diz "Aporte de R$ 1.000: Internacional R$ 908,52 e Bitcoin R$ 91,48; Ações e FIIs: R$ 0,00", e o alerta `comite-2026-12-03` repete isso. Isso contradiz as duas simulações (R$ 39.059,03 e R$ 26.719,61 comprados).
-4. **Dois planos no ar:** o card 05 (base R$ 4.638,85; Ações R$ 17.188,22, FIIs R$ 10.851,74, Internacional R$ 13.203,32) e o motor (base R$ 4.637,56). No estrito, Internacional bate com o card 05 (R$ 13.202,99 × R$ 13.203,32) e RF também (R$ 7.468,66 × R$ 7.468,85); Ações e FIIs diferem por construção (tetos e vetos).
-5. **Cálculo duplicado:** `app.js` mantém `resumo()` e `gerarAlertas()` próprios para classe, setor e ativo, sobre o patrimônio atual, enquanto o motor usa o pós-aporte. São duas implementações do teto; hoje não divergem de forma visível, mas nada as compara.
-6. **Regras no código, fora da política escrita:** `NF_MIN2 = 7,5`, a penalização `1/(1 + 10d)`, a cascata entre classes até a banda máxima, o gate de Cerrado FIIs ≥ 9/13, a regra de cobertura < 100% e o `limiteAporte`. O `01_POLICY.md` não os cita. O CEO disse que o dono da carteira especificou o Nível 2; isso precisa estar **escrito na política** (com a distância máxima ao teto: hoje permite +60%).
-7. **Validador:** não cobre motor nem simulação (última modificação 11:17).
-
-**(e) Nível 2 restante e Nível 1 que viole a política.**
-- **Nível 2 restante (cascata):** BBDC3 (veta), PMLL11 (mantém) e JSRE11 (mantém, ressalvado). **O efeito perverso:** como os demais FIIs e ações ficaram em Nível 0 ou no limite, a sobra de Ações caiu inteira no BBDC3, que levou R$ 4.992,24 contra R$ 2.346,08 na 1ª passada. A penalização de distância não protege, porque BBDC3 está só 1,3% acima do teto; o filtro de qualidade (Buffett 6,3, moat Fraco) não existe no motor, que só exige Cerrado ≥ 7 e NF ≥ 7,5.
-- **Nível 1 que viole a política:** nenhum viola diretamente. PSSA3 e ITSA4 satisfazem o §4 (preço ≤ teto). As condições são as do quadro: PSSA3 depende do LPA recorrente, ITSA4 tem folga de 1,4%. **Na cascata, Renda Fixa, Internacional e Bitcoin recebem valores acima da meta; isso viola a regra de rebalanceamento por aporte (só classe abaixo da meta).**
-- **Concentração:** no estrito, Ações compra só ITSA4 (R$ 2.726,00; 60,8%) e PSSA3 (R$ 1.756,00; 39,2%) = R$ 4.482,00, 11,75% do patrimônio. A classe fica concentrada em dois nomes e Bancos + Seguros é todo o risco de ações; a carteira atual (WEGE3, CMIG4, KLBN4 etc.) já é pequena. Não é violação (os tetos estão longe), é um fato que o CEO deve ver.
+**(e) Fonte única de verdade.**
+1. **Relatório, boletim e alerta desatualizados:** `relatorio_aporte_mensal.md` (11:31) e `carteira_dados.json → boletim`/alerta ainda descrevem a simulação de **R$ 50.000** (R$ 30.402,71 distribuídos, sobra R$ 19.875,41; estrito R$ 23.558,51). As simulações de R$ 100.000 gravadas às 11:49 não aparecem. Publicar assim contradiz os arquivos de saída.
+2. **Rótulo do Nível 1:** o motor e os relatórios definem "Nível 1 = abaixo do teto", mas a regra do dono (P/VP ≤ 1,00 OU preço ≤ teto) torna "Nível 1" **sete compras de FII acima do teto** (de +3,5% a +51,5%). O rótulo diz o contrário do que aconteceu.
+3. **Preço:** `motor_aporte.js` (linha 30) usa `precoVivo` quando existe, e o CLAUDE.md manda usar `preco` (base do Comitê). As simulações coincidem só porque `precoVivo` está vazio; no app com cotação ao vivo os níveis e os lotes mudam.
+4. **Política × código:** o `01_POLICY.md` (09:35) não cita Nível 2, cascata, meta como alvo, regra do P/VP ou `limiteAporte`. Hoje a política escrita (§4: "preço ≤ teto", Cerrado ≥ 7, Papel com P/VP confirmado) **contradiz** o que o motor executa por ordem do dono. A decisão do dono é legítima, mas precisa estar na política.
+5. **Validador:** não cobre motor nem simulações (11:17).
+6. **Cálculo duplicado:** `app.js` (11:27) mantém `resumo()` e `gerarAlertas()` próprios sobre o patrimônio atual, e o motor calcula sobre o pós-aporte; não verifiquei se o app expõe o modo estrito.
+7. **Dado de entrada presumido:** a cobertura "100%" dos cinco Papéis e de PMLL11 e JSRE11 vem de `rec = pago` (NC); a regra "cobertura < 85% bloqueia" é só tão boa quanto esse dado.
 
 ## Contradições entre pareceres
 
-1. **PSSA3:** card 02 AGUARDAR (recorrente −14,3%) × card 03 COMPRAR (condicionado a LPA recorrente ≥ 5,0) × motor N1 (R$ 1.756,00 após o REBAIXA).
-2. **ABEV3:** card 02 COMPRAR (Buffett 7,7, recompra de 190 mi de ações) × card 03 AGUARDAR (preço 15,90 × máximo 7,85). O motor não compra (NF 5,21; teto 7,62), certo; o COMPRAR do card 02 contraria a política §4 (preço ≤ teto).
-3. **PETR4:** card 02 sugere Quarentena × card 03 COMPRAR × `carteira_dados.json` Quarentena (Cerrado 5,9). Motor: Nível 0, de acordo com o card 02.
-4. **Margem dinâmica e DCF:** card 03 dá 10% a ITSA4 (moat Médio e Buffett 7,5 no card 02, que pede 15%) e usa DCF 15,60 contra 16,26 do motor ("motor reproduzido"). Quem decide é o motor; o parecer não o reproduz.
-5. **Card 04 × motor (FIIs):** a 1ª passada do motor comprava 12 fundos contra o card 04. Agora só PMLL11 e JSRE11 (COMPRAR no card 04) são comprados; **resolvido**.
-6. **Card 05 × motor (aporte):** o card 05 diz que aporte + caixa levam as cinco classes exatamente à meta e que a sobra volta ao caixa. O **estrito** confirma isso para RF, Internacional e Bitcoin (15,00%, 25,00%, 3,00%). A **cascata** o contradiz (20%, 30%, 4%). O card 05 diz que o caixa "cumpre a reserva tática" e os dois modos zeram o caixa (R$ 278,12 vira investimento; depois a sobra volta como caixa de R$ 11 a 24 mil: a reserva existe, mas por outro motivo).
-7. **Card 05 × motor (RF):** recomenda IPCA+ 2032 + 2045; o motor usa 2035 + 2045 (`pesoRF` do 2032 = 0). Card 05 trata o 2035 como "NC"; `premissas.json` traz 7,40% oficial.
-8. **Card 05 × motor (ETFs):** SPHQ AGUARDAR e XLP AGUARDAR no card 05; XLP agora bloqueado, SPHQ limitado a R$ 800,04: **resolvido** pelo CEO. IXC mantém o conflito de preço.
-9. **Base de patrimônio:** R$ 4.638,85 (card 05) × R$ 4.637,56 (carteira e simulações).
-10. **2ª quarentena consecutiva:** KLBN4, SAPR4, RBVA11 e HSLG11 já estavam em Quarentena no Comitê de 01/12 e seguem. A política §5 pede parecer Bull vs Bear para "2 comitês seguidos". O card 02 pediu ao CIO que checasse; não vi registro. Não afeta compra (todos Nível 0), mas afeta a decisão sobre o ativo (KLBN4 pesa ~9% da carteira atual).
-11. **Boletim × simulação:** boletim fala em aporte de R$ 1.000; as simulações em R$ 50.000.
+1. **EGIE3:** card 03 AGUARDAR (máximo R$ 19,57) e card 02 AGUARDAR × motor **N2 R$ 6.524,87**.
+2. **CMIG4, ABEV3, ALUP4, WEGE3, FLRY3:** todos AGUARDAR nos cards 02 e 03 × motor N2 (R$ 6.154,04; R$ 4.356,60; R$ 2.572,88; R$ 1.556,16; R$ 1.483,65). ABEV3 tem COMPRAR no card 02 que o card 03 contradiz (máx. 7,85 × preço 15,90).
+3. **VALE3:** card 02 AGUARDAR (lucro −53%) e Cerrado 5,9 × motor N2 R$ 5.209,75, **enquanto PETR4 e KLBN4, com a mesma nota 5,9, estão em Quarentena**.
+4. **Card 04 × motor (Papel):** card 04 AGUARDAR em KNSC11, CDII11, IFRI11, JURO11, e COMPRAR só HGCR11 (com ressalva) × motor compra os cinco, R$ 20.512,63. Card 04 recomendou deslizar só até 65/35.
+5. **JURO11:** card 04 "sem distribuição em novembro" × motor lê cobertura 100% e compra R$ 4.078,80.
+6. **Card 05 × motor (ETFs):** card 05 dá pesos que o motor segue (24/24/13/13/11/11/4); a ordem do CEO diz "distintos"; os dados continuam iguais por par.
+7. **Card 05 × motor (RF):** card 05 recomenda IPCA+ 2032 + 2045; motor usa 2035 + 2045 (`pesoRF` do 2032 = 0).
+8. **Boletim, alerta e relatório × simulações:** R$ 50.000 × R$ 100.000.
+9. **2ª quarentena consecutiva:** KLBN4, SAPR4, RBVA11 e HSLG11 (e PETR4 agora) em Quarentena em 01/12 e 03/12; a política §5 pede Bull vs Bear. Sem registro.
 
 ## Pontos que o CEO deve corrigir antes de publicar
 
-1. **Publicar o modo estrito** (ou, se preferir a cascata, escrever a justificativa e **excluir o BBDC3 e o excesso de RF, Internacional e Bitcoin**). Pela regra de CLAUDE.md não se publica compra vetada sem justificativa escrita do CEO: o único veto pendente nos ativos comprados é o do **BBDC3** (cascata).
-2. **Limitar o BBDC3 ou bloqueá-lo:** se o CEO mantiver o Nível 2, aplicar `limiteAporte` ao BBDC3 (por exemplo, o mesmo de R$ 1.000 que cabe no teto de qualidade) e vetar `vetoAdvogado`; hoje o limite não existe e Bancos fica a R$ 1,01 do teto de 15%.
-3. **Cascata entre classes:** alterar o motor para que a sobra de uma classe nunca vá para classe na meta ou acima (a política e o card 05 dizem isso). Hoje RF, Internacional e Bitcoin chegam ao **máximo da banda** com R$ 6.010 acima da meta.
-4. **Regenerar relatório, boletim e alerta** a partir do motor (`relatorio_aporte_mensal.md` está de 09:55 e fala em R$ 1.000 e "nenhum COMPRAR"). O relatório deve trazer a seção `## Parecer do Advogado do Diabo` com ataque, veredito e decisão do CEO por ativo, e informar os **dois** cenários.
-5. **Caixa:** definir onde e por quanto tempo ficam R$ 11,2 mil (cascata) ou R$ 23,6 mil (estrito), acima da banda de 10% do caixa, e escrever o gatilho de liberação.
-6. **Escrever na política** o Nível 2 (distância máxima ao teto, `NF_MIN2`), a regra de cobertura < 100%, o `limiteAporte` e o modo estrito; hoje só existem no código.
-7. **Preço:** fazer o motor usar `preco` do Comitê, e não `precoVivo`, para níveis e lotes; ou aceitar que o app e o relatório divirjam.
-8. **Validador:** incluir `motor_aporte.js` e `simulacao_dia25*.json` (somas por ativo e setor, níveis, sobra, `limiteAporte`) no `validar_dados.ps1`.
-9. **Antes da ordem real:** confirmar IXC (54,65 × 59,45–59,68), SPHQ e VOO; o LPA recorrente do 3T26 de PSSA3 (≥ R$ 5,0); a cobertura e o informe de PMLL11 e JSRE11 (`rec` NC), e o preço do PMLL11 (sem data).
-10. **Quarentenas:** registrar o Bull vs Bear de KLBN4, SAPR4, RBVA11 e HSLG11 (2ª quarentena consecutiva) ou a exceção.
-11. **Liberação de Papel:** pedir os informes de HGCR11, KNSC11, CDII11 e IFRI11 (P/VP, LTV, devedores) para sair do bloqueio, e a relação de troca LVBI11 → HGLG11.
+1. **Responder por escrito a cada VETA/REBAIXA** (CLAUDE.md: não publicar compra vetada sem justificativa escrita): VETA em EGIE3, CMIG4, VALE3, ABEV3, ALUP4, WEGE3, FLRY3, JURO11, CDII11, IFRI11; REBAIXA em KNSC11 e HGCR11. Se o CEO mantiver a cascata, a justificativa deve citar a ordem do dono, ativo por ativo.
+2. **VALE3 primeiro:** ou colocá-la em Quarentena como PETR4 e KLBN4 (mesma nota 5,9, política §5) ou justificar o tratamento diferente; hoje a cascata a compra com Cerrado abaixo de 7.
+3. **Limitar o Papel:** o dono pode decidir a regra do P/VP, mas a Carteira Ideal (70/30; 60/40 máximo) está no CLAUDE.md; com Tijolo em R$ 2.504,54 o Papel cabe em R$ 1.669,69. Ou o CEO emenda a banda por escrito, ou aplica o limite. Considerar o Papel como **um setor** (19,6% > 15%).
+4. **Rotular corretamente:** FII acima do teto não é "Nível 1"; ajustar rótulo e texto do relatório ("Nível 1 = abaixo do teto **ou** P/VP ≤ 1,00").
+5. **Dado de cobertura:** não tratar `rec = pago` como cobertura de 100%; JURO11 não pagou em novembro. Marcar a cobertura como NC e bloquear o fundo.
+6. **Pesos dos ETFs:** gravar pesos distintos em `premissas.json` (VWO ≠ VEA, IXC ≠ VOO) ou registrar que a igualdade é intencional.
+7. **Regenerar relatório, boletim e alerta** para a simulação de R$ 100.000 (cascata e estrito), com a seção `## Parecer do Advogado do Diabo` por ativo e a decisão do CEO.
+8. **Caixa:** definir onde ficam R$ 30 a 47 mil (acima da banda de 10% do caixa) e o gatilho de liberação.
+9. **Escrever na política** o Nível 2, a meta como alvo, a regra do P/VP do Papel, o `limiteAporte`, a cobertura e o modo estrito.
+10. **Preço e validador:** usar `preco` do Comitê no motor; incluir motor e simulações no `validar_dados.ps1`.
+11. **Antes da ordem real:** confirmar IXC (54,65 × 59,45–59,68), SPHQ e VOO; LPA recorrente de PSSA3 (≥ R$ 5,0); P/VP e VP de HGCR11, KNSC11, CDII11, IFRI11 e JURO11 em informe primário; preço do PMLL11; LPA do EGIE3 depois do aumento de capital.
+12. **Quarentenas:** registrar o Bull vs Bear de KLBN4, SAPR4, RBVA11, HSLG11 e PETR4 (2ª quarentena consecutiva) ou a exceção.
 
 ## FIM DO PARECER

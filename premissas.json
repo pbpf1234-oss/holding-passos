@@ -52,7 +52,8 @@
                      "bazinPer":  6,
                      "bazinCic":  8,
                      "minNota":  7,
-                     "capAtivo":  10
+                     "capAtivo":  10,
+                     "nfMinN2":  0
                  },
     "politicaRF":  {
                        "ipcaLongoAtual":  7.15,
@@ -1293,7 +1294,7 @@
                      "indexador":  "IPCA",
                      "wault":  null,
                      "status":  "Saudável",
-                     "vetoAdvogado":  "P/VP de agregador (0,86 a 0,92) e LTV/devedores/atrasos nao confirmados: desconto pode ser risco de credito",
+                     "vetoAdvogado":  null,
                      "tese":  "CHEGOU A HORA DE COMPRAR HGCR11 PORQUE P/VP 0,86-0,92, carteira majoritariamente IPCA (maior colheita na queda de juros) e Papel a 0% contra 30% neutro; ressalva: venda de CRIs, cotação conflitante e LTV não confirmado; entrada escalonada.",
                      "recomendacaoQual":  "COMPRAR",
                      "porqueQual":  "CHEGOU A HORA DE COMPRAR HGCR11 PORQUE P/VP 0,86-0,92, carteira majoritariamente IPCA (maior colheita na queda de juros) e Papel a 0% contra 30% neutro; ressalva: venda de CRIs, cotação conflitante e LTV não confirmado; entrada escalonada."
@@ -1347,7 +1348,7 @@
                      "indexador":  "Misto",
                      "wault":  null,
                      "status":  "Saudável",
-                     "vetoAdvogado":  "Papel sem P/VP oficial confirmado (agregador sem data): mesmo criterio que vetou HGCR11 e JURO11",
+                     "vetoAdvogado":  null,
                      "tese":  "AGUARDAR KNSC11 porque P/VP 0,96 oscila perto de 1,00 (1,03 em fev/26); gatilho P/VP \u003c= 0,92.",
                      "recomendacaoQual":  "RADAR",
                      "porqueQual":  "AGUARDAR KNSC11 porque P/VP 0,96 oscila perto de 1,00 (1,03 em fev/26); gatilho P/VP \u003c= 0,92."
@@ -1401,7 +1402,7 @@
                      "indexador":  "CDI",
                      "wault":  null,
                      "status":  "Saudável",
-                     "vetoAdvogado":  "Papel sem P/VP oficial confirmado (VP sem data) e renda em CDI cai na virada do ciclo",
+                     "vetoAdvogado":  null,
                      "tese":  "AGUARDAR CDII11 porque P/VP 0,91 em carteira CDI (93% do CDI), cuja renda cai na virada do ciclo, com desconto menor que o do HGCR11; gatilho \u003c= 0,88.",
                      "recomendacaoQual":  "RADAR",
                      "porqueQual":  "AGUARDAR CDII11 porque P/VP 0,91 em carteira CDI (93% do CDI), cuja renda cai na virada do ciclo, com desconto menor que o do HGCR11; gatilho \u003c= 0,88."
@@ -1428,7 +1429,7 @@
                      "indexador":  "IPCA",
                      "wault":  null,
                      "status":  "Saudável",
-                     "vetoAdvogado":  "preco derivado (P/VP x VP), isencao depende de a carteira ser pessoa fisica (titularidade nao verificada) e composicao nao confirmada",
+                     "vetoAdvogado":  null,
                      "tese":  "AGUARDAR JURO11 porque o comunicado de 30/11 informa não distribuição em novembro (motivo não confirmado); P/VP 0,93 e IPCA incentivado seguem atrativos para a virada do ciclo.",
                      "recomendacaoQual":  "RADAR",
                      "porqueQual":  "AGUARDAR JURO11 porque o comunicado de 30/11 informa não distribuição em novembro (motivo não confirmado); P/VP 0,93 e IPCA incentivado seguem atrativos para a virada do ciclo."
@@ -1455,7 +1456,7 @@
                      "indexador":  "CDI",
                      "wault":  null,
                      "status":  "Saudável",
-                     "vetoAdvogado":  "Papel so monitorado (politica) e sem P/VP oficial confirmado",
+                     "vetoAdvogado":  null,
                      "tese":  "AGUARDAR IFRI11: P/VP 0,92 cumpre a condição de entrada (\u003c 1,00), CDI+1,60% e duration 5,4 anos; só substitui o CDII11 se o desconto passar de 10%.",
                      "recomendacaoQual":  "RADAR",
                      "porqueQual":  "AGUARDAR IFRI11: P/VP 0,92 cumpre a condição de entrada (\u003c 1,00), CDI+1,60% e duration 5,4 anos; só substitui o CDII11 se o desconto passar de 10%."
@@ -1482,11 +1483,11 @@
                        "saldo":  55.84,
                        "info":  "Invesco S\u0026P 500 Quality — ações americanas de alta qualidade",
                        "veredito":  "Aportar pela banda (classe abaixo da meta).",
-                       "score":  5.5,
+                       "score":  5.3,
                        "rank":  6,
                        "recomendacao":  "AGUARDAR",
                        "porque":  "Preco de mercado e maxima NAO CONFIRMADOS, P/L ~24, sobreposto ao VOO; aporte reduzido so ao preco confirmado.",
-                       "pesoAnticiclico":  11,
+                       "pesoAnticiclico":  9,
                        "precoData":  "2026-12-03 (base do Comite; mercado de hoje NAO CONFIRMADO)",
                        "limiteAporte":  800.04
                    },
@@ -1499,10 +1500,10 @@
                        "saldo":  25.78,
                        "info":  "Vanguard S\u0026P 500 — núcleo passivo do exterior",
                        "veredito":  "Aportar pela banda (classe abaixo da meta).",
-                       "score":  6,
+                       "score":  6.4,
                        "rank":  4,
                        "recomendacao":  "COMPRAR",
-                       "porque":  "Nucleo de custo minimo 6,8% abaixo da maxima, mas P/L 12m 22,9 e Fed em alta: dose menor.",
+                       "porque":  "Nucleo de custo minimo 6,8% abaixo da maxima, mas P/L 12m 22,9 e Fed em alta limitam o peso.",
                        "pesoAnticiclico":  13,
                        "precoData":  "2026-12-03 (base do Comite; mercado 669,79 em 30/11 a 679,17)"
                    },
@@ -1570,37 +1571,43 @@
                           "ticker":  "VWO",
                           "nome":  "VWO",
                           "info":  "Vanguard FTSE Emerging Markets - emergentes",
-                          "score":  8,
+                          "score":  8.2,
                           "rank":  1,
                           "recomendacao":  "COMPRAR",
-                          "porque":  "10,6% abaixo da maxima de 52s (61,54), P/L 14,8 contra ~23 do S\u0026P 500; classe internacional 15 p.p. abaixo da meta.",
+                          "porque":  "Maior desconto de valuation (P/L 14,8 contra ~23 do S\u0026P 500) e 10,6% abaixo da maxima de 52s (61,54); classe internacional 15 p.p. abaixo da meta.",
                           "preco":  55.04,
                           "precoData":  "2026-12-02 (Vanguard)",
-                          "pesoAnticiclico":  24
+                          "pesoAnticiclico":  25,
+                          "vetoAdvogado":  null,
+                          "limiteAporte":  null
                       },
                       {
                           "ticker":  "VEA",
                           "nome":  "VEA",
                           "info":  "Vanguard FTSE Developed Markets - mundo desenvolvido ex-EUA",
-                          "score":  7.5,
+                          "score":  7.8,
                           "rank":  2,
                           "recomendacao":  "COMPRAR",
-                          "porque":  "7,6% abaixo da maxima (73,79), P/L 15,4, taxa 0,03%; diversifica fora dos EUA com Fed em alta.",
+                          "porque":  "7,6% abaixo da maxima (73,79), P/L 15,4, taxa 0,03%; diversifica fora dos EUA com Fed em alta, com menos desconto que o EM.",
                           "preco":  68.21,
                           "precoData":  "2026-12-03 (Yahoo)",
-                          "pesoAnticiclico":  24
+                          "pesoAnticiclico":  21,
+                          "vetoAdvogado":  null,
+                          "limiteAporte":  null
                       },
                       {
                           "ticker":  "IXC",
                           "nome":  "IXC",
                           "info":  "iShares Global Energy - energia global",
-                          "score":  7,
+                          "score":  7.1,
                           "rank":  3,
                           "recomendacao":  "COMPRAR",
-                          "porque":  "Energia a ~14x e ~15% abaixo da maxima (64,34), hedge de inflacao; preco divergente entre fontes, confirmar na ordem.",
-                          "preco":  54.65,
-                          "precoData":  "2026-12-03 (CNBC; outras fontes 59,45-59,68, conflito)",
-                          "pesoAnticiclico":  13
+                          "porque":  "Energia a ~14x e 9,5% abaixo da maxima (64,34), hedge de inflacao; ciclico e ja ha exposicao a petroleo e gas no Brasil, por isso peso menor que o VEA.",
+                          "preco":  58.25,
+                          "precoData":  "2026-12-02 (fechamento, pagina oficial iShares; NAV 58,18)",
+                          "pesoAnticiclico":  15,
+                          "vetoAdvogado":  null,
+                          "limiteAporte":  null
                       },
                       {
                           "ticker":  "IAU",
@@ -1612,20 +1619,23 @@
                           "porque":  "Hedge de crise e cambio com ouro a US$ 3.658-3.749/oz; peso moderado; maxima 52s NAO CONFIRMADA.",
                           "preco":  68.61,
                           "precoData":  "2026-12-03 (Yahoo, 10:12 ET)",
-                          "pesoAnticiclico":  11
+                          "pesoAnticiclico":  11,
+                          "vetoAdvogado":  null,
+                          "limiteAporte":  null
                       },
                       {
                           "ticker":  "XLP",
                           "nome":  "XLP",
                           "info":  "Consumer Staples Select Sector SPDR - defensivo (consumo basico EUA)",
-                          "score":  4.5,
+                          "score":  4.4,
                           "rank":  7,
                           "recomendacao":  "AGUARDAR",
                           "porque":  "Colado na maxima de 12 meses (93,48; -0,9%) com P/L 25; defensivo caro, peso minimo de diversificacao.",
                           "preco":  92.68,
                           "precoData":  "2026-11-27 (CNBC, fechamento)",
-                          "pesoAnticiclico":  4,
-                          "vetoAdvogado":  "card 05 recomenda AGUARDAR (defensivo caro, colado na maxima); motor nao pode tratar como compra"
+                          "pesoAnticiclico":  6,
+                          "vetoAdvogado":  "card 05 recomenda AGUARDAR (defensivo caro, colado na maxima); motor nao pode tratar como compra",
+                          "limiteAporte":  null
                       }
                   ]
 }

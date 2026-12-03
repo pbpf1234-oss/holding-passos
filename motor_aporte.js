@@ -25,6 +25,7 @@
 
   function planoAporte(inp) {
     const fx = inp.fx || 1, st = inp.settings || {}, A = +inp.aporte || 0;
+    const nfMinN2 = st.nfMinN2 != null ? +st.nfMinN2 : 6.5;
     const capAPct = st.capAtivo > 0 ? st.capAtivo : 10, capSPct = st.capSetor > 0 ? st.capSetor : 15, minNota = st.minNota != null ? st.minNota : 7;
     const px = a => (a.precoVivo > 0 ? a.precoVivo : a.preco) || 0;
     const pB = a => px(a) * (a.moeda === 'USD' ? fx : 1);
@@ -45,11 +46,15 @@
     const setorDe = a => (a.setor && a.setor !== '—' && (a.classe === 'acoes' || a.classe === 'fiis')) ? a.setor : null;
     const limA = a => (V(a).limiteAporte != null && +V(a).limiteAporte >= 0) ? +V(a).limiteAporte : Infinity;   // limite parcial do Advogado do Diabo (REBAIXA)
     const headA = (a, T0) => Math.min(semTetoAtivo(a) ? Infinity : capA - vAt(a) - (ctx.bv[a.id] || 0) - ((T0 && T0[a.id]) || 0), limA(a) - (ctx.bv[a.id] || 0) - ((T0 && T0[a.id]) || 0));
-    const headS = (s, T0, acc) => capS - (setAtual[s] || 0) - (ctx.secAdd[s] || 0) - (acc[s] || 0);
+    // grupo Papel/FI-Infra: no maximo 40% da classe FIIs pos-aporte (banda Tijolo x Papel 70/30, ate 60/40)
+    const metaFii = ((inp.classes || []).find(c => c.id === 'fiis') || { meta: 22 }).meta;
+    const capPapel = 0.40 * metaFii / 100 * Tn; setAtual['G:Papel'] = ativos.filter(a => a.classe === 'fiis' && tipo(a) === 'Papel').reduce((s, a) => s + vAt(a), 0);
+    const keysDe = a => { const k = []; const s = setorDe(a); if (s) k.push(s); if (a.classe === 'fiis' && tipo(a) === 'Papel') k.push('G:Papel'); return k; };
+    const headS = (s, T0, acc) => (s === 'G:Papel' ? capPapel : capS) - (setAtual[s] || 0) - (ctx.secAdd[s] || 0) - (acc[s] || 0);
 
     // ---------- classificacao: Nivel 0 x elegivel ----------
     function classificar(a) {
-      const r = [], v = V(a), c = a.classe;
+      const r = [], soft = [], v = V(a), c = a.classe;
       if (c === 'caixa') return { ok: false, reasons: ['caixa: liberado para investir'] };
       if (a.status && !/^Sa/i.test(a.status)) r.push(/^Quar/i.test(a.status) ? 'em quarentena' : 'perda de fundamento');
       if (!(px(a) > 0)) r.push('sem preco atual');
@@ -59,24 +64,25 @@
       if (c === 'acoes' || c === 'fiis') {
         const nn = a.nota == null ? null : a.nota / (a.notaMax || 10) * 10;
         if (nn == null || nfOf(a) == null) r.push('sem nota');
-        else if (c === 'acoes' && nn < minNota) r.push('nota do Cerrado ' + nn.toFixed(1) + ' < ' + minNota);
-        else if (c === 'fiis' && a.nota < 9) r.push('nota Cerrado FIIs ' + a.nota + '/13 < 9');
-        if (!(a.teto > 0)) r.push('sem preco-teto');
+        else if (c === 'acoes' && nn < minNota) (nn >= 5.5 ? soft : r).push('nota do Cerrado ' + nn.toFixed(1) + ' < ' + minNota + (nn >= 5.5 ? ' (so Nivel 2)' : ''));
+        else if (c === 'fiis' && a.nota < 9) (a.nota >= 8 ? soft : r).push('nota Cerrado FIIs ' + a.nota + '/13 < 9' + (a.nota >= 8 ? ' (so Nivel 2)' : ''));
+        if (nfOf(a) != null && nfOf(a) < nfMinN2) r.push('Nota Final ' + nfOf(a).toFixed(2) + ' < ' + nfMinN2 + ' (minimo do Nivel 2)');
+        if (!(a.teto > 0) && !(c === 'fiis' && v.pvp != null)) r.push('sem preco-teto');
       }
-      if (c === 'fiis' && v.coberto === false) r.push('dividendo nao coberto pelo recorrente (cobertura ' + v.cobertura + '%)');
+      if (c === 'fiis' && v.coberto === false) (+v.cobertura >= 85 ? soft : r).push('dividendo nao coberto pelo recorrente (cobertura ' + v.cobertura + '%)' + (+v.cobertura >= 85 ? ' (so Nivel 2)' : ''));
       if (c === 'etfs') { const w = v.pesoAnticiclico != null ? +v.pesoAnticiclico : (a.score != null ? +a.score : 0); if (!(w > 0)) r.push('peso anticiclico 0'); }
-      return { ok: r.length === 0, reasons: r };
+      return { ok: r.length === 0, n1ok: r.length === 0 && soft.length === 0, reasons: r.concat(soft) };
     }
 
     // ---------- water-fill continuo (pesos, teto por ativo e por setor) ----------
     function waterfill(items, budget) {
-      const Tm = {}, acc = {}; let rem = budget, act = items.filter(i => i.w > 0 && headA(i.a, Tm) > 0.005 && (!setorDe(i.a) || headS(setorDe(i.a), Tm, acc) > 0.005));
+      const Tm = {}, acc = {}; let rem = budget, act = items.filter(i => i.w > 0 && headA(i.a, Tm) > 0.005 && keysDe(i.a).every(k => headS(k, Tm, acc) > 0.005));
       for (let g = 0; g < 300 && rem > 0.005 && act.length; g++) {
         const sw = act.reduce((s, i) => s + i.w, 0), al = act.map(i => ({ i, x: rem * i.w / sw })), sat = new Set();
         for (const o of al) { const h = headA(o.i.a, Tm); if (o.x >= h - 1e-9) { o.x = Math.max(0, h); sat.add(o.i); } }
-        const bySec = {}; for (const o of al) { const s = setorDe(o.i.a); if (s) (bySec[s] = bySec[s] || []).push(o); }
+        const bySec = {}; for (const o of al) for (const s of keysDe(o.i.a)) (bySec[s] = bySec[s] || []).push(o);
         for (const s in bySec) { const hs = headS(s, Tm, acc), sum = bySec[s].reduce((q, o) => q + o.x, 0); if (sum > hs + 1e-9) { const f = Math.max(0, hs) / sum; bySec[s].forEach(o => { o.x *= f; sat.add(o.i); }); } }
-        let spent = 0; for (const o of al) { Tm[o.i.a.id] = (Tm[o.i.a.id] || 0) + o.x; spent += o.x; const s = setorDe(o.i.a); if (s) acc[s] = (acc[s] || 0) + o.x; }
+        let spent = 0; for (const o of al) { Tm[o.i.a.id] = (Tm[o.i.a.id] || 0) + o.x; spent += o.x; for (const s of keysDe(o.i.a)) acc[s] = (acc[s] || 0) + o.x; }
         rem -= spent; act = act.filter(i => !sat.has(i));
         if (spent <= 0.005) break;
       }
@@ -87,7 +93,7 @@
     function reg(a, un, valor, nivel) {
       const c = compras[a.id] || (compras[a.id] = { a, un: 0, valor: 0, n1: 0, n2: 0, classe: null });
       c.un += un; c.valor += valor; if (nivel === 1) c.n1 += valor; else c.n2 += valor;
-      ctx.bv[a.id] = (ctx.bv[a.id] || 0) + valor; const s = setorDe(a); if (s) ctx.secAdd[s] = (ctx.secAdd[s] || 0) + valor;
+      ctx.bv[a.id] = (ctx.bv[a.id] || 0) + valor; for (const s of keysDe(a)) ctx.secAdd[s] = (ctx.secAdd[s] || 0) + valor;
     }
     // aloca 'budget' entre 'items' (w>0); devolve a sobra nao colocada
     function alocar(items, budget, nivel, cid) {
@@ -96,7 +102,7 @@
       if (LOTE[cid]) {
         const buy = {}, left = { v: Object.values(Tm).reduce((s, x) => s + x, 0) };
         for (const i of items) { const t = Tm[i.a.id] || 0, p = pB(i.a); if (!(p > 0) || t <= 0) continue; const un = Math.floor(t / p + 1e-9); if (un > 0) { buy[i.a.id] = un; left.v -= un * p; } }
-        const ok = (i, extra) => { const a = i.a, p = pB(a), s = setorDe(a); const b = (buy[a.id] || 0) * p; if (!semTetoAtivo(a) && vAt(a) + (ctx.bv[a.id] || 0) + b + p > capA + 1e-9) return false; if ((ctx.bv[a.id] || 0) + b + p > limA(a) + 1e-9) return false; if (s) { let sb = 0; for (const k of items) if (setorDe(k.a) === s) sb += (buy[k.a.id] || 0) * pB(k.a); if ((setAtual[s] || 0) + (ctx.secAdd[s] || 0) + sb + p > capS + 1e-9) return false; } return true; };
+        const ok = (i, extra) => { const a = i.a, p = pB(a); const b = (buy[a.id] || 0) * p; if (!semTetoAtivo(a) && vAt(a) + (ctx.bv[a.id] || 0) + b + p > capA + 1e-9) return false; if ((ctx.bv[a.id] || 0) + b + p > limA(a) + 1e-9) return false; for (const s of keysDe(a)) { let sb = 0; for (const k of items) if (keysDe(k.a).includes(s)) sb += (buy[k.a.id] || 0) * pB(k.a); if ((setAtual[s] || 0) + (ctx.secAdd[s] || 0) + sb + p > (s === 'G:Papel' ? capPapel : capS) + 1e-9) return false; } return true; };
         for (let g = 0; g < 500; g++) {
           let best = null;
           for (const i of items) { const p = pB(i.a); if (!(p > 0) || p > left.v + 1e-9 || i.w <= 0 || !ok(i)) continue; const def = (Tm[i.a.id] || 0) - (buy[i.a.id] || 0) * p; if (!best || def > best.def) best = { i, def, p }; }
@@ -112,7 +118,7 @@
 
     function pesosNivel(elig, nivel) {
       // pesos por Nota Final (FIIs: normalizados por grupo Tijolo 70 / Papel 30); nivel 2 penaliza a distancia acima do teto
-      const pen = a => nivel === 2 && a.teto > 0 ? 1 / (1 + 10 * Math.max(0, pB(a) / (a.teto * (a.moeda === 'USD' ? fx : 1)) - 1)) : 1;
+      const pen = a => nivel === 2 && a.classe === 'fiis' ? (1 / (1 + 10 * Math.max(0, (V(a).pvp != null ? +V(a).pvp : 1) - 1))) * Math.min(1, Math.pow((V(a).cobertura != null ? +V(a).cobertura : 100) / 100, 2)) : nivel === 2 && a.teto > 0 ? 1 / (1 + 10 * Math.max(0, pB(a) / (a.teto * (a.moeda === 'USD' ? fx : 1)) - 1)) : 1;
       const out = [];
       if (elig.length && elig[0].classe === 'fiis') {
         const sg = {}; for (const a of elig) sg[tipo(a)] = (sg[tipo(a)] || 0) + nfOf(a);
@@ -127,12 +133,14 @@
       let rem = verba;
       const todos = ativos.filter(a => a.classe === cid), cl = todos.map(a => ({ a, ...classificar(a) }));
       const elig = cl.filter(x => x.ok).map(x => x.a);
-      const abaixo = a => (cid === 'acoes' || cid === 'fiis') ? (a.teto > 0 && px(a) <= a.teto + 1e-9) : true;
-      const n1 = elig.filter(abaixo);
+      // Nivel 1: acoes abaixo do preco-teto; FIIs com P/VP <= 1,00 (valor patrimonial) OU abaixo do teto Gordon. So passa quem cumpre os criterios de conviccao (n1ok).
+      const abaixo = a => cid === 'acoes' ? (a.teto > 0 && px(a) <= a.teto + 1e-9) : cid === 'fiis' ? ((V(a).pvp != null && +V(a).pvp <= 1.0) || (a.teto > 0 && px(a) <= a.teto + 1e-9)) : true;
+      const okN1 = new Set(cl.filter(x => x.n1ok).map(x => x.a.id));
+      const n1 = elig.filter(a => abaixo(a) && ((cid !== 'acoes' && cid !== 'fiis') || okN1.has(a.id)));
       rem = alocar(pesosNivel(n1, 1), rem, 1, cid);
       if (inp.estrito) return rem;   // modo estrito da politica: sem Nivel 2 (nada acima do teto); a sobra fica em caixa
       if (rem > 0.005 && (cid === 'acoes' || cid === 'fiis')) {
-        const n2 = elig.filter(a => nfOf(a) >= NF_MIN2);
+        const n2 = elig.filter(a => nfOf(a) >= nfMinN2);
         rem = alocar(pesosNivel(n2, 2), rem, 2, cid);
       } else if (rem > 0.005) rem = alocar(pesosNivel(elig, 2), rem, 2, cid);
       return rem;

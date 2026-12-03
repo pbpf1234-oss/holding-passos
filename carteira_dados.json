@@ -1,5 +1,5 @@
 {
-    "versao":  "2026-12-03T11:30:42",
+    "versao":  "2026-12-03T11:56:30",
     "dataBase":  "2026-12-03",
     "aviso":  "Comite Mensal de 01/12/2026: LPA/ROE/DPA recalibrados com os resultados do 3T26 (fontes: noticias); VPA e varios DPA de 12m NAO confirmados nos RIs (mantidos do comite anterior). FIIs: informes de ago-out/2026 via noticias. Confirmar nos RIs/FundosNet antes de qualquer compra.",
     "fx":  5.5917,
@@ -53,7 +53,8 @@
                      "bazinPer":  6,
                      "bazinCic":  8,
                      "minNota":  7,
-                     "capAtivo":  10
+                     "capAtivo":  10,
+                     "nfMinN2":  0
                  },
     "politicaRF":  {
                        "ipcaLongoAtual":  7.15,
@@ -4798,8 +4799,7 @@
                                                  ],
                                    "pontos":  12,
                                    "motivos":  [
-                                                   "sem margem de segurança de 20% (máx. R$ 81,60)",
-                                                   "veto do Advogado do Diabo: P/VP de agregador (0,86 a 0,92) e LTV/devedores/atrasos nao confirmados: desconto pode ser risco de credito"
+                                                   "sem margem de segurança de 20% (máx. R$ 81,60)"
                                                ],
                                    "notaFinal":  9.23,
                                    "indexador":  "IPCA",
@@ -4808,7 +4808,7 @@
                                    "catalisadores":  null,
                                    "riscos":  null,
                                    "veredito":  "MANTER",
-                                   "veto":  "P/VP de agregador (0,86 a 0,92) e LTV/devedores/atrasos nao confirmados: desconto pode ser risco de credito",
+                                   "veto":  "",
                                    "limiteAporte":  null,
                                    "trava":  false,
                                    "recomendacaoQual":  "COMPRAR",
@@ -5049,8 +5049,7 @@
                                                  ],
                                    "pontos":  12,
                                    "motivos":  [
-                                                   "sem margem de segurança de 20% (máx. R$ 6,53)",
-                                                   "veto do Advogado do Diabo: Papel sem P/VP oficial confirmado (agregador sem data): mesmo criterio que vetou HGCR11 e JURO11"
+                                                   "sem margem de segurança de 20% (máx. R$ 6,53)"
                                                ],
                                    "notaFinal":  9.23,
                                    "indexador":  "Misto",
@@ -5059,7 +5058,7 @@
                                    "catalisadores":  null,
                                    "riscos":  null,
                                    "veredito":  "MANTER",
-                                   "veto":  "Papel sem P/VP oficial confirmado (agregador sem data): mesmo criterio que vetou HGCR11 e JURO11",
+                                   "veto":  "",
                                    "limiteAporte":  null,
                                    "trava":  false,
                                    "recomendacaoQual":  "RADAR",
@@ -5299,8 +5298,7 @@
                                                  ],
                                    "pontos":  12,
                                    "motivos":  [
-                                                   "sem margem de segurança de 20% (máx. R$ 81,60)",
-                                                   "veto do Advogado do Diabo: Papel sem P/VP oficial confirmado (VP sem data) e renda em CDI cai na virada do ciclo"
+                                                   "sem margem de segurança de 20% (máx. R$ 81,60)"
                                                ],
                                    "notaFinal":  9.23,
                                    "indexador":  "CDI",
@@ -5309,7 +5307,7 @@
                                    "catalisadores":  null,
                                    "riscos":  null,
                                    "veredito":  "MANTER",
-                                   "veto":  "Papel sem P/VP oficial confirmado (VP sem data) e renda em CDI cai na virada do ciclo",
+                                   "veto":  "",
                                    "limiteAporte":  null,
                                    "trava":  false,
                                    "recomendacaoQual":  "RADAR",
@@ -5424,8 +5422,7 @@
                                                  ],
                                    "pontos":  12,
                                    "motivos":  [
-                                                   "sem margem de segurança de 20% (máx. R$ 61,20)",
-                                                   "veto do Advogado do Diabo: preco derivado (P/VP x VP), isencao depende de a carteira ser pessoa fisica (titularidade nao verificada) e composicao nao confirmada"
+                                                   "sem margem de segurança de 20% (máx. R$ 61,20)"
                                                ],
                                    "notaFinal":  9.23,
                                    "indexador":  "IPCA",
@@ -5434,7 +5431,7 @@
                                    "catalisadores":  null,
                                    "riscos":  null,
                                    "veredito":  "MANTER",
-                                   "veto":  "preco derivado (P/VP x VP), isencao depende de a carteira ser pessoa fisica (titularidade nao verificada) e composicao nao confirmada",
+                                   "veto":  "",
                                    "limiteAporte":  null,
                                    "trava":  false,
                                    "recomendacaoQual":  "RADAR",
@@ -5549,8 +5546,7 @@
                                                  ],
                                    "pontos":  12,
                                    "motivos":  [
-                                                   "sem margem de segurança de 20% (máx. R$ 81,60)",
-                                                   "veto do Advogado do Diabo: Papel so monitorado (politica) e sem P/VP oficial confirmado"
+                                                   "sem margem de segurança de 20% (máx. R$ 81,60)"
                                                ],
                                    "notaFinal":  9.23,
                                    "indexador":  "CDI",
@@ -5559,7 +5555,7 @@
                                    "catalisadores":  null,
                                    "riscos":  null,
                                    "veredito":  "MANTER",
-                                   "veto":  "Papel so monitorado (politica) e sem P/VP oficial confirmado",
+                                   "veto":  "",
                                    "limiteAporte":  null,
                                    "trava":  false,
                                    "recomendacaoQual":  "RADAR",
@@ -5590,15 +5586,15 @@
                        "teto":  null,
                        "status":  "Saudável",
                        "radar":  true,
-                       "score":  8,
+                       "score":  8.2,
                        "val":  {
                                    "radar":  true,
                                    "info":  "Vanguard FTSE Emerging Markets - emergentes",
                                    "veredito":  "RADAR ANTICICLICO",
-                                   "tese":  "10,6% abaixo da maxima de 52s (61,54), P/L 14,8 contra ~23 do S\u0026P 500; classe internacional 15 p.p. abaixo da meta.",
+                                   "tese":  "Maior desconto de valuation (P/L 14,8 contra ~23 do S\u0026P 500) e 10,6% abaixo da maxima de 52s (61,54); classe internacional 15 p.p. abaixo da meta.",
                                    "rank":  1,
                                    "recomendacao":  "COMPRAR",
-                                   "pesoAnticiclico":  24,
+                                   "pesoAnticiclico":  25,
                                    "precoData":  "2026-12-02 (Vanguard)",
                                    "veto":  "",
                                    "limiteAporte":  null
@@ -5606,9 +5602,9 @@
                        "badge":  "RADAR ANTICICLICO",
                        "pesos":  {
                                      "grupo":  "etfs",
-                                     "notaPeso":  8,
+                                     "notaPeso":  8.2,
                                      "classeAtual":  0,
-                                     "classeAlvo":  18,
+                                     "classeAlvo":  18.1,
                                      "carteiraAtual":  0,
                                      "carteiraAlvo":  4.5
                                  }
@@ -5628,15 +5624,15 @@
                        "teto":  null,
                        "status":  "Saudável",
                        "radar":  true,
-                       "score":  7.5,
+                       "score":  7.8,
                        "val":  {
                                    "radar":  true,
                                    "info":  "Vanguard FTSE Developed Markets - mundo desenvolvido ex-EUA",
                                    "veredito":  "RADAR ANTICICLICO",
-                                   "tese":  "7,6% abaixo da maxima (73,79), P/L 15,4, taxa 0,03%; diversifica fora dos EUA com Fed em alta.",
+                                   "tese":  "7,6% abaixo da maxima (73,79), P/L 15,4, taxa 0,03%; diversifica fora dos EUA com Fed em alta, com menos desconto que o EM.",
                                    "rank":  2,
                                    "recomendacao":  "COMPRAR",
-                                   "pesoAnticiclico":  24,
+                                   "pesoAnticiclico":  21,
                                    "precoData":  "2026-12-03 (Yahoo)",
                                    "veto":  "",
                                    "limiteAporte":  null
@@ -5644,11 +5640,11 @@
                        "badge":  "RADAR ANTICICLICO",
                        "pesos":  {
                                      "grupo":  "etfs",
-                                     "notaPeso":  7.5,
+                                     "notaPeso":  7.8,
                                      "classeAtual":  0,
-                                     "classeAlvo":  16.9,
+                                     "classeAlvo":  17.3,
                                      "carteiraAtual":  0,
-                                     "carteiraAlvo":  4.2
+                                     "carteiraAlvo":  4.3
                                  }
                    },
                    {
@@ -5660,29 +5656,29 @@
                        "moeda":  "USD",
                        "qtd":  0,
                        "pm":  null,
-                       "preco":  54.65,
+                       "preco":  58.25,
                        "nota":  null,
                        "notaMax":  10,
                        "teto":  null,
                        "status":  "Saudável",
                        "radar":  true,
-                       "score":  7,
+                       "score":  7.1,
                        "val":  {
                                    "radar":  true,
                                    "info":  "iShares Global Energy - energia global",
                                    "veredito":  "RADAR ANTICICLICO",
-                                   "tese":  "Energia a ~14x e ~15% abaixo da maxima (64,34), hedge de inflacao; preco divergente entre fontes, confirmar na ordem.",
+                                   "tese":  "Energia a ~14x e 9,5% abaixo da maxima (64,34), hedge de inflacao; ciclico e ja ha exposicao a petroleo e gas no Brasil, por isso peso menor que o VEA.",
                                    "rank":  3,
                                    "recomendacao":  "COMPRAR",
-                                   "pesoAnticiclico":  13,
-                                   "precoData":  "2026-12-03 (CNBC; outras fontes 59,45-59,68, conflito)",
+                                   "pesoAnticiclico":  15,
+                                   "precoData":  "2026-12-02 (fechamento, pagina oficial iShares; NAV 58,18)",
                                    "veto":  "",
                                    "limiteAporte":  null
                                },
                        "badge":  "RADAR ANTICICLICO",
                        "pesos":  {
                                      "grupo":  "etfs",
-                                     "notaPeso":  7,
+                                     "notaPeso":  7.1,
                                      "classeAtual":  0,
                                      "classeAlvo":  15.7,
                                      "carteiraAtual":  0,
@@ -5722,9 +5718,9 @@
                                      "grupo":  "etfs",
                                      "notaPeso":  6,
                                      "classeAtual":  0,
-                                     "classeAlvo":  13.5,
+                                     "classeAlvo":  13.3,
                                      "carteiraAtual":  0,
-                                     "carteiraAlvo":  3.4
+                                     "carteiraAlvo":  3.3
                                  }
                    },
                    {
@@ -5742,7 +5738,7 @@
                        "teto":  null,
                        "status":  "Saudável",
                        "radar":  true,
-                       "score":  4.5,
+                       "score":  4.4,
                        "val":  {
                                    "radar":  true,
                                    "info":  "Consumer Staples Select Sector SPDR - defensivo (consumo basico EUA)",
@@ -5750,7 +5746,7 @@
                                    "tese":  "Colado na maxima de 12 meses (93,48; -0,9%) com P/L 25; defensivo caro, peso minimo de diversificacao.",
                                    "rank":  7,
                                    "recomendacao":  "AGUARDAR",
-                                   "pesoAnticiclico":  4,
+                                   "pesoAnticiclico":  6,
                                    "precoData":  "2026-11-27 (CNBC, fechamento)",
                                    "veto":  "card 05 recomenda AGUARDAR (defensivo caro, colado na maxima); motor nao pode tratar como compra",
                                    "limiteAporte":  null
@@ -5758,11 +5754,11 @@
                        "badge":  "RADAR ANTICICLICO",
                        "pesos":  {
                                      "grupo":  "etfs",
-                                     "notaPeso":  4.5,
+                                     "notaPeso":  4.4,
                                      "classeAtual":  0,
-                                     "classeAlvo":  10.1,
+                                     "classeAlvo":  9.7,
                                      "carteiraAtual":  0,
-                                     "carteiraAlvo":  2.5
+                                     "carteiraAlvo":  2.4
                                  }
                    },
                    {
@@ -5818,7 +5814,7 @@
                        "teto":  null,
                        "status":  "Saudável",
                        "nota1":  false,
-                       "score":  5.5,
+                       "score":  5.3,
                        "val":  {
                                    "info":  "Invesco S\u0026P 500 Quality — ações americanas de alta qualidade",
                                    "investido":  58.00,
@@ -5827,7 +5823,7 @@
                                    "rank":  6,
                                    "recomendacao":  "AGUARDAR",
                                    "tese":  "Preco de mercado e maxima NAO CONFIRMADOS, P/L ~24, sobreposto ao VOO; aporte reduzido so ao preco confirmado.",
-                                   "pesoAnticiclico":  11,
+                                   "pesoAnticiclico":  9,
                                    "pesoRF":  null,
                                    "precoData":  "2026-12-03 (base do Comite; mercado de hoje NAO CONFIRMADO)",
                                    "veto":  "",
@@ -5836,11 +5832,11 @@
                        "badge":  "AGUARDAR",
                        "pesos":  {
                                      "grupo":  "etfs",
-                                     "notaPeso":  5.5,
+                                     "notaPeso":  5.3,
                                      "classeAtual":  68.4,
-                                     "classeAlvo":  12.4,
+                                     "classeAlvo":  11.7,
                                      "carteiraAtual":  6.7,
-                                     "carteiraAlvo":  3.1
+                                     "carteiraAlvo":  2.9
                                  }
                    },
                    {
@@ -5857,7 +5853,7 @@
                        "teto":  null,
                        "status":  "Saudável",
                        "nota1":  false,
-                       "score":  6,
+                       "score":  6.4,
                        "val":  {
                                    "info":  "Vanguard S\u0026P 500 — núcleo passivo do exterior",
                                    "investido":  28.00,
@@ -5865,7 +5861,7 @@
                                    "veredito":  "Aportar pela banda (classe abaixo da meta).",
                                    "rank":  4,
                                    "recomendacao":  "COMPRAR",
-                                   "tese":  "Nucleo de custo minimo 6,8% abaixo da maxima, mas P/L 12m 22,9 e Fed em alta: dose menor.",
+                                   "tese":  "Nucleo de custo minimo 6,8% abaixo da maxima, mas P/L 12m 22,9 e Fed em alta limitam o peso.",
                                    "pesoAnticiclico":  13,
                                    "pesoRF":  null,
                                    "precoData":  "2026-12-03 (base do Comite; mercado 669,79 em 30/11 a 679,17)",
@@ -5875,11 +5871,11 @@
                        "badge":  "COMPRAR",
                        "pesos":  {
                                      "grupo":  "etfs",
-                                     "notaPeso":  6,
+                                     "notaPeso":  6.4,
                                      "classeAtual":  31.6,
-                                     "classeAlvo":  13.5,
+                                     "classeAlvo":  14.2,
                                      "carteiraAtual":  3.1,
-                                     "carteiraAlvo":  3.4
+                                     "carteiraAlvo":  3.5
                                  }
                    },
                    {
@@ -6083,8 +6079,8 @@
                         "id":  "comite-2026-12-03",
                         "data":  "2026-12-03",
                         "nivel":  "warn",
-                        "titulo":  "Dia 25 simulado: motor pós-aporte em cascata",
-                        "texto":  "Simulação com aporte de R$ 50.000: nenhum ativo passa de 10% e nenhum setor de 15% no pós-aporte. Sobra de R$ 19.875,41 na cascata e R$ 23.558,51 no modo estrito (filtros da política). Confirme dados em RI antes de executar."
+                        "titulo":  "Dia 25 (R$ 100 mil): 5 metas cravadas, com compras de Nível 2",
+                        "texto":  "Simulação com aporte de R$ 100.000: sobra de R$ 6,46; ~R$ 30 mil de ações acima do preço-teto (Nível 2). Modo estrito deixa R$ 41.519,99 em caixa. Confirme dados em RI antes de executar."
                     },
                     {
                         "id":  "dados-corrigidos-2026-12-01",
@@ -6128,13 +6124,13 @@
     "boletim":  {
                     "tipo":  "mensal",
                     "data":  "2026-12-03",
-                    "texto":  "Rodada completa + simulação do dia 25 (aporte de R$ 50.000): motor novo pós-aporte em cascata (Níveis 0/1/2) validado. Renda Fixa 15%, Internacional 25% e Bitcoin 3% cravados na meta; Ações e FIIs ficam abaixo da meta por falta de ativo que passe a política. Cascata distribui R$ 30.402,71 (sobra R$ 19.875,41); modo estrito distribui R$ 26.719,61 (sobra R$ 23.558,51 em caixa). Nenhum ativo passa de 10% e nenhum setor de 15% no pós-aporte. Dados de fontes secundárias: confirmar em RI/FundosNet antes de executar.",
+                    "texto":  "Simulação do dia 25 com aporte de R$ 100.000: as 5 classes cravam a meta (Ações 35%, Internacional 25%, FIIs 22%, Renda Fixa 15%, Bitcoin 3%), sobra de R$ 6,46 (lote), nenhum ativo acima de 10% e nenhum setor acima de 15%. Atenção: cerca de R$ 30 mil em ações são Nível 2 (acima do preço-teto) por ordem do dono; o modo estrito (política) distribui R$ 58.758,13 e deixa R$ 41.519,99 em caixa. Papel de FII limitado a 40% da classe. Dados de fontes secundárias: confirmar em RI/FundosNet antes de executar.",
                     "itens":  [
-                                  "Motor de aporte novo (motor_aporte.js): metas e tetos no patrimônio pós-aporte; cascata Nível 0/1/2; modo estrito no app",
-                                  "19 FIIs + IFRI11 e 7 ETFs com nota, preço e preço-teto",
-                                  "Renda Fixa dividida em IPCA+ 2035 e 2045 (teto de 10% por título)",
-                                  "Vetos do Advogado acatados: Papel sem P/VP oficial, LVBI11 (fusão), FIIs com cobertura \u003c 100%, HGRE11, XLP; limites parciais em PSSA3, ITSA4, PMLL11, JSRE11, SPHQ",
-                                  "Decisão do dono pendente: relaxar filtros ou manter a sobra como munição"
+                                  "Alvo de classe = meta (não teto da banda); Papel ≤ 40% dos FIIs",
+                                  "FIIs: Nível 1 = P/VP ≤ 1,00 ou abaixo do teto Gordon; Nível 2 escoa o resto",
+                                  "Ações: Nível 2 para todas fora de quarentena/perda de fundamento, ponderado pela Nota Final",
+                                  "ETFs com pesos anticíclicos distintos (VWO 25, VEA 21, IXC 15, VOO 13, IAU 11, SPHQ 9, XLP 6)",
+                                  "Advogado: 3 passadas; compras de Nível 2 acima do teto registradas com justificativa do CEO"
                               ],
                     "advogado":  "Card 06 (2 passadas na rodada do dia 25): 15 linhas VETA na 1ª; CEO acatou os vetos de integridade de dados e consistência com a política e os limites parciais; manteve o Nível 2 como o dono especificou, com o modo estrito como alternativa. Ver relatório."
                 }

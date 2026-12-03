@@ -21,26 +21,36 @@ Drawdown = preço ÷ máxima de 52 semanas − 1. Taxa de despesa e P/L: o que a
 
 | Rank | ETF | Preço US$ (data) | Máx. 52s / drawdown | P/L | Taxa | Papel | Score |
 |---|---|---|---|---|---|---|---|
-| 1 | VWO | 55,04 (Vanguard, 02/12/2026) | 61,54 → **−10,6%** | 14,8 (31/10) | 0,06% (27/02/2026) | emergentes, desconto de valuation, beta de crescimento | 8,0 |
-| 2 | VEA | 68,21 (Yahoo, 03/12/2026) | 73,79 (25/08/2026, Vanguard) → **−7,6%** | 15,4 | 0,03% | desenvolvidos ex-EUA, diversifica o dólar e o ciclo | 7,5 |
-| 3 | IXC | 54,65 (CNBC; outras fontes 59,45–59,68, **conflito**) | 64,34 (30/10/2026) → **−15,1%** (−7,6% se 59,45) | ~14,0 | ~0,40% NC | energia global, hedge de inflação e geopolítica | 7,0 |
-| 4 | VOO | 675,90 (base do Comitê, `carteira_dados`); mercado 669,79 (Investing, 30/11) a 679,17 (Yahoo) | 718,47 → **−6,8%** | 22,9 12m / 17,6 proj. | 0,03% | núcleo passivo EUA, em carteira | 6,0 |
+| 1 | VWO | 55,04 (Vanguard, 02/12/2026) | 61,54 → **−10,6%** | 14,8 (31/10) | 0,06% (27/02/2026) | emergentes, desconto de valuation, beta de crescimento | 8,2 |
+| 2 | VEA | 68,21 (Yahoo, 03/12/2026) | 73,79 (25/08/2026, Vanguard) → **−7,6%** | 15,4 | 0,03% | desenvolvidos ex-EUA, diversifica o dólar e o ciclo | 7,8 |
+| 3 | IXC | **58,25 (fechamento de 02/12/2026, página oficial iShares; NAV 58,18)**. Resolve o conflito: o 54,65 (CNBC) e o 59,45–59,68 (Yahoo/Kraken) eram cotações de outras datas | 64,34 (30/10/2026, CNBC) → **−9,5%** | ~14,0 | ~0,40% NC | energia global, hedge de inflação e geopolítica | 7,1 |
+| 4 | VOO | 675,90 (base do Comitê, `carteira_dados`); mercado 669,79 (Investing, 30/11) a 679,17 (Yahoo) | 718,47 → **−6,8%** | 22,9 12m / 17,6 proj. | 0,03% | núcleo passivo EUA, em carteira | 6,4 |
 | 5 | IAU | 68,61 (Yahoo, 03/12/2026) | NC (ouro spot US$ 3.658–3.749/oz em 02–03/12; Kitco, GoldPrice) | n/a | 0,25% NC | hedge de crise/câmbio, descorrelacionado | 6,0 |
-| 6 | SPHQ | 83,17 (base do Comitê; cotação de mercado de hoje **NC**) | NC (fontes divergem: 81,05 a 90,36, algumas desatualizadas) | ~24 (mar/2026, desatualizado) | 0,15% (ETF.com/Investing; outras páginas 0,20–0,21%) | qualidade EUA, em carteira | 5,5 |
-| 7 | XLP | 92,68 (CNBC, fechamento 27/11/2026) | 93,48 (16/11/2026) → **−0,9%** | 25,0 12m / 20,9 proj. | ~0,08% NC | defensivo EUA | 4,5 |
+| 6 | SPHQ | 83,17 (base do Comitê; cotação de mercado de hoje **NC**) | NC (fontes divergem: 81,05 a 90,36, algumas desatualizadas) | ~24 (mar/2026, desatualizado) | 0,15% (ETF.com/Investing; outras páginas 0,20–0,21%) | qualidade EUA, em carteira | 5,3 |
+| 7 | XLP | 92,68 (CNBC, fechamento 27/11/2026) | 93,48 (16/11/2026) → **−0,9%** | 25,0 12m / 20,9 proj. | ~0,08% NC | defensivo EUA | 4,4 |
 
 Scores são julgamento anticíclico meu (desconto vs. máxima, valuation relativo, papel no ciclo de alta do Fed), não saída de fórmula. Quem mais cai e mais barato pontua mais.
 
 **Posturas de gestor**
 - **CHEGOU A HORA DE COMPRAR VWO PORQUE** está 10,6% abaixo da máxima, P/L 14,8x contra ~23x do S&P 500, e a classe internacional está 15 p.p. abaixo da meta. Risco: concentração na China e dólar forte com Fed em alta.
 - **CHEGOU A HORA DE COMPRAR VEA PORQUE** está 7,6% abaixo da máxima, P/L 15,4x e custo de 0,03%, e diversifica fora do S&P 500 caro. Risco: crescimento europeu fraco e moeda.
-- **CHEGOU A HORA DE COMPRAR IXC PORQUE** o setor negocia a ~14x e 15% abaixo da máxima (a confirmar: fontes divergem), é hedge de inflação. Risco: queda do petróleo e preço divergente entre fontes.
+- **CHEGOU A HORA DE COMPRAR IXC PORQUE** o setor negocia a ~14x e 9,5% abaixo da máxima (US$ 58,25 em 02/12, iShares), é hedge de inflação. Risco: queda do petróleo.
 - **CHEGOU A HORA DE COMPRAR VOO PORQUE** é o núcleo de custo mínimo e está 6,8% abaixo da máxima, mas **em dose menor**: com P/L 12m 22,9 e o Fed subindo, não deve ser o maior peso.
 - **CHEGOU A HORA DE COMPRAR IAU PORQUE** protege a carteira contra choque de câmbio e crise; peso moderado. Risco: juro real e dólar em alta pesam sobre o ouro; máxima de 52 semanas NC.
 - **AGUARDAR SPHQ (compra reduzida, não cheia) PORQUE** o preço de mercado de hoje e a máxima não foram confirmados, o P/L é ~24 e ele se sobrepõe ao VOO (mesmo S&P 500). Recebe o peso de núcleo, mas só ao preço confirmado na ordem.
 - **AGUARDAR XLP PORQUE** está colado na máxima de 12 meses (−0,9%) e com P/L 25; defensivo caro. Peso mínimo só para diversificação.
 
-**Peso anticíclico do aporte internacional** (soma 100): VWO 24, VEA 24, IXC 13, VOO 13, IAU 11, SPHQ 11, XLP 4. Justificativa: 48% fora dos EUA e mercados mais baratos (VWO+VEA), 13% energia, 11% ouro como hedge, e só 28% nos três ETFs de EUA (VOO, SPHQ, XLP) por causa do Fed em alta e valuation. Teto de 10% por ativo (R$ 5.463,88) respeitado: o maior peso, 24% de R$ 13.203,32 = R$ 3.168,80.
+**Revisão (aporte de R$ 100.000, 03/12):** scores e pesos agora são todos distintos e seguem a mesma ordem do ranking. O IXC foi atualizado: **US$ 58,25** (fechamento de 02/12/2026, página oficial iShares), drawdown −9,5% (não −15,1%), e o score ficou em 7,1 (antes 7,0), ainda abaixo do VEA.
+
+**Peso anticíclico do aporte internacional** (soma 100), na ordem do ranking: **VWO 25 (score 8,2) > VEA 21 (7,8) > IXC 15 (7,1) > VOO 13 (6,4) > IAU 11 (6,0) > SPHQ 9 (5,3) > XLP 6 (4,4)**.
+- VWO lidera: maior desconto de valuation (P/L 14,8) e maior drawdown entre os de bolsa (−10,6%).
+- VEA vem logo atrás: P/L 15,4 e −7,6%, mas com economia europeia fraca e menos desconto que o EM.
+- IXC em 3º: P/L ~14 e −9,5% da máxima, mas é setor cíclico e já temos exposição a Petróleo e Gás no Brasil, então peso menor que VEA.
+- VOO em 4º: núcleo de custo mínimo, −6,8%; P/L 12m 22,9 e Fed em alta limitam o peso.
+- IAU em 5º: hedge cambial e de crise, sem drawdown confirmado (máxima NC).
+- SPHQ em 6º: sobreposto ao VOO, P/L ~24, preço de mercado e máxima NC.
+- XLP em 7º: colado na máxima (−0,9%) com P/L 25; peso mínimo só de diversificação defensiva.
+Resultado: 61% fora dos EUA e do ciclo de juros americano (VWO+VEA+IXC), 11% de ouro e 28% nos três ETFs dos EUA (VOO+SPHQ+XLP). Teto de 10% por ativo (R$ 10.463,88 no patrimônio de R$ 104.638,85) respeitado: o maior peso, 25% de R$ 25.703,32 = R$ 6.425,83.
 
 ## Renda Fixa
 Taxas em 02–03/12/2026 (imprensa; **o CIO deve confirmar no site do Tesouro Direto antes de comprar**):
@@ -140,25 +150,25 @@ Bitcoin: R$ 1.566,00 → 3,0%, abaixo do teto de 4%.
     "ipca12m": 4.63
   },
   "etfs": {
-    "VWO":  {"preco": 55.04,  "precoData": "2026-12-02 (Vanguard)", "score": 8.0, "rank": 1, "recomendacao": "COMPRAR", "porque": "10,6% abaixo da maxima de 52s (61,54), P/L 14,8 contra ~23 do S&P 500; classe internacional 15 p.p. abaixo da meta.", "pesoAnticiclico": 24},
-    "VEA":  {"preco": 68.21,  "precoData": "2026-12-03 (Yahoo)", "score": 7.5, "rank": 2, "recomendacao": "COMPRAR", "porque": "7,6% abaixo da maxima (73,79), P/L 15,4, taxa 0,03%; diversifica fora dos EUA com Fed em alta.", "pesoAnticiclico": 24},
-    "IXC":  {"preco": 54.65,  "precoData": "2026-12-03 (CNBC; outras fontes 59,45-59,68, conflito)", "score": 7.0, "rank": 3, "recomendacao": "COMPRAR", "porque": "Energia a ~14x e ~15% abaixo da maxima (64,34), hedge de inflacao; preco divergente entre fontes, confirmar na ordem.", "pesoAnticiclico": 13},
-    "VOO":  {"preco": 675.90, "precoData": "2026-12-03 (base do Comite; mercado 669,79 em 30/11 a 679,17)", "score": 6.0, "rank": 4, "recomendacao": "COMPRAR", "porque": "Nucleo de custo minimo 6,8% abaixo da maxima, mas P/L 12m 22,9 e Fed em alta: dose menor.", "pesoAnticiclico": 13},
+    "VWO":  {"preco": 55.04,  "precoData": "2026-12-02 (Vanguard)", "score": 8.2, "rank": 1, "recomendacao": "COMPRAR", "porque": "Maior desconto de valuation (P/L 14,8 contra ~23 do S&P 500) e 10,6% abaixo da maxima de 52s (61,54); classe internacional 15 p.p. abaixo da meta.", "pesoAnticiclico": 25},
+    "VEA":  {"preco": 68.21,  "precoData": "2026-12-03 (Yahoo)", "score": 7.8, "rank": 2, "recomendacao": "COMPRAR", "porque": "7,6% abaixo da maxima (73,79), P/L 15,4, taxa 0,03%; diversifica fora dos EUA com Fed em alta, com menos desconto que o EM.", "pesoAnticiclico": 21},
+    "IXC":  {"preco": 58.25,  "precoData": "2026-12-02 (fechamento, pagina oficial iShares; NAV 58,18)", "score": 7.1, "rank": 3, "recomendacao": "COMPRAR", "porque": "Energia a ~14x e 9,5% abaixo da maxima (64,34), hedge de inflacao; ciclico e ja ha exposicao a petroleo e gas no Brasil, por isso peso menor que o VEA.", "pesoAnticiclico": 15},
+    "VOO":  {"preco": 675.90, "precoData": "2026-12-03 (base do Comite; mercado 669,79 em 30/11 a 679,17)", "score": 6.4, "rank": 4, "recomendacao": "COMPRAR", "porque": "Nucleo de custo minimo 6,8% abaixo da maxima, mas P/L 12m 22,9 e Fed em alta limitam o peso.", "pesoAnticiclico": 13},
     "IAU":  {"preco": 68.61,  "precoData": "2026-12-03 (Yahoo, 10:12 ET)", "score": 6.0, "rank": 5, "recomendacao": "COMPRAR", "porque": "Hedge de crise e cambio com ouro a US$ 3.658-3.749/oz; peso moderado; maxima 52s NAO CONFIRMADA.", "pesoAnticiclico": 11},
-    "SPHQ": {"preco": 83.17,  "precoData": "2026-12-03 (base do Comite; mercado de hoje NAO CONFIRMADO)", "score": 5.5, "rank": 6, "recomendacao": "AGUARDAR", "porque": "Preco de mercado e maxima NAO CONFIRMADOS, P/L ~24, sobreposto ao VOO; aporte reduzido so ao preco confirmado.", "pesoAnticiclico": 11},
-    "XLP":  {"preco": 92.68,  "precoData": "2026-11-27 (CNBC, fechamento)", "score": 4.5, "rank": 7, "recomendacao": "AGUARDAR", "porque": "Colado na maxima de 12 meses (93,48; -0,9%) com P/L 25; defensivo caro, peso minimo de diversificacao.", "pesoAnticiclico": 4}
+    "SPHQ": {"preco": 83.17,  "precoData": "2026-12-03 (base do Comite; mercado de hoje NAO CONFIRMADO)", "score": 5.3, "rank": 6, "recomendacao": "AGUARDAR", "porque": "Preco de mercado e maxima NAO CONFIRMADOS, P/L ~24, sobreposto ao VOO; aporte reduzido so ao preco confirmado.", "pesoAnticiclico": 9},
+    "XLP":  {"preco": 92.68,  "precoData": "2026-11-27 (CNBC, fechamento)", "score": 4.4, "rank": 7, "recomendacao": "AGUARDAR", "porque": "Colado na maxima de 12 meses (93,48; -0,9%) com P/L 25; defensivo caro, peso minimo de diversificacao.", "pesoAnticiclico": 6}
   },
   "fx": {"usdbrl": 5.5872, "data": "2026-12-02", "fonte": "ADVFN", "usdbrlBaseApp": 5.5917, "fedFunds": "3,75%-4,00%", "selic": 13.75, "fedDezembro": "alta de 0,25 p.p. esperada em 8-9/12 (~96% agregadores)"},
   "btc": {"precoUSD": 60636, "precoBRL": 339063.95, "data": "2026-12-03 (base do Comitê); mercado 56.033-60.047 USD em 02-03/12", "pctCarteira": 1.58, "faltaParaMetaBRL": 1566.00},
   "aporte": {
-    "base": 50000,
+    "base": 100000,
     "caixaUsado": 278.12,
-    "municaoTotal": 50278.12,
-    "patrimonioPosAporte": 54638.85,
-    "porClasse": {"acoes": 17188.22, "tesouro": 7468.85, "etfs": 13203.32, "fiis": 10851.74, "cripto": 1566.00},
-    "etfsBRL": {"VWO": 3168.80, "VEA": 3168.80, "IXC": 1716.43, "VOO": 1716.43, "IAU": 1452.37, "SPHQ": 1452.37, "XLP": 528.13},
-    "rendaFixaBRL": {"IPCA2032": 3734.43, "IPCA2045": 3734.42},
-    "observacao": "Soma dos deficits (50.278,13) = municao (50.278,12): aporte+caixa levam todas as classes a meta, sem vender. Acoes/FIIs: divisao e das outras mesas; sobra volta ao caixa, nao a classe acima da meta. Motor vence."
+    "municaoTotal": 100278.12,
+    "patrimonioPosAporte": 104638.85,
+    "porClasse": {"acoes": 34688.22, "tesouro": 14968.85, "etfs": 25703.32, "fiis": 21851.74, "cripto": 3066.00},
+    "etfsBRL": {"VWO": 6425.83, "VEA": 5397.70, "IXC": 3855.50, "VOO": 3341.43, "IAU": 2827.37, "SPHQ": 2313.30, "XLP": 1542.20},
+    "rendaFixaBRL": {"IPCA2032": 7484.43, "IPCA2045": 7484.42},
+    "observacao": "Aporte R$ 100.000 (patrimonio pos R$ 104.638,85): soma dos deficits (100.278,13) = municao (100.278,12): aporte+caixa levam todas as classes a meta, sem vender. Teto por ativo 10% = R$ 10.463,88. Acoes/FIIs: divisao e das outras mesas; sobra volta ao caixa, nao a classe acima da meta. Motor vence."
   }
 }
 ```
