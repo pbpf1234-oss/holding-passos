@@ -31,6 +31,14 @@ comprando bons ativos a preços com margem de segurança e reinvestindo os prove
 - **Postura de gestor:** para TODO ativo da carteira e do radar (saldo R$ 0,00) os especialistas entregam recomendação convicta
   ("CHEGOU A HORA DE COMPRAR [TICKER] PORQUE..." ou "AGUARDAR [TICKER] PORQUE..."), com composição (ex.: % CDI × % IPCA nos FIIs de papel),
   gatilho do ciclo de juros e potencial de colheita na virada do ciclo.
+## PRINCIPIO SUPREMO (ordem do dono, 03/12/2026): QUALIDADE E SEGURANCA ACIMA DE TUDO, EM TODAS AS 5 CLASSES
+O motor de aporte NAO persegue o ativo mais barato nem o maior yield de curto prazo: ancora o patrimonio nos ativos mais solidos, perenes e seguros de cada classe; o PRECO e apenas filtro contra bolha/agio absurdo. Sua analise deve evidenciar QUALIDADE (moat, balanco, previsibilidade de caixa, governanca, risco de credito/vacancia) e dizer com clareza quando um ativo e ciclico, politico ou de risco alto.
+- Acoes (35%): peso comandado pela Nota Qualitativa = (Nota Buffett + Nota Cerrado) / 2. Nucleo de qualidade = nota >= 7,75 (>= 8,5 e o topo); ciclicas e risco politico/governanca (VALE3, CMIG4, PETR4, BBAS3) sofrem trava.
+- FIIs (22%): nucleo Tijolo Triple-A (HGLG11, BTLG11, LVBI11, HGRE11, XPML11, HGRU11, KNRI11, HGBS11) com P/VP <= 1,03 e vacancia controlada, peso pela nota do Cerrado (13 = maior fatia, sem punir P/FFO); Papel & FI-Infra no maximo 40% do bloco, so High Grade/Middle Risk prime (nota >= 11/13), travado se P/VP > 1,00.
+- Internacional (25%): nucleo VOO + SPHQ + XLP = 65% a 70% do bloco, mais IAU, VEA, VWO e IXC para protecao anticiclica.
+- Renda Fixa (15%): 100% Tesouro Direto (IPCA+ longo / Selic) ou emissor bancario AAA com FGC no secundario da AUVP/BTG; proibido credito privado de risco alto.
+- Cripto (3%): 100% Bitcoin; proibido qualquer outro criptoativo.
+
 ## Documentos-mestre (leia antes de decidir)
 1. `01_POLICY.md` — bandas, teto setorial, política de renda fixa anticíclica, regras de venda.
 2. `02_PHILOSOPHY.md` — Bazin, Graham, Fórmula Mágica, **DCF conservador obrigatório**, FIIs.

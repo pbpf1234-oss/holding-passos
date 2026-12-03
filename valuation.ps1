@@ -101,7 +101,7 @@ foreach ($a in $P.acoes) {
       margemExigida = (Rnd ($ms * 100) 0); buffett = $buf; scoreVal = $sVal; scoreBazin = $sBz; scoreMagica = (Rnd $sMag 2); notaFinal = $notaFinal
       precoMaxCompra = (Rnd $maxC); teto = (Rnd $teto); dy = (Rnd ($a.dpa / $preco * 100) 1); margem = (Rnd ($margem * 100) 1); pl = (Rnd $pl 1); pvp = (Rnd $pvp); bazin = (Rnd $bazin); graham = (Rnd $graham)
       margemGraham = (Rnd (($graham - $preco) / $graham * 100) 1); criterios = $crit; pontos = $pts; motivos = $motivos
-      tese = $a.tese; catalisadores = $a.catalisadores; riscos = $a.riscos; veredito = $ver; veto = [string]$a.vetoAdvogado; limiteAporte = $a.limiteAporte
+      tese = $a.tese; catalisadores = $a.catalisadores; riscos = $a.riscos; veredito = $ver; veto = [string]$a.vetoAdvogado; limiteAporte = $a.limiteAporte; travaQualidade = [string]$a.travaQualidade
     }
   }
   [void]$ativos.Add($obj)

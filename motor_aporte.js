@@ -25,7 +25,9 @@
 
   function planoAporte(inp) {
     const fx = inp.fx || 1, st = inp.settings || {}, A = +inp.aporte || 0;
-    const nfMinN2 = st.nfMinN2 != null ? +st.nfMinN2 : 0;
+    const qNucleo = st.qNucleoAcoes != null ? +st.qNucleoAcoes : 7.75, bolha = st.bolhaMultiplo != null ? +st.bolhaMultiplo : 4, pvpMaxT = st.pvpMaxTijolo != null ? +st.pvpMaxTijolo : 1.03, vacMax = st.vacMax != null ? +st.vacMax : 10;
+    const CORE_TIJOLO = ['HGLG11', 'BTLG11', 'LVBI11', 'HGRE11', 'XPML11', 'HGRU11', 'KNRI11', 'HGBS11'];   // nucleo Tijolo Triple-A (ordem do dono)
+    const qOf = a => a.classe === 'acoes' ? (((V(a).buffett && +V(a).buffett.nota) || 0) + (a.nota || 0)) / 2 : (a.nota || 0);
     const capAPct = st.capAtivo > 0 ? st.capAtivo : 10, capSPct = st.capSetor > 0 ? st.capSetor : 15, minNota = st.minNota != null ? st.minNota : 7;
     const px = a => (a.precoVivo > 0 ? a.precoVivo : a.preco) || 0;
     const pB = a => px(a) * (a.moeda === 'USD' ? fx : 1);
@@ -61,15 +63,23 @@
       if (a.badge && /^TRAVADO/i.test(a.badge) || v.trava) r.push('TRAVA P/VP > 1,00 (Papel)');
       else if (c === 'fiis' && tipo(a) === 'Papel' && v.pvp != null && +v.pvp > 1.0) r.push('TRAVA P/VP > 1,00 (Papel)');
       if (v.veto || v.bloqueioCompra) r.push('veto do Advogado do Diabo' + (v.veto ? ': ' + String(v.veto).slice(0, 90) : ''));
-      if (c === 'acoes' || c === 'fiis') {
-        const nn = a.nota == null ? null : a.nota / (a.notaMax || 10) * 10;
-        if (nn == null || nfOf(a) == null) r.push('sem nota');
-        else if (c === 'acoes' && nn < minNota) (nn >= 5.5 ? soft : r).push('nota do Cerrado ' + nn.toFixed(1) + ' < ' + minNota + (nn >= 5.5 ? ' (so Nivel 2)' : ''));
-        else if (c === 'fiis' && a.nota < 9) (a.nota >= 8 ? soft : r).push('nota Cerrado FIIs ' + a.nota + '/13 < 9' + (a.nota >= 8 ? ' (so Nivel 2)' : ''));
-        if (nfOf(a) != null && nfOf(a) < nfMinN2) r.push('Nota Final ' + nfOf(a).toFixed(2) + ' < ' + nfMinN2 + ' (minimo do Nivel 2)');
-        if (!(a.teto > 0) && !(c === 'fiis' && v.pvp != null)) r.push('sem preco-teto');
+      if (c === 'acoes') {
+        const bn = V(a).buffett && V(a).buffett.nota != null ? +V(a).buffett.nota : null;
+        if (bn == null || a.nota == null) r.push('sem nota Buffett/Cerrado');
+        else { const q = (bn + a.nota) / 2; if (q < qNucleo) r.push('qualidade (Buffett+Cerrado)/2 = ' + q.toFixed(2) + ' < ' + qNucleo + ' (fora do nucleo de qualidade)'); }
+        if (V(a).travaQualidade) r.push('trava de qualidade: ' + V(a).travaQualidade);
+        if (a.teto > 0 && px(a) > bolha * a.teto) r.push('bolha: preco ' + (px(a) / a.teto).toFixed(1) + 'x o preco-teto');
       }
-      if (c === 'fiis' && v.coberto === false) (+v.cobertura >= 85 ? soft : r).push('dividendo nao coberto pelo recorrente (cobertura ' + v.cobertura + '%)' + (+v.cobertura >= 85 ? ' (so Nivel 2)' : ''));
+      if (c === 'fiis') {
+        if (a.nota == null) r.push('sem nota');
+        else if (a.nota < 8) r.push('Cerrado FIIs ' + a.nota + '/13 < 8');
+        if (tipo(a) === 'Papel' && a.nota != null && a.nota < 11) r.push('Papel exige High Grade (>= 11/13)');
+        if (tipo(a) === 'Tijolo') {
+          if (v.pvp != null && +v.pvp > pvpMaxT) r.push('P/VP ' + v.pvp + ' > ' + pvpMaxT + ' (agio)');
+          if (v.vacancia != null && +v.vacancia > vacMax) r.push('vacancia ' + v.vacancia + '% > ' + vacMax + '%');
+        }
+        if (v.cobertura != null && +v.cobertura < 70) r.push('cobertura do recorrente ' + v.cobertura + '% < 70%');
+      }
       if (c === 'etfs') { const w = v.pesoAnticiclico != null ? +v.pesoAnticiclico : (a.score != null ? +a.score : 0); if (!(w > 0)) r.push('peso anticiclico 0'); }
       return { ok: r.length === 0, n1ok: r.length === 0 && soft.length === 0, reasons: r.concat(soft) };
     }
@@ -118,12 +128,12 @@
 
     function pesosNivel(elig, nivel) {
       // pesos por Nota Final (FIIs: normalizados por grupo Tijolo 70 / Papel 30); nivel 2 penaliza a distancia acima do teto
-      const pen = a => nivel === 2 && a.classe === 'fiis' ? (1 / (1 + 10 * Math.max(0, (V(a).pvp != null ? +V(a).pvp : 1) - 1))) * Math.min(1, Math.pow((V(a).cobertura != null ? +V(a).cobertura : 100) / 100, 2)) : nivel === 2 && a.teto > 0 ? 1 / (1 + 10 * Math.max(0, pB(a) / (a.teto * (a.moeda === 'USD' ? fx : 1)) - 1)) : 1;
       const out = [];
       if (elig.length && elig[0].classe === 'fiis') {
-        const sg = {}; for (const a of elig) sg[tipo(a)] = (sg[tipo(a)] || 0) + nfOf(a);
-        for (const a of elig) out.push({ a, w: (nfOf(a) / sg[tipo(a)]) * (PCT_GRUPO[tipo(a)] || 30) * pen(a) });
-      } else if (elig.length && elig[0].classe === 'acoes') for (const a of elig) out.push({ a, w: nfOf(a) * pen(a) });
+        const bw = a => Math.pow(qOf(a), 3) * (tipo(a) === 'Tijolo' && !CORE_TIJOLO.includes(a.ticker) ? 0.4 : 1) * Math.min(1, ((V(a).cobertura != null ? +V(a).cobertura : 100) / 100));
+        const sg = {}; for (const a of elig) sg[tipo(a)] = (sg[tipo(a)] || 0) + bw(a);
+        for (const a of elig) out.push({ a, w: (bw(a) / sg[tipo(a)]) * (PCT_GRUPO[tipo(a)] || 30) });
+      } else if (elig.length && elig[0].classe === 'acoes') for (const a of elig) out.push({ a, w: Math.pow(qOf(a), 3) });
       else if (elig.length && elig[0].classe === 'etfs') for (const a of elig) out.push({ a, w: V(a).pesoAnticiclico != null ? +V(a).pesoAnticiclico : +a.score || 0 });
       else for (const a of elig) out.push({ a, w: V(a).pesoRF != null ? +V(a).pesoRF : 1 });
       return out;
@@ -133,19 +143,15 @@
       let rem = verba;
       const todos = ativos.filter(a => a.classe === cid), cl = todos.map(a => ({ a, ...classificar(a) }));
       const elig = cl.filter(x => x.ok).map(x => x.a);
-      // Nivel 1: acoes abaixo do preco-teto; FIIs com P/VP <= 1,00 (valor patrimonial) OU abaixo do teto Gordon. So passa quem cumpre os criterios de conviccao (n1ok).
+      // PRINCIPIO SUPREMO (qualidade e seguranca): o peso vem da nota QUALITATIVA; o preco e so filtro (bolha/agio) no modo normal.
+      // Modo estrito: alem da qualidade, so abaixo do preco-teto (acoes) / P/VP <= 1,00 ou teto Gordon (FIIs) e sem Nivel 2.
       const abaixo = a => cid === 'acoes' ? (a.teto > 0 && px(a) <= a.teto + 1e-9) : cid === 'fiis' ? ((V(a).pvp != null && +V(a).pvp <= 1.0) || (a.teto > 0 && px(a) <= a.teto + 1e-9)) : true;
-      const okN1 = new Set(cl.filter(x => x.n1ok).map(x => x.a.id));
-      const n1 = elig.filter(a => abaixo(a) && ((cid !== 'acoes' && cid !== 'fiis') || okN1.has(a.id)));
-      rem = alocar(pesosNivel(n1, 1), rem, 1, cid);
-      if (inp.estrito) return rem;   // modo estrito da politica: sem Nivel 2 (nada acima do teto); a sobra fica em caixa
-      if (rem > 0.005 && (cid === 'acoes' || cid === 'fiis')) {
-        const n2 = elig.filter(a => nfOf(a) >= nfMinN2);
-        rem = alocar(pesosNivel(n2, 2), rem, 2, cid);
-      } else if (rem > 0.005) rem = alocar(pesosNivel(elig, 2), rem, 2, cid);
+      const base = (cid === 'acoes' || cid === 'fiis') ? elig.filter(a => !inp.estrito || abaixo(a)) : elig;
+      rem = alocar(pesosNivel(base, 1), rem, 1, cid);
+      if (inp.estrito) return rem;
+      if (rem > 0.005) rem = alocar(pesosNivel(elig, 2), rem, 2, cid);
       return rem;
     }
-
     // ---------- verba por classe ----------
     const classes = inp.classes, byId = Object.fromEntries(classes.map(c => [c.id, c]));
     const need = {}; let sumNeed = 0;
@@ -190,7 +196,7 @@
       rank[id] = ativos.filter(a => a.classe === id).map(a => {
         const r = classificar(a), c = compras[a.id];
         const dyn = []; if (!semTetoAtivo(a) && (vAt(a) + (ctx.bv[a.id] || 0)) >= capA - px(a) * (a.moeda === 'USD' ? fx : 1) - 1e-9 && r.ok && c) dyn.push('atingiu o teto de ' + capAPct + '% por ativo');
-        return { a, ok: r.ok, reasons: r.reasons.concat(dyn), score: nfOf(a) != null ? nfOf(a) : (V(a).pesoAnticiclico != null ? +V(a).pesoAnticiclico : (+a.score || 0)), nivel: !r.ok ? 0 : (c ? c.nivel : (a.teto > 0 && px(a) <= a.teto ? 1 : 2)) };
+        return { a, ok: r.ok, reasons: r.reasons.concat(dyn), score: (a.classe === 'acoes' || a.classe === 'fiis') ? qOf(a) : (V(a).pesoAnticiclico != null ? +V(a).pesoAnticiclico : (+a.score || 0)), nivel: !r.ok ? 0 : (c ? c.nivel : (a.teto > 0 && px(a) <= a.teto ? 1 : 2)) };
       }).sort((p, q) => (q.ok - p.ok) || (q.score - p.score));
     }
     // ---------- auditoria ----------

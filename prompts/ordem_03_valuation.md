@@ -42,3 +42,12 @@ O aporte simulado e de R$ 50.000,00 (patrimonio pos-aporte R$ 54.638,85; teto po
 1. Recalcule cotacoes reais (preco, precoData) e premissas das 15 acoes. **Confira o ticker exato da custodia** (KLBN4/SAPR4/ALUP4, nunca units; PN/ON nao se misturam) em preco, LPA, VPA e DPA. Se o preco-teto ficou abaixo do preco de quase todas as acoes, diga se o motivo e (a) premissa conservadora legitima ou (b) erro de dado/ticker, e corrija o dado.
 2. Informe `status` (Saudavel/Quarentena) coerente com o card 02 e o seu DCF.
 3. Nao invente: dado nao confirmado = NAO CONFIRMADO.
+
+
+## PRINCIPIO SUPREMO (ordem do dono, 03/12/2026): QUALIDADE E SEGURANCA ACIMA DE TUDO, EM TODAS AS 5 CLASSES
+O motor de aporte NAO persegue o ativo mais barato nem o maior yield de curto prazo: ancora o patrimonio nos ativos mais solidos, perenes e seguros de cada classe; o PRECO e apenas filtro contra bolha/agio absurdo. Sua analise deve evidenciar QUALIDADE (moat, balanco, previsibilidade de caixa, governanca, risco de credito/vacancia) e dizer com clareza quando um ativo e ciclico, politico ou de risco alto.
+- Acoes (35%): peso comandado pela Nota Qualitativa = (Nota Buffett + Nota Cerrado) / 2. Nucleo de qualidade = nota >= 7,75 (>= 8,5 e o topo); ciclicas e risco politico/governanca (VALE3, CMIG4, PETR4, BBAS3) sofrem trava.
+- FIIs (22%): nucleo Tijolo Triple-A (HGLG11, BTLG11, LVBI11, HGRE11, XPML11, HGRU11, KNRI11, HGBS11) com P/VP <= 1,03 e vacancia controlada, peso pela nota do Cerrado (13 = maior fatia, sem punir P/FFO); Papel & FI-Infra no maximo 40% do bloco, so High Grade/Middle Risk prime (nota >= 11/13), travado se P/VP > 1,00.
+- Internacional (25%): nucleo VOO + SPHQ + XLP = 65% a 70% do bloco, mais IAU, VEA, VWO e IXC para protecao anticiclica.
+- Renda Fixa (15%): 100% Tesouro Direto (IPCA+ longo / Selic) ou emissor bancario AAA com FGC no secundario da AUVP/BTG; proibido credito privado de risco alto.
+- Cripto (3%): 100% Bitcoin; proibido qualquer outro criptoativo.
