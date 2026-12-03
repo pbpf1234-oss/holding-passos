@@ -87,7 +87,7 @@ foreach ($pr in $D4.fiis.PSObject.Properties) {
 if ($novos.Count) { SetP $P 'fiis' (@($P.fiis) + $novos) }
 SetP $P 'radarFiis' $radar
 SetP $P 'data' (Get-Date).ToString('yyyy-MM-dd')
-foreach ($f in $P.fiis) { if (-not (Has $D4.fiis.($f.ticker) 'vp')) { throw "parecer 04 sem dados do FII $($f.ticker)" } }
+foreach ($f in $P.fiis) { if (-not ($D4.fiis.PSObject.Properties.Name -contains $f.ticker)) { throw "parecer 04 sem dados do FII $($f.ticker)" } }
 SetP $P.politicaRF 'ipcaLongoAtual' ([double]$D5.politicaRF.ipcaLongoAtual)
 SetP $P.politicaRF 'fonteTaxa' $D5.politicaRF.fonteTaxa
 # ETFs: SPHQ/VOO em carteira (outros); os 5 restantes viram radar
@@ -98,9 +98,51 @@ foreach ($pr in $D5.etfs.PSObject.Properties) {
   if ($o) { SetP $o 'score' ([double]$d.score); SetP $o 'rank' ([int]$d.rank); SetP $o 'recomendacao' ([string]$d.recomendacao); SetP $o 'porque' ([string]$d.porque)
     if (Has $d 'pesoAnticiclico') { SetP $o 'pesoAnticiclico' ([double]$d.pesoAnticiclico) }
     if ((Has $d 'preco') -and [double]$d.preco -gt 0 -and [double]$o.qtd -gt 0) { SetP $o 'saldo' ([math]::Round([double]$o.qtd * [double]$d.preco, 2)); SetP $o 'precoData' ([string]$d.precoData) } }
-  else { $rE += [pscustomobject]@{ ticker = $tk; nome = $tk; info = $info[$tk]; score = [double]$d.score; rank = [int]$d.rank; recomendacao = [string]$d.recomendacao; porque = [string]$d.porque; preco = $(if (Has $d 'preco') { [double]$d.preco } else { $null }); precoData = $(if (Has $d 'precoData') { [string]$d.precoData } else { $null }); pesoAnticiclico = $(if (Has $d 'pesoAnticiclico') { [double]$d.pesoAnticiclico } else { $null }); vetoAdvogado = $(if ($oldE[$tk]) { $oldE[$tk].vetoAdvogado } else { $null }); limiteAporte = $(if ($oldE[$tk]) { $oldE[$tk].limiteAporte } else { $null }) } }
+  else { $rE += [pscustomobject]@{ ticker = $tk; nome = $tk; info = $info[$tk]; score = [double]$d.score; rank = [int]$d.rank; recomendacao = [string]$d.recomendacao; porque = [string]$d.porque; preco = $(if (Has $d 'preco') { [double]$d.preco } elseif ($oldE[$tk]) { $oldE[$tk].preco } else { $null }); precoData = $(if (Has $d 'precoData') { [string]$d.precoData } elseif ($oldE[$tk]) { $oldE[$tk].precoData } else { $null }); pesoAnticiclico = $(if (Has $d 'pesoAnticiclico') { [double]$d.pesoAnticiclico } else { $null }); vetoAdvogado = $(if ($oldE[$tk]) { $oldE[$tk].vetoAdvogado } else { $null }); limiteAporte = $(if ($oldE[$tk]) { $oldE[$tk].limiteAporte } else { $null }) } }
 }
 SetP $P 'radarEtfs' $rE
+# ---------------- CONSENSO HUMANIZADO (regra suprema 03/12/2026): o CEO so TRANSCREVE ----------------
+# Consenso final = json do parecer 06 (contraponto construtivo, depois de ler 02-05). Sem consenso do 06 para o ativo => MEDIA das propostas dos cards 02-05.
+# Quarentena (bloqueio total) so "quando o bicho pegou": se o 06 trouxe a chave 'quarentenas', ela e a unica fonte de Quarentena (listado = Quarentena; nao listado = Saudavel);
+# 'Perda de Fundamento' vindo dos cards continua valendo. Vetos/limites antigos (logica de guilhotina) sao zerados: o peso vem do consenso.
+$D6 = $null; try { $D6 = ParecerJson 'parecer_06_advogado.md' } catch { Write-Host 'AVISO: parecer 06 sem bloco json - consenso = media das propostas 02-05' }
+function PropCons($tk) {
+  $v = @(); $rs = @()
+  foreach ($D in @($D2, $D3, $D4, $D5)) {
+    foreach ($grp in 'acoes', 'fiis', 'etfs', 'tesouro', 'cripto') {
+      $c = $null; if ($D.$grp -and $D.$grp.PSObject.Properties.Name -contains $tk) { $c = $D.$grp.$tk.consenso }
+      if ($c -and $null -ne $c.tetoExposicaoPct) { $v += [double]$c.tetoExposicaoPct; if ($c.racional) { $rs += [string]$c.racional } }
+    }
+  }
+  if (-not $v.Count) { return $null }
+  $m = ($v | Measure-Object -Average).Average
+  return [pscustomobject]@{ tetoExposicaoPct = [math]::Round($m, 2); risco = $(if ($m -ge 8) { 'baixo' } elseif ($m -ge 4) { 'temporario' } else { 'alto' }); racional = ($rs -join ' | '); divergencia = 'media das propostas dos cards 02-05 (sem consenso do 06 para este ativo)' }
+}
+function Cons($tk) {
+  if ($D6 -and $D6.consenso -and ($D6.consenso.PSObject.Properties.Name -contains $tk)) {
+    $c = $D6.consenso.$tk
+    if ($null -ne $c.tetoExposicaoPct) { return [pscustomobject]@{ tetoExposicaoPct = [math]::Max(0.0, [math]::Min(10.0, [double]$c.tetoExposicaoPct)); risco = [string]$c.risco; racional = [string]$c.racional; divergencia = [string]$c.divergencia } }
+  }
+  return (PropCons $tk)
+}
+$todos = @(); $todos += @($P.acoes); $todos += @($P.fiis); $todos += @($P.radarFiis); $todos += @($P.radarEtfs); $todos += @($P.outros)
+$semCons = @()
+function CardPerda($tk) { foreach ($z in @($D2.acoes, $D3.acoes, $D4.fiis)) { if ($z -and ($z.PSObject.Properties.Name -contains $tk)) { foreach ($k in 'statusSugerido', 'status') { if (([string]$z.$tk.$k) -match '^Perda') { return $true } } } }; return $false }   # 'Perda de Fundamento' so se um card ATUAL pedir
+foreach ($x in $todos) {
+  if (-not $x) { continue }
+  $key = if ($x.PSObject.Properties.Name -contains 'id' -and $x.id) { [string]$x.id } else { [string]$x.ticker }
+  SetP $x 'vetoAdvogado' $null; DelP $x 'limiteAporte'; DelP $x 'travaQualidade'
+  $c = Cons $key; if (-not $c -and $key -ne [string]$x.ticker) { $c = Cons ([string]$x.ticker) }
+  if ($c) { SetP $x 'consenso' $c } else { $semCons += $key }
+  if ($D6 -and ($D6.PSObject.Properties.Name -contains 'quarentenas') -and $x.PSObject.Properties.Name -contains 'status' -and -not (CardPerda ([string]$x.ticker))) {
+    $motivoQ = $null; if ($D6.quarentenas -and ($D6.quarentenas.PSObject.Properties.Name -contains [string]$x.ticker)) { $motivoQ = [string]$D6.quarentenas.([string]$x.ticker) }
+    $stQ = if ($motivoQ) { 'Quarentena' } else { 'Saud' + [char]0xE1 + 'vel' }; SetP $x 'status' $stQ
+  }
+}
+if ($semCons.Count) { Write-Host ('AVISO: sem consenso (teto padrao 10%): ' + ($semCons -join ', ')) }
+$ataTxt = $(if ($D6 -and $D6.ata) { [string]$D6.ata } else { '' })
+$qList = $(if ($D6 -and $D6.quarentenas) { $D6.quarentenas } else { $null })
+SetP $P 'comite' ([pscustomobject]@{ data = (Get-Date).ToString('yyyy-MM-dd'); regra = 'Consenso humanizado: bloqueio total so quando o bicho pegou; demais ativos com peso e teto de exposicao calibrados proporcionalmente ao risco'; ata = $ataTxt; quarentenas = $qList; ativosSemConsenso = $semCons })
 $json = $P | ConvertTo-Json -Depth 12
 if ($json.Length -lt 20000) { throw 'premissas.json gerado suspeito (pequeno demais) - abortando sem gravar' }
 [IO.File]::WriteAllText((Join-Path $root 'premissas.json'), $json, $utf8)

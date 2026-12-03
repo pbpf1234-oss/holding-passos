@@ -29,21 +29,8 @@ Inclua tambem, por ativo, "preco" (fechamento mais recente confirmado, em R$) e 
 RODADA COMPLETA: reavalie com cotações e fundamentos ATUALIZADOS e adote postura de gestor de convicção.
 **A última linha do arquivo deve ser exatamente:** `## FIM DO PARECER`
 
-
-## RODADA DIA 25 (simulacao 03/12/2026) - ORDEM ADICIONAL DO CEO
-O aporte simulado e de R$ 50.000,00 (patrimonio pos-aporte R$ 54.638,85; teto por ativo 10% = R$ 5.463,88; teto por setor 15% = R$ 8.195,83). O motor de aporte distribui em cascata: Nivel 1 = ativo elegivel ABAIXO do preco-teto, proporcional a Nota Final; Nivel 2 = escoamento para ativos de Nota Final >= 7,5 fora de quarentena. Por isso TODO ativo precisa de dados completos e atuais. **Pesquise de novo na web; NAO restaure nem copie parecer do arquivo.** Sobrescreva o seu parecer, termine com o bloco json e a linha ## FIM DO PARECER.
-
-### Card 04 - tarefas extras
-1. Preencha para **TODOS os 19 FIIs da Carteira Ideal + IFRI11** (custodia e radar, inclusive XPML11, HGRU11, HGCR11, AFHI11, KNSC11, KNCR11, CDII11, JURO11, IFRI11), no bloco json em `fiis`, os campos completos: `preco`, `precoData`, `vp`, `rec`, `naoRec`, `pago` (rec + naoRec = pago), `vacancia`, `liquidezMi`, `ke` (0,13-0,15), `g` (<= 0,04), `cerrado11` (string de 11 digitos 0/1 = criterios 1-9, 11 e 12 do Cerrado FIIs; o 10 e a cobertura e o 13 e P/VP, ambos calculados pelo motor), `cri`, `indexador`, `wault` (tijolo), `tipo` (Papel|Tijolo), `setor`, `nome`, `recomendacao`, `porque`, `status` (Saudavel|Quarentena).
-2. Reavalie a Quarentena de RBVA11 e HSLG11 (SAI ou PERMANECE).
-3. Papel/FI-Infra: P/VP real com fonte; o motor trava automaticamente P/VP > 1,00. Informe se o Papel merece deslizar a banda 70/30 -> 60/40.
-4. Sem dado confirmado, escreva NAO CONFIRMADO e use o ultimo valor conhecido com a data; nunca deixe campo vazio.
-
-
-## PRINCIPIO SUPREMO (ordem do dono, 03/12/2026): QUALIDADE E SEGURANCA ACIMA DE TUDO, EM TODAS AS 5 CLASSES
-O motor de aporte NAO persegue o ativo mais barato nem o maior yield de curto prazo: ancora o patrimonio nos ativos mais solidos, perenes e seguros de cada classe; o PRECO e apenas filtro contra bolha/agio absurdo. Sua analise deve evidenciar QUALIDADE (moat, balanco, previsibilidade de caixa, governanca, risco de credito/vacancia) e dizer com clareza quando um ativo e ciclico, politico ou de risco alto.
-- Acoes (35%): peso comandado pela Nota Qualitativa = (Nota Buffett + Nota Cerrado) / 2. Nucleo de qualidade = nota >= 7,75 (>= 8,5 e o topo); ciclicas e risco politico/governanca (VALE3, CMIG4, PETR4, BBAS3) sofrem trava.
-- FIIs (22%): nucleo Tijolo Triple-A (HGLG11, BTLG11, LVBI11, HGRE11, XPML11, HGRU11, KNRI11, HGBS11) com P/VP <= 1,03 e vacancia controlada, peso pela nota do Cerrado (13 = maior fatia, sem punir P/FFO); Papel & FI-Infra no maximo 40% do bloco, so High Grade/Middle Risk prime (nota >= 11/13), travado se P/VP > 1,00.
-- Internacional (25%): nucleo VOO + SPHQ + XLP = 65% a 70% do bloco, mais IAU, VEA, VWO e IXC para protecao anticiclica.
-- Renda Fixa (15%): 100% Tesouro Direto (IPCA+ longo / Selic) ou emissor bancario AAA com FGC no secundario da AUVP/BTG; proibido credito privado de risco alto.
-- Cripto (3%): 100% Bitcoin; proibido qualquer outro criptoativo.
+## REGRA SUPREMA — CONSENSO HUMANIZADO (OBRIGATÓRIO, ordem do dono 03/12/2026)
+**Leia primeiro `prompts/regra_suprema_consenso.md`** e obedeça: nada de guilhotinas. Pesquise de novo na web (NÃO copie parecer antigo) e sobrescreva seu parecer.
+Tarefas desta rodada: (1) todos os 19 FIIs (+ IFRI11 só monitorado) com P/VP **real do informe oficial**, cobertura, vacância/WAULT (Tijolo) ou indexador/spread/LTV/concentração (Papel);
+(2) Tijolo com cobertura 70–100% ou carência normal **nunca é bloqueado**: calibre o peso; Papel só trava com P/VP > 1,00; (3) status `Quarentena` só para "o bicho pegou" (ex.: RJ de inquilino dominante sem saída) — HSLG11 e RBVA11 devem ser reavaliados por essa régua;
+(4) para CADA fundo inclua no json o campo `consenso` (`tetoExposicaoPct`, `risco`, `racional`) e mantenha Papel ≤ 40% e Tijolo ≥ 60% do bloco; (5) a fusão LVBI11 → HGLG11 é monitorada: informe o efeito esperado no peso dos dois.

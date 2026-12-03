@@ -81,7 +81,9 @@ function Dispatch([string[]]$ids, [string]$mx) {
 }
 function Check-Cards([string[]]$ids, [string]$mx) {
   $l = (& $mx list 2>&1 | Out-String)
-  $falta = @($ids | Where-Object { $l -notmatch [regex]::Escape($CARD[$_].nome) })
+  $nz = { param($t) [regex]::Replace([string]$t, '[^\x20-\x7E]+', '?') }   # travessao/codificacao: compara so o ASCII
+  $lN = & $nz $l
+  $falta = @($ids | Where-Object { $lN -notmatch ('(?m)^\s*-\s*"?' + [regex]::Escape((& $nz $CARD[$_].nome))) -and $lN -notmatch [regex]::Escape((& $nz $CARD[$_].nome)) })
   if ($falta.Count) { Say ('Cards nao conectados ao 01: ' + (($falta | ForEach-Object { $CARD[$_].nome }) -join ', ')); return $false }
   return $true
 }
@@ -122,8 +124,8 @@ if ($Fase -eq 'auditar') {
   $r6 = Test-Parecer $CARD['06'].parecer $since
   Say ("06 {0}: {1}" -f $CARD['06'].parecer, $(if ($r6.ok) { 'COMPLETO' } else { 'FALHOU - ' + $r6.why }))
   if (-not $r6.ok) { exit 6 }
-  $vetos = @([IO.File]::ReadAllLines($p6, $utf8) | Where-Object { $_ -match '\bVETA\b' })
-  Say ("Advogado do Diabo (06): {0} linha(s) com VETA. O CEO deve responder a cada uma (acatar ou justificar por escrito no relatorio)." -f $vetos.Count)
+  $vetos = @([IO.File]::ReadAllLines($p6, $utf8) | Where-Object { $_ -match '\b(CALIBRA|QUARENTENA)\b' })
+  Say ("Advogado do Diabo (06): {0} linha(s) CALIBRA/QUARENTENA no contraponto (consenso humanizado). O CEO responde por escrito onde divergir." -f $vetos.Count)
   $vetos | Select-Object -First 15 | ForEach-Object { Write-Host ('   ' + $_.Trim()) }
   Say 'Rodando o validador matematico...'
   & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root 'validar_dados.ps1') -SemRelatorio

@@ -78,7 +78,7 @@ foreach ($a in $P.acoes) {
   if ($preco -gt $bazin) { $motivos += ((U 'acima do teto Bazin ') + (Brl $bazin)) }
   if (-not $c17) { $motivos += ((U 'sem margem de segurança de ') + (Rnd ($ms * 100) 0) + (U '% no DCF (máx. ') + (Brl $maxC) + ')') }
   if ($a.status -and $a.status -ne (U 'Saudável')) { $motivos += ('status: ' + $a.status + (U ' (sem aporte até revisão)')) }
-  if ($a.vetoAdvogado) { $motivos += ('veto do Advogado do Diabo: ' + $a.vetoAdvogado) }
+  if ($a.vetoAdvogado) { $motivos += ('ponto de aten'+[char]0xE7+[char]0xE3+'o do Advogado do Diabo (calibra o peso, n'+[char]0xE3+'o bloqueia): ' + $a.vetoAdvogado) }
   $ver = if (-not $motivos.Count) { 'COMPRAR' } elseif ($nota -ge 7) { 'MANTER' } else { (U 'MANTER — OBSERVAÇÃO') }
   $crit = @(); for ($i = 0; $i -lt 17; $i++) { $crit += [ordered]@{ c = $CRIT_A[$i]; ok = [bool]$bits[$i] } }
   # Nota Final = 0,30 Buffett + 0,25 Cerrado(0-10) + 0,20 Valuation(DCF/Graham) + 0,15 Bazin recorrente + 0,10 Formula Magica
@@ -101,7 +101,7 @@ foreach ($a in $P.acoes) {
       margemExigida = (Rnd ($ms * 100) 0); buffett = $buf; scoreVal = $sVal; scoreBazin = $sBz; scoreMagica = (Rnd $sMag 2); notaFinal = $notaFinal
       precoMaxCompra = (Rnd $maxC); teto = (Rnd $teto); dy = (Rnd ($a.dpa / $preco * 100) 1); margem = (Rnd ($margem * 100) 1); pl = (Rnd $pl 1); pvp = (Rnd $pvp); bazin = (Rnd $bazin); graham = (Rnd $graham)
       margemGraham = (Rnd (($graham - $preco) / $graham * 100) 1); criterios = $crit; pontos = $pts; motivos = $motivos
-      tese = $a.tese; catalisadores = $a.catalisadores; riscos = $a.riscos; veredito = $ver; veto = [string]$a.vetoAdvogado; limiteAporte = $a.limiteAporte; travaQualidade = [string]$a.travaQualidade
+      tese = $a.tese; catalisadores = $a.catalisadores; riscos = $a.riscos; veredito = $ver; veto = [string]$a.vetoAdvogado; consenso = $a.consenso
     }
   }
   [void]$ativos.Add($obj)
@@ -129,7 +129,7 @@ foreach ($f in $P.fiis) {
   if ([double]$f.vacancia -ge 15) { $motivos += ((U 'vacância alta (') + $f.vacancia + '%)') }
   if ($f.status -and $f.status -ne (U 'Saudável')) { $motivos += ('status: ' + $f.status + (U ' (sem aporte até revisão)')) }
   $trava = ($f.tipo -eq 'Papel' -and $pvp -gt 1.0); if ($trava) { $motivos += (U 'TRAVA: papel com P/VP acima de 1,00 não recebe aporte') }
-  if ($f.vetoAdvogado) { $motivos += ('veto do Advogado do Diabo: ' + $f.vetoAdvogado) }
+  if ($f.vetoAdvogado) { $motivos += ('ponto de aten'+[char]0xE7+[char]0xE3+'o do Advogado do Diabo (calibra o peso, n'+[char]0xE3+'o bloqueia): ' + $f.vetoAdvogado) }
   $ver = if (-not $motivos.Count) { 'COMPRAR' } elseif ($nota -ge 9) { 'MANTER' } else { (U 'MANTER — OBSERVAÇÃO') }
   $crit = @(); for ($i = 0; $i -lt 13; $i++) { $crit += [ordered]@{ c = $CRIT_F[$i]; ok = [bool]$bits[$i] } }
   $obj = [ordered]@{
@@ -143,7 +143,7 @@ foreach ($f in $P.fiis) {
       dyRec = (Rnd ($recA / $preco * 100) 1); dyPago = (Rnd ([double]$f.pago * 12 / $preco * 100) 1); pvp = (Rnd $pvp); pffo = (Rnd ($preco / $recA) 1)
       cobertura = (Rnd ($cob * 100) 0); coberto = [bool]$c10; vacancia = $f.vacancia; liquidezMi = $f.liquidezMi; cri = $f.cri
       criterios = $crit; pontos = $nota; motivos = $motivos; notaFinal = (Rnd ($nota / 13 * 10) 2); indexador = $f.indexador; wault = $f.wault
-      tese = $f.tese; catalisadores = $f.catalisadores; riscos = $f.riscos; veredito = $ver; veto = [string]$f.vetoAdvogado; limiteAporte = $f.limiteAporte; trava = [bool]$trava; recomendacaoQual = $f.recomendacaoQual; porqueQual = $f.porqueQual
+      tese = $f.tese; catalisadores = $f.catalisadores; riscos = $f.riscos; veredito = $ver; veto = [string]$f.vetoAdvogado; consenso = $f.consenso; trava = [bool]$trava; recomendacaoQual = $f.recomendacaoQual; porqueQual = $f.porqueQual
     }
   }
   [void]$ativos.Add($obj)
@@ -158,13 +158,13 @@ foreach ($r in @($P.radarFiis)) {
   $ult = $(if ($null -ne $r.pvpUltimoConhecido) { [double]$r.pvpUltimoConhecido } else { $null })
   $trava = ($papel -and ($r.trava -eq $true -or ($null -ne $pvpR -and $pvpR -gt 1.0) -or ($null -eq $pvpR -and $null -ne $ult -and $ult -gt 1.0)))   # fail-closed: sem P/VP atual vale o ultimo conhecido
   $semPvp = ($papel -and $null -eq $pvpR)
-  $mot = @(); if ($r.vetoAdvogado) { $mot += ('veto do Advogado do Diabo: ' + $r.vetoAdvogado) }; if ($trava) { $mot += (U 'TRAVA: papel com P/VP acima de 1,00 não recebe aporte') + $(if ($null -eq $pvpR -and $null -ne $ult) { (U ' (último P/VP conhecido ') + $ult.ToString('N2', [Globalization.CultureInfo]'pt-BR') + ', ' + $r.pvpUltimoData + (U '; sem informe atual)') } else { '' }) } elseif ($semPvp) { $mot += (U 'P/VP não confirmado: sem aporte até o informe oficial liberar a trava (P/VP ≤ 1,00)') }
+  $mot = @(); if ($r.vetoAdvogado) { $mot += ('ponto de aten'+[char]0xE7+[char]0xE3+'o do Advogado do Diabo (calibra o peso, n'+[char]0xE3+'o bloqueia): ' + $r.vetoAdvogado) }; if ($trava) { $mot += (U 'TRAVA: papel com P/VP acima de 1,00 não recebe aporte') + $(if ($null -eq $pvpR -and $null -ne $ult) { (U ' (último P/VP conhecido ') + $ult.ToString('N2', [Globalization.CultureInfo]'pt-BR') + ', ' + $r.pvpUltimoData + (U '; sem informe atual)') } else { '' }) } elseif ($semPvp) { $mot += (U 'P/VP não confirmado: sem aporte até o informe oficial liberar a trava (P/VP ≤ 1,00)') }
   $obj = [ordered]@{
     id = $r.ticker; ticker = $r.ticker; nome = $r.nome; classe = 'fiis'; setor = $r.setor; tipoF = $r.tipo; moeda = 'BRL'
     qtd = 0; pm = $null; preco = $(if ($null -ne $r.preco) { [double]$r.preco } else { $null }); nota = $null; notaMax = 13; teto = $null; status = (U 'Saudável'); radar = $true
     val = [ordered]@{
       radar = $true; metodo = (U 'Radar anticíclico: dados oficiais não confirmados — sem DCF/nota até o informe mensal')
-      info = ('Indexador: ' + $r.indexador + ' · ' + $r.cri); indexador = $r.indexador; cri = $r.cri; pvp = $pvpR; pvpUltimoConhecido = $ult; trava = $trava; veto = [string]$r.vetoAdvogado; bloqueioCompra = ($papel -and ($trava -or $semPvp -or [bool]$r.vetoAdvogado))
+      info = ('Indexador: ' + $r.indexador + ' · ' + $r.cri); indexador = $r.indexador; cri = $r.cri; pvp = $pvpR; pvpUltimoConhecido = $ult; trava = $trava; veto = [string]$r.vetoAdvogado; bloqueioCompra = ($papel -and $trava); consenso = $r.consenso
       veredito = $(if ($trava) { 'TRAVADO P/VP > 1' } else { 'RADAR ANTICICLICO' }); motivos = $mot; tese = $r.porque; fontes = $r.fontes
     }
   }
@@ -175,7 +175,7 @@ foreach ($r in @($P.radarEtfs)) {
   $obj = [ordered]@{
     id = $r.ticker; ticker = $r.ticker; nome = $r.nome; classe = 'etfs'; setor = [string][char]0x2014; moeda = 'USD'
     qtd = 0; pm = $null; preco = $(if ($null -ne $r.preco) { [double]$r.preco } else { $null }); nota = $null; notaMax = 10; teto = $null; status = (U 'Saudável'); radar = $true; score = $r.score
-    val = [ordered]@{ radar = $true; info = $r.info; veredito = 'RADAR ANTICICLICO'; tese = $r.porque; rank = $r.rank; recomendacao = $r.recomendacao; pesoAnticiclico = $r.pesoAnticiclico; precoData = $r.precoData; veto = [string]$r.vetoAdvogado; limiteAporte = $r.limiteAporte }
+    val = [ordered]@{ radar = $true; info = $r.info; veredito = 'RADAR ANTICICLICO'; tese = $r.porque; rank = $r.rank; recomendacao = $r.recomendacao; pesoAnticiclico = $r.pesoAnticiclico; precoData = $r.precoData; veto = [string]$r.vetoAdvogado; consenso = $r.consenso }
   }
   [void]$ativos.Add($obj)
 }
@@ -187,7 +187,7 @@ foreach ($o in $P.outros) {
   [void]$ativos.Add([ordered]@{
     id = $id; ticker = $o.ticker; classe = $o.classe; setor = [string][char]0x2014; moeda = $moeda; qtd = $o.qtd
     pm = $(if ([double]$o.qtd -gt 0) { Rnd ($o.investido / $o.qtd) 4 } else { $null }); preco = $(if ([double]$o.qtd -gt 0) { Rnd ($o.saldo / $o.qtd) 4 } else { [double]$o.preco }); nota = $null; notaMax = 10; teto = $null; status = (U 'Saudável')
-    nota1 = $false; score = $o.score; val = [ordered]@{ info = $o.info; investido = $o.investido; saldo = $o.saldo; veredito = $o.veredito; rank = $o.rank; recomendacao = $o.recomendacao; tese = $o.porque; pesoAnticiclico = $o.pesoAnticiclico; pesoRF = $o.pesoRF; precoData = $o.precoData; veto = [string]$o.vetoAdvogado; limiteAporte = $o.limiteAporte }
+    nota1 = $false; score = $o.score; val = [ordered]@{ info = $o.info; investido = $o.investido; saldo = $o.saldo; veredito = $o.veredito; rank = $o.rank; recomendacao = $o.recomendacao; tese = $o.porque; pesoAnticiclico = $o.pesoAnticiclico; pesoRF = $o.pesoRF; precoData = $o.precoData; veto = [string]$o.vetoAdvogado; consenso = $o.consenso }
   })
 }
 
@@ -237,6 +237,7 @@ foreach ($a in $ativos) {
     grupo = $x.g; notaPeso = $(if ($null -ne $x.nota) { Rnd $x.nota 2 } else { $null })
     classeAtual = $(if ($null -ne $pCA) { Rnd $pCA 1 } else { $null }); classeAlvo = $(if ($null -ne $pCAl) { Rnd $pCAl 1 } else { $null })
     carteiraAtual = (Rnd ($vl[$a.id] / $tot * 100) 1); carteiraAlvo = $(if ($null -ne $pCAl) { Rnd ($pCAl * $metaCl[$a.classe] / 100) 1 } else { $null })
+    tetoExposicao = $(if ($v -and $v.consenso -and $null -ne $v.consenso.tetoExposicaoPct) { [double]$v.consenso.tetoExposicaoPct } else { 10.0 })
   }
 }
 $vT = 0.0; $vP = 0.0; foreach ($a in $ativos) { if ($a.classe -eq 'fiis') { if ($a.tipoF -eq 'Papel') { $vP += $vl[$a.id] } else { $vT += $vl[$a.id] } } }
@@ -253,6 +254,7 @@ $dados = [ordered]@{
   ativos = $ativos
   alertas = @(if ($old -and $old.alertas) { $old.alertas | Where-Object { $_.titulo } })
   eventos = @(if ($old -and $old.eventos) { $old.eventos | Where-Object { $_.ticker -and $_.data } })
+  comite = $P.comite
   boletim = $(if ($old -and $old.boletim) { $old.boletim } else { $null })
 }
 $json = $dados | ConvertTo-Json -Depth 12

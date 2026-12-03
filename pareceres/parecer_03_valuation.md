@@ -1,80 +1,426 @@
-# PARECER 03 — MESA AÇÕES: VALUATION & QUANT (rodada dia 25, simulação 03/12/2026) — PESQUISA NOVA
+# PARECER 03 — MESA AÇÕES: VALUATION & QUANT (Comitê Mensal, 03/12/2026)
 
-Escopo: 15 ações, ticker exato da custódia (KLBN4, SAPR4, ALUP4 etc.; nenhuma unit). Nada foi restaurado do arquivo; nenhum arquivo de dados foi editado. Não li o card 02.
+## Transparência de dados
+- **Pesquisa web NÃO realizada nesta rodada.** LPA, VPA, DPA, ROE 5a, preços e premissas vêm do `premissas.json` / `carteira_dados.json` (data-base 2026-12-03) e **estão NÃO CONFIRMADOS** em RI/CVM/B3. Nenhum número novo foi inventado; `preco`/`precoData` = null; `lpaNormalizado` = null (KLBN4, VALE3, PETR4 precisam de normalização: pendente).
+- DCF, Graham, Bazin e teto abaixo são os do motor (`valuation.ps1`); a margem dinâmica por moat foi proposta por esta mesa e o motor aplica o piso de 20% enquanto o CEO não aprovar.
+- Bancos/seguradoras (BBAS3, BBDC3, ITSA4, PSSA3, BBSE3): sem EV/EBIT e sem Dív.Líq./EBITDA. Elétricas/saneamento (CMIG4, EGIE3, SAPR4, ALUP4): leitura por regulação, concessão e capex (RAP/concessão por ativo NÃO CONFIRMADO).
 
-## Fontes e limites (leia primeiro)
-- **Cotações:** tabela "Informações atualizadas no fechamento do último pregão, de acordo com divulgação da B3" de dadosdemercado.com.br (cabeçalho "Atualizado em 03 Dez, 2026 01:01", antes da abertura de 03/12) → fechamento de **02/12/2026** (`precoData`). Os mesmos preços aparecem no Fundamentus (cotação idêntica nos 15 tickers). PETR4 R$ 41,81 confere com Reuters/Investing (02/12). Fonte secundária; **não é a B3 direta**. O fechamento de 03/12 ainda não existia na fonte.
-- **LPA, VPA, DPA:** nenhum RI/CVM abriu. Derivei do Fundamentus (TTM reportado): **LPA = preço ÷ P/L, VPA = preço ÷ P/VP, DPA = DY × preço**. Isso é lucro **reportado**, não necessariamente recorrente, e DY inclui extraordinários. Parte das linhas do Fundamentus chegou por resumo de modelo (não verbatim): só ITSA4, EGIE3 e ALUP4 foram lidas literalmente. Tudo marcado **NÃO CONFIRMADO em RI**. Confirmado em imprensa (3T26): Itaú ROE 23,6%; Bradesco lucro R$ 7,1 bi, ROE 16,1%, inadimplência 4,6%; BB lucro −66% a/a, inadimplência >90d 6,08%, dividendos restritos; Petrobras lucro R$ 39,7 bi (ajustado R$ 47,9 bi), proventos R$ 1,1873/ação; WEG lucro R$ 1,665 bi abaixo do consenso; Engie lucro controladores R$ 656,8 mi.
-- Dados que **mudaram** em relação ao que `premissas.json` carregava: EGIE3 LPA 1,85 → **2,78** (ROE 18,4% reportado; dado antigo estava defasado); ITSA4 LPA 1,65 → 1,69; PSSA3 4,40 → 5,71 (reportado; ver risco); CMIG4 reportado 1,93 (mantive o recorrente 1,30: o TTM inclui reversões de provisão, **NÃO CONFIRMADO**); BBAS3 2,21 TTM (inclui trimestres fortes; o ritmo do 3T26 é bem menor); SAPR4 0,97 → 0,34; KLBN4 0,076 reportado; VALE3 0,49 reportado.
-- Dados **suspeitos** que NÃO adotei: WEGE3 DPA (Fundamentus DY 4,12% é incompatível com o histórico; mantive 0,76, NÃO CONFIRMADO); VALE3 DPA (DY 9,8% inclui extraordinários; mantive 4,05); FLRY3 DPA 0,40 adotado do DY 1,70% (conservador, NÃO CONFIRMADO; antes 0,70).
+## Resumo por ação
+| Ticker | Preço | DCF | Margem exigida | Graham | Bazin | Teto motor | Recomendação | Teto exposição |
+|---|---|---|---|---|---|---|---|---|
+| KLBN4 | 3,20 | 0,76 | 25% | 2,23 | 2,25 | 0,57 | AGUARDAR | 4% |
+| CMIG4 | 11,23 | 8,41 | 20% | 17,68 | 17,00 | 6,73 | AGUARDAR | 4% |
+| BBAS3 | 16,32 | 10,89 | 20% | 39,50 | 9,50 | 8,71 | AGUARDAR | 2% |
+| WEGE3 | 48,63 | 18,11 | 10% | 12,62 | 12,67 | 12,67 | AGUARDAR | 6% |
+| ITSA4 | 13,63 | 16,26 | 15% | 18,23 | 18,33 | 13,82 | COMPRAR | 8% |
+| ABEV3 | 15,90 | 8,96 | 10% | 11,61 | 14,33 | 7,62 | AGUARDAR | 5% |
+| BBDC3 | 13,64 | 16,84 | 20% | 29,46 | 22,83 | 13,47 | AGUARDAR | 3% |
+| VALE3 | 57,25 | 40,16 | 25% | 77,11 | 50,63 | 30,12 | AGUARDAR | 3% |
+| EGIE3 | 25,79 | 24,81 | 15% | 30,71 | 16,83 | 16,83 | AGUARDAR | 6% |
+| FLRY3 | 23,55 | 10,86 | 20% | 17,96 | 6,67 | 6,67 | AGUARDAR | 3% |
+| PSSA3 | 43,90 | 58,95 | 15% | 57,60 | 50,00 | 50,00 | COMPRAR | 7% |
+| PETR4 | 41,81 | 54,97 | 25% | 83,86 | 45,63 | 41,23 | AGUARDAR | 3% |
+| BBSE3 | 36,65 | 43,37 | 15% | 27,21 | 77,50 | 36,86 | AGUARDAR | 5% |
+| SAPR4 | 6,87 | 0,81 | 20% | 7,91 | 1,83 | 0,65 | AGUARDAR | 3% |
+| ALUP4 | 11,09 | 6,81 | 20% | 15,15 | 5,50 | 5,45 | AGUARDAR | 3% |
 
-## Diagnóstico: por que o preço-teto ficou abaixo do preço de quase todas
-**(a) premissa conservadora legítima, não erro de ticker.** Conferi preço, LPA, VPA e DPA por ticker de custódia (ON/PN), e P/VP e ROE reportados batem com LPA/VPA usados. O motor impõe Ke 13–15%, g ≤ 4%, crescimento limitado pelo ROE (reinvestimento) e margem de 20%: com Ke ≥ 13% e g ≤ 4%, o múltiplo terminal máximo é ≈ 1/(0,13−0,04) ≈ 11x o fluxo, abaixo do que o mercado paga por WEGE3, ABEV3, FLRY3, ALUP4, CMIG4, VALE3. Só **4 de 15** têm preço dentro do teto pelo piso de 20%: **PETR4, PSSA3** (e ITSA4/BBSE3 só pela margem dinâmica de 10%/15%). Exceções onde o dado **era** o problema (corrigido): EGIE3 (LPA defasado; DCF sobe de R$ 14 para R$ 24,5). Casos em que o dado reportado é distorcido por evento pontual e o DCF não deve ser lido literalmente: **SAPR4, KLBN4, VALE3** (ver abaixo).
-
-## Valuation (motor reproduzido: DCF FCFE, 10 anos, convergência gIni→g)
-| Ticker | Preço 02/12 | LPA | VPA | DPA | ROE12m | DCF | Máx. dinâm. | Máx. piso 20% | Bazin | Graham | P/L | P/VP | Status |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| KLBN4 | 3,20 | 0,14 (norm.; reportado 0,076) | 1,58 | 0,18 | 8,9% | 0,28 | 0,21 (25%) | 0,23 | 2,25 | 2,23 | 22,9 | 2,03 | Quarentena |
-| CMIG4 | 11,23 | 1,30 (recorr.) | 10,69 | 1,02 | 12,2% | 7,81 | 6,25 (20%) | 6,25 | 17,00 | 17,68 | 8,6 | 1,05 | Saudável |
-| BBAS3 | 16,32 | 2,21 (TTM) | 31,38 | 0,57 | 7,0% | 10,30 | 7,73 (25%) | 8,24 | 9,50 | 39,50 | 7,4 | 0,52 | Quarentena |
-| WEGE3 | 48,63 | 1,49 | 4,75 | 0,76 | 31,4% | 17,28 | 15,55 (10%) | 13,82 | 12,67 | 12,62 | 32,6 | 10,24 | Saudável |
-| ITSA4 | 13,63 | 1,69 | 8,74 | 1,10 | 19,3% | 15,60 | 14,04 (10%) | 12,48 | 18,33 | 18,23 | 8,1 | 1,56 | Saudável |
-| ABEV3 | 15,90 | 1,02 | 5,87 | 0,86* | 17,4% | 9,24 | 7,85 (15%) | 7,39 | 14,33* | 11,61 | 15,6 | 2,71 | Saudável |
-| BBDC3 | 13,64 | 2,29 | 16,84 | 1,37 | 13,6% | 16,90 | 13,52 (20%) | 13,52 | 22,83 | 29,46 | 6,0 | 0,81 | Saudável |
-| VALE3 | 57,25 | 6,00 (norm.; reportado 0,49) | 44,04 | 4,05 | 13,6% | 40,29 | 30,22 (25%) | 32,23 | 50,63 | 77,11 | 9,5 | 1,30 | Saudável (ressalva) |
-| EGIE3 | 25,79 | 2,78 | 15,08 | 1,01 | 18,4% | 24,46 | 20,79 (15%) | 19,57 | 16,83 | 30,71 | 9,3 | 1,71 | Saudável |
-| FLRY3 | 23,55 | 1,43 | 10,02 | 0,40 | 14,3% | 11,36 | 9,09 (20%) | 9,09 | 6,67 | 17,96 | 16,5 | 2,35 | Saudável |
-| PSSA3 | 43,90 | 5,71 (reportado) | 25,82 | 3,00 | 22,1% | 58,20 | 49,47 (15%) | 46,56 | 50,00 | 57,60 | 7,7 | 1,70 | Saudável |
-| PETR4 | 41,81 | 8,00 (norm.; reportado 10,89) | 39,07 | 3,65 | 20,5% | 55,48 | 41,61 (25%) | 44,39 | 45,63 | 83,86 | 5,2 | 1,07 | Saudável |
-| BBSE3 | 36,65 | 4,74 | 6,94 | 4,65 | 68,3% | 43,71 | 37,16 (15%) | 34,97 | 77,50 | 27,21 | 7,7 | 5,28 | Saudável |
-| SAPR4 | 6,87 | 0,34 (reportado) | 8,18 | 0,11 | 4,2% | 0,27 | 0,22 (20%) | 0,22 | 1,83 | 7,91 | 20,2 | 0,84 | Quarentena |
-| ALUP4 | 11,09 | 1,04 | 9,81 | 0,33 | 10,6% | 7,92 | 6,33 (20%) | 6,33 | 5,50 | 15,15 | 10,7 | 1,13 | Saudável |
-
-\* ABEV3: DPA do Fundamentus pode incluir JCP/extras; recorrente não separado.
-Margem exigida dinâmica (10% moat forte / 15% bom / 20–25% cíclica ou sem moat) é minha leitura de moat; o motor ainda aplica o piso de 20%.
-
-## Postura de gestor (por ação)
-- **PETR4 — CHEGOU A HORA DE COMPRAR PETR4 PORQUE** o preço R$ 41,81 está abaixo do piso de 20% da política (R$ 44,39) e do Bazin (R$ 45,63), com P/L 5,2 e DCF R$ 55,48 sobre LPA normalizado R$ 8,00 (não os 10,89 reportados). Está ~0,5% acima do máximo pela margem dinâmica de 25% (R$ 41,61), então: aporte moderado, escalonado. Risco: interferência política, proventos do 3T26 abaixo do esperado (38% do lucro), Brent. Gatilho de revisão: payout < 30% ou intervenção em preço de combustível.
-- **PSSA3 — CHEGOU A HORA DE COMPRAR PSSA3 PORQUE** R$ 43,90 ≤ máx. R$ 46,56 (piso 20%) e Bazin R$ 50,00; ROE 22%, P/L 7,7. **Ressalva forte:** o LPA 5,71 é reportado/NÃO CONFIRMADO; com LPA recorrente R$ 4,40 (valor conservador de rodada anterior) o máximo cai para ~R$ 35 e a recomendação vira AGUARDAR. Sensibilidade: o COMPRAR só vale se o recorrente ≥ R$ 5,0.
-- **ITSA4 — AGUARDAR ITSA4 PORQUE** R$ 13,63 está dentro da margem dinâmica de 10% (R$ 14,04) mas **acima do piso de 20%** (R$ 12,48). Qualidade máxima (Itaú ROE 23,6%). Gatilho: ≤ R$ 12,48 (política) — é a primeira candidata se a CEO aprovar a margem dinâmica.
-- **BBSE3 — AGUARDAR BBSE3 PORQUE** R$ 36,65 < dinâmico R$ 37,16, mas > piso R$ 34,97; payout ~98% e contrato de distribuição depende do BB em crise. Gatilho ≤ R$ 34,97.
-- **BBDC3 — AGUARDAR BBDC3 PORQUE** R$ 13,64 está ~1% acima do máximo (R$ 13,52); provisões +24%, inadimplência 4,6%. Gatilho ≤ R$ 13,52 (a 1% de distância).
-- **EGIE3 — AGUARDAR EGIE3 PORQUE** com o LPA corrigido o DCF subiu (R$ 24,46), mas o máximo é R$ 19,57 (piso) e o lucro do 3T26 caiu 3,5% a/a; alavancagem sobe com transmissão. Gatilho ≤ R$ 19,57. O LPA 2,78 é reportado, NÃO CONFIRMADO como recorrente.
-- **CMIG4 — AGUARDAR CMIG4 PORQUE** R$ 11,23 vs. máx. R$ 6,25; P/L 8,6 é atraente, mas o recorrente é 1,30 e há risco político. Gatilho ≤ R$ 6,25.
-- **BBAS3 — AGUARDAR BBAS3 PORQUE** lucro do 3T26 −66%, ROE 7%, inadimplência 6,08%, dividendos restritos; P/VP 0,52 é armadilha de valor até o ROE recuperar. Quarentena. Gatilho: ROE > 12% por 2 trimestres e payout retomado. O LPA 2,21 é TTM e provavelmente **superestima** o ritmo atual.
-- **WEGE3 — AGUARDAR WEGE3 PORQUE** P/L 32,6 e 3T26 abaixo do consenso; máx. R$ 15,55 exigiria queda de ~68%. Não forçar premissas de crescimento.
-- **ABEV3 — AGUARDAR ABEV3 PORQUE** P/L 15,6, P/VP 2,7, volume estagnado; máx. R$ 7,85.
-- **VALE3 — AGUARDAR VALE3 PORQUE** cíclica com lucro reportado distorcido (ROE 12m 1,1% reportado); LPA normalizado R$ 6,00 é meu julgamento, NÃO CONFIRMADO; máx. ~R$ 30–32 vs. R$ 57,25.
-- **FLRY3 — AGUARDAR FLRY3 PORQUE** DPA caiu (DY 1,7%), P/VP 2,35; máx. R$ 9,09 vs. R$ 23,55.
-- **KLBN4 — AGUARDAR KLBN4 PORQUE** ROE 12m 4,8–8,9%, ND/PL 2,6x (net debt/equity), payout acima do lucro; Quarentena. Gatilho: desalavancagem e LPA ≥ 0,25.
-- **SAPR4 — AGUARDAR SAPR4 PORQUE** LPA reportado despencou (0,97 → 0,34, NÃO CONFIRMADO; possível evento pontual); com ROE 4,2% o DCF perde sentido. Bazin R$ 1,83 inútil (DPA 0,11). Quarentena até RI explicar.
-- **ALUP4 — AGUARDAR ALUP4 PORQUE** R$ 11,09 vs. máx. R$ 6,33; dívida/PL 1,0x; DPA 0,33 (Bazin R$ 5,50).
-
-## Regras setoriais
-- **Bancos e seguradoras (BBAS3, BBDC3, ITSA4, PSSA3, BBSE3):** sem EV/EBIT nem DL/EBITDA. ROE reportado: BBAS3 7,0%, BBDC3 13,6%, ITSA4 19,3%, PSSA3 22,1%, BBSE3 68,3%. Basileia, PDD e payout **NÃO CONFIRMADOS em RI** (imprensa: inadimplência BB >90d 6,08%, Bradesco 4,6%).
-- **Elétricas/saneamento/transmissão (CMIG4, EGIE3, SAPR4, ALUP4):** dívida líquida/PL (Fundamentus): CMIG4 0,64; EGIE3 1,19; ALUP4 1,01; SAPR4 0,20. DL/EBITDA, RAP, prazo de concessão e capex de manutenção **NÃO CONFIRMADOS**.
-
-## Fórmula Mágica (estimativa por EV/EBIT e ROIC do Fundamentus; bancos por ROE × P/VP)
-PETR4 1, VALE3 2, BBSE3 3, PSSA3 4, ITSA4 5, CMIG4 6, BBDC3 7, EGIE3 8, ALUP4 9, ABEV3 10, SAPR4 11, FLRY3 12, WEGE3 13, BBAS3 14, KLBN4 15. (EV/EBIT parcial/não verbatim: NÃO CONFIRMADO.)
+## Postura de gestor
+- **KLBN4** — AGUARDAR KLBN4 PORQUE Cíclica; DCF do motor (R$ 0,76) e Bazin (R$ 2,25) abaixo do preço R$ 3,20 e P/VP 2,03 sobre VPA estimado: sem margem. Alavancagem pós-Puma II é ciclo de colheita, não Quarentena. Gatilho: preço até o teto do motor (R$ 0,57). Risco temporario: Klabin tem florestas próprias e caixa em dólar; está mais endividada porque investiu pesado e vai colher na frente. Reduzimos o peso por prudência (4%) em vez de zerar; sobe com desalavancagem < 3x.
+- **CMIG4** — AGUARDAR CMIG4 PORQUE DCF R$ 8,41 < preço R$ 11,23; Graham R$ 17,68 e Bazin R$ 17,00 sugerem desconto, mas DY inclui extraordinários e há risco político do controlador. Gatilho: preço até o teto do motor (R$ 6,73). Risco temporario: Elétrica de concessão perene com payout alto; peso reduzido a 4% pelo risco político e vencimento de usinas, sem bloqueio.
+- **BBAS3** — AGUARDAR BBAS3 PORQUE P/VP 0,52 e Graham R$ 39,50 chamam atenção, mas ROE 12m ~7% (LPA/VPA) e inadimplência agro; DCF R$ 10,89 < preço. Sem EV/EBIT nem Dív./EBITDA (banco). Gatilho: preço até o teto do motor (R$ 8,71). Risco alto: Banco barato por motivo real (agro, uso político): peso mínimo de 2%, ainda comprável; sobe se ROE voltar a 15%.
+- **WEGE3** — AGUARDAR WEGE3 PORQUE Qualidade excepcional (ROIC alto, moat Forte), mas P/L ~33x e P/VP ~10x; DCF conservador R$ 18,11 muito abaixo do preço R$ 48,63. Preço é filtro contra ágio absurdo. Gatilho: preço até o teto do motor (R$ 12,67). Risco baixo: Negócio de altíssima qualidade; pagamos caro, então limitamos a 6% e compramos em correções.
+- **ITSA4** — CHEGOU A HORA DE COMPRAR ITSA4: DCF R$ 16,26 > preço R$ 13,63 (margem 16%), Graham R$ 18,23, Bazin R$ 18,33, teto do motor R$ 13,82 acima do preço. Holding do Itaú, banco sem EV/EBIT. Gatilho: preço até o teto do motor (R$ 13,82). Risco baixo: Exposição a banco de alta qualidade com desconto de holding; risco baixo, teto de 8% por concentração em um único banco.
+- **ABEV3** — AGUARDAR ABEV3 PORQUE Moat Forte, mas DCF R$ 8,96 e teto R$ 7,62 bem abaixo de R$ 15,90; volume estagnado. Qualidade sem margem de segurança. Gatilho: preço até o teto do motor (R$ 7,62). Risco baixo: Defensiva sólida e cara; 5% até o preço cair ou o ganho de margem se confirmar.
+- **BBDC3** — AGUARDAR BBDC3 PORQUE P/VP 0,81 e DCF R$ 16,84 > preço R$ 13,64, porém ROE 12m ~13,6% e turnaround incompleto; teto do motor R$ 13,47 praticamente no preço. Gatilho: preço até o teto do motor (R$ 13,47). Risco temporario: Reestruturação em curso e moat fraco: peso de 3% por prudência; sobe com ROE consistente > 15%.
+- **VALE3** — AGUARDAR VALE3 PORQUE Cíclica: DCF R$ 40,16 e teto R$ 30,12 abaixo de R$ 57,25. LPA/VPA devem ser normalizados (NÃO CONFIRMADO); passivos Mariana/Brumadinho. Gatilho: preço até o teto do motor (R$ 30,12). Risco temporario: Minério é ciclo de commodity e há risco de governança; 3% e compra só em fundo de ciclo.
+- **EGIE3** — AGUARDAR EGIE3 PORQUE Perene regulada/contratada, mas DCF R$ 24,81 ≈ preço R$ 25,79 (margem negativa de 4%) e Bazin R$ 16,83. Alavancagem crescente com projetos de transmissão. Gatilho: preço até o teto do motor (R$ 16,83). Risco baixo: Concessões perenes e boa governança; 6%, entra com desconto de ~10-15% no DCF.
+- **FLRY3** — AGUARDAR FLRY3 PORQUE DCF R$ 10,86 e Bazin R$ 6,67 muito abaixo de R$ 23,55; ROE ~10%, pressão das operadoras. Gatilho: preço até o teto do motor (R$ 6,67). Risco temporario: Bom negócio com retorno modesto; 3% até desalavancar e elevar o ROE.
+- **PSSA3** — CHEGOU A HORA DE COMPRAR PSSA3: DCF R$ 58,95 (margem 25%), Graham R$ 57,60, Bazin R$ 50,00 acima do preço R$ 43,90, P/L 7,7. Payout alto de seguradora asset-light não é dividend trap. Gatilho: preço até o teto do motor (R$ 50,00). Risco baixo: Seguradora com marca forte e resultado financeiro favorecido por juros; teto 7% por risco de sinistralidade e corte de juros.
+- **PETR4** — AGUARDAR PETR4 PORQUE Cíclica e política: DCF R$ 54,97 > preço R$ 41,81 (margem 24%) e teto R$ 41,23 ≈ preço. Dividendos dependem de Brent e política de capex; LPA a normalizar. Gatilho: preço até o teto do motor (R$ 41,23). Risco alto: Muito caixa hoje, governança incerta; peso 3% comprável perto do teto, sem bloqueio.
+- **BBSE3** — AGUARDAR BBSE3 PORQUE DCF R$ 43,37 > R$ 36,65, teto R$ 36,86 colado ao preço; P/VP 5,3 normal para asset-light; Bazin R$ 77,50 infla por DPA com extraordinários (NÃO CONFIRMADO). Payout ~98% por modelo de negócio, não é trap. Gatilho: preço até o teto do motor (R$ 36,86). Risco temporario: Seguradora asset-light excelente; dependência do contrato de distribuição com o BB e controle estatal: 5%.
+- **SAPR4** — AGUARDAR SAPR4 PORQUE DCF R$ 0,81 e Bazin R$ 1,83 abaixo de R$ 6,87; LPA 0,34 baixo e capex de universalização. Graham R$ 7,91 sugere valor patrimonial. NÃO CONFIRMADO se LPA é recorrente. Gatilho: preço até o teto do motor (R$ 0,65). Risco temporario: Concessão perene; capex pesado reduz caixa agora e rende na frente. Não é Quarentena: 3%.
+- **ALUP4** — AGUARDAR ALUP4 PORQUE DCF R$ 6,81 e teto R$ 5,45 abaixo de R$ 11,09; dívida alta indexada, fim do ciclo de construção. PN ALUP4 (nunca unit ALUP11). Gatilho: preço até o teto do motor (R$ 5,45). Risco temporario: Transmissão com receita RAP previsível, mas alavancada: 3% até desalavancar.
 
 ```json
-{ "acoes": {
- "KLBN4": {"preco":3.20,"precoData":"2026-12-02","status":"Quarentena","lpa":0.14,"lpaNormalizado":0.14,"vpa":1.58,"dpa":0.18,"roe5a":0.289,"ke":0.15,"gIni":0.04,"g":0.03,"perfil":"ciclica","margemExigida":0.25,"magicaRank":15,"magicaScore":1,"cerrado15":null,"recomendacao":"AGUARDAR","porque":"LPA reportado 0,076; ROE baixo, divida liquida/PL 2,6x, payout acima do lucro; preco muito acima do maximo","fontes":"dadosdemercado (fechamento 02/12); Fundamentus (derivado); NAO CONFIRMADO em RI"},
- "CMIG4": {"preco":11.23,"precoData":"2026-12-02","status":"Saudavel","lpa":1.30,"lpaNormalizado":null,"vpa":10.69,"dpa":1.02,"roe5a":0.209,"ke":0.15,"gIni":0.03,"g":0.03,"perfil":"perene","margemExigida":0.20,"magicaRank":6,"magicaScore":6,"cerrado15":null,"recomendacao":"AGUARDAR","porque":"DCF 7,81 -> maximo 6,25; LPA reportado 1,93 inclui reversoes; risco politico","fontes":"dadosdemercado; Fundamentus (VPA/DPA derivados); LPA recorrente NAO CONFIRMADO"},
- "BBAS3": {"preco":16.32,"precoData":"2026-12-02","status":"Quarentena","lpa":2.21,"lpaNormalizado":null,"vpa":31.38,"dpa":0.57,"roe5a":0.169,"ke":0.15,"gIni":0.03,"g":0.03,"perfil":"perene","margemExigida":0.25,"magicaRank":14,"magicaScore":1,"cerrado15":null,"recomendacao":"AGUARDAR","porque":"Lucro 3T26 -66%, ROE 7%, inadimplencia 6,08%, dividendos restritos; LPA TTM provavelmente superestima o ritmo atual","fontes":"dadosdemercado; Fundamentus (derivado); imprensa 3T26 (acionista.com.br, borainvestir) com numeros divergentes; NAO CONFIRMADO em RI"},
- "WEGE3": {"preco":48.63,"precoData":"2026-12-02","status":"Saudavel","lpa":1.49,"lpaNormalizado":null,"vpa":4.75,"dpa":0.76,"roe5a":0.302,"ke":0.13,"gIni":0.09,"g":0.04,"perfil":"perene","margemExigida":0.10,"magicaRank":13,"magicaScore":2,"cerrado15":null,"recomendacao":"AGUARDAR","porque":"P/L 32,6; 3T26 abaixo do consenso; maximo 15,55","fontes":"dadosdemercado; Fundamus LPA/VPA derivados; DPA NAO CONFIRMADO (DY do Fundamentus incompativel, mantido 0,76)"},
- "ITSA4": {"preco":13.63,"precoData":"2026-12-02","status":"Saudavel","lpa":1.69,"lpaNormalizado":null,"vpa":8.74,"dpa":1.10,"roe5a":0.174,"ke":0.13,"gIni":0.06,"g":0.04,"perfil":"perene","margemExigida":0.10,"magicaRank":5,"magicaScore":7,"cerrado15":null,"recomendacao":"AGUARDAR","porque":"Dentro da margem dinamica 10% (14,04) mas acima do piso 20% (12,48); Itau ROE 23,6% no 3T26","fontes":"dadosdemercado; Fundamentus (linha literal); Forbes/Seu Dinheiro 3T26 (Itau); NAO CONFIRMADO em RI"},
- "ABEV3": {"preco":15.90,"precoData":"2026-12-02","status":"Saudavel","lpa":1.02,"lpaNormalizado":null,"vpa":5.87,"dpa":0.86,"roe5a":0.170,"ke":0.13,"gIni":0.04,"g":0.035,"perfil":"perene","margemExigida":0.15,"magicaRank":10,"magicaScore":4,"cerrado15":null,"recomendacao":"AGUARDAR","porque":"P/L 15,6 P/VP 2,7; DPA pode incluir extras; maximo 7,85","fontes":"dadosdemercado; Fundamentus derivado; NAO CONFIRMADO em RI"},
- "BBDC3": {"preco":13.64,"precoData":"2026-12-02","status":"Saudavel","lpa":2.29,"lpaNormalizado":null,"vpa":16.84,"dpa":1.37,"roe5a":0.128,"ke":0.14,"gIni":0.06,"g":0.035,"perfil":"perene","margemExigida":0.20,"magicaRank":7,"magicaScore":5,"cerrado15":null,"recomendacao":"AGUARDAR","porque":"Preco ~1% acima do maximo 13,52; provisoes +24%, inadimplencia 4,6%, ROE 16,1% no 3T26","fontes":"dadosdemercado; Fundamentus derivado; imprensa 3T26; NAO CONFIRMADO em RI"},
- "VALE3": {"preco":57.25,"precoData":"2026-12-02","status":"Saudavel","lpa":6.00,"lpaNormalizado":6.00,"vpa":44.04,"dpa":4.05,"roe5a":0.304,"ke":0.15,"gIni":0.02,"g":0.03,"perfil":"ciclica","margemExigida":0.25,"magicaRank":2,"magicaScore":8,"cerrado15":null,"recomendacao":"AGUARDAR","porque":"Lucro reportado distorcido (0,49); LPA normalizado 6,00 e julgamento NAO CONFIRMADO; preco 57,25 vs maximo ~30-32","fontes":"dadosdemercado; Fundamentus derivado (LPA reportado 0,49; DY 9,8% inclui extras); NAO CONFIRMADO em RI"},
- "EGIE3": {"preco":25.79,"precoData":"2026-12-02","status":"Saudavel","lpa":2.78,"lpaNormalizado":null,"vpa":15.08,"dpa":1.01,"roe5a":0.284,"ke":0.13,"gIni":0.04,"g":0.035,"perfil":"perene","margemExigida":0.15,"magicaRank":8,"magicaScore":4,"cerrado15":null,"recomendacao":"AGUARDAR","porque":"LPA corrigido (2,78 reportado); maximo 19,57 abaixo do preco; lucro 3T26 -3,5% a/a","fontes":"dadosdemercado; Fundamentus (linha literal); imprensa 3T26; recorrente NAO CONFIRMADO em RI"},
- "FLRY3": {"preco":23.55,"precoData":"2026-12-02","status":"Saudavel","lpa":1.43,"lpaNormalizado":null,"vpa":10.02,"dpa":0.40,"roe5a":0.123,"ke":0.14,"gIni":0.07,"g":0.04,"perfil":"perene","margemExigida":0.20,"magicaRank":12,"magicaScore":3,"cerrado15":null,"recomendacao":"AGUARDAR","porque":"DPA caiu (DY 1,7%), P/VP 2,35; maximo 9,09","fontes":"dadosdemercado; Fundamentus derivado (nao verbatim); NAO CONFIRMADO em RI"},
- "PSSA3": {"preco":43.90,"precoData":"2026-12-02","status":"Saudavel","lpa":5.71,"lpaNormalizado":null,"vpa":25.82,"dpa":3.00,"roe5a":0.173,"ke":0.13,"gIni":0.07,"g":0.04,"perfil":"perene","margemExigida":0.15,"magicaRank":4,"magicaScore":6,"cerrado15":null,"recomendacao":"COMPRAR","porque":"Preco 43,90 <= maximo 46,56 (piso 20%); ROE 22%, P/L 7,7. Ressalva: LPA 5,71 e reportado; com recorrente 4,40 o maximo cai a ~35 e vira AGUARDAR","fontes":"dadosdemercado; Fundamentus derivado (nao verbatim); NAO CONFIRMADO em RI"},
- "PETR4": {"preco":41.81,"precoData":"2026-12-02","status":"Saudavel","lpa":8.00,"lpaNormalizado":8.00,"vpa":39.07,"dpa":3.65,"roe5a":0.297,"ke":0.15,"gIni":0.00,"g":0.025,"perfil":"ciclica","margemExigida":0.25,"magicaRank":1,"magicaScore":9,"cerrado15":null,"recomendacao":"COMPRAR","porque":"Preco 41,81 abaixo do piso 20% (44,39) e do Bazin (45,63); ~0,5% acima da margem dinamica 25% (41,61); aporte moderado; risco politico e proventos 3T26 abaixo do esperado","fontes":"dadosdemercado; Reuters/Investing (preco 02/12); imprensa 3T26 (seudinheiro, folhape): lucro 39,7 bi, ajustado 47,9 bi, proventos R$1,1873/acao; LPA normalizado 8,00 e julgamento; NAO CONFIRMADO em RI"},
- "BBSE3": {"preco":36.65,"precoData":"2026-12-02","status":"Saudavel","lpa":4.74,"lpaNormalizado":null,"vpa":6.94,"dpa":4.65,"roe5a":0.782,"ke":0.14,"gIni":0.03,"g":0.035,"perfil":"perene","margemExigida":0.15,"magicaRank":3,"magicaScore":7,"cerrado15":null,"recomendacao":"AGUARDAR","porque":"Preco abaixo do maximo dinamico 37,16 mas acima do piso 34,97; contrato de distribuicao depende do BB em crise","fontes":"dadosdemercado; Fundamentus derivado (nao verbatim); NAO CONFIRMADO em RI"},
- "SAPR4": {"preco":6.87,"precoData":"2026-12-02","status":"Quarentena","lpa":0.34,"lpaNormalizado":null,"vpa":8.18,"dpa":0.11,"roe5a":0.149,"ke":0.15,"gIni":0.03,"g":0.03,"perfil":"perene","margemExigida":0.20,"magicaRank":11,"magicaScore":4,"cerrado15":null,"recomendacao":"AGUARDAR","porque":"LPA reportado caiu a 0,34 (possivel evento pontual, NAO CONFIRMADO); ROE 4,2% torna o DCF sem sentido; DPA 0,11","fontes":"dadosdemercado; Fundamentus derivado (nao verbatim); NAO CONFIRMADO em RI"},
- "ALUP4": {"preco":11.09,"precoData":"2026-12-02","status":"Saudavel","lpa":1.04,"lpaNormalizado":null,"vpa":9.81,"dpa":0.33,"roe5a":0.155,"ke":0.14,"gIni":0.04,"g":0.035,"perfil":"perene","margemExigida":0.20,"magicaRank":9,"magicaScore":3,"cerrado15":null,"recomendacao":"AGUARDAR","porque":"Preco 11,09 vs maximo 6,33; divida/PL 1,0x; DPA 0,33","fontes":"dadosdemercado; Fundamentus (linha literal); NAO CONFIRMADO em RI"}
-}}
+{
+ "acoes": {
+  "KLBN4": {
+   "lpa": 0.14,
+   "lpaNormalizado": null,
+   "vpa": 1.58,
+   "dpa": 0.18,
+   "roe5a": 0.289,
+   "ke": 0.15,
+   "gIni": 0.04,
+   "g": 0.03,
+   "perfil": "ciclica",
+   "margemExigida": 0.25,
+   "magicaRank": 15,
+   "magicaScore": 1,
+   "cerrado15": null,
+   "recomendacao": "AGUARDAR",
+   "porque": "Cíclica; DCF do motor (R$ 0,76) e Bazin (R$ 2,25) abaixo do preço R$ 3,20 e P/VP 2,03 sobre VPA estimado: sem margem. Alavancagem pós-Puma II é ciclo de colheita, não Quarentena.",
+   "preco": null,
+   "precoData": null,
+   "fontes": "premissas.json e carteira_dados.json (motor, data-base 2026-12-03); NÃO CONFIRMADO em RI/CVM/B3 nesta rodada",
+   "consenso": {
+    "tetoExposicaoPct": 4,
+    "risco": "temporario",
+    "racional": "Klabin tem florestas próprias e caixa em dólar; está mais endividada porque investiu pesado e vai colher na frente. Reduzimos o peso por prudência (4%) em vez de zerar; sobe com desalavancagem < 3x."
+   }
+  },
+  "CMIG4": {
+   "lpa": 1.3,
+   "lpaNormalizado": null,
+   "vpa": 10.69,
+   "dpa": 1.02,
+   "roe5a": 0.209,
+   "ke": 0.15,
+   "gIni": 0.03,
+   "g": 0.03,
+   "perfil": "perene",
+   "margemExigida": 0.2,
+   "magicaRank": 6,
+   "magicaScore": 6,
+   "cerrado15": null,
+   "recomendacao": "AGUARDAR",
+   "porque": "DCF R$ 8,41 < preço R$ 11,23; Graham R$ 17,68 e Bazin R$ 17,00 sugerem desconto, mas DY inclui extraordinários e há risco político do controlador.",
+   "preco": null,
+   "precoData": null,
+   "fontes": "premissas.json e carteira_dados.json (motor, data-base 2026-12-03); NÃO CONFIRMADO em RI/CVM/B3 nesta rodada",
+   "consenso": {
+    "tetoExposicaoPct": 4,
+    "risco": "temporario",
+    "racional": "Elétrica de concessão perene com payout alto; peso reduzido a 4% pelo risco político e vencimento de usinas, sem bloqueio."
+   }
+  },
+  "BBAS3": {
+   "lpa": 2.21,
+   "lpaNormalizado": null,
+   "vpa": 31.38,
+   "dpa": 0.57,
+   "roe5a": 0.169,
+   "ke": 0.15,
+   "gIni": 0.03,
+   "g": 0.03,
+   "perfil": "perene",
+   "margemExigida": 0.2,
+   "magicaRank": 14,
+   "magicaScore": 1,
+   "cerrado15": null,
+   "recomendacao": "AGUARDAR",
+   "porque": "P/VP 0,52 e Graham R$ 39,50 chamam atenção, mas ROE 12m ~7% (LPA/VPA) e inadimplência agro; DCF R$ 10,89 < preço. Sem EV/EBIT nem Dív./EBITDA (banco).",
+   "preco": null,
+   "precoData": null,
+   "fontes": "premissas.json e carteira_dados.json (motor, data-base 2026-12-03); NÃO CONFIRMADO em RI/CVM/B3 nesta rodada",
+   "consenso": {
+    "tetoExposicaoPct": 2,
+    "risco": "alto",
+    "racional": "Banco barato por motivo real (agro, uso político): peso mínimo de 2%, ainda comprável; sobe se ROE voltar a 15%."
+   }
+  },
+  "WEGE3": {
+   "lpa": 1.49,
+   "lpaNormalizado": null,
+   "vpa": 4.75,
+   "dpa": 0.76,
+   "roe5a": 0.302,
+   "ke": 0.13,
+   "gIni": 0.09,
+   "g": 0.04,
+   "perfil": "perene",
+   "margemExigida": 0.1,
+   "magicaRank": 13,
+   "magicaScore": 2,
+   "cerrado15": null,
+   "recomendacao": "AGUARDAR",
+   "porque": "Qualidade excepcional (ROIC alto, moat Forte), mas P/L ~33x e P/VP ~10x; DCF conservador R$ 18,11 muito abaixo do preço R$ 48,63. Preço é filtro contra ágio absurdo.",
+   "preco": null,
+   "precoData": null,
+   "fontes": "premissas.json e carteira_dados.json (motor, data-base 2026-12-03); NÃO CONFIRMADO em RI/CVM/B3 nesta rodada",
+   "consenso": {
+    "tetoExposicaoPct": 6,
+    "risco": "baixo",
+    "racional": "Negócio de altíssima qualidade; pagamos caro, então limitamos a 6% e compramos em correções."
+   }
+  },
+  "ITSA4": {
+   "lpa": 1.69,
+   "lpaNormalizado": null,
+   "vpa": 8.74,
+   "dpa": 1.1,
+   "roe5a": 0.174,
+   "ke": 0.13,
+   "gIni": 0.06,
+   "g": 0.04,
+   "perfil": "perene",
+   "margemExigida": 0.15,
+   "magicaRank": 5,
+   "magicaScore": 7,
+   "cerrado15": null,
+   "recomendacao": "COMPRAR",
+   "porque": "CHEGOU A HORA DE COMPRAR ITSA4: DCF R$ 16,26 > preço R$ 13,63 (margem 16%), Graham R$ 18,23, Bazin R$ 18,33, teto do motor R$ 13,82 acima do preço. Holding do Itaú, banco sem EV/EBIT.",
+   "preco": null,
+   "precoData": null,
+   "fontes": "premissas.json e carteira_dados.json (motor, data-base 2026-12-03); NÃO CONFIRMADO em RI/CVM/B3 nesta rodada",
+   "consenso": {
+    "tetoExposicaoPct": 8,
+    "risco": "baixo",
+    "racional": "Exposição a banco de alta qualidade com desconto de holding; risco baixo, teto de 8% por concentração em um único banco."
+   }
+  },
+  "ABEV3": {
+   "lpa": 1.02,
+   "lpaNormalizado": null,
+   "vpa": 5.87,
+   "dpa": 0.86,
+   "roe5a": 0.17,
+   "ke": 0.13,
+   "gIni": 0.04,
+   "g": 0.035,
+   "perfil": "perene",
+   "margemExigida": 0.1,
+   "magicaRank": 10,
+   "magicaScore": 4,
+   "cerrado15": null,
+   "recomendacao": "AGUARDAR",
+   "porque": "Moat Forte, mas DCF R$ 8,96 e teto R$ 7,62 bem abaixo de R$ 15,90; volume estagnado. Qualidade sem margem de segurança.",
+   "preco": null,
+   "precoData": null,
+   "fontes": "premissas.json e carteira_dados.json (motor, data-base 2026-12-03); NÃO CONFIRMADO em RI/CVM/B3 nesta rodada",
+   "consenso": {
+    "tetoExposicaoPct": 5,
+    "risco": "baixo",
+    "racional": "Defensiva sólida e cara; 5% até o preço cair ou o ganho de margem se confirmar."
+   }
+  },
+  "BBDC3": {
+   "lpa": 2.29,
+   "lpaNormalizado": null,
+   "vpa": 16.84,
+   "dpa": 1.37,
+   "roe5a": 0.128,
+   "ke": 0.14,
+   "gIni": 0.06,
+   "g": 0.035,
+   "perfil": "perene",
+   "margemExigida": 0.2,
+   "magicaRank": 7,
+   "magicaScore": 5,
+   "cerrado15": null,
+   "recomendacao": "AGUARDAR",
+   "porque": "P/VP 0,81 e DCF R$ 16,84 > preço R$ 13,64, porém ROE 12m ~13,6% e turnaround incompleto; teto do motor R$ 13,47 praticamente no preço.",
+   "preco": null,
+   "precoData": null,
+   "fontes": "premissas.json e carteira_dados.json (motor, data-base 2026-12-03); NÃO CONFIRMADO em RI/CVM/B3 nesta rodada",
+   "consenso": {
+    "tetoExposicaoPct": 3,
+    "risco": "temporario",
+    "racional": "Reestruturação em curso e moat fraco: peso de 3% por prudência; sobe com ROE consistente > 15%."
+   }
+  },
+  "VALE3": {
+   "lpa": 6,
+   "lpaNormalizado": null,
+   "vpa": 44.04,
+   "dpa": 4.05,
+   "roe5a": 0.304,
+   "ke": 0.15,
+   "gIni": 0.02,
+   "g": 0.03,
+   "perfil": "ciclica",
+   "margemExigida": 0.25,
+   "magicaRank": 2,
+   "magicaScore": 8,
+   "cerrado15": null,
+   "recomendacao": "AGUARDAR",
+   "porque": "Cíclica: DCF R$ 40,16 e teto R$ 30,12 abaixo de R$ 57,25. LPA/VPA devem ser normalizados (NÃO CONFIRMADO); passivos Mariana/Brumadinho.",
+   "preco": null,
+   "precoData": null,
+   "fontes": "premissas.json e carteira_dados.json (motor, data-base 2026-12-03); NÃO CONFIRMADO em RI/CVM/B3 nesta rodada",
+   "consenso": {
+    "tetoExposicaoPct": 3,
+    "risco": "temporario",
+    "racional": "Minério é ciclo de commodity e há risco de governança; 3% e compra só em fundo de ciclo."
+   }
+  },
+  "EGIE3": {
+   "lpa": 2.78,
+   "lpaNormalizado": null,
+   "vpa": 15.08,
+   "dpa": 1.01,
+   "roe5a": 0.284,
+   "ke": 0.13,
+   "gIni": 0.04,
+   "g": 0.035,
+   "perfil": "perene",
+   "margemExigida": 0.15,
+   "magicaRank": 8,
+   "magicaScore": 4,
+   "cerrado15": null,
+   "recomendacao": "AGUARDAR",
+   "porque": "Perene regulada/contratada, mas DCF R$ 24,81 ≈ preço R$ 25,79 (margem negativa de 4%) e Bazin R$ 16,83. Alavancagem crescente com projetos de transmissão.",
+   "preco": null,
+   "precoData": null,
+   "fontes": "premissas.json e carteira_dados.json (motor, data-base 2026-12-03); NÃO CONFIRMADO em RI/CVM/B3 nesta rodada",
+   "consenso": {
+    "tetoExposicaoPct": 6,
+    "risco": "baixo",
+    "racional": "Concessões perenes e boa governança; 6%, entra com desconto de ~10-15% no DCF."
+   }
+  },
+  "FLRY3": {
+   "lpa": 1.43,
+   "lpaNormalizado": null,
+   "vpa": 10.02,
+   "dpa": 0.4,
+   "roe5a": 0.123,
+   "ke": 0.14,
+   "gIni": 0.07,
+   "g": 0.04,
+   "perfil": "perene",
+   "margemExigida": 0.2,
+   "magicaRank": 12,
+   "magicaScore": 3,
+   "cerrado15": null,
+   "recomendacao": "AGUARDAR",
+   "porque": "DCF R$ 10,86 e Bazin R$ 6,67 muito abaixo de R$ 23,55; ROE ~10%, pressão das operadoras.",
+   "preco": null,
+   "precoData": null,
+   "fontes": "premissas.json e carteira_dados.json (motor, data-base 2026-12-03); NÃO CONFIRMADO em RI/CVM/B3 nesta rodada",
+   "consenso": {
+    "tetoExposicaoPct": 3,
+    "risco": "temporario",
+    "racional": "Bom negócio com retorno modesto; 3% até desalavancar e elevar o ROE."
+   }
+  },
+  "PSSA3": {
+   "lpa": 5.71,
+   "lpaNormalizado": null,
+   "vpa": 25.82,
+   "dpa": 3,
+   "roe5a": 0.173,
+   "ke": 0.13,
+   "gIni": 0.07,
+   "g": 0.04,
+   "perfil": "perene",
+   "margemExigida": 0.15,
+   "magicaRank": 4,
+   "magicaScore": 6,
+   "cerrado15": null,
+   "recomendacao": "COMPRAR",
+   "porque": "CHEGOU A HORA DE COMPRAR PSSA3: DCF R$ 58,95 (margem 25%), Graham R$ 57,60, Bazin R$ 50,00 acima do preço R$ 43,90, P/L 7,7. Payout alto de seguradora asset-light não é dividend trap.",
+   "preco": null,
+   "precoData": null,
+   "fontes": "premissas.json e carteira_dados.json (motor, data-base 2026-12-03); NÃO CONFIRMADO em RI/CVM/B3 nesta rodada",
+   "consenso": {
+    "tetoExposicaoPct": 7,
+    "risco": "baixo",
+    "racional": "Seguradora com marca forte e resultado financeiro favorecido por juros; teto 7% por risco de sinistralidade e corte de juros."
+   }
+  },
+  "PETR4": {
+   "lpa": 8,
+   "lpaNormalizado": null,
+   "vpa": 39.07,
+   "dpa": 3.65,
+   "roe5a": 0.297,
+   "ke": 0.15,
+   "gIni": 0,
+   "g": 0.025,
+   "perfil": "ciclica",
+   "margemExigida": 0.25,
+   "magicaRank": 1,
+   "magicaScore": 9,
+   "cerrado15": null,
+   "recomendacao": "AGUARDAR",
+   "porque": "Cíclica e política: DCF R$ 54,97 > preço R$ 41,81 (margem 24%) e teto R$ 41,23 ≈ preço. Dividendos dependem de Brent e política de capex; LPA a normalizar.",
+   "preco": null,
+   "precoData": null,
+   "fontes": "premissas.json e carteira_dados.json (motor, data-base 2026-12-03); NÃO CONFIRMADO em RI/CVM/B3 nesta rodada",
+   "consenso": {
+    "tetoExposicaoPct": 3,
+    "risco": "alto",
+    "racional": "Muito caixa hoje, governança incerta; peso 3% comprável perto do teto, sem bloqueio."
+   }
+  },
+  "BBSE3": {
+   "lpa": 4.74,
+   "lpaNormalizado": null,
+   "vpa": 6.94,
+   "dpa": 4.65,
+   "roe5a": 0.782,
+   "ke": 0.14,
+   "gIni": 0.03,
+   "g": 0.035,
+   "perfil": "perene",
+   "margemExigida": 0.15,
+   "magicaRank": 3,
+   "magicaScore": 7,
+   "cerrado15": null,
+   "recomendacao": "AGUARDAR",
+   "porque": "DCF R$ 43,37 > R$ 36,65, teto R$ 36,86 colado ao preço; P/VP 5,3 normal para asset-light; Bazin R$ 77,50 infla por DPA com extraordinários (NÃO CONFIRMADO). Payout ~98% por modelo de negócio, não é trap.",
+   "preco": null,
+   "precoData": null,
+   "fontes": "premissas.json e carteira_dados.json (motor, data-base 2026-12-03); NÃO CONFIRMADO em RI/CVM/B3 nesta rodada",
+   "consenso": {
+    "tetoExposicaoPct": 5,
+    "risco": "temporario",
+    "racional": "Seguradora asset-light excelente; dependência do contrato de distribuição com o BB e controle estatal: 5%."
+   }
+  },
+  "SAPR4": {
+   "lpa": 0.34,
+   "lpaNormalizado": null,
+   "vpa": 8.18,
+   "dpa": 0.11,
+   "roe5a": 0.149,
+   "ke": 0.15,
+   "gIni": 0.03,
+   "g": 0.03,
+   "perfil": "perene",
+   "margemExigida": 0.2,
+   "magicaRank": 11,
+   "magicaScore": 4,
+   "cerrado15": null,
+   "recomendacao": "AGUARDAR",
+   "porque": "DCF R$ 0,81 e Bazin R$ 1,83 abaixo de R$ 6,87; LPA 0,34 baixo e capex de universalização. Graham R$ 7,91 sugere valor patrimonial. NÃO CONFIRMADO se LPA é recorrente.",
+   "preco": null,
+   "precoData": null,
+   "fontes": "premissas.json e carteira_dados.json (motor, data-base 2026-12-03); NÃO CONFIRMADO em RI/CVM/B3 nesta rodada",
+   "consenso": {
+    "tetoExposicaoPct": 3,
+    "risco": "temporario",
+    "racional": "Concessão perene; capex pesado reduz caixa agora e rende na frente. Não é Quarentena: 3%."
+   }
+  },
+  "ALUP4": {
+   "lpa": 1.04,
+   "lpaNormalizado": null,
+   "vpa": 9.81,
+   "dpa": 0.33,
+   "roe5a": 0.155,
+   "ke": 0.14,
+   "gIni": 0.04,
+   "g": 0.035,
+   "perfil": "perene",
+   "margemExigida": 0.2,
+   "magicaRank": 9,
+   "magicaScore": 3,
+   "cerrado15": null,
+   "recomendacao": "AGUARDAR",
+   "porque": "DCF R$ 6,81 e teto R$ 5,45 abaixo de R$ 11,09; dívida alta indexada, fim do ciclo de construção. PN ALUP4 (nunca unit ALUP11).",
+   "preco": null,
+   "precoData": null,
+   "fontes": "premissas.json e carteira_dados.json (motor, data-base 2026-12-03); NÃO CONFIRMADO em RI/CVM/B3 nesta rodada",
+   "consenso": {
+    "tetoExposicaoPct": 3,
+    "risco": "temporario",
+    "racional": "Transmissão com receita RAP previsível, mas alavancada: 3% até desalavancar."
+   }
+  }
+ }
+}
 ```
 
 ## FIM DO PARECER

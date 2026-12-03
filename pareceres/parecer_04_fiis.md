@@ -1,93 +1,626 @@
-# PARECER 04 — MESA FIIs (PAPEL & TIJOLO) — Rodada dia 25 (03/12/2026) — pesquisa nova
+# PARECER 04 — MESA FIIs (PAPEL & TIJOLO) — Comite Mensal 03/12/2026
 
-**Método e limites.** Pesquisa web nova em 03/12/2026 (informes/relatórios de out e nov/2026 e cotações mais recentes). Só alcancei **agregadores e imprensa** (Status Invest, Investidor10, FundsExplorer, fiis.com.br, Clube FII, BrFiis, BTG, Fundamentus, Suno, Carta do Gestor do IFRI11); **nenhum PDF primário (FundosNet/RI) foi aberto**. Regras: nada inventado; dado não confirmado = último valor conhecido + "NAO CONFIRMADO" em `fontes`. Todos os 20 fundos têm **todos** os campos no json; `rec + naoRec = pago` fechado em todos. **Marcas de baixa confiança** (todas repetidas em `fontes`):
-- `liquidezMi` dos 9 de radar = **estimativa de ordem de grandeza, NAO CONFIRMADO** (nenhuma fonte trouxe o volume); dos 11 em custódia = `premissas.json`.
-- `cerrado11` dos 9 de radar = **avaliação provisória** minha (critérios qualitativos sem fonte primária); dos 11 em custódia = `premissas.json` (não reavaliado).
-- `wault` = `null` onde não há dado (nenhuma fonte trouxe WAULT).
-- `rec`/`naoRec` do XPML11 são NAO CONFIRMADO (faixa projetada pelo gestor); do HGRU11 usam o "resultado" reportado pela imprensa.
+**Limites desta rodada (leia primeiro).** A pesquisa web desta rodada retornou apenas: (a) a situacao da fusao LVBI11 -> HGLG11 e (b) dados soltos, sem data confiavel, de papel (KNCR11 P/VP 1,03 em fonte de maio/2026; HGCR11 P/VP 0,98 sem data). **Nao consegui confirmar informe mensal oficial (FundosNet/RI) de nenhum dos 20 fundos.** Por isso, no json final todos os campos numericos de mercado (preco, vp, rec, naoRec, pago, vacancia, wault, liquidez, cerrado11) estao `null` (= o aplicador mantem o dado anterior de premissas.json). Os P/VP e as leituras abaixo usam a base de `premissas.json` e sao **NAO CONFIRMADOS**. Nenhum numero foi inventado.
 
-## Fusão LVBI11 → HGLG11
-- Assembleias aprovaram em 30/12/2025; **CVM dispensou o reembolso em 03/11/2026** (divulgado 04/11); fato relevante de 06/11 e do HGLG11: todas as condições cumpridas ([Suno](https://www.suno.com.br/noticias/lvbi11-incorporacao-hglg11-aprovada-cvm/), [Status Invest](https://statusinvest.com.br/noticias/lvbi11-cvm-dispensa-reembolso-fusao-hglg11/), [ClubeFII News](https://www.clubefiinews.com.br/logisticos-industriais/hglg11-cumpre-condicoes-para-incorporar-o-lvbi11)).
-- **Pendente:** data-base, relação de troca oficial, data de implementação, frações. Critério: VP/cota de ambos na mesma data-base. Estimativa não oficial: ~0,728 cota HGLG11 por LVBI11 ([O Petróleo](https://opetroleo.com.br/lvbi11-vai-virar-hglg11-veja-quanto-cada-cota-pode-valer-na-incorporacao/)); o 0,73 "aprovado" do Rico aos Poucos (ago/26) contradiz as fontes de nov/26 — tratar como estimativa.
-- **Efeito:** LVBI11 (P/VP 0,85) troca por VP em cotas do HGLG11 (P/VP 0,87): desconto relativo praticamente some; vacância consolidada sobe levemente (0% × 2,9%); logística (HGLG+LVBI+BTLG+HSLG) pressiona o teto setorial de 15%.
-- LVBI11: rendimento de R$ 1,00 (pgto 07/12) **inclui extraordinário** por venda de ativo; `naoRec` 0,22 é residual (pago − rec 0,78).
-- Postura: não aportar em LVBI11 antes da relação de troca.
+## Fusao LVBI11 -> HGLG11 (monitorada)
+- CVM dispensou o direito de reembolso aos cotistas (decisao de 03/11/2026, divulgada 04/11/2026), segundo Status Invest/Suno/Brapi (agregadores); o LVBI11 cumpriu as condicoes para ser incorporado.
+- Mecanica: emissao de cotas do HGLG11 a valor patrimonial aos cotistas do LVBI11. **Relacao de troca, data-base e conclusao: NAO CONFIRMADAS.** Datas de assembleia citadas em textos antigos (30/12/2025) sao inconsistentes: conferir fato relevante original.
+- Efeito esperado: o peso migra de LVBI11 para HGLG11 (mesmo ativo-destino). Por isso HGLG11 teto 10% e LVBI11 teto 6%; somados nao devem passar do teto de 10% por ativo apos a conclusao. Vacancia do conjunto deve ficar baixa (HGLG ~2,9% e LVBI 0% na base).
 
-## Quarentena: RBVA11 e HSLG11
-- **RBVA11 — PERMANECE em Quarentena:** cobertura 69% (rec 0,062 × pago 0,09), vacância 9,7%, CRIs de alavancagem ~11,4% do PL (LTV não confirmado); P/VP 0,75 reflete risco, não só desconto. Saída exige 2 meses seguidos de cobertura ≥ 90% e vacância < 9%.
-- **HSLG11 — PERMANECE em Quarentena:** relatório de 09/11/2026 reduziu o guidance para R$ 0,60–0,65 (pago out/26 R$ 0,65), Casas Bahia (27% da receita) em recuperação judicial com **ação de despejo**; em 15/10 pagou aluguel atrasado só do imóvel de Contagem, e o débito de São José dos Pinhais **permaneceu**; alavancagem líquida ~20%. Vacância física 0% ([ClubeFII](https://www.clubefii.com.br/fiis/HSLG11)). Preço NAO CONFIRMADO (premissas 76,21 × snapshot jul/26 91,11).
+## Postura de gestor — resumo por fundo
+Ciclo de juros: tese de que o corte da Selic eleva o valor das cotas, mais forte em Tijolo com desconto e Papel IPCA/CDI de qualidade. Gatilho: continuidade do corte da Selic e P/VP de papel <= 1,00. Potencial de colheita: fechamento do desconto ao VP (Tijolo) e ganho de cotas em papel IPCA.
 
-## Papel/FI-Infra: P/VP real, trava e banda 70/30 → 60/40
-| Fundo | Preço (data) | VP | P/VP | Carteira / fonte |
-|---|---|---|---|---|
-| HGCR11 | 90,00 (02/12, Clube FII; outras fontes 83,70) | 97,40 | 0,924 (0,86 se 83,70) | 42 CRIs + 4 estruturadas; rentab. média ponderada 17,5% a.a.; caixa 6,4% (era 1,5%) após venda de CRIs; PL R$ 1,52 bi; reserva R$ 0,67/cota ([Status Invest](https://statusinvest.com.br/noticias/hgcr11-vende-cris-eleva-caixa-outubro/), [fiis.com.br](https://fiis.com.br/noticias/hgcr11-aumenta-caixa-venda-cris-outubro-2026/)); % IPCA×CDI NAO CONFIRMADO |
-| AFHI11 | 91,29 (data n/i) | 95,17 (out/26, BTG) | 0,959 | lucro caixa R$ 0,79 vs pago 0,97 (reserva); PL R$ 503 mi |
-| KNSC11 | 8,38 (data n/i) | 8,75 | 0,958 | **58,6% IPCA / 34,1% CDI**, 92,7% em ativos-alvo; PL R$ 2,13 bi; lucro out R$ 20,1 mi ([Suno](https://www.suno.com.br/noticias/knsc11-lucro-outubro-investimentos-cris/)) |
-| KNCR11 | 102,29 (02/12, Clube FII) | ~101,85 (derivado de 103,88 ÷ 1,02, 30/10) | **~1,004** | CDI; caixa R$ 1,53 bi (12,2% do PL) após 13ª emissão |
-| CDII11 | 89,22 (01/12, ClubeFII) | 98,27 (sem data) | 0,908 | CDI; rentab. out 93% do CDI; PL R$ 2,73 bi |
-| JURO11 | ~92,70 (derivado, 27/11) | 99,67 (26/11) | 0,93 | IPCA incentivado; rentab. out 0,57% vs IMA-B5 0,53%; **comunicado de 30/11: sem distribuição em novembro** |
-| IFRI11 | 87,55 (01/12; carta out: 88,80) | 94,80 (carta out/26) | 0,923 | CDI + 1,60% (spread médio), **duration 5,4 anos** ([Carta do Gestor](https://assetfront.arquivosparceiros.cloud.itau.com.br/FND/IFRI11-carta-mensal.pdf)) |
+- **HGLG11** (Tijolo, P/VP base 0.87): CHEGOU A HORA DE COMPRAR HGLG11 PORQUE Triple-A de logística, desconto de ~13% sobre o VP e vacância ~2,9%; ciclo de Selic em queda favorece a colheita via valorização das cotas. Teto de exposicao 10% (risco baixo). NAO CONFIRMADO em fonte oficial.
+- **LVBI11** (Tijolo, P/VP base 0.85): CHEGOU A HORA DE COMPRAR LVBI11 PORQUE Logístico de qualidade com desconto (P/VP ~0,85 na base) e vacância 0%, mas a fusão por troca a VP faz o peso migrar para HGLG11; aportar aqui só pelo desconto, limitando o teto. Teto de exposicao 6% (risco temporario). NAO CONFIRMADO em fonte oficial.
+- **BTLG11** (Tijolo, P/VP base 0.92): CHEGOU A HORA DE COMPRAR BTLG11 PORQUE Ativos AAA, liquidez alta e P/VP ~0,92 na base; recorrente cobre o pago. Teto de exposicao 10% (risco baixo). NAO CONFIRMADO em fonte oficial.
+- **HGRE11** (Tijolo, P/VP base 0.76): AGUARDAR HGRE11 PORQUE Desconto expressivo, porém lajes dependem da ocupação; peso reduzido por prudência, não bloqueio. Teto de exposicao 4% (risco temporario). NAO CONFIRMADO em fonte oficial.
+- **XPML11** (Tijolo, P/VP base 0.82): CHEGOU A HORA DE COMPRAR XPML11 PORQUE Desconto de ~18% com vacância ~5,3%; colheita na queda dos juros. Teto de exposicao 8% (risco baixo). NAO CONFIRMADO em fonte oficial.
+- **HGRU11** (Tijolo, P/VP base 0.89): CHEGOU A HORA DE COMPRAR HGRU11 PORQUE Carteira pulverizada e vacância mínima, desconto de ~11%. Teto de exposicao 8% (risco baixo). NAO CONFIRMADO em fonte oficial.
+- **HGBS11** (Tijolo, P/VP base 0.84): CHEGOU A HORA DE COMPRAR HGBS11 PORQUE Desconto de ~16% e vacância ~4,7%; boa colheita na virada do ciclo. Teto de exposicao 6% (risco temporario). NAO CONFIRMADO em fonte oficial.
+- **PMLL11** (Tijolo, P/VP base 0.82): AGUARDAR PMLL11 PORQUE Desconto de ~18%, mas fonte oficial recente NAO CONFIRMADA; manter peso baixo. Teto de exposicao 3% (risco temporario). NAO CONFIRMADO em fonte oficial.
+- **RBVA11** (Tijolo, P/VP base 0.75): AGUARDAR RBVA11 PORQUE Vacância ~9,7%, P/VP ~0,75 e cobertura ~69% do pago na base (queda de rendimento); nao e "o bicho pegou" sem prova de colapso, mas fundamentos nao justificam peso. Teto de exposicao 1% (risco alto). NAO CONFIRMADO em fonte oficial.
+- **KNRI11** (Tijolo, P/VP base 0.93): CHEGOU A HORA DE COMPRAR KNRI11 PORQUE Núcleo de segurança com vacância ~1,8% e liquidez alta. Teto de exposicao 10% (risco baixo). NAO CONFIRMADO em fonte oficial.
+- **HSLG11** (Tijolo, P/VP base 0.69): AGUARDAR HSLG11 PORQUE P/VP ~0,69 e vacância 0%, mas liquidez de R$ 1,7 mi/dia e historico curto; peso pequeno. Teto de exposicao 2% (risco alto). NAO CONFIRMADO em fonte oficial.
+- **JSRE11** (Tijolo, P/VP base 0.59): AGUARDAR JSRE11 PORQUE Desconto muito grande exige confirmar o VP oficial antes de ampliar o peso. Teto de exposicao 3% (risco temporario). NAO CONFIRMADO em fonte oficial.
+- **ALZR11** (Tijolo, P/VP base 0.92): CHEGOU A HORA DE COMPRAR ALZR11 PORQUE Contratos longos e desconto moderado. Teto de exposicao 6% (risco temporario). NAO CONFIRMADO em fonte oficial.
+- **HGCR11** (Papel, P/VP base 0.92): CHEGOU A HORA DE COMPRAR HGCR11 PORQUE Carteira de CRI High Grade com indexador IPCA; ganho na virada do ciclo. Teto de exposicao 6% (risco baixo). NAO CONFIRMADO em fonte oficial.
+- **AFHI11** (Papel, P/VP base 0.96): CHEGOU A HORA DE COMPRAR AFHI11 PORQUE Recorrente cobre ~81% do pago na base; exige cobertura >= 95% para peso cheio. Teto de exposicao 3% (risco temporario). NAO CONFIRMADO em fonte oficial.
+- **KNSC11** (Papel, P/VP base 0.96): CHEGOU A HORA DE COMPRAR KNSC11 PORQUE Composição mista IPCA/CDI e desconto pequeno. Teto de exposicao 4% (risco baixo). NAO CONFIRMADO em fonte oficial.
+- **KNCR11** (Papel, P/VP base 1): AGUARDAR KNCR11 PORQUE Papel CDI de qualidade, mas nao se paga agio; aguardar P/VP <= 1,00. Teto de exposicao 0% (risco baixo). NAO CONFIRMADO em fonte oficial.
+- **CDII11** (Papel, P/VP base 0.91): CHEGOU A HORA DE COMPRAR CDII11 PORQUE Desconto de ~9% e indexado ao CDI; hedge se juros ficarem altos. Teto de exposicao 4% (risco temporario). NAO CONFIRMADO em fonte oficial.
+- **JURO11** (Papel, P/VP base 0.93): CHEGOU A HORA DE COMPRAR JURO11 PORQUE Debentures incentivadas IPCA; peso pequeno por historico curto. Teto de exposicao 3% (risco temporario). NAO CONFIRMADO em fonte oficial.
+- **IFRI11** (Papel, P/VP base 0.92): RADAR IFRI11 PORQUE Monitorar; entra só se P/VP < 1,00 e dados oficiais confirmados. Teto de exposicao 0% (risco temporario). NAO CONFIRMADO em fonte oficial.
 
-- **Trava automática (P/VP > 1,00): KNCR11** (≈1,004, com VP derivado). Demais abaixo de 1,00.
-- **Banda 70/30 → 60/40:** o Papel tem 0% da carteira (neutro 30%) e 8 de 9 estão com P/VP < 1,00; entretanto **spread/LTV/devedores não foram confirmados em nenhum informe primário**, e há sinais de alerta (HGCR11 vendeu CRIs e subiu caixa; AFHI11 distribui acima do caixa; JURO11 sem distribuição em novembro). **Recomendação: deslizar para 65/35 já (aporte pequeno e escalonado em HGCR11); 60/40 só após conferir spread e crédito nos informes.** Gatilho de ciclo: início dos cortes de Selic favorece IPCA (HGCR11, KNSC11, JURO11) e prejudica CDI (KNCR11, CDII11, IFRI11).
+## Composicao do bloco
+Papel & FI-Infra propostos: soma dos tetos de papel (6+3+4+0+4+3 = 20% do patrimonio como teto) sao tetos, nao alvos; o bloco fica com Papel <= 40% e Tijolo >= 60%. Nenhum Tijolo e bloqueado por cobertura; HSLG11 e RBVA11 saem de Quarentena para peso minimo (2% e 1%): a quarentena exige quebra/insolvencia/fraude, nao confirmada nesta rodada. Se o Comite tiver informe oficial mostrando deterioracao terminal, reverter.
 
-## Tijolo em custódia — posturas
-- **AGUARDAR HGLG11** porque cobertura 82% (naoRec 0,21), reserva R$ 0,55/cota, CRIs de R$ 502,9 mi CDI+1,8% (~6,6% do PL) e troca pendente; P/VP 0,87.
-- **AGUARDAR LVBI11** porque a fusão está pendente e o R$ 1,00 inclui extraordinário.
-- **AGUARDAR BTLG11** porque P/VP ~0,92 com pouca margem, cobertura 96% e oferta de R$ 1,81 bi dilui (preço 97,80 sem data).
-- **AGUARDAR KNRI11** porque cobertura ~85% bancada por reserva (R$ 4,65 mi) e P/VP 0,93; vacância 1,84% (set/26) é ponto forte.
-- **AGUARDAR HGRE11** porque preço sem atualização (NAO CONFIRMADO), fato relevante de 01/12 sobre aquisição adicional (Edifício Módulo Rebouças) além da compra de R$ 205,4 mi com financiamento não confirmado; rendimento R$ 0,85 mantido e vacância financeira em queda (relatório de 13/11).
-- **COMPRAR JSRE11 (com ressalva)** — CHEGOU A HORA DE COMPRAR JSRE11 PORQUE P/VP 0,585 (59,57 ÷ 101,74, FundsExplorer 30/11), cobertura 100% sem não recorrente e sem dívida em CRI; ressalva: laudo do VP, 18,5% do PL em cotas de FIIs, liquidez baixa.
-- **COMPRAR PMLL11 (com ressalva)** — CHEGOU A HORA DE COMPRAR PMLL11 PORQUE P/VP 0,82, R$ 1,00/mês estável, vacância 3,8% e sem alavancagem localizada; ressalva: RBR Malls e troca de administrador.
-- **AGUARDAR HSLG11 / RBVA11** (Quarentena, acima). **AGUARDAR HGBS11** (rec/naoRec NAO CONFIRMADOS, CRI ~R$ 216 mi). **AGUARDAR ALZR11**: venda de imóvel à Coca-Cola por R$ 140 mi (29/10) e 9ª emissão em curso; dividendo R$ 0,085; alavancagem 18%; P/VP NAO CONFIRMADO.
-
-## Tijolo de radar
-- **AGUARDAR XPML11** porque a vacância subiu a 5,3% (3,3% em jan), inadimplência líquida 2,7%, a faixa projetada caiu para R$ 0,74–0,84 (de 0,83–0,92) e o rendimento de nov foi R$ 0,80; pontos a favor: P/VP 0,82 (89,90 ÷ 110,11 de set/26), alavancagem caiu a 11,2%, venda de 16,99% do Cidade Jardim por R$ 456,3 mi (16/10) e reserva de R$ 1,51/cota ([BrFiis](https://brfiis.com.br/fundos/XPML11/documentos/1373061-relatorio-gerencial-outubro-de-2026), [FundsExplorer](https://www.fundsexplorer.com.br/noticias/xpml11-venda-shopping-cidade-jardim-faq)). Gatilho: vacância < 5% e cobertura ≥ 100% sem reserva.
-- **AGUARDAR HGRU11** porque vacância de 0,8% e alavancagem de 4,9% são excelentes, mas o rendimento (R$ 0,95) supera o resultado (R$ 0,80) com reservas ([Suno](https://www.suno.com.br/noticias/hgru11-vacancia-baixa-dividendos-outubro/)); P/VP ~0,89 (VP derivado). Candidato a compra assim que a cobertura chegar a ≥ 95%.
-
-## Papel e FI-Infra — posturas
-- **COMPRAR HGCR11 (com ressalva)** — CHEGOU A HORA DE COMPRAR HGCR11 PORQUE P/VP 0,86–0,92, carteira majoritariamente IPCA (maior colheita na queda de juros), rentab. 17,5% a.a. e Papel a 0% contra 30% neutro; ressalvas: venda de CRIs/caixa de 6,4%, cotação conflitante, LTV não confirmado; entrada escalonada.
-- **AGUARDAR JURO11** porque a comunicação de 30/11 informa **não distribuição de rendimentos em novembro** (explicação não confirmada) — rebaixado de COMPRAR; P/VP 0,93 e IPCA incentivado seguem atrativos para a virada do ciclo. Gatilho: retomada do pagamento.
-- **AGUARDAR KNSC11** porque P/VP 0,96 (1,03 em fev/26) com 58,6% IPCA/34,1% CDI; gatilho P/VP ≤ 0,92.
-- **AGUARDAR AFHI11** porque distribui R$ 0,97 sobre lucro caixa de R$ 0,79 (reserva) e a cota patrimonial cai (96,13 → 95,17); P/VP 0,96.
-- **AGUARDAR KNCR11 (TRAVADO)**: P/VP ~1,00 e carteira CDI perde renda na virada do ciclo.
-- **AGUARDAR CDII11** porque P/VP 0,91 em CDI (93% do CDI em out); desconto menor que o do HGCR11; gatilho ≤ 0,88.
-- **IFRI11 (monitoramento):** P/VP 0,92 (<1,00) → entra na monitoração; CDI+1,60% e duration 5,4 anos; **AGUARDAR**.
-
-## Pontos para o Advogado do Diabo e o Quant
-1. Cobertura: RBVA11 69%, HGRU11 84%, HGLG11 82%, KNRI11 85%, AFHI11 81% pagam acima do recorrente; LVBI11 pagou extraordinário.
-2. Papel: HGCR11 (venda de CRIs, cotação 83,70 × 90,00), JURO11 sem pagamento em nov, AFHI11 reservas; LTV/devedores sem fonte primária.
-3. Preço NAO CONFIRMADO em HSLG11 e HGRE11 (último valor de `premissas.json`), ALZR11 e BTLG11 sem data.
-4. Teto setorial: logística e lajes; fusão aumenta HGLG11.
-5. Campos NAO CONFIRMADO relevantes para o motor: `liquidezMi` dos 9 de radar, `rec/naoRec` do XPML11, `vp` do HGRU11 (derivado), `vp` do KNCR11 (derivado).
-
-## Fontes (agregadores/imprensa; nenhum PDF primário aberto)
-[BrFiis XPML11](https://brfiis.com.br/fundos/XPML11/documentos/1373061-relatorio-gerencial-outubro-de-2026) · [FundsExplorer XPML11](https://www.fundsexplorer.com.br/noticias/xpml11-venda-shopping-cidade-jardim-faq) · [Suno HGRU11](https://www.suno.com.br/noticias/hgru11-vacancia-baixa-dividendos-outubro/) · [Fundamentus HGRU11](https://fundamentus.com.br/detalhes.php?papel=HGRU11) · [Status Invest HGCR11](https://statusinvest.com.br/noticias/hgcr11-vende-cris-eleva-caixa-outubro/) · [fiis.com.br HGCR11](https://fiis.com.br/noticias/hgcr11-aumenta-caixa-venda-cris-outubro-2026/) · [Suno KNSC11](https://www.suno.com.br/noticias/knsc11-lucro-outubro-investimentos-cris/) · [Status Invest AFHI11](https://statusinvest.com.br/fundos-imobiliarios/afhi11) · [Clube FII KNCR11](https://www.clubefii.com.br/fiis/KNCR11) · [Clube FII ranking 2026](https://www.clubefii.com.br/fundos_imobiliarios_ranking/2026) · [BrFiis JURO11](https://brfiis.com.br/fundos/JURO11) · [Investidor10 CDII11](https://investidor10.com.br/fiis/cdii11/) · [Carta IFRI11](https://assetfront.arquivosparceiros.cloud.itau.com.br/FND/IFRI11-carta-mensal.pdf) · [Clube FII HSLG11](https://www.clubefii.com.br/fiis/HSLG11) · [Clube FII HGRE11](https://www.clubefii.com.br/fiis/HGRE11) · [Clube FII ALZR11](https://www.clubefii.com.br/fiis/ALZR11) · demais: Status Invest, FundsExplorer, Investidor10, fiis.com.br e `premissas.json` (custódia).
+## O que NAO foi confirmado
+Todos os precos, VPs, FFO recorrente, vacancia, WAULT, LTV, spread, concentracao de devedores e notas do Cerrado dos 20 fundos. Recomenda-se rodada com fonte primaria antes do aporte.
 
 ```json
 {
-  "fiis": {
-    "HGLG11": { "nome":"Pátria Log","setor":"Logística","tipo":"Tijolo","indexador":"-","status":"Saudavel","preco":143.02,"precoData":"2026-12-02","vp":165.02,"rec":0.96,"naoRec":0.21,"pago":1.17,"vacancia":2.9,"wault":null,"liquidezMi":14.8,"ke":0.13,"g":0.035,"cri":"CRIs R$ 502,9 mi CDI+1,8% (~6,6% do PL); LTV/rating NAO CONFIRMADOS; fusão LVBI11 com condições cumpridas, relação de troca não divulgada","cerrado11":"11111110111","pvpReal":0.867,"trava":false,"recomendacao":"AGUARDAR","porque":"AGUARDAR HGLG11 porque cobertura 82% (naoRec 0,21), reserva baixa e relação de troca da fusão não divulgada; P/VP 0,87.","fontes":"Status Invest (02/12); rec/naoRec/vacância/liquidez de premissas.json (NAO CONFIRMADO nesta rodada)" },
-    "LVBI11": { "nome":"VBI Logístico","setor":"Logística","tipo":"Tijolo","indexador":"-","status":"Saudavel","preco":102.23,"precoData":"2026-12-03 (Investidor10, data n/i)","vp":120.08,"rec":0.78,"naoRec":0.22,"pago":1.00,"vacancia":0,"wault":null,"liquidezMi":6.4,"ke":0.13,"g":0.035,"cri":"Sem CRI/dívida informados; rendimento R$ 1,00 (pgto 07/12) inclui extraordinário por venda de ativo; naoRec 0,22 residual; troca estimada ~0,728 (não oficial)","cerrado11":"11111110111","pvpReal":0.851,"trava":false,"recomendacao":"AGUARDAR","porque":"AGUARDAR LVBI11 porque a relação de troca da fusão não saiu e o R$ 1,00 inclui extraordinário; a troca por VP elimina o desconto.","fontes":"Investidor10; Seu Dinheiro; O Petróleo; rec/vacância de premissas.json (NAO CONFIRMADO)" },
-    "BTLG11": { "nome":"BTG Pactual Logística","setor":"Logística","tipo":"Tijolo","indexador":"-","status":"Saudavel","preco":97.80,"precoData":"data não informada (agregador) - NAO CONFIRMADO","vp":106.14,"rec":0.78,"naoRec":0.03,"pago":0.81,"vacancia":2.1,"wault":null,"liquidezMi":22.1,"ke":0.13,"g":0.035,"cri":"Sem CRI/alavancagem localizado; oferta R$ 1,81 bi p/ 3 galpões (~R$ 918,5 mi); vacância 2,1% do relatório de jun/26","cerrado11":"11111110111","pvpReal":0.921,"trava":false,"recomendacao":"AGUARDAR","porque":"AGUARDAR BTLG11 porque P/VP ~0,92 dá pouca margem, cobertura 96% e a oferta de R$ 1,81 bi dilui.","fontes":"Investidor10; ClubeFII (jun/26); premissas.json; preço e vacância NAO CONFIRMADOS" },
-    "HSLG11": { "nome":"HSI Logística","setor":"Logística","tipo":"Tijolo","indexador":"-","status":"Quarentena","preco":76.21,"precoData":"último valor de premissas.json (NAO CONFIRMADO; snapshot jul/26: 91,11)","vp":110.16,"rec":0.62,"naoRec":0.03,"pago":0.65,"vacancia":0,"wault":null,"liquidezMi":1.7,"ke":0.14,"g":0.02,"cri":"Alavancagem líquida ~20%; CRI R$ 75 mi CDI+1,85/1,90%; Casas Bahia (27% da receita) em RJ com ação de despejo; guidance cortado para R$ 0,60-0,65 (relatório 09/11)","cerrado11":"11111100010","pvpReal":0.692,"trava":false,"recomendacao":"AGUARDAR","porque":"AGUARDAR HSLG11 porque Casas Bahia (27% da receita) em recuperação judicial com despejo, guidance cortado e alavancagem ~20%; Quarentena PERMANECE.","fontes":"ClubeFII HSLG11 (relatório 09/11/2026: pago 0,65, vacância 0%); preço NAO CONFIRMADO" },
-    "HGRE11": { "nome":"Pátria Escritórios","setor":"Lajes Corporativas","tipo":"Tijolo","indexador":"-","status":"Saudavel","preco":114.21,"precoData":"último valor de premissas.json (NAO CONFIRMADO; último achado 117,06 em 05/08/26)","vp":150.70,"rec":0.85,"naoRec":0,"pago":0.85,"vacancia":5.9,"wault":null,"liquidezMi":1.9,"ke":0.14,"g":0.03,"cri":"Sem CRIs relevantes; compra de 2 edifícios R$ 205,4 mi (27/11) + aquisição adicional Módulo Rebouças (FR 01/12) com financiamento NAO CONFIRMADO","cerrado11":"11111110111","pvpReal":0.758,"trava":false,"recomendacao":"AGUARDAR","porque":"AGUARDAR HGRE11 porque o preço não foi atualizado e as aquisições de 27/11 e 01/12 têm financiamento não confirmado; rendimento de R$ 0,85 mantido.","fontes":"ClubeFII HGRE11 (relatório 13/11: vacância financeira em queda, rendimento 0,85); preço NAO CONFIRMADO" },
-    "JSRE11": { "nome":"JS Real Estate Multigestão","setor":"Lajes Corporativas","tipo":"Tijolo","indexador":"-","status":"Saudavel","preco":59.57,"precoData":"2026-11-30","vp":101.74,"rec":0.50,"naoRec":0,"pago":0.50,"vacancia":2.9,"wault":null,"liquidezMi":3.7,"ke":0.14,"g":0.03,"cri":"1 CRI (Atacadão ~2,6% do PL); 18,5% do PL em cotas de FIIs; sem dívida em CRI","cerrado11":"11111110111","pvpReal":0.585,"trava":false,"recomendacao":"COMPRAR","porque":"CHEGOU A HORA DE COMPRAR JSRE11 PORQUE P/VP 0,585 confirmado por duas fontes, cobertura 100% sem não recorrente e sem dívida em CRI; ressalva: laudo do VP e liquidez baixa.","fontes":"FundsExplorer (data-base 30/11/2026); Status Invest; rec/vacância de premissas.json" },
-    "HGBS11": { "nome":"Hedge Brasil Shopping","setor":"Shoppings","tipo":"Tijolo","indexador":"-","status":"Saudavel","preco":16.99,"precoData":"2026-10 (fiis.com.br; NAO CONFIRMADO para dez)","vp":20.30,"rec":0.15,"naoRec":0.02,"pago":0.17,"vacancia":4.7,"wault":null,"liquidezMi":6.4,"ke":0.14,"g":0.03,"cri":"CRI ~R$ 216 mi (~6,7% do PL); LTV NAO CONFIRMADO; rec/naoRec NAO CONFIRMADOS (valores antigos)","cerrado11":"11111110111","pvpReal":0.837,"trava":false,"recomendacao":"AGUARDAR","porque":"AGUARDAR HGBS11 porque rec/naoRec seguem não confirmados, cota é de out/26 e há CRI de ~6,7% do PL sem LTV.","fontes":"fiis.com.br; FundsExplorer (VP 20,30); premissas.json; rec/naoRec NAO CONFIRMADOS" },
-    "PMLL11": { "nome":"Pátria Malls","setor":"Shoppings","tipo":"Tijolo","indexador":"-","status":"Saudavel","preco":97.96,"precoData":"2026-12 (Status Invest, data n/i; faixa 97,96-100,32)","vp":118.98,"rec":1.00,"naoRec":0,"pago":1.00,"vacancia":3.8,"wault":null,"liquidezMi":5.1,"ke":0.14,"g":0.035,"cri":"Sem CRIs/alavancagem localizados; emissão + incorporação RBR Malls e troca de administrador","cerrado11":"11111110111","pvpReal":0.823,"trava":false,"recomendacao":"COMPRAR","porque":"CHEGOU A HORA DE COMPRAR PMLL11 PORQUE P/VP 0,82, rendimento de R$ 1,00/mês estável e vacância 3,8%; ressalva: integração do RBR Malls, troca de administrador e preço sem data clara.","fontes":"Status Invest; FundsExplorer; Suno; rec/vacância de premissas.json (NAO CONFIRMADO)" },
-    "RBVA11": { "nome":"Rio Bravo Renda Varejo","setor":"Renda Urbana","tipo":"Tijolo","indexador":"-","status":"Quarentena","preco":7.92,"precoData":"2026-12-02","vp":10.62,"rec":0.062,"naoRec":0.028,"pago":0.09,"vacancia":9.7,"wault":null,"liquidezMi":2.1,"ke":0.14,"g":0.03,"cri":"CRIs de alavancagem ~11,4% do PL (out/26); LTV/indexador/rating NAO CONFIRMADOS","cerrado11":"11111101010","pvpReal":0.746,"trava":false,"recomendacao":"AGUARDAR","porque":"AGUARDAR RBVA11 porque cobertura de 69% (pago acima do recorrente), vacância 9,7% e CRIs de alavancagem; Quarentena PERMANECE.","fontes":"Status Invest (02/12); Investidor10; rec/naoRec/vacância de premissas.json (NAO CONFIRMADO)" },
-    "KNRI11": { "nome":"Kinea Renda Imobiliária","setor":"Híbrido","tipo":"Tijolo","indexador":"-","status":"Saudavel","preco":151.19,"precoData":"2026-12 (Status Invest, data n/i; NAO CONFIRMADO)","vp":163.18,"rec":0.94,"naoRec":0.16,"pago":1.10,"vacancia":1.84,"wault":null,"liquidezMi":7.15,"ke":0.13,"g":0.035,"cri":"Sem exposição relevante a CRIs (não confirmado); out/26 sustentada por R$ 4,65 mi de reservas","cerrado11":"11111110101","pvpReal":0.926,"trava":false,"recomendacao":"AGUARDAR","porque":"AGUARDAR KNRI11 porque cobertura ~85% bancada por reserva e P/VP 0,93 sem desconto relevante, apesar de vacância de 1,84% (set/26).","fontes":"Status Invest; ClubeFII (relatório set/26); premissas.json" },
-    "ALZR11": { "nome":"Alianza Trust Renda Imobiliária","setor":"Renda Urbana","tipo":"Tijolo","indexador":"-","status":"Saudavel","preco":9.85,"precoData":"data não informada (FundsExplorer) - NAO CONFIRMADO","vp":10.75,"rec":0.0822,"naoRec":0.0028,"pago":0.085,"vacancia":0,"wault":null,"liquidezMi":3.5,"ke":0.13,"g":0.035,"cri":"Alavancagem 18% (set/26); venda de imóvel à Coca-Cola por R$ 140 mi (29/10) e 9ª emissão em curso; carteira/LTV de CRIs NAO CONFIRMADOS","cerrado11":"11111101111","pvpReal":0.916,"trava":false,"recomendacao":"AGUARDAR","porque":"AGUARDAR ALZR11 porque alavancagem de 18%, 9ª emissão em curso e P/VP não confirmado; cobertura de ~97% é boa.","fontes":"ClubeFII (relatório 17/11: dividendo 0,085); FundsExplorer; rec ajustado de 0,0829 para 0,0822 para fechar rec+naoRec=pago (naoRec 0,0028 de premissas.json) - NAO CONFIRMADO" },
-    "XPML11": { "nome":"XP Malls","setor":"Shoppings","tipo":"Tijolo","indexador":"-","status":"Saudavel","preco":89.90,"precoData":"2026-12-02","vp":110.11,"rec":0.74,"naoRec":0.06,"pago":0.80,"vacancia":5.3,"wault":null,"liquidezMi":12,"ke":0.14,"g":0.03,"cri":"Alavancagem 11,2% do PL (era 12,5%); inadimplência líquida 2,7%; reserva R$ 1,51/cota; venda de 16,99% do Cidade Jardim por R$ 456,3 mi (16/10)","cerrado11":"11111110110","pvpReal":0.816,"trava":false,"recomendacao":"RADAR","porque":"AGUARDAR XPML11 porque a vacância subiu a 5,3%, a faixa projetada caiu para R$ 0,74-0,84 e o rendimento de nov foi R$ 0,80; P/VP 0,82 e alavancagem em queda formam o caso futuro.","fontes":"BrFiis (relatório out/2026); FundsExplorer; Clube FII ranking (02/12); VP 110,11 é de set/26; rec 0,74 = piso da faixa projetada (NAO CONFIRMADO); liquidezMi estimativa NAO CONFIRMADO; cerrado11 provisório" },
-    "HGRU11": { "nome":"Pátria Renda Urbana","setor":"Renda Urbana","tipo":"Tijolo","indexador":"-","status":"Saudavel","preco":115.05,"precoData":"2026-12-01","vp":129.27,"rec":0.80,"naoRec":0.15,"pago":0.95,"vacancia":0.8,"wault":null,"liquidezMi":10,"ke":0.14,"g":0.03,"cri":"Alavancagem 4,9% (out/26); 104 imóveis em 15 estados; vendas de imóveis (Pernambucanas) em curso; rendimento pago acima do resultado com reservas","cerrado11":"11111101011","pvpReal":0.89,"trava":false,"recomendacao":"RADAR","porque":"AGUARDAR HGRU11 porque vacância 0,8% e alavancagem 4,9% são excelentes, mas o rendimento de R$ 0,95 supera o resultado de R$ 0,80 (cobertura 84%).","fontes":"Fundamentus (01/12); Suno e SpaceMoney (relatório out/26); VP derivado de P/VP 0,89 (NAO CONFIRMADO); WAULT não encontrado; liquidezMi estimativa NAO CONFIRMADO; cerrado11 provisório" },
-    "HGCR11": { "nome":"Pátria Recebíveis Imobiliários","setor":"Papel (CRI)","tipo":"Papel","indexador":"IPCA","status":"Saudavel","preco":90.00,"precoData":"2026-12-02 (Clube FII; outras fontes 83,70)","vp":97.40,"rec":1.00,"naoRec":0,"pago":1.00,"vacancia":0,"wault":null,"liquidezMi":6,"ke":0.14,"g":0.02,"cri":"42 CRIs + 4 operações estruturadas; rentabilidade média ponderada 17,5% a.a.; caixa 6,4% (era 1,5%) após venda de CRIs; PL R$ 1,52 bi; reserva R$ 0,67/cota; % IPCA x CDI e LTV NAO CONFIRMADOS","cerrado11":"11111111110","pvpReal":0.924,"trava":false,"recomendacao":"COMPRAR","porque":"CHEGOU A HORA DE COMPRAR HGCR11 PORQUE P/VP 0,86-0,92, carteira majoritariamente IPCA (maior colheita na queda de juros) e Papel a 0% contra 30% neutro; ressalva: venda de CRIs, cotação conflitante e LTV não confirmado; entrada escalonada.","fontes":"Status Invest; fiis.com.br (relatório out/26); Clube FII (02/12); FundsExplorer (VP 97,40); indexador IPCA conforme Ordem, NAO CONFIRMADO; liquidezMi estimativa NAO CONFIRMADO; cerrado11 provisório" },
-    "AFHI11": { "nome":"AF Invest CRI Recebíveis","setor":"Papel (CRI)","tipo":"Papel","indexador":"IPCA","status":"Saudavel","preco":91.29,"precoData":"2026-12 (Status Invest, data n/i)","vp":95.17,"rec":0.79,"naoRec":0.18,"pago":0.97,"vacancia":0,"wault":null,"liquidezMi":3,"ke":0.14,"g":0.02,"cri":"PL R$ 503 mi; lucro caixa out R$ 0,79/cota vs pago 0,97 (reserva); cota patrimonial 96,13 -> 95,17; composição, LTV e atrasos NAO CONFIRMADOS","cerrado11":"00111111010","pvpReal":0.959,"trava":false,"recomendacao":"RADAR","porque":"AGUARDAR AFHI11 porque distribui R$ 0,97 sobre lucro caixa de R$ 0,79 (reserva) e a cota patrimonial cai; P/VP 0,96.","fontes":"BTG Pactual (relatório out/26); Status Invest; indexador IPCA conforme Ordem, NAO CONFIRMADO; liquidezMi estimativa NAO CONFIRMADO; cerrado11 provisório" },
-    "KNSC11": { "nome":"Kinea Securities","setor":"Papel (CRI)","tipo":"Papel","indexador":"Misto","status":"Saudavel","preco":8.38,"precoData":"2026-12 (Investidor10, data n/i)","vp":8.75,"rec":0.08,"naoRec":0,"pago":0.08,"vacancia":0,"wault":null,"liquidezMi":12,"ke":0.14,"g":0.02,"cri":"58,6% IPCA / 34,1% CDI; 92,7% em ativos-alvo; PL R$ 2,13 bi; lucro out R$ 20,1 mi; yield 0,87% a.m.; LTV e atrasos NAO CONFIRMADOS","cerrado11":"11111111110","pvpReal":0.958,"trava":false,"recomendacao":"RADAR","porque":"AGUARDAR KNSC11 porque P/VP 0,96 oscila perto de 1,00 (1,03 em fev/26); gatilho P/VP <= 0,92.","fontes":"Suno (relatório out/26); Investidor10; Status Invest (pago 0,08); liquidezMi estimativa NAO CONFIRMADO; cerrado11 provisório" },
-    "KNCR11": { "nome":"Kinea Rendimentos Imobiliários","setor":"Papel (CRI)","tipo":"Papel","indexador":"CDI","status":"Saudavel","preco":102.29,"precoData":"2026-12-02","vp":101.85,"rec":1.10,"naoRec":0,"pago":1.10,"vacancia":0,"wault":null,"liquidezMi":20,"ke":0.14,"g":0.02,"cri":"Carteira CDI; caixa R$ 1,53 bi (12,2% do PL) após 13ª emissão; LTV/atrasos NAO CONFIRMADOS","cerrado11":"11111111110","pvpReal":1.004,"trava":true,"recomendacao":"RADAR","porque":"AGUARDAR KNCR11 porque P/VP ~1,00 aciona a trava (Papel > 1,00) e a carteira CDI perde renda na virada do ciclo.","fontes":"Clube FII ranking (02/12; P/VP 1,00) e 30/10 (103,88; P/VP 1,02); VP 101,85 derivado (NAO CONFIRMADO); rendimento out 1,10 (divergente de 0,97 em outra fonte); liquidezMi estimativa NAO CONFIRMADO; cerrado11 provisório" },
-    "CDII11": { "nome":"Sparta Infra CDI","setor":"FI-Infra","tipo":"Papel","indexador":"CDI","status":"Saudavel","preco":89.22,"precoData":"2026-12-01","vp":98.27,"rec":1.00,"naoRec":0,"pago":1.00,"vacancia":0,"wault":null,"liquidezMi":8,"ke":0.14,"g":0.02,"cri":"FI-Infra CDI (Lei 12.431); rentabilidade out 93% do CDI; PL R$ 2,73 bi; duration NAO CONFIRMADA","cerrado11":"01111111111","pvpReal":0.908,"trava":false,"recomendacao":"RADAR","porque":"AGUARDAR CDII11 porque P/VP 0,91 em carteira CDI (93% do CDI), cuja renda cai na virada do ciclo, com desconto menor que o do HGCR11; gatilho <= 0,88.","fontes":"ClubeFII (01/12); BrFiis; Investidor10 (VP 98,27 sem data); liquidezMi estimativa NAO CONFIRMADO; cerrado11 provisório" },
-    "JURO11": { "nome":"Sparta Infra IPCA","setor":"FI-Infra","tipo":"Papel","indexador":"IPCA","status":"Saudavel","preco":92.70,"precoData":"2026-11-27 (derivado: P/VP 0,93 x VP 99,67)","vp":99.67,"rec":0.75,"naoRec":0,"pago":0.75,"vacancia":0,"wault":null,"liquidezMi":6,"ke":0.14,"g":0.02,"cri":"FI-Infra IPCA incentivado; rentabilidade out 0,57% vs IMA-B5 0,53%; comunicado de 30/11: sem distribuição em novembro (motivo NAO CONFIRMADO); PL ~R$ 2,0 bi","cerrado11":"01111111111","pvpReal":0.93,"trava":false,"recomendacao":"RADAR","porque":"AGUARDAR JURO11 porque o comunicado de 30/11 informa não distribuição em novembro (motivo não confirmado); P/VP 0,93 e IPCA incentivado seguem atrativos para a virada do ciclo.","fontes":"BrFiis (VP 26/11); Graham; Casa de Valor; preço derivado NAO CONFIRMADO; pago 0,75 é de out/26; liquidezMi estimativa NAO CONFIRMADO; cerrado11 provisório" },
-    "IFRI11": { "nome":"Itaú FIC FI-Infra CDI (monitoramento)","setor":"FI-Infra","tipo":"Papel","indexador":"CDI","status":"Saudavel","preco":87.55,"precoData":"2026-12-01","vp":94.80,"rec":1.00,"naoRec":0,"pago":1.00,"vacancia":0,"wault":null,"liquidezMi":2,"ke":0.14,"g":0.02,"cri":"CDI + 1,60% (spread médio dos títulos privados); duration 5,4 anos; dividendo out estável em R$ 1,00","cerrado11":"01111111111","pvpReal":0.923,"trava":false,"recomendacao":"RADAR","porque":"AGUARDAR IFRI11: P/VP 0,92 cumpre a condição de entrada (< 1,00), CDI+1,60% e duration 5,4 anos; só substitui o CDII11 se o desconto passar de 10%.","fontes":"Carta do Gestor IFRI11 out/2026 (VP 94,8, cota 88,8); ClubeFII (01/12); liquidezMi estimativa NAO CONFIRMADO; cerrado11 provisório" }
+ "fiis": {
+  "HGLG11": {
+   "nome": "CSHG Logística",
+   "setor": "Logística",
+   "tipo": "Tijolo",
+   "indexador": "-",
+   "preco": null,
+   "precoData": null,
+   "vp": null,
+   "rec": null,
+   "naoRec": null,
+   "pago": null,
+   "vacancia": null,
+   "wault": null,
+   "liquidezMi": null,
+   "ke": 0.14,
+   "g": 0.02,
+   "cri": "",
+   "cerrado11": null,
+   "pvpReal": 0.87,
+   "trava": false,
+   "recomendacao": "COMPRAR",
+   "porque": "Triple-A de logística, desconto de ~13% sobre o VP e vacância ~2,9%; ciclo de Selic em queda favorece a colheita via valorização das cotas.",
+   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026",
+   "consenso": {
+    "tetoExposicaoPct": 10,
+    "risco": "baixo",
+    "racional": "Maior FII logístico, vacância baixa, P/VP ~0,87 na base do Comitê; receberá LVBI11 por troca a valor patrimonial."
+   }
+  },
+  "LVBI11": {
+   "nome": "VBI Logístico",
+   "setor": "Logística",
+   "tipo": "Tijolo",
+   "indexador": "-",
+   "preco": null,
+   "precoData": null,
+   "vp": null,
+   "rec": null,
+   "naoRec": null,
+   "pago": null,
+   "vacancia": null,
+   "wault": null,
+   "liquidezMi": null,
+   "ke": 0.14,
+   "g": 0.02,
+   "cri": "",
+   "cerrado11": null,
+   "pvpReal": 0.85,
+   "trava": false,
+   "recomendacao": "COMPRAR",
+   "porque": "Logístico de qualidade com desconto (P/VP ~0,85 na base) e vacância 0%, mas a fusão por troca a VP faz o peso migrar para HGLG11; aportar aqui só pelo desconto, limitando o teto.",
+   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026",
+   "consenso": {
+    "tetoExposicaoPct": 6,
+    "risco": "temporario",
+    "racional": "Será incorporado pelo HGLG11; teto menor para não duplicar exposição no mesmo ativo-destino."
+   }
+  },
+  "BTLG11": {
+   "nome": "BTG Logística",
+   "setor": "Logística",
+   "tipo": "Tijolo",
+   "indexador": "-",
+   "preco": null,
+   "precoData": null,
+   "vp": null,
+   "rec": null,
+   "naoRec": null,
+   "pago": null,
+   "vacancia": null,
+   "wault": null,
+   "liquidezMi": null,
+   "ke": 0.14,
+   "g": 0.02,
+   "cri": "",
+   "cerrado11": null,
+   "pvpReal": 0.92,
+   "trava": false,
+   "recomendacao": "COMPRAR",
+   "porque": "Ativos AAA, liquidez alta e P/VP ~0,92 na base; recorrente cobre o pago.",
+   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026",
+   "consenso": {
+    "tetoExposicaoPct": 10,
+    "risco": "baixo",
+    "racional": "Logística de alta liquidez, vacância ~2,1%, núcleo Tijolo Triple-A."
+   }
+  },
+  "HGRE11": {
+   "nome": "CSHG Real Estate",
+   "setor": "Lajes corporativas",
+   "tipo": "Tijolo",
+   "indexador": "-",
+   "preco": null,
+   "precoData": null,
+   "vp": null,
+   "rec": null,
+   "naoRec": null,
+   "pago": null,
+   "vacancia": null,
+   "wault": null,
+   "liquidezMi": null,
+   "ke": 0.14,
+   "g": 0.02,
+   "cri": "",
+   "cerrado11": null,
+   "pvpReal": 0.76,
+   "trava": false,
+   "recomendacao": "AGUARDAR",
+   "porque": "Desconto expressivo, porém lajes dependem da ocupação; peso reduzido por prudência, não bloqueio.",
+   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026",
+   "consenso": {
+    "tetoExposicaoPct": 4,
+    "risco": "temporario",
+    "racional": "Lajes com vacância ~5,9% e ciclo ainda frágil; desconto grande (P/VP ~0,76) mas peso calibrado."
+   }
+  },
+  "XPML11": {
+   "nome": "XP Malls",
+   "setor": "Shoppings",
+   "tipo": "Tijolo",
+   "indexador": "-",
+   "preco": null,
+   "precoData": null,
+   "vp": null,
+   "rec": null,
+   "naoRec": null,
+   "pago": null,
+   "vacancia": null,
+   "wault": null,
+   "liquidezMi": null,
+   "ke": 0.14,
+   "g": 0.02,
+   "cri": "",
+   "cerrado11": null,
+   "pvpReal": 0.82,
+   "trava": false,
+   "recomendacao": "COMPRAR",
+   "porque": "Desconto de ~18% com vacância ~5,3%; colheita na queda dos juros.",
+   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026",
+   "consenso": {
+    "tetoExposicaoPct": 8,
+    "risco": "baixo",
+    "racional": "Shoppings diversificados, P/VP ~0,82 na base; radar sem saldo."
+   }
+  },
+  "HGRU11": {
+   "nome": "CSHG Renda Urbana",
+   "setor": "Renda urbana",
+   "tipo": "Tijolo",
+   "indexador": "-",
+   "preco": null,
+   "precoData": null,
+   "vp": null,
+   "rec": null,
+   "naoRec": null,
+   "pago": null,
+   "vacancia": null,
+   "wault": null,
+   "liquidezMi": null,
+   "ke": 0.14,
+   "g": 0.02,
+   "cri": "",
+   "cerrado11": null,
+   "pvpReal": 0.89,
+   "trava": false,
+   "recomendacao": "COMPRAR",
+   "porque": "Carteira pulverizada e vacância mínima, desconto de ~11%.",
+   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026",
+   "consenso": {
+    "tetoExposicaoPct": 8,
+    "risco": "baixo",
+    "racional": "Varejo/renda urbana pulverizado, vacância ~0,8%, P/VP ~0,89."
+   }
+  },
+  "HGBS11": {
+   "nome": "Hedge Brasil Shopping",
+   "setor": "Shoppings",
+   "tipo": "Tijolo",
+   "indexador": "-",
+   "preco": null,
+   "precoData": null,
+   "vp": null,
+   "rec": null,
+   "naoRec": null,
+   "pago": null,
+   "vacancia": null,
+   "wault": null,
+   "liquidezMi": null,
+   "ke": 0.14,
+   "g": 0.02,
+   "cri": "",
+   "cerrado11": null,
+   "pvpReal": 0.84,
+   "trava": false,
+   "recomendacao": "COMPRAR",
+   "porque": "Desconto de ~16% e vacância ~4,7%; boa colheita na virada do ciclo.",
+   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026",
+   "consenso": {
+    "tetoExposicaoPct": 6,
+    "risco": "temporario",
+    "racional": "Shoppings com P/VP ~0,84; peso moderado."
+   }
+  },
+  "PMLL11": {
+   "nome": "Patria Malls",
+   "setor": "Shoppings",
+   "tipo": "Tijolo",
+   "indexador": "-",
+   "preco": null,
+   "precoData": null,
+   "vp": null,
+   "rec": null,
+   "naoRec": null,
+   "pago": null,
+   "vacancia": null,
+   "wault": null,
+   "liquidezMi": null,
+   "ke": 0.14,
+   "g": 0.02,
+   "cri": "",
+   "cerrado11": null,
+   "pvpReal": 0.82,
+   "trava": false,
+   "recomendacao": "AGUARDAR",
+   "porque": "Desconto de ~18%, mas fonte oficial recente NAO CONFIRMADA; manter peso baixo.",
+   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026",
+   "consenso": {
+    "tetoExposicaoPct": 3,
+    "risco": "temporario",
+    "racional": "Dados de gestor e liquidez baixa (R$ 5 mi/dia) pedem peso pequeno."
+   }
+  },
+  "RBVA11": {
+   "nome": "Rio Bravo Renda Varejo",
+   "setor": "Varejo",
+   "tipo": "Tijolo",
+   "indexador": "-",
+   "preco": null,
+   "precoData": null,
+   "vp": null,
+   "rec": null,
+   "naoRec": null,
+   "pago": null,
+   "vacancia": null,
+   "wault": null,
+   "liquidezMi": null,
+   "ke": 0.14,
+   "g": 0.02,
+   "cri": "",
+   "cerrado11": null,
+   "pvpReal": 0.75,
+   "trava": false,
+   "recomendacao": "AGUARDAR",
+   "porque": "Vacância ~9,7%, P/VP ~0,75 e cobertura ~69% do pago na base (queda de rendimento); nao e \"o bicho pegou\" sem prova de colapso, mas fundamentos nao justificam peso.",
+   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026",
+   "consenso": {
+    "tetoExposicaoPct": 1,
+    "risco": "alto",
+    "racional": "Pela régua humanizada nao ha insolvencia confirmada: sai da Quarentena para peso minimo (1%)."
+   }
+  },
+  "KNRI11": {
+   "nome": "Kinea Renda Imobiliária",
+   "setor": "Híbrido",
+   "tipo": "Tijolo",
+   "indexador": "-",
+   "preco": null,
+   "precoData": null,
+   "vp": null,
+   "rec": null,
+   "naoRec": null,
+   "pago": null,
+   "vacancia": null,
+   "wault": null,
+   "liquidezMi": null,
+   "ke": 0.14,
+   "g": 0.02,
+   "cri": "",
+   "cerrado11": null,
+   "pvpReal": 0.93,
+   "trava": false,
+   "recomendacao": "COMPRAR",
+   "porque": "Núcleo de segurança com vacância ~1,8% e liquidez alta.",
+   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026",
+   "consenso": {
+    "tetoExposicaoPct": 10,
+    "risco": "baixo",
+    "racional": "Híbrido diversificado e gestora de 1a linha; P/VP ~0,93."
+   }
+  },
+  "HSLG11": {
+   "nome": "HSI Logística",
+   "setor": "Logística",
+   "tipo": "Tijolo",
+   "indexador": "-",
+   "preco": null,
+   "precoData": null,
+   "vp": null,
+   "rec": null,
+   "naoRec": null,
+   "pago": null,
+   "vacancia": null,
+   "wault": null,
+   "liquidezMi": null,
+   "ke": 0.14,
+   "g": 0.02,
+   "cri": "",
+   "cerrado11": null,
+   "pvpReal": 0.69,
+   "trava": false,
+   "recomendacao": "AGUARDAR",
+   "porque": "P/VP ~0,69 e vacância 0%, mas liquidez de R$ 1,7 mi/dia e historico curto; peso pequeno.",
+   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026",
+   "consenso": {
+    "tetoExposicaoPct": 2,
+    "risco": "alto",
+    "racional": "Sai da Quarentena (sem insolvência confirmada), peso 2%: liquidez baixa e cobertura ~95% na base."
+   }
+  },
+  "JSRE11": {
+   "nome": "JS Real Estate",
+   "setor": "Lajes corporativas",
+   "tipo": "Tijolo",
+   "indexador": "-",
+   "preco": null,
+   "precoData": null,
+   "vp": null,
+   "rec": null,
+   "naoRec": null,
+   "pago": null,
+   "vacancia": null,
+   "wault": null,
+   "liquidezMi": null,
+   "ke": 0.14,
+   "g": 0.02,
+   "cri": "",
+   "cerrado11": null,
+   "pvpReal": 0.59,
+   "trava": false,
+   "recomendacao": "AGUARDAR",
+   "porque": "Desconto muito grande exige confirmar o VP oficial antes de ampliar o peso.",
+   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026",
+   "consenso": {
+    "tetoExposicaoPct": 3,
+    "risco": "temporario",
+    "racional": "Lajes premium, P/VP ~0,59 na base; dado de VP merece conferencia."
+   }
+  },
+  "ALZR11": {
+   "nome": "Alianza Trust",
+   "setor": "Híbrido",
+   "tipo": "Tijolo",
+   "indexador": "-",
+   "preco": null,
+   "precoData": null,
+   "vp": null,
+   "rec": null,
+   "naoRec": null,
+   "pago": null,
+   "vacancia": null,
+   "wault": null,
+   "liquidezMi": null,
+   "ke": 0.14,
+   "g": 0.02,
+   "cri": "",
+   "cerrado11": null,
+   "pvpReal": 0.92,
+   "trava": false,
+   "recomendacao": "COMPRAR",
+   "porque": "Contratos longos e desconto moderado.",
+   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026",
+   "consenso": {
+    "tetoExposicaoPct": 6,
+    "risco": "temporario",
+    "racional": "Renda urbana/híbrido, P/VP ~0,92, vacância 0%."
+   }
+  },
+  "HGCR11": {
+   "nome": "CSHG Recebíveis Imobiliários",
+   "setor": "Papel",
+   "tipo": "Papel",
+   "indexador": "IPCA",
+   "preco": null,
+   "precoData": null,
+   "vp": null,
+   "rec": null,
+   "naoRec": null,
+   "pago": null,
+   "vacancia": null,
+   "wault": null,
+   "liquidezMi": null,
+   "ke": 0.14,
+   "g": 0.02,
+   "cri": "NAO CONFIRMADO (composicao, LTV e concentracao nao verificados em informe oficial)",
+   "cerrado11": null,
+   "pvpReal": 0.92,
+   "trava": false,
+   "recomendacao": "COMPRAR",
+   "porque": "Carteira de CRI High Grade com indexador IPCA; ganho na virada do ciclo.",
+   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026",
+   "consenso": {
+    "tetoExposicaoPct": 6,
+    "risco": "baixo",
+    "racional": "Papel IPCA, P/VP ~0,92 na base, cobertura 100%; dentro do teto de 40% do bloco."
+   }
+  },
+  "AFHI11": {
+   "nome": "AF Invest CRI",
+   "setor": "Papel",
+   "tipo": "Papel",
+   "indexador": "IPCA",
+   "preco": null,
+   "precoData": null,
+   "vp": null,
+   "rec": null,
+   "naoRec": null,
+   "pago": null,
+   "vacancia": null,
+   "wault": null,
+   "liquidezMi": null,
+   "ke": 0.14,
+   "g": 0.02,
+   "cri": "NAO CONFIRMADO (composicao, LTV e concentracao nao verificados em informe oficial)",
+   "cerrado11": null,
+   "pvpReal": 0.96,
+   "trava": false,
+   "recomendacao": "COMPRAR",
+   "porque": "Recorrente cobre ~81% do pago na base; exige cobertura >= 95% para peso cheio.",
+   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026",
+   "consenso": {
+    "tetoExposicaoPct": 3,
+    "risco": "temporario",
+    "racional": "Papel IPCA com P/VP ~0,96; cobertura ~81% do pago, entao teto menor."
+   }
+  },
+  "KNSC11": {
+   "nome": "Kinea Securities",
+   "setor": "Papel",
+   "tipo": "Papel",
+   "indexador": "Misto",
+   "preco": null,
+   "precoData": null,
+   "vp": null,
+   "rec": null,
+   "naoRec": null,
+   "pago": null,
+   "vacancia": null,
+   "wault": null,
+   "liquidezMi": null,
+   "ke": 0.14,
+   "g": 0.02,
+   "cri": "NAO CONFIRMADO (composicao, LTV e concentracao nao verificados em informe oficial)",
+   "cerrado11": null,
+   "pvpReal": 0.96,
+   "trava": false,
+   "recomendacao": "COMPRAR",
+   "porque": "Composição mista IPCA/CDI e desconto pequeno.",
+   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026",
+   "consenso": {
+    "tetoExposicaoPct": 4,
+    "risco": "baixo",
+    "racional": "Papel misto, P/VP ~0,96, cobertura 100%."
+   }
+  },
+  "KNCR11": {
+   "nome": "Kinea Rendimentos",
+   "setor": "Papel",
+   "tipo": "Papel",
+   "indexador": "CDI",
+   "preco": null,
+   "precoData": null,
+   "vp": null,
+   "rec": null,
+   "naoRec": null,
+   "pago": null,
+   "vacancia": null,
+   "wault": null,
+   "liquidezMi": null,
+   "ke": 0.14,
+   "g": 0.02,
+   "cri": "NAO CONFIRMADO (composicao, LTV e concentracao nao verificados em informe oficial)",
+   "cerrado11": null,
+   "pvpReal": 1,
+   "trava": false,
+   "recomendacao": "AGUARDAR",
+   "porque": "Papel CDI de qualidade, mas nao se paga agio; aguardar P/VP <= 1,00.",
+   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026",
+   "consenso": {
+    "tetoExposicaoPct": 0,
+    "risco": "baixo",
+    "racional": "TRAVA: P/VP > 1,00 (base 1,004; fonte web cita 1,03). Sem aporte enquanto agio."
+   }
+  },
+  "CDII11": {
+   "nome": "VOLT/Vinci FI-Infra CDI",
+   "setor": "Papel",
+   "tipo": "Papel",
+   "indexador": "CDI",
+   "preco": null,
+   "precoData": null,
+   "vp": null,
+   "rec": null,
+   "naoRec": null,
+   "pago": null,
+   "vacancia": null,
+   "wault": null,
+   "liquidezMi": null,
+   "ke": 0.14,
+   "g": 0.02,
+   "cri": "NAO CONFIRMADO (composicao, LTV e concentracao nao verificados em informe oficial)",
+   "cerrado11": null,
+   "pvpReal": 0.91,
+   "trava": false,
+   "recomendacao": "COMPRAR",
+   "porque": "Desconto de ~9% e indexado ao CDI; hedge se juros ficarem altos.",
+   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026",
+   "consenso": {
+    "tetoExposicaoPct": 4,
+    "risco": "temporario",
+    "racional": "FI-Infra CDI com P/VP ~0,91; liquidez média."
+   }
+  },
+  "JURO11": {
+   "nome": "Valora FI-Infra IPCA",
+   "setor": "Papel",
+   "tipo": "Papel",
+   "indexador": "IPCA",
+   "preco": null,
+   "precoData": null,
+   "vp": null,
+   "rec": null,
+   "naoRec": null,
+   "pago": null,
+   "vacancia": null,
+   "wault": null,
+   "liquidezMi": null,
+   "ke": 0.14,
+   "g": 0.02,
+   "cri": "NAO CONFIRMADO (composicao, LTV e concentracao nao verificados em informe oficial)",
+   "cerrado11": null,
+   "pvpReal": 0.93,
+   "trava": false,
+   "recomendacao": "COMPRAR",
+   "porque": "Debentures incentivadas IPCA; peso pequeno por historico curto.",
+   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026",
+   "consenso": {
+    "tetoExposicaoPct": 3,
+    "risco": "temporario",
+    "racional": "FI-Infra IPCA, P/VP ~0,93, cobertura 100%, gestor menor."
+   }
+  },
+  "IFRI11": {
+   "nome": "Infra CDI (monitorado)",
+   "setor": "Papel",
+   "tipo": "Papel",
+   "indexador": "CDI",
+   "preco": null,
+   "precoData": null,
+   "vp": null,
+   "rec": null,
+   "naoRec": null,
+   "pago": null,
+   "vacancia": null,
+   "wault": null,
+   "liquidezMi": null,
+   "ke": 0.14,
+   "g": 0.02,
+   "cri": "NAO CONFIRMADO (composicao, LTV e concentracao nao verificados em informe oficial)",
+   "cerrado11": null,
+   "pvpReal": 0.92,
+   "trava": false,
+   "recomendacao": "RADAR",
+   "porque": "Monitorar; entra só se P/VP < 1,00 e dados oficiais confirmados.",
+   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026",
+   "consenso": {
+    "tetoExposicaoPct": 0,
+    "risco": "temporario",
+    "racional": "Só monitorada: P/VP ~0,92 na base, mas liquidez R$ 2 mi/dia."
+   }
   }
+ }
 }
 ```
 

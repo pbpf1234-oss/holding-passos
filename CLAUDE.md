@@ -31,13 +31,17 @@ comprando bons ativos a preços com margem de segurança e reinvestindo os prove
 - **Postura de gestor:** para TODO ativo da carteira e do radar (saldo R$ 0,00) os especialistas entregam recomendação convicta
   ("CHEGOU A HORA DE COMPRAR [TICKER] PORQUE..." ou "AGUARDAR [TICKER] PORQUE..."), com composição (ex.: % CDI × % IPCA nos FIIs de papel),
   gatilho do ciclo de juros e potencial de colheita na virada do ciclo.
-## PRINCIPIO SUPREMO (ordem do dono, 03/12/2026): QUALIDADE E SEGURANCA ACIMA DE TUDO, EM TODAS AS 5 CLASSES
-O motor de aporte NAO persegue o ativo mais barato nem o maior yield de curto prazo: ancora o patrimonio nos ativos mais solidos, perenes e seguros de cada classe; o PRECO e apenas filtro contra bolha/agio absurdo. Sua analise deve evidenciar QUALIDADE (moat, balanco, previsibilidade de caixa, governanca, risco de credito/vacancia) e dizer com clareza quando um ativo e ciclico, politico ou de risco alto.
-- Acoes (35%): peso comandado pela Nota Qualitativa = (Nota Buffett + Nota Cerrado) / 2. Nucleo de qualidade = nota >= 7,75 (>= 8,5 e o topo); ciclicas e risco politico/governanca (VALE3, CMIG4, PETR4, BBAS3) sofrem trava.
-- FIIs (22%): nucleo Tijolo Triple-A (HGLG11, BTLG11, LVBI11, HGRE11, XPML11, HGRU11, KNRI11, HGBS11) com P/VP <= 1,03 e vacancia controlada, peso pela nota do Cerrado (13 = maior fatia, sem punir P/FFO); Papel & FI-Infra no maximo 40% do bloco, so High Grade/Middle Risk prime (nota >= 11/13), travado se P/VP > 1,00.
-- Internacional (25%): nucleo VOO + SPHQ + XLP = 65% a 70% do bloco, mais IAU, VEA, VWO e IXC para protecao anticiclica.
-- Renda Fixa (15%): 100% Tesouro Direto (IPCA+ longo / Selic) ou emissor bancario AAA com FGC no secundario da AUVP/BTG; proibido credito privado de risco alto.
-- Cripto (3%): 100% Bitcoin; proibido qualquer outro criptoativo.
+## REGRA SUPREMA (ordem do dono, 03/12/2026): INTELIGENCIA HUMANIZADA, CONSENSO DE COMITE E PROPORCIONALIDADE DE RISCO
+**Texto integral e obrigatorio para todos os cards: `prompts/regra_suprema_consenso.md`.** O sistema opera como um **COMITE DE GESTORES SENIORES DE PATRIMONIO**: os especialistas analisam o contexto economico real de cada
+negocio, debatem pros e contras e chegam a um **consenso humanizado** sobre o **peso-alvo** de cada ativo. **Proibidas as travas mecanicas cegas ("guilhotinas de planilha")**.
+1. **Bloqueio total (aporte R$ 0,00) x reducao proporcional.** Quarentena/bloqueio so quando "o bicho pegou mesmo": risco real de quebra/insolvencia, fraude contabil grave, prejuizo operacional cronico sem reversao, deterioracao terminal de governanca.
+   Unica trava automatica mantida: **FII de Papel com P/VP > 1,00** (nao se paga agio em papel). Todo o resto e **calibragem humanizada**: nenhuma empresa solida ou fundo de qualidade e bloqueado por indicador isolado; com risco temporario
+   (endividamento pos-investimento, ciclo de juros, inadimplencia pontual de setor, cobertura de FFO 70-100%, carencia de locacao) os especialistas **reduzem proporcionalmente o peso-alvo e o teto de exposicao** (ex.: 2% ou 4% em vez de 8-10%) e explicam em linguagem humana.
+2. **Campo `consenso`** por ativo (`tetoExposicaoPct` 0-10, `risco`, `racional`), gravado em `premissas.json` por `aplicar_pareceres.ps1` (consenso final = json do parecer 06; sem ele, media das propostas 02-05) e lido pelo motor (`val.consenso`).
+3. **Papeis:** 01 CEO nao calcula, despacha e consolida o consenso final com justificativa executiva; 02+03 avaliam o negocio como donos (seguradora asset-light com payout 90-96% **nao e dividend trap**; banco calibra por ROE/P-VP/margem; Klabin pos-Puma II e colheita futura, nao Quarentena;
+   eletricas/saneamento por regulacao, concessao, capex); 04 Tijolo e o nucleo de seguranca (60-70% do bloco, cobertura 70-100% nunca bloqueia), Papel/FI-Infra 30-40% com cobertura >= 95% e P/VP <= 1,00; 05 ancora o internacional em VOO/SPHQ/XLP + IAU/VEA/VWO/IXC, RF anticiclica e BTC;
+   06 e **contraponto construtivo** (nao bloqueia): aponta riscos reais para dosar o peso (fusao LVBI11/HGLG11 incluida).
+4. **Mantidos como metas, nao travas:** classes 35/25/22/15/3 sobre o patrimonio **pos-aporte**, teto 10% por ativo e 15% por setor, Papel <= 40% do bloco FIIs, RF so Tesouro/AAA com FGC, cripto so Bitcoin.
 
 ## Documentos-mestre (leia antes de decidir)
 1. `01_POLICY.md` — bandas, teto setorial, política de renda fixa anticíclica, regras de venda.
@@ -49,7 +53,7 @@ O motor de aporte NAO persegue o ativo mais barato nem o maior yield de curto pr
 |---|---|
 | `premissas.json` | **Fonte da verdade** editável: posições, premissas de valuation, critérios do Cerrado, teses. |
 | `valuation.ps1` | Motor: lê `premissas.json`, calcula DCF/Bazin/Graham/notas e gera `carteira_dados.json`. |
-| `motor_aporte.js` | **Motor de aporte pós-aporte em cascata** (fonte única do app e da simulação): base = patrimônio atual + aporte (caixa liberado); teto 10%/ativo e 15%/setor no pós-aporte; Nível 0 bloqueio (quarentena, veto do Advogado, Papel P/VP > 1 ou sem P/VP oficial, cobertura < 100%, sem nota/preço, teto atingido), Nível 1 compra convicta (abaixo do preço-teto, ∝ Nota Final), Nível 2 escoamento (Nota Final ≥ 7,5, penalizado pela distância acima do teto), modo estrito = sem Nível 2. `limiteAporte` e `vetoAdvogado` em `premissas.json` são os vetos/rebaixes do Advogado. |
+| `motor_aporte.js` | **Motor de aporte pos-aporte** (fonte unica do app e da simulacao): base = patrimonio atual + aporte (caixa liberado); metas de classe 35/25/22/15/3, teto 10%/ativo e 15%/setor, Papel <= 40% dos FIIs. **Sem guilhotinas:** Nivel 0 (R$ 0,00) so para Quarentena/Perda de Fundamento ("o bicho pegou"), sem preco e Papel com P/VP > 1; todo o resto e elegivel com peso = qualidade^3 x fator de risco do `consenso` (teto calibrado / 10) e teto de exposicao `val.consenso.tetoExposicaoPct`. Rotulos: Nivel 1 (Abaixo do Teto) / Nivel 2 (Qualidade Plausivel); modo estrito = so Nivel 1. |
 | `simular_dia25.ps1` | Roda o `motor_aporte.js` em Edge headless com o `carteira_dados.json` (`-Aporte 50000`, `-Estrito`) e grava `saida/simulacao_dia25[_estrito].md/.json` com a auditoria (sobra, tetos, notas). |
 | `carteira_dados.json` | Gerado — lido pelo app (`app.js` → `carregarDados()`). Não editar à mão, exceto `alertas`/`boletim` pelo robô. |
 | `varredura_noturna.ps1` | Robô local 18:30 (seg–sex): cobertura diária ou Comitê Mensal no dia 25 (blindado: fetch + reset --hard, PATH explícito). |
@@ -74,7 +78,7 @@ Pesquisa web, DCF, Bazin, Graham, Cerrado, Buffett e leitura de RI/informes são
 | 03. MESA AÇÕES — VALUATION & QUANT | DCF conservador com **margem dinâmica**, Bazin recorrente, Graham (ticker exato da custódia, nunca Units), Fórmula Mágica; regras setoriais (bancos/seguradoras sem EV/EBIT nem Dív.Líq./EBITDA; elétricas/saneamento com Dív.Líq./EBITDA, RAP, concessão, capex) | `prompts/ordem_03_valuation.md` | `parecer_03_valuation.md` |
 | 04. MESA FIIs (PAPEL & TIJOLO) | Carteira Ideal de 19 FIIs (inclui radar R$ 0,00): Cerrado FIIs (0–13), cobertura do FFO recorrente ≥ 100%, P/VP real, Gordon recorrente; Papel: indexador IPCA×CDI, spread, LTV, concentração, **trava P/VP > 1,00**; Tijolo: vacância, WAULT, inquilinos, custo de reposição | `prompts/ordem_04_fiis.md` | `parecer_04_fiis.md` |
 | 05. MESA MACRO & EXTERIOR | Ciclo de juros EUA/Brasil, IPCA, curva prefixada, câmbio, valuation global → **ranking anticíclico dos 7 ETFs** (SPHQ, VOO, XLP, VWO, VEA, IXC, IAU) e **estratégia anticíclica de Renda Fixa** (Selic alta + curva aberta → travar Prefixado longo gordo ou IPCA+ > 6,5%; Selic baixa + spread aberto → CDI+/%CDI alto) | `prompts/ordem_05_macro.md` | `parecer_05_macro.md` |
-| 06. ADVOGADO DO DIABO & AUDITORIA | Entra **depois** dos 02–05: ataca premissas otimistas, caça dividend traps, confere a trava P/VP > 1 do Papel, alerta sobre a fusão LVBI11 → HGLG11, garante que topo/resumo do card não contradiz o Valuation do Comitê nem o rodapé e roda o validador | `prompts/ordem_06_advogado.md` | `parecer_06_advogado.md` |
+| 06. ADVOGADO DO DIABO & AUDITORIA | Entra **depois** dos 02–05: contraponto construtivo: ataca premissas otimistas, caca dividend traps de verdade, confere a trava P/VP > 1 do Papel, alerta sobre a fusão LVBI11 → HGLG11, garante que topo/resumo do card não contradiz o Valuation do Comitê nem o rodapé e roda o validador | `prompts/ordem_06_advogado.md` | `parecer_06_advogado.md` |
 
 Cada especialista roda no **seu próprio card/terminal** (contexto isolado, sem ver os outros). Cada parecer traz dados com **fonte e data**, número por ativo,
 o que **não foi confirmado**, recomendação convicta ("CHEGOU A HORA DE COMPRAR [TICKER] PORQUE..." / "AGUARDAR [TICKER] PORQUE...") e termina com um bloco
@@ -87,7 +91,7 @@ Preço máximo = DCF × (1 − margem). O piso de 20% continua valendo para FIIs
 ### Fluxo (cada passo só começa quando o anterior passou)
 1. `orquestrador_maestri.ps1 -Fase despachar` → ordem **em paralelo** aos cards 02, 03, 04, 05 (`maestri ask --batch`); confere pareceres **completos** (última linha `## FIM DO PARECER`, mais novos que o despacho).
 2. CEO transcreve (`aplicar_pareceres.ps1` lê o último bloco ```json de cada parecer → `premissas.json`; nenhuma análise; dado nulo = mantém o anterior) e roda `valuation.ps1`.
-3. `orquestrador_maestri.ps1 -Fase auditar` → aciona o **06** e roda `validar_dados.ps1`; o CEO responde por escrito a cada **VETA/REBAIXA**.
+3. `orquestrador_maestri.ps1 -Fase auditar` → aciona o **06** e roda `validar_dados.ps1`; o 06 emite o **consenso final de peso-alvo** (json) e o CEO responde por escrito a cada **CALIBRA/QUARENTENA** que divergir dos cards 02-05.
 4. Consolida `carteira_dados.json`/relatório (tabelas com `validar_dados.ps1 -Tabelas`, seção `## Parecer do Advogado do Diabo`) e `orquestrador_maestri.ps1 -Fase publicar` (exige pareceres 02–06 completos + validador ZERO → `git pull --rebase`, add, commit, push, ntfy).
 `-Fase status` mostra o estado. Despacho parcial (`-Cards 02`) não reinicia a rodada. Sem Maestri (servidor headless, exit 10) → **fallback: ferramenta `Agent`** com os mesmos papéis.
 Detalhes técnicos: o CLI é `$env:MAESTRI_CLI` (pipe `MAESTRI_PIPE`); `ask` bloqueia até o card ficar ocioso; **não reenviar** ordem após timeout (usar `maestri check`);
@@ -130,7 +134,8 @@ Graham = √(22,5×LPA×VPA), Bazin = DPA ÷ DY mínimo (6% perene / 8% cíclica
 ### Proibições
 - Pular a Fase 1 ou a Fase 2, ou "resumir" o que os subagentes deveriam fazer. Se a ferramenta `Agent` falhar, **abortar** e avisar — nunca improvisar a análise sozinho.
 - Passar o parecer de um especialista a outro antes da Fase 2 (quebra o isolamento).
-- Publicar recomendação de compra que o Advogado do Diabo vetou sem justificativa escrita do CEO.
+- Usar trava mecanica cega (nota, payout, cobertura, P/VP de tijolo) para zerar um ativo: so "o bicho pegou" (Quarentena) zera; o resto se calibra com `consenso`.
+- Publicar sem a ata do consenso (`comite.ata` em `carteira_dados.json`) e sem justificativa escrita do CEO onde divergiu do 06.
 
 ## Regras de engenharia
 - PowerShell 5.1 lê `.ps1` sem BOM como ANSI: scripts com acentos (`valuation.ps1`) ficam em **UTF-8 com BOM**;

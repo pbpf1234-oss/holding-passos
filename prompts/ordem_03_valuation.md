@@ -34,20 +34,8 @@ Inclua tambem, por ativo, "preco" (fechamento mais recente confirmado, em R$) e 
 RODADA COMPLETA: reavalie com cotações e fundamentos ATUALIZADOS e adote postura de gestor de convicção.
 **A última linha do arquivo deve ser exatamente:** `## FIM DO PARECER`
 
-
-## RODADA DIA 25 (simulacao 03/12/2026) - ORDEM ADICIONAL DO CEO
-O aporte simulado e de R$ 50.000,00 (patrimonio pos-aporte R$ 54.638,85; teto por ativo 10% = R$ 5.463,88; teto por setor 15% = R$ 8.195,83). O motor de aporte distribui em cascata: Nivel 1 = ativo elegivel ABAIXO do preco-teto, proporcional a Nota Final; Nivel 2 = escoamento para ativos de Nota Final >= 7,5 fora de quarentena. Por isso TODO ativo precisa de dados completos e atuais. **Pesquise de novo na web; NAO restaure nem copie parecer do arquivo.** Sobrescreva o seu parecer, termine com o bloco json e a linha ## FIM DO PARECER.
-
-### Card 03 - tarefas extras
-1. Recalcule cotacoes reais (preco, precoData) e premissas das 15 acoes. **Confira o ticker exato da custodia** (KLBN4/SAPR4/ALUP4, nunca units; PN/ON nao se misturam) em preco, LPA, VPA e DPA. Se o preco-teto ficou abaixo do preco de quase todas as acoes, diga se o motivo e (a) premissa conservadora legitima ou (b) erro de dado/ticker, e corrija o dado.
-2. Informe `status` (Saudavel/Quarentena) coerente com o card 02 e o seu DCF.
-3. Nao invente: dado nao confirmado = NAO CONFIRMADO.
-
-
-## PRINCIPIO SUPREMO (ordem do dono, 03/12/2026): QUALIDADE E SEGURANCA ACIMA DE TUDO, EM TODAS AS 5 CLASSES
-O motor de aporte NAO persegue o ativo mais barato nem o maior yield de curto prazo: ancora o patrimonio nos ativos mais solidos, perenes e seguros de cada classe; o PRECO e apenas filtro contra bolha/agio absurdo. Sua analise deve evidenciar QUALIDADE (moat, balanco, previsibilidade de caixa, governanca, risco de credito/vacancia) e dizer com clareza quando um ativo e ciclico, politico ou de risco alto.
-- Acoes (35%): peso comandado pela Nota Qualitativa = (Nota Buffett + Nota Cerrado) / 2. Nucleo de qualidade = nota >= 7,75 (>= 8,5 e o topo); ciclicas e risco politico/governanca (VALE3, CMIG4, PETR4, BBAS3) sofrem trava.
-- FIIs (22%): nucleo Tijolo Triple-A (HGLG11, BTLG11, LVBI11, HGRE11, XPML11, HGRU11, KNRI11, HGBS11) com P/VP <= 1,03 e vacancia controlada, peso pela nota do Cerrado (13 = maior fatia, sem punir P/FFO); Papel & FI-Infra no maximo 40% do bloco, so High Grade/Middle Risk prime (nota >= 11/13), travado se P/VP > 1,00.
-- Internacional (25%): nucleo VOO + SPHQ + XLP = 65% a 70% do bloco, mais IAU, VEA, VWO e IXC para protecao anticiclica.
-- Renda Fixa (15%): 100% Tesouro Direto (IPCA+ longo / Selic) ou emissor bancario AAA com FGC no secundario da AUVP/BTG; proibido credito privado de risco alto.
-- Cripto (3%): 100% Bitcoin; proibido qualquer outro criptoativo.
+## REGRA SUPREMA — CONSENSO HUMANIZADO (OBRIGATÓRIO, ordem do dono 03/12/2026)
+**Leia primeiro `prompts/regra_suprema_consenso.md`** e obedeça: nada de guilhotinas. Pesquise de novo na web (NÃO copie parecer antigo) e sobrescreva seu parecer.
+Tarefas desta rodada: (1) DCF, Bazin, Graham e Fórmula Mágica das 15 ações com a natureza do setor respeitada (bancos/seguradoras sem EV/EBIT nem Dív.Líq./EBITDA; elétricas/saneamento com RAP/concessão/capex);
+(2) lucro não recorrente e payout alto de seguradora asset-light **não são dividend trap**; (3) para CADA ação inclua no json o campo `consenso` (`tetoExposicaoPct`, `risco`, `racional`) do ponto de vista do valuation
+(margem de segurança, alavancagem e trajetória de desalavancagem, qualidade do caixa).
