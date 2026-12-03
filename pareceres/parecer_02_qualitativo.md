@@ -1,7 +1,7 @@
 # PARECER 02 - MESA ACOES QUALITATIVO (BUFFETT & CERRADO) - Comite Mensal 03/12/2026
 
 ## Transparencia sobre fontes (leia primeiro)
-- Esta rodada **nao refez pesquisa web propria**: usei como base os dados do 3T26 ja registrados em `premissas.json` (fontes secundarias: dadosdemercado, Fundamentus, imprensa 3T26, de 02-03/12/2026). **Tudo segue NAO CONFIRMADO em RI/CVM/B3**; nenhum numero novo foi inventado.
+- Pesquisa web refeita em 03/12/2026 para os 6 ativos reavaliados (KLBN4, BBAS3, SAPR4, CMIG4, VALE3, PETR4): numeros do 3T26 conferidos em **fontes secundarias de imprensa** (acionista.com.br, Seu Dinheiro, Investidor10, Genial, Gov. PR, BB Investalk, Brapi), com pequenas divergencias entre fontes. Release de RI **nao foi lido**: tudo segue NAO CONFIRMADO em RI/CVM/B3. Os outros 9 ativos (WEGE3, ITSA4, ABEV3, BBDC3, EGIE3, FLRY3, PSSA3, BBSE3, ALUP4) **nao foram pesquisados de novo**: usam os dados ja em `premissas.json`. Nenhum numero foi inventado.
 - Pilares e Cerrado reavaliados pela regua da Regra Suprema (consenso humanizado): endividamento pos-investimento, ciclo e estatal calibram peso, nao bloqueiam. Mudanca relevante: **KLBN4, SAPR4 e PETR4 saem de Quarentena e BBAS3 sai de Perda de Fundamento** do ponto de vista qualitativo ("o bicho pegou?" = nao: nenhuma tem risco de insolvencia, fraude ou prejuizo cronico), com teto de exposicao reduzido (2-3%).
 - Cerrado: bit 1 (ROE 5a, automatico), 16 e 17 sao do motor; bits 2-15 mantidos da rodada anterior (BBAS3 ja revisado: moat e gestao = 0). Pendente confirmar em RI: ROE 5a de SAPR4 (14,9%) e FLRY3 (12,3%) e o bit 5 de KLBN4.
 - Setores: Bancos = BBAS3+ITSA4+BBDC3; Energia Eletrica = CMIG4+EGIE3+ALUP4 (somam no teto setorial de 15%).
@@ -11,19 +11,19 @@
 - Pilares (competencia/moat/ROE-ROIC/owner earnings/gestao/preco-valor): 7/6/5/3/7/7 -> **Nota Buffett 5.8**, moat **Medio**
 - Cerrado (bits 1-15): `100001111111101` (bit 1 automatico por roe5a)
 - Consenso: teto 3% (temporario) - Klabin esta mais endividada porque investiu pesado em expansao (Puma II) e vai colher na frente; nao e insolvencia, entao sai da Quarentena e tem peso reduzido (3%) ate a desalavancagem mostrar tracao.
-- **AGUARDAR KLBN4 PORQUE Lider integrada de papel para embalagem + celulose, florestas proprias e custo-caixa baixo; 3T26 com lucro -18%, alavancagem ~3,3x e caixa livre fraco por causa do Puma II.**
+- **AGUARDAR KLBN4 PORQUE Lider integrada de papel para embalagem + celulose, florestas proprias e custo-caixa baixo; 3T26 com lucro -18%, divida liquida ~R$ 24,0 bi (-8% a/a), alavancagem 3,3x e caixa livre fraco por causa do Puma II; vencimentos do Puma II alongados em 15/10/26 (A-Loan 2034, B-Loan 2033).**
 
 ### CMIG4 - Energia Eletrica / Integrada (MG)
 - Pilares (competencia/moat/ROE-ROIC/owner earnings/gestao/preco-valor): 6/5/7/6/5/7 -> **Nota Buffett 6.0**, moat **Fraco**
 - Cerrado (bits 1-15): `111111111000110` (bit 1 automatico por roe5a)
 - Consenso: teto 5% (temporario) - Negocio perene e rentavel, porem controlador politico e lucro nao recorrente pedem prudencia: meio peso (5%). Sobe se a privatizacao/governanca avancar.
-- **AGUARDAR CMIG4 PORQUE Caixa e dividendos fortes, mas lucro do 3T26 inflado por reversao de provisao (R$ 1,07 bi; ajustado ~R$ 923 mi), estatal de MG com risco politico e vencimento de concessoes.**
+- **AGUARDAR CMIG4 PORQUE Caixa e dividendos fortes, mas lucro do 3T26 inflado por reversao de provisao (impacto positivo de R$ 774,6 mi; reportado R$ 1,717 bi vs ajustado R$ 922,8 mi, +18%), estatal de MG com risco politico e vencimento de concessoes.**
 
 ### BBAS3 - Bancos / Varejo, Agro e Governo
 - Pilares (competencia/moat/ROE-ROIC/owner earnings/gestao/preco-valor): 7/4/2/3/3/6 -> **Nota Buffett 4.2**, moat **Fraco**
 - Cerrado (bits 1-15): `111011111010110` (bit 1 automatico por roe5a)
 - Consenso: teto 2% (alto) - Quebra de tese temporaria do agro, sem risco de insolvencia: nao bloqueamos, mas deixamos peso minimo (2%) ate o ROE voltar perto de 15%.
-- **AGUARDAR BBAS3 PORQUE 3T26: ROE ~2,8%, guidance 2026 cortado, inadimplencia agro ~6,9%, payout 25%; risco de uso politico. Mas segue lucrativo, com Basileia ~13,5% e negocia abaixo de 0,5x VP.**
+- **AGUARDAR BBAS3 PORQUE 3T26: ROE ~2,8%, guidance 2026 cortado, inadimplencia >90d 6,08% (agro 6,92%, cobertura ~138%), custo do credito R$ 21,2 bi, guidance 2026 R$ 9-11 bi, payout minimo 25%, CET1 10,80%; risco de uso politico. Mas segue lucrativo, com Basileia ~13,5% e negocia abaixo de 0,5x VP.**
 
 ### WEGE3 - Bens de Capital / Motores e Automacao
 - Pilares (competencia/moat/ROE-ROIC/owner earnings/gestao/preco-valor): 9/8/9/8/9/4 -> **Nota Buffett 7.8**, moat **Forte**
@@ -53,7 +53,7 @@
 - Pilares (competencia/moat/ROE-ROIC/owner earnings/gestao/preco-valor): 8/6/6/6/5/7 -> **Nota Buffett 6.3**, moat **Medio**
 - Cerrado (bits 1-15): `111000111110100` (bit 1 automatico por roe5a)
 - Consenso: teto 4% (temporario) - Ciclo de commodity contra, sem risco de quebra: peso reduzido (4%) por ciclicidade, nao bloqueio.
-- **AGUARDAR VALE3 PORQUE Minerio de alto teor e custo baixo, mas ciclica: lucro -53% no 3T26, divida liquida ~US$ 16,4 bi, passivos ambientais e interferencia politica na governanca.**
+- **AGUARDAR VALE3 PORQUE Minerio de alto teor e custo baixo, mas ciclica: lucro -53% no 3T26, lucro US$ 1,255 bi (abaixo do consenso US$ 1,5 bi), divida liquida expandida US$ 16,4 bi (>US$ 15 bi reduz chance de extraordinario; prioriza recompra), passivos ambientais e interferencia politica na governanca.**
 
 ### EGIE3 - Energia Eletrica / Geracao
 - Pilares (competencia/moat/ROE-ROIC/owner earnings/gestao/preco-valor): 9/7/6/6/7/6 -> **Nota Buffett 6.8**, moat **Medio**
@@ -77,7 +77,7 @@
 - Pilares (competencia/moat/ROE-ROIC/owner earnings/gestao/preco-valor): 6/5/6/7/3/8 -> **Nota Buffett 5.8**, moat **Fraco**
 - Cerrado (bits 1-15): `111000111110100` (bit 1 automatico por roe5a)
 - Consenso: teto 2% (alto) - Sai da Quarentena (nao e 'o bicho pegou'), mas o risco politico estrutural limita o peso a 2% (protecao, nao aposta).
-- **AGUARDAR PETR4 PORQUE Pre-sal de custo baixo e caixa enorme, mas governanca sob influencia do controlador (dividendos, capex politico), divida liquida ~US$ 57,8 bi e forma do provento do 3T26 so em 10/12.**
+- **AGUARDAR PETR4 PORQUE Pre-sal de custo baixo e caixa enorme, mas governanca sob influencia do controlador (dividendos, capex politico), divida liquida US$ 57,8 bi (1,0x EBITDA), FCL R$ 34 bi, proventos R$ 15,3 bi (R$ 1,1873/acao, pagos 22/02 e 22/03/27); forma do provento do 3T26 so em 10/12.**
 
 ### BBSE3 - Seguros / Bancassurance
 - Pilares (competencia/moat/ROE-ROIC/owner earnings/gestao/preco-valor): 8/8/9/8/5/6 -> **Nota Buffett 7.3**, moat **Forte**
@@ -89,7 +89,7 @@
 - Pilares (competencia/moat/ROE-ROIC/owner earnings/gestao/preco-valor): 8/7/5/5/5/7 -> **Nota Buffett 6.2**, moat **Medio**
 - Cerrado (bits 1-15): `011111011110011` (bit 1 automatico por roe5a)
 - Consenso: teto 3% (temporario) - Lucrativa e perene: sai da Quarentena, peso 3% ate retomar o JCP e resolver o precatorio.
-- **AGUARDAR SAPR4 PORQUE Monopolio regional com tarifas reguladas; lucro +22,8% no 3T26, mas sem JCP no 1S26, precatorio em aberto, capex de universalizacao e baixa liquidez da PN.**
+- **AGUARDAR SAPR4 PORQUE Monopolio regional com tarifas reguladas; lucro R$ 302,6 mi (+22,8%; pro-forma sem precatorio R$ 398 mi, EBITDA pro-forma -6,6%), Agepar elevou para 100% a parcela do precatorio dividida com consumidores; sem JCP no 1S26, precatorio em aberto, capex de universalizacao e baixa liquidez da PN.**
 
 ### ALUP4 - Energia Eletrica / Transmissao
 - Pilares (competencia/moat/ROE-ROIC/owner earnings/gestao/preco-valor): 7/7/5/5/6/6 -> **Nota Buffett 6.0**, moat **Medio**
@@ -116,7 +116,7 @@
    "setor": "Papel e Celulose",
    "subsetor": "Papel e Embalagens",
    "recomendacao": "AGUARDAR",
-   "porque": "Lider integrada de papel para embalagem + celulose, florestas proprias e custo-caixa baixo; 3T26 com lucro -18%, alavancagem ~3,3x e caixa livre fraco por causa do Puma II.",
+   "porque": "Lider integrada de papel para embalagem + celulose, florestas proprias e custo-caixa baixo; 3T26 com lucro -18%, divida liquida ~R$ 24,0 bi (-8% a/a), alavancagem 3,3x e caixa livre fraco por causa do Puma II; vencimentos do Puma II alongados em 15/10/26 (A-Loan 2034, B-Loan 2033).",
    "consenso": {
     "tetoExposicaoPct": 3,
     "risco": "temporario",
@@ -138,7 +138,7 @@
    "setor": "Energia Eletrica",
    "subsetor": "Integrada (MG)",
    "recomendacao": "AGUARDAR",
-   "porque": "Caixa e dividendos fortes, mas lucro do 3T26 inflado por reversao de provisao (R$ 1,07 bi; ajustado ~R$ 923 mi), estatal de MG com risco politico e vencimento de concessoes.",
+   "porque": "Caixa e dividendos fortes, mas lucro do 3T26 inflado por reversao de provisao (impacto positivo de R$ 774,6 mi; reportado R$ 1,717 bi vs ajustado R$ 922,8 mi, +18%), estatal de MG com risco politico e vencimento de concessoes.",
    "consenso": {
     "tetoExposicaoPct": 5,
     "risco": "temporario",
@@ -160,7 +160,7 @@
    "setor": "Bancos",
    "subsetor": "Varejo, Agro e Governo",
    "recomendacao": "AGUARDAR",
-   "porque": "3T26: ROE ~2,8%, guidance 2026 cortado, inadimplencia agro ~6,9%, payout 25%; risco de uso politico. Mas segue lucrativo, com Basileia ~13,5% e negocia abaixo de 0,5x VP.",
+   "porque": "3T26: ROE ~2,8%, guidance 2026 cortado, inadimplencia >90d 6,08% (agro 6,92%, cobertura ~138%), custo do credito R$ 21,2 bi, guidance 2026 R$ 9-11 bi, payout minimo 25%, CET1 10,80%; risco de uso politico. Mas segue lucrativo, com Basileia ~13,5% e negocia abaixo de 0,5x VP.",
    "consenso": {
     "tetoExposicaoPct": 2,
     "risco": "alto",
@@ -270,7 +270,7 @@
    "setor": "Mineracao",
    "subsetor": "Minerio de Ferro",
    "recomendacao": "AGUARDAR",
-   "porque": "Minerio de alto teor e custo baixo, mas ciclica: lucro -53% no 3T26, divida liquida ~US$ 16,4 bi, passivos ambientais e interferencia politica na governanca.",
+   "porque": "Minerio de alto teor e custo baixo, mas ciclica: lucro -53% no 3T26, lucro US$ 1,255 bi (abaixo do consenso US$ 1,5 bi), divida liquida expandida US$ 16,4 bi (>US$ 15 bi reduz chance de extraordinario; prioriza recompra), passivos ambientais e interferencia politica na governanca.",
    "consenso": {
     "tetoExposicaoPct": 4,
     "risco": "temporario",
@@ -358,7 +358,7 @@
    "setor": "Petroleo e Gas",
    "subsetor": "Integrada",
    "recomendacao": "AGUARDAR",
-   "porque": "Pre-sal de custo baixo e caixa enorme, mas governanca sob influencia do controlador (dividendos, capex politico), divida liquida ~US$ 57,8 bi e forma do provento do 3T26 so em 10/12.",
+   "porque": "Pre-sal de custo baixo e caixa enorme, mas governanca sob influencia do controlador (dividendos, capex politico), divida liquida US$ 57,8 bi (1,0x EBITDA), FCL R$ 34 bi, proventos R$ 15,3 bi (R$ 1,1873/acao, pagos 22/02 e 22/03/27); forma do provento do 3T26 so em 10/12.",
    "consenso": {
     "tetoExposicaoPct": 2,
     "risco": "alto",
@@ -402,7 +402,7 @@
    "setor": "Saneamento",
    "subsetor": "Estadual (PR)",
    "recomendacao": "AGUARDAR",
-   "porque": "Monopolio regional com tarifas reguladas; lucro +22,8% no 3T26, mas sem JCP no 1S26, precatorio em aberto, capex de universalizacao e baixa liquidez da PN.",
+   "porque": "Monopolio regional com tarifas reguladas; lucro R$ 302,6 mi (+22,8%; pro-forma sem precatorio R$ 398 mi, EBITDA pro-forma -6,6%), Agepar elevou para 100% a parcela do precatorio dividida com consumidores; sem JCP no 1S26, precatorio em aberto, capex de universalizacao e baixa liquidez da PN.",
    "consenso": {
     "tetoExposicaoPct": 3,
     "risco": "temporario",

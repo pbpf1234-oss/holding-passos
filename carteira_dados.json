@@ -1,5 +1,5 @@
 {
-  "versao": "2026-12-03T17:16:19",
+  "versao": "2026-12-03T17:34:28",
   "dataBase": "2026-12-03",
   "aviso": "Comite Mensal de 01/12/2026: LPA/ROE/DPA recalibrados com os resultados do 3T26 (fontes: noticias); VPA e varios DPA de 12m NAO confirmados nos RIs (mantidos do comite anterior). FIIs: informes de ago-out/2026 via noticias. Confirmar nos RIs/FundosNet antes de qualquer compra.",
   "fx": 5.5917,
@@ -91,7 +91,7 @@
     }
   ],
   "resumo": {
-    "total": 4637.56,
+    "total": 4639.55,
     "totalUSD": 81.62,
     "classes": [
       {
@@ -121,7 +121,7 @@
       {
         "id": "fiis",
         "nome": "FIIs",
-        "valor": 1167.52,
+        "valor": 1169.51,
         "pct": 25.2,
         "meta": 22,
         "st": "dentro"
@@ -151,8 +151,8 @@
       },
       {
         "setor": "Logística",
-        "valor": 419.26,
-        "pct": 9
+        "valor": 421.25,
+        "pct": 9.1
       },
       {
         "setor": "Papel e Celulose",
@@ -300,7 +300,7 @@
           },
           "subsetor": "Papel e Embalagens",
           "recomendacaoQualitativa": "AGUARDAR",
-          "porque": "Lider integrada de papel para embalagem + celulose, florestas proprias e custo-caixa baixo; 3T26 com lucro -18%, alavancagem ~3,3x e caixa livre fraco por causa do Puma II."
+          "porque": "Lider integrada de papel para embalagem + celulose, florestas proprias e custo-caixa baixo; 3T26 com lucro -18%, divida liquida ~R$ 24,0 bi (-8% a/a), alavancagem 3,3x e caixa livre fraco por causa do Puma II; vencimentos do Puma II alongados em 15/10/26 (A-Loan 2034, B-Loan 2033)."
         },
         "scoreVal": 0,
         "scoreBazin": 0,
@@ -492,7 +492,7 @@
           },
           "subsetor": "Integrada (MG)",
           "recomendacaoQualitativa": "AGUARDAR",
-          "porque": "Caixa e dividendos fortes, mas lucro do 3T26 inflado por reversao de provisao (R$ 1,07 bi; ajustado ~R$ 923 mi), estatal de MG com risco politico e vencimento de concessoes."
+          "porque": "Caixa e dividendos fortes, mas lucro do 3T26 inflado por reversao de provisao (impacto positivo de R$ 774,6 mi; reportado R$ 1,717 bi vs ajustado R$ 922,8 mi, +18%), estatal de MG com risco politico e vencimento de concessoes."
         },
         "scoreVal": 5.29,
         "scoreBazin": 10,
@@ -597,7 +597,7 @@
         "consenso": {
           "tetoExposicaoPct": 4,
           "risco": "temporario",
-          "racional": "Eletrica perene e rentavel, mas lucro do 3T26 inflado por reversao de provisao (R$ 1,07 bi) e controlador politico: 4% ate a governanca avancar.",
+          "racional": "Eletrica perene e rentavel, mas lucro do 3T26 inflado por reversao de provisao (reportado R$ 1,717 bi x ajustado R$ 922,8 mi) e controlador politico: 4% ate a governanca avancar.",
           "divergencia": "02 propos 5%, 03 propos 4%; 06 adota 4% (lucro nao recorrente e vencimento de usinas)."
         }
       },
@@ -682,7 +682,7 @@
           },
           "subsetor": "Varejo, Agro e Governo",
           "recomendacaoQualitativa": "AGUARDAR",
-          "porque": "3T26: ROE ~2,8%, guidance 2026 cortado, inadimplencia agro ~6,9%, payout 25%; risco de uso politico. Mas segue lucrativo, com Basileia ~13,5% e negocia abaixo de 0,5x VP."
+          "porque": "3T26: ROE ~2,8%, guidance 2026 cortado, inadimplencia >90d 6,08% (agro 6,92%, cobertura ~138%), custo do credito R$ 21,2 bi, guidance 2026 R$ 9-11 bi, payout minimo 25%, CET1 10,80%; risco de uso politico. Mas segue lucrativo, com Basileia ~13,5% e negocia abaixo de 0,5x VP."
         },
         "scoreVal": 5.88,
         "scoreBazin": 0,
@@ -1634,7 +1634,7 @@
           },
           "subsetor": "Minerio de Ferro",
           "recomendacaoQualitativa": "AGUARDAR",
-          "porque": "Minerio de alto teor e custo baixo, mas ciclica: lucro -53% no 3T26, divida liquida ~US$ 16,4 bi, passivos ambientais e interferencia politica na governanca."
+          "porque": "Minerio de alto teor e custo baixo, mas ciclica: lucro -53% no 3T26, lucro US$ 1,255 bi (abaixo do consenso US$ 1,5 bi), divida liquida expandida US$ 16,4 bi (>US$ 15 bi reduz chance de extraordinario; prioriza recompra), passivos ambientais e interferencia politica na governanca."
         },
         "scoreVal": 3.32,
         "scoreBazin": 2.69,
@@ -2397,7 +2397,7 @@
           },
           "subsetor": "Integrada",
           "recomendacaoQualitativa": "AGUARDAR",
-          "porque": "Pre-sal de custo baixo e caixa enorme, mas governanca sob influencia do controlador (dividendos, capex politico), divida liquida ~US$ 57,8 bi e forma do provento do 3T26 so em 10/12."
+          "porque": "Pre-sal de custo baixo e caixa enorme, mas governanca sob influencia do controlador (dividendos, capex politico), divida liquida US$ 57,8 bi (1,0x EBITDA), FCL R$ 34 bi, proventos R$ 15,3 bi (R$ 1,1873/acao, pagos 22/02 e 22/03/27); forma do provento do 3T26 so em 10/12."
         },
         "scoreVal": 10,
         "scoreBazin": 6.82,
@@ -2777,7 +2777,7 @@
           },
           "subsetor": "Estadual (PR)",
           "recomendacaoQualitativa": "AGUARDAR",
-          "porque": "Monopolio regional com tarifas reguladas; lucro +22,8% no 3T26, mas sem JCP no 1S26, precatorio em aberto, capex de universalizacao e baixa liquidez da PN."
+          "porque": "Monopolio regional com tarifas reguladas; lucro R$ 302,6 mi (+22,8%; pro-forma sem precatorio R$ 398 mi, EBITDA pro-forma -6,6%), Agepar elevou para 100% a parcela do precatorio dividida com consumidores; sem JCP no 1S26, precatorio em aberto, capex de universalizacao e baixa liquidez da PN."
         },
         "scoreVal": 0,
         "scoreBazin": 0,
@@ -3221,7 +3221,7 @@
       "pesos": {
         "grupo": "fiis-Tijolo",
         "notaPeso": 6.92,
-        "classeAtual": 13.6,
+        "classeAtual": 13.5,
         "classeAlvo": 4.6,
         "carteiraAtual": 3.4,
         "carteiraAlvo": 1,
@@ -3268,7 +3268,7 @@
         "pffo": 13.4,
         "cobertura": 85,
         "coberto": false,
-        "vacancia": 1.84,
+        "vacancia": 1.93,
         "liquidezMi": 7.15,
         "cri": "Sem exposição relevante a CRIs (não confirmado); out/26 sustentada por R$ 4,65 mi de reservas",
         "criterios": [
@@ -3375,7 +3375,7 @@
       "moeda": "BRL",
       "qtd": 1,
       "pm": 147.17,
-      "preco": 143.02,
+      "preco": 145.01,
       "nota": 11,
       "notaMax": 13,
       "teto": 78.34,
@@ -3384,7 +3384,7 @@
       "rec": 0.96,
       "naoRec": 0.21,
       "rendPago": 1.17,
-      "pvp": 0.87,
+      "pvp": 0.88,
       "status": "Saudável",
       "val": {
         "metodo": "Gordon sobre o rendimento recorrente: Rec x 12 x (1+g) / (Ke - g)",
@@ -3398,14 +3398,14 @@
         },
         "dcf": 97.92,
         "precoMaxCompra": 78.34,
-        "margem": -46.1,
-        "dyRec": 8.1,
-        "dyPago": 9.8,
-        "pvp": 0.87,
-        "pffo": 12.4,
+        "margem": -48.1,
+        "dyRec": 7.9,
+        "dyPago": 9.7,
+        "pvp": 0.88,
+        "pffo": 12.6,
         "cobertura": 82,
         "coberto": false,
-        "vacancia": 2.9,
+        "vacancia": 2.7,
         "liquidezMi": 14.8,
         "cri": "CRIs R$ 502,9 mi CDI+1,8% (~6,6% do PL); LTV/rating NAO CONFIRMADOS; fusão LVBI11 com condições cumpridas, relação de troca não divulgada",
         "criterios": [
@@ -3495,7 +3495,7 @@
       "pesos": {
         "grupo": "fiis-Tijolo",
         "notaPeso": 8.46,
-        "classeAtual": 12.2,
+        "classeAtual": 12.4,
         "classeAlvo": 5.6,
         "carteiraAtual": 3.1,
         "carteiraAlvo": 1.2,
@@ -3904,7 +3904,7 @@
       "pesos": {
         "grupo": "fiis-Tijolo",
         "notaPeso": 8.46,
-        "classeAtual": 8.8,
+        "classeAtual": 8.7,
         "classeAlvo": 5.6,
         "carteiraAtual": 2.2,
         "carteiraAlvo": 1.2,
@@ -5364,12 +5364,12 @@
         "consenso": {
           "tetoExposicaoPct": 0,
           "risco": "baixo",
-          "racional": "TRAVA unica mantida: P/VP na base de 1,004 (fonte web cita 1,03), ou seja acima de 1,00. Sem aporte enquanto houver agio; volta quando P/VP <= 1,00.",
-          "divergencia": "Sem divergencia de teto (04: 0%); o 06 aponta que o json do 04 marca trava=false com pvpReal=1, o que contradiz o proprio texto."
+          "racional": "TRAVA unica mantida: P/VP 1,03 no json do card 04 (fonte web de maio/2026, sem data oficial), ou seja acima de 1,00; a base antiga de premissas.json era 1,004. Sem aporte enquanto houver agio; volta quando P/VP <= 1,00.",
+          "divergencia": "Sem divergencia (04: 0%, trava=true, pvpReal 1,03 no json atual)."
         },
         "trava": true,
         "recomendacaoQual": "AGUARDAR",
-        "porqueQual": "Papel CDI de qualidade, mas nao se paga agio; aguardar P/VP <= 1,00."
+        "porqueQual": "Papel CDI de qualidade, mas P/VP entre 1,00 e 1,05 conforme a fonte: sem confirmar P/VP <= 1,00, a trava vale. Aguardar."
       },
       "badge": "AGUARDAR",
       "pesos": {
@@ -6391,7 +6391,7 @@
   "comite": {
     "data": "2026-12-03",
     "regra": "Consenso humanizado: bloqueio total so quando o bicho pegou; demais ativos com peso e teto de exposicao calibrados proporcionalmente ao risco",
-    "ata": "O Comite concorda que nenhum ativo vive o 'o bicho pegou': KLBN4, SAPR4, PETR4, BBAS3, HSLG11 e RBVA11 saem de Quarentena e ficam com peso reduzido (1% a 3%), porque a divida alta de Klabin e Puma II, o ciclo do agro no BB e a cobertura fraca de RBVA11 ainda nao configuram insolvencia, fraude ou prejuizo cronico (RBVA11 e o primeiro candidato se o informe oficial confirmar cobertura < 60% e vacancia > 12%). A unica trava automatica mantida e a do Papel com P/VP > 1,00: KNCR11 fica em 0% (P/VP base 1,004). O 06 reduziu o teto onde os cards 02 a 05 divergiram ou onde havia concentracao: LVBI11 e HGLG11 somam 10% pela fusao, BTLG11 e XPML11 cedem espaco por causa dos setores Logistica e Shoppings, e AFHI11 cai para 2% porque a cobertura de 81% contradiz o piso de 95% do proprio card 04. Em acoes, o nucleo de qualidade (ITSA4 8%, WEGE3 7%, EGIE3 6%, PSSA3 6%, ABEV3 6%) segue com mais peso do que ciclicas e politicas. O ponto mais sensivel e o dado: todos os pareceres 02, 03 e 04 usam premissas.json sem confirmar em RI/CVM/FundosNet, e o card 05 calculou o aporte sobre R$ 1.000,00, valor que o CEO precisa conferir. O consenso e uma calibragem prudente, nao uma ordem de compra: quem decide o preco e o motor.",
+    "ata": "O Comite concorda que nenhum ativo vive o 'o bicho pegou': KLBN4, SAPR4, PETR4, BBAS3, HSLG11 e RBVA11 saem de Quarentena e ficam com peso reduzido (1% a 3%), porque a divida alta de Klabin e Puma II, o ciclo do agro no BB e a cobertura fraca de RBVA11 ainda nao configuram insolvencia, fraude ou prejuizo cronico (RBVA11 e o primeiro candidato se o informe oficial confirmar cobertura < 60% e vacancia > 12%). A unica trava automatica mantida e a do Papel com P/VP > 1,00: KNCR11 fica em 0% (P/VP 1,03 no json do 04). O 06 reduziu o teto onde os cards 02 a 05 divergiram ou onde havia concentracao: LVBI11 e HGLG11 somam 10% pela fusao, BTLG11 e XPML11 cedem espaco por causa dos setores Logistica e Shoppings, e AFHI11 cai para 2% porque a cobertura de 81% contradiz o piso de 95% do proprio card 04. Em acoes, o nucleo de qualidade (ITSA4 8%, WEGE3 7%, EGIE3 6%, PSSA3 6%, ABEV3 6%) segue com mais peso do que ciclicas e politicas. O ponto mais sensivel e o dado: os pareceres 02, 03 e 04 se apoiam em premissas.json e imprensa, sem RI/CVM/FundosNet, e o card 05 calculou o aporte sobre R$ 1.000,00, valor que o CEO precisa conferir. O consenso e uma calibragem prudente, nao uma ordem de compra: quem decide o preco e o motor.",
     "quarentenas": {},
     "ativosSemConsenso": [
       "CAIXA",
@@ -6401,7 +6401,7 @@
   "boletim": {
     "tipo": "mensal",
     "data": "2026-12-03",
-    "texto": "Consenso humanizado do Comite (regra suprema 03/12): sem guilhotinas de planilha. Bloqueio total so quando o bicho pegou (nenhuma Quarentena agora); KLBN4, SAPR4, PETR4, BBAS3, HSLG11 e RBVA11 voltaram com peso reduzido (1% a 3%) em vez de zero. Unica trava mantida: Papel com P/VP > 1 (KNCR11). Simulacao de R$ 100.000 crava 35/25/22/15/3, sobra ~R$ 2, sem violar 10%/ativo e 15%/setor. Ressalva: dados dos pareceres ainda nao confirmados em RI/CVM/FundosNet.",
+    "texto": "Ajuste fino: sem corte duro de qualidade nas acoes; nucleo (ITSA4, PSSA3, BBSE3, EGIE3, WEGE3, ABEV3) leva ~75% do bloco e as demais recebem fatias calibradas (tetos 2-4%). AFHI11 participa do rateio de Papel (P/VP<=1); so KNCR11 travado. Simulacao de R$ 100 mil crava 35/25/22/15/3 com sobra ~R$ 5. Pendente: KLBN4/SAPR4 (Unit x PN) sem confirmacao de fonte; dados ainda nao confirmados em RI/CVM.",
     "advogado": "Card 06 (contraponto construtivo) emitiu o consenso final: reduziu tetos onde ha risco real (LVBI11+HGLG11 pela fusao, BTLG11/XPML11 por concentracao setorial, AFHI11 por cobertura 81%, PETR4 2%, BBAS3 2%) e manteve o nucleo de qualidade (ITSA4 8%, WEGE3 7%, EGIE3/PSSA3/ABEV3 6%). Sem vetos."
   }
 }

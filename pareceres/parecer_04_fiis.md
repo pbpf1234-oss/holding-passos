@@ -34,6 +34,14 @@ Ciclo de juros: tese de que o corte da Selic eleva o valor das cotas, mais forte
 ## Composicao do bloco
 Papel & FI-Infra propostos: soma dos tetos de papel (6+3+4+0+4+3 = 20% do patrimonio como teto) sao tetos, nao alvos; o bloco fica com Papel <= 40% e Tijolo >= 60%. Nenhum Tijolo e bloqueado por cobertura; HSLG11 e RBVA11 saem de Quarentena para peso minimo (2% e 1%): a quarentena exige quebra/insolvencia/fraude, nao confirmada nesta rodada. Se o Comite tiver informe oficial mostrando deterioracao terminal, reverter.
 
+## Atualizacao da pesquisa (agregadores, NAO oficiais)
+- HGLG11: cota R$ 145,01, P/VP 0,87, vacancia 2,7% (ref. 30/09/2026), rendimento R$ 1,17 (10/2026).
+- KNRI11: P/VP 0,91-0,92; vacancia 1,93% (ref. 30/10/2026).
+- BTLG11: P/VP 0,88; rendimento R$ 0,81 (11/2026).
+- HGCR11: P/VP 0,88-0,92, PL R$ 1,51 bi, provento R$ 1,00 (data-com 30/10/2026).
+- KNCR11: P/VP 1,00-1,05 conforme a fonte; **trava P/VP > 1,00 mantida**. Provento R$ 1,10 (nov/2026).
+- Demais fundos: sem dado novo; seguem NAO CONFIRMADOS.
+
 ## O que NAO foi confirmado
 Todos os precos, VPs, FFO recorrente, vacancia, WAULT, LTV, spread, concentracao de devedores e notas do Cerrado dos 20 fundos. Recomenda-se rodada com fonte primaria antes do aporte.
 
@@ -45,13 +53,13 @@ Todos os precos, VPs, FFO recorrente, vacancia, WAULT, LTV, spread, concentracao
    "setor": "Logística",
    "tipo": "Tijolo",
    "indexador": "-",
-   "preco": null,
+   "preco": 145.01,
    "precoData": null,
    "vp": null,
    "rec": null,
    "naoRec": null,
    "pago": null,
-   "vacancia": null,
+   "vacancia": 2.7,
    "wault": null,
    "liquidezMi": null,
    "ke": 0.14,
@@ -62,7 +70,7 @@ Todos os precos, VPs, FFO recorrente, vacancia, WAULT, LTV, spread, concentracao
    "trava": false,
    "recomendacao": "COMPRAR",
    "porque": "Triple-A de logística, desconto de ~13% sobre o VP e vacância ~2,9%; ciclo de Selic em queda favorece a colheita via valorização das cotas.",
-   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026",
+   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026; agregadores: cota R$145,01, P/VP 0,87, vacancia 2,7% (ref 30/09/2026) - NAO oficial",
    "consenso": {
     "tetoExposicaoPct": 10,
     "risco": "baixo",
@@ -116,11 +124,11 @@ Todos os precos, VPs, FFO recorrente, vacancia, WAULT, LTV, spread, concentracao
    "g": 0.02,
    "cri": "",
    "cerrado11": null,
-   "pvpReal": 0.92,
+   "pvpReal": 0.88,
    "trava": false,
    "recomendacao": "COMPRAR",
    "porque": "Ativos AAA, liquidez alta e P/VP ~0,92 na base; recorrente cobre o pago.",
-   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026",
+   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026; FIIs.com.br: P/VP 0,88 - NAO oficial",
    "consenso": {
     "tetoExposicaoPct": 10,
     "risco": "baixo",
@@ -312,18 +320,18 @@ Todos os precos, VPs, FFO recorrente, vacancia, WAULT, LTV, spread, concentracao
    "rec": null,
    "naoRec": null,
    "pago": null,
-   "vacancia": null,
+   "vacancia": 1.93,
    "wault": null,
    "liquidezMi": null,
    "ke": 0.14,
    "g": 0.02,
    "cri": "",
    "cerrado11": null,
-   "pvpReal": 0.93,
+   "pvpReal": 0.92,
    "trava": false,
    "recomendacao": "COMPRAR",
    "porque": "Núcleo de segurança com vacância ~1,8% e liquidez alta.",
-   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026",
+   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026; ClubeFII: P/VP 0,92, vacancia 1,93% (ref 30/10/2026) - NAO oficial",
    "consenso": {
     "tetoExposicaoPct": 10,
     "risco": "baixo",
@@ -439,7 +447,7 @@ Todos os precos, VPs, FFO recorrente, vacancia, WAULT, LTV, spread, concentracao
    "trava": false,
    "recomendacao": "COMPRAR",
    "porque": "Carteira de CRI High Grade com indexador IPCA; ganho na virada do ciclo.",
-   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026",
+   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026; P/VP 0,92, PL R$1,51 bi - NAO oficial",
    "consenso": {
     "tetoExposicaoPct": 6,
     "risco": "baixo",
@@ -522,11 +530,11 @@ Todos os precos, VPs, FFO recorrente, vacancia, WAULT, LTV, spread, concentracao
    "g": 0.02,
    "cri": "NAO CONFIRMADO (composicao, LTV e concentracao nao verificados em informe oficial)",
    "cerrado11": null,
-   "pvpReal": 1,
-   "trava": false,
+   "pvpReal": 1.03,
+   "trava": true,
    "recomendacao": "AGUARDAR",
-   "porque": "Papel CDI de qualidade, mas nao se paga agio; aguardar P/VP <= 1,00.",
-   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026",
+   "porque": "Papel CDI de qualidade, mas P/VP entre 1,00 e 1,05 conforme a fonte: sem confirmar P/VP <= 1,00, a trava vale. Aguardar.",
+   "fontes": "Base premissas.json (agregadores, NAO CONFIRMADO em FundosNet/RI); fusao: CVM/Status Invest nov/2026; agregadores: P/VP 1,00-1,05 - NAO oficial",
    "consenso": {
     "tetoExposicaoPct": 0,
     "risco": "baixo",

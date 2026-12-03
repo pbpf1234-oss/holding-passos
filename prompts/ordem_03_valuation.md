@@ -39,3 +39,17 @@ RODADA COMPLETA: reavalie com cotações e fundamentos ATUALIZADOS e adote postu
 Tarefas desta rodada: (1) DCF, Bazin, Graham e Fórmula Mágica das 15 ações com a natureza do setor respeitada (bancos/seguradoras sem EV/EBIT nem Dív.Líq./EBITDA; elétricas/saneamento com RAP/concessão/capex);
 (2) lucro não recorrente e payout alto de seguradora asset-light **não são dividend trap**; (3) para CADA ação inclua no json o campo `consenso` (`tetoExposicaoPct`, `risco`, `racional`) do ponto de vista do valuation
 (margem de segurança, alavancagem e trajetória de desalavancagem, qualidade do caixa).
+
+## AJUSTE FINO (ordem do dono, 03/12/2026) — Card 03
+Refaça seu parecer (mesmo formato, json final completo das 15 ações, com `consenso`). Foco: **corrigir KLBN4 e SAPR4 (bug de escala Unit x PN)**.
+1. O motor gera "preço 5,6x o preço-teto" em KLBN4 e "10,6x" em SAPR4: o preço-base é da **ação PN (ticker da custódia)** mas `lpa`, `vpa` e `dpa` podem estar em base **Unit** (KLBN11 = 1 ON + 4 PN; SAPR11 = 1 ON + 4 PN) ou desatualizados. Confirme em fonte (RI/CVM/B3/Status Invest) o preço da PN e **recalcule LPA 12m, VPA e DPA por ação PN** (ticker KLBN4 e SAPR4, nunca Unit), com data e fonte. Se não conseguir confirmar, diga explicitamente "NÃO CONFIRMADO" e mantenha o valor anterior (nada de número inventado).
+2. Reavalie ke, g, gIni e perfil dessas duas com os números corretos por PN e informe o **preço-teto resultante** (DCF × (1 − margem dinâmica) e Bazin) para os dois.
+3. Mantenha as outras 13 ações e inclua `consenso` (2-4% para as de maior risco, núcleo 5-8%).
+
+
+## AJUSTE FINO — 2ª ORDEM ESTREITA (CEO, 03/12/2026): KLBN4 e SAPR4 com FONTE PRIMÁRIA
+Na rodada anterior você manteve LPA/VPA/DPA de KLBN4 e SAPR4 como "NÃO CONFIRMADO" com só 2 buscas. **Isso não basta.** Faça **pesquisa web real e obrigatória** (RI da Klabin e da Sabesp-Sanepar, CVM/ITR 3T26, B3, Status Invest/Fundamentus como conferência) e responda no parecer, para cada um dos dois:
+1. Nº total de ações (ON + PN), composição da Unit (KLBN11 e SAPR11 = 1 ON + 4 PN?), lucro líquido 12m e patrimônio líquido do controlador do 3T26 -> **LPA 12m e VPA por ação do ticker PN**, mostrando a conta. Compare com os valores atuais (KLBN4 LPA 0,14 / VPA 1,58 / DPA 0,18; SAPR4 LPA 0,34 / VPA 8,18 / DPA 0,11) e diga **se há bug de escala Unit x PN ou se o número está certo**.
+2. Preço atual da PN com data e fonte.
+3. Se confirmar, grave os valores corrigidos no json; se **não** conseguir confirmar após buscar, escreva "NÃO CONFIRMADO após N buscas (fontes tentadas: ...)" e mantenha. Nunca invente número.
+Reescreva o parecer completo (json final das 15 ações, com `consenso`).

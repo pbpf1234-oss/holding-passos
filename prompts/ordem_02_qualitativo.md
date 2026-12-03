@@ -35,3 +35,9 @@ Resumo por ação (pilares, Cerrado, recomendação) + um bloco ```json final `{
 **Leia primeiro `prompts/regra_suprema_consenso.md`** e obedeça: nada de guilhotinas. Pesquise de novo na web (NÃO copie parecer antigo) e sobrescreva seu parecer.
 Tarefas desta rodada: (1) cubra as 15 ações com Buffett+Cerrado atualizados; (2) reavalie o `statusSugerido` de KLBN4, BBAS3, SAPR4, CMIG4, VALE3 e PETR4 pela régua "o bicho pegou?" — endividamento pós-investimento (Klabin/Puma II), lucro cíclico ou
 estatal com governança discutível **calibram peso, não bloqueiam**; (3) para CADA ação inclua no json o campo `consenso` (`tetoExposicaoPct`, `risco`, `racional`) do ponto de vista qualitativo.
+
+## AJUSTE FINO (ordem do dono, 03/12/2026) — Card 02
+Refaça seu parecer (mesmo formato, json final completo das 15 ações, com `consenso`). Foco: **calibragem proporcional de peso nas Ações BR, sem corte duro de nota**.
+1. **Núcleo de alta qualidade (Nota qualitativa >= 8,0)**: ITSA4, PSSA3, BBSE3, EGIE3, WEGE3, ABEV3 devem levar ~75-80% do bloco Ações BR. Confirme (ou desminta com evidência) que cada um merece estar no núcleo; se algum não merece, diga qual e por quê.
+2. **Demais ações** (KLBN4, SAPR4, ALUP4, FLRY3, BBDC3, CMIG4, VALE3, BBAS3, PETR4): **não ficam em zero**. Dê a cada uma um `tetoExposicaoPct` entre **2% e 4%** conforme o risco real (cíclica, estatal/governança, alavancagem pós-investimento, ciclo de PDD...), com racional humano. Só use Quarentena se houver risco real de quebra/fraude (e então justifique com fato).
+3. Os tetos do núcleo e dos demais devem ser coerentes: núcleo 5-8%, demais 2-4%.

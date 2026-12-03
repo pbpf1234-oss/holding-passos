@@ -1,7 +1,7 @@
 # PARECER 06 - ADVOGADO DO DIABO & AUDITORIA (contraponto construtivo) - Comite Mensal 03/12/2026
 
 ## Transparencia e metodo
-- Li `CLAUDE.md`, `prompts/regra_suprema_consenso.md` e os pareceres 02, 03, 04 e 05 completos, mais a saida do validador. **Nao fiz pesquisa web nesta rodada**: os pareceres 02, 03 e 04 declaram que tambem nao confirmaram dados em RI/CVM/FundosNet, entao todo numero de mercado abaixo e **NAO CONFIRMADO** e vem de `premissas.json`/`carteira_dados.json` ou dos proprios pareceres. Nenhum numero novo foi inventado.
+- Li `CLAUDE.md`, `prompts/regra_suprema_consenso.md` e os pareceres 02, 03, 04 e 05 completos, mais a saida do validador. **Nao fiz pesquisa web propria nesta rodada**: os pareceres 02 e 03 fizeram pesquisa parcial em fontes secundarias de imprensa (3T26) e o 04 nao confirmou nenhum informe em FundosNet; nenhum leu RI/CVM/B3, entao todo numero de mercado abaixo e **NAO CONFIRMADO** e vem de `premissas.json`/`carteira_dados.json` ou dos proprios pareceres. Nenhum numero novo foi inventado.
 - Papel do 06: contraponto, nao bloqueio. **Nenhuma Quarentena nova** nesta rodada (`quarentenas` vazio). A unica trava automatica mantida e Papel com P/VP > 1,00.
 - Nao editei `premissas.json`, `carteira_dados.json` nem o relatorio.
 
@@ -10,8 +10,8 @@
 ### Acoes (15)
 | Ativo | Risco real apontado | Evidencia | Veredito |
 |---|---|---|---|
-| KLBN4 | Payout 129%, ROE 12m 8,9% x 5a 28,9%, alavancagem ~3,3x, FCF fraco | Validador (aviso) + parecer 02 (3T26) | MANTEM 3% |
-| CMIG4 | Lucro nao recorrente tratado como recorrente; risco politico; concessoes a vencer | Parecer 02 (3T26 ajustado ~R$ 923 mi) | CALIBRA para 4% |
+| KLBN4 | Payout 129%, ROE 12m 8,9% x 5a 28,9%, divida liquida ~R$ 24,0 bi (3,3x EBITDA), FCF fraco | Validador (aviso) + parecer 02 (3T26) | MANTEM 3% |
+| CMIG4 | Lucro nao recorrente tratado como recorrente; risco politico; concessoes a vencer | Parecer 02 (3T26, imprensa) | CALIBRA para 4% |
 | BBAS3 | ROE 12m ~7% (LPA/VPA), inadimplencia agro ~6,9%, Basileia ~13,5% | Pareceres 02/03; validador sem divergencia | MANTEM 2% (sem Quarentena) |
 | WEGE3 | Premissa de g=4% e gIni=9% otimistas; DCF R$ 18,11 x preco R$ 48,63 | Parecer 03 (tabela) | CALIBRA para 7% |
 | ITSA4 | Concentracao em um unico banco; desconto de holding pode persistir | Pareceres 02/03 | MANTEM 8% |
@@ -45,7 +45,7 @@
 | HGCR11 | CRIs sem LTV/concentracao verificados | Parecer 04 | MANTEM 6% |
 | AFHI11 | Cobertura 81% < 95% | Parecer 04 x Regra Suprema (secao 3) | CALIBRA para 2% |
 | KNSC11 | Dados de CRI nao confirmados | Parecer 04 | MANTEM 4% |
-| KNCR11 | P/VP > 1,00 (agio em papel) | Parecer 04 + premissas.json | CALIBRA para 0% (trava P/VP) |
+| KNCR11 | P/VP > 1,00 (agio em papel) | Parecer 04 (json atual trava=true) | CALIBRA para 0% (trava P/VP) |
 | CDII11 | Cobertura/composicao nao verificadas | Parecer 04 | MANTEM 4% |
 | JURO11 | Historico curto | Parecer 04 | MANTEM 3% |
 | IFRI11 | Dados nao confirmados | Parecer 04 | MANTEM 0% (radar) |
@@ -67,7 +67,7 @@
 
 ### Posicao final por ativo (consenso do 06)
 - **KLBN4** - teto 3% (temporario): Klabin carrega divida alta porque investiu no Puma II e colhe na frente; payout de 129% e ROE 12m de 8,9% pedem prudencia, nao zeragem. Sobe com desalavancagem abaixo de 3x.
-- **CMIG4** - teto 4% (temporario): Eletrica perene e rentavel, mas lucro do 3T26 inflado por reversao de provisao (R$ 1,07 bi) e controlador politico: 4% ate a governanca avancar.
+- **CMIG4** - teto 4% (temporario): Eletrica perene e rentavel, mas lucro do 3T26 inflado por reversao de provisao (reportado R$ 1,717 bi x ajustado R$ 922,8 mi) e controlador politico: 4% ate a governanca avancar.
 - **BBAS3** - teto 2% (alto): Banco barato por motivo real (agro, ROE ~2,8% no 3T26, guidance cortado, uso politico); segue lucrativo e capitalizado, entao peso minimo de 2% e nao bloqueio.
 - **WEGE3** - teto 7% (baixo): Melhor negocio da lista (ROE ~30%, caixa liquido, exterior), mas P/L ~33x e P/VP ~10x: a qualidade comanda o teto (7%) e o motor de preco regula a compra, que so ocorre em correcao.
 - **ITSA4** - teto 8% (baixo): Holding do Itau, ROE ~21%, divida baixa, Cerrado 15/15; o limite de 8% vem do teto setorial de Bancos (15%) somado a BBAS3 e BBDC3.
@@ -97,7 +97,7 @@
 - **HGCR11** - teto 6% (baixo): Papel IPCA High Grade com P/VP ~0,92 e cobertura 100% na base; maior fatia do Papel, mas composicao, LTV e concentracao de CRI nao verificados.
 - **AFHI11** - teto 2% (temporario): Cobertura de ~81% do pago, abaixo do piso de 95% que o proprio card 04 exige para peso cheio; o card recomendou COMPRAR e deu 3%, o 06 reduz para 2%.
 - **KNSC11** - teto 4% (baixo): Papel misto IPCA/CDI, P/VP ~0,96 e cobertura 100% na base.
-- **KNCR11** - teto 0% (baixo): TRAVA unica mantida: P/VP na base de 1,004 (fonte web cita 1,03), ou seja acima de 1,00. Sem aporte enquanto houver agio; volta quando P/VP <= 1,00.
+- **KNCR11** - teto 0% (baixo): TRAVA unica mantida: P/VP 1,03 no json do card 04 (fonte web de maio/2026, sem data oficial), ou seja acima de 1,00; a base antiga de premissas.json era 1,004. Sem aporte enquanto houver agio; volta quando P/VP <= 1,00.
 - **CDII11** - teto 4% (temporario): FI-Infra CDI com P/VP ~0,91, hedge se os juros ficarem altos; liquidez media.
 - **JURO11** - teto 3% (temporario): FI-Infra IPCA com P/VP ~0,93 e gestor/historico menores: 3%.
 - **IFRI11** - teto 0% (temporario): Apenas monitorado: entra so com P/VP < 1,00 e dados oficiais confirmados (P/VP base 0,92, liquidez R$ 2 mi/dia).
@@ -119,7 +119,7 @@
 
 **Card 03 (valuation).** Concordo com a regra setorial (bancos e seguradoras sem EV/EBIT, eletricas por RAP e concessao). Discordo/aviso: (1) DCF de KLBN4 (R$ 0,76 contra preco R$ 3,20) e SAPR4 (R$ 0,81 contra preco R$ 6,87, com VPA de R$ 8,18) sao resultado de LPA baixo ou nao normalizado com Ke de 15%, nao de um valor justo crivel; `lpaNormalizado` esta `null` para todos, incluindo KLBN4, VALE3 e PETR4, que o proprio 03 diz precisar de normalizacao. (2) O card diz que "o motor aplica o piso de 20% enquanto o CEO nao aprovar a margem dinamica", mas a tabela e o CLAUDE.md ja usam margem dinamica (10% WEGE3/ABEV3, 15% ITSA4/PSSA3/EGIE3/BBSE3, 25% ciclicas): descrever com precisao qual esta vigente. (3) PSSA3 e descrita com "payout alto", mas DPA 3,00 / LPA 5,71 = ~53%; o argumento anti-dividend-trap esta certo, o adjetivo nao. (4) Bazin de BBSE3 (R$ 77,50) e inflado por DPA com extraordinario, o proprio card admite.
 
-**Card 04 (FIIs).** Concordo que Tijolo e o nucleo e que cobertura de 70-100% nao bloqueia. Discordo de: (1) HGLG11 10% + LVBI11 6% somam 16% no mesmo ativo-destino da fusao, o que o proprio card diz que nao deve passar de 10%; (2) AFHI11 marcado COMPRAR com cobertura de ~81% enquanto o criterio do card exige >= 95%; (3) KNCR11 com `pvpReal: 1` e `trava: false` no json, apesar de o texto dizer P/VP 1,004 e travar; o motor le o campo, nao o texto; (4) todos os campos numericos estao `null`, entao nada foi atualizado; o card recomenda "rodada com fonte primaria antes do aporte" e eu endosso; (5) setor Logistica (HGLG11 + LVBI11 + BTLG11 + HSLG11) e Shoppings (XPML11 + HGBS11 + PMLL11) concentram o teto setorial de 15%.
+**Card 04 (FIIs).** Concordo que Tijolo e o nucleo e que cobertura de 70-100% nao bloqueia. Discordo de: (1) HGLG11 10% + LVBI11 6% somam 16% no mesmo ativo-destino da fusao, o que o proprio card diz que nao deve passar de 10%; (2) AFHI11 marcado COMPRAR com cobertura de ~81% enquanto o criterio do card exige >= 95%; (3) KNCR11 ja esta coerente no json atual (trava true, pvpReal 1,03), mas o pvpReal vem de fonte web de maio/2026 sem data oficial e o texto ainda cita "P/VP base 1": conferir no informe; BTLG11 aparece com P/VP 0,92 no texto e 0,88 no json; (4) todos os campos numericos estao `null`, entao nada foi atualizado; o card recomenda "rodada com fonte primaria antes do aporte" e eu endosso; (5) setor Logistica (HGLG11 + LVBI11 + BTLG11 + HSLG11) e Shoppings (XPML11 + HGBS11 + PMLL11) concentram o teto setorial de 15%.
 
 **Card 05 (macro).** Concordo com a leitura anticiclica: Internacional bem abaixo da meta, IPCA+ longo acima de 7,0% (faixa "Premio alto") e Fed em modo de aperto pedem tranches. Discordo/aviso: (1) a base de aporte usada e **R$ 1.000,00** (patrimonio R$ 4.637,56 + aporte), enquanto o historico recente do repositorio registra aportes de R$ 100.000 e o motor/CEO podem estar em outra escala; os percentuais atuais tambem divergem do CLAUDE.md (41,7/15,7/9,8/25,2/1,6% contra 43/17/11/27/2%): o CEO precisa confirmar a base antes de usar a divisao em reais; (2) a divisao do bloco em ETFs fraciona cotas (VOO 0,038): confirmar com a corretora; (3) taxa do Tesouro, IPCA, Focus, FedWatch e cotacoes dos 7 ETFs ficaram NC; (4) a sugestao de mandar o residuo de Acoes para FIIs/RF "se a banda for estrita" e decisao do CEO.
 
@@ -128,7 +128,7 @@
 **Trava P/VP do Papel (unica trava automatica).**
 | Fundo | P/VP base (premissas) | Trava | Observacao |
 |---|---|---|---|
-| KNCR11 | 1,004 (fonte web 1,03) | **SIM, 0%** | agio; o json do card 04 marca `trava: false` com `pvpReal: 1`, corrigir para o motor travar |
+| KNCR11 | 1,03 (json do 04; base antiga 1,004) | **SIM, 0%** | agio; json atual do 04 marca trava true; confirmar P/VP no informe oficial |
 | HGCR11 | 0,92 (fonte web 0,98, sem data) | nao | ok |
 | AFHI11 | 0,96 | nao | cobertura 81% reduz o teto, nao a trava |
 | KNSC11 | 0,96 | nao | ok |
@@ -164,7 +164,7 @@ Tratamento dos avisos: KLBN4 (payout > 100% e ROE 5a inflado) reduz teto e exige
 | KLBN4 | 02: teto 3% | 03: teto 4% | 3% |
 | HGLG11 + LVBI11 | 04: 10% + 6% = 16% | 04 (fusao): somados <= 10% | 7% + 3% |
 | AFHI11 | 04: COMPRAR | 04: exige cobertura >= 95% e ele tem ~81% | AGUARDAR/2% |
-| KNCR11 | 04 texto: trava | 04 json: `trava: false` | corrigir o json |
+| BTLG11 | 04 texto: P/VP 0,92 | 04 json: pvpReal 0,88 | conferir no informe |
 | Margem do DCF | 03 texto: piso de 20% | 03 tabela e CLAUDE.md: margem dinamica | CEO confirma o vigente |
 | Base de aporte | 05: R$ 1.000,00 sobre patrimonio R$ 4.637,56 | repositorio: aportes de R$ 100.000 recentes | CEO confirma |
 | % atuais por classe | 05/json: 41,7/15,7/9,8/25,2/1,6 | CLAUDE.md: 43/17/11/27/2 | usar o json (mais recente) |
@@ -172,7 +172,7 @@ Tratamento dos avisos: KLBN4 (payout > 100% e ROE 5a inflado) reduz teto e exige
 
 ## Pontos que o CEO deve corrigir antes de publicar
 1. **Confirmar a base do aporte** (R$ 1.000,00 do card 05 contra os valores do historico) antes de usar qualquer divisao em reais.
-2. **Corrigir `trava` de KNCR11** (P/VP base 1,004) para `true` ou garantir que o motor use `pvpReal > 1`; hoje o json do 04 diz `false`.
+2. **Conferir KNCR11**: o json do 04 ja marca trava true com P/VP 1,03, mas a cotacao vem de fonte web de maio/2026; confirmar no informe antes do aporte. Conferir tambem BTLG11 (P/VP 0,92 no texto x 0,88 no json).
 3. **Aplicar o consenso do 06** (bloco abaixo): especialmente HGLG11 7% + LVBI11 3% e AFHI11 2%.
 4. **Dados nao confirmados**: os pareceres 02, 03 e 04 nao tem fonte primaria; a publicacao deve dizer isso. O card 04 recomenda nova rodada com FundosNet antes do aporte.
 5. **Normalizar LPA/roe5a** de KLBN4, VALE3, PETR4, SAPR4, BBSE3 e EGIE3 (os DCFs de KLBN4 e SAPR4 estao distorcidos); esclarecer a margem do DCF vigente.
@@ -193,7 +193,7 @@ Tratamento dos avisos: KLBN4 (payout > 100% e ROE 5a inflado) reduz teto e exige
   "CMIG4": {
    "tetoExposicaoPct": 4,
    "risco": "temporario",
-   "racional": "Eletrica perene e rentavel, mas lucro do 3T26 inflado por reversao de provisao (R$ 1,07 bi) e controlador politico: 4% ate a governanca avancar.",
+   "racional": "Eletrica perene e rentavel, mas lucro do 3T26 inflado por reversao de provisao (reportado R$ 1,717 bi x ajustado R$ 922,8 mi) e controlador politico: 4% ate a governanca avancar.",
    "divergencia": "02 propos 5%, 03 propos 4%; 06 adota 4% (lucro nao recorrente e vencimento de usinas)."
   },
   "BBAS3": {
@@ -373,8 +373,8 @@ Tratamento dos avisos: KLBN4 (payout > 100% e ROE 5a inflado) reduz teto e exige
   "KNCR11": {
    "tetoExposicaoPct": 0,
    "risco": "baixo",
-   "racional": "TRAVA unica mantida: P/VP na base de 1,004 (fonte web cita 1,03), ou seja acima de 1,00. Sem aporte enquanto houver agio; volta quando P/VP <= 1,00.",
-   "divergencia": "Sem divergencia de teto (04: 0%); o 06 aponta que o json do 04 marca trava=false com pvpReal=1, o que contradiz o proprio texto."
+   "racional": "TRAVA unica mantida: P/VP 1,03 no json do card 04 (fonte web de maio/2026, sem data oficial), ou seja acima de 1,00; a base antiga de premissas.json era 1,004. Sem aporte enquanto houver agio; volta quando P/VP <= 1,00.",
+   "divergencia": "Sem divergencia (04: 0%, trava=true, pvpReal 1,03 no json atual)."
   },
   "CDII11": {
    "tetoExposicaoPct": 4,
@@ -462,7 +462,7 @@ Tratamento dos avisos: KLBN4 (payout > 100% e ROE 5a inflado) reduz teto e exige
   }
  },
  "quarentenas": {},
- "ata": "O Comite concorda que nenhum ativo vive o 'o bicho pegou': KLBN4, SAPR4, PETR4, BBAS3, HSLG11 e RBVA11 saem de Quarentena e ficam com peso reduzido (1% a 3%), porque a divida alta de Klabin e Puma II, o ciclo do agro no BB e a cobertura fraca de RBVA11 ainda nao configuram insolvencia, fraude ou prejuizo cronico (RBVA11 e o primeiro candidato se o informe oficial confirmar cobertura < 60% e vacancia > 12%). A unica trava automatica mantida e a do Papel com P/VP > 1,00: KNCR11 fica em 0% (P/VP base 1,004). O 06 reduziu o teto onde os cards 02 a 05 divergiram ou onde havia concentracao: LVBI11 e HGLG11 somam 10% pela fusao, BTLG11 e XPML11 cedem espaco por causa dos setores Logistica e Shoppings, e AFHI11 cai para 2% porque a cobertura de 81% contradiz o piso de 95% do proprio card 04. Em acoes, o nucleo de qualidade (ITSA4 8%, WEGE3 7%, EGIE3 6%, PSSA3 6%, ABEV3 6%) segue com mais peso do que ciclicas e politicas. O ponto mais sensivel e o dado: todos os pareceres 02, 03 e 04 usam premissas.json sem confirmar em RI/CVM/FundosNet, e o card 05 calculou o aporte sobre R$ 1.000,00, valor que o CEO precisa conferir. O consenso e uma calibragem prudente, nao uma ordem de compra: quem decide o preco e o motor."
+ "ata": "O Comite concorda que nenhum ativo vive o 'o bicho pegou': KLBN4, SAPR4, PETR4, BBAS3, HSLG11 e RBVA11 saem de Quarentena e ficam com peso reduzido (1% a 3%), porque a divida alta de Klabin e Puma II, o ciclo do agro no BB e a cobertura fraca de RBVA11 ainda nao configuram insolvencia, fraude ou prejuizo cronico (RBVA11 e o primeiro candidato se o informe oficial confirmar cobertura < 60% e vacancia > 12%). A unica trava automatica mantida e a do Papel com P/VP > 1,00: KNCR11 fica em 0% (P/VP 1,03 no json do 04). O 06 reduziu o teto onde os cards 02 a 05 divergiram ou onde havia concentracao: LVBI11 e HGLG11 somam 10% pela fusao, BTLG11 e XPML11 cedem espaco por causa dos setores Logistica e Shoppings, e AFHI11 cai para 2% porque a cobertura de 81% contradiz o piso de 95% do proprio card 04. Em acoes, o nucleo de qualidade (ITSA4 8%, WEGE3 7%, EGIE3 6%, PSSA3 6%, ABEV3 6%) segue com mais peso do que ciclicas e politicas. O ponto mais sensivel e o dado: os pareceres 02, 03 e 04 se apoiam em premissas.json e imprensa, sem RI/CVM/FundosNet, e o card 05 calculou o aporte sobre R$ 1.000,00, valor que o CEO precisa conferir. O consenso e uma calibragem prudente, nao uma ordem de compra: quem decide o preco e o motor."
 }
 ```
 

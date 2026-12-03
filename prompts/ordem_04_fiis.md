@@ -34,3 +34,9 @@ RODADA COMPLETA: reavalie com cotações e fundamentos ATUALIZADOS e adote postu
 Tarefas desta rodada: (1) todos os 19 FIIs (+ IFRI11 só monitorado) com P/VP **real do informe oficial**, cobertura, vacância/WAULT (Tijolo) ou indexador/spread/LTV/concentração (Papel);
 (2) Tijolo com cobertura 70–100% ou carência normal **nunca é bloqueado**: calibre o peso; Papel só trava com P/VP > 1,00; (3) status `Quarentena` só para "o bicho pegou" (ex.: RJ de inquilino dominante sem saída) — HSLG11 e RBVA11 devem ser reavaliados por essa régua;
 (4) para CADA fundo inclua no json o campo `consenso` (`tetoExposicaoPct`, `risco`, `racional`) e mantenha Papel ≤ 40% e Tijolo ≥ 60% do bloco; (5) a fusão LVBI11 → HGLG11 é monitorada: informe o efeito esperado no peso dos dois.
+
+## AJUSTE FINO (ordem do dono, 03/12/2026) — Card 04
+Refaça seu parecer (mesmo formato, json final completo dos 19 FIIs + IFRI11, com `consenso`). Foco: **liberar AFHI11 no bloco de Papel (dentro dos 30% de Papel/FI-Infra)**.
+1. Não existe mais trava de nota 11/13 para Papel. Confirme com o **informe mensal oficial** o P/VP real do AFHI11 e de todos os Papéis: P/VP <= 1,00 participa do rateio proporcional; KNCR11 segue travado enquanto P/VP > 1,00. Informe `vp`, `pvpReal`, `rec`, `pago` (cobertura) do AFHI11 com fonte e data.
+2. Dê ao AFHI11 um `tetoExposicaoPct` calibrado (cobertura abaixo de 100% reduz o peso, não zera).
+3. Mantenha Papel <= 40% e Tijolo >= 60% do bloco e os demais fundos com `consenso`.
