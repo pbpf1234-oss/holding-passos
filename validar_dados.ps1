@@ -141,7 +141,7 @@ foreach ($pa in $P.acoes) {
     }
     $nota = R2 ($pts / 17 * 10) 1
     # veredito
-    $mot = 0; if ($nota -lt 7) { $mot++ }; if ($preco -gt $bazin) { $mot++ }; if (-not $c17) { $mot++ }; if ($pa.status -and ([string]$pa.status) -notmatch '^Sa') { $mot++ }
+    $mot = 0; if ($nota -lt 7) { $mot++ }; if ($preco -gt $bazin) { $mot++ }; if (-not $c17) { $mot++ }; if ($pa.status -and ([string]$pa.status) -notmatch '^Sa') { $mot++ }; if ($pa.vetoAdvogado) { $mot++ }
     $ver = if ($mot -eq 0) { 'COMPRAR' } elseif ($nota -ge 7) { 'MANTER' } else { 'OBS' }
     $vj = [string]$v.veredito
     $okV = if ($ver -eq 'COMPRAR') { $vj -eq 'COMPRAR' } elseif ($ver -eq 'MANTER') { $vj -eq 'MANTER' } else { $vj -like 'MANTER*OBSERVA*' }

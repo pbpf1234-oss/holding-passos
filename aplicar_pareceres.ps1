@@ -30,6 +30,7 @@ foreach ($a in $P.acoes) {
   SetP $a 'lpa' $lpa; SetP $a 'vpa' ([double]$d.vpa); SetP $a 'dpa' ([double]$d.dpa)
   SetP $a 'roe5a' ([double]$d.roe5a); SetP $a 'ke' ([double]$d.ke); SetP $a 'gIni' ([double]$d.gIni); SetP $a 'g' ([double]$d.g); SetP $a 'perfil' $d.perfil
   SetP $a 'fontes' ([string]$d.fontes); SetP $a 'naoConfirmado' ([bool](([string]$d.fontes) -match 'N.O CONFIRMADO'))
+  if ((Has $d 'preco') -and [double]$d.preco -gt 0) { SetP $a 'preco' ([double]$d.preco) }
   if (Has $d 'magicaScore') { SetP $a 'magicaScore' ([double]$d.magicaScore) }
   if (Has $d 'magicaRank') { SetP $a 'magicaRank' ([int]$d.magicaRank) }
   DelP $a 'roe'
@@ -50,6 +51,7 @@ foreach ($pr in $D4.fiis.PSObject.Properties) {
   if ($custodia -contains $tk) {
     $f = $P.fiis | Where-Object { $_.ticker -eq $tk }
     foreach ($k in 'vp', 'rec', 'naoRec', 'pago', 'vacancia', 'liquidezMi', 'ke', 'g') { if (Has $d $k) { SetP $f $k ([double]$d.$k) } }
+    if ((Has $d 'preco') -and [double]$d.preco -gt 0) { SetP $f 'preco' ([double]$d.preco) }
     if (Has $d 'cri') { SetP $f 'cri' $d.cri }
     if ((Has $d 'cerrado11') -and ([string]$d.cerrado11).Length -eq 11) { SetP $f 'cerrado' $d.cerrado11 }
     if (Has $d 'indexador') { SetP $f 'indexador' $d.indexador }
@@ -60,12 +62,13 @@ foreach ($pr in $D4.fiis.PSObject.Properties) {
     $radar += [pscustomobject]@{
       ticker = $tk; nome = $d.nome; setor = $d.setor; tipo = $d.tipo; indexador = $d.indexador
       preco = $null   # preco de agregador NAO vira base do Comite (Advogado do Diabo)
-      pvpUltimoConhecido = $(if ($oldR[$tk]) { $oldR[$tk].pvpUltimoConhecido } else { $null }); pvpUltimoData = $(if ($oldR[$tk]) { $oldR[$tk].pvpUltimoData } else { $null }); pvpReal = $(if (Has $d 'pvpReal') { [double]$d.pvpReal } else { $null })
+      vetoAdvogado = $(if ($oldR[$tk]) { $oldR[$tk].vetoAdvogado } else { $null }); pvpUltimoConhecido = $(if ($oldR[$tk]) { $oldR[$tk].pvpUltimoConhecido } else { $null }); pvpUltimoData = $(if ($oldR[$tk]) { $oldR[$tk].pvpUltimoData } else { $null }); pvpReal = $(if (Has $d 'pvpReal') { [double]$d.pvpReal } else { $null })
       trava = [bool]$d.trava; cri = $d.cri; porque = $d.porque; fontes = $d.fontes
     }
   }
 }
 SetP $P 'radarFiis' $radar
+SetP $P 'data' (Get-Date).ToString('yyyy-MM-dd')
 foreach ($f in $P.fiis) { if (-not (Has $D4.fiis.($f.ticker) 'vp')) { throw "parecer 04 sem dados do FII $($f.ticker)" } }
 SetP $P.politicaRF 'ipcaLongoAtual' ([double]$D5.politicaRF.ipcaLongoAtual)
 SetP $P.politicaRF 'fonteTaxa' $D5.politicaRF.fonteTaxa

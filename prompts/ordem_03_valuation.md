@@ -30,4 +30,6 @@ Fonte primária (RI, CVM, B3) sempre que possível; marque "NÃO CONFIRMADO" ond
 
 ## Formato (Markdown)
 Resumo por ação + um bloco ```json final `{ "acoes": { "TICKER": { "lpa":0,"lpaNormalizado":null,"vpa":0,"dpa":0,"roe5a":0,"ke":0.14,"gIni":0.0,"g":0.03,"perfil":"perene|ciclica","margemExigida":0.20,"magicaRank":0,"magicaScore":0,"cerrado15":"15 digitos (se tiver opinião; o card 02 é o dono)","recomendacao":"COMPRAR|AGUARDAR","porque":"","fontes":"" } } }`.
+Inclua tambem, por ativo, "preco" (fechamento mais recente confirmado, em R$) e "precoData" (AAAA-MM-DD) quando achar fonte; sem fonte, use null.
+RODADA COMPLETA: reavalie com cotações e fundamentos ATUALIZADOS e adote postura de gestor de convicção.
 **A última linha do arquivo deve ser exatamente:** `## FIM DO PARECER`

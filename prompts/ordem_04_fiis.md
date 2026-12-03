@@ -25,4 +25,6 @@ Fonte primária (informe mensal, FundosNet, RI da gestora) sempre que possível;
 
 ## Formato (Markdown)
 Resumo por fundo + um bloco ```json final `{ "fiis": { "TICKER": { "nome":"","setor":"","tipo":"Tijolo|Papel","indexador":"IPCA|CDI|Misto|-","preco":0,"vp":0,"rec":0,"naoRec":0,"pago":0,"vacancia":0,"wault":0,"liquidezMi":0,"ke":0.14,"g":0.02,"cri":"texto","cerrado11":"11 digitos","pvpReal":0,"trava":false,"recomendacao":"COMPRAR|AGUARDAR|RADAR","porque":"","fontes":"" } } }` (os 19, mais IFRI11 como monitoramento).
+Inclua tambem, por ativo, "preco" (fechamento mais recente confirmado, em R$) e "precoData" (AAAA-MM-DD) quando achar fonte; sem fonte, use null.
+RODADA COMPLETA: reavalie com cotações e fundamentos ATUALIZADOS e adote postura de gestor de convicção.
 **A última linha do arquivo deve ser exatamente:** `## FIM DO PARECER`

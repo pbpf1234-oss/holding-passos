@@ -78,6 +78,7 @@ foreach ($a in $P.acoes) {
   if ($preco -gt $bazin) { $motivos += ((U 'acima do teto Bazin ') + (Brl $bazin)) }
   if (-not $c17) { $motivos += ((U 'sem margem de segurança de ') + (Rnd ($ms * 100) 0) + (U '% no DCF (máx. ') + (Brl $maxC) + ')') }
   if ($a.status -and $a.status -ne (U 'Saudável')) { $motivos += ('status: ' + $a.status + (U ' (sem aporte até revisão)')) }
+  if ($a.vetoAdvogado) { $motivos += ('veto do Advogado do Diabo: ' + $a.vetoAdvogado) }
   $ver = if (-not $motivos.Count) { 'COMPRAR' } elseif ($nota -ge 7) { 'MANTER' } else { (U 'MANTER — OBSERVAÇÃO') }
   $crit = @(); for ($i = 0; $i -lt 17; $i++) { $crit += [ordered]@{ c = $CRIT_A[$i]; ok = [bool]$bits[$i] } }
   # Nota Final = 0,30 Buffett + 0,25 Cerrado(0-10) + 0,20 Valuation(DCF/Graham) + 0,15 Bazin recorrente + 0,10 Formula Magica
@@ -155,13 +156,13 @@ foreach ($r in @($P.radarFiis)) {
   $ult = $(if ($null -ne $r.pvpUltimoConhecido) { [double]$r.pvpUltimoConhecido } else { $null })
   $trava = ($papel -and ($r.trava -eq $true -or ($null -ne $pvpR -and $pvpR -gt 1.0) -or ($null -eq $pvpR -and $null -ne $ult -and $ult -gt 1.0)))   # fail-closed: sem P/VP atual vale o ultimo conhecido
   $semPvp = ($papel -and $null -eq $pvpR)
-  $mot = @(); if ($trava) { $mot += (U 'TRAVA: papel com P/VP acima de 1,00 não recebe aporte') + $(if ($null -eq $pvpR -and $null -ne $ult) { (U ' (último P/VP conhecido ') + $ult.ToString('N2', [Globalization.CultureInfo]'pt-BR') + ', ' + $r.pvpUltimoData + (U '; sem informe atual)') } else { '' }) } elseif ($semPvp) { $mot += (U 'P/VP não confirmado: sem aporte até o informe oficial liberar a trava (P/VP ≤ 1,00)') }
+  $mot = @(); if ($r.vetoAdvogado) { $mot += ('veto do Advogado do Diabo: ' + $r.vetoAdvogado) }; if ($trava) { $mot += (U 'TRAVA: papel com P/VP acima de 1,00 não recebe aporte') + $(if ($null -eq $pvpR -and $null -ne $ult) { (U ' (último P/VP conhecido ') + $ult.ToString('N2', [Globalization.CultureInfo]'pt-BR') + ', ' + $r.pvpUltimoData + (U '; sem informe atual)') } else { '' }) } elseif ($semPvp) { $mot += (U 'P/VP não confirmado: sem aporte até o informe oficial liberar a trava (P/VP ≤ 1,00)') }
   $obj = [ordered]@{
     id = $r.ticker; ticker = $r.ticker; nome = $r.nome; classe = 'fiis'; setor = $r.setor; tipoF = $r.tipo; moeda = 'BRL'
     qtd = 0; pm = $null; preco = $(if ($null -ne $r.preco) { [double]$r.preco } else { $null }); nota = $null; notaMax = 13; teto = $null; status = (U 'Saudável'); radar = $true
     val = [ordered]@{
       radar = $true; metodo = (U 'Radar anticíclico: dados oficiais não confirmados — sem DCF/nota até o informe mensal')
-      info = ('Indexador: ' + $r.indexador + ' · ' + $r.cri); indexador = $r.indexador; cri = $r.cri; pvp = $pvpR; pvpUltimoConhecido = $ult; trava = $trava; bloqueioCompra = ($papel -and ($trava -or $semPvp))
+      info = ('Indexador: ' + $r.indexador + ' · ' + $r.cri); indexador = $r.indexador; cri = $r.cri; pvp = $pvpR; pvpUltimoConhecido = $ult; trava = $trava; veto = [string]$r.vetoAdvogado; bloqueioCompra = ($papel -and ($trava -or $semPvp -or [bool]$r.vetoAdvogado))
       veredito = $(if ($trava) { 'TRAVADO P/VP > 1' } else { 'RADAR ANTICICLICO' }); motivos = $mot; tese = $r.porque; fontes = $r.fontes
     }
   }
