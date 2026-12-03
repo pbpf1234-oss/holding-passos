@@ -1,5 +1,5 @@
 {
-    "versao":  "2026-12-01T18:15:02",
+    "versao":  "2026-12-03T08:53:18",
     "dataBase":  "2026-12-01",
     "aviso":  "Comite Mensal de 01/12/2026: LPA/ROE/DPA recalibrados com os resultados do 3T26 (fontes: noticias); VPA e varios DPA de 12m NAO confirmados nos RIs (mantidos do comite anterior). FIIs: informes de ago-out/2026 via noticias. Confirmar nos RIs/FundosNet antes de qualquer compra.",
     "fx":  5.5803,
@@ -8,30 +8,30 @@
                     {
                         "id":  "acoes",
                         "nome":  "Ações BR",
-                        "meta":  30,
-                        "min":  25,
-                        "max":  35
+                        "meta":  35,
+                        "min":  30,
+                        "max":  40
                     },
                     {
                         "id":  "tesouro",
                         "nome":  "Renda Fixa",
+                        "meta":  15,
+                        "min":  10,
+                        "max":  20
+                    },
+                    {
+                        "id":  "etfs",
+                        "nome":  "Internacional",
                         "meta":  25,
                         "min":  20,
                         "max":  30
                     },
                     {
-                        "id":  "etfs",
-                        "nome":  "Internacional",
+                        "id":  "fiis",
+                        "nome":  "FIIs",
                         "meta":  22,
                         "min":  17,
                         "max":  27
-                    },
-                    {
-                        "id":  "fiis",
-                        "nome":  "FIIs",
-                        "meta":  20,
-                        "min":  16,
-                        "max":  24
                     },
                     {
                         "id":  "cripto",
@@ -56,9 +56,9 @@
                      "capAtivo":  10
                  },
     "politicaRF":  {
-                       "ipcaLongoAtual":  7.52,
+                       "ipcaLongoAtual":  7.15,
                        "regraAtual":  "Prêmio alto: 100% do aporte de RF em IPCA+ 2035/2045.",
-                       "fonteTaxa":  "IPCA+ 2045 (juros semestrais) a IPCA + 7,52% em 17/11/2026 (InvestNews/Tesouro Nacional); 05/11: 2045 a 7,59%. IPCA+ 2032 a 7,78% (17/11). O IPCA+ 2035 não é ofertado hoje. Taxa de 01/12 NÃO confirmada: conferir no Tesouro Direto antes de comprar."
+                       "fonteTaxa":  "IPCA+ 2045 juros semestrais a IPCA+7,15% em 02/12/2026 (InvestNews); principal 7,09% em 27/11/2026 (Calculadora.com.br/Tesouro). Taxa do site do Tesouro hoje NAO CONFIRMADA."
                    },
     "contas":  {
                    "brasil":  {
@@ -94,7 +94,7 @@
                                        "nome":  "Ações BR",
                                        "valor":  1999.78,
                                        "pct":  42.4,
-                                       "meta":  30,
+                                       "meta":  35,
                                        "st":  "acima"
                                    },
                                    {
@@ -102,15 +102,15 @@
                                        "nome":  "Renda Fixa",
                                        "valor":  726.98,
                                        "pct":  15.4,
-                                       "meta":  25,
-                                       "st":  "abaixo"
+                                       "meta":  15,
+                                       "st":  "dentro"
                                    },
                                    {
                                        "id":  "etfs",
                                        "nome":  "Internacional",
                                        "valor":  455.46,
                                        "pct":  9.7,
-                                       "meta":  22,
+                                       "meta":  25,
                                        "st":  "abaixo"
                                    },
                                    {
@@ -118,8 +118,8 @@
                                        "nome":  "FIIs",
                                        "valor":  1180.17,
                                        "pct":  25,
-                                       "meta":  20,
-                                       "st":  "acima"
+                                       "meta":  22,
+                                       "st":  "dentro"
                                    },
                                    {
                                        "id":  "cripto",
@@ -214,7 +214,15 @@
                                        "valor":  34.3,
                                        "pct":  0.7
                                    }
-                               ]
+                               ],
+                   "fiis":  {
+                                "tijoloPct":  100,
+                                "papelPct":  0,
+                                "alvoNeutro":  "70/30",
+                                "alvoMaxPapel":  "60/40",
+                                "fundos":  19,
+                                "obs":  "Papel sem P/VP oficial confirmado: 30% reservado (neutro), sem distribuição por nota até o informe liberar a trava P/VP ≤ 1,00."
+                            }
                },
     "ativos":  [
                    {
@@ -230,7 +238,7 @@
                        "preco":  3.36,
                        "nota":  5.9,
                        "notaMax":  10,
-                       "teto":  0.61,
+                       "teto":  0.57,
                        "justo":  0.76,
                        "graham":  2.23,
                        "bazin":  2.25,
@@ -270,8 +278,31 @@
                                                   0.125,
                                                   0.133
                                               ],
-                                   "precoMaxCompra":  0.61,
-                                   "teto":  0.61,
+                                   "alertaDados":  null,
+                                   "naoConfirmado":  true,
+                                   "fontes":  "NAO CONFIRMADO em RI; valores da rodada 01/12 (secundarias)",
+                                   "margemExigida":  25,
+                                   "buffett":  {
+                                                   "nota":  6,
+                                                   "moat":  "Medio",
+                                                   "pilares":  {
+                                                                   "competencia":  7,
+                                                                   "moat":  6,
+                                                                   "roe_roic":  5,
+                                                                   "ownerEarnings":  4,
+                                                                   "gestao":  7,
+                                                                   "precoValor":  7
+                                                               },
+                                                   "subsetor":  "Papel e Embalagens",
+                                                   "recomendacaoQualitativa":  "AGUARDAR",
+                                                   "porque":  "Lucro deprimido, alavancagem alta e Owner Earnings fracos por capex de expansao; commodity ciclica."
+                                               },
+                                   "scoreVal":  0,
+                                   "scoreBazin":  0,
+                                   "scoreMagica":  1,
+                                   "notaFinal":  3.38,
+                                   "precoMaxCompra":  0.57,
+                                   "teto":  0.57,
                                    "dy":  5.4,
                                    "margem":  -341.8,
                                    "pl":  24,
@@ -353,7 +384,7 @@
                                    "motivos":  [
                                                    "nota abaixo de 7",
                                                    "acima do teto Bazin R$ 2,25",
-                                                   "sem margem de segurança de 20% no DCF (máx. R$ 0,61)",
+                                                   "sem margem de segurança de 25% no DCF (máx. R$ 0,57)",
                                                    "status: Quarentena (sem aporte até revisão)"
                                                ],
                                    "tese":  "Única integrada de papéis para embalagem + celulose do Brasil, com florestas próprias (custo-caixa baixo) e demanda ligada a consumo e agro.",
@@ -368,7 +399,16 @@
                                                   "KLBN4 isolada tem menos liquidez que a unit KLBN11"
                                               ],
                                    "veredito":  "MANTER — OBSERVAÇÃO"
-                               }
+                               },
+                       "badge":  "AGUARDAR",
+                       "pesos":  {
+                                     "grupo":  "acoes",
+                                     "notaPeso":  3.38,
+                                     "classeAtual":  21.8,
+                                     "classeAlvo":  4,
+                                     "carteiraAtual":  9.3,
+                                     "carteiraAlvo":  1.4
+                                 }
                    },
                    {
                        "id":  "CMIG4",
@@ -423,6 +463,29 @@
                                                   1.276,
                                                   1.314
                                               ],
+                                   "alertaDados":  null,
+                                   "naoConfirmado":  true,
+                                   "fontes":  "NAO CONFIRMADO em RI (3T26 nao localizado)",
+                                   "margemExigida":  20,
+                                   "buffett":  {
+                                                   "nota":  6,
+                                                   "moat":  "Fraco",
+                                                   "pilares":  {
+                                                                   "competencia":  6,
+                                                                   "moat":  5,
+                                                                   "roe_roic":  7,
+                                                                   "ownerEarnings":  6,
+                                                                   "gestao":  5,
+                                                                   "precoValor":  7
+                                                               },
+                                                   "subsetor":  "Integrada (MG)",
+                                                   "recomendacaoQualitativa":  "AGUARDAR",
+                                                   "porque":  "Controle estatal de MG com risco binario de interferencia e moat fraco; DY alto nao compensa governanca."
+                                               },
+                                   "scoreVal":  4.92,
+                                   "scoreBazin":  10,
+                                   "scoreMagica":  6,
+                                   "notaFinal":  6.66,
                                    "precoMaxCompra":  6.72,
                                    "teto":  6.72,
                                    "dy":  7.7,
@@ -518,7 +581,16 @@
                                                   "Dividendos extraordinários não recorrentes inflam o DY"
                                               ],
                                    "veredito":  "MANTER"
-                               }
+                               },
+                       "badge":  "AGUARDAR",
+                       "pesos":  {
+                                     "grupo":  "acoes",
+                                     "notaPeso":  6.66,
+                                     "classeAtual":  17.2,
+                                     "classeAlvo":  7.9,
+                                     "carteiraAtual":  7.3,
+                                     "carteiraAlvo":  2.8
+                                 }
                    },
                    {
                        "id":  "BBAS3",
@@ -573,6 +645,29 @@
                                                   1.045,
                                                   1.077
                                               ],
+                                   "alertaDados":  "LPA/DPA provavelmente DEFASADOS (card 03: lucro 3T26 -66%, ROE reportado 2,8%, dividendos restritos; fontes divergentes). Graham e Bazin estao SUPERESTIMADOS: nao leia como \"barato\". Sem aporte ate o RI confirmar.",
+                                   "naoConfirmado":  true,
+                                   "fontes":  "Imprensa (acionista.com.br, borainvestir) - fontes divergem R$1,3 bi x R$3,02 bi; NAO CONFIRMADO em RI",
+                                   "margemExigida":  20,
+                                   "buffett":  {
+                                                   "nota":  5.8,
+                                                   "moat":  "Fraco",
+                                                   "pilares":  {
+                                                                   "competencia":  7,
+                                                                   "moat":  5,
+                                                                   "roe_roic":  6,
+                                                                   "ownerEarnings":  5,
+                                                                   "gestao":  4,
+                                                                   "precoValor":  8
+                                                               },
+                                                   "subsetor":  "Varejo, Agro e Governo",
+                                                   "recomendacaoQualitativa":  "AGUARDAR",
+                                                   "porque":  "Inadimplencia do agro pressiona o lucro e ha risco de interferencia politica; barato por razao."
+                                               },
+                                   "scoreVal":  0,
+                                   "scoreBazin":  0,
+                                   "scoreMagica":  1,
+                                   "notaFinal":  3.89,
                                    "precoMaxCompra":  5.5,
                                    "teto":  5.5,
                                    "dy":  4,
@@ -670,7 +765,16 @@
                                                   "Payout reduzido por capital (Basileia)"
                                               ],
                                    "veredito":  "MANTER"
-                               }
+                               },
+                       "badge":  "AGUARDAR",
+                       "pesos":  {
+                                     "grupo":  "acoes",
+                                     "notaPeso":  3.89,
+                                     "classeAtual":  17,
+                                     "classeAlvo":  4.6,
+                                     "carteiraAtual":  7.2,
+                                     "carteiraAlvo":  1.6
+                                 }
                    },
                    {
                        "id":  "WEGE3",
@@ -725,7 +829,30 @@
                                                   2.479,
                                                   2.676
                                               ],
-                                   "precoMaxCompra":  14.49,
+                                   "alertaDados":  null,
+                                   "naoConfirmado":  true,
+                                   "fontes":  "Imprensa 3T26 (bpmoney, rankia); LPA/VPA NAO CONFIRMADOS em RI",
+                                   "margemExigida":  15,
+                                   "buffett":  {
+                                                   "nota":  7.7,
+                                                   "moat":  "Forte",
+                                                   "pilares":  {
+                                                                   "competencia":  9,
+                                                                   "moat":  8,
+                                                                   "roe_roic":  9,
+                                                                   "ownerEarnings":  8,
+                                                                   "gestao":  9,
+                                                                   "precoValor":  3
+                                                               },
+                                                   "subsetor":  "Motores e Automacao",
+                                                   "recomendacaoQualitativa":  "AGUARDAR",
+                                                   "porque":  "Melhor qualidade da lista, mas P/L ~33,6x e P/VP ~10,5x sem margem de seguranca."
+                                               },
+                                   "scoreVal":  0,
+                                   "scoreBazin":  0,
+                                   "scoreMagica":  2,
+                                   "notaFinal":  4.56,
+                                   "precoMaxCompra":  15.39,
                                    "teto":  12.67,
                                    "dy":  1.5,
                                    "margem":  -176.7,
@@ -807,7 +934,7 @@
                                    "pontos":  14,
                                    "motivos":  [
                                                    "acima do teto Bazin R$ 12,67",
-                                                   "sem margem de segurança de 20% no DCF (máx. R$ 14,49)"
+                                                   "sem margem de segurança de 15% no DCF (máx. R$ 15,39)"
                                                ],
                                    "tese":  "Compounder global de motores, transformadores e energia renovável, ROE ~30%, caixa líquido e mais de metade da receita fora do Brasil.",
                                    "catalisadores":  [
@@ -821,7 +948,16 @@
                                                   "Desaceleração de T\u0026D e GTD"
                                               ],
                                    "veredito":  "MANTER"
-                               }
+                               },
+                       "badge":  "AGUARDAR",
+                       "pesos":  {
+                                     "grupo":  "acoes",
+                                     "notaPeso":  4.56,
+                                     "classeAtual":  15,
+                                     "classeAlvo":  5.4,
+                                     "carteiraAtual":  6.4,
+                                     "carteiraAlvo":  1.9
+                                 }
                    },
                    {
                        "id":  "ITSA4",
@@ -836,7 +972,7 @@
                        "preco":  14.28,
                        "nota":  9.4,
                        "notaMax":  10,
-                       "teto":  12.6,
+                       "teto":  13.39,
                        "justo":  15.75,
                        "graham":  18.01,
                        "bazin":  16,
@@ -876,8 +1012,31 @@
                                                   2.058,
                                                   2.2
                                               ],
-                                   "precoMaxCompra":  12.6,
-                                   "teto":  12.6,
+                                   "alertaDados":  null,
+                                   "naoConfirmado":  true,
+                                   "fontes":  "Forbes/Seu Dinheiro 3T26 (Itau); dados da Itausa NAO CONFIRMADOS em RI",
+                                   "margemExigida":  15,
+                                   "buffett":  {
+                                                   "nota":  7.3,
+                                                   "moat":  "Medio",
+                                                   "pilares":  {
+                                                                   "competencia":  8,
+                                                                   "moat":  7,
+                                                                   "roe_roic":  7,
+                                                                   "ownerEarnings":  7,
+                                                                   "gestao":  8,
+                                                                   "precoValor":  7
+                                                               },
+                                                   "subsetor":  "Holding Financeira",
+                                                   "recomendacaoQualitativa":  "COMPRAR",
+                                                   "porque":  "Cerrado perfeito, sem estatal e desconto de holding (P/L ~8,7x); respeitar teto setorial de Bancos."
+                                               },
+                                   "scoreVal":  8.01,
+                                   "scoreBazin":  7.41,
+                                   "scoreMagica":  7,
+                                   "notaFinal":  7.95,
+                                   "precoMaxCompra":  13.39,
+                                   "teto":  13.39,
                                    "dy":  6.7,
                                    "margem":  9.3,
                                    "pl":  8.7,
@@ -957,7 +1116,7 @@
                                                  ],
                                    "pontos":  16,
                                    "motivos":  [
-                                                   "sem margem de segurança de 20% no DCF (máx. R$ 12,60)"
+                                                   "sem margem de segurança de 15% no DCF (máx. R$ 13,39)"
                                                ],
                                    "tese":  "Holding do Itaú Unibanco (o banco mais rentável do país) com desconto de holding; recebe dividendos do Itaú e repassa ao acionista.",
                                    "catalisadores":  [
@@ -971,7 +1130,16 @@
                                                   "Alocação de capital em não-financeiras (Alpargatas, Aegea)"
                                               ],
                                    "veredito":  "MANTER"
-                               }
+                               },
+                       "badge":  "AGUARDAR",
+                       "pesos":  {
+                                     "grupo":  "acoes",
+                                     "notaPeso":  7.95,
+                                     "classeAtual":  4.3,
+                                     "classeAlvo":  9.4,
+                                     "carteiraAtual":  1.8,
+                                     "carteiraAlvo":  3.3
+                                 }
                    },
                    {
                        "id":  "ABEV3",
@@ -986,7 +1154,7 @@
                        "preco":  16.01,
                        "nota":  8.2,
                        "notaMax":  10,
-                       "teto":  6.99,
+                       "teto":  7.43,
                        "justo":  8.74,
                        "graham":  11.49,
                        "bazin":  10,
@@ -1026,8 +1194,31 @@
                                                   1.112,
                                                   1.159
                                               ],
-                                   "precoMaxCompra":  6.99,
-                                   "teto":  6.99,
+                                   "alertaDados":  null,
+                                   "naoConfirmado":  true,
+                                   "fontes":  "NAO CONFIRMADO (3T26 nao localizado)",
+                                   "margemExigida":  15,
+                                   "buffett":  {
+                                                   "nota":  7.5,
+                                                   "moat":  "Forte",
+                                                   "pilares":  {
+                                                                   "competencia":  9,
+                                                                   "moat":  8,
+                                                                   "roe_roic":  7,
+                                                                   "ownerEarnings":  8,
+                                                                   "gestao":  7,
+                                                                   "precoValor":  6
+                                                               },
+                                                   "subsetor":  "Cervejas",
+                                                   "recomendacaoQualitativa":  "AGUARDAR",
+                                                   "porque":  "Negocio excelente a preco justo (P/L ~16x, DY ~3,7%); sem desconto."
+                                               },
+                                   "scoreVal":  0,
+                                   "scoreBazin":  0,
+                                   "scoreMagica":  4,
+                                   "notaFinal":  4.7,
+                                   "precoMaxCompra":  7.43,
+                                   "teto":  7.43,
                                    "dy":  3.7,
                                    "margem":  -83.2,
                                    "pl":  16,
@@ -1108,7 +1299,7 @@
                                    "pontos":  14,
                                    "motivos":  [
                                                    "acima do teto Bazin R$ 10,00",
-                                                   "sem margem de segurança de 20% no DCF (máx. R$ 6,99)"
+                                                   "sem margem de segurança de 15% no DCF (máx. R$ 7,43)"
                                                ],
                                    "tese":  "Líder absoluta em cerveja no Brasil e América Latina, com caixa líquido, distribuição imbatível e geração de caixa estável.",
                                    "catalisadores":  [
@@ -1122,7 +1313,16 @@
                                                   "Concorrência da Heineken no premium"
                                               ],
                                    "veredito":  "MANTER"
-                               }
+                               },
+                       "badge":  "AGUARDAR",
+                       "pesos":  {
+                                     "grupo":  "acoes",
+                                     "notaPeso":  4.7,
+                                     "classeAtual":  4,
+                                     "classeAlvo":  5.6,
+                                     "carteiraAtual":  1.7,
+                                     "carteiraAlvo":  2
+                                 }
                    },
                    {
                        "id":  "BBDC3",
@@ -1177,6 +1377,29 @@
                                                   2.605,
                                                   2.836
                                               ],
+                                   "alertaDados":  null,
+                                   "naoConfirmado":  true,
+                                   "fontes":  "Imprensa 3T26 (acionista.com.br); NAO CONFIRMADO em RI",
+                                   "margemExigida":  20,
+                                   "buffett":  {
+                                                   "nota":  6.2,
+                                                   "moat":  "Fraco",
+                                                   "pilares":  {
+                                                                   "competencia":  8,
+                                                                   "moat":  5,
+                                                                   "roe_roic":  5,
+                                                                   "ownerEarnings":  6,
+                                                                   "gestao":  6,
+                                                                   "precoValor":  7
+                                                               },
+                                                   "subsetor":  "Varejo e Atacado",
+                                                   "recomendacaoQualitativa":  "AGUARDAR",
+                                                   "porque":  "Turnaround nao comprovado: ROE 12m abaixo de 15% e moat fraco."
+                                               },
+                                   "scoreVal":  10,
+                                   "scoreBazin":  10,
+                                   "scoreMagica":  5,
+                                   "notaFinal":  7.91,
                                    "precoMaxCompra":  13.48,
                                    "teto":  13.48,
                                    "dy":  9,
@@ -1272,7 +1495,16 @@
                                                   "Inadimplência de pessoa física"
                                               ],
                                    "veredito":  "MANTER"
-                               }
+                               },
+                       "badge":  "AGUARDAR",
+                       "pesos":  {
+                                     "grupo":  "acoes",
+                                     "notaPeso":  7.91,
+                                     "classeAtual":  3.6,
+                                     "classeAlvo":  9.4,
+                                     "carteiraAtual":  1.5,
+                                     "carteiraAlvo":  3.3
+                                 }
                    },
                    {
                        "id":  "VALE3",
@@ -1285,11 +1517,11 @@
                        "qtd":  1,
                        "pm":  61.80,
                        "preco":  58.19,
-                       "nota":  6.5,
+                       "nota":  5.9,
                        "notaMax":  10,
-                       "teto":  38.7,
-                       "justo":  48.37,
-                       "graham":  83.12,
+                       "teto":  30.15,
+                       "justo":  40.2,
+                       "graham":  76.96,
                        "bazin":  50.63,
                        "d12":  4.05,
                        "dy":  7,
@@ -1304,38 +1536,61 @@
                                                      "ke":  0.15,
                                                      "gIni":  0.02,
                                                      "g":  0.03,
-                                                     "roe12m":  0.1596,
+                                                     "roe12m":  0.1368,
                                                      "roe5a":  0.304,
-                                                     "lpa":  7,
+                                                     "lpa":  6,
                                                      "vpa":  43.87,
                                                      "dpa":  4.05,
                                                      "yBazin":  8
                                                  },
-                                   "dcf":  48.37,
-                                   "pvFluxos":  33.23,
-                                   "pvTerminal":  15.14,
+                                   "dcf":  40.2,
+                                   "pvFluxos":  27.72,
+                                   "pvTerminal":  12.47,
                                    "pesoTerminal":  31,
                                    "fluxos":  [
-                                                  6.245,
-                                                  6.37,
-                                                  6.497,
-                                                  6.627,
-                                                  6.76,
-                                                  6.81,
-                                                  6.872,
-                                                  6.946,
-                                                  7.034,
-                                                  7.135
+                                                  5.225,
+                                                  5.33,
+                                                  5.436,
+                                                  5.545,
+                                                  5.656,
+                                                  5.681,
+                                                  5.716,
+                                                  5.761,
+                                                  5.815,
+                                                  5.879
                                               ],
-                                   "precoMaxCompra":  38.7,
-                                   "teto":  38.7,
+                                   "alertaDados":  null,
+                                   "naoConfirmado":  true,
+                                   "fontes":  "NAO CONFIRMADO em RI (3T26 nao localizado)",
+                                   "margemExigida":  25,
+                                   "buffett":  {
+                                                   "nota":  6.8,
+                                                   "moat":  "Medio",
+                                                   "pilares":  {
+                                                                   "competencia":  8,
+                                                                   "moat":  6,
+                                                                   "roe_roic":  7,
+                                                                   "ownerEarnings":  7,
+                                                                   "gestao":  5,
+                                                                   "precoValor":  8
+                                                               },
+                                                   "subsetor":  "Minerio de Ferro",
+                                                   "recomendacaoQualitativa":  "COMPRAR",
+                                                   "porque":  "P/L ~8x e DY ~7% com custo baixo; compra tatica e pequena por ciclo de commodity e passivo de barragens."
+                                               },
+                                   "scoreVal":  2.96,
+                                   "scoreBazin":  2.4,
+                                   "scoreMagica":  8,
+                                   "notaFinal":  5.27,
+                                   "precoMaxCompra":  30.15,
+                                   "teto":  30.15,
                                    "dy":  7,
-                                   "margem":  -20.3,
-                                   "pl":  8.3,
+                                   "margem":  -44.8,
+                                   "pl":  9.7,
                                    "pvp":  1.33,
                                    "bazin":  50.63,
-                                   "graham":  83.12,
-                                   "margemGraham":  30,
+                                   "graham":  76.96,
+                                   "margemGraham":  24.4,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -1383,7 +1638,7 @@
                                                      },
                                                      {
                                                          "c":  "Sem controle estatal",
-                                                         "ok":  true
+                                                         "ok":  false
                                                      },
                                                      {
                                                          "c":  "Liquidez \u003e R$ 10 mi/dia",
@@ -1406,11 +1661,11 @@
                                                          "ok":  false
                                                      }
                                                  ],
-                                   "pontos":  11,
+                                   "pontos":  10,
                                    "motivos":  [
                                                    "nota abaixo de 7",
                                                    "acima do teto Bazin R$ 50,63",
-                                                   "sem margem de segurança de 20% no DCF (máx. R$ 38,70)"
+                                                   "sem margem de segurança de 25% no DCF (máx. R$ 30,15)"
                                                ],
                                    "tese":  "Minério de ferro de alto teor com custo baixo, metais básicos (níquel, cobre) para a transição energética e forte retorno ao acionista.",
                                    "catalisadores":  [
@@ -1424,7 +1679,16 @@
                                                   "Interferência governamental na sucessão"
                                               ],
                                    "veredito":  "MANTER — OBSERVAÇÃO"
-                               }
+                               },
+                       "badge":  "AGUARDAR",
+                       "pesos":  {
+                                     "grupo":  "acoes",
+                                     "notaPeso":  5.27,
+                                     "classeAtual":  2.9,
+                                     "classeAlvo":  6.3,
+                                     "carteiraAtual":  1.2,
+                                     "carteiraAlvo":  2.2
+                                 }
                    },
                    {
                        "id":  "EGIE3",
@@ -1439,7 +1703,7 @@
                        "preco":  26.75,
                        "nota":  8.8,
                        "notaMax":  10,
-                       "teto":  11.54,
+                       "teto":  12.26,
                        "justo":  14.42,
                        "graham":  25.03,
                        "bazin":  18.67,
@@ -1479,8 +1743,31 @@
                                                   1.844,
                                                   1.931
                                               ],
-                                   "precoMaxCompra":  11.54,
-                                   "teto":  11.54,
+                                   "alertaDados":  null,
+                                   "naoConfirmado":  false,
+                                   "fontes":  "Imprensa 3T26 (EuQueroInvestir; artigo com dado misto - conferir RI)",
+                                   "margemExigida":  15,
+                                   "buffett":  {
+                                                   "nota":  7,
+                                                   "moat":  "Medio",
+                                                   "pilares":  {
+                                                                   "competencia":  9,
+                                                                   "moat":  7,
+                                                                   "roe_roic":  6,
+                                                                   "ownerEarnings":  6,
+                                                                   "gestao":  8,
+                                                                   "precoValor":  6
+                                                               },
+                                                   "subsetor":  "Geracao",
+                                                   "recomendacaoQualitativa":  "AGUARDAR",
+                                                   "porque":  "ROE 12m ~12% e P/L ~14,5x; esperar preco menor ou ROE maior."
+                                               },
+                                   "scoreVal":  0,
+                                   "scoreBazin":  0,
+                                   "scoreMagica":  4,
+                                   "notaFinal":  4.7,
+                                   "precoMaxCompra":  12.26,
+                                   "teto":  12.26,
                                    "dy":  4.2,
                                    "margem":  -85.5,
                                    "pl":  14.5,
@@ -1561,7 +1848,7 @@
                                    "pontos":  15,
                                    "motivos":  [
                                                    "acima do teto Bazin R$ 18,67",
-                                                   "sem margem de segurança de 20% no DCF (máx. R$ 11,54)"
+                                                   "sem margem de segurança de 15% no DCF (máx. R$ 12,26)"
                                                ],
                                    "tese":  "Maior geradora privada do país, com contratos de longo prazo indexados à inflação, payout de 55%+ e expansão em transmissão.",
                                    "catalisadores":  [
@@ -1575,7 +1862,16 @@
                                                   "Risco hidrológico"
                                               ],
                                    "veredito":  "MANTER"
-                               }
+                               },
+                       "badge":  "AGUARDAR",
+                       "pesos":  {
+                                     "grupo":  "acoes",
+                                     "notaPeso":  4.7,
+                                     "classeAtual":  2.7,
+                                     "classeAlvo":  5.6,
+                                     "carteiraAtual":  1.1,
+                                     "carteiraAlvo":  2
+                                 }
                    },
                    {
                        "id":  "FLRY3",
@@ -1630,6 +1926,29 @@
                                                   1.685,
                                                   1.861
                                               ],
+                                   "alertaDados":  null,
+                                   "naoConfirmado":  true,
+                                   "fontes":  "NAO CONFIRMADO (3T26 nao localizado)",
+                                   "margemExigida":  20,
+                                   "buffett":  {
+                                                   "nota":  6.2,
+                                                   "moat":  "Medio",
+                                                   "pilares":  {
+                                                                   "competencia":  7,
+                                                                   "moat":  6,
+                                                                   "roe_roic":  5,
+                                                                   "ownerEarnings":  6,
+                                                                   "gestao":  6,
+                                                                   "precoValor":  7
+                                                               },
+                                                   "subsetor":  "Medicina Diagnostica",
+                                                   "recomendacaoQualitativa":  "AGUARDAR",
+                                                   "porque":  "ROE abaixo de 15%, P/L ~17x e integracao Hermes Pardini em andamento."
+                                               },
+                                   "scoreVal":  0,
+                                   "scoreBazin":  0,
+                                   "scoreMagica":  3,
+                                   "notaFinal":  3.93,
                                    "precoMaxCompra":  8.7,
                                    "teto":  8.7,
                                    "dy":  2.9,
@@ -1726,7 +2045,16 @@
                                                   "ROE baixo (~10%)"
                                               ],
                                    "veredito":  "MANTER"
-                               }
+                               },
+                       "badge":  "AGUARDAR",
+                       "pesos":  {
+                                     "grupo":  "acoes",
+                                     "notaPeso":  3.93,
+                                     "classeAtual":  2.4,
+                                     "classeAlvo":  4.7,
+                                     "carteiraAtual":  1,
+                                     "carteiraAlvo":  1.6
+                                 }
                    },
                    {
                        "id":  "PSSA3",
@@ -1741,7 +2069,7 @@
                        "preco":  44.77,
                        "nota":  8.8,
                        "notaMax":  10,
-                       "teto":  32.97,
+                       "teto":  35.03,
                        "justo":  41.21,
                        "graham":  50.58,
                        "bazin":  50,
@@ -1781,8 +2109,31 @@
                                                   5.579,
                                                   6.083
                                               ],
-                                   "precoMaxCompra":  32.97,
-                                   "teto":  32.97,
+                                   "alertaDados":  null,
+                                   "naoConfirmado":  true,
+                                   "fontes":  "NAO CONFIRMADO em RI",
+                                   "margemExigida":  15,
+                                   "buffett":  {
+                                                   "nota":  7.3,
+                                                   "moat":  "Medio",
+                                                   "pilares":  {
+                                                                   "competencia":  8,
+                                                                   "moat":  7,
+                                                                   "roe_roic":  7,
+                                                                   "ownerEarnings":  7,
+                                                                   "gestao":  8,
+                                                                   "precoValor":  7
+                                                               },
+                                                   "subsetor":  "Auto e Patrimonial",
+                                                   "recomendacaoQualitativa":  "COMPRAR",
+                                                   "porque":  "Negocio previsivel, ROE ~17% e P/L ~10x; risco e queda da Selic e sinistralidade de auto."
+                                               },
+                                   "scoreVal":  5.29,
+                                   "scoreBazin":  7.34,
+                                   "scoreMagica":  6,
+                                   "notaFinal":  7.15,
+                                   "precoMaxCompra":  35.03,
+                                   "teto":  35.03,
                                    "dy":  6.7,
                                    "margem":  -8.6,
                                    "pl":  10.2,
@@ -1862,7 +2213,7 @@
                                                  ],
                                    "pontos":  15,
                                    "motivos":  [
-                                                   "sem margem de segurança de 20% no DCF (máx. R$ 32,97)"
+                                                   "sem margem de segurança de 15% no DCF (máx. R$ 35,03)"
                                                ],
                                    "tese":  "Seguradora líder em auto e residencial com ecossistema (banco, saúde, consórcio) e ROE acima de 20%, beneficiada por juros altos.",
                                    "catalisadores":  [
@@ -1876,7 +2227,16 @@
                                                   "Corte de juros reduz resultado financeiro"
                                               ],
                                    "veredito":  "MANTER"
-                               }
+                               },
+                       "badge":  "AGUARDAR",
+                       "pesos":  {
+                                     "grupo":  "acoes",
+                                     "notaPeso":  7.15,
+                                     "classeAtual":  2.2,
+                                     "classeAlvo":  8.5,
+                                     "carteiraAtual":  0.9,
+                                     "carteiraAlvo":  3
+                                 }
                    },
                    {
                        "id":  "PETR4",
@@ -1889,9 +2249,9 @@
                        "qtd":  1,
                        "pm":  52.70,
                        "preco":  42.04,
-                       "nota":  6.5,
+                       "nota":  5.9,
                        "notaMax":  10,
-                       "teto":  43.97,
+                       "teto":  41.22,
                        "justo":  54.96,
                        "graham":  83.96,
                        "bazin":  45.25,
@@ -1931,8 +2291,31 @@
                                                   7.584,
                                                   7.563
                                               ],
-                                   "precoMaxCompra":  43.97,
-                                   "teto":  43.97,
+                                   "alertaDados":  null,
+                                   "naoConfirmado":  true,
+                                   "fontes":  "Imprensa 3T26 (seudinheiro, investnews, folhape): lucro 39,7 bi, ajustado 47,9 bi, proventos R$1,1873/acao; LPA/VPA NAO CONFIRMADOS em RI",
+                                   "margemExigida":  25,
+                                   "buffett":  {
+                                                   "nota":  5.8,
+                                                   "moat":  "Fraco",
+                                                   "pilares":  {
+                                                                   "competencia":  6,
+                                                                   "moat":  5,
+                                                                   "roe_roic":  6,
+                                                                   "ownerEarnings":  7,
+                                                                   "gestao":  3,
+                                                                   "precoValor":  8
+                                                               },
+                                                   "subsetor":  "Integrada",
+                                                   "recomendacaoQualitativa":  "AGUARDAR",
+                                                   "porque":  "Interferencia politica do controlador e dividendos sujeitos a corte; DY alto nao compensa governanca."
+                                               },
+                                   "scoreVal":  10,
+                                   "scoreBazin":  6.53,
+                                   "scoreMagica":  9,
+                                   "notaFinal":  7.09,
+                                   "precoMaxCompra":  41.22,
+                                   "teto":  41.22,
                                    "dy":  8.6,
                                    "margem":  23.5,
                                    "pl":  5.3,
@@ -2007,12 +2390,13 @@
                                                      },
                                                      {
                                                          "c":  "Preco \u003c= DCF x 0,80 (auto)",
-                                                         "ok":  true
+                                                         "ok":  false
                                                      }
                                                  ],
-                                   "pontos":  11,
+                                   "pontos":  10,
                                    "motivos":  [
-                                                   "nota abaixo de 7"
+                                                   "nota abaixo de 7",
+                                                   "sem margem de segurança de 25% no DCF (máx. R$ 41,22)"
                                                ],
                                    "tese":  "Pré-sal de custo muito baixo e alta produtividade gera caixa enorme; paga dividendos altos mesmo com o petróleo em queda.",
                                    "catalisadores":  [
@@ -2026,7 +2410,16 @@
                                                   "Corte de dividendos para financiar capex"
                                               ],
                                    "veredito":  "MANTER — OBSERVAÇÃO"
-                               }
+                               },
+                       "badge":  "AGUARDAR",
+                       "pesos":  {
+                                     "grupo":  "acoes",
+                                     "notaPeso":  7.09,
+                                     "classeAtual":  2.1,
+                                     "classeAlvo":  8.4,
+                                     "carteiraAtual":  0.9,
+                                     "carteiraAlvo":  2.9
+                                 }
                    },
                    {
                        "id":  "BBSE3",
@@ -2041,7 +2434,7 @@
                        "preco":  37.22,
                        "nota":  8.2,
                        "notaMax":  10,
-                       "teto":  34.62,
+                       "teto":  36.79,
                        "justo":  43.28,
                        "graham":  27.18,
                        "bazin":  75.5,
@@ -2081,8 +2474,31 @@
                                                   5.921,
                                                   6.119
                                               ],
-                                   "precoMaxCompra":  34.62,
-                                   "teto":  34.62,
+                                   "alertaDados":  null,
+                                   "naoConfirmado":  true,
+                                   "fontes":  "NAO CONFIRMADO em RI",
+                                   "margemExigida":  15,
+                                   "buffett":  {
+                                                   "nota":  7.3,
+                                                   "moat":  "Forte",
+                                                   "pilares":  {
+                                                                   "competencia":  8,
+                                                                   "moat":  8,
+                                                                   "roe_roic":  9,
+                                                                   "ownerEarnings":  8,
+                                                                   "gestao":  5,
+                                                                   "precoValor":  6
+                                                               },
+                                                   "subsetor":  "Bancassurance",
+                                                   "recomendacaoQualitativa":  "COMPRAR",
+                                                   "porque":  "Qualidade operacional maxima e DY alto; ressalva de payout ~96% e dependencia do BB (compra pequena, sujeita ao Advogado do Diabo)."
+                                               },
+                                   "scoreVal":  2.7,
+                                   "scoreBazin":  10,
+                                   "scoreMagica":  7,
+                                   "notaFinal":  6.98,
+                                   "precoMaxCompra":  36.79,
+                                   "teto":  36.79,
                                    "dy":  12.2,
                                    "margem":  14,
                                    "pl":  7.9,
@@ -2162,7 +2578,7 @@
                                                  ],
                                    "pontos":  14,
                                    "motivos":  [
-                                                   "sem margem de segurança de 20% no DCF (máx. R$ 34,62)"
+                                                   "sem margem de segurança de 15% no DCF (máx. R$ 36,79)"
                                                ],
                                    "tese":  "Máquina de dividendos (payout ~90%, ROE ~80%) com a rede de agências do Banco do Brasil como canal exclusivo de distribuição.",
                                    "catalisadores":  [
@@ -2176,7 +2592,16 @@
                                                   "Sinistralidade do seguro rural (clima)"
                                               ],
                                    "veredito":  "MANTER"
-                               }
+                               },
+                       "badge":  "AGUARDAR",
+                       "pesos":  {
+                                     "grupo":  "acoes",
+                                     "notaPeso":  6.98,
+                                     "classeAtual":  1.9,
+                                     "classeAlvo":  8.3,
+                                     "carteiraAtual":  0.8,
+                                     "carteiraAlvo":  2.9
+                                 }
                    },
                    {
                        "id":  "SAPR4",
@@ -2231,6 +2656,29 @@
                                                   0.951,
                                                   0.996
                                               ],
+                                   "alertaDados":  null,
+                                   "naoConfirmado":  true,
+                                   "fontes":  "NAO CONFIRMADO em RI",
+                                   "margemExigida":  20,
+                                   "buffett":  {
+                                                   "nota":  6.3,
+                                                   "moat":  "Medio",
+                                                   "pilares":  {
+                                                                   "competencia":  8,
+                                                                   "moat":  7,
+                                                                   "roe_roic":  5,
+                                                                   "ownerEarnings":  5,
+                                                                   "gestao":  5,
+                                                                   "precoValor":  8
+                                                               },
+                                                   "subsetor":  "Estadual (PR)",
+                                                   "recomendacaoQualitativa":  "COMPRAR",
+                                                   "porque":  "Monopolio regulado com P/VP ~0,84x e P/L ~7x; condicionada a confirmar DPA real (arquivo mostra 0,11, NAO CONFIRMADO) e risco estatal."
+                                               },
+                                   "scoreVal":  8.64,
+                                   "scoreBazin":  0,
+                                   "scoreMagica":  4,
+                                   "notaFinal":  5.79,
                                    "precoMaxCompra":  4.89,
                                    "teto":  1.83,
                                    "dy":  1.6,
@@ -2328,7 +2776,16 @@
                                                   "Baixa liquidez da PN"
                                               ],
                                    "veredito":  "MANTER"
-                               }
+                               },
+                       "badge":  "AGUARDAR",
+                       "pesos":  {
+                                     "grupo":  "acoes",
+                                     "notaPeso":  5.79,
+                                     "classeAtual":  1.7,
+                                     "classeAlvo":  6.9,
+                                     "carteiraAtual":  0.7,
+                                     "carteiraAlvo":  2.4
+                                 }
                    },
                    {
                        "id":  "ALUP4",
@@ -2383,6 +2840,29 @@
                                                   0.97,
                                                   1.018
                                               ],
+                                   "alertaDados":  null,
+                                   "naoConfirmado":  true,
+                                   "fontes":  "NAO CONFIRMADO em RI",
+                                   "margemExigida":  20,
+                                   "buffett":  {
+                                                   "nota":  6.3,
+                                                   "moat":  "Medio",
+                                                   "pilares":  {
+                                                                   "competencia":  7,
+                                                                   "moat":  7,
+                                                                   "roe_roic":  6,
+                                                                   "ownerEarnings":  6,
+                                                                   "gestao":  6,
+                                                                   "precoValor":  6
+                                                               },
+                                                   "subsetor":  "Transmissao",
+                                                   "recomendacaoQualitativa":  "AGUARDAR",
+                                                   "porque":  "Defensiva, mas sem desconto (P/L ~10,7x, DY ~3%) e com liquidez baixa."
+                                               },
+                                   "scoreVal":  1.38,
+                                   "scoreBazin":  0,
+                                   "scoreMagica":  3,
+                                   "notaFinal":  4.24,
                                    "precoMaxCompra":  5.46,
                                    "teto":  5.46,
                                    "dy":  3,
@@ -2479,7 +2959,16 @@
                                                   "Atrasos de obras"
                                               ],
                                    "veredito":  "MANTER"
-                               }
+                               },
+                       "badge":  "AGUARDAR",
+                       "pesos":  {
+                                     "grupo":  "acoes",
+                                     "notaPeso":  4.24,
+                                     "classeAtual":  1.1,
+                                     "classeAlvo":  5,
+                                     "carteiraAtual":  0.5,
+                                     "carteiraAlvo":  1.8
+                                 }
                    },
                    {
                        "id":  "RBVA11",
@@ -2523,7 +3012,7 @@
                                    "coberto":  false,
                                    "vacancia":  9.7,
                                    "liquidezMi":  2.1,
-                                   "cri":  "CRIs de alavancagem/aquisição = 11,4% do PL (out/26); passivo de CRIs a pagar chegou a ~17% do PL em jun/26. LTV, indexador e rating não confirmados. Cobertura de 69%: rendimento pago acima do recorrente.",
+                                   "cri":  "CRIs de alavancagem ~11,4% do PL (out/26); LTV/indexador/rating NÃO CONFIRMADOS",
                                    "criterios":  [
                                                      {
                                                          "c":  "\u003e 5 anos",
@@ -2584,6 +3073,9 @@
                                                    "sem margem de segurança de 20% (máx. R$ 5,58)",
                                                    "status: Quarentena (sem aporte até revisão)"
                                                ],
+                                   "notaFinal":  6.92,
+                                   "indexador":  "-",
+                                   "wault":  null,
                                    "tese":  "Agências bancárias e varejo com contratos atípicos longos; desconto relevante sobre o VP.",
                                    "catalisadores":  [
                                                          "Venda de agências com ganho de capital",
@@ -2595,7 +3087,16 @@
                                                   "Alavancagem via CRI"
                                               ],
                                    "veredito":  "MANTER"
-                               }
+                               },
+                       "badge":  "AGUARDAR",
+                       "pesos":  {
+                                     "grupo":  "fiis-Tijolo",
+                                     "notaPeso":  6.92,
+                                     "classeAtual":  13.7,
+                                     "classeAlvo":  5.3,
+                                     "carteiraAtual":  3.4,
+                                     "carteiraAlvo":  1.2
+                                 }
                    },
                    {
                        "id":  "KNRI11",
@@ -2639,7 +3140,7 @@
                                    "coberto":  false,
                                    "vacancia":  1.9,
                                    "liquidezMi":  7.15,
-                                   "cri":  "Sem exposição relevante a CRIs (não confirmado). Distribuição de out/26 sustentada por R$ 4,65 mi de reservas.",
+                                   "cri":  "Sem exposição relevante a CRIs (não confirmado); out/26 sustentada por R$ 4,65 mi de reservas",
                                    "criterios":  [
                                                      {
                                                          "c":  "\u003e 5 anos",
@@ -2699,6 +3200,9 @@
                                                    "dividendo não coberto pelo recorrente (85%)",
                                                    "sem margem de segurança de 20% (máx. R$ 98,31)"
                                                ],
+                                   "notaFinal":  7.69,
+                                   "indexador":  "-",
+                                   "wault":  null,
                                    "tese":  "Fundo híbrido (lajes AAA + galpões) da Kinea, sem alavancagem, gestão conservadora e rendimento estável.",
                                    "catalisadores":  [
                                                          "Redução da vacância das lajes",
@@ -2709,7 +3213,16 @@
                                                   "Pouco crescimento do rendimento"
                                               ],
                                    "veredito":  "MANTER"
-                               }
+                               },
+                       "badge":  "AGUARDAR",
+                       "pesos":  {
+                                     "grupo":  "fiis-Tijolo",
+                                     "notaPeso":  7.69,
+                                     "classeAtual":  12.9,
+                                     "classeAlvo":  5.9,
+                                     "carteiraAtual":  3.2,
+                                     "carteiraAlvo":  1.3
+                                 }
                    },
                    {
                        "id":  "HGLG11",
@@ -2753,7 +3266,7 @@
                                    "coberto":  false,
                                    "vacancia":  2.9,
                                    "liquidezMi":  14.8,
-                                   "cri":  "CRIs emitidos de R$ 502,9 mi (CDI+1,8%, ~6,6% do PL), tratados como temporários; LTV e rating não confirmados. Reserva de apenas R$ 0,55/cota. Incorporação do LVBI11 prevista.",
+                                   "cri":  "CRIs R$ 502,9 mi CDI+1,8% (~6,6% do PL); LTV/rating NÃO CONFIRMADOS; fusão com LVBI11 pendente de relação de troca",
                                    "criterios":  [
                                                      {
                                                          "c":  "\u003e 5 anos",
@@ -2813,6 +3326,9 @@
                                                    "dividendo não coberto pelo recorrente (82%)",
                                                    "sem margem de segurança de 20% (máx. R$ 100,41)"
                                                ],
+                                   "notaFinal":  8.46,
+                                   "indexador":  "-",
+                                   "wault":  null,
                                    "tese":  "Maior e mais tradicional FII de galpões, portfólio AAA no eixo SP com histórico de reciclagem lucrativa de ativos.",
                                    "catalisadores":  [
                                                          "Demanda de e-commerce e varejo por galpões",
@@ -2823,7 +3339,16 @@
                                                   "Novo estoque de galpões em SP"
                                               ],
                                    "veredito":  "MANTER"
-                               }
+                               },
+                       "badge":  "AGUARDAR",
+                       "pesos":  {
+                                     "grupo":  "fiis-Tijolo",
+                                     "notaPeso":  8.46,
+                                     "classeAtual":  12.3,
+                                     "classeAlvo":  6.5,
+                                     "carteiraAtual":  3.1,
+                                     "carteiraAlvo":  1.4
+                                 }
                    },
                    {
                        "id":  "JSRE11",
@@ -2867,7 +3392,7 @@
                                    "coberto":  true,
                                    "vacancia":  2.9,
                                    "liquidezMi":  3.7,
-                                   "cri":  "Carteira de CRI com 1 papel (Atacadão, ~2,6% do PL). 18,5% do PL em cotas subordinadas de FIIs (renda intra-estrutura). Sem dívida em CRI.",
+                                   "cri":  "1 CRI (Atacadão ~2,6% do PL); 18,5% do PL em cotas de FIIs; sem dívida em CRI",
                                    "criterios":  [
                                                      {
                                                          "c":  "\u003e 5 anos",
@@ -2926,6 +3451,9 @@
                                    "motivos":  [
                                                    "sem margem de segurança de 20% (máx. R$ 44,94)"
                                                ],
+                                   "notaFinal":  9.23,
+                                   "indexador":  "-",
+                                   "wault":  null,
                                    "tese":  "Lajes corporativas AAA em São Paulo (JK, Faria Lima) com grande desconto sobre o VP.",
                                    "catalisadores":  [
                                                          "Locação das áreas vagas",
@@ -2936,7 +3464,16 @@
                                                   "Laudo de VP pode estar otimista"
                                               ],
                                    "veredito":  "MANTER"
-                               }
+                               },
+                       "badge":  "AGUARDAR",
+                       "pesos":  {
+                                     "grupo":  "fiis-Tijolo",
+                                     "notaPeso":  9.23,
+                                     "classeAtual":  10.2,
+                                     "classeAlvo":  7.1,
+                                     "carteiraAtual":  2.5,
+                                     "carteiraAlvo":  1.6
+                                 }
                    },
                    {
                        "id":  "HGRE11",
@@ -2980,7 +3517,7 @@
                                    "coberto":  true,
                                    "vacancia":  5.9,
                                    "liquidezMi":  1.9,
-                                   "cri":  "Sem CRIs relevantes. Compra de 2 edifícios por R$ 205,4 mi em 27/11/26: forma de financiamento não confirmada. Reserva de R$ 3,03/cota.",
+                                   "cri":  "Sem CRIs relevantes; compra de 2 edifícios R$ 205,4 mi (27/11/26) com financiamento NÃO CONFIRMADO; reserva R$ 3,03/cota",
                                    "criterios":  [
                                                      {
                                                          "c":  "\u003e 5 anos",
@@ -3039,6 +3576,9 @@
                                    "motivos":  [
                                                    "sem margem de segurança de 20% (máx. R$ 76,41)"
                                                ],
+                                   "notaFinal":  9.23,
+                                   "indexador":  "-",
+                                   "wault":  null,
                                    "tese":  "Lajes corporativas diversificadas com desconto ao VP e gestão ativa de vendas.",
                                    "catalisadores":  [
                                                          "Venda de ativos com ganho",
@@ -3049,7 +3589,16 @@
                                                   "Rendimento depende de ganhos não recorrentes"
                                               ],
                                    "veredito":  "MANTER"
-                               }
+                               },
+                       "badge":  "AGUARDAR",
+                       "pesos":  {
+                                     "grupo":  "fiis-Tijolo",
+                                     "notaPeso":  9.23,
+                                     "classeAtual":  9.7,
+                                     "classeAlvo":  7.1,
+                                     "carteiraAtual":  2.4,
+                                     "carteiraAlvo":  1.6
+                                 }
                    },
                    {
                        "id":  "LVBI11",
@@ -3093,7 +3642,7 @@
                                    "coberto":  false,
                                    "vacancia":  0,
                                    "liquidezMi":  6.4,
-                                   "cri":  "Sem CRIs/dívida informados. Incorporação ao HGLG11 em andamento (relação de troca não confirmada).",
+                                   "cri":  "Sem CRI/dívida informados; incorporação ao HGLG11 com condições cumpridas (fato relevante 08/11/2026), relação de troca NÃO CONFIRMADA",
                                    "criterios":  [
                                                      {
                                                          "c":  "\u003e 5 anos",
@@ -3153,6 +3702,9 @@
                                                    "dividendo não coberto pelo recorrente (98%)",
                                                    "sem margem de segurança de 20% (máx. R$ 81,58)"
                                                ],
+                                   "notaFinal":  8.46,
+                                   "indexador":  "-",
+                                   "wault":  null,
                                    "tese":  "Galpões logísticos modernos (classe A) próximos a SP, com inquilinos de primeira linha.",
                                    "catalisadores":  [
                                                          "Reajustes por inflação",
@@ -3163,7 +3715,16 @@
                                                   "Novo estoque de galpões"
                                               ],
                                    "veredito":  "MANTER"
-                               }
+                               },
+                       "badge":  "AGUARDAR",
+                       "pesos":  {
+                                     "grupo":  "fiis-Tijolo",
+                                     "notaPeso":  8.46,
+                                     "classeAtual":  8.7,
+                                     "classeAlvo":  6.5,
+                                     "carteiraAtual":  2.2,
+                                     "carteiraAlvo":  1.4
+                                 }
                    },
                    {
                        "id":  "BTLG11",
@@ -3207,7 +3768,7 @@
                                    "coberto":  false,
                                    "vacancia":  1.2,
                                    "liquidezMi":  22.1,
-                                   "cri":  "Nenhum CRI/alavancagem localizado no relatório (premissa antiga não confirmada). Oferta de R$ 1,81 bi aguardando compra de 3 galpões (~R$ 918,5 mi); vacância física não confirmada (1,2% = dado anterior).",
+                                   "cri":  "Sem CRI/alavancagem localizado; oferta R$ 1,81 bi p/ 3 galpões (~R$ 918,5 mi); vacância atual NÃO CONFIRMADA",
                                    "criterios":  [
                                                      {
                                                          "c":  "\u003e 5 anos",
@@ -3267,6 +3828,9 @@
                                                    "dividendo não coberto pelo recorrente (96%)",
                                                    "sem margem de segurança de 20% (máx. R$ 81,58)"
                                                ],
+                                   "notaFinal":  8.46,
+                                   "indexador":  "-",
+                                   "wault":  null,
                                    "tese":  "Portfólio logístico grande e diversificado, muitos contratos atípicos, gestão ativa de reciclagem.",
                                    "catalisadores":  [
                                                          "Desenvolvimentos built-to-suit",
@@ -3277,7 +3841,16 @@
                                                   "P/VP perto de 1"
                                               ],
                                    "veredito":  "MANTER"
-                               }
+                               },
+                       "badge":  "AGUARDAR",
+                       "pesos":  {
+                                     "grupo":  "fiis-Tijolo",
+                                     "notaPeso":  8.46,
+                                     "classeAtual":  8.4,
+                                     "classeAlvo":  6.5,
+                                     "carteiraAtual":  2.1,
+                                     "carteiraAlvo":  1.4
+                                 }
                    },
                    {
                        "id":  "PMLL11",
@@ -3321,7 +3894,7 @@
                                    "coberto":  true,
                                    "vacancia":  3.8,
                                    "liquidezMi":  5.1,
-                                   "cri":  "Sem CRIs/alavancagem localizados. Base de cotas alterada por emissão e incorporação do RBR Malls; troca de administrador.",
+                                   "cri":  "Sem CRIs/alavancagem localizados; emissão + incorporação RBR Malls e troca de administrador",
                                    "criterios":  [
                                                      {
                                                          "c":  "\u003e 5 anos",
@@ -3380,6 +3953,9 @@
                                    "motivos":  [
                                                    "sem margem de segurança de 20% (máx. R$ 94,63)"
                                                ],
+                                   "notaFinal":  9.23,
+                                   "indexador":  "-",
+                                   "wault":  null,
                                    "tese":  "Participações em shoppings dominantes em suas regiões, com vendas crescendo acima da inflação.",
                                    "catalisadores":  [
                                                          "Crescimento de vendas/m² e aluguel percentual",
@@ -3390,7 +3966,16 @@
                                                   "Concorrência do e-commerce"
                                               ],
                                    "veredito":  "MANTER"
-                               }
+                               },
+                       "badge":  "AGUARDAR",
+                       "pesos":  {
+                                     "grupo":  "fiis-Tijolo",
+                                     "notaPeso":  9.23,
+                                     "classeAtual":  8.3,
+                                     "classeAlvo":  7.1,
+                                     "carteiraAtual":  2.1,
+                                     "carteiraAlvo":  1.6
+                                 }
                    },
                    {
                        "id":  "HSLG11",
@@ -3434,7 +4019,7 @@
                                    "coberto":  false,
                                    "vacancia":  0,
                                    "liquidezMi":  1.7,
-                                   "cri":  "Alavancagem líquida ~20%; CRI de R$ 75 mi (CDI+1,85/1,90%). Casas Bahia (27% da receita) em recuperação judicial com atraso de aluguel; rendimento cortado de 0,75 para 0,65.",
+                                   "cri":  "Alavancagem líquida ~20%; CRI R$ 75 mi CDI+1,85/1,90%; Casas Bahia (27% da receita) em RJ com aluguel atrasado",
                                    "criterios":  [
                                                      {
                                                          "c":  "\u003e 5 anos",
@@ -3496,6 +4081,9 @@
                                                    "sem margem de segurança de 20% (máx. R$ 50,59)",
                                                    "status: Quarentena (sem aporte até revisão)"
                                                ],
+                                   "notaFinal":  6.15,
+                                   "indexador":  "-",
+                                   "wault":  null,
                                    "tese":  "Galpões com desconto grande ao VP; potencial de reprecificação se a vacância cair.",
                                    "catalisadores":  [
                                                          "Locação de áreas vagas",
@@ -3507,7 +4095,16 @@
                                                   "Liquidez baixa"
                                               ],
                                    "veredito":  "MANTER — OBSERVAÇÃO"
-                               }
+                               },
+                       "badge":  "AGUARDAR",
+                       "pesos":  {
+                                     "grupo":  "fiis-Tijolo",
+                                     "notaPeso":  6.15,
+                                     "classeAtual":  6.5,
+                                     "classeAlvo":  4.7,
+                                     "carteiraAtual":  1.6,
+                                     "carteiraAlvo":  1
+                                 }
                    },
                    {
                        "id":  "HGBS11",
@@ -3551,7 +4148,7 @@
                                    "coberto":  false,
                                    "vacancia":  4.7,
                                    "liquidezMi":  6.4,
-                                   "cri":  "CRI de ~R$ 216 mi para o Shopping Jaraguá Araraquara (~6,7% do PL); LTV não confirmado. Rec/naoRec NÃO CONFIRMADOS (valores antigos mantidos).",
+                                   "cri":  "CRI ~R$ 216 mi (Jaraguá Araraquara, ~6,7% do PL); LTV NÃO CONFIRMADO; rec/naoRec NÃO CONFIRMADOS (valores antigos)",
                                    "criterios":  [
                                                      {
                                                          "c":  "\u003e 5 anos",
@@ -3611,6 +4208,9 @@
                                                    "dividendo não coberto pelo recorrente (88%)",
                                                    "sem margem de segurança de 20% (máx. R$ 13,48)"
                                                ],
+                                   "notaFinal":  8.46,
+                                   "indexador":  "-",
+                                   "wault":  null,
                                    "tese":  "Portfólio de shoppings maduros em SP e outras capitais, com desconto ao VP.",
                                    "catalisadores":  [
                                                          "Crescimento de NOI",
@@ -3621,7 +4221,16 @@
                                                   "Shoppings mais antigos"
                                               ],
                                    "veredito":  "MANTER"
-                               }
+                               },
+                       "badge":  "AGUARDAR",
+                       "pesos":  {
+                                     "grupo":  "fiis-Tijolo",
+                                     "notaPeso":  8.46,
+                                     "classeAtual":  6,
+                                     "classeAlvo":  6.5,
+                                     "carteiraAtual":  1.5,
+                                     "carteiraAlvo":  1.4
+                                 }
                    },
                    {
                        "id":  "ALZR11",
@@ -3665,7 +4274,7 @@
                                    "coberto":  false,
                                    "vacancia":  0,
                                    "liquidezMi":  3.5,
-                                   "cri":  "Alavancagem (passivo/ativo) de 18% em set/26; carteira, LTV e devedores de CRIs não confirmados.",
+                                   "cri":  "Alavancagem 18% (set/26); carteira/LTV/devedores de CRI NÃO CONFIRMADOS",
                                    "criterios":  [
                                                      {
                                                          "c":  "\u003e 5 anos",
@@ -3725,6 +4334,9 @@
                                                    "dividendo não coberto pelo recorrente (98%)",
                                                    "sem margem de segurança de 20% (máx. R$ 8,67)"
                                                ],
+                                   "notaFinal":  8.46,
+                                   "indexador":  "-",
+                                   "wault":  null,
                                    "tese":  "Imóveis com contratos atípicos de longo prazo (logística, data center, educação), vacância zero e rendimento previsível.",
                                    "catalisadores":  [
                                                          "Reajustes pela inflação",
@@ -3735,7 +4347,573 @@
                                                   "Custo da alavancagem"
                                               ],
                                    "veredito":  "MANTER"
-                               }
+                               },
+                       "badge":  "AGUARDAR",
+                       "pesos":  {
+                                     "grupo":  "fiis-Tijolo",
+                                     "notaPeso":  8.46,
+                                     "classeAtual":  3.4,
+                                     "classeAlvo":  6.5,
+                                     "carteiraAtual":  0.8,
+                                     "carteiraAlvo":  1.4
+                                 }
+                   },
+                   {
+                       "id":  "XPML11",
+                       "ticker":  "XPML11",
+                       "nome":  "XP Malls",
+                       "classe":  "fiis",
+                       "setor":  "Shoppings",
+                       "tipoF":  "Tijolo",
+                       "moeda":  "BRL",
+                       "qtd":  0,
+                       "pm":  null,
+                       "preco":  null,
+                       "nota":  null,
+                       "notaMax":  13,
+                       "teto":  null,
+                       "status":  "Saudável",
+                       "radar":  true,
+                       "val":  {
+                                   "radar":  true,
+                                   "metodo":  "Radar anticíclico: dados oficiais não confirmados — sem DCF/nota até o informe mensal",
+                                   "info":  "Indexador: - · NÃO CONFIRMADO",
+                                   "indexador":  "-",
+                                   "cri":  "NÃO CONFIRMADO",
+                                   "pvp":  null,
+                                   "pvpUltimoConhecido":  null,
+                                   "trava":  false,
+                                   "bloqueioCompra":  false,
+                                   "veredito":  "RADAR ANTICICLICO",
+                                   "motivos":  [
+
+                                               ],
+                                   "tese":  "AGUARDAR XPML11 porque nenhum dado oficial de nov/26 foi obtido; indício de distribuição (R$ 0,92) acima da estimativa de R$ 0,74–0,84 no 4º tri e venda do Cidade Jardim noticiada.",
+                                   "fontes":  "fiis.com.br, Status Invest (agregadores, baixa confiabilidade)"
+                               },
+                       "badge":  "RADAR ANTICICLICO",
+                       "pesos":  {
+                                     "grupo":  "fiis-Tijolo",
+                                     "notaPeso":  null,
+                                     "classeAtual":  0,
+                                     "classeAlvo":  null,
+                                     "carteiraAtual":  0,
+                                     "carteiraAlvo":  null
+                                 }
+                   },
+                   {
+                       "id":  "HGRU11",
+                       "ticker":  "HGRU11",
+                       "nome":  "CSHG Renda Urbana",
+                       "classe":  "fiis",
+                       "setor":  "Renda Urbana",
+                       "tipoF":  "Tijolo",
+                       "moeda":  "BRL",
+                       "qtd":  0,
+                       "pm":  null,
+                       "preco":  null,
+                       "nota":  null,
+                       "notaMax":  13,
+                       "teto":  null,
+                       "status":  "Saudável",
+                       "radar":  true,
+                       "val":  {
+                                   "radar":  true,
+                                   "metodo":  "Radar anticíclico: dados oficiais não confirmados — sem DCF/nota até o informe mensal",
+                                   "info":  "Indexador: - · NÃO CONFIRMADO",
+                                   "indexador":  "-",
+                                   "cri":  "NÃO CONFIRMADO",
+                                   "pvp":  null,
+                                   "pvpUltimoConhecido":  null,
+                                   "trava":  false,
+                                   "bloqueioCompra":  false,
+                                   "veredito":  "RADAR ANTICICLICO",
+                                   "motivos":  [
+
+                                               ],
+                                   "tese":  "AGUARDAR HGRU11 porque só há P/VP de dez/2024 (0,93), obsoleto; sem informe atual.",
+                                   "fontes":  "Itaú Carteira Recomendada dez/2024 (obsoleto)"
+                               },
+                       "badge":  "RADAR ANTICICLICO",
+                       "pesos":  {
+                                     "grupo":  "fiis-Tijolo",
+                                     "notaPeso":  null,
+                                     "classeAtual":  0,
+                                     "classeAlvo":  null,
+                                     "carteiraAtual":  0,
+                                     "carteiraAlvo":  null
+                                 }
+                   },
+                   {
+                       "id":  "HGCR11",
+                       "ticker":  "HGCR11",
+                       "nome":  "CSHG Recebíveis Imobiliários",
+                       "classe":  "fiis",
+                       "setor":  "Papel (CRI)",
+                       "tipoF":  "Papel",
+                       "moeda":  "BRL",
+                       "qtd":  0,
+                       "pm":  null,
+                       "preco":  null,
+                       "nota":  null,
+                       "notaMax":  13,
+                       "teto":  null,
+                       "status":  "Saudável",
+                       "radar":  true,
+                       "val":  {
+                                   "radar":  true,
+                                   "metodo":  "Radar anticíclico: dados oficiais não confirmados — sem DCF/nota até o informe mensal",
+                                   "info":  "Indexador: IPCA · Composição, LTV, atrasos e duration NÃO CONFIRMADOS",
+                                   "indexador":  "IPCA",
+                                   "cri":  "Composição, LTV, atrasos e duration NÃO CONFIRMADOS",
+                                   "pvp":  null,
+                                   "pvpUltimoConhecido":  null,
+                                   "trava":  false,
+                                   "bloqueioCompra":  true,
+                                   "veredito":  "RADAR ANTICICLICO",
+                                   "motivos":  [
+                                                   "P/VP não confirmado: sem aporte até o informe oficial liberar a trava (P/VP ≤ 1,00)"
+                                               ],
+                                   "tese":  "AGUARDAR HGCR11 porque sem P/VP não há como liberar a trava; é o tipo de papel IPCA que mais colhe na virada do ciclo se P/VP \u003c 1,00.",
+                                   "fontes":  "calendário de proventos via busca (pago R$ 1,00 em 16/11/2026)"
+                               },
+                       "badge":  "RADAR ANTICICLICO",
+                       "pesos":  {
+                                     "grupo":  "fiis-Papel",
+                                     "notaPeso":  null,
+                                     "classeAtual":  0,
+                                     "classeAlvo":  null,
+                                     "carteiraAtual":  0,
+                                     "carteiraAlvo":  null
+                                 }
+                   },
+                   {
+                       "id":  "AFHI11",
+                       "ticker":  "AFHI11",
+                       "nome":  "AF Invest CRI High Grade",
+                       "classe":  "fiis",
+                       "setor":  "Papel (CRI)",
+                       "tipoF":  "Papel",
+                       "moeda":  "BRL",
+                       "qtd":  0,
+                       "pm":  null,
+                       "preco":  null,
+                       "nota":  null,
+                       "notaMax":  13,
+                       "teto":  null,
+                       "status":  "Saudável",
+                       "radar":  true,
+                       "val":  {
+                                   "radar":  true,
+                                   "metodo":  "Radar anticíclico: dados oficiais não confirmados — sem DCF/nota até o informe mensal",
+                                   "info":  "Indexador: IPCA · NÃO CONFIRMADO",
+                                   "indexador":  "IPCA",
+                                   "cri":  "NÃO CONFIRMADO",
+                                   "pvp":  null,
+                                   "pvpUltimoConhecido":  null,
+                                   "trava":  false,
+                                   "bloqueioCompra":  true,
+                                   "veredito":  "RADAR ANTICICLICO",
+                                   "motivos":  [
+                                                   "P/VP não confirmado: sem aporte até o informe oficial liberar a trava (P/VP ≤ 1,00)"
+                                               ],
+                                   "tese":  "AGUARDAR AFHI11 porque o preço de R$ 92,32 (09/11/26, agregador) não tem VP oficial para calcular P/VP.",
+                                   "fontes":  "agregador via busca (baixa confiabilidade)"
+                               },
+                       "badge":  "RADAR ANTICICLICO",
+                       "pesos":  {
+                                     "grupo":  "fiis-Papel",
+                                     "notaPeso":  null,
+                                     "classeAtual":  0,
+                                     "classeAlvo":  null,
+                                     "carteiraAtual":  0,
+                                     "carteiraAlvo":  null
+                                 }
+                   },
+                   {
+                       "id":  "KNSC11",
+                       "ticker":  "KNSC11",
+                       "nome":  "Kinea Securities",
+                       "classe":  "fiis",
+                       "setor":  "Papel (CRI)",
+                       "tipoF":  "Papel",
+                       "moeda":  "BRL",
+                       "qtd":  0,
+                       "pm":  null,
+                       "preco":  null,
+                       "nota":  null,
+                       "notaMax":  13,
+                       "teto":  null,
+                       "status":  "Saudável",
+                       "radar":  true,
+                       "val":  {
+                                   "radar":  true,
+                                   "metodo":  "Radar anticíclico: dados oficiais não confirmados — sem DCF/nota até o informe mensal",
+                                   "info":  "Indexador: IPCA · NÃO CONFIRMADO",
+                                   "indexador":  "IPCA",
+                                   "cri":  "NÃO CONFIRMADO",
+                                   "pvp":  null,
+                                   "pvpUltimoConhecido":  1.03,
+                                   "trava":  true,
+                                   "bloqueioCompra":  true,
+                                   "veredito":  "TRAVADO P/VP \u003e 1",
+                                   "motivos":  [
+                                                   "TRAVA: papel com P/VP acima de 1,00 não recebe aporte (último P/VP conhecido 1,03, fev/2026 (obsoleto; fonte Safra, card 04); sem informe atual)"
+                                               ],
+                                   "tese":  "AGUARDAR KNSC11 porque o último P/VP conhecido (fev/2026) era ~1,03, acima do limite; sem dado atual.",
+                                   "fontes":  "Safra PROSPECT-33843 (fev/2026, obsoleto)"
+                               },
+                       "badge":  "TRAVADO P/VP \u003e 1",
+                       "pesos":  {
+                                     "grupo":  "fiis-Papel",
+                                     "notaPeso":  null,
+                                     "classeAtual":  0,
+                                     "classeAlvo":  null,
+                                     "carteiraAtual":  0,
+                                     "carteiraAlvo":  null
+                                 }
+                   },
+                   {
+                       "id":  "KNCR11",
+                       "ticker":  "KNCR11",
+                       "nome":  "Kinea Rendimentos Imobiliários",
+                       "classe":  "fiis",
+                       "setor":  "Papel (CRI)",
+                       "tipoF":  "Papel",
+                       "moeda":  "BRL",
+                       "qtd":  0,
+                       "pm":  null,
+                       "preco":  null,
+                       "nota":  null,
+                       "notaMax":  13,
+                       "teto":  null,
+                       "status":  "Saudável",
+                       "radar":  true,
+                       "val":  {
+                                   "radar":  true,
+                                   "metodo":  "Radar anticíclico: dados oficiais não confirmados — sem DCF/nota até o informe mensal",
+                                   "info":  "Indexador: CDI · Carteira CDI; LTV/atrasos/composição NÃO CONFIRMADOS",
+                                   "indexador":  "CDI",
+                                   "cri":  "Carteira CDI; LTV/atrasos/composição NÃO CONFIRMADOS",
+                                   "pvp":  null,
+                                   "pvpUltimoConhecido":  null,
+                                   "trava":  false,
+                                   "bloqueioCompra":  true,
+                                   "veredito":  "RADAR ANTICICLICO",
+                                   "motivos":  [
+                                                   "P/VP não confirmado: sem aporte até o informe oficial liberar a trava (P/VP ≤ 1,00)"
+                                               ],
+                                   "tese":  "AGUARDAR KNCR11 porque é carteira CDI (renda cai na virada do ciclo) e o P/VP não foi confirmado.",
+                                   "fontes":  "acionista.com.br (relatório out/26, baixa confiabilidade)"
+                               },
+                       "badge":  "RADAR ANTICICLICO",
+                       "pesos":  {
+                                     "grupo":  "fiis-Papel",
+                                     "notaPeso":  null,
+                                     "classeAtual":  0,
+                                     "classeAlvo":  null,
+                                     "carteiraAtual":  0,
+                                     "carteiraAlvo":  null
+                                 }
+                   },
+                   {
+                       "id":  "CDII11",
+                       "ticker":  "CDII11",
+                       "nome":  "Sparta Infra CDI",
+                       "classe":  "fiis",
+                       "setor":  "FI-Infra",
+                       "tipoF":  "Papel",
+                       "moeda":  "BRL",
+                       "qtd":  0,
+                       "pm":  null,
+                       "preco":  null,
+                       "nota":  null,
+                       "notaMax":  13,
+                       "teto":  null,
+                       "status":  "Saudável",
+                       "radar":  true,
+                       "val":  {
+                                   "radar":  true,
+                                   "metodo":  "Radar anticíclico: dados oficiais não confirmados — sem DCF/nota até o informe mensal",
+                                   "info":  "Indexador: CDI · NÃO CONFIRMADO",
+                                   "indexador":  "CDI",
+                                   "cri":  "NÃO CONFIRMADO",
+                                   "pvp":  null,
+                                   "pvpUltimoConhecido":  null,
+                                   "trava":  false,
+                                   "bloqueioCompra":  true,
+                                   "veredito":  "RADAR ANTICICLICO",
+                                   "motivos":  [
+                                                   "P/VP não confirmado: sem aporte até o informe oficial liberar a trava (P/VP ≤ 1,00)"
+                                               ],
+                                   "tese":  "AGUARDAR CDII11 porque sem P/VP confirmado e a renda CDI perde força quando os juros caírem.",
+                                   "fontes":  "calendário de proventos via busca (R$ 1,00 em 16/11/2026)"
+                               },
+                       "badge":  "RADAR ANTICICLICO",
+                       "pesos":  {
+                                     "grupo":  "fiis-Papel",
+                                     "notaPeso":  null,
+                                     "classeAtual":  0,
+                                     "classeAlvo":  null,
+                                     "carteiraAtual":  0,
+                                     "carteiraAlvo":  null
+                                 }
+                   },
+                   {
+                       "id":  "JURO11",
+                       "ticker":  "JURO11",
+                       "nome":  "Sparta Infra IPCA",
+                       "classe":  "fiis",
+                       "setor":  "FI-Infra",
+                       "tipoF":  "Papel",
+                       "moeda":  "BRL",
+                       "qtd":  0,
+                       "pm":  null,
+                       "preco":  null,
+                       "nota":  null,
+                       "notaMax":  13,
+                       "teto":  null,
+                       "status":  "Saudável",
+                       "radar":  true,
+                       "val":  {
+                                   "radar":  true,
+                                   "metodo":  "Radar anticíclico: dados oficiais não confirmados — sem DCF/nota até o informe mensal",
+                                   "info":  "Indexador: IPCA · NÃO CONFIRMADO",
+                                   "indexador":  "IPCA",
+                                   "cri":  "NÃO CONFIRMADO",
+                                   "pvp":  null,
+                                   "pvpUltimoConhecido":  null,
+                                   "trava":  false,
+                                   "bloqueioCompra":  true,
+                                   "veredito":  "RADAR ANTICICLICO",
+                                   "motivos":  [
+                                                   "P/VP não confirmado: sem aporte até o informe oficial liberar a trava (P/VP ≤ 1,00)"
+                                               ],
+                                   "tese":  "AGUARDAR JURO11 porque é a melhor exposição IPCA incentivado para a virada do ciclo, mas P/VP e composição não foram confirmados.",
+                                   "fontes":  "calendário de proventos via busca (R$ 0,75 em 16/11/2026)"
+                               },
+                       "badge":  "RADAR ANTICICLICO",
+                       "pesos":  {
+                                     "grupo":  "fiis-Papel",
+                                     "notaPeso":  null,
+                                     "classeAtual":  0,
+                                     "classeAlvo":  null,
+                                     "carteiraAtual":  0,
+                                     "carteiraAlvo":  null
+                                 }
+                   },
+                   {
+                       "id":  "IFRI11",
+                       "ticker":  "IFRI11",
+                       "nome":  "Infra Real Invest (monitoramento)",
+                       "classe":  "fiis",
+                       "setor":  "FI-Infra",
+                       "tipoF":  "Papel",
+                       "moeda":  "BRL",
+                       "qtd":  0,
+                       "pm":  null,
+                       "preco":  null,
+                       "nota":  null,
+                       "notaMax":  13,
+                       "teto":  null,
+                       "status":  "Saudável",
+                       "radar":  true,
+                       "val":  {
+                                   "radar":  true,
+                                   "metodo":  "Radar anticíclico: dados oficiais não confirmados — sem DCF/nota até o informe mensal",
+                                   "info":  "Indexador: - · NÃO CONFIRMADO",
+                                   "indexador":  "-",
+                                   "cri":  "NÃO CONFIRMADO",
+                                   "pvp":  null,
+                                   "pvpUltimoConhecido":  null,
+                                   "trava":  false,
+                                   "bloqueioCompra":  true,
+                                   "veredito":  "RADAR ANTICICLICO",
+                                   "motivos":  [
+                                                   "P/VP não confirmado: sem aporte até o informe oficial liberar a trava (P/VP ≤ 1,00)"
+                                               ],
+                                   "tese":  "AGUARDAR IFRI11: só entra se P/VP \u003c 1,00 e nenhum dado foi obtido.",
+                                   "fontes":  "nenhuma"
+                               },
+                       "badge":  "RADAR ANTICICLICO",
+                       "pesos":  {
+                                     "grupo":  "fiis-Papel",
+                                     "notaPeso":  null,
+                                     "classeAtual":  0,
+                                     "classeAlvo":  null,
+                                     "carteiraAtual":  0,
+                                     "carteiraAlvo":  null
+                                 }
+                   },
+                   {
+                       "id":  "VEA",
+                       "ticker":  "VEA",
+                       "nome":  "VEA",
+                       "classe":  "etfs",
+                       "setor":  "—",
+                       "moeda":  "USD",
+                       "qtd":  0,
+                       "pm":  null,
+                       "preco":  null,
+                       "nota":  null,
+                       "notaMax":  10,
+                       "teto":  null,
+                       "status":  "Saudável",
+                       "radar":  true,
+                       "score":  7,
+                       "val":  {
+                                   "radar":  true,
+                                   "info":  "Vanguard FTSE Developed Markets - mundo desenvolvido ex-EUA",
+                                   "veredito":  "RADAR ANTICICLICO",
+                                   "tese":  "Valuation relativo menor que EUA, mas preco/drawdown NAO CONFIRMADOS; 1o do radar a entrar apos conferir preco.",
+                                   "rank":  1,
+                                   "recomendacao":  "AGUARDAR"
+                               },
+                       "badge":  "RADAR ANTICICLICO",
+                       "pesos":  {
+                                     "grupo":  "etfs",
+                                     "notaPeso":  7,
+                                     "classeAtual":  0,
+                                     "classeAlvo":  17.3,
+                                     "carteiraAtual":  0,
+                                     "carteiraAlvo":  4.3
+                                 }
+                   },
+                   {
+                       "id":  "VWO",
+                       "ticker":  "VWO",
+                       "nome":  "VWO",
+                       "classe":  "etfs",
+                       "setor":  "—",
+                       "moeda":  "USD",
+                       "qtd":  0,
+                       "pm":  null,
+                       "preco":  null,
+                       "nota":  null,
+                       "notaMax":  10,
+                       "teto":  null,
+                       "status":  "Saudável",
+                       "radar":  true,
+                       "score":  6.5,
+                       "val":  {
+                                   "radar":  true,
+                                   "info":  "Vanguard FTSE Emerging Markets - emergentes",
+                                   "veredito":  "RADAR ANTICICLICO",
+                                   "tese":  "Desconto de valuation vs. EUA, mas preco NAO CONFIRMADO e concentracao em China.",
+                                   "rank":  2,
+                                   "recomendacao":  "AGUARDAR"
+                               },
+                       "badge":  "RADAR ANTICICLICO",
+                       "pesos":  {
+                                     "grupo":  "etfs",
+                                     "notaPeso":  6.5,
+                                     "classeAtual":  0,
+                                     "classeAlvo":  16,
+                                     "carteiraAtual":  0,
+                                     "carteiraAlvo":  4
+                                 }
+                   },
+                   {
+                       "id":  "XLP",
+                       "ticker":  "XLP",
+                       "nome":  "XLP",
+                       "classe":  "etfs",
+                       "setor":  "—",
+                       "moeda":  "USD",
+                       "qtd":  0,
+                       "pm":  null,
+                       "preco":  null,
+                       "nota":  null,
+                       "notaMax":  10,
+                       "teto":  null,
+                       "status":  "Saudável",
+                       "radar":  true,
+                       "score":  5.5,
+                       "val":  {
+                                   "radar":  true,
+                                   "info":  "Consumer Staples Select Sector SPDR - defensivo (consumo basico EUA)",
+                                   "veredito":  "RADAR ANTICICLICO",
+                                   "tese":  "Defensivo sem preco confirmado.",
+                                   "rank":  5,
+                                   "recomendacao":  "AGUARDAR"
+                               },
+                       "badge":  "RADAR ANTICICLICO",
+                       "pesos":  {
+                                     "grupo":  "etfs",
+                                     "notaPeso":  5.5,
+                                     "classeAtual":  0,
+                                     "classeAlvo":  13.6,
+                                     "carteiraAtual":  0,
+                                     "carteiraAlvo":  3.4
+                                 }
+                   },
+                   {
+                       "id":  "IAU",
+                       "ticker":  "IAU",
+                       "nome":  "IAU",
+                       "classe":  "etfs",
+                       "setor":  "—",
+                       "moeda":  "USD",
+                       "qtd":  0,
+                       "pm":  null,
+                       "preco":  null,
+                       "nota":  null,
+                       "notaMax":  10,
+                       "teto":  null,
+                       "status":  "Saudável",
+                       "radar":  true,
+                       "score":  5,
+                       "val":  {
+                                   "radar":  true,
+                                   "info":  "iShares Gold Trust - ouro (hedge)",
+                                   "veredito":  "RADAR ANTICICLICO",
+                                   "tese":  "Hedge sem preco confirmado.",
+                                   "rank":  6,
+                                   "recomendacao":  "AGUARDAR"
+                               },
+                       "badge":  "RADAR ANTICICLICO",
+                       "pesos":  {
+                                     "grupo":  "etfs",
+                                     "notaPeso":  5,
+                                     "classeAtual":  0,
+                                     "classeAlvo":  12.3,
+                                     "carteiraAtual":  0,
+                                     "carteiraAlvo":  3.1
+                                 }
+                   },
+                   {
+                       "id":  "IXC",
+                       "ticker":  "IXC",
+                       "nome":  "IXC",
+                       "classe":  "etfs",
+                       "setor":  "—",
+                       "moeda":  "USD",
+                       "qtd":  0,
+                       "pm":  null,
+                       "preco":  null,
+                       "nota":  null,
+                       "notaMax":  10,
+                       "teto":  null,
+                       "status":  "Saudável",
+                       "radar":  true,
+                       "score":  4,
+                       "val":  {
+                                   "radar":  true,
+                                   "info":  "iShares Global Energy - energia global",
+                                   "veredito":  "RADAR ANTICICLICO",
+                                   "tese":  "Ciclico de energia; ja ha exposicao a petroleo e gas no Brasil.",
+                                   "rank":  7,
+                                   "recomendacao":  "AGUARDAR"
+                               },
+                       "badge":  "RADAR ANTICICLICO",
+                       "pesos":  {
+                                     "grupo":  "etfs",
+                                     "notaPeso":  4,
+                                     "classeAtual":  0,
+                                     "classeAlvo":  9.9,
+                                     "carteiraAtual":  0,
+                                     "carteiraAlvo":  2.5
+                                 }
                    },
                    {
                        "id":  "TD-IPCA2032",
@@ -3751,12 +4929,25 @@
                        "teto":  null,
                        "status":  "Saudável",
                        "nota1":  false,
+                       "score":  null,
                        "val":  {
                                    "info":  "NTN-B Principal · IPCA + 7,60% a.a. travado · vencimento 15/08/2032",
                                    "investido":  713.05,
                                    "saldo":  726.98,
-                                   "veredito":  "Manter até o vencimento (taxa real excepcional)."
-                               }
+                                   "veredito":  "Manter até o vencimento (taxa real excepcional).",
+                                   "rank":  null,
+                                   "recomendacao":  null,
+                                   "tese":  null
+                               },
+                       "badge":  null,
+                       "pesos":  {
+                                     "grupo":  "tesouro",
+                                     "notaPeso":  1,
+                                     "classeAtual":  100,
+                                     "classeAlvo":  100,
+                                     "carteiraAtual":  15.4,
+                                     "carteiraAlvo":  15
+                                 }
                    },
                    {
                        "id":  "SPHQ",
@@ -3772,12 +4963,25 @@
                        "teto":  null,
                        "status":  "Saudável",
                        "nota1":  false,
+                       "score":  6.5,
                        "val":  {
                                    "info":  "Invesco S\u0026P 500 Quality — ações americanas de alta qualidade",
                                    "investido":  58.00,
                                    "saldo":  55.84,
-                                   "veredito":  "Aportar pela banda (classe abaixo da meta)."
-                               }
+                                   "veredito":  "Aportar pela banda (classe abaixo da meta).",
+                                   "rank":  3,
+                                   "recomendacao":  "COMPRAR",
+                                   "tese":  "Nucleo de qualidade ja em carteira; classe internacional 15 p.p. abaixo da meta; aporte parcelado por preco alto."
+                               },
+                       "badge":  "COMPRAR",
+                       "pesos":  {
+                                     "grupo":  "etfs",
+                                     "notaPeso":  6.5,
+                                     "classeAtual":  68.4,
+                                     "classeAlvo":  16,
+                                     "carteiraAtual":  6.6,
+                                     "carteiraAlvo":  4
+                                 }
                    },
                    {
                        "id":  "VOO",
@@ -3793,12 +4997,25 @@
                        "teto":  null,
                        "status":  "Saudável",
                        "nota1":  false,
+                       "score":  6,
                        "val":  {
                                    "info":  "Vanguard S\u0026P 500 — núcleo passivo do exterior",
                                    "investido":  28.00,
                                    "saldo":  25.78,
-                                   "veredito":  "Aportar pela banda (classe abaixo da meta)."
-                               }
+                                   "veredito":  "Aportar pela banda (classe abaixo da meta).",
+                                   "rank":  4,
+                                   "recomendacao":  "COMPRAR",
+                                   "tese":  "Custo minimo, ~6,8% abaixo da maxima de 52 semanas (669,79 vs 718,47); P/L 12m 22,9 pede aporte em doses."
+                               },
+                       "badge":  "COMPRAR",
+                       "pesos":  {
+                                     "grupo":  "etfs",
+                                     "notaPeso":  6,
+                                     "classeAtual":  31.6,
+                                     "classeAlvo":  14.8,
+                                     "carteiraAtual":  3.1,
+                                     "carteiraAlvo":  3.7
+                                 }
                    },
                    {
                        "id":  "BTC",
@@ -3814,12 +5031,25 @@
                        "teto":  null,
                        "status":  "Saudável",
                        "nota1":  false,
+                       "score":  null,
                        "val":  {
                                    "info":  "Bitcoin — reserva de valor descorrelacionada",
                                    "investido":  97.03,
                                    "saldo":  73.17,
-                                   "veredito":  "Completar até 3% via aporte."
-                               }
+                                   "veredito":  "Completar até 3% via aporte.",
+                                   "rank":  null,
+                                   "recomendacao":  null,
+                                   "tese":  null
+                               },
+                       "badge":  null,
+                       "pesos":  {
+                                     "grupo":  "cripto",
+                                     "notaPeso":  1,
+                                     "classeAtual":  100,
+                                     "classeAlvo":  100,
+                                     "carteiraAtual":  1.6,
+                                     "carteiraAlvo":  3
+                                 }
                    },
                    {
                        "id":  "CAIXA",
@@ -3835,12 +5065,25 @@
                        "teto":  null,
                        "status":  "Saudável",
                        "nota1":  false,
+                       "score":  null,
                        "val":  {
                                    "info":  "Conta Investimento — disponível para o próximo aporte",
                                    "investido":  267.28,
                                    "saldo":  267.28,
-                                   "veredito":  "Alocar no próximo aporte conforme o motor."
-                               }
+                                   "veredito":  "Alocar no próximo aporte conforme o motor.",
+                                   "rank":  null,
+                                   "recomendacao":  null,
+                                   "tese":  null
+                               },
+                       "badge":  null,
+                       "pesos":  {
+                                     "grupo":  "caixa",
+                                     "notaPeso":  null,
+                                     "classeAtual":  96.1,
+                                     "classeAlvo":  null,
+                                     "carteiraAtual":  5.7,
+                                     "carteiraAlvo":  null
+                                 }
                    },
                    {
                        "id":  "TRANSITO",
@@ -3856,15 +5099,35 @@
                        "teto":  null,
                        "status":  "Saudável",
                        "nota1":  false,
+                       "score":  null,
                        "val":  {
                                    "info":  "Dez/2026 R$ 9,25 · Jan/2027 R$ 0,26 · Abr/2027 R$ 1,33",
                                    "investido":  10.84,
                                    "saldo":  10.84,
-                                   "veredito":  "Reinvestir quando cair."
-                               }
+                                   "veredito":  "Reinvestir quando cair.",
+                                   "rank":  null,
+                                   "recomendacao":  null,
+                                   "tese":  null
+                               },
+                       "badge":  null,
+                       "pesos":  {
+                                     "grupo":  "caixa",
+                                     "notaPeso":  null,
+                                     "classeAtual":  3.9,
+                                     "classeAlvo":  null,
+                                     "carteiraAtual":  0.2,
+                                     "carteiraAlvo":  null
+                                 }
                    }
                ],
     "alertas":  [
+                    {
+                        "id":  "comite-2026-12-03",
+                        "data":  "2026-12-03",
+                        "nivel":  "warn",
+                        "titulo":  "Comitê 03/12: sem COMPRAR; Papel de FII travado sem P/VP",
+                        "texto":  "6 cards + Advogado do Diabo: nenhum COMPRAR válido. Aporte de R$ 1.000 em Internacional e Bitcoin. Dados de fontes secundárias: confirmar em RI/FundosNet antes de comprar."
+                    },
                     {
                         "id":  "dados-corrigidos-2026-12-01",
                         "nivel":  "info",
@@ -3892,16 +5155,15 @@
                 ],
     "boletim":  {
                     "tipo":  "mensal",
-                    "data":  "2026-12-01",
-                    "texto":  "Comitê Mensal multi-agentes (cards 02, 03, 04 + Advogado do Diabo 05) e validador em ZERO divergências. Nenhum COMPRAR sobrevive: o Advogado vetou PSSA3 (LPA não recorrente) e PETR4 (nota 6,5 \u003c 7). Quarentenas: BBAS3, SAPR4, KLBN4, RBVA11 e HSLG11. Ações e FIIs seguem acima da banda: aporte só em Renda Fixa (IPCA+ longo a 7,52%, taxa de 17/11), Internacional e Bitcoin. Dados de fontes secundárias: confirmar nos RIs antes de comprar. Correção: KLBN4 tinha dados de unit misturados (VPA correto R$ 1,58; P/VP 2,13; Graham R$ 2,23).",
+                    "data":  "2026-12-03",
+                    "texto":  "Comitê Mensal 03/12 com 6 cards (02 Buffett/Cerrado, 03 Valuation, 04 FIIs, 05 Macro, 06 Advogado do Diabo). Novas metas AUVP: Ações 35% · FIIs 22% · Internacional 25% · RF 15% · BTC 3%. Nenhum COMPRAR sobrevive: o motor mostra as 15 ações acima do preço máximo (margem dinâmica 10/15/20/25%) e o Advogado vetou PETR4, PSSA3, BBSE3, VALE3 e SAPR4 e rebaixou HGRE11, JSRE11 e PMLL11. Papel de FII: travado sem P/VP oficial (KNSC11 travado, último P/VP 1,03). Aporte de R$ 1.000: Internacional R$ 908,29 e Bitcoin R$ 91,71; Ações e FIIs acima da meta/banda; RF acima da meta (IPCA+ 2045 a 7,15% em 02/12). Dados de fontes secundárias: confirmar em RI/FundosNet antes de comprar.",
                     "itens":  [
-                                  "Renda Fixa R$ 555,14: Tesouro IPCA+ 2045 (confirmar a taxa do dia; sem cupom se possível)",
-                                  "Internacional R$ 634,38 (~US$ 113,68): VOO ~US$ 71,90 + SPHQ ~US$ 41,80",
-                                  "Bitcoin R$ 77,76",
-                                  "Ações e FIIs: R$ 0,00 (acima da banda; nenhum COMPRAR válido)",
-                                  "Alerta: HGLG11 (cobertura 82%) e KNRI11 (85%) pagam com reserva/venda: provável corte de rendimento",
-                                  "Quarentena: BBAS3, SAPR4, KLBN4, RBVA11, HSLG11"
+                                  "Internacional R$ 908,29 (~US$ 162,77): VOO ~US$ 96,41 + SPHQ ~US$ 66,35; confirmar preço de VEA/VWO antes do próximo aporte",
+                                  "Bitcoin R$ 91,71",
+                                  "Renda Fixa, Ações e FIIs: R$ 0,00 (RF e FIIs acima da meta; Ações acima da banda)",
+                                  "Radar FIIs: 8 fundos sem P/VP confirmado; KNSC11 travado (P/VP \u003e 1)",
+                                  "Alerta: fusão LVBI11 → HGLG11 sem relação de troca oficial; KLBN4 pesa 9,3% (alerta de teto por ativo) e está na 2ª quarentena"
                               ],
-                    "advogado":  "Parecer do Advogado do Diabo (card 05): VETOU o COMPRAR de PSSA3 e de PETR4, rebaixou BBDC3 (COMPRAR* removido), BBSE3, PMLL11, HGLG11 e KNRI11 e pediu Quarentena para KLBN4. O CIO acatou todos; sobre o HGRE11, manteve rec 0,85 mas marcou NÃO CONFIRMADO. Nenhum COMPRAR sobrevive. Relatório: seção 7."
+                    "advogado":  "Card 06: VETA PETR4 (banda, margem 25% e nota \u003c 7), PSSA3, BBSE3 (payout 96%), VALE3 (LPA normalizado para cima e Cerrado divergente) e SAPR4; REBAIXA ITSA4, HGRE11, JSRE11 e PMLL11; exige trava P/VP fail-closed nos FIIs de papel e alerta BBAS3 de LPA/DPA defasados. Decisão do CEO: todos os vetos acatados e corrigidos na fonte (motor e transcrição); relatório com a decisão por ativo."
                 }
 }

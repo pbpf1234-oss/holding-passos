@@ -3,10 +3,10 @@
 ## 1. Bandas de alocação
 | Classe | Meta | Mínimo | Máximo | Ação quando fora da banda |
 |---|---|---|---|---|
-| Ações BR | 30% | 25% | 35% | Abaixo: prioridade de aporte. Acima: aporte zero na classe. |
-| Renda Fixa | 25% | 20% | 30% | Idem — ver Política Anticíclica (seção 3). |
-| Internacional (ETFs em US$) | 22% | 17% | 27% | Idem. |
-| FIIs | 20% | 16% | 24% | Idem. |
+| Ações BR | 35% | 30% | 40% | Abaixo: prioridade de aporte. Acima: aporte zero na classe. |
+| Renda Fixa | 15% | 10% | 20% | Idem — ver Política Anticíclica (seção 3). |
+| Internacional (7 ETFs em US$: SPHQ, VOO, XLP, VWO, VEA, IXC, IAU) | 25% | 20% | 30% | Idem. |
+| FIIs (19 fundos: 70% Tijolo / 30% Papel; até 60/40 se Papel abrir P/VP < 1,00) | 22% | 17% | 27% | Idem. |
 | Bitcoin | 3% | 2% | 4% | Idem. Nunca acima de 4%. |
 
 **Ordem de prioridade do aporte**: (1) classes abaixo do mínimo, proporcional à distância da meta;
@@ -29,7 +29,7 @@ A renda fixa da holding é **instrumento de longo prazo**, não estacionamento d
 
 | Tesouro IPCA+ longo pagando… | Ação |
 |---|---|
-| **≥ IPCA + 8,0% a.a.** | Prêmio excepcional: 100% do aporte de RF em IPCA+ longo (2045 preferencial). Pode antecipar aportes da classe até o máximo da banda (30%). |
+| **≥ IPCA + 8,0% a.a.** | Prêmio excepcional: 100% do aporte de RF em IPCA+ longo (2045 preferencial). Pode antecipar aportes da classe até o máximo da banda (20%). |
 | **≥ IPCA + 7,0% a.a.** | Prêmio alto: 100% do aporte de RF em IPCA+ (2035/2045). |
 | **≥ IPCA + 6,5% a.a.** | Prêmio bom: travar taxa real longa — IPCA+ 2032/2035/2045, em vez de pós-fixado. |
 | **Entre IPCA + 5,5% e 6,5%** | Neutro: dividir entre IPCA+ 2032/2035 e Tesouro Selic conforme a reserva tática. |
@@ -46,7 +46,7 @@ A renda fixa da holding é **instrumento de longo prazo**, não estacionamento d
 - Tesouro Direto: mínimo ~R$ 30 por compra; aportes menores acumulam em caixa.
 
 ## 4. Regras de compra (resumo — detalhes em 02 e 03)
-Para **ações**: Nota do Cerrado ≥ 7/10, preço ≤ Preço-Teto (o **menor** entre Bazin e DCF × 0,80),
+Para **ações** (e **bloqueio de Papel**: FII de papel/FI-Infra só recebe aporte com P/VP confirmado ≤ 1,00; sem dado = travado): Nota do Cerrado ≥ 7/10, preço ≤ Preço-Teto (o **menor** entre Bazin e DCF × (1 − margem dinâmica); ver `02_PHILOSOPHY.md`),
 status "Saudável" e setor abaixo do teto.
 Para **FIIs**: nota ≥ 9/13 (≈ 7/10), P/VP real ≤ 1,05, dividendo coberto pelo resultado recorrente,
 preço ≤ valor justo × 0,80, status "Saudável".

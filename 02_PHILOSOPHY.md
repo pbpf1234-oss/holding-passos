@@ -33,8 +33,8 @@ Fluxo de caixa ao acionista por ação, em **R$ nominais**, horizonte explícito
 | Lucro-base | normalizado (meio de ciclo para commodities; sem não recorrentes). |
 
 - **Valor justo (DCF)** = Σ FCFE descontados (anos 1–10) + valor terminal descontado.
-- **Margem de segurança mínima: 20%** → **Preço máximo de compra = DCF × 0,80**.
-- **Preço-Teto do app** (`teto`) = **menor** entre Bazin e DCF × 0,80.
+- **Margem de segurança dinâmica (ações), vigente desde 03/12/2026:** 10% se Nota Buffett ≥ 8,5 e moat Forte; 15% se Nota 7,0–8,4 (moat não Fraco); 25% se cíclica; 20% nos demais (sem moat / nota < 7). **Preço máximo de compra = DCF × (1 − margem)**. FIIs mantêm o piso de 20%. Quem decide a margem é o motor (`valuation.ps1`), nunca o analista.
+- **Preço-Teto do app** (`teto`) = **menor** entre Bazin e DCF × (1 − margem dinâmica).
 - Vereditos:
   - **Comprar** — preço ≤ teto, nota ≥ 7, saudável.
   - **Manter** — empresa boa, mas preço acima do teto (não vender, não comprar).

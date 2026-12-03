@@ -1,0 +1,28 @@
+# ORDEM DO CEO — Card 04. MESA FIIs (PAPEL & TIJOLO)
+
+Você é a **Mesa de FIIs** da Holding Paulo Passos (perfil arrojado, horizonte 20+ anos). Trabalhe SÓ neste card; **não edite** `premissas.json`,
+`carteira_dados.json` nem o relatório (somente leitura + pesquisa web). Pasta: `C:/Users/User/Documents/HOLDING PESSOAL - PAULO PASSOS`.
+
+## Leia antes
+`CLAUDE.md`, `01_POLICY.md`, `02_PHILOSOPHY.md`, `03_DIAGRAMA_CERRADO.md` (13 critérios), `premissas.json` (fiis), `valuation.ps1` (CRIT_F e a ordem dos bits do Cerrado de FIIs).
+
+## Escopo — Carteira Ideal de 19 FIIs (ticker exato)
+- **Tijolo (13):** HGLG11, LVBI11, BTLG11, HGRE11, XPML11 (radar), HGRU11 (radar), HGBS11, PMLL11, RBVA11, KNRI11, HSLG11, JSRE11, ALZR11.
+- **Papel & FI-Infra (6, todos radar, saldo R$ 0,00):** HGCR11 (CRI IPCA), AFHI11 (CRI IPCA), KNSC11 (CRI IPCA), KNCR11 (CRI CDI), CDII11 (FI-Infra CDI), JURO11 (FI-Infra IPCA).
+- **Monitoramento:** IFRI11 — só entra se P/VP < 1,00.
+Em custódia hoje: os 11 FIIs que já estão em `premissas.json`. Os demais (XPML11, HGRU11 e os 6 de papel) são **RADAR ANTICÍCLICO**: dados completos, mas sem saldo.
+Banda da classe: **70% Tijolo / 30% Papel** no neutro, deslizando até **60% / 40%** quando o papel abrir oportunidade (P/VP < 1,00 e spread gordo). Rebalanceamento só por aporte, nunca por venda.
+
+## Missão por fundo
+1. **Diagrama do Cerrado FIIs (0 a 13)** — `cerrado11` (11 dígitos na ordem do motor; os critérios 10 e 13 são automáticos).
+2. **Cobertura do FFO recorrente (≥ 100%)**: separe `rec` (recorrente) de `naoRec` (venda de imóvel, multa, RMG, reserva) e `pago`, por cota/mês.
+3. **Desconto patrimonial**: P/VP real com `vp` do informe/relatório gerencial oficial (cite o mês). **Gordon recorrente** é calculado pelo motor (Ke 0,13–0,15; g ≤ 0,04).
+4. **Papel/CRI:** audite indexador **IPCA vs CDI** e a composição (% CDI × % IPCA × pré), spread médio, **LTV das garantias**, concentração de devedores, atrasos/default, duration. **TRAVA AUTOMÁTICA se P/VP > 1,00** (`trava: true`) — não recomende compra.
+5. **Tijolo:** vacância física e financeira, **WAULT**, concentração de inquilinos, custo de reposição (valor de mercado por m² × custo de reconstrução), alavancagem/CRI.
+6. **Fusão LVBI11 → HGLG11:** descreva o status da operação (relação de troca, data, efeito sobre P/VP e vacância) com fonte.
+7. **Postura de gestor:** para TODOS os 19 (inclusive saldo R$ 0,00): **"CHEGOU A HORA DE COMPRAR [TICKER] PORQUE..."** ou **"AGUARDAR [TICKER] PORQUE..."**, detalhando a composição da carteira (ex.: % CDI vs % IPCA nos de papel), o **gatilho de ciclo de juros** e o **potencial de colheita na virada do ciclo**.
+Fonte primária (informe mensal, FundosNet, RI da gestora) sempre que possível; "NÃO CONFIRMADO" onde for o caso. **Nunca invente número.**
+
+## Formato (Markdown)
+Resumo por fundo + um bloco ```json final `{ "fiis": { "TICKER": { "nome":"","setor":"","tipo":"Tijolo|Papel","indexador":"IPCA|CDI|Misto|-","preco":0,"vp":0,"rec":0,"naoRec":0,"pago":0,"vacancia":0,"wault":0,"liquidezMi":0,"ke":0.14,"g":0.02,"cri":"texto","cerrado11":"11 digitos","pvpReal":0,"trava":false,"recomendacao":"COMPRAR|AGUARDAR|RADAR","porque":"","fontes":"" } } }` (os 19, mais IFRI11 como monitoramento).
+**A última linha do arquivo deve ser exatamente:** `## FIM DO PARECER`

@@ -30,6 +30,8 @@ function Near($a, $b, [double]$tol, [string]$msg) {
 $P = ReadJson (Join-Path $root 'premissas.json')
 $D = ReadJson (Join-Path $root 'carteira_dados.json')
 $KE_MIN = 0.13; $KE_MAX = 0.15; $G_MAX = 0.04; $MS = 0.20
+# Margem de seguranca dinamica (reimplementada AQUI, independente do motor): ciclica 25%; nota Buffett >= 8,5 e moat Forte 10%; nota 7,0-8,4 e moat nao Fraco 15%; demais 20%
+function MargV($pa) { if ($null -eq $pa.notaBuffett) { return 0.20 }; $nb = [double]$pa.notaBuffett; $mo = [string]$pa.moatClasse; if ($pa.perfil -eq 'ciclica') { return 0.25 }; if ($nb -ge 8.5 -and $mo -eq 'Forte') { return 0.10 }; if ($nb -ge 7.0 -and $mo -ne 'Fraco') { return 0.15 }; return 0.20 }
 
 # ---- 1) tickers exatos ----
 $tkP = @($P.acoes | % { $_.ticker }); $tkF = @($P.fiis | % { $_.ticker })
@@ -38,6 +40,22 @@ Chk (($tkF -join ',') -eq ($FIIS -join ',')) ("premissas.fiis difere da custodia
 $byId = @{}; foreach ($a in $D.ativos) { $byId[$a.ticker] = $a }
 foreach ($t in ($ACOES + $FIIS)) { Chk ($byId.ContainsKey($t)) "carteira_dados.json sem o ativo $t" }
 foreach ($a in $D.ativos) { Chk (-not ($UNITS_PROIBIDAS -contains $a.ticker)) ("ticker de UNIT na base: " + $a.ticker) }
+# Carteira Ideal de 19 FIIs (13 Tijolo + 6 Papel/FI-Infra) + IFRI11 em monitoramento; ETFs-alvo; trava de P/VP > 1 nos de papel; pesos-alvo fecham
+$IDEAL = @('HGLG11','LVBI11','BTLG11','HGRE11','XPML11','HGRU11','HGBS11','PMLL11','RBVA11','KNRI11','HSLG11','JSRE11','ALZR11','HGCR11','AFHI11','KNSC11','KNCR11','CDII11','JURO11','IFRI11')
+foreach ($t in $IDEAL) { Chk ($byId.ContainsKey($t)) "carteira ideal de FIIs: falta $t" }
+foreach ($t in @('SPHQ','VOO','XLP','VWO','VEA','IXC','IAU')) { Chk ($byId.ContainsKey($t)) "ETF-alvo ausente: $t" }
+foreach ($a in $D.ativos) {
+  if ($a.classe -eq 'fiis' -and $a.tipoF -eq 'Papel') {
+    $pv = $a.val.pvp; if ($a.val.radar -and $null -ne $a.val.pvp) { $pv = $a.val.pvp }
+    if ($null -ne $pv -and [double]$pv -gt 1.0) { Chk ($a.badge -eq 'TRAVADO P/VP > 1') ($a.ticker + ': papel com P/VP > 1,00 sem a trava') }
+    if ($null -eq $pv) { Chk ($a.badge -ne 'COMPRAR') ($a.ticker + ': papel sem P/VP confirmado nao pode estar COMPRAR') }
+  }
+  if ($a.badge -eq 'COMPRAR' -and $a.classe -in 'acoes','fiis') { Chk ($a.val.veredito -eq 'COMPRAR') ($a.ticker + ': badge COMPRAR mas veredito do motor = ' + $a.val.veredito) }
+}
+foreach ($g in @(@('acoes','acoes',100),@('fiis','Tijolo',70))) {
+  $s = 0.0; foreach ($a in $D.ativos) { if ($a.classe -eq $g[0] -and $a.pesos -and $null -ne $a.pesos.classeAlvo -and ($g[0] -eq 'acoes' -or $a.tipoF -eq $g[1])) { $s += [double]$a.pesos.classeAlvo } }
+  Near $s $g[2] 0.51 ("soma dos pesos-alvo na classe: " + $g[0] + ' ' + $g[1])
+}
 $dup = @($D.ativos | Group-Object ticker | ? { $_.Count -gt 1 }); Chk ($dup.Count -eq 0) ("tickers duplicados: " + (($dup | % { $_.Name }) -join ','))
 
 # ---- 2) criterios do Cerrado (lista fixa; precisa bater com o motor) ----
@@ -72,7 +90,7 @@ foreach ($pa in $P.acoes) {
   $tv = ($l * (1 + $g) * (1 - $g / $roe12)) / ($ke - $g); $dcf = $pv + $tv / [math]::Pow(1 + $ke, 10)
   $y = if ($pa.perfil -eq 'ciclica') { [double]$P.settings.bazinCic } else { [double]$P.settings.bazinPer }
   $bazin = $dpa / ($y / 100); $graham = [math]::Sqrt(22.5 * $lpa * $vpa)
-  $maxC = $dcf * (1 - $MS); $teto = [math]::Min($bazin, $maxC)
+  $ms = MargV $pa; $maxC = $dcf * (1 - $ms); $teto = [math]::Min($bazin, $maxC)
   $pl = $preco / $lpa; $pvp = $preco / $vpa; $dy = $dpa / $preco * 100
   $mDcf = ($dcf - $preco) / $dcf * 100; $mGr = ($graham - $preco) / $graham * 100
   # json: campos canonicos (topo e val devem ser iguais entre si e ao recalculo)
@@ -92,15 +110,19 @@ foreach ($pa in $P.acoes) {
   Near $a.bazin $bazin $tol "$t : Bazin (topo)"
   Near $v.dcf $dcf 0.0101 "$t : DCF"
   Near $a.justo $dcf 0.0101 "$t : DCF (topo)"
-  Near $v.precoMaxCompra ($v.dcf * 0.80) 0.0051 "$t : Preco maximo = DCF x 0,80"
+  Near $v.precoMaxCompra ($v.dcf * (1 - $ms)) 0.0051 "$t : Preco maximo = DCF x (1 - margem exigida)"
+  Near $v.margemExigida ($ms * 100) 0.01 "$t : margem exigida dinamica (Buffett/moat/perfil)"
   Near $v.precoMaxCompra $maxC 0.0101 "$t : Preco maximo (recalculo independente)"
-  Near $v.teto ([math]::Min([double]$v.bazin, [double]$v.precoMaxCompra)) 0.0051 "$t : Teto = min(Bazin, DCF x 0,80)"
+  Near $v.teto ([math]::Min([double]$v.bazin, [double]$v.precoMaxCompra)) 0.0051 "$t : Teto = min(Bazin, DCF x (1 - margem))"
   Near $a.teto $v.teto 0.00001 "$t : teto (topo x val)"
   Near $v.dy $dy 0.051 "$t : DY 12m = DPA/preco"
   Near $v.margem $mDcf 0.051 "$t : margem DCF"
   Near $v.margemGraham $mGr 0.51 "$t : margem Graham"
   Near $a.pvp $v.pvp 0.00001 "$t : P/VP (topo x val)"
   Chk ($v.pontos -ge 0) "$t : sem pontos do Cerrado"
+  $sValV = [math]::Max(0.0, [math]::Min(10.0, 5 + (($mDcf + $mGr) / 2) / 5)); $sBzV = [math]::Max(0.0, [math]::Min(10.0, 5 + (($bazin / $preco - 1) * 100) / 5))
+  Near $v.scoreVal $sValV 0.011 "$t : score Valuation (DCF/Graham)"; Near $v.scoreBazin $sBzV 0.011 "$t : score Bazin recorrente"
+  if ($null -ne $pa.notaBuffett) { Chk ([double]$pa.notaBuffett -ge 0 -and [double]$pa.notaBuffett -le 10) "$t : notaBuffett fora de 0-10"; Near $v.buffett.nota ([double]$pa.notaBuffett) 0.00001 "$t : nota Buffett (val x premissas)" }
   # Cerrado: bit 1 = ROE 5a > 15% (automatico), bits 16/17 automaticos
   $cer = [string]$pa.cerrado; Chk ($cer.Length -eq 15) "$t : cerrado precisa de 15 digitos"
   if ($cer.Length -eq 15) {
@@ -114,7 +136,7 @@ foreach ($pa in $P.acoes) {
     if ($c.Count -eq 17) {
       Chk ([bool]$c[0].ok -eq $b1) "$t : checklist criterio 1 diverge de roe5a"
       Chk ([bool]$c[15].ok -eq $c16) "$t : checklist criterio 16 (P/L<15 e P/VP<2) diverge"
-      Chk ([bool]$c[16].ok -eq $c17) "$t : checklist criterio 17 (preco <= DCF x 0,80) diverge"
+      Chk ([bool]$c[16].ok -eq $c17) "$t : checklist criterio 17 (preco <= DCF x (1 - margem exigida)) diverge"
       Chk ((@($c | ? { $_.ok }).Count) -eq $pts) "$t : checklist marca $((@($c | ? { $_.ok }).Count)) criterios, pontos = $pts"
     }
     $nota = R2 ($pts / 17 * 10) 1

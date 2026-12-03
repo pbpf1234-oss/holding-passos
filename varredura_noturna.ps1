@@ -42,12 +42,29 @@ if ($Modo -eq 'auto') {
 }
 Log "Inicio - modo $Modo"
 
+# ---------- carregar o PATH explicitamente (o Agendador de Tarefas roda com PATH reduzido) ----------
+$extra = @(
+  (Join-Path $env:USERPROFILE '.local\bin'),
+  (Join-Path $env:LOCALAPPDATA 'Programs\MinGit\cmd'),
+  (Join-Path $env:ProgramFiles 'Git\cmd'),
+  (Join-Path $env:ProgramFiles 'nodejs'),
+  (Join-Path $env:APPDATA 'npm'),
+  (Join-Path $env:LOCALAPPDATA 'Programs\Python\Python312'),
+  (Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0')
+) | Where-Object { $_ -and (Test-Path $_) }
+$envPath = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
+$env:Path = (($extra + ($envPath -split ';') + ($env:Path -split ';')) | Where-Object { $_ } | Select-Object -Unique) -join ';'
+if (-not (Get-Command git -ErrorAction SilentlyContinue)) { Log 'git nao encontrado no PATH'; Send-Ntfy 'Holding PP - robo falhou' 'git nao encontrado no PATH do robo.' 4 @('warning'); exit 1 }
+
 # ---------- localizar o claude ----------
 $claude = Join-Path $env:USERPROFILE '.local\bin\claude.exe'
 if (-not (Test-Path $claude)) { $c = Get-Command claude -ErrorAction SilentlyContinue; if ($c) { $claude = $c.Source } else { Log 'claude nao encontrado'; Send-Ntfy 'Holding PP - robo falhou' 'Claude Code nao encontrado no PATH.' 4 @('warning'); exit 1 } }
 
 # ---------- sincronizar repo ----------
-git pull --rebase --autostash 2>&1 | ForEach-Object { Log ('git: ' + $_) }
+# blindagem: o robo SEMPRE parte do estado exato do GitHub (descarta sobras locais de rodadas anteriores/interrompidas)
+git fetch origin 2>&1 | ForEach-Object { Log ('git: ' + $_) }
+git reset --hard origin/main 2>&1 | ForEach-Object { Log ('git: ' + $_) }
+if ($LASTEXITCODE -ne 0) { Log 'git reset --hard falhou'; Send-Ntfy 'Holding PP - robo falhou' 'git fetch/reset --hard origin/main falhou (rede ou credenciais).' 4 @('warning'); exit 1 }
 
 # ---------- montar prompt ----------
 $dias = @{ Monday = 'segunda-feira'; Tuesday = 'terca-feira'; Wednesday = 'quarta-feira'; Thursday = 'quinta-feira'; Friday = 'sexta-feira'; Saturday = 'sabado'; Sunday = 'domingo' }

@@ -1,38 +1,84 @@
-# aplicar_pareceres.ps1 - Transcreve os dados dos pareceres (pareceres/dados_*.json) para premissas.json. NAO analisa nada.
+# aplicar_pareceres.ps1 - Transcreve os dados dos pareceres dos cards 02-05 (ultimo bloco ```json de cada pareceres/parecer_*.md) para premissas.json.
+# O CEO NAO analisa: so transcreve. Dado ausente/nulo no parecer => mantem o valor anterior (regra "sem fonte, nao muda").
 # Uso: powershell -NoProfile -ExecutionPolicy Bypass -File aplicar_pareceres.ps1   (depois: valuation.ps1 e validar_dados.ps1)
-# ASCII puro; os textos com acento vem dos arquivos JSON lidos como UTF-8.
+# ASCII puro; os textos com acento vem dos arquivos lidos como UTF-8.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $utf8 = New-Object Text.UTF8Encoding $false
 function RJ($p) { [IO.File]::ReadAllText($p, $utf8) | ConvertFrom-Json }
 function SetP($o, [string]$n, $v) { if ($o.PSObject.Properties.Name -contains $n) { $o.$n = $v } else { $o | Add-Member -NotePropertyName $n -NotePropertyValue $v } }
 function DelP($o, [string]$n) { if ($o.PSObject.Properties.Name -contains $n) { $o.PSObject.Properties.Remove($n) } }
+function Has($o, [string]$n) { return ($o -and $o.PSObject.Properties.Name -contains $n -and $null -ne $o.$n -and "$($o.$n)" -ne '') }
+function ParecerJson([string]$arq) {
+  $t = [IO.File]::ReadAllText((Join-Path $root ('pareceres\' + $arq)), $utf8)
+  $m = [regex]::Matches($t, '(?s)```json\s*(.*?)```')
+  if (-not $m.Count) { throw "$arq sem bloco json" }
+  return ($m[$m.Count - 1].Groups[1].Value | ConvertFrom-Json)
+}
 
 $P = RJ (Join-Path $root 'premissas.json')
-$D3 = RJ (Join-Path $root 'pareceres\dados_03_acoes_fiis.json')
-$D4 = RJ (Join-Path $root 'pareceres\dados_04_macro_rf.json')
+$D2 = ParecerJson 'parecer_02_qualitativo.md'
+$D3 = ParecerJson 'parecer_03_valuation.md'
+$D4 = ParecerJson 'parecer_04_fiis.md'
+$D5 = ParecerJson 'parecer_05_macro.md'
 $n = 0
 foreach ($a in $P.acoes) {
   $d = $D3.acoes.($a.ticker); if (-not $d) { throw "parecer 03 sem a acao $($a.ticker)" }
-  $lpa = if ($d.perfil -eq 'ciclica' -and $null -ne $d.lpaNormalizado) { [double]$d.lpaNormalizado } else { [double]$d.lpa }
+  $q = $D2.acoes.($a.ticker); if (-not $q) { throw "parecer 02 sem a acao $($a.ticker)" }
+  # ciclicas: usa o MENOR entre LPA reportado e normalizado (normalizar PARA CIMA nao e conservador - Advogado do Diabo, 03/12/2026)
+  $lpa = if ($d.perfil -eq 'ciclica' -and $null -ne $d.lpaNormalizado) { [math]::Min([double]$d.lpa, [double]$d.lpaNormalizado) } else { [double]$d.lpa }
   SetP $a 'lpa' $lpa; SetP $a 'vpa' ([double]$d.vpa); SetP $a 'dpa' ([double]$d.dpa)
   SetP $a 'roe5a' ([double]$d.roe5a); SetP $a 'ke' ([double]$d.ke); SetP $a 'gIni' ([double]$d.gIni); SetP $a 'g' ([double]$d.g); SetP $a 'perfil' $d.perfil
+  SetP $a 'fontes' ([string]$d.fontes); SetP $a 'naoConfirmado' ([bool](([string]$d.fontes) -match 'N.O CONFIRMADO'))
+  if (Has $d 'magicaScore') { SetP $a 'magicaScore' ([double]$d.magicaScore) }
+  if (Has $d 'magicaRank') { SetP $a 'magicaRank' ([int]$d.magicaRank) }
   DelP $a 'roe'
-  $c = ([string]$d.cerrado15).ToCharArray(); if ($c.Count -ne 15) { throw "$($a.ticker): cerrado15 invalido" }
+  # Card 02 e o dono do Diagrama do Cerrado e da nota Buffett
+  $c = ([string]$q.cerrado15).ToCharArray(); if ($c.Count -ne 15) { throw "$($a.ticker): cerrado15 invalido (card 02)" }
   $c[0] = if ([double]$d.roe5a -gt 0.15) { '1' } else { '0' }   # criterio 1 automatico
   SetP $a 'cerrado' (-join $c)
-  if ($d.status) { SetP $a 'status' $d.status } else { DelP $a 'status' }
+  SetP $a 'notaBuffett' ([double]$q.notaBuffett); SetP $a 'moatClasse' ([string]$q.moatClasse); SetP $a 'buffett' $q.buffett
+  if (Has $q 'subsetor') { SetP $a 'subsetor' ([string]$q.subsetor) }
+  SetP $a 'recomendacaoQual' ([string]$q.recomendacao); SetP $a 'porqueQual' ([string]$q.porque)
+  if ($d.status) { SetP $a 'status' $d.status }
   $n++
 }
-foreach ($f in $P.fiis) {
-  $d = $D3.fiis.($f.ticker); if (-not $d) { throw "parecer 03 sem o FII $($f.ticker)" }
-  foreach ($k in 'vp', 'rec', 'naoRec', 'pago', 'vacancia', 'liquidezMi', 'ke', 'g') { SetP $f $k ([double]$d.$k) }
-  SetP $f 'cri' $d.cri; SetP $f 'cerrado' $d.cerrado11
-  if ($d.status) { SetP $f 'status' $d.status } else { DelP $f 'status' }
-  $n++
+$oldR = @{}; foreach ($r0 in @($P.radarFiis)) { if ($r0) { $oldR[$r0.ticker] = $r0 } }   # campos de decisao do CEO sobrevivem a nova rodada
+$radar = @(); $custodia = @($P.fiis | ForEach-Object { $_.ticker })
+foreach ($pr in $D4.fiis.PSObject.Properties) {
+  $tk = $pr.Name; $d = $pr.Value
+  if ($custodia -contains $tk) {
+    $f = $P.fiis | Where-Object { $_.ticker -eq $tk }
+    foreach ($k in 'vp', 'rec', 'naoRec', 'pago', 'vacancia', 'liquidezMi', 'ke', 'g') { if (Has $d $k) { SetP $f $k ([double]$d.$k) } }
+    if (Has $d 'cri') { SetP $f 'cri' $d.cri }
+    if ((Has $d 'cerrado11') -and ([string]$d.cerrado11).Length -eq 11) { SetP $f 'cerrado' $d.cerrado11 }
+    if (Has $d 'indexador') { SetP $f 'indexador' $d.indexador }
+    if (Has $d 'wault') { SetP $f 'wault' ([double]$d.wault) }
+    SetP $f 'recomendacaoQual' ([string]$d.recomendacao); SetP $f 'porqueQual' ([string]$d.porque)
+    $n++
+  } else {
+    $radar += [pscustomobject]@{
+      ticker = $tk; nome = $d.nome; setor = $d.setor; tipo = $d.tipo; indexador = $d.indexador
+      preco = $null   # preco de agregador NAO vira base do Comite (Advogado do Diabo)
+      pvpUltimoConhecido = $(if ($oldR[$tk]) { $oldR[$tk].pvpUltimoConhecido } else { $null }); pvpUltimoData = $(if ($oldR[$tk]) { $oldR[$tk].pvpUltimoData } else { $null }); pvpReal = $(if (Has $d 'pvpReal') { [double]$d.pvpReal } else { $null })
+      trava = [bool]$d.trava; cri = $d.cri; porque = $d.porque; fontes = $d.fontes
+    }
+  }
 }
-SetP $P.politicaRF 'ipcaLongoAtual' ([double]$D4.politicaRF.ipcaLongoAtual)
-SetP $P.politicaRF 'fonteTaxa' $D4.politicaRF.fonteTaxa
+SetP $P 'radarFiis' $radar
+foreach ($f in $P.fiis) { if (-not (Has $D4.fiis.($f.ticker) 'vp')) { throw "parecer 04 sem dados do FII $($f.ticker)" } }
+SetP $P.politicaRF 'ipcaLongoAtual' ([double]$D5.politicaRF.ipcaLongoAtual)
+SetP $P.politicaRF 'fonteTaxa' $D5.politicaRF.fonteTaxa
+# ETFs: SPHQ/VOO em carteira (outros); os 5 restantes viram radar
+$info = @{ XLP = 'Consumer Staples Select Sector SPDR - defensivo (consumo basico EUA)'; VWO = 'Vanguard FTSE Emerging Markets - emergentes'; VEA = 'Vanguard FTSE Developed Markets - mundo desenvolvido ex-EUA'; IXC = 'iShares Global Energy - energia global'; IAU = 'iShares Gold Trust - ouro (hedge)' }
+$rE = @()
+foreach ($pr in $D5.etfs.PSObject.Properties) {
+  $tk = $pr.Name; $d = $pr.Value; $o = $P.outros | Where-Object { $_.ticker -eq $tk }
+  if ($o) { SetP $o 'score' ([double]$d.score); SetP $o 'rank' ([int]$d.rank); SetP $o 'recomendacao' ([string]$d.recomendacao); SetP $o 'porque' ([string]$d.porque) }
+  else { $rE += [pscustomobject]@{ ticker = $tk; nome = $tk; info = $info[$tk]; score = [double]$d.score; rank = [int]$d.rank; recomendacao = [string]$d.recomendacao; porque = [string]$d.porque } }
+}
+SetP $P 'radarEtfs' $rE
 $json = $P | ConvertTo-Json -Depth 12
+if ($json.Length -lt 20000) { throw 'premissas.json gerado suspeito (pequeno demais) - abortando sem gravar' }
 [IO.File]::WriteAllText((Join-Path $root 'premissas.json'), $json, $utf8)
-"premissas.json atualizado: $n ativos"
+"premissas.json atualizado: $n ativos em custodia, $($radar.Count) FIIs de radar, $($rE.Count) ETFs de radar"

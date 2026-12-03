@@ -7,30 +7,30 @@
                     {
                         "id":  "acoes",
                         "nome":  "Ações BR",
-                        "meta":  30,
-                        "min":  25,
-                        "max":  35
+                        "meta":  35,
+                        "min":  30,
+                        "max":  40
                     },
                     {
                         "id":  "tesouro",
                         "nome":  "Renda Fixa",
+                        "meta":  15,
+                        "min":  10,
+                        "max":  20
+                    },
+                    {
+                        "id":  "etfs",
+                        "nome":  "Internacional",
                         "meta":  25,
                         "min":  20,
                         "max":  30
                     },
                     {
-                        "id":  "etfs",
-                        "nome":  "Internacional",
+                        "id":  "fiis",
+                        "nome":  "FIIs",
                         "meta":  22,
                         "min":  17,
                         "max":  27
-                    },
-                    {
-                        "id":  "fiis",
-                        "nome":  "FIIs",
-                        "meta":  20,
-                        "min":  16,
-                        "max":  24
                     },
                     {
                         "id":  "cripto",
@@ -55,8 +55,8 @@
                      "capAtivo":  10
                  },
     "politicaRF":  {
-                       "ipcaLongoAtual":  7.52,
-                       "fonteTaxa":  "IPCA+ 2045 (juros semestrais) a IPCA + 7,52% em 17/11/2026 (InvestNews/Tesouro Nacional); 05/11: 2045 a 7,59%. IPCA+ 2032 a 7,78% (17/11). O IPCA+ 2035 não é ofertado hoje. Taxa de 01/12 NÃO confirmada: conferir no Tesouro Direto antes de comprar.",
+                       "ipcaLongoAtual":  7.15,
+                       "fonteTaxa":  "IPCA+ 2045 juros semestrais a IPCA+7,15% em 02/12/2026 (InvestNews); principal 7,09% em 27/11/2026 (Calculadora.com.br/Tesouro). Taxa do site do Tesouro hoje NAO CONFIRMADA.",
                        "faixas":  [
                                       {
                                           "min":  8.0,
@@ -136,7 +136,24 @@
                                      "KLBN4 isolada tem menos liquidez que a unit KLBN11"
                                  ],
                       "roe5a":  0.289,
-                      "status":  "Quarentena"
+                      "status":  "Quarentena",
+                      "magicaScore":  1,
+                      "magicaRank":  15,
+                      "notaBuffett":  6,
+                      "moatClasse":  "Medio",
+                      "buffett":  {
+                                      "competencia":  7,
+                                      "moat":  6,
+                                      "roe_roic":  5,
+                                      "ownerEarnings":  4,
+                                      "gestao":  7,
+                                      "precoValor":  7
+                                  },
+                      "subsetor":  "Papel e Embalagens",
+                      "recomendacaoQual":  "AGUARDAR",
+                      "porqueQual":  "Lucro deprimido, alavancagem alta e Owner Earnings fracos por capex de expansao; commodity ciclica.",
+                      "fontes":  "NAO CONFIRMADO em RI; valores da rodada 01/12 (secundarias)",
+                      "naoConfirmado":  true
                   },
                   {
                       "ticker":  "CMIG4",
@@ -167,7 +184,24 @@
                                      "Vencimento de concessões de usinas",
                                      "Dividendos extraordinários não recorrentes inflam o DY"
                                  ],
-                      "roe5a":  0.209
+                      "roe5a":  0.209,
+                      "magicaScore":  6,
+                      "magicaRank":  6,
+                      "notaBuffett":  6,
+                      "moatClasse":  "Fraco",
+                      "buffett":  {
+                                      "competencia":  6,
+                                      "moat":  5,
+                                      "roe_roic":  7,
+                                      "ownerEarnings":  6,
+                                      "gestao":  5,
+                                      "precoValor":  7
+                                  },
+                      "subsetor":  "Integrada (MG)",
+                      "recomendacaoQual":  "AGUARDAR",
+                      "porqueQual":  "Controle estatal de MG com risco binario de interferencia e moat fraco; DY alto nao compensa governanca.",
+                      "fontes":  "NAO CONFIRMADO em RI (3T26 nao localizado)",
+                      "naoConfirmado":  true
                   },
                   {
                       "ticker":  "BBAS3",
@@ -199,7 +233,25 @@
                                      "Inadimplência agro mais longa",
                                      "Payout reduzido por capital (Basileia)"
                                  ],
-                      "roe5a":  0.169
+                      "roe5a":  0.169,
+                      "magicaScore":  1,
+                      "magicaRank":  14,
+                      "notaBuffett":  5.8,
+                      "moatClasse":  "Fraco",
+                      "buffett":  {
+                                      "competencia":  7,
+                                      "moat":  5,
+                                      "roe_roic":  6,
+                                      "ownerEarnings":  5,
+                                      "gestao":  4,
+                                      "precoValor":  8
+                                  },
+                      "subsetor":  "Varejo, Agro e Governo",
+                      "recomendacaoQual":  "AGUARDAR",
+                      "porqueQual":  "Inadimplencia do agro pressiona o lucro e ha risco de interferencia politica; barato por razao.",
+                      "alertaDados":  "LPA/DPA provavelmente DEFASADOS (card 03: lucro 3T26 -66%, ROE reportado 2,8%, dividendos restritos; fontes divergentes). Graham e Bazin estao SUPERESTIMADOS: nao leia como \"barato\". Sem aporte ate o RI confirmar.",
+                      "fontes":  "Imprensa (acionista.com.br, borainvestir) - fontes divergem R$1,3 bi x R$3,02 bi; NAO CONFIRMADO em RI",
+                      "naoConfirmado":  true
                   },
                   {
                       "ticker":  "WEGE3",
@@ -230,7 +282,24 @@
                                      "Tarifas comerciais nos EUA",
                                      "Desaceleração de T\u0026D e GTD"
                                  ],
-                      "roe5a":  0.302
+                      "roe5a":  0.302,
+                      "magicaScore":  2,
+                      "magicaRank":  13,
+                      "notaBuffett":  7.7,
+                      "moatClasse":  "Forte",
+                      "buffett":  {
+                                      "competencia":  9,
+                                      "moat":  8,
+                                      "roe_roic":  9,
+                                      "ownerEarnings":  8,
+                                      "gestao":  9,
+                                      "precoValor":  3
+                                  },
+                      "subsetor":  "Motores e Automacao",
+                      "recomendacaoQual":  "AGUARDAR",
+                      "porqueQual":  "Melhor qualidade da lista, mas P/L ~33,6x e P/VP ~10,5x sem margem de seguranca.",
+                      "fontes":  "Imprensa 3T26 (bpmoney, rankia); LPA/VPA NAO CONFIRMADOS em RI",
+                      "naoConfirmado":  true
                   },
                   {
                       "ticker":  "ITSA4",
@@ -261,7 +330,24 @@
                                      "Ciclo de crédito",
                                      "Alocação de capital em não-financeiras (Alpargatas, Aegea)"
                                  ],
-                      "roe5a":  0.174
+                      "roe5a":  0.174,
+                      "magicaScore":  7,
+                      "magicaRank":  4,
+                      "notaBuffett":  7.3,
+                      "moatClasse":  "Medio",
+                      "buffett":  {
+                                      "competencia":  8,
+                                      "moat":  7,
+                                      "roe_roic":  7,
+                                      "ownerEarnings":  7,
+                                      "gestao":  8,
+                                      "precoValor":  7
+                                  },
+                      "subsetor":  "Holding Financeira",
+                      "recomendacaoQual":  "COMPRAR",
+                      "porqueQual":  "Cerrado perfeito, sem estatal e desconto de holding (P/L ~8,7x); respeitar teto setorial de Bancos.",
+                      "fontes":  "Forbes/Seu Dinheiro 3T26 (Itau); dados da Itausa NAO CONFIRMADOS em RI",
+                      "naoConfirmado":  true
                   },
                   {
                       "ticker":  "ABEV3",
@@ -292,7 +378,24 @@
                                      "Reforma tributária (imposto seletivo)",
                                      "Concorrência da Heineken no premium"
                                  ],
-                      "roe5a":  0.17
+                      "roe5a":  0.17,
+                      "magicaScore":  4,
+                      "magicaRank":  10,
+                      "notaBuffett":  7.5,
+                      "moatClasse":  "Forte",
+                      "buffett":  {
+                                      "competencia":  9,
+                                      "moat":  8,
+                                      "roe_roic":  7,
+                                      "ownerEarnings":  8,
+                                      "gestao":  7,
+                                      "precoValor":  6
+                                  },
+                      "subsetor":  "Cervejas",
+                      "recomendacaoQual":  "AGUARDAR",
+                      "porqueQual":  "Negocio excelente a preco justo (P/L ~16x, DY ~3,7%); sem desconto.",
+                      "fontes":  "NAO CONFIRMADO (3T26 nao localizado)",
+                      "naoConfirmado":  true
                   },
                   {
                       "ticker":  "BBDC3",
@@ -323,7 +426,24 @@
                                      "Concorrência de bancos digitais",
                                      "Inadimplência de pessoa física"
                                  ],
-                      "roe5a":  0.128
+                      "roe5a":  0.128,
+                      "magicaScore":  5,
+                      "magicaRank":  7,
+                      "notaBuffett":  6.2,
+                      "moatClasse":  "Fraco",
+                      "buffett":  {
+                                      "competencia":  8,
+                                      "moat":  5,
+                                      "roe_roic":  5,
+                                      "ownerEarnings":  6,
+                                      "gestao":  6,
+                                      "precoValor":  7
+                                  },
+                      "subsetor":  "Varejo e Atacado",
+                      "recomendacaoQual":  "AGUARDAR",
+                      "porqueQual":  "Turnaround nao comprovado: ROE 12m abaixo de 15% e moat fraco.",
+                      "fontes":  "Imprensa 3T26 (acionista.com.br); NAO CONFIRMADO em RI",
+                      "naoConfirmado":  true
                   },
                   {
                       "ticker":  "VALE3",
@@ -333,7 +453,7 @@
                       "qtd":  1,
                       "pm":  61.80,
                       "preco":  58.19,
-                      "lpa":  7,
+                      "lpa":  6,
                       "vpa":  43.87,
                       "dpa":  4.05,
                       "gIni":  0.02,
@@ -342,7 +462,7 @@
                       "fisher":  "Médio",
                       "roic":  18,
                       "evebit":  5.0,
-                      "cerrado":  "111000111111100",
+                      "cerrado":  "111000111110100",
                       "tese":  "Minério de ferro de alto teor com custo baixo, metais básicos (níquel, cobre) para a transição energética e forte retorno ao acionista.",
                       "catalisadores":  [
                                             "Expansão de cobre (Vale Base Metals)",
@@ -354,7 +474,24 @@
                                      "Passivos ambientais (Mariana/Brumadinho)",
                                      "Interferência governamental na sucessão"
                                  ],
-                      "roe5a":  0.304
+                      "roe5a":  0.304,
+                      "magicaScore":  8,
+                      "magicaRank":  2,
+                      "notaBuffett":  6.8,
+                      "moatClasse":  "Medio",
+                      "buffett":  {
+                                      "competencia":  8,
+                                      "moat":  6,
+                                      "roe_roic":  7,
+                                      "ownerEarnings":  7,
+                                      "gestao":  5,
+                                      "precoValor":  8
+                                  },
+                      "subsetor":  "Minerio de Ferro",
+                      "recomendacaoQual":  "COMPRAR",
+                      "porqueQual":  "P/L ~8x e DY ~7% com custo baixo; compra tatica e pequena por ciclo de commodity e passivo de barragens.",
+                      "fontes":  "NAO CONFIRMADO em RI (3T26 nao localizado)",
+                      "naoConfirmado":  true
                   },
                   {
                       "ticker":  "EGIE3",
@@ -385,7 +522,24 @@
                                      "Preço de energia no mercado livre baixo (curtailment)",
                                      "Risco hidrológico"
                                  ],
-                      "roe5a":  0.284
+                      "roe5a":  0.284,
+                      "magicaScore":  4,
+                      "magicaRank":  8,
+                      "notaBuffett":  7,
+                      "moatClasse":  "Medio",
+                      "buffett":  {
+                                      "competencia":  9,
+                                      "moat":  7,
+                                      "roe_roic":  6,
+                                      "ownerEarnings":  6,
+                                      "gestao":  8,
+                                      "precoValor":  6
+                                  },
+                      "subsetor":  "Geracao",
+                      "recomendacaoQual":  "AGUARDAR",
+                      "porqueQual":  "ROE 12m ~12% e P/L ~14,5x; esperar preco menor ou ROE maior.",
+                      "fontes":  "Imprensa 3T26 (EuQueroInvestir; artigo com dado misto - conferir RI)",
+                      "naoConfirmado":  false
                   },
                   {
                       "ticker":  "FLRY3",
@@ -416,7 +570,24 @@
                                      "Concorrência da Dasa e de laboratórios de operadoras",
                                      "ROE baixo (~10%)"
                                  ],
-                      "roe5a":  0.123
+                      "roe5a":  0.123,
+                      "magicaScore":  3,
+                      "magicaRank":  11,
+                      "notaBuffett":  6.2,
+                      "moatClasse":  "Medio",
+                      "buffett":  {
+                                      "competencia":  7,
+                                      "moat":  6,
+                                      "roe_roic":  5,
+                                      "ownerEarnings":  6,
+                                      "gestao":  6,
+                                      "precoValor":  7
+                                  },
+                      "subsetor":  "Medicina Diagnostica",
+                      "recomendacaoQual":  "AGUARDAR",
+                      "porqueQual":  "ROE abaixo de 15%, P/L ~17x e integracao Hermes Pardini em andamento.",
+                      "fontes":  "NAO CONFIRMADO (3T26 nao localizado)",
+                      "naoConfirmado":  true
                   },
                   {
                       "ticker":  "PSSA3",
@@ -447,7 +618,24 @@
                                      "Inadimplência no cartão do Porto Bank",
                                      "Corte de juros reduz resultado financeiro"
                                  ],
-                      "roe5a":  0.173
+                      "roe5a":  0.173,
+                      "magicaScore":  6,
+                      "magicaRank":  5,
+                      "notaBuffett":  7.3,
+                      "moatClasse":  "Medio",
+                      "buffett":  {
+                                      "competencia":  8,
+                                      "moat":  7,
+                                      "roe_roic":  7,
+                                      "ownerEarnings":  7,
+                                      "gestao":  8,
+                                      "precoValor":  7
+                                  },
+                      "subsetor":  "Auto e Patrimonial",
+                      "recomendacaoQual":  "COMPRAR",
+                      "porqueQual":  "Negocio previsivel, ROE ~17% e P/L ~10x; risco e queda da Selic e sinistralidade de auto.",
+                      "fontes":  "NAO CONFIRMADO em RI",
+                      "naoConfirmado":  true
                   },
                   {
                       "ticker":  "PETR4",
@@ -478,7 +666,24 @@
                                      "Queda do Brent",
                                      "Corte de dividendos para financiar capex"
                                  ],
-                      "roe5a":  0.297
+                      "roe5a":  0.297,
+                      "magicaScore":  9,
+                      "magicaRank":  1,
+                      "notaBuffett":  5.8,
+                      "moatClasse":  "Fraco",
+                      "buffett":  {
+                                      "competencia":  6,
+                                      "moat":  5,
+                                      "roe_roic":  6,
+                                      "ownerEarnings":  7,
+                                      "gestao":  3,
+                                      "precoValor":  8
+                                  },
+                      "subsetor":  "Integrada",
+                      "recomendacaoQual":  "AGUARDAR",
+                      "porqueQual":  "Interferencia politica do controlador e dividendos sujeitos a corte; DY alto nao compensa governanca.",
+                      "fontes":  "Imprensa 3T26 (seudinheiro, investnews, folhape): lucro 39,7 bi, ajustado 47,9 bi, proventos R$1,1873/acao; LPA/VPA NAO CONFIRMADOS em RI",
+                      "naoConfirmado":  true
                   },
                   {
                       "ticker":  "BBSE3",
@@ -509,7 +714,24 @@
                                      "Controle estatal",
                                      "Sinistralidade do seguro rural (clima)"
                                  ],
-                      "roe5a":  0.782
+                      "roe5a":  0.782,
+                      "magicaScore":  7,
+                      "magicaRank":  3,
+                      "notaBuffett":  7.3,
+                      "moatClasse":  "Forte",
+                      "buffett":  {
+                                      "competencia":  8,
+                                      "moat":  8,
+                                      "roe_roic":  9,
+                                      "ownerEarnings":  8,
+                                      "gestao":  5,
+                                      "precoValor":  6
+                                  },
+                      "subsetor":  "Bancassurance",
+                      "recomendacaoQual":  "COMPRAR",
+                      "porqueQual":  "Qualidade operacional maxima e DY alto; ressalva de payout ~96% e dependencia do BB (compra pequena, sujeita ao Advogado do Diabo).",
+                      "fontes":  "NAO CONFIRMADO em RI",
+                      "naoConfirmado":  true
                   },
                   {
                       "ticker":  "SAPR4",
@@ -541,7 +763,24 @@
                                      "Capex elevado para universalização até 2033",
                                      "Baixa liquidez da PN"
                                  ],
-                      "roe5a":  0.149
+                      "roe5a":  0.149,
+                      "magicaScore":  4,
+                      "magicaRank":  9,
+                      "notaBuffett":  6.3,
+                      "moatClasse":  "Medio",
+                      "buffett":  {
+                                      "competencia":  8,
+                                      "moat":  7,
+                                      "roe_roic":  5,
+                                      "ownerEarnings":  5,
+                                      "gestao":  5,
+                                      "precoValor":  8
+                                  },
+                      "subsetor":  "Estadual (PR)",
+                      "recomendacaoQual":  "COMPRAR",
+                      "porqueQual":  "Monopolio regulado com P/VP ~0,84x e P/L ~7x; condicionada a confirmar DPA real (arquivo mostra 0,11, NAO CONFIRMADO) e risco estatal.",
+                      "fontes":  "NAO CONFIRMADO em RI",
+                      "naoConfirmado":  true
                   },
                   {
                       "ticker":  "ALUP4",
@@ -572,7 +811,24 @@
                                      "Baixa liquidez da PN (preferir unit ALUP11)",
                                      "Atrasos de obras"
                                  ],
-                      "roe5a":  0.155
+                      "roe5a":  0.155,
+                      "magicaScore":  3,
+                      "magicaRank":  12,
+                      "notaBuffett":  6.3,
+                      "moatClasse":  "Medio",
+                      "buffett":  {
+                                      "competencia":  7,
+                                      "moat":  7,
+                                      "roe_roic":  6,
+                                      "ownerEarnings":  6,
+                                      "gestao":  6,
+                                      "precoValor":  6
+                                  },
+                      "subsetor":  "Transmissao",
+                      "recomendacaoQual":  "AGUARDAR",
+                      "porqueQual":  "Defensiva, mas sem desconto (P/L ~10,7x, DY ~3%) e com liquidez baixa.",
+                      "fontes":  "NAO CONFIRMADO em RI",
+                      "naoConfirmado":  true
                   }
               ],
     "fiis":  [
@@ -590,7 +846,7 @@
                      "pago":  0.09,
                      "vacancia":  9.7,
                      "liquidezMi":  2.1,
-                     "cri":  "CRIs de alavancagem/aquisição = 11,4% do PL (out/26); passivo de CRIs a pagar chegou a ~17% do PL em jun/26. LTV, indexador e rating não confirmados. Cobertura de 69%: rendimento pago acima do recorrente.",
+                     "cri":  "CRIs de alavancagem ~11,4% do PL (out/26); LTV/indexador/rating NÃO CONFIRMADOS",
                      "ke":  0.14,
                      "g":  0.03,
                      "cerrado":  "11111101010",
@@ -604,7 +860,10 @@
                                     "Parte do rendimento vem de vendas (não recorrente)",
                                     "Alavancagem via CRI"
                                 ],
-                     "status":  "Quarentena"
+                     "status":  "Quarentena",
+                     "indexador":  "-",
+                     "recomendacaoQual":  "AGUARDAR",
+                     "porqueQual":  "AGUARDAR RBVA11 porque cobertura de 69% (pago acima do recorrente) e alavancagem via CRI."
                  },
                  {
                      "ticker":  "KNRI11",
@@ -620,7 +879,7 @@
                      "pago":  1.1,
                      "vacancia":  1.9,
                      "liquidezMi":  7.15,
-                     "cri":  "Sem exposição relevante a CRIs (não confirmado). Distribuição de out/26 sustentada por R$ 4,65 mi de reservas.",
+                     "cri":  "Sem exposição relevante a CRIs (não confirmado); out/26 sustentada por R$ 4,65 mi de reservas",
                      "ke":  0.13,
                      "g":  0.035,
                      "cerrado":  "11111110101",
@@ -632,7 +891,10 @@
                      "riscos":  [
                                     "Ciclo de lajes corporativas em SP",
                                     "Pouco crescimento do rendimento"
-                                ]
+                                ],
+                     "indexador":  "-",
+                     "recomendacaoQual":  "AGUARDAR",
+                     "porqueQual":  "AGUARDAR KNRI11 porque cobertura 85% bancada por reserva e P/VP 0,93 sem desconto relevante."
                  },
                  {
                      "ticker":  "HGLG11",
@@ -648,7 +910,7 @@
                      "pago":  1.17,
                      "vacancia":  2.9,
                      "liquidezMi":  14.8,
-                     "cri":  "CRIs emitidos de R$ 502,9 mi (CDI+1,8%, ~6,6% do PL), tratados como temporários; LTV e rating não confirmados. Reserva de apenas R$ 0,55/cota. Incorporação do LVBI11 prevista.",
+                     "cri":  "CRIs R$ 502,9 mi CDI+1,8% (~6,6% do PL); LTV/rating NÃO CONFIRMADOS; fusão com LVBI11 pendente de relação de troca",
                      "ke":  0.13,
                      "g":  0.035,
                      "cerrado":  "11111110111",
@@ -660,7 +922,10 @@
                      "riscos":  [
                                     "Parte do rendimento depende de venda de imóveis (não recorrente)",
                                     "Novo estoque de galpões em SP"
-                                ]
+                                ],
+                     "indexador":  "-",
+                     "recomendacaoQual":  "AGUARDAR",
+                     "porqueQual":  "AGUARDAR HGLG11 porque cobertura 82% (naoRec 0,21), reserva baixa e relação de troca da fusão ainda não divulgada."
                  },
                  {
                      "ticker":  "JSRE11",
@@ -676,7 +941,7 @@
                      "pago":  0.5,
                      "vacancia":  2.9,
                      "liquidezMi":  3.7,
-                     "cri":  "Carteira de CRI com 1 papel (Atacadão, ~2,6% do PL). 18,5% do PL em cotas subordinadas de FIIs (renda intra-estrutura). Sem dívida em CRI.",
+                     "cri":  "1 CRI (Atacadão ~2,6% do PL); 18,5% do PL em cotas de FIIs; sem dívida em CRI",
                      "ke":  0.14,
                      "g":  0.03,
                      "cerrado":  "11111110111",
@@ -688,7 +953,10 @@
                      "riscos":  [
                                     "Vacância alta",
                                     "Laudo de VP pode estar otimista"
-                                ]
+                                ],
+                     "indexador":  "-",
+                     "recomendacaoQual":  "COMPRAR",
+                     "porqueQual":  "CHEGOU A HORA DE COMPRAR JSRE11 porque cobertura 100% e P/VP 0,59; ressalva: laudo do VP possivelmente otimista e liquidez baixa."
                  },
                  {
                      "ticker":  "HGRE11",
@@ -704,7 +972,7 @@
                      "pago":  0.85,
                      "vacancia":  5.9,
                      "liquidezMi":  1.9,
-                     "cri":  "Sem CRIs relevantes. Compra de 2 edifícios por R$ 205,4 mi em 27/11/26: forma de financiamento não confirmada. Reserva de R$ 3,03/cota.",
+                     "cri":  "Sem CRIs relevantes; compra de 2 edifícios R$ 205,4 mi (27/11/26) com financiamento NÃO CONFIRMADO; reserva R$ 3,03/cota",
                      "ke":  0.14,
                      "g":  0.03,
                      "cerrado":  "11111110111",
@@ -716,7 +984,10 @@
                      "riscos":  [
                                     "Vacância elevada",
                                     "Rendimento depende de ganhos não recorrentes"
-                                ]
+                                ],
+                     "indexador":  "-",
+                     "recomendacaoQual":  "COMPRAR",
+                     "porqueQual":  "CHEGOU A HORA DE COMPRAR HGRE11 porque cobertura 100%, P/VP 0,76 e sem CRI; ressalva: financiamento da aquisição e liquidez baixa; rebaixar se for dívida."
                  },
                  {
                      "ticker":  "LVBI11",
@@ -732,7 +1003,7 @@
                      "pago":  0.8,
                      "vacancia":  0,
                      "liquidezMi":  6.4,
-                     "cri":  "Sem CRIs/dívida informados. Incorporação ao HGLG11 em andamento (relação de troca não confirmada).",
+                     "cri":  "Sem CRI/dívida informados; incorporação ao HGLG11 com condições cumpridas (fato relevante 08/11/2026), relação de troca NÃO CONFIRMADA",
                      "ke":  0.13,
                      "g":  0.035,
                      "cerrado":  "11111110111",
@@ -744,7 +1015,10 @@
                      "riscos":  [
                                     "Concentração regional em SP",
                                     "Novo estoque de galpões"
-                                ]
+                                ],
+                     "indexador":  "-",
+                     "recomendacaoQual":  "AGUARDAR",
+                     "porqueQual":  "AGUARDAR LVBI11 porque a fusão com HGLG11 está pendente de relação de troca (implícita ~0,728 pelos VPs, não oficial)."
                  },
                  {
                      "ticker":  "BTLG11",
@@ -760,7 +1034,7 @@
                      "pago":  0.81,
                      "vacancia":  1.2,
                      "liquidezMi":  22.1,
-                     "cri":  "Nenhum CRI/alavancagem localizado no relatório (premissa antiga não confirmada). Oferta de R$ 1,81 bi aguardando compra de 3 galpões (~R$ 918,5 mi); vacância física não confirmada (1,2% = dado anterior).",
+                     "cri":  "Sem CRI/alavancagem localizado; oferta R$ 1,81 bi p/ 3 galpões (~R$ 918,5 mi); vacância atual NÃO CONFIRMADA",
                      "ke":  0.13,
                      "g":  0.035,
                      "cerrado":  "11111110111",
@@ -772,7 +1046,10 @@
                      "riscos":  [
                                     "Rendimento apoiado em ganhos de venda",
                                     "P/VP perto de 1"
-                                ]
+                                ],
+                     "indexador":  "-",
+                     "recomendacaoQual":  "AGUARDAR",
+                     "porqueQual":  "AGUARDAR BTLG11 porque P/VP 0,94 dá pouca margem, cobertura 96% e oferta em curso dilui."
                  },
                  {
                      "ticker":  "PMLL11",
@@ -788,7 +1065,7 @@
                      "pago":  1,
                      "vacancia":  3.8,
                      "liquidezMi":  5.1,
-                     "cri":  "Sem CRIs/alavancagem localizados. Base de cotas alterada por emissão e incorporação do RBR Malls; troca de administrador.",
+                     "cri":  "Sem CRIs/alavancagem localizados; emissão + incorporação RBR Malls e troca de administrador",
                      "ke":  0.14,
                      "g":  0.035,
                      "cerrado":  "11111110111",
@@ -800,7 +1077,10 @@
                      "riscos":  [
                                     "Consumo sensível a juros altos",
                                     "Concorrência do e-commerce"
-                                ]
+                                ],
+                     "indexador":  "-",
+                     "recomendacaoQual":  "COMPRAR",
+                     "porqueQual":  "CHEGOU A HORA DE COMPRAR PMLL11 porque cobertura 100%, P/VP 0,83 e vacância 3,8%; ressalva: integração do RBR Malls e troca de administrador."
                  },
                  {
                      "ticker":  "HSLG11",
@@ -816,7 +1096,7 @@
                      "pago":  0.65,
                      "vacancia":  0,
                      "liquidezMi":  1.7,
-                     "cri":  "Alavancagem líquida ~20%; CRI de R$ 75 mi (CDI+1,85/1,90%). Casas Bahia (27% da receita) em recuperação judicial com atraso de aluguel; rendimento cortado de 0,75 para 0,65.",
+                     "cri":  "Alavancagem líquida ~20%; CRI R$ 75 mi CDI+1,85/1,90%; Casas Bahia (27% da receita) em RJ com aluguel atrasado",
                      "ke":  0.14,
                      "g":  0.02,
                      "cerrado":  "11111100010",
@@ -830,7 +1110,10 @@
                                     "Ativos fora do raio premium de SP",
                                     "Liquidez baixa"
                                 ],
-                     "status":  "Quarentena"
+                     "status":  "Quarentena",
+                     "indexador":  "-",
+                     "recomendacaoQual":  "AGUARDAR",
+                     "porqueQual":  "AGUARDAR HSLG11 porque inquilino de 27% da receita em recuperação judicial, rendimento cortado e alavancagem ~20%: desconto pode ser value trap."
                  },
                  {
                      "ticker":  "HGBS11",
@@ -846,7 +1129,7 @@
                      "pago":  0.17,
                      "vacancia":  4.7,
                      "liquidezMi":  6.4,
-                     "cri":  "CRI de ~R$ 216 mi para o Shopping Jaraguá Araraquara (~6,7% do PL); LTV não confirmado. Rec/naoRec NÃO CONFIRMADOS (valores antigos mantidos).",
+                     "cri":  "CRI ~R$ 216 mi (Jaraguá Araraquara, ~6,7% do PL); LTV NÃO CONFIRMADO; rec/naoRec NÃO CONFIRMADOS (valores antigos)",
                      "ke":  0.14,
                      "g":  0.03,
                      "cerrado":  "11111110111",
@@ -858,7 +1141,10 @@
                      "riscos":  [
                                     "Consumo e juros",
                                     "Shoppings mais antigos"
-                                ]
+                                ],
+                     "indexador":  "-",
+                     "recomendacaoQual":  "AGUARDAR",
+                     "porqueQual":  "AGUARDAR HGBS11 porque rec/naoRec não confirmados e CRI de ~6,7% do PL sem LTV."
                  },
                  {
                      "ticker":  "ALZR11",
@@ -874,7 +1160,7 @@
                      "pago":  0.085,
                      "vacancia":  0,
                      "liquidezMi":  3.5,
-                     "cri":  "Alavancagem (passivo/ativo) de 18% em set/26; carteira, LTV e devedores de CRIs não confirmados.",
+                     "cri":  "Alavancagem 18% (set/26); carteira/LTV/devedores de CRI NÃO CONFIRMADOS",
                      "ke":  0.13,
                      "g":  0.035,
                      "cerrado":  "11111101111",
@@ -886,7 +1172,10 @@
                      "riscos":  [
                                     "Concentração em poucos inquilinos",
                                     "Custo da alavancagem"
-                                ]
+                                ],
+                     "indexador":  "-",
+                     "recomendacaoQual":  "AGUARDAR",
+                     "porqueQual":  "AGUARDAR ALZR11 porque alavancagem de 18% e P/VP 0,93 sem margem; cobertura 97,5% é boa."
                  }
              ],
     "outros":  [
@@ -908,7 +1197,11 @@
                        "investido":  58.00,
                        "saldo":  55.84,
                        "info":  "Invesco S\u0026P 500 Quality — ações americanas de alta qualidade",
-                       "veredito":  "Aportar pela banda (classe abaixo da meta)."
+                       "veredito":  "Aportar pela banda (classe abaixo da meta).",
+                       "score":  6.5,
+                       "rank":  3,
+                       "recomendacao":  "COMPRAR",
+                       "porque":  "Nucleo de qualidade ja em carteira; classe internacional 15 p.p. abaixo da meta; aporte parcelado por preco alto."
                    },
                    {
                        "ticker":  "VOO",
@@ -918,7 +1211,11 @@
                        "investido":  28.00,
                        "saldo":  25.78,
                        "info":  "Vanguard S\u0026P 500 — núcleo passivo do exterior",
-                       "veredito":  "Aportar pela banda (classe abaixo da meta)."
+                       "veredito":  "Aportar pela banda (classe abaixo da meta).",
+                       "score":  6,
+                       "rank":  4,
+                       "recomendacao":  "COMPRAR",
+                       "porque":  "Custo minimo, ~6,8% abaixo da maxima de 52 semanas (669,79 vs 718,47); P/L 12m 22,9 pede aporte em doses."
                    },
                    {
                        "ticker":  "BTC",
@@ -949,5 +1246,189 @@
                        "info":  "Dez/2026 R$ 9,25 · Jan/2027 R$ 0,26 · Abr/2027 R$ 1,33",
                        "veredito":  "Reinvestir quando cair."
                    }
-               ]
+               ],
+    "radarFiis":  [
+                      {
+                          "ticker":  "XPML11",
+                          "nome":  "XP Malls",
+                          "setor":  "Shoppings",
+                          "tipo":  "Tijolo",
+                          "indexador":  "-",
+                          "preco":  null,
+                          "pvpUltimoConhecido":  null,
+                          "pvpUltimoData":  null,
+                          "pvpReal":  null,
+                          "trava":  false,
+                          "cri":  "NÃO CONFIRMADO",
+                          "porque":  "AGUARDAR XPML11 porque nenhum dado oficial de nov/26 foi obtido; indício de distribuição (R$ 0,92) acima da estimativa de R$ 0,74–0,84 no 4º tri e venda do Cidade Jardim noticiada.",
+                          "fontes":  "fiis.com.br, Status Invest (agregadores, baixa confiabilidade)"
+                      },
+                      {
+                          "ticker":  "HGRU11",
+                          "nome":  "CSHG Renda Urbana",
+                          "setor":  "Renda Urbana",
+                          "tipo":  "Tijolo",
+                          "indexador":  "-",
+                          "preco":  null,
+                          "pvpUltimoConhecido":  null,
+                          "pvpUltimoData":  null,
+                          "pvpReal":  null,
+                          "trava":  false,
+                          "cri":  "NÃO CONFIRMADO",
+                          "porque":  "AGUARDAR HGRU11 porque só há P/VP de dez/2024 (0,93), obsoleto; sem informe atual.",
+                          "fontes":  "Itaú Carteira Recomendada dez/2024 (obsoleto)"
+                      },
+                      {
+                          "ticker":  "HGCR11",
+                          "nome":  "CSHG Recebíveis Imobiliários",
+                          "setor":  "Papel (CRI)",
+                          "tipo":  "Papel",
+                          "indexador":  "IPCA",
+                          "preco":  null,
+                          "pvpUltimoConhecido":  null,
+                          "pvpUltimoData":  null,
+                          "pvpReal":  null,
+                          "trava":  false,
+                          "cri":  "Composição, LTV, atrasos e duration NÃO CONFIRMADOS",
+                          "porque":  "AGUARDAR HGCR11 porque sem P/VP não há como liberar a trava; é o tipo de papel IPCA que mais colhe na virada do ciclo se P/VP \u003c 1,00.",
+                          "fontes":  "calendário de proventos via busca (pago R$ 1,00 em 16/11/2026)"
+                      },
+                      {
+                          "ticker":  "AFHI11",
+                          "nome":  "AF Invest CRI High Grade",
+                          "setor":  "Papel (CRI)",
+                          "tipo":  "Papel",
+                          "indexador":  "IPCA",
+                          "preco":  null,
+                          "pvpUltimoConhecido":  null,
+                          "pvpUltimoData":  null,
+                          "pvpReal":  null,
+                          "trava":  false,
+                          "cri":  "NÃO CONFIRMADO",
+                          "porque":  "AGUARDAR AFHI11 porque o preço de R$ 92,32 (09/11/26, agregador) não tem VP oficial para calcular P/VP.",
+                          "fontes":  "agregador via busca (baixa confiabilidade)"
+                      },
+                      {
+                          "ticker":  "KNSC11",
+                          "nome":  "Kinea Securities",
+                          "setor":  "Papel (CRI)",
+                          "tipo":  "Papel",
+                          "indexador":  "IPCA",
+                          "preco":  null,
+                          "pvpUltimoConhecido":  1.03,
+                          "pvpUltimoData":  "fev/2026 (obsoleto; fonte Safra, card 04)",
+                          "pvpReal":  null,
+                          "trava":  false,
+                          "cri":  "NÃO CONFIRMADO",
+                          "porque":  "AGUARDAR KNSC11 porque o último P/VP conhecido (fev/2026) era ~1,03, acima do limite; sem dado atual.",
+                          "fontes":  "Safra PROSPECT-33843 (fev/2026, obsoleto)"
+                      },
+                      {
+                          "ticker":  "KNCR11",
+                          "nome":  "Kinea Rendimentos Imobiliários",
+                          "setor":  "Papel (CRI)",
+                          "tipo":  "Papel",
+                          "indexador":  "CDI",
+                          "preco":  null,
+                          "pvpUltimoConhecido":  null,
+                          "pvpUltimoData":  null,
+                          "pvpReal":  null,
+                          "trava":  false,
+                          "cri":  "Carteira CDI; LTV/atrasos/composição NÃO CONFIRMADOS",
+                          "porque":  "AGUARDAR KNCR11 porque é carteira CDI (renda cai na virada do ciclo) e o P/VP não foi confirmado.",
+                          "fontes":  "acionista.com.br (relatório out/26, baixa confiabilidade)"
+                      },
+                      {
+                          "ticker":  "CDII11",
+                          "nome":  "Sparta Infra CDI",
+                          "setor":  "FI-Infra",
+                          "tipo":  "Papel",
+                          "indexador":  "CDI",
+                          "preco":  null,
+                          "pvpUltimoConhecido":  null,
+                          "pvpUltimoData":  null,
+                          "pvpReal":  null,
+                          "trava":  false,
+                          "cri":  "NÃO CONFIRMADO",
+                          "porque":  "AGUARDAR CDII11 porque sem P/VP confirmado e a renda CDI perde força quando os juros caírem.",
+                          "fontes":  "calendário de proventos via busca (R$ 1,00 em 16/11/2026)"
+                      },
+                      {
+                          "ticker":  "JURO11",
+                          "nome":  "Sparta Infra IPCA",
+                          "setor":  "FI-Infra",
+                          "tipo":  "Papel",
+                          "indexador":  "IPCA",
+                          "preco":  null,
+                          "pvpUltimoConhecido":  null,
+                          "pvpUltimoData":  null,
+                          "pvpReal":  null,
+                          "trava":  false,
+                          "cri":  "NÃO CONFIRMADO",
+                          "porque":  "AGUARDAR JURO11 porque é a melhor exposição IPCA incentivado para a virada do ciclo, mas P/VP e composição não foram confirmados.",
+                          "fontes":  "calendário de proventos via busca (R$ 0,75 em 16/11/2026)"
+                      },
+                      {
+                          "ticker":  "IFRI11",
+                          "nome":  "Infra Real Invest (monitoramento)",
+                          "setor":  "FI-Infra",
+                          "tipo":  "Papel",
+                          "indexador":  "-",
+                          "preco":  null,
+                          "pvpUltimoConhecido":  null,
+                          "pvpUltimoData":  null,
+                          "pvpReal":  null,
+                          "trava":  false,
+                          "cri":  "NÃO CONFIRMADO",
+                          "porque":  "AGUARDAR IFRI11: só entra se P/VP \u003c 1,00 e nenhum dado foi obtido.",
+                          "fontes":  "nenhuma"
+                      }
+                  ],
+    "radarEtfs":  [
+                      {
+                          "ticker":  "VEA",
+                          "nome":  "VEA",
+                          "info":  "Vanguard FTSE Developed Markets - mundo desenvolvido ex-EUA",
+                          "score":  7,
+                          "rank":  1,
+                          "recomendacao":  "AGUARDAR",
+                          "porque":  "Valuation relativo menor que EUA, mas preco/drawdown NAO CONFIRMADOS; 1o do radar a entrar apos conferir preco."
+                      },
+                      {
+                          "ticker":  "VWO",
+                          "nome":  "VWO",
+                          "info":  "Vanguard FTSE Emerging Markets - emergentes",
+                          "score":  6.5,
+                          "rank":  2,
+                          "recomendacao":  "AGUARDAR",
+                          "porque":  "Desconto de valuation vs. EUA, mas preco NAO CONFIRMADO e concentracao em China."
+                      },
+                      {
+                          "ticker":  "XLP",
+                          "nome":  "XLP",
+                          "info":  "Consumer Staples Select Sector SPDR - defensivo (consumo basico EUA)",
+                          "score":  5.5,
+                          "rank":  5,
+                          "recomendacao":  "AGUARDAR",
+                          "porque":  "Defensivo sem preco confirmado."
+                      },
+                      {
+                          "ticker":  "IAU",
+                          "nome":  "IAU",
+                          "info":  "iShares Gold Trust - ouro (hedge)",
+                          "score":  5,
+                          "rank":  6,
+                          "recomendacao":  "AGUARDAR",
+                          "porque":  "Hedge sem preco confirmado."
+                      },
+                      {
+                          "ticker":  "IXC",
+                          "nome":  "IXC",
+                          "info":  "iShares Global Energy - energia global",
+                          "score":  4,
+                          "rank":  7,
+                          "recomendacao":  "AGUARDAR",
+                          "porque":  "Ciclico de energia; ja ha exposicao a petroleo e gas no Brasil."
+                      }
+                  ]
 }

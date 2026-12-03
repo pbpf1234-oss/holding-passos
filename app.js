@@ -510,6 +510,20 @@ function r3() {
   };
   lista(); pareceres();
 }
+// Badges e pesos vêm prontos do motor (a.badge, a.pesos): o frontend só LÊ — nenhuma conta aqui.
+const BADGE_CLS = { 'COMPRAR': 'ok', 'AGUARDAR': 'warn', 'RADAR ANTICICLICO': 'info', 'TRAVADO P/VP > 1': 'bad' };
+const badgeHTML = a => a.badge ? `<span class="chip ${BADGE_CLS[a.badge] || 'info'}">${esc(a.badge)}</span>` : '';
+const pesosHTML = a => {
+  const p = a.pesos; if (!p) return '';
+  const x = v => v == null ? '—' : nf(v, 1) + '%';
+  return `<div class="sm" style="margin:2px 0 6px"><b>Peso na Classe:</b> ${x(p.classeAtual)} atual / ${x(p.classeAlvo)} alvo &nbsp;|&nbsp; <b>Peso na Carteira:</b> ${x(p.carteiraAtual)} atual / ${x(p.carteiraAlvo)} alvo</div>`;
+};
+const PIL = { competencia: 'Círculo de Competência', moat: 'Moat / Fosso Econômico', roe_roic: 'ROE > 15% e ROIC sem alavancagem', ownerEarnings: 'Owner Earnings / Caixa Livre', gestao: 'Alocação de Capital da Gestão', precoValor: 'Preço vs. Valor' };
+function buffettHTML(v) {
+  const b = v.buffett; if (!b || b.nota == null) return '';
+  const pil = b.pilares ? Object.keys(PIL).filter(k => b.pilares[k] != null).map(k => `<div style="color:var(${b.pilares[k] >= 7 ? '--ok' : b.pilares[k] >= 5 ? '--warn' : '--bad'})">${b.pilares[k] >= 7 ? '✔' : b.pilares[k] >= 5 ? '◐' : '✕'} ${PIL[k]}: <b>${nf(b.pilares[k], 1)}</b>/10</div>`).join('') : '';
+  return `<div class="sm" style="margin-top:6px"><b>Checklist de Warren Buffett — Nota ${nf(b.nota, 1)}/10 · Moat ${esc(b.moat || '—')}</b>${b.subsetor ? ` · ${esc(b.subsetor)}` : ''}<div style="columns:1;margin-top:2px">${pil}</div>${b.porque ? `<div class="mut" style="margin-top:2px">${esc(b.porque)}</div>` : ''}</div>`;
+}
 function lista() {
   const q = fq.toLowerCase(), cn = id => S.classes.find(c => c.id === id)?.nome || id;
   const items = S.ativos.filter(a => (!fc || a.classe === fc) && (!q || [a.ticker, a.setor, a.status, cn(a.classe)].join(' ').toLowerCase().includes(q)));
@@ -519,7 +533,7 @@ function lista() {
   $('#list').innerHTML = items.map(a => {
     const t = tetoEf(a), over = t && a.preco > t, sym = a.moeda === 'USD' ? 'US$' : 'R$';
     let body = '', info = '';
-    const canon = (isAcao(a) || isFII(a)) && a.val;
+    const canon = (isAcao(a) || isFII(a)) && a.val && !a.radar;
     if (canon) {
       // Topo + linha de resumo leem os MESMOS campos canônicos (F) do bloco "Valuation do Comitê". Sem inputs e sem cálculo local.
       const f = F(a), m = isAcao(a) ? magicRanks()[a.id] : null;
@@ -538,10 +552,10 @@ function lista() {
       }
       if (a.precoVivo > 0 && Math.abs(a.precoVivo - a.preco) > 0.004) info += `<br><span class="mut">Cotação ao vivo ${brl(a.precoVivo)} — todo o valuation acima usa o preço-base do Comitê (${brl(a.preco)}${S.dados && S.dados.dataBase ? ', ' + dBR(S.dados.dataBase) : ''}).</span>`;
     } else {
-      body = `<div class="g2">${I(a, 'preco', 'Preço atual (' + sym + ')', 4)}${stSel(a)}</div>`;
+      body = a.radar ? `<div class="sm mut">Radar anticíclico — sem saldo. ${a.val && a.val.info ? esc(a.val.info) : ''}</div>` : `<div class="g2">${I(a, 'preco', 'Preço atual (' + sym + ')', 4)}${stSel(a)}</div>`;
     }
     return `<div class="acard ${stCls(a.status)} ${over ? 'over' : ''}" data-id="${esc(a.id)}"><div class="ah"><b>${esc(a.ticker)}</b><span class="mut sm">${esc(cn(a.classe))}${a.setor !== '—' ? ' · ' + esc(a.setor) : ''}${a.alvo ? ' · lista-alvo' : ''}</span><span class="val">${a.qtd ? brl(vAt(a)) : 'sem posição'}</span></div>
-    ${body}${info ? `<div class="sm mut" style="margin:6px 0">${info}</div>` : ''}${over ? '<div class="sm" style="color:var(--warn)">⚠ Preço acima do teto</div>' : ''}${valHTML(a)}</div>`;
+    <div style="margin:-2px 0 6px">${badgeHTML(a)}</div>${pesosHTML(a)}${body}${info ? `<div class="sm mut" style="margin:6px 0">${info}</div>` : ''}${over ? '<div class="sm" style="color:var(--warn)">⚠ Preço acima do teto</div>' : ''}${valHTML(a)}</div>`;
   }).join('') || '<p class="mut">Nada encontrado.</p>';
   $$('#list [data-f]').forEach(inp => inp.onchange = () => {
     const a = S.ativos.find(k => k.id === inp.closest('.acard').dataset.id), f = inp.dataset.f;
@@ -568,13 +582,15 @@ function F(a) {
 }
 function valHTML(a) {
   const v = a.val; if (!v) return '';
+  if (a.radar) return `<details style="margin-top:6px" open><summary class="sm" style="cursor:pointer">📡 Radar anticíclico ${badgeHTML(a)}</summary><div class="sm" style="margin-top:6px">${v.tese ? `<b>Parecer:</b> ${esc(v.tese)}` : ''}${v.cri ? `<br><b>Composição/risco:</b> ${esc(v.cri)}` : ''}${v.fontes ? `<br><span class="mut">Fontes: ${esc(v.fontes)}</span>` : ''}${v.motivos && v.motivos.length ? `<br><span style="color:var(--warn)">${esc(v.motivos.join('; '))}</span>` : ''}</div></details>`;
   const ver = v.veredito ? `<span class="chip ${verCls(v.veredito)}">${esc(v.veredito)}</span>` : '';
   const crit = v.criterios ? `<div class="sm" style="margin-top:6px"><b>Diagrama do Cerrado — ${v.pontos}/${v.criterios.length}</b><div style="columns:2;column-gap:12px;margin-top:2px">${v.criterios.map(c => `<div style="color:var(${c.ok ? '--ok' : '--mut'})">${c.ok ? '✔' : '✕'} ${esc(c.c)}</div>`).join('')}</div></div>` : '';
   let nums = '';
   if (isAcao(a)) {
     const f = F(a);
     nums = `<div class="sm"><b>DCF conservador:</b> ${f.dcf} · Ke ${f.ke} · g 1–5a ${f.gIni} → perpetuidade ${f.g} · ROE 12m ${f.roe12} (= LPA ÷ VPA) · reinvestimento = g/ROE · valor terminal ${f.terminal} do total</div>
-      <div class="sm"><b>Preço máx. de compra (DCF × 0,80):</b> ${f.max} · margem atual ${f.margem}</div>
+      <div class="sm"><b>Preço máx. de compra (DCF × (1 − margem exigida ${nf(v.margemExigida, 0)}%)):</b> ${f.max} · margem atual ${f.margem}</div>
+      <div class="sm"><b>Nota Final ${nf(v.notaFinal, 2)}/10</b> = 0,30 Buffett + 0,25 Cerrado + 0,20 Valuation (${nf(v.scoreVal, 1)}) + 0,15 Bazin (${nf(v.scoreBazin, 1)}) + 0,10 Mágica (${nf(v.scoreMagica, 1)})</div>
       <div class="sm"><b>Bazin</b> (DPA ${f.dpa} ÷ ${f.yb}): ${f.bazin} · <b>Graham</b> √(22,5×${f.lpa}×${f.vpa}): ${f.graham} (margem ${f.mgraham}) · P/L ${f.pl} · P/VP ${f.pvp}</div>
       <div class="sm"><b>Qualidade:</b> ROE 12m ${f.roe12} · ROE médio 5a ${f.roe5} (critério do Cerrado: &gt; 15%) · DY 12m ${f.dy}</div>`;
   } else if (isFII(a)) {
@@ -587,7 +603,7 @@ function valHTML(a) {
     nums = `<div class="sm">${esc(v.info || '')}${v.investido != null ? ` · investido ${brl(v.investido)} → saldo ${brl(v.saldo)}` : ''}</div>`;
   }
   return `<details style="margin-top:6px"><summary class="sm" style="cursor:pointer">📑 Valuation do Comitê ${ver}</summary>
-    <div style="margin-top:6px">${nums}${v.tese ? `<div class="sm" style="margin-top:6px"><b>Tese:</b> ${esc(v.tese)}</div>` : ''}${lis('Catalisadores', v.catalisadores)}${lis('Riscos', v.riscos)}${crit}
+    <div style="margin-top:6px">${v.alertaDados ? `<div class="sm" style="color:var(--bad);margin-bottom:6px"><b>⚠ Dado defasado:</b> ${esc(v.alertaDados)}</div>` : ''}${v.naoConfirmado ? `<div class="sm mut" style="margin-bottom:6px">⚠ Dados não confirmados em RI/CVM (fonte: ${esc(v.fontes || 'secundária')}). Confirmar antes de comprar.</div>` : ''}${nums}${v.tese ? `<div class="sm" style="margin-top:6px"><b>Tese:</b> ${esc(v.tese)}</div>` : ''}${lis('Catalisadores', v.catalisadores)}${lis('Riscos', v.riscos)}${buffettHTML(v)}${crit}
     ${v.motivos && v.motivos.length ? `<div class="sm" style="margin-top:6px;color:var(--warn)">Por que não comprar agora: ${esc(v.motivos.join('; '))}</div>` : ''}${v.obs ? `<div class="sm" style="margin-top:4px;color:var(--warn)">${esc(v.obs)}</div>` : ''}</div></details>`;
 }
 function pareceres() {
