@@ -63,6 +63,14 @@ if (-not (Test-Path $claude)) { $c = Get-Command claude -ErrorAction SilentlyCon
 # ---------- sincronizar repo ----------
 # blindagem: o robo SEMPRE parte do estado exato do GitHub (descarta sobras locais de rodadas anteriores/interrompidas)
 git fetch origin 2>&1 | ForEach-Object { Log ('git: ' + $_) }
+# seguranca: o reset --hard apagaria commits locais ainda nao enviados. Se houver, tenta enviar; se nao conseguir, NAO reseta.
+$ahead = [int]((git rev-list --count origin/main..HEAD 2>$null) | Select-Object -First 1)
+if ($ahead -gt 0) {
+  Log "$ahead commit(s) locais ainda nao enviados - tentando git push antes do reset"
+  git branch -f backup-pre-reset HEAD 2>&1 | Out-Null
+  git push origin HEAD:main 2>&1 | ForEach-Object { Log ('git: ' + $_) }
+  if ($LASTEXITCODE -ne 0) { Log 'push falhou - nao vou resetar (evita perder trabalho local)'; Send-Ntfy 'Holding PP - robo parou' "Ha $ahead commit(s) locais nao enviados ao GitHub e o push falhou (credenciais?). Rode git push no PC; o robo nao resetou nada." 4 @('warning'); exit 1 }
+}
 git reset --hard origin/main 2>&1 | ForEach-Object { Log ('git: ' + $_) }
 if ($LASTEXITCODE -ne 0) { Log 'git reset --hard falhou'; Send-Ntfy 'Holding PP - robo falhou' 'git fetch/reset --hard origin/main falhou (rede ou credenciais).' 4 @('warning'); exit 1 }
 
