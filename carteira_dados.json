@@ -1,9 +1,9 @@
 {
-    "versao":  "2026-12-03T18:32:48",
-    "dataBase":  "2026-12-03",
+    "versao":  "2026-12-04T18:32:37",
+    "dataBase":  "2026-12-04",
     "aviso":  "Comite Mensal de 01/12/2026: LPA/ROE/DPA recalibrados com os resultados do 3T26 (fontes: noticias); VPA e varios DPA de 12m NAO confirmados nos RIs (mantidos do comite anterior). FIIs: informes de ago-out/2026 via noticias. Confirmar nos RIs/FundosNet antes de qualquer compra.",
-    "fx":  5.6606,
-    "fonteFx":  "AwesomeAPI USD-BRL bid 03/12/2026 18:27",
+    "fx":  5.7035,
+    "fonteFx":  "AwesomeAPI USD-BRL bid 04/12/2026 18:20",
     "classes":  [
                     {
                         "id":  "acoes",
@@ -91,14 +91,14 @@
                      }
                  ],
     "resumo":  {
-                   "total":  4627.25,
+                   "total":  4623.4,
                    "totalUSD":  81.62,
                    "classes":  [
                                    {
                                        "id":  "acoes",
                                        "nome":  "Ações BR",
-                                       "valor":  1913.38,
-                                       "pct":  41.4,
+                                       "valor":  1905.99,
+                                       "pct":  41.2,
                                        "meta":  35,
                                        "st":  "acima"
                                    },
@@ -113,8 +113,8 @@
                                    {
                                        "id":  "etfs",
                                        "nome":  "Internacional",
-                                       "valor":  466.09,
-                                       "pct":  10.1,
+                                       "valor":  469.63,
+                                       "pct":  10.2,
                                        "meta":  25,
                                        "st":  "abaixo"
                                    },
@@ -146,8 +146,8 @@
                    "setores":  [
                                    {
                                        "setor":  "Bancos",
-                                       "valor":  459.69,
-                                       "pct":  9.9
+                                       "valor":  452.39,
+                                       "pct":  9.8
                                    },
                                    {
                                        "setor":  "Logística",
@@ -155,19 +155,19 @@
                                        "pct":  9.1
                                    },
                                    {
-                                       "setor":  "Papel e Celulose",
-                                       "valor":  413.4,
+                                       "setor":  "Energia Elétrica",
+                                       "valor":  409.2,
                                        "pct":  8.9
                                    },
                                    {
-                                       "setor":  "Energia Elétrica",
-                                       "valor":  408.38,
+                                       "setor":  "Papel e Celulose",
+                                       "valor":  406.9,
                                        "pct":  8.8
                                    },
                                    {
                                        "setor":  "Bens de Capital",
-                                       "valor":  293.7,
-                                       "pct":  6.3
+                                       "valor":  297.54,
+                                       "pct":  6.4
                                    },
                                    {
                                        "setor":  "Lajes Corporativas",
@@ -191,32 +191,32 @@
                                    },
                                    {
                                        "setor":  "Bebidas",
-                                       "valor":  79.85,
-                                       "pct":  1.7
+                                       "valor":  81.2,
+                                       "pct":  1.8
                                    },
                                    {
                                        "setor":  "Seguros",
-                                       "valor":  78.57,
+                                       "valor":  77.96,
                                        "pct":  1.7
                                    },
                                    {
                                        "setor":  "Mineração",
-                                       "valor":  57.75,
-                                       "pct":  1.2
+                                       "valor":  58.4,
+                                       "pct":  1.3
                                    },
                                    {
                                        "setor":  "Saúde",
-                                       "valor":  46.9,
+                                       "valor":  46.42,
                                        "pct":  1
                                    },
                                    {
                                        "setor":  "Petróleo e Gás",
-                                       "valor":  41.39,
+                                       "valor":  41.78,
                                        "pct":  0.9
                                    },
                                    {
                                        "setor":  "Saneamento",
-                                       "valor":  33.75,
+                                       "valor":  34.2,
                                        "pct":  0.7
                                    }
                                ],
@@ -240,7 +240,7 @@
                        "moeda":  "BRL",
                        "qtd":  130,
                        "pm":  3.52,
-                       "preco":  3.18,
+                       "preco":  3.13,
                        "nota":  5.9,
                        "notaMax":  10,
                        "teto":  0.57,
@@ -248,8 +248,8 @@
                        "graham":  2.23,
                        "bazin":  2.25,
                        "d12":  0.18,
-                       "dy":  5.7,
-                       "pvp":  2.01,
+                       "dy":  5.8,
+                       "pvp":  1.98,
                        "fisher":  "Médio",
                        "roic":  10,
                        "evebit":  9.5,
@@ -308,13 +308,13 @@
                                    "notaFinal":  3.32,
                                    "precoMaxCompra":  0.57,
                                    "teto":  0.57,
-                                   "dy":  5.7,
-                                   "margem":  -318.1,
-                                   "pl":  22.7,
-                                   "pvp":  2.01,
+                                   "dy":  5.8,
+                                   "margem":  -311.6,
+                                   "pl":  22.4,
+                                   "pvp":  1.98,
                                    "bazin":  2.25,
                                    "graham":  2.23,
-                                   "margemGraham":  -42.5,
+                                   "margemGraham":  -40.3,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -415,9 +415,9 @@
                        "pesos":  {
                                      "grupo":  "acoes",
                                      "notaPeso":  3.32,
-                                     "classeAtual":  21.6,
+                                     "classeAtual":  21.3,
                                      "classeAlvo":  3.8,
-                                     "carteiraAtual":  8.9,
+                                     "carteiraAtual":  8.8,
                                      "carteiraAlvo":  1.3,
                                      "tetoExposicao":  3
                                  }
@@ -432,7 +432,7 @@
                        "moeda":  "BRL",
                        "qtd":  30,
                        "pm":  9.99,
-                       "preco":  11.14,
+                       "preco":  11.18,
                        "nota":  7.1,
                        "notaMax":  10,
                        "teto":  6.73,
@@ -440,8 +440,8 @@
                        "graham":  17.68,
                        "bazin":  17,
                        "d12":  1.02,
-                       "dy":  9.2,
-                       "pvp":  1.04,
+                       "dy":  9.1,
+                       "pvp":  1.05,
                        "fisher":  "Médio",
                        "roic":  14,
                        "evebit":  5.5,
@@ -494,19 +494,19 @@
                                                    "recomendacaoQualitativa":  "AGUARDAR",
                                                    "porque":  "Caixa e dividendos fortes, mas lucro do 3T26 inflado por reversao de provisao (impacto positivo de R$ 774,6 mi; reportado R$ 1,717 bi vs ajustado R$ 922,8 mi, +18%), estatal de MG com risco politico e vencimento de concessoes."
                                                },
-                                   "scoreVal":  5.45,
+                                   "scoreVal":  5.38,
                                    "scoreBazin":  10,
                                    "scoreMagica":  6,
-                                   "notaFinal":  6.77,
+                                   "notaFinal":  6.75,
                                    "precoMaxCompra":  6.73,
                                    "teto":  6.73,
-                                   "dy":  9.2,
-                                   "margem":  -32.5,
+                                   "dy":  9.1,
+                                   "margem":  -33,
                                    "pl":  8.6,
-                                   "pvp":  1.04,
+                                   "pvp":  1.05,
                                    "bazin":  17,
                                    "graham":  17.68,
-                                   "margemGraham":  37,
+                                   "margemGraham":  36.8,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -604,10 +604,10 @@
                        "badge":  "AGUARDAR",
                        "pesos":  {
                                      "grupo":  "acoes",
-                                     "notaPeso":  6.77,
-                                     "classeAtual":  17.5,
+                                     "notaPeso":  6.75,
+                                     "classeAtual":  17.6,
                                      "classeAlvo":  7.8,
-                                     "carteiraAtual":  7.2,
+                                     "carteiraAtual":  7.3,
                                      "carteiraAlvo":  2.7,
                                      "tetoExposicao":  4
                                  }
@@ -622,7 +622,7 @@
                        "moeda":  "BRL",
                        "qtd":  20,
                        "pm":  16.92,
-                       "preco":  15.63,
+                       "preco":  15.33,
                        "nota":  7.1,
                        "notaMax":  10,
                        "teto":  8.71,
@@ -630,8 +630,8 @@
                        "graham":  39.5,
                        "bazin":  9.5,
                        "d12":  0.57,
-                       "dy":  3.6,
-                       "pvp":  0.5,
+                       "dy":  3.7,
+                       "pvp":  0.49,
                        "fisher":  "Médio",
                        "roic":  null,
                        "evebit":  null,
@@ -684,19 +684,19 @@
                                                    "recomendacaoQualitativa":  "AGUARDAR",
                                                    "porque":  "3T26: ROE ~2,8%, guidance 2026 cortado, inadimplencia \u003e90d 6,08% (agro 6,92%, cobertura ~138%), custo do credito R$ 21,2 bi, guidance 2026 R$ 9-11 bi, payout minimo 25%, CET1 10,80%; risco de uso politico. Mas segue lucrativo, com Basileia ~13,5% e negocia abaixo de 0,5x VP."
                                                },
-                                   "scoreVal":  6.69,
+                                   "scoreVal":  7.04,
                                    "scoreBazin":  0,
                                    "scoreMagica":  1,
-                                   "notaFinal":  4.47,
+                                   "notaFinal":  4.54,
                                    "precoMaxCompra":  8.71,
                                    "teto":  8.71,
-                                   "dy":  3.6,
-                                   "margem":  -43.5,
-                                   "pl":  7.1,
-                                   "pvp":  0.5,
+                                   "dy":  3.7,
+                                   "margem":  -40.8,
+                                   "pl":  6.9,
+                                   "pvp":  0.49,
                                    "bazin":  9.5,
                                    "graham":  39.5,
-                                   "margemGraham":  60.4,
+                                   "margemGraham":  61.2,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -795,10 +795,10 @@
                        "badge":  "AGUARDAR",
                        "pesos":  {
                                      "grupo":  "acoes",
-                                     "notaPeso":  4.47,
-                                     "classeAtual":  16.3,
-                                     "classeAlvo":  5.1,
-                                     "carteiraAtual":  6.8,
+                                     "notaPeso":  4.54,
+                                     "classeAtual":  16.1,
+                                     "classeAlvo":  5.2,
+                                     "carteiraAtual":  6.6,
                                      "carteiraAlvo":  1.8,
                                      "tetoExposicao":  2
                                  }
@@ -813,7 +813,7 @@
                        "moeda":  "BRL",
                        "qtd":  6,
                        "pm":  46.13,
-                       "preco":  48.95,
+                       "preco":  49.59,
                        "nota":  8.2,
                        "notaMax":  10,
                        "teto":  12.67,
@@ -821,8 +821,8 @@
                        "graham":  12.62,
                        "bazin":  12.67,
                        "d12":  0.76,
-                       "dy":  1.6,
-                       "pvp":  10.31,
+                       "dy":  1.5,
+                       "pvp":  10.44,
                        "fisher":  "Forte",
                        "roic":  33,
                        "evebit":  22,
@@ -881,13 +881,13 @@
                                    "notaFinal":  4.59,
                                    "precoMaxCompra":  15.39,
                                    "teto":  12.67,
-                                   "dy":  1.6,
-                                   "margem":  -170.3,
-                                   "pl":  32.9,
-                                   "pvp":  10.31,
+                                   "dy":  1.5,
+                                   "margem":  -173.8,
+                                   "pl":  33.3,
+                                   "pvp":  10.44,
                                    "bazin":  12.67,
                                    "graham":  12.62,
-                                   "margemGraham":  -287.9,
+                                   "margemGraham":  -293,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -987,9 +987,9 @@
                        "pesos":  {
                                      "grupo":  "acoes",
                                      "notaPeso":  4.59,
-                                     "classeAtual":  15.3,
+                                     "classeAtual":  15.6,
                                      "classeAlvo":  5.3,
-                                     "carteiraAtual":  6.3,
+                                     "carteiraAtual":  6.4,
                                      "carteiraAlvo":  1.8,
                                      "tetoExposicao":  7
                                  }
@@ -1195,7 +1195,7 @@
                        "moeda":  "BRL",
                        "qtd":  5,
                        "pm":  15.59,
-                       "preco":  15.97,
+                       "preco":  16.24,
                        "nota":  8.2,
                        "notaMax":  10,
                        "teto":  7.62,
@@ -1203,8 +1203,8 @@
                        "graham":  11.61,
                        "bazin":  14.33,
                        "d12":  0.86,
-                       "dy":  5.4,
-                       "pvp":  2.72,
+                       "dy":  5.3,
+                       "pvp":  2.77,
                        "fisher":  "Forte",
                        "roic":  22,
                        "evebit":  10.5,
@@ -1258,18 +1258,18 @@
                                                    "porque":  "Lider em cerveja na America Latina, caixa liquido ~R$ 19 bi, lucro ajustado +14%, recompra em curso; risco: volume fraco no Brasil e reforma tributaria."
                                                },
                                    "scoreVal":  0,
-                                   "scoreBazin":  2.95,
+                                   "scoreBazin":  2.65,
                                    "scoreMagica":  4,
-                                   "notaFinal":  5.2,
+                                   "notaFinal":  5.16,
                                    "precoMaxCompra":  7.62,
                                    "teto":  7.62,
-                                   "dy":  5.4,
-                                   "margem":  -78.2,
-                                   "pl":  15.7,
-                                   "pvp":  2.72,
+                                   "dy":  5.3,
+                                   "margem":  -81.2,
+                                   "pl":  15.9,
+                                   "pvp":  2.77,
                                    "bazin":  14.33,
                                    "graham":  11.61,
-                                   "margemGraham":  -37.6,
+                                   "margemGraham":  -39.9,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -1368,10 +1368,10 @@
                        "badge":  "AGUARDAR",
                        "pesos":  {
                                      "grupo":  "acoes",
-                                     "notaPeso":  5.2,
-                                     "classeAtual":  4.2,
-                                     "classeAlvo":  6,
-                                     "carteiraAtual":  1.7,
+                                     "notaPeso":  5.16,
+                                     "classeAtual":  4.3,
+                                     "classeAlvo":  5.9,
+                                     "carteiraAtual":  1.8,
                                      "carteiraAlvo":  2.1,
                                      "tetoExposicao":  6
                                  }
@@ -1386,7 +1386,7 @@
                        "moeda":  "BRL",
                        "qtd":  5,
                        "pm":  16.71,
-                       "preco":  13.35,
+                       "preco":  13.09,
                        "nota":  8.8,
                        "notaMax":  10,
                        "teto":  13.47,
@@ -1394,8 +1394,8 @@
                        "graham":  29.46,
                        "bazin":  22.83,
                        "d12":  1.37,
-                       "dy":  10.3,
-                       "pvp":  0.79,
+                       "dy":  10.5,
+                       "pvp":  0.78,
                        "fisher":  "Médio",
                        "roic":  null,
                        "evebit":  null,
@@ -1454,13 +1454,13 @@
                                    "notaFinal":  8.09,
                                    "precoMaxCompra":  13.47,
                                    "teto":  13.47,
-                                   "dy":  10.3,
-                                   "margem":  20.7,
-                                   "pl":  5.8,
-                                   "pvp":  0.79,
+                                   "dy":  10.5,
+                                   "margem":  22.3,
+                                   "pl":  5.7,
+                                   "pvp":  0.78,
                                    "bazin":  22.83,
                                    "graham":  29.46,
-                                   "margemGraham":  54.7,
+                                   "margemGraham":  55.6,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -1560,7 +1560,7 @@
                        "pesos":  {
                                      "grupo":  "acoes",
                                      "notaPeso":  8.09,
-                                     "classeAtual":  3.5,
+                                     "classeAtual":  3.4,
                                      "classeAlvo":  9.3,
                                      "carteiraAtual":  1.4,
                                      "carteiraAlvo":  3.3,
@@ -1577,7 +1577,7 @@
                        "moeda":  "BRL",
                        "qtd":  1,
                        "pm":  61.8,
-                       "preco":  57.75,
+                       "preco":  58.4,
                        "nota":  5.9,
                        "notaMax":  10,
                        "teto":  30.12,
@@ -1585,8 +1585,8 @@
                        "graham":  77.11,
                        "bazin":  50.63,
                        "d12":  4.05,
-                       "dy":  7,
-                       "pvp":  1.31,
+                       "dy":  6.9,
+                       "pvp":  1.33,
                        "fisher":  "Médio",
                        "roic":  18,
                        "evebit":  5,
@@ -1639,19 +1639,19 @@
                                                    "recomendacaoQualitativa":  "AGUARDAR",
                                                    "porque":  "Minerio de alto teor e custo baixo, mas ciclica: lucro -53% no 3T26, lucro US$ 1,255 bi (abaixo do consenso US$ 1,5 bi), divida liquida expandida US$ 16,4 bi (\u003eUS$ 15 bi reduz chance de extraordinario; prioriza recompra), passivos ambientais e interferencia politica na governanca."
                                                },
-                                   "scoreVal":  3.13,
-                                   "scoreBazin":  2.53,
+                                   "scoreVal":  2.89,
+                                   "scoreBazin":  2.34,
                                    "scoreMagica":  8,
-                                   "notaFinal":  5.17,
+                                   "notaFinal":  5.09,
                                    "precoMaxCompra":  30.12,
                                    "teto":  30.12,
-                                   "dy":  7,
-                                   "margem":  -43.8,
-                                   "pl":  9.6,
-                                   "pvp":  1.31,
+                                   "dy":  6.9,
+                                   "margem":  -45.4,
+                                   "pl":  9.7,
+                                   "pvp":  1.33,
                                    "bazin":  50.63,
                                    "graham":  77.11,
-                                   "margemGraham":  25.1,
+                                   "margemGraham":  24.3,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -1751,11 +1751,11 @@
                        "badge":  "AGUARDAR",
                        "pesos":  {
                                      "grupo":  "acoes",
-                                     "notaPeso":  5.17,
-                                     "classeAtual":  3,
-                                     "classeAlvo":  5.9,
-                                     "carteiraAtual":  1.2,
-                                     "carteiraAlvo":  2.1,
+                                     "notaPeso":  5.09,
+                                     "classeAtual":  3.1,
+                                     "classeAlvo":  5.8,
+                                     "carteiraAtual":  1.3,
+                                     "carteiraAlvo":  2,
                                      "tetoExposicao":  3
                                  }
                    },
@@ -1769,7 +1769,7 @@
                        "moeda":  "BRL",
                        "qtd":  2,
                        "pm":  29.8,
-                       "preco":  25.95,
+                       "preco":  25.8,
                        "nota":  8.8,
                        "notaMax":  10,
                        "teto":  16.83,
@@ -1778,7 +1778,7 @@
                        "bazin":  16.83,
                        "d12":  1.01,
                        "dy":  3.9,
-                       "pvp":  1.72,
+                       "pvp":  1.71,
                        "fisher":  "Forte",
                        "roic":  15,
                        "evebit":  9,
@@ -1831,19 +1831,19 @@
                                                    "recomendacaoQualitativa":  "AGUARDAR",
                                                    "porque":  "Maior geradora privada, contratos indexados a inflacao, concessoes perenes; 3T26 com lucro -3,7%, ND/EBITDA ~3,1x e aumento de capital em jul/26."
                                                },
-                                   "scoreVal":  6.09,
+                                   "scoreVal":  6.2,
                                    "scoreBazin":  0,
                                    "scoreMagica":  4,
-                                   "notaFinal":  5.86,
+                                   "notaFinal":  5.88,
                                    "precoMaxCompra":  19.85,
                                    "teto":  16.83,
                                    "dy":  3.9,
-                                   "margem":  -4.6,
+                                   "margem":  -4,
                                    "pl":  9.3,
-                                   "pvp":  1.72,
+                                   "pvp":  1.71,
                                    "bazin":  16.83,
                                    "graham":  30.71,
-                                   "margemGraham":  15.5,
+                                   "margemGraham":  16,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -1942,9 +1942,9 @@
                        "badge":  "AGUARDAR",
                        "pesos":  {
                                      "grupo":  "acoes",
-                                     "notaPeso":  5.86,
+                                     "notaPeso":  5.88,
                                      "classeAtual":  2.7,
-                                     "classeAlvo":  6.7,
+                                     "classeAlvo":  6.8,
                                      "carteiraAtual":  1.1,
                                      "carteiraAlvo":  2.4,
                                      "tetoExposicao":  6
@@ -1960,7 +1960,7 @@
                        "moeda":  "BRL",
                        "qtd":  2,
                        "pm":  23.98,
-                       "preco":  23.45,
+                       "preco":  23.21,
                        "nota":  7.1,
                        "notaMax":  10,
                        "teto":  6.67,
@@ -1969,7 +1969,7 @@
                        "bazin":  6.67,
                        "d12":  0.4,
                        "dy":  1.7,
-                       "pvp":  2.34,
+                       "pvp":  2.32,
                        "fisher":  "Médio",
                        "roic":  11,
                        "evebit":  9,
@@ -2029,12 +2029,12 @@
                                    "precoMaxCompra":  8.69,
                                    "teto":  6.67,
                                    "dy":  1.7,
-                                   "margem":  -115.9,
-                                   "pl":  16.4,
-                                   "pvp":  2.34,
+                                   "margem":  -113.7,
+                                   "pl":  16.2,
+                                   "pvp":  2.32,
                                    "bazin":  6.67,
                                    "graham":  17.96,
-                                   "margemGraham":  -30.6,
+                                   "margemGraham":  -29.3,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -2134,7 +2134,7 @@
                        "pesos":  {
                                      "grupo":  "acoes",
                                      "notaPeso":  3.97,
-                                     "classeAtual":  2.5,
+                                     "classeAtual":  2.4,
                                      "classeAlvo":  4.6,
                                      "carteiraAtual":  1,
                                      "carteiraAlvo":  1.6,
@@ -2151,7 +2151,7 @@
                        "moeda":  "BRL",
                        "qtd":  1,
                        "pm":  48.29,
-                       "preco":  42.72,
+                       "preco":  42.36,
                        "nota":  9.4,
                        "notaMax":  10,
                        "teto":  50,
@@ -2159,8 +2159,8 @@
                        "graham":  57.6,
                        "bazin":  50,
                        "d12":  3,
-                       "dy":  7,
-                       "pvp":  1.65,
+                       "dy":  7.1,
+                       "pvp":  1.64,
                        "fisher":  "Forte",
                        "roic":  null,
                        "evebit":  null,
@@ -2214,18 +2214,18 @@
                                                    "porque":  "Seguradora lider com ecossistema; lucro recorrente do 3T26 -14,3% (R$ 712,7 mi), Porto Saude -33,5%. Payout alto e modelo asset-light, nao e dividend trap."
                                                },
                                    "scoreVal":  10,
-                                   "scoreBazin":  8.41,
+                                   "scoreBazin":  8.61,
                                    "scoreMagica":  6,
-                                   "notaFinal":  8.31,
+                                   "notaFinal":  8.34,
                                    "precoMaxCompra":  50.11,
                                    "teto":  50,
-                                   "dy":  7,
-                                   "margem":  27.5,
-                                   "pl":  7.5,
-                                   "pvp":  1.65,
+                                   "dy":  7.1,
+                                   "margem":  28.1,
+                                   "pl":  7.4,
+                                   "pvp":  1.64,
                                    "bazin":  50,
                                    "graham":  57.6,
-                                   "margemGraham":  25.8,
+                                   "margemGraham":  26.5,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -2324,11 +2324,11 @@
                        "badge":  "AGUARDAR",
                        "pesos":  {
                                      "grupo":  "acoes",
-                                     "notaPeso":  8.31,
+                                     "notaPeso":  8.34,
                                      "classeAtual":  2.2,
-                                     "classeAlvo":  9.5,
+                                     "classeAlvo":  9.6,
                                      "carteiraAtual":  0.9,
-                                     "carteiraAlvo":  3.3,
+                                     "carteiraAlvo":  3.4,
                                      "tetoExposicao":  6
                                  }
                    },
@@ -2342,7 +2342,7 @@
                        "moeda":  "BRL",
                        "qtd":  1,
                        "pm":  52.7,
-                       "preco":  41.39,
+                       "preco":  41.78,
                        "nota":  5.9,
                        "notaMax":  10,
                        "teto":  41.23,
@@ -2350,8 +2350,8 @@
                        "graham":  83.86,
                        "bazin":  45.63,
                        "d12":  3.65,
-                       "dy":  8.8,
-                       "pvp":  1.06,
+                       "dy":  8.7,
+                       "pvp":  1.07,
                        "fisher":  "Médio",
                        "roic":  20,
                        "evebit":  3.8,
@@ -2405,18 +2405,18 @@
                                                    "porque":  "Pre-sal de custo baixo e caixa enorme, mas governanca sob influencia do controlador (dividendos, capex politico), divida liquida US$ 57,8 bi (1,0x EBITDA), FCL R$ 34 bi, proventos R$ 15,3 bi (R$ 1,1873/acao, pagos 22/02 e 22/03/27); forma do provento do 3T26 so em 10/12."
                                                },
                                    "scoreVal":  10,
-                                   "scoreBazin":  7.05,
+                                   "scoreBazin":  6.84,
                                    "scoreMagica":  9,
-                                   "notaFinal":  7.17,
+                                   "notaFinal":  7.14,
                                    "precoMaxCompra":  41.23,
                                    "teto":  41.23,
-                                   "dy":  8.8,
-                                   "margem":  24.7,
+                                   "dy":  8.7,
+                                   "margem":  24,
                                    "pl":  5.2,
-                                   "pvp":  1.06,
+                                   "pvp":  1.07,
                                    "bazin":  45.63,
                                    "graham":  83.86,
-                                   "margemGraham":  50.6,
+                                   "margemGraham":  50.2,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -2515,7 +2515,7 @@
                        "badge":  "AGUARDAR",
                        "pesos":  {
                                      "grupo":  "acoes",
-                                     "notaPeso":  7.17,
+                                     "notaPeso":  7.14,
                                      "classeAtual":  2.2,
                                      "classeAlvo":  8.2,
                                      "carteiraAtual":  0.9,
@@ -2533,7 +2533,7 @@
                        "moeda":  "BRL",
                        "qtd":  1,
                        "pm":  41.2,
-                       "preco":  35.85,
+                       "preco":  35.6,
                        "nota":  8.8,
                        "notaMax":  10,
                        "teto":  36.86,
@@ -2541,8 +2541,8 @@
                        "graham":  27.21,
                        "bazin":  77.5,
                        "d12":  4.65,
-                       "dy":  13,
-                       "pvp":  5.17,
+                       "dy":  13.1,
+                       "pvp":  5.13,
                        "fisher":  "Forte",
                        "roic":  null,
                        "evebit":  null,
@@ -2595,19 +2595,19 @@
                                                    "recomendacaoQualitativa":  "COMPRAR",
                                                    "porque":  "ROE excepcional, asset-light, payout ~90-96% por modelo de negocio (nao e dividend trap); dependencia do contrato com o BB e controle estatal."
                                                },
-                                   "scoreVal":  3.56,
+                                   "scoreVal":  3.71,
                                    "scoreBazin":  10,
                                    "scoreMagica":  7,
-                                   "notaFinal":  7.3,
+                                   "notaFinal":  7.33,
                                    "precoMaxCompra":  36.86,
                                    "teto":  36.86,
-                                   "dy":  13,
-                                   "margem":  17.3,
-                                   "pl":  7.6,
-                                   "pvp":  5.17,
+                                   "dy":  13.1,
+                                   "margem":  17.9,
+                                   "pl":  7.5,
+                                   "pvp":  5.13,
                                    "bazin":  77.5,
                                    "graham":  27.21,
-                                   "margemGraham":  -31.8,
+                                   "margemGraham":  -30.9,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -2706,7 +2706,7 @@
                        "badge":  "AGUARDAR",
                        "pesos":  {
                                      "grupo":  "acoes",
-                                     "notaPeso":  7.3,
+                                     "notaPeso":  7.33,
                                      "classeAtual":  1.9,
                                      "classeAlvo":  8.4,
                                      "carteiraAtual":  0.8,
@@ -2724,7 +2724,7 @@
                        "moeda":  "BRL",
                        "qtd":  5,
                        "pm":  6.7,
-                       "preco":  6.75,
+                       "preco":  6.84,
                        "nota":  6.5,
                        "notaMax":  10,
                        "teto":  0.65,
@@ -2733,7 +2733,7 @@
                        "bazin":  1.83,
                        "d12":  0.11,
                        "dy":  1.6,
-                       "pvp":  0.83,
+                       "pvp":  0.84,
                        "fisher":  "Médio",
                        "roic":  11,
                        "evebit":  5.5,
@@ -2793,12 +2793,12 @@
                                    "precoMaxCompra":  0.65,
                                    "teto":  0.65,
                                    "dy":  1.6,
-                                   "margem":  -731.3,
-                                   "pl":  19.9,
-                                   "pvp":  0.83,
+                                   "margem":  -742.4,
+                                   "pl":  20.1,
+                                   "pvp":  0.84,
                                    "bazin":  1.83,
                                    "graham":  7.91,
-                                   "margemGraham":  14.7,
+                                   "margemGraham":  13.5,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -2916,7 +2916,7 @@
                        "moeda":  "BRL",
                        "qtd":  2,
                        "pm":  10.77,
-                       "preco":  11.14,
+                       "preco":  11.1,
                        "nota":  7.1,
                        "notaMax":  10,
                        "teto":  5.45,
@@ -2925,7 +2925,7 @@
                        "bazin":  5.5,
                        "d12":  0.33,
                        "dy":  3,
-                       "pvp":  1.14,
+                       "pvp":  1.13,
                        "fisher":  "Médio",
                        "roic":  10,
                        "evebit":  9,
@@ -2978,19 +2978,19 @@
                                                    "recomendacaoQualitativa":  "AGUARDAR",
                                                    "porque":  "Transmissora com RAP indexada a inflacao; divida liquida ~R$ 9,7 bi, DY ~3%, liquidez baixa da PN; lucro IFRS -72,7% e efeito de base (TNE)."
                                                },
-                                   "scoreVal":  1.28,
+                                   "scoreVal":  1.36,
                                    "scoreBazin":  0,
                                    "scoreMagica":  3,
-                                   "notaFinal":  4.13,
+                                   "notaFinal":  4.15,
                                    "precoMaxCompra":  5.45,
                                    "teto":  5.45,
                                    "dy":  3,
-                                   "margem":  -63.7,
+                                   "margem":  -63.1,
                                    "pl":  10.7,
-                                   "pvp":  1.14,
+                                   "pvp":  1.13,
                                    "bazin":  5.5,
                                    "graham":  15.15,
-                                   "margemGraham":  26.5,
+                                   "margemGraham":  26.7,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -3089,9 +3089,9 @@
                        "badge":  "AGUARDAR",
                        "pesos":  {
                                      "grupo":  "acoes",
-                                     "notaPeso":  4.13,
+                                     "notaPeso":  4.15,
                                      "classeAtual":  1.2,
-                                     "classeAlvo":  4.7,
+                                     "classeAlvo":  4.8,
                                      "carteiraAtual":  0.5,
                                      "carteiraAlvo":  1.7,
                                      "tetoExposicao":  3
@@ -6084,7 +6084,7 @@
                                      "notaPeso":  8.2,
                                      "classeAtual":  68.5,
                                      "classeAlvo":  16,
-                                     "carteiraAtual":  6.9,
+                                     "carteiraAtual":  7,
                                      "carteiraAlvo":  4,
                                      "tetoExposicao":  10
                                  }
@@ -6352,39 +6352,67 @@
                ],
     "alertas":  [
                     {
-                        "id":  "BBAS3-2026-12-03-1",
-                        "data":  "2026-12-03",
+                        "id":  "BBAS3-2026-12-04-1",
+                        "data":  "2026-12-04",
                         "nivel":  "warn",
-                        "titulo":  "BBAS3 cai 4,23% sem fato datado",
-                        "texto":  "Fechamento R$ 15,63 (Yahoo Finance, 03/12/2026). Sem comunicado que explique; contexto: pressão no crédito agro e revisões de alvo de analistas sem data confirmada. Acompanhar o próximo balanço; sem Quarentena (Advogado do Diabo)."
+                        "titulo":  "BBAS3: R$ 15,33 (-1,9% no dia, ~-10% na semana); CVM e provisões do agro",
+                        "texto":  "Fechamento R$ 15,33 (Yahoo Finance, 04/12/2026; fonte única, sem 2ª fonte). Contexto: banco respondeu à CVM (24 e 26/11) sobre provisões do crédito rural (Status Invest); sem fato novo datado hoje. Risco de dividend trap parcial com lucro em queda: peso reduzido por consenso, sem Quarentena (Advogado do Diabo)."
                     },
                     {
-                        "id":  "CMIG4-2026-12-03-1",
-                        "data":  "2026-12-03",
+                        "id":  "CMIG4-2026-12-04-1",
+                        "data":  "2026-12-04",
                         "nivel":  "warn",
-                        "titulo":  "CMIG4: nova troca de presidente",
-                        "texto":  "Conselho elegeu Otto Levy Reis presidente, posse em 06/01/2027; segunda troca no ano (Times Brasil, Cenário Energia, 30/11-01/12/2026). Governança em atenção; tese operacional intacta."
+                        "titulo":  "CMIG4: governança de estatal sob observação",
+                        "texto":  "Novo presidente eleito (Otto Levy Reis, posse 06/01/2027), segunda troca no ano (aviso de 03/12). Fechamento R$ 11,18 (Yahoo, 04/12). Dividendo de dezembro sem valor nem data confirmados: não considerado. Sem Quarentena."
                     },
                     {
-                        "id":  "LVBI11-2026-12-03-1",
-                        "data":  "2026-12-03",
+                        "id":  "PETR4-2026-12-04-1",
+                        "data":  "2026-12-04",
                         "nivel":  "warn",
-                        "titulo":  "Fusão LVBI11 -\u003e HGLG11 ainda sem cronograma",
-                        "texto":  "CVM dispensou o direito de reembolso em 03/11/2026 (fato relevante de 09/11, Suno/Status Invest). Relação de troca e data de conclusão não divulgadas. Alerta permanente."
+                        "titulo":  "PETR4: extraordinário de R$ 1,88 sem data-com confirmada",
+                        "texto":  "Agenda de dezembro (InvestNews, 01/12) cita R$ 1,88/ação incluindo extraordinário, sem data-com nem pagamento. NÃO considerado em DPA/DY até confirmação no RI. Fechamento R$ 41,78 (Yahoo, 04/12)."
                     },
                     {
-                        "id":  "PETR4-2026-12-03-1",
-                        "data":  "2026-12-03",
+                        "id":  "LVBI11-2026-12-04-1",
+                        "data":  "2026-12-04",
                         "nivel":  "warn",
-                        "titulo":  "PETR4: extraordinário NÃO confirmado",
-                        "texto":  "Notícia (InvestNews) cita pagamento extraordinário acima de R$ 15 bi (R$ 1,88/ação) sem número de fato relevante. Não usar no Bazin recorrente até confirmar no RI."
+                        "titulo":  "Fusão LVBI11 -\u003e HGLG11: conclusão e relação de troca não confirmadas",
+                        "texto":  "CVM dispensou reembolso (03/11) e houve fato relevante em 09/11 (Status Invest/Suno); conclusão estimada para dez/2026 sem confirmação, fontes divergem; tratamento de frações indefinido. HGLG11 distribuiu R$ 1,17 sobre resultado de R$ 1,09 em out/2026 (parte de reserva). Confirmar no FundosNet."
                     },
                     {
-                        "id":  "RF-2026-12-03-1",
-                        "data":  "2026-12-03",
+                        "id":  "FIIPAPEL-2026-12-04-1",
+                        "data":  "2026-12-04",
                         "nivel":  "warn",
-                        "titulo":  "Taxas do Tesouro de hoje não confirmadas",
-                        "texto":  "Tesouro Transparente/Direto indisponíveis na varredura. Sem recomendação de travar taxa até o radar oficial das 10h15 (vigente na base: IPCA+ 2045 a 7,15% em 02/12)."
+                        "titulo":  "FIIs de Papel: P/VP de 04/12 não conferido, sem aporte",
+                        "texto":  "Sem P/VP confirmado de HGCR11, AFHI11, KNSC11, KNCR11, CDII11, JURO11 e IFRI11, a trava P/VP \u003e 1,00 não foi verificada: aporte em Papel R$ 0,00 até haver dado. Preços de FIIs mantidos do último dia (sem fonte confiável de 04/12)."
+                    },
+                    {
+                        "id":  "BANCOS-2026-12-04-1",
+                        "data":  "2026-12-04",
+                        "nivel":  "info",
+                        "titulo":  "Bancos e seguradoras em queda na semana",
+                        "texto":  "BBDC3 R$ 13,09 (~-10%), ITSA4 R$ 13,39 (~-7%), BBSE3 R$ 35,60 (~-7%), PSSA3 R$ 42,36 (~-7%) na semana (Yahoo, 04/12), sem fato datado. Queda não é, por si, sinal de compra: pesos seguem o consenso."
+                    },
+                    {
+                        "id":  "BTC-2026-12-04-1",
+                        "data":  "2026-12-04",
+                        "nivel":  "info",
+                        "titulo":  "Bitcoin cai ~8% em 24h",
+                        "texto":  "US$ 48.515 / R$ 277.831 (AwesomeAPI, 04/12 18:19), -8,2% em 24h; causa não confirmada. Classe em 1,6% vs meta 3%: se aportar, em parcelas pequenas."
+                    },
+                    {
+                        "id":  "RF-2026-12-04-1",
+                        "data":  "2026-12-04",
+                        "nivel":  "info",
+                        "titulo":  "Renda Fixa: IPCA+ acima de 6,5% em 30/11; confirmar taxa do dia",
+                        "texto":  "Últimas taxas confirmadas (InvestNews, 30/11): IPCA+ 2032 7,44%, 2040 7,20%, 2045 (juros semestrais) 7,22%. Política manda travar IPCA+ acima de 6,5%; confirmar a taxa de 04/12 no Tesouro Direto antes de executar."
+                    },
+                    {
+                        "id":  "FONTE-2026-12-04-1",
+                        "data":  "2026-12-04",
+                        "nivel":  "info",
+                        "titulo":  "Preços das 15 ações vêm de fonte única (Yahoo Finance)",
+                        "texto":  "Fechamentos de 04/12/2026 do Yahoo Finance, sem verificação em 2ª fonte; USD/BRL 5,7035 (AwesomeAPI, 18:20), não é PTAX. ETFs sem cotação nova confirmada."
                     },
                     {
                         "id":  "ITSA4-2026-12-03-1",
@@ -6447,7 +6475,7 @@
 
                 ],
     "comite":  {
-                   "data":  "2026-12-03",
+                   "data":  "2026-12-04",
                    "regra":  "Consenso humanizado: bloqueio total so quando o bicho pegou; demais ativos com peso e teto de exposicao calibrados proporcionalmente ao risco",
                    "ata":  "O Comite concorda que nenhum ativo vive o \u0027o bicho pegou\u0027: KLBN4, SAPR4, PETR4, BBAS3, HSLG11 e RBVA11 saem de Quarentena e ficam com peso reduzido (1% a 3%), porque a divida alta de Klabin e Puma II, o ciclo do agro no BB e a cobertura fraca de RBVA11 ainda nao configuram insolvencia, fraude ou prejuizo cronico (RBVA11 e o primeiro candidato se o informe oficial confirmar cobertura \u003c 60% e vacancia \u003e 12%). A unica trava automatica mantida e a do Papel com P/VP \u003e 1,00: KNCR11 fica em 0% (P/VP 1,03 no json do 04). O 06 reduziu o teto onde os cards 02 a 05 divergiram ou onde havia concentracao: LVBI11 e HGLG11 somam 10% pela fusao, BTLG11 e XPML11 cedem espaco por causa dos setores Logistica e Shoppings, e AFHI11 cai para 2% porque a cobertura de 81% contradiz o piso de 95% do proprio card 04. Em acoes, o nucleo de qualidade (ITSA4 8%, WEGE3 7%, EGIE3 6%, PSSA3 6%, ABEV3 6%) segue com mais peso do que ciclicas e politicas. O ponto mais sensivel e o dado: os pareceres 02, 03 e 04 se apoiam em premissas.json e imprensa, sem RI/CVM/FundosNet, e o card 05 calculou o aporte sobre R$ 1.000,00, valor que o CEO precisa conferir. O consenso e uma calibragem prudente, nao uma ordem de compra: quem decide o preco e o motor.",
                    "quarentenas":  {
@@ -6460,16 +6488,17 @@
                },
     "boletim":  {
                     "tipo":  "diario",
-                    "data":  "2026-12-03",
-                    "texto":  "Cobertura diária (cards 02-05 + Advogado do Diabo): nenhum fato grave verificado em fonte datada de 03/12. Preços das 15 ações atualizados pelo fechamento (Yahoo, fonte única) e USD/BRL 5,6606; FIIs e ETFs sem preço novo confiável, mantidos. Dia ruim para bancos/seguradoras: BBAS3 -4,23%, BBDC3 -2,13%, BBSE3 -2,18%, PSSA3 -2,69%. CMIG4 elegeu novo presidente (2ª troca no ano). Fusão LVBI11/HGLG11 sem cronograma. Taxas do Tesouro e P/VP dos FIIs de papel não confirmados. Nenhuma Quarentena.",
+                    "data":  "2026-12-04",
+                    "texto":  "Cobertura diária (cards 02-05 + Advogado do Diabo): nenhum fato novo grave verificado em fonte datada de 04/12; busca sem acesso direto a CVM/B3/FundosNet. Fechamentos das 15 ações atualizados (Yahoo, fonte única) e USD/BRL 5,7035. Semana ruim para bancos e seguradoras (BBDC3 ~-10%, BBAS3 ~-10%, ITSA4/BBSE3/PSSA3 ~-7%) sem fato datado. Bitcoin -8% em 24h, causa não confirmada. FIIs e ETFs sem preço novo confiável, mantidos; P/VP dos FIIs de papel não confirmado (sem aporte em Papel). Taxas do Tesouro de 04/12 não confirmadas (30/11: IPCA+ 7,2% a 7,4%). Nenhuma Quarentena.",
                     "itens":  [
-                                  "BBAS3: -4,23% a R$ 15,63 sem fato datado; acompanhar crédito agro",
-                                  "CMIG4: Otto Levy Reis eleito presidente (posse 06/01/2027)",
-                                  "LVBI11/HGLG11: CVM dispensou reembolso; sem relação de troca",
-                                  "ITSA4: JCP R$ 0,0242, pagamento 04/01/2027",
-                                  "HGLG11: rendimento nov R$ 1,17, pago 14/12",
-                                  "PETR4: extraordinário de R$ 1,88/ação não confirmado"
+                                  "BBAS3: R$ 15,33 (Yahoo); CVM/provisões agro (fato de novembro), peso reduzido, sem Quarentena",
+                                  "BBDC3/ITSA4/BBSE3/PSSA3: queda de ~7-10% na semana sem fato datado",
+                                  "PETR4: extraordinário de R$ 1,88 sem data-com confirmada; não considerado",
+                                  "CMIG4: novo presidente (posse 06/01/2027); dividendo de dezembro sem valor confirmado",
+                                  "LVBI11/HGLG11: fusão sem data e relação de troca confirmadas; HGLG11 distribuiu acima do resultado em out",
+                                  "BTC: -8,2% em 24h (US$ 48.515), causa não confirmada",
+                                  "Tesouro: IPCA+ 7,2%-7,4% em 30/11, acima do piso de 6,5%; confirmar taxa do dia"
                               ],
-                    "advogado":  "Card 06 (Advogado do Diabo): nenhum ativo justifica Quarentena (sem quebra, fraude ou prejuízo crônico). Preços Yahoo aceitos como fonte única; FIIs/RF sem alteração por falta de dado do dia. Alertas warn: BBAS3 (queda sem fato datado), CMIG4 (governança), LVBI11 (fusão), PETR4 (extraordinário não confirmado), Renda Fixa (taxas não confirmadas). Decisão do CEO: acatado integralmente; consenso/tetos não alterados (cabe ao Comitê Mensal)."
+                    "advogado":  "Sem Quarentena para nenhum ativo: nenhum caso de insolvência, fraude ou prejuízo crônico. BBAS3 (CVM/provisões agro, lucro e projeção em queda) merece peso reduzido por consenso, não bloqueio; o preço de 15,33 em 04/12 vem só do Yahoo e não foi verificado em 2ª fonte. A queda de bancos e seguradoras na semana não tem fato datado e não justifica mais aporte. Papel de FII sem P/VP confirmado fica sem aporte (trava P/VP \u003e 1,00 não conferida); extraordinário de PETR4 e dividendo de CMIG4 não são gravados sem data-com e valor. Renda Fixa: taxa de 30/11 acima de 6,5%, confirmar a do dia antes de travar IPCA+ longo. Decisão do CEO: acatado integralmente; alertas rebaixados (bancos, BTC, RF -\u003e info) e acrescentados (Papel/P-VP, fonte única); consenso/tetos não alterados (cabe ao Comitê Mensal)."
                 }
 }
