@@ -52,10 +52,12 @@ async function main() {
       if (primeira && !recente) continue; // historico: marca sem avisar
       const preco = (cot[a.ticker] && cot[a.ticker].p) || a.preco, fii = a.classe === 'fiis';
       const y = preco > 0 ? e.v / preco * 100 : null, yc = a.pm > 0 ? e.v / a.pm * 100 : null;
-      const L = [`R$ ${nf(e.v, 4)} por ${fii ? 'cota' : 'acao'} (data com/ex: ${e.data.split('-').reverse().join('/')}; valor bruto)`];
+      const L = [`R$ ${nf(e.v, 4)} por ${fii ? 'cota' : 'acao'} (data com/ex: ${e.data.split('-').reverse().join('/')}; valor bruto por papel)`];
       if (y != null) L.push(`Dividend yield: ${nf(y, 2)}% sobre a cotacao atual de R$ ${nf(preco)}` + (fii ? ` (aprox. ${nf(y * 12, 1)}% a.a. se mantido)` : ''));
       if (yc != null) L.push(`Yield on Cost: ${nf(yc, 2)}% sobre o seu preco medio de R$ ${nf(a.pm)}` + (fii ? ` (aprox. ${nf(yc * 12, 1)}% a.a.)` : ''));
-      L.push(`Voce tem ${nf(a.qtd, 0)} ${fii ? 'cota(s)' : 'acao(oes)'}: R$ ${nf(a.qtd * e.v)} brutos.`);
+      const bruto = a.qtd * e.v, qt = `${nf(a.qtd, 0)} ${fii ? 'cota(s)' : 'acao(oes)'}`;
+      if (fii) L.push(`Voce tem ${qt}: recebe R$ ${nf(bruto)} (rendimento de FII e isento de IR para pessoa fisica).`);
+      else L.push(`Voce tem ${qt}: bruto R$ ${nf(bruto)}.`, `Se for JCP (IR 15% retido): voce recebe LIQUIDO R$ ${nf(bruto * 0.85)}.`, `Se for dividendo: recebe R$ ${nf(bruto)} (isento).`);
       await avisar(`${a.ticker}: ${fii ? 'rendimento' : 'provento'} de R$ ${nf(e.v, 2)} por ${fii ? 'cota' : 'acao'}`, L.join('\n'));
       novos++;
     }
