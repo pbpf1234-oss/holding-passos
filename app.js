@@ -159,6 +159,21 @@ function plan(A) { // fonte unica: motor_aporte.js (pos-aporte, cascata Nivel 0/
   return MotorAporte.planoAporte({ ativos: S.ativos, classes: S.classes, fx: S.fx, settings: S.settings, aporte: A, estrito: !!S.settings.estrito });
 }
 // ───────────────────────── ALERTAS ─────────────────────────
+// Texto do aviso de provento: yield sobre a cotação do momento e sobre o preço médio (Yield on Cost).
+function detalheProv(i) {
+  const a = i.a, preco = px(a), mo = a.moeda === 'USD' ? 'US$ ' : 'R$ ';
+  const partes = [`${mo}${nf(i.v, 4)} por cota/ação (${i.st})`];
+  const fii = a.classe === 'fiis' || i.tipo === 'RENDIMENTO';
+  if (preco > 0) {
+    const y = i.v / preco * 100;
+    partes.push(`Dividend yield: ${nf(y, 2)}% sobre a cotação atual de ${mo}${nf(preco)}` + (fii ? ` (≈ ${nf(y * 12, 1)}% a.a. se mantido)` : ''));
+  }
+  if (a.pm > 0) {
+    const yc = i.v / a.pm * 100;
+    partes.push(`Yield on Cost: ${nf(yc, 2)}% sobre o seu preço médio de ${mo}${nf(a.pm)}` + (fii ? ` (≈ ${nf(yc * 12, 1)}% a.a.)` : ''));
+  } else partes.push('Yield on Cost indisponível: informe o preço médio (aba 1).');
+  return partes.join('\n');
+}
 function gerarAlertas() {
   const R = resumo(), out = [];
   for (const x of R.classes) {
@@ -185,7 +200,7 @@ function gerarAlertas() {
     if (a.nota == null && (a.qtd > 0 && (a.classe === 'acoes' || a.classe === 'fiis'))) out.push({ id: 'n-' + a.id, n: 'info', t: `${a.ticker}: sem Nota do Cerrado`, d: 'Preencha na aba 3 para entrar no ranking.' });
   }
   const PV = provCalc();
-  for (const i of PV.items) { const dd = daysTo(i.pag); if (dd >= 0 && dd <= 3) out.push({ id: 'p-' + i.ticker + i.pag, n: 'ok', notif: dd === 0, t: `${i.ticker}: ${i.tipo.toLowerCase()} ${dd === 0 ? 'cai hoje' : 'em ' + dd + ' dia(s)'} — ${brl(i.total)}`, d: i.st }); }
+  for (const i of PV.items) { const dd = daysTo(i.pag); if (dd >= 0 && dd <= 3) out.push({ id: 'p-' + i.ticker + i.pag, n: 'ok', notif: dd === 0, t: `${i.ticker}: ${i.tipo.toLowerCase()} ${dd === 0 ? 'cai hoje' : 'em ' + dd + ' dia(s)'} — ${brl(i.total)}`, d: detalheProv(i) }); }
   if (PV.conf.length) out.push({ id: 'p-conf', n: 'info', t: `${PV.conf.length} provento(s) a confirmar`, d: 'Aba 2 → confirme o que caiu no BTG.' });
   for (const ev of S.eventos) { const dd = daysTo(ev.data); if (dd >= 0 && dd <= 7) out.push({ id: 'e-' + ev.id, n: dd <= 2 ? 'warn' : 'info', notif: dd <= 2, t: `${ev.ticker}: ${ev.titulo || 'Balanço'} ${dd === 0 ? 'hoje' : 'em ' + dd + ' dia(s)'}`, d: 'Aba 5 → Abrir Webcast.' }); }
   const d = new Date().getDate();
