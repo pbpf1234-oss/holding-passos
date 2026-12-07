@@ -29,7 +29,7 @@ $c = Join-Path $out 'claude'
 New-Item -ItemType Directory -Path $c | Out-Null
 Get-ChildItem "$u\.claude\projects" -Directory | Where-Object Name -like 'C--Users-User-Documents-HOLDING-PESSOAL---PAULO-PASSOS*' | ForEach-Object { Copy-Item $_.FullName (Join-Path $c ('projects\' + $_.Name)) -Recurse -Force }
 foreach ($f in 'settings.json') { if (Test-Path "$u\.claude\$f") { Copy-Item "$u\.claude\$f" $c } }
-if (Test-Path "$u\.claude\skills") { Copy-Item "$u\.claude\skills" (Join-Path $c 'skills') -Recurse -Force }
+if (Test-Path "$u\.claude\skills") { Copy-Item "$u\.claude\skills" (Join-Path $c 'skills') -Recurse -Force; Remove-Item (Join-Path $c 'skills\.trash') -Recurse -Force -ErrorAction SilentlyContinue }
 
 # 4) Codex e Gemini: so configuracao (sem auth.json / tokens)
 $cx = Join-Path $out 'codex'; New-Item -ItemType Directory -Path $cx | Out-Null
