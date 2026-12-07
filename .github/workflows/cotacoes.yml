@@ -27,11 +27,15 @@ jobs:
       - name: Buscar cotacoes (Yahoo chart v8)
         run: node cotacoes.js
 
+      - name: Avisar proventos novos (ntfy)
+        continue-on-error: true
+        run: node proventos.js
+
       - name: Salvar cotacoes.json
         run: |
           git config user.name "cotacoes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cotacoes.json
+          git add cotacoes.json proventos_estado.json
           if git diff --cached --quiet; then echo "cotacoes inalteradas"; exit 0; fi
           git commit -m "Cotacoes: $(date -u +%Y-%m-%dT%H:%MZ)"
           ok=0; for i in 1 2 3; do if git pull --rebase && git push; then ok=1; break; fi; sleep 5; done; [ "$ok" = 1 ] || { echo "push falhou 3x"; exit 1; }

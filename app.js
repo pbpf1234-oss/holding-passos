@@ -162,7 +162,7 @@ function plan(A) { // fonte unica: motor_aporte.js (pos-aporte, cascata Nivel 0/
 // Texto do aviso de provento: yield sobre a cotação do momento e sobre o preço médio (Yield on Cost).
 function detalheProv(i) {
   const a = i.a, preco = px(a), mo = a.moeda === 'USD' ? 'US$ ' : 'R$ ';
-  const partes = [`${mo}${nf(i.v, 4)} por cota/ação (${i.st})`];
+  const partes = [`${mo}${nf(i.v, 4)} por cota/ação (${i.st}${ehJCP(i.tipo) ? '; JCP: líquido de 15% de IR no total' : ''})`];
   const fii = a.classe === 'fiis' || i.tipo === 'RENDIMENTO';
   if (preco > 0) {
     const y = i.v / preco * 100;
@@ -200,6 +200,8 @@ function gerarAlertas() {
     if (a.nota == null && (a.qtd > 0 && (a.classe === 'acoes' || a.classe === 'fiis'))) out.push({ id: 'n-' + a.id, n: 'info', t: `${a.ticker}: sem Nota do Cerrado`, d: 'Preencha na aba 3 para entrar no ranking.' });
   }
   const PV = provCalc();
+  // Anúncio de provento (dividendo, JCP ou rendimento): avisa UMA vez, assim que aparece, sem esperar o pagamento
+  for (const i of PV.items) { if (i.st !== 'Anunciado') continue; const id = 'an-' + i.ticker + '-' + i.pag + '-' + i.v; if (S.notified[id]) continue; const dd = daysTo(i.pag); out.push({ id, n: 'ok', notif: true, t: `${i.ticker}: ${i.tipo.toLowerCase()} anunciado — ${brl(i.total)}, paga ${dd <= 0 ? 'hoje' : 'em ' + dd + ' dia(s)'}`, d: detalheProv(i) }); }
   for (const i of PV.items) { const dd = daysTo(i.pag); if (dd >= 0 && dd <= 3) out.push({ id: 'p-' + i.ticker + i.pag, n: 'ok', notif: dd === 0, t: `${i.ticker}: ${i.tipo.toLowerCase()} ${dd === 0 ? 'cai hoje' : 'em ' + dd + ' dia(s)'} — ${brl(i.total)}`, d: detalheProv(i) }); }
   if (PV.conf.length) out.push({ id: 'p-conf', n: 'info', t: `${PV.conf.length} provento(s) a confirmar`, d: 'Aba 2 → confirme o que caiu no BTG.' });
   for (const ev of S.eventos) { const dd = daysTo(ev.data); if (dd >= 0 && dd <= 7) out.push({ id: 'e-' + ev.id, n: dd <= 2 ? 'warn' : 'info', notif: dd <= 2, t: `${ev.ticker}: ${ev.titulo || 'Balanço'} ${dd === 0 ? 'hoje' : 'em ' + dd + ' dia(s)'}`, d: 'Aba 5 → Abrir Webcast.' }); }
@@ -806,8 +808,9 @@ async function alertasAoAbrir() {
   const d = today(); let n = 0;
   for (const a of gerarAlertas()) {
     if (a.n !== 'danger' && !a.notif) continue;
-    if (S.notified[a.id] === d || n >= 3) continue;
-    if (await notify(a.t, a.d, a.id)) { S.notified[a.id] = d; n++; }
+    const anuncio = a.id.startsWith('an-');
+    if (anuncio ? S.notified[a.id] : (S.notified[a.id] === d || n >= 3)) continue;
+    if (await notify(a.t, a.d, a.id)) { S.notified[a.id] = anuncio ? true : d; if (!anuncio) n++; }
   }
   save();
 }
