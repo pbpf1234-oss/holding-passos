@@ -1,9 +1,9 @@
 {
-    "versao":  "2026-12-15T18:35:22",
+    "versao":  "2026-12-16T18:33:42",
     "dataBase":  "2026-12-15",
     "aviso":  "Comite Mensal de 01/12/2026: LPA/ROE/DPA recalibrados com os resultados do 3T26 (fontes: noticias); VPA e varios DPA de 12m NAO confirmados nos RIs (mantidos do comite anterior). FIIs: informes de ago-out/2026 via noticias. Confirmar nos RIs/FundosNet antes de qualquer compra.",
-    "fx":  5.7813,
-    "fonteFx":  "AwesomeAPI USD-BRL bid 15/12/2026 18:25",
+    "fx":  5.7625,
+    "fonteFx":  "AwesomeAPI USD-BRL bid 16/12/2026 18:27",
     "classes":  [
                     {
                         "id":  "acoes",
@@ -91,7 +91,7 @@
                      }
                  ],
     "resumo":  {
-                   "total":  4468.75,
+                   "total":  4467.2,
                    "totalUSD":  81.62,
                    "classes":  [
                                    {
@@ -113,8 +113,8 @@
                                    {
                                        "id":  "etfs",
                                        "nome":  "Internacional",
-                                       "valor":  476.03,
-                                       "pct":  10.7,
+                                       "valor":  474.48,
+                                       "pct":  10.6,
                                        "meta":  25,
                                        "st":  "abaixo"
                                    },
@@ -167,7 +167,7 @@
                                    {
                                        "setor":  "Bens de Capital",
                                        "valor":  279.24,
-                                       "pct":  6.2
+                                       "pct":  6.3
                                    },
                                    {
                                        "setor":  "Lajes Corporativas",
@@ -989,7 +989,7 @@
                                      "notaPeso":  4.59,
                                      "classeAtual":  15.5,
                                      "classeAlvo":  5.2,
-                                     "carteiraAtual":  6.2,
+                                     "carteiraAtual":  6.3,
                                      "carteiraAlvo":  1.8,
                                      "tetoExposicao":  7
                                  }
@@ -6127,7 +6127,7 @@
                                      "notaPeso":  8.4,
                                      "classeAtual":  31.5,
                                      "classeAlvo":  16.4,
-                                     "carteiraAtual":  3.4,
+                                     "carteiraAtual":  3.3,
                                      "carteiraAlvo":  4.1,
                                      "tetoExposicao":  10
                                  }
@@ -6350,6 +6350,48 @@
                ],
     "alertas":  [
                     {
+                        "id":  "HGRE11-2026-12-16-1",
+                        "data":  "2026-12-16",
+                        "nivel":  "warn",
+                        "titulo":  "HGRE11: queda de 8,4% segue sem causa confirmada (verificação)",
+                        "texto":  "Cota a R$ 100,35 (base de 15/12), -8,4% em cinco pregões, sem fato relevante encontrado. Hipótese NÃO confirmada: encerramento da 10ª emissão (captação de cerca de R$ 431 milhões, 61,6% da meta de R$ 700 milhões, segundo uma única fonte indexada) pressionando a cota. Rendimento de R$ 0,85 pago em 14/12 (fiis.com.br), sem separar recorrente de não recorrente. O que fazer: nada hoje e aguardar o esclarecimento; verificar no FundosNet o encerramento da oferta, a vacância e o P/VP real. Por quê: sem inadimplência, fraude ou insolvência, a regra do consenso é calibrar, não bloquear. Risco: a queda pode ser sinal de problema ainda não divulgado. Fontes: fiis.com.br, Status Invest (trecho de busca)."
+                    },
+                    {
+                        "id":  "LVBI11-2026-12-16-1",
+                        "data":  "2026-12-16",
+                        "nivel":  "warn",
+                        "titulo":  "LVBI11 -> HGLG11: conversão na abertura de 17/12; frações vão a leilão",
+                        "texto":  "Relação de troca de 1 cota LVBI11 = 0,73155207316 cota de HGLG11, com conversão na abertura do pregão de 17/12 (incorporação no fechamento de 14/12) e 11.791.569 cotas novas de HGLG11. As frações serão reunidas em leilão na B3, com data e pagamento ainda não divulgados. O que fazer: nada; a posição convertida só deve ser gravada depois que a custódia confirmar. Risco: concentração em logística após a fusão (HGLG11 + BTLG11 + HSLG11 somam hoje 9,2%; teto setorial de 15% e de 10% por ativo a conferir pelo motor). Fonte: fiis.com.br (11 e 14/12), fonte secundária; fato relevante original não lido."
+                    },
+                    {
+                        "id":  "KNCR11-2026-12-16-1",
+                        "data":  "2026-12-16",
+                        "nivel":  "warn",
+                        "titulo":  "KNCR11: trava de P/VP mantida até haver VPA oficial",
+                        "texto":  "As fontes divergem no P/VP (1,00 a 1,06, datas incertas) e o cálculo 100,19 / 102,48 = 0,98 usa VPA sem confirmação. Por ser FII de Papel, a única trava automática (P/VP > 1,00 não recebe aporte) permanece até haver P/VP confirmado com fonte e data. Saldo hoje R$ 0,00: o custo de esperar é baixo. Fontes: Investidor10, Funds Explorer, Status Invest, Renova Invest."
+                    },
+                    {
+                        "id":  "BBAS3-2026-12-16-1",
+                        "data":  "2026-12-16",
+                        "nivel":  "info",
+                        "titulo":  "BBAS3 e BBSE3: governança a monitorar, sem bloqueio",
+                        "texto":  "BBAS3: presidência segue sem ato oficial (o BB respondeu à CVM em 10/12 que não recebeu manifestação da Presidência da República; Rossano Maranhão é cotado, segundo Forbes e Investidor10). BBSE3: AGE de 16/12 para eleger conselheira indicada pelos minoritários, resultado da votação não confirmado. CSLL dos bancos de 20% para 25%: aprovação final e sanção não confirmadas, por isso não entra como fato. Nenhum caso de Quarentena."
+                    },
+                    {
+                        "id":  "PROVENTOS-2026-12-16-1",
+                        "data":  "2026-12-16",
+                        "nivel":  "info",
+                        "titulo":  "Proventos: PSSA3 hoje, ABEV3 e EGIE3 amanhã",
+                        "texto":  "PSSA3: JCP de R$ 0,5308 por ação, data-com em 16/12 (hoje); desconto técnico de cerca de 1,3% a partir de amanhã. ABEV3: R$ 0,4151 por ação (JCP 0,2270 + dividendos 0,1881), data-com 17/12, pagamento 30/12. EGIE3: JCP de R$ 0,0723 por ação, data-com 17/12, pagamento 12/01/2027. O JCP tem IR retido de 17,5%. Fontes: Investidor10 (14/12) e BPMoney."
+                    },
+                    {
+                        "id":  "MACRO-2026-12-16-1",
+                        "data":  "2026-12-16",
+                        "nivel":  "info",
+                        "titulo":  "Macro: Ibovespa +0,70%; Selic 13,75%; exterior em alta",
+                        "texto":  "Ibovespa fechou em 163.610 pontos (+0,70%, BPMoney e Yahoo Finance). Dólar a R$ 5,7625 (AwesomeAPI, 18h27). No exterior (Yahoo): VOO +1,08% a US$ 639,83 e SPHQ +1,95% a US$ 80,54; Bitcoin a US$ 43,99 mil (-2,7% em 24h, CoinGecko). Tesouro: base de 15/12 (IPCA+ 2032 a 7,53%); taxas de 16/12 não confirmadas. Não confirmados e por isso fora do boletim: nível exato da taxa do Fed, S&P 500 e a queda do IXC. Pela política, o aporte do dia 25 segue priorizando Internacional e Bitcoin; Ações seguem acima da banda."
+                    },
+                    {
                         "id":  "MACRO-2026-12-15-1",
                         "data":  "2026-12-15",
                         "nivel":  "warn",
@@ -6516,48 +6558,6 @@
                         "nivel":  "info",
                         "titulo":  "Macro: IPCA de 0,36% e Tesouro IPCA+ acima de 7%",
                         "texto":  "IPCA de novembro em 0,36% (4,82% em 12 meses) e IBC-Br de outubro em +0,1%. Tesouro Direto às 18h: IPCA+ 2032 a 7,55%, IPCA+ 2040 a 7,17%, IPCA+ 2050 a 7,19% e Prefixado 2032 a 14,31%. Pela política, taxa real longa acima de 7% manda 100% do aporte de renda fixa para IPCA+ longo. Lá fora, S\u0026P 500 +0,28%, Brent em queda de cerca de 6% e IXC -4,67%; Bitcoin perto de US$ 46,7 mil. Fontes: Tesouro Direto, InfoMoney e Yahoo Finance (11/12)."
-                    },
-                    {
-                        "id":  "BBAS3-2026-12-10-1",
-                        "data":  "2026-12-10",
-                        "nivel":  "warn",
-                        "titulo":  "BBAS3: 2027 de transição e sem dividendos intermediários",
-                        "texto":  "No Investor Day (09/12) o banco tratou 2027 como ano de transição, com meta de capital principal de 10,5% e sem dividendos intermediários em 2027. JPMorgan cortou o preço-alvo de R$ 23 para R$ 15. A troca de presidente foi noticiada, sem comunicado oficial localizado. Sem recomendação de venda. Fontes: InfoMoney (10/12), Metrópoles (08/12)."
-                    },
-                    {
-                        "id":  "HSLG11-2026-12-10-1",
-                        "data":  "2026-12-10",
-                        "nivel":  "warn",
-                        "titulo":  "HSLG11: Casas Bahia deixa galpão até 31/01/2027",
-                        "texto":  "Rescisão em São José dos Pinhais (divulgada em 07/12). A DSV assumiu 27% da área por 5 anos; parte do restante ainda precisa de locação, o que pode elevar a vacância a partir de fevereiro. A projeção de rendimento informada é de R$ 0,65 a R$ 0,70. Fontes: InfoMoney e Clube FII News."
-                    },
-                    {
-                        "id":  "VALE3-2026-12-10-1",
-                        "data":  "2026-12-10",
-                        "nivel":  "warn",
-                        "titulo":  "VALE3: cobrança de R$ 18 bi em royalties",
-                        "texto":  "Cobrança da ANM mantida em 1ª instância administrativa, com recurso possível; a Vale contesta. Notícia de 07/12. Fonte: ADVFN."
-                    },
-                    {
-                        "id":  "JURO11-2026-12-10-1",
-                        "data":  "2026-12-10",
-                        "nivel":  "warn",
-                        "titulo":  "JURO11: sem distribuição referente a novembro",
-                        "texto":  "O fundo não distribui o rendimento de novembro (comunicado de 30/11, não conferido no FundosNet). A causa provável é marcação a mercado, não confirmada; não há indício de default. O app ainda mostra o último valor pago (R$ 0,75), então o rendimento exibido está otimista. Está no radar, sem posição. Fontes: site da Sparta e Rico aos Poucos."
-                    },
-                    {
-                        "id":  "BANCOS-2026-12-10-1",
-                        "data":  "2026-12-10",
-                        "nivel":  "warn",
-                        "titulo":  "Câmara aprova CSLL maior para bancos e IR em LCI/LCA",
-                        "texto":  "CSLL dos bancos de 20% para 25% e IR de 5% em LCI, LCA, CRI e CRA, com isenção mantida para o emitido até o fim de 2026 segundo a imprensa. Falta o Senado. Afeta BBAS3, BBDC3 e ITSA4; o uso de créditos tributários pode compensar parte em BB e Bradesco. Fontes: Agência Brasil, InfoMoney, Safra."
-                    },
-                    {
-                        "id":  "KNCR11-2026-12-10-1",
-                        "data":  "2026-12-10",
-                        "nivel":  "warn",
-                        "titulo":  "KNCR11: trava mantida (P/VP no limite)",
-                        "texto":  "Fechamento de R$ 101,93 contra VP da base de R$ 101,85: acima de 1,00, sem aporte. Um VP mais novo (R$ 102,61, site da Kinea) não foi confirmado e fica para o Comitê."
                     }
                 ],
     "eventos":  [
@@ -6702,21 +6702,17 @@
                },
     "boletim":  {
                     "tipo":  "diario",
-                    "data":  "2026-12-15",
-                    "texto":  "Dia de juros duros. A ata do Copom manteve a Selic em 13,75% e disse que a política precisa ser \u0027mais forte e por mais tempo\u0027; o mercado empurrou o primeiro corte para meados de 2027 e a projeção do Copom para o IPCA de 2027 subiu para 5,1%. Lá fora o S\u0026P 500 caiu 1,30% (o Fed subiu os juros para 4,00%-4,25% em 09/12) e o Ibovespa fechou em 162.466 pontos (-0,66%), com 11 das 15 ações em queda. Não houve fato relevante de nenhuma das 15 ações nem dos 19 FIIs: nenhuma Quarentena. O LVBI11 já não negociou hoje; a cota vira fração de HGLG11 em 17/12 e volta como caixa (cerca de R$ 104) após o leilão. O HGRE11 caiu 8,4% em cinco pregões sem fato identificado: fica em verificação, sem corte de peso. O KNRI11 reduziu a vacância física para 1,73%. Nenhum veredito do motor mudou. Ações em 40,2% (acima da banda): sem aporte na classe, mesmo com ITSA4, BBDC3, PSSA3, BBSE3 e PETR4 abaixo do teto. Internacional (10,7%) e Bitcoin (1,6%) seguem abaixo da banda e são a prioridade do aporte do dia 25. Taxas do Tesouro de hoje não confirmadas (base 14/12: IPCA+ 2032 a 7,53%). Patrimônio estimado R$ 4.468,75, com ETFs e Bitcoin no preço-base. Preços: Yahoo Finance (fonte única); dólar AwesomeAPI R$ 5,7813.",
+                    "data":  "2026-12-16",
+                    "texto":  "Dia de alta e de pouca informação nova. O Ibovespa fechou em 163.610 pontos (+0,70%) e o dólar em R$ 5,7625; lá fora VOO subiu 1,08% e SPHQ 1,95%. Nenhum fato grave nas 15 ações nem nos FIIs: nenhuma Quarentena. A coleta de hoje foi fraca: só o fechamento da VALE3 (R$ 54,54) foi confirmado, então todos os preços ficam na base de 15/12 e só o dólar foi atualizado. O HGRE11 segue sem causa confirmada para a queda de 8,4% (hipótese não confirmada: fim da 10ª emissão): verificação, sem corte de peso. O LVBI11 vira cota de HGLG11 amanhã (17/12; 1 x 0,7316) e as frações vão a leilão. O KNCR11 mantém a trava de Papel até haver VPA oficial. Proventos: PSSA3 data-com hoje (JCP R$ 0,5308); ABEV3 (R$ 0,4151) e EGIE3 (R$ 0,0723) amanhã. Ações em 40,2% (acima da banda): sem aporte; Internacional (10,6%) e Bitcoin (1,6%) seguem como prioridade do dia 25. Taxas do Tesouro de hoje não confirmadas (base 15/12: IPCA+ 2032 a 7,53%). Patrimônio estimado R$ 4.467,20 (preços-base de 15/12).",
                     "itens":  [
-                                  "MACRO: ata do Copom dura (Selic 13,75%, \u0027mais forte e por mais tempo\u0027); IPCA 2027 do Copom 5,1%; S\u0026P 500 -1,30%; Ibovespa -0,66%",
-                                  "LVBI11: sem negociação em 15/12; 1 cota x 0,7316 = fração de HGLG11 em 17/12, vai a leilão (data a divulgar) e vira caixa (~R$ 104)",
-                                  "HGRE11: -8,4% em cinco pregões (R$ 100,35) sem fato relevante encontrado; em verificação",
-                                  "KNRI11: informe de novembro: vacância física 1,93% -\u003e 1,73%; financeira 4,52% (6,05% com carências); R$ 0,16 do rendimento veio de reserva",
-                                  "FLRY3: -2,77% após o Itaú BBA rebaixar para neutro; opinião de preço, não de fundamento",
-                                  "PSSA3: data-com do JCP de R$ 0,5308 amanhã (16/12); EGIE3 e ABEV3 com data-com em 17/12",
-                                  "BBAS3: presidência segue sem ato oficial (BB negou indicação à CVM em 10/12)",
-                                  "PETR4: BofA corta o preço-alvo de R$ 72 para R$ 65 e mantém compra; Búzios acima de 1,3 milhão de barris/dia",
-                                  "BBSE3: AGE amanhã (16/12) elege conselheira indicada pelos minoritários",
-                                  "PL 6.155/2026: segue sem sanção (CSLL dos bancos de 20% para 25% a partir de 2027)",
-                                  "Exterior: VOO -1,25%, SPHQ -1,69%; Bitcoin US$ 45,2 mil (-1,2%); dólar R$ 5,7813"
+                                  "MACRO: Ibovespa 163.610 (+0,70%); Selic 13,75%; dólar R$ 5,7625; VOO +1,08%, SPHQ +1,95%; Bitcoin US$ 43,99 mil (-2,7%)",
+                                  "LVBI11: conversão em HGLG11 na abertura de 17/12 (1 x 0,73155); frações em leilão da B3, data a divulgar",
+                                  "HGRE11: queda de 8,4% sem causa confirmada; hipótese de fim da 10ª emissão não confirmada; em verificação",
+                                  "KNCR11: P/VP entre 1,00 e 1,06 conforme a fonte; trava de Papel mantida até o VPA oficial",
+                                  "PSSA3: data-com do JCP de R$ 0,5308 hoje; ABEV3 (R$ 0,4151) e EGIE3 (R$ 0,0723) data-com amanhã",
+                                  "BBAS3: presidência sem ato oficial; BBSE3: resultado da AGE de hoje não confirmado; CSLL dos bancos sem confirmação final",
+                                  "VALE3: único fechamento de ação confirmado hoje (R$ 54,54, -1,20%); demais preços mantidos na base de 15/12"
                               ],
-                    "advogado":  "Advogado do Diabo (06): sem Quarentena; nenhum caso de fraude, default de CRI ou corte grave. Preços do Yahoo de 15/12 aceitos como fonte única (o candle anterior confere com a base de 14/12), exceto o IXC, que tem dado divergente e não entra em decisão. HGRE11: queda de 8,4% sem causa vira warn de verificação, sem corte de peso, até haver segunda fonte e informe; o provável é a ata dura pesando nas lajes. FLRY3: a divergência entre 02 e 03 vai a favor do 02 (a queda tem causa: rebaixamento do Itaú BBA), alerta info. LVBI11 -\u003e HGLG11: fração de ~R$ 104 vira caixa via leilão; conferir o teto setorial de logística (HGLG11 + BTLG11 + HSLG11, hoje 9,2%). Armadilhas de premissa, não de bloqueio: RBVA11 paga 0,09 com 0,062 recorrente e KNRI11 pagou 0,16 de reserva; o Gordon usa só o recorrente. PETR4 mantém teto de 2% (subvenção de R$ 9,7 bi). PL 6.155 sem sanção; depois dela, reduzir o LPA de BBAS3, BBDC3 e ITSA4. Papel: trava P/VP \u003e 1 pelo último VPA oficial; KNCR11 (R$ 100,19) está na fronteira. Ações acima da banda: estar abaixo do teto não é ordem de compra; o aporte vai a Internacional e Bitcoin. Taxas do Tesouro de hoje não confirmadas: não publicar \u0027acima de 7% hoje\u0027. Decisão do CEO: aceitas todas as calibragens, sem divergência. HGRE11 publicado como warn de verificação; FLRY3 e BBAS3 como info; alertas de 14/12 de LVBI11, macro, fiscal, proventos e BBAS3 substituídos pelos de hoje; KNRI11 com vacância atualizada para 1,73%; LVBI11 mantido a R$ 102,50 (sem negócio). Para o Comitê: VPA oficial de dezembro dos FIIs de papel (KNCR11), efeito da CSLL nos bancos, rendimento de dezembro de HSLG11 e RBVA11, causa da queda do HGRE11."
+                    "advogado":  "Advogado do Diabo (06): sem Quarentena e sem dividend trap; nenhum default ou atraso de CRI encontrado (ausência de evidência, não prova de saúde). Preços: só a VALE3 foi confirmada em 16/12, mas o motor tem uma única data-base; para não misturar datas, todos os preços ficam na base de 15/12 e só o dólar (AwesomeAPI 16/12) foi atualizado. HGRE11: atenção/verificação, sem bloqueio; a hipótese da emissão não vira causa. LVBI11 -> HGLG11: registrar como pendente até a custódia confirmar; conferir teto de logística e de 10% por ativo no motor pós-fusão. KNCR11: manter a trava de Papel até P/VP confirmado <= 1,00 (o cálculo de 0,98 usa VPA sem fonte). Proventos entram como declarados, sem recalcular Bazin/DY. Não publicados por divergência ou fonte única: S&P 500, nível do Fed, queda do IXC, Ibovespa de 164.076 e taxas do Tesouro de 16/12. BBAS3/BBSE3/CSLL: monitorar, sem bloqueio. Decisão do CEO: aceitas todas as recomendações, sem divergência."
                 }
 }
