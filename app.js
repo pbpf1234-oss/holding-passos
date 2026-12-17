@@ -79,14 +79,14 @@ function seed() {
       { id: 'acoes', nome: 'Ações BR', meta: 30, min: 25, max: 35 }, { id: 'tesouro', nome: 'Renda Fixa', meta: 25, min: 20, max: 30 },
       { id: 'etfs', nome: 'Internacional', meta: 22, min: 17, max: 27 }, { id: 'fiis', nome: 'FIIs', meta: 20, min: 16, max: 24 },
       { id: 'cripto', nome: 'Bitcoin', meta: 3, min: 2, max: 4 }, { id: 'caixa', nome: 'Caixa / Trânsito', meta: 0, min: 0, max: 10 }],
-    ativos: at, pareceres: [], custom: [], notified: {}, proventos: [], eventos: [],
+    ativos: at, ops: [], lancApl: [], pareceres: [], custom: [], notified: {}, proventos: [], eventos: [],
     lembretes: [{ id: 'l1', texto: 'Conferir notas BTG', dia: 5, ult: null }],
     settings: { capSetor: 15, capAtivo: 10, minNota: 7, aporte: 1000, url: '', key: '', token: '', bazinPer: 6, bazinCic: 8 }
   };
 }
 let S;
 function load() {
-  try { const r = localStorage.getItem(KEY); if (r) { const j = JSON.parse(r); if (j && j.classes && j.ativos) return j; } } catch (e) {}
+  try { const r = localStorage.getItem(KEY); if (r) { const j = JSON.parse(r); if (j && j.classes && j.ativos) { if (!Array.isArray(j.ops)) j.ops = []; if (!Array.isArray(j.lancApl)) j.lancApl = []; return j; } } } catch (e) {}
   return seed();
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -158,22 +158,191 @@ function consTxt(a) { const c = a.val && a.val.consenso; return c && c.racional 
 function plan(A) { // fonte unica: motor_aporte.js (pos-aporte, cascata Nivel 0/1/2); o app so renderiza
   return MotorAporte.planoAporte({ ativos: S.ativos, classes: S.classes, fx: S.fx, settings: S.settings, aporte: A, estrito: !!S.settings.estrito });
 }
-// ───────────────────────── ALERTAS ─────────────────────────
-// Texto do aviso de provento: yield sobre a cotação do momento e sobre o preço médio (Yield on Cost).
-function detalheProv(i) {
-  const a = i.a, preco = px(a), mo = a.moeda === 'USD' ? 'US$ ' : 'R$ ';
-  const partes = [`${mo}${nf(i.v, 4)} por cota/ação (${i.st}${ehJCP(i.tipo) ? '; JCP: líquido de 15% de IR no total' : ''})`];
-  const fii = a.classe === 'fiis' || i.tipo === 'RENDIMENTO';
-  if (preco > 0) {
-    const y = i.v / preco * 100;
-    partes.push(`Dividend yield: ${nf(y, 2)}% sobre a cotação atual de ${mo}${nf(preco)}` + (fii ? ` (≈ ${nf(y * 12, 1)}% a.a. se mantido)` : ''));
-  }
-  if (a.pm > 0) {
-    const yc = i.v / a.pm * 100;
-    partes.push(`Yield on Cost: ${nf(yc, 2)}% sobre o seu preço médio de ${mo}${nf(a.pm)}` + (fii ? ` (≈ ${nf(yc * 12, 1)}% a.a.)` : ''));
-  } else partes.push('Yield on Cost indisponível: informe o preço médio (aba 1).');
-  return partes.join('\n');
+// ───────────────────────── PROVENTOS v2 (proventos_eventos.json + ProvRegras) ─────────────────────────
+// Regra da casa (09/12/2026): DY, YoC, IR, texto de pagamento, classificação e texto do aviso vêm SÓ de proventos_regras.js
+// (window.ProvRegras). O app nunca mostra total a receber, nunca anualiza provento isolado, nunca diz "paga em N dias"
+// sem data confirmada e NÃO dispara notificação do sistema para anúncio (o push de anúncio é do servidor, via ntfy).
+const PR = (typeof window !== 'undefined' && window.ProvRegras) || null;
+// <PROV-PURO> funções puras (sem DOM/estado); testes/app_proventos.test.js extrai e testa este bloco
+const TIPO_NOME = { DIVIDENDO: 'Dividendo', JCP: 'JCP', RENDIMENTO: 'Rendimento', AMORTIZACAO: 'Amortização', OUTRO: 'Provento' };
+const nomeTipo = t => TIPO_NOME[(PR && PR.normalizarTipo(t)) || 'OUTRO'] || 'Provento';
+const unidadeEv = ev => (ev.classeAtivo === 'fiis' || /^(RENDIMENTO|AMORTIZACAO)$/.test((PR && PR.normalizarTipo(ev.tipo)) || '')) ? 'cota' : 'ação';
+const ultimoHist = ev => Array.isArray(ev.historico) && ev.historico.length ? ev.historico[ev.historico.length - 1] : null;
+const mudancasEv = ev => { const h = ultimoHist(ev); return h && Array.isArray(h.mudancas) ? h.mudancas : []; };
+const diaMenos = (dia, n) => new Date(Date.parse(dia + 'T12:00:00Z') - n * 864e5).toISOString().slice(0, 10);
+// revisão = valor + pagamento + situação (a mesma ideia do robô); o robô pode mandar a sua em ev.revisao
+function revisaoEv(ev) {
+  if (ev.revisao != null) return String(ev.revisao);
+  const p = ev.pagamento || {}, s = [ev.valor, ev.valorLiquido, p.tipo, p.data, p.mes, ev.situacao].join('|');
+  let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+  return 'h' + (h >>> 0).toString(36);
 }
+// histórico importado em silêncio (sem mudança) não conta como notificação
+const relevante = ev => !(ev.classe === 'historico' && !mudancasEv(ev).length);
+const lidaEv = (ev, L) => !relevante(ev) || (L || {})[ev.chave] === revisaoEv(ev);
+function situacaoPag(ev) {
+  if (ev.situacao === 'cancelado') return 'cancelado';
+  if (ev.situacao === 'pago') return 'pago';
+  const t = ev.pagamento && ev.pagamento.tipo;
+  return ['confirmado', 'informado', 'ate', 'previsao', 'indefinido'].includes(t) ? t : 'indefinido';
+}
+// rótulo do evento na central: novo/hoje/ontem, atraso, atualização, confirmação, cancelamento, histórico
+function categoriaEv(ev, agora) {
+  const muds = mudancasEv(ev), tem = t => muds.some(m => m && m.tipo === t);
+  if (ev.situacao === 'cancelado' || tem('cancelamento')) return { cod: 'cancelamento', rotulo: 'Cancelamento', cor: 'bad' };
+  if (tem('confirmacao_pagamento')) return { cod: 'confirmacao', rotulo: 'Confirmação de pagamento', cor: 'ok' };
+  if (muds.length) return { cod: 'atualizacao', rotulo: 'Atualização', cor: 'info' };
+  if (ev.classe === 'historico') return { cod: 'historico', rotulo: 'Histórico', cor: '' };
+  if (ev.classe === 'atrasado') return { cod: 'atrasado', rotulo: 'Identificado com atraso', cor: 'warn' };
+  const an = PR.anuncioOficial(ev, agora);
+  if (ev.classe === 'sem_data_oficial' || !an) return { cod: 'sem_data', rotulo: 'Data do anúncio não confirmada', cor: 'warn' };
+  const d = PR.diasEntre(an.dia, PR.hojeBR(agora));
+  if (d === 0) return { cod: 'novo', rotulo: 'Hoje', cor: 'ok' };
+  if (d === 1) return { cod: 'novo', rotulo: 'Ontem', cor: 'ok' };
+  if (d <= PR.CONFIG.NOVO_ATE_DIAS) return { cod: 'novo', rotulo: 'Novo', cor: 'ok' };
+  return { cod: 'anuncio', rotulo: 'Anúncio', cor: 'info' };   // foi novo quando chegou; hoje já não é novidade
+}
+// ordem = data OFICIAL do anúncio (Brasília); sem data oficial vai para o fim
+function ordemEv(ev, agora) {
+  const an = PR.anuncioOficial(ev, agora);
+  return an ? an.dia + ' ' + (an.inst ? PR.partesBR(an.inst).hora : '--:--') : '';
+}
+// dia mais recente entre o anúncio oficial e a última atualização (para o filtro de período)
+function diaReferencia(ev, agora) {
+  const an = PR.anuncioOficial(ev, agora), h = ultimoHist(ev), ih = h && h.em ? PR.instante(h.em) : null;
+  return [an && an.dia, ih && PR.partesBR(ih).dia].filter(Boolean).sort().pop() || null;
+}
+// f = { tk, tipo, per (dias), pag, cat, lida: ''|'nao'|'sim' }
+function filtrarEventos(evs, f, L, agora) {
+  const hoje = PR.hojeBR(agora), lim = f.per ? diaMenos(hoje, +f.per) : null;
+  return evs.filter(ev => {
+    if (f.tk && ev.ticker !== f.tk) return false;
+    if (f.tipo && (PR.normalizarTipo(ev.tipo) || 'OUTRO') !== f.tipo) return false;
+    if (f.pag && situacaoPag(ev) !== f.pag) return false;
+    if (f.cat && categoriaEv(ev, agora).cod !== f.cat) return false;
+    if (lim) { const d = diaReferencia(ev, agora); if (!d || d < lim) return false; }
+    if (f.lida === 'nao' && lidaEv(ev, L)) return false;
+    if (f.lida === 'sim' && !lidaEv(ev, L)) return false;
+    return true;
+  }).map(ev => ({ ev, k: ordemEv(ev, agora) })).sort((a, b) => b.k.localeCompare(a.k) || String(a.ev.ticker).localeCompare(String(b.ev.ticker))).map(x => x.ev);
+}
+// 1ª abertura da versão nova: tudo vira lido, menos novo/atrasado/atualização detectado nos últimos 3 dias
+function migracaoLidas(evs, agora) {
+  const lim = agora.getTime() - 3 * 864e5, lidas = {}; let historicos = 0, novos = 0;
+  for (const ev of evs) {
+    const recente = [ev.detectadoEm, ev.atualizadoEm].some(x => { const d = x && PR.instante(x); return !!d && d.getTime() >= lim && d.getTime() <= agora.getTime() + 3e5; });
+    const novidade = ['novo', 'atrasado', 'sem_data_oficial'].includes(ev.classe) || mudancasEv(ev).length > 0;
+    if (recente && novidade) { novos++; continue; }
+    lidas[ev.chave] = revisaoEv(ev); historicos++;
+  }
+  return { lidas, historicos, novos };
+}
+// próximos pagamentos (agenda) dos ativos em carteira: data confirmada/informada/até futura, previsão do mês em diante,
+// ou data indefinida com anúncio recente (180 dias). Nunca inventa data.
+function agendaEventos(evs, held, agora) {
+  const hoje = PR.hojeBR(agora), mes = hoje.slice(0, 7), lim = diaMenos(hoje, 180);
+  const chave = ev => { const p = ev.pagamento || {}; return PR.ehDia(p.data) ? p.data : p.mes ? p.mes + '-99' : '9999'; };
+  return evs.filter(ev => held.has(ev.ticker) && !['cancelado', 'pago', 'substituido', 'nao_localizado'].includes(ev.situacao)).filter(ev => {
+    const p = ev.pagamento || {};
+    if (['confirmado', 'informado', 'ate'].includes(p.tipo) && PR.ehDia(p.data)) return p.data >= hoje;
+    if (p.tipo === 'previsao') return String(p.mes || p.data || '').slice(0, 7) >= mes;
+    const an = PR.anuncioOficial(ev, agora), ref = (an && an.dia) || ev.dataCom || ev.aprovadoEm;
+    return !!ref && ref >= lim;
+  }).sort((a, b) => chave(a).localeCompare(chave(b)));
+}
+// pagamentos que já deveriam ter caído (últimos 60 dias), para o dono registrar o valor REAL do extrato
+function conferirEventos(evs, held, agora) {
+  const hoje = PR.hojeBR(agora), lim = diaMenos(hoje, 60);
+  return evs.filter(ev => {
+    const p = ev.pagamento || {};
+    return held.has(ev.ticker) && ev.situacao !== 'cancelado' && PR.ehDia(p.data) && (p.tipo === 'confirmado' || p.tipo === 'informado' || ev.situacao === 'pago') && p.data < hoje && p.data >= lim;
+  });
+}
+// pagamento CONFIRMADO entre dois dias (inclusive): única base do lembrete de pagamento
+function pagConfirmados(evs, held, de, ate) {
+  return evs.filter(ev => held.has(ev.ticker) && !['cancelado', 'pago', 'substituido', 'nao_localizado'].includes(ev.situacao) && ev.pagamento && ev.pagamento.tipo === 'confirmado' && PR.ehDia(ev.pagamento.data) && ev.pagamento.data >= de && ev.pagamento.data <= ate)
+    .sort((a, b) => a.pagamento.data.localeCompare(b.pagamento.data));
+}
+// texto do lembrete: valor POR AÇÃO/COTA, nunca total; prazo relativo calculado no dia informado
+function textoAvisoPagamento(ev, dia) {
+  const un = unidadeEv(ev), base = ev.valorBase === 'liquido' ? 'líquido informado pela fonte' : 'bruto';
+  return { titulo: `${ev.ticker}: ${nomeTipo(ev.tipo)} — pagamento confirmado`, corpo: [...PR.textoPagamento(ev, dia), `Valor: R$ ${PR.nfValor(ev.valor)} por ${un} (${base}).`].join('\n') };
+}
+// status do robô: o do arquivo, corrigido pela idade da última execução (atraso > 2h em dia útil 9h-23h; > 26h = inativo),
+// a menos que a próxima execução prevista ainda não tenha chegado. Campo ausente nunca vira número inventado.
+const ROT_STATUS = { atualizado: 'Atualizado nas fontes monitoradas', parcial: 'Parcialmente atualizado', atrasado: 'Atualização atrasada', fonte_indisponivel: 'Fonte indisponível', falha: 'Falha de sincronização', inativo: 'Robô inativo' };
+const fmtDiaSemana = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short' });
+function horarioUtil(agora) { const w = fmtDiaSemana.format(agora), h = PR.partesBR(agora).hora; return w !== 'Sat' && w !== 'Sun' && h >= '09:00' && h < '23:00'; }
+function statusMonitor(sd, agora) {
+  if (!sd || typeof sd !== 'object') return { cod: 'sem', rotulo: 'Monitoramento ainda não publicado', idadeH: null, ajustado: false };
+  let cod = ROT_STATUS[sd.status] ? sd.status : (sd.status === 'indisponivel' ? 'fonte_indisponivel' : null);
+  const ult = sd.ultimaExecucao ? PR.instante(sd.ultimaExecucao) : null, prox = sd.proximaExecucaoPrevista ? PR.instante(sd.proximaExecucaoPrevista) : null;
+  const idadeH = ult ? (agora - ult) / 36e5 : null, noPrazo = !!prox && agora.getTime() <= prox.getTime() + 36e5;
+  let ajustado = false;
+  if (idadeH != null && !noPrazo) {
+    if (idadeH > 26 && cod !== 'inativo') { cod = 'inativo'; ajustado = true; }
+    else if (idadeH > 2 && horarioUtil(agora) && !['falha', 'inativo', 'atrasado'].includes(cod)) { cod = 'atrasado'; ajustado = true; }
+  }
+  return { cod: cod || 'desconhecido', rotulo: cod ? ROT_STATUS[cod] : (sd.rotulo ? String(sd.rotulo) : '—'), idadeH, ajustado };
+}
+// </PROV-PURO>
+
+let PE = null, PEst = 'carregando', PEerr = '', PEts = 0;          // proventos_eventos.json (memória; o sw guarda cópia offline)
+const LIDAS_KEY = 'hpp_prov_lidas', MIG_KEY = 'hpp_prov_mig_v2', AV_KEY = 'hpp_avisos_v2';
+const lerLS = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+const gravarLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const eventosPE = () => (PE && Array.isArray(PE.eventos) ? PE.eventos.filter(e => e && typeof e === 'object' && e.chave && e.ticker) : []);
+const lidasLS = () => lerLS(LIDAS_KEY, {});
+function marcarLidas(evs) { const L = lidasLS(); evs.forEach(ev => { L[ev.chave] = revisaoEv(ev); }); gravarLS(LIDAS_KEY, L); }
+const naoLidas = () => { if (!PR || PEst !== 'ok') return 0; const L = lidasLS(); return eventosPE().filter(ev => !lidaEv(ev, L)).length; };
+const heldSet = () => new Set(S.ativos.filter(a => a.qtd > 0).map(a => a.ticker));
+const posDe = tk => S.ativos.find(a => a.ticker === tk) || null;
+// cotação para o DY: só preço ao vivo com horário de mercado (cotacoes.json "t"); sem horário, ProvRegras não calcula
+const cotDe = a => (a && a.moeda !== 'USD' && a.precoVivo > 0 ? { preco: a.precoVivo, em: a.precoVivoEm || null } : null);
+const fmtInst = s => { const d = PR && typeof s === 'string' ? PR.instante(s) : null; if (!d) return '—'; const p = PR.partesBR(d); return PR.dataBR(p.dia) + ' ' + p.hora; };
+function avisoDe(ev) {
+  const a = posDe(ev.ticker), pm = a && a.moeda !== 'USD' && Number.isFinite(a.pm) && a.pm > 0 ? a.pm : null;  // YoC = preço médio individual; inválido = omitido
+  return PR.montarAviso(ev, { precoMedio: pm, classe: (a && a.classe) || ev.classeAtivo }, cotDe(a), new Date(), { classe: ev.classe }, mudancasEv(ev));
+}
+async function carregarProventos(manual) {
+  try {
+    const r = await fetch('proventos_eventos.json?t=' + Date.now(), { cache: 'no-store' });
+    if (r.status === 404) { if (!PE) PEst = 'ausente'; }
+    else {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json();
+      if (!j || typeof j !== 'object' || !Array.isArray(j.eventos)) throw new Error('formato inválido');
+      PE = j; PEst = 'ok'; PEerr = ''; migrarLidasV2();
+    }
+    PEts = Date.now();
+    if (manual) toast(PEst === 'ok' ? 'Monitoramento de proventos atualizado' : 'Monitoramento ainda não publicado');
+  } catch (e) { PEerr = e.message || String(e); if (!PE) PEst = 'erro'; if (manual) toast('Falha ao ler proventos_eventos.json: ' + PEerr); }
+  refreshHeader(); if (tab === 1) rProv(); if (tab === 4) r4(); pushAlertsToSW();
+}
+// sincronização silenciosa: roda uma vez (por aparelho) quando o arquivo aparece pela 1ª vez nesta versão
+function migrarLidasV2() {
+  if (!PR || PEst !== 'ok' || lerLS(MIG_KEY, null)) return;
+  const r = migracaoLidas(eventosPE(), new Date());
+  gravarLS(LIDAS_KEY, { ...r.lidas, ...lidasLS() });
+  gravarLS(MIG_KEY, { em: new Date().toISOString(), historicos: r.historicos, novos: r.novos });
+  toast(`Sincronização concluída: ${r.historicos} registros históricos, ${r.novos} novos anúncios`);
+}
+// registro de avisos do sistema compartilhado entre abas: reivindica ANTES de notificar (melhor faltar do que repetir)
+function lerAv() { const o = lerLS(AV_KEY, {}); return o && typeof o === 'object' ? o : {}; }
+async function reivindicar(k) {
+  const tok = Math.random().toString(36).slice(2);
+  let av = lerAv(); if (av[k]) return false;
+  const lim = Date.now() - 45 * 864e5; for (const x of Object.keys(av)) if (!(av[x] && av[x].ts > lim)) delete av[x];
+  av[k] = { ts: Date.now(), tok }; gravarLS(AV_KEY, av);
+  await new Promise(r => setTimeout(r, 60 + Math.random() * 90));   // outra aba que gravou depois vence; esta desiste
+  av = lerAv(); return !!av[k] && av[k].tok === tok;
+}
+async function jaMostradoSW(k) {
+  try { if (!('caches' in window)) return false; const r = await (await caches.open('hpp-data')).match('/__shown'); if (!r) return false; const j = await r.json(); return !!(j && j[k]); } catch (e) { return false; }
+}
+function avisarSW(k) { try { if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({ type: 'shown', key: k }); } catch (e) {} }
+
+// ───────────────────────── ALERTAS ─────────────────────────
 function gerarAlertas() {
   const R = resumo(), out = [];
   for (const x of R.classes) {
@@ -197,14 +366,23 @@ function gerarAlertas() {
     else if (a.status === ST[1]) out.push({ id: 'q-' + a.id, n: 'warn', t: `${a.ticker} em Quarentena`, d: 'Bloqueio total: risco real (quebra, fraude, prejuízo crônico ou governança terminal) até o Comitê revisar.' });
     if (tetoEf(a) && a.preco > tetoEf(a)) out.push({ id: 't-' + a.id, n: 'warn', t: `${a.ticker} acima do preço-teto`, d: `Preço ${nf(a.preco)} > teto ${nf(tetoEf(a))}. Não comprar.` });
     if (isFII(a) && a.qtd > 0 && descoberto(a)) out.push({ id: 'c-' + a.id, n: 'warn', t: `${a.ticker}: dividendo não coberto pelo recorrente (${nf(cobertura(a) * 100, 0)}%)`, d: 'Parte do rendimento é não recorrente (ganho de capital/giro de CRI).' });
-    if (a.nota == null && (a.qtd > 0 && (a.classe === 'acoes' || a.classe === 'fiis'))) out.push({ id: 'n-' + a.id, n: 'info', t: `${a.ticker}: sem Nota do Cerrado`, d: 'Preencha na aba 3 para entrar no ranking.' });
+    if (a.nota == null && (a.qtd > 0 && (a.classe === 'acoes' || a.classe === 'fiis'))) out.push({ id: 'n-' + a.id, n: 'info', t: `${a.ticker}: sem Nota do Cerrado`, d: 'Preencha na aba Cerrado para entrar no ranking.' });
   }
   const PV = provCalc();
-  // Anúncio de provento (dividendo, JCP ou rendimento): avisa UMA vez, assim que aparece, sem esperar o pagamento
-  for (const i of PV.items) { if (i.st !== 'Anunciado') continue; const id = 'an-' + i.ticker + '-' + i.pag + '-' + i.v; if (S.notified[id]) continue; const dd = daysTo(i.pag); out.push({ id, n: 'ok', notif: true, t: `${i.ticker}: ${i.tipo.toLowerCase()} anunciado — ${brl(i.total)}, paga ${dd <= 0 ? 'hoje' : 'em ' + dd + ' dia(s)'}`, d: detalheProv(i) }); }
-  for (const i of PV.items) { const dd = daysTo(i.pag); if (dd >= 0 && dd <= 3) out.push({ id: 'p-' + i.ticker + i.pag, n: 'ok', notif: dd === 0, t: `${i.ticker}: ${i.tipo.toLowerCase()} ${dd === 0 ? 'cai hoje' : 'em ' + dd + ' dia(s)'} — ${brl(i.total)}`, d: detalheProv(i) }); }
-  if (PV.conf.length) out.push({ id: 'p-conf', n: 'info', t: `${PV.conf.length} provento(s) a confirmar`, d: 'Aba 2 → confirme o que caiu no BTG.' });
-  for (const ev of S.eventos) { const dd = daysTo(ev.data); if (dd >= 0 && dd <= 7) out.push({ id: 'e-' + ev.id, n: dd <= 2 ? 'warn' : 'info', notif: dd <= 2, t: `${ev.ticker}: ${ev.titulo || 'Balanço'} ${dd === 0 ? 'hoje' : 'em ' + dd + ' dia(s)'}`, d: 'Aba 5 → Abrir Webcast.' }); }
+  // Proventos: anúncio NÃO vira alerta nem notificação do sistema aqui (o push é do servidor, ntfy); fica na Central (aba 2).
+  // Lembrete só para pagamento CONFIRMADO (data firme), texto recalculado a cada exibição, valor por ação/cota.
+  if (PR && PEst === 'ok') {
+    const hoje = PR.hojeBR(), ag = new Date();
+    for (const ev of pagConfirmados(eventosPE(), heldSet(), hoje, diaMenos(hoje, -3))) {
+      const tx = textoAvisoPagamento(ev, hoje);
+      out.push({ id: 'pg:' + ev.chave + '|' + ev.pagamento.data, n: 'ok', pg: true, notif: ev.pagamento.data === hoje, t: tx.titulo, d: tx.corpo });
+    }
+    const st = statusMonitor(PE.saude, ag);
+    if (['atrasado', 'inativo', 'falha', 'fonte_indisponivel'].includes(st.cod)) out.push({ id: 'mon-' + st.cod, n: st.cod === 'atrasado' || st.cod === 'fonte_indisponivel' ? 'info' : 'warn', t: `Monitoramento de proventos: ${st.rotulo}`, d: 'Aba Proventos → painel “Monitoramento de mercado”.' });
+    const nl = naoLidas(); if (nl) out.push({ id: 'pnl', n: 'info', t: `${nl} notificação(ões) de proventos não lida(s)`, d: 'Aba Proventos → Central de proventos.' });
+  }
+  if (PV.conf.length) out.push({ id: 'p-conf', n: 'info', t: `${PV.conf.length} provento(s) para conferir no extrato`, d: 'Aba Proventos → registre o valor que caiu no BTG.' });
+  for (const ev of S.eventos) { const dd = daysTo(ev.data); if (dd >= 0 && dd <= 7) out.push({ id: 'e-' + ev.id, n: dd <= 2 ? 'warn' : 'info', notif: dd <= 2, t: `${ev.ticker}: ${ev.titulo || 'Balanço'} ${dd === 0 ? 'hoje' : 'em ' + dd + ' dia(s)'}`, d: 'Aba Alertas → Abrir Webcast.' }); }
   const d = new Date().getDate();
   for (const l of S.lembretes) out.push({ id: 'l-' + l.id, n: d === l.dia ? 'warn' : 'info', notif: d === l.dia, t: `Lembrete: ${l.texto}`, d: d === l.dia ? 'É hoje!' : `Todo dia ${l.dia} do mês.` });
   const rk = { danger: 0, warn: 1, info: 2, ok: 3 };
@@ -219,28 +397,84 @@ const TABS = [
   ['Cerrado', 'M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6'],
   ['Alertas', 'M6 9a6 6 0 0 1 12 0c0 6 3 7 3 7H3s3-1 3-7M10 20a2 2 0 0 0 4 0']];
 let tab = 0;
+// ── Apresentação: ícones SVG (traço) e cartões de alerta com manchete em linguagem simples. Nada aqui calcula ou decide. ──
+const ICP = {
+  refresh: 'M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5', plus: 'M12 5v14M5 12h14', copy: 'M9 9h10v10H9zM5 15V5h10', check: 'M5 12.5l4.5 4.5L19 7.5',
+  trash: 'M4 7h16M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5', down: 'M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14', up: 'M12 15V4M7.5 8.5 12 4l4.5 4.5M5 20h14',
+  edit: 'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4', bell: 'M6 9a6 6 0 0 1 12 0c0 6 3 7 3 7H3s3-1 3-7M10 20a2 2 0 0 0 4 0', play: 'M8 5.5v13l10.5-6.5z',
+  x: 'M6 6l12 12M18 6 6 18', sync: 'M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5', gear: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  danger: 'M12 3.5 21 20H3zM12 10v4.5M12 17.2v.01', warn: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5v5.5M12 16.4v.01',
+  info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5.5M12 7.6v.01', ok: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12.3l2.8 2.8L16.2 9.6'
+};
+const svgI = (n, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICP[n] || ICP.info}"/></svg>`;
+const TOM_EB = { danger: 'Risco · pede ação', warn: 'Atenção', info: 'Para saber', ok: 'Boa notícia' };
+// manchete: o que aconteceu (bom ou ruim) em uma frase; o texto técnico original vira o detalhe
+function manchete(a) {
+  const id = String(a.id || ''), at = k => (S.ativos.find(x => x.id === k) || {}).ticker || k, cl = k => (S.classes.find(c => c.id === k) || {}).nome || k;
+  const tkT = String(a.t || '').split(/[:\s]/)[0];
+  if (a.custom) return { eb: a.n === 'danger' ? 'Alerta do Comitê' : a.n === 'warn' ? 'Atenção · Comitê' : a.n === 'ok' ? 'Boa notícia · Comitê' : 'Informe do Comitê', h: a.t, det: a.d };
+  const P = [
+    ['b-', () => ({ eb: 'Oportunidade de aporte', h: `Falta ${cl(id.slice(2))} na carteira: priorize no próximo aporte`, go: 2, gl: 'Simular aporte' })],
+    ['a-', () => ({ eb: 'Excesso na classe', h: `${cl(id.slice(2))} acima do limite: segure novos aportes aqui`, go: 2, gl: 'Ver aporte' })],
+    ['s-', () => a.n === 'danger' ? { eb: 'Concentração', h: `Setor ${id.slice(2)} pesado demais: não aporte mais nele` } : { eb: 'Para saber', h: `Setor ${id.slice(2)} chegando perto do limite` }],
+    ['ca-', () => a.n === 'danger' ? { eb: 'Concentração', h: `${at(id.slice(3))} já pesa demais na carteira: não compre mais` } : { eb: 'Para saber', h: `${at(id.slice(3))} chegando perto do limite por ativo` }],
+    ['f-', () => ({ eb: 'Risco · fundamentos', h: `${at(id.slice(2))}: os fundamentos pioraram — avaliar venda com o Comitê`, go: 3, gl: 'Abrir Cerrado' })],
+    ['q-', () => ({ eb: 'Quarentena', h: `${at(id.slice(2))} em quarentena: compras suspensas até o Comitê revisar`, go: 3, gl: 'Abrir Cerrado' })],
+    ['t-', () => ({ eb: 'Preço esticado', h: `${at(id.slice(2))} está caro agora: não compre acima do preço-teto` })],
+    ['c-', () => ({ eb: 'Atenção', h: `${at(id.slice(2))}: parte do rendimento não se repete todo mês` })],
+    ['n-', () => ({ eb: 'Pendência', h: `${at(id.slice(2))} ainda sem nota do Cerrado`, go: 3, gl: 'Abrir Cerrado' })],
+    ['pg:', () => ({ eb: 'Boa notícia', h: `Provento confirmado: ${tkT} vai pagar`, go: 1, gl: 'Abrir Proventos' })],
+    ['mon-', () => ({ eb: 'Monitoramento', h: 'O robô de proventos está com problema', go: 1, gl: 'Ver painel' })],
+    ['pnl', () => ({ eb: 'Novidades', h: 'Há novidades de proventos para você ler', go: 1, gl: 'Abrir Central' })],
+    ['p-conf', () => ({ eb: 'Conferir extrato', h: 'Proventos que já deveriam ter caído no BTG', go: 1, gl: 'Conferir' })],
+    ['e-', () => ({ eb: 'Agenda', h: a.t, det: a.d, go: 4 })],
+    ['l-', () => ({ eb: 'Lembrete', h: String(a.t || '').replace(/^Lembrete:\s*/, ''), det: a.d })]
+  ];
+  for (const [p, f] of P) if (id.startsWith(p)) { const r = f(); return { ...r, det: r.det !== undefined ? r.det : [a.t, a.d].filter(Boolean).join('\n') }; }
+  return { eb: TOM_EB[a.n] || 'Para saber', h: a.t, det: a.d };
+}
+function alertaHTML(a, extra = '') {
+  const m = manchete(a), det = String(m.det || ''), longo = det.length > 170 || (det.match(/\n/g) || []).length > 2;
+  const icn = { danger: 'danger', warn: 'warn', ok: 'ok' }[a.n] || 'info';
+  return `<div class="alert ${esc(a.n || 'info')}"><span class="al-ic">${svgI(icn, '')}</span><div><span class="al-eb">${esc(m.eb)}</span><span class="al-h">${esc(m.h)}</span>${det ? `<p class="al-d${longo ? ' clamp' : ''}" style="margin:3px 0 0">${esc(det)}</p>` : ''}${a.custom ? `<span class="al-src">Robô CIO / Maestri · ${esc(new Date(a.ts).toLocaleString('pt-BR'))}</span>` : ''}${longo || m.go != null ? `<div class="al-act">${m.go != null && m.go !== tab ? `<button class="al-go" data-go="${m.go}">${esc(m.gl || 'Abrir')}</button>` : ''}${longo ? '<button class="al-more">Ler tudo</button>' : ''}</div>` : ''}${extra}</div>${a.custom ? `<button class="x" data-c="${a.id}" aria-label="Dispensar">${svgI('x', '')}</button>` : ''}</div>`;
+}
+function presClick(e) {   // cliques só de apresentação: "Ler tudo" e atalhos para a aba certa
+  const m = e.target.closest('.al-more');
+  if (m) { const d = m.closest('.alert').querySelector('.al-d'); if (d) { const ab = d.classList.toggle('clamp'); m.textContent = ab ? 'Ler tudo' : 'Mostrar menos'; } return; }
+  const g = e.target.closest('[data-go]'); if (g) go(+g.dataset.go);
+}
 function buildNav() {
-  $('#nav').innerHTML = TABS.map((t, i) => `<button data-i="${i}" class="${i === tab ? 'on' : ''}"><svg viewBox="0 0 24 24"><path d="${t[1]}"/></svg>${i + 1}. ${t[0]}<span class="bd" hidden></span></button>`).join('');
+  $('#nav').innerHTML = TABS.map((t, i) => `<button data-i="${i}" class="${i === tab ? 'on' : ''}" aria-label="Aba ${i + 1}: ${t[0]}"><span class="ico"><svg viewBox="0 0 24 24"><path d="${t[1]}"/></svg></span>${t[0]}<span class="bd" hidden></span></button>`).join('');
   $$('#nav button').forEach(b => b.onclick = () => go(+b.dataset.i));
+  if (!buildNav.pres) { buildNav.pres = true; document.addEventListener('click', presClick); }
 }
 function go(i) {
   tab = i; try { localStorage.setItem('hpp_tab', i); } catch (e) {}
   $$('.tab').forEach((s, k) => s.hidden = k !== i); $$('#nav button').forEach((b, k) => b.classList.toggle('on', k === i));
   window.scrollTo(0, 0); renderTab(i);
+  const sec = $$('.tab')[i]; $$('.tab.entering').forEach(s => s.classList.remove('entering')); if (sec) { void sec.offsetWidth; sec.classList.add('entering'); clearTimeout(go.t); go.t = setTimeout(() => sec.classList.remove('entering'), 700); }
 }
 function renderTab(i) { [r1, rProv, r2, r3, r4][i](); }
 function refreshHeader() {
   const R = resumo(); $('#hTotal').textContent = brl(R.total);
   const n = gerarAlertas().filter(a => a.n === 'danger' || a.n === 'warn').length + S.custom.length;
   const bd = $$('#nav .bd')[4]; if (bd) { bd.hidden = !n; bd.textContent = n; }
+  const np = naoLidas(), bp = $$('#nav .bd')[1]; if (bp) { bp.hidden = !np; bp.textContent = np > 99 ? '99+' : np; }
 }
+// onSave ausente = folha só de leitura (botão Fechar)
 function sheet(title, body, onSave) {
   const el = $('#sheet');
-  el.innerHTML = `<div class="sheet-bg" data-x></div><div class="sheet-box"><div class="sheet-h"><b>${esc(title)}</b><button class="x" data-x>✕</button></div><div class="sheet-b">${body}</div><div class="sheet-f"><button class="btn ghost" data-x>Cancelar</button><button class="btn" data-save>Salvar</button></div></div>`;
-  el.hidden = false;
-  const close = () => { el.hidden = true; el.innerHTML = ''; };
+  el.innerHTML = `<div class="sheet-bg" data-x></div><div class="sheet-box" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="sheet-h"><b>${esc(title)}</b><button class="x" data-x aria-label="Fechar">${svgI('x')}</button></div><div class="sheet-b">${body}</div><div class="sheet-f">${onSave ? '<button class="btn ghost" data-x>Cancelar</button><button class="btn" data-save>Salvar</button>' : '<button class="btn ghost" data-x>Fechar</button>'}</div></div>`;
+  el.classList.remove('closing'); el.hidden = false;
+  const tok = sheet.tok = (sheet.tok || 0) + 1;   // animação de saída: só esconde se nenhuma outra folha abriu no meio
+  const close = () => {
+    if (el.hidden || sheet.tok !== tok) return;
+    const fim = () => { if (sheet.tok !== tok) return; el.hidden = true; el.innerHTML = ''; el.classList.remove('closing'); };
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return fim();
+    el.classList.add('closing'); setTimeout(fim, 190);
+  };
   $$('[data-x]', el).forEach(b => b.onclick = close);
-  $('[data-save]', el).onclick = () => { if (onSave(el) !== false) close(); };
+  if (onSave) $('[data-save]', el).onclick = () => { if (el.classList.contains('closing') || sheet.tok !== tok) return; if (onSave(el) !== false) close(); };
   return el;
 }
 const changed = () => { save(); renderTab(tab); refreshHeader(); pushAlertsToSW(); };
@@ -253,7 +487,7 @@ function donut(R) {
     seg += `<circle r="15.9155" cx="21" cy="21" fill="none" stroke="${COR[x.c.id] || '#888'}" stroke-width="6" stroke-dasharray="${Math.max(0, p - .4)} ${100 - Math.max(0, p - .4)}" stroke-dashoffset="${-off}"/>`;
     off += p;
   }
-  return `<div class="donut"><svg viewBox="0 0 42 42"><circle r="15.9155" cx="21" cy="21" fill="none" stroke="#0E1424" stroke-width="6"/>${seg}</svg><div><span>Total</span><b>${brl(R.total)}</b></div></div>`;
+  return `<div class="donut"><svg viewBox="0 0 42 42"><circle r="15.9155" cx="21" cy="21" fill="none" style="stroke:var(--track)" stroke-width="6"/>${seg}</svg><div><span>Total</span><b>${brl(R.total)}</b></div></div>`;
 }
 // Exposição por setor, SEPARADA por classe (Ações × FIIs). Toque no setor para ver os ativos e as porcentagens.
 // Dois limites: teto do SETOR (capSetor, % do patrimônio total; a política soma Ações+FIIs do mesmo setor) e teto por ATIVO (capAtivo, % do patrimônio total).
@@ -290,22 +524,23 @@ function r1() {
   const over = sets.filter(s => s[1] > cap);
   const dia = diaRet(R.total);
   $('#t1').innerHTML = `
-  ${over.map(([s, p]) => `<div class="alert danger"><div><b>⚠ Setor ${esc(s)} em ${pc(p)} — acima do teto de ${cap}%</b><span>Não aportar mais neste setor.</span></div></div>`).join('')}
-  <div class="card"><div class="row sp"><div class="sm mut">Saldo total</div><span class="chip ${dia.v >= 0 ? 'ok' : 'bad'}">Hoje ${dia.v >= 0 ? '+' : ''}${brl(dia.v)} (${dia.v >= 0 ? '+' : ''}${nf(dia.p, 2)}%)</span></div>
-    <div style="font-size:28px;font-weight:800;color:var(--ok)">${brl(R.total)}</div>
-    <button class="btn block" id="qGo" style="margin-top:10px">🔄 Atualizar Cotações Agora</button>
+  ${over.map(([s, p]) => alertaHTML({ id: 's-' + s, n: 'danger', t: `Setor ${s} em ${pc(p)} — acima do teto de ${cap}%`, d: 'Não aportar mais neste setor.' })).join('')}
+  <div class="card hero"><div class="row sp"><span class="lbl">Patrimônio total</span><span class="chip ${dia.v >= 0 ? 'ok' : 'bad'}">Hoje ${dia.v >= 0 ? '+' : ''}${brl(dia.v)} (${dia.v >= 0 ? '+' : ''}${nf(dia.p, 2)}%)</span></div>
+    <div class="big">${brl(R.total).replace(/,(\d+)$/, '<span class="cents">,$1</span>')}</div>
+    <button class="btn ghost block" id="qGo" style="margin-top:12px">${svgI('refresh')} Atualizar cotações agora</button>
     <p class="sm mut" id="qSt" style="margin:8px 0 0">${S.ultCot ? 'Cotações de ' + new Date(S.ultCot.ts).toLocaleString('pt-BR') + ' — ' + esc(S.ultCot.msg) : 'Cotações ainda não atualizadas (cole o token em ⚙).'}${navigator.onLine === false ? ' · <b style="color:var(--warn)">offline — usando cache</b>' : ''}</p></div>
   <div class="card"><div class="row sp"><h2>Alocação atual</h2><span class="chip info">BR ${pc(100 - ext)} · Exterior ${pc(ext)}</span></div>
     <div class="donutw">${donut(R)}<div class="leg">${R.classes.map(x => `<div><i style="background:${COR[x.c.id]}"></i>${esc(x.c.nome)}<b>${pc(x.pct)}</b></div>`).join('')}</div></div></div>
-  <div class="card"><h2>Atual vs. Banda <small class="mut">(escala 0–50%)</small></h2>${bars}
-    <div class="sm mut">▮ faixa clara = banda · linha branca = meta · 🟢 dentro · 🟡 abaixo (priorizar aporte) · 🔴 acima (segurar)</div></div>
+  <div class="card"><h2>Atual vs. banda <small class="mut">(escala 0–50%)</small></h2>${bars}
+    <div class="sm mut">Faixa clara = banda · traço branco = meta · <i class="dot ok"></i>dentro · <i class="dot warn"></i>abaixo (priorizar aporte) · <i class="dot bad"></i>acima (segurar)</div></div>
   ${setorCard(R, 'acoes', 'Ações BR por setor')}
   ${setorCard(R, 'fiis', 'FIIs por setor')}
-  <div class="card"><h2>Atualizar após compra</h2><div class="row"><button class="btn ghost sm" id="qBtc">BTC: qtd real</button>${S.classes.map(c => `<button class="btn ghost sm" data-ed="${c.id}">✎ ${esc(c.nome)}</button>`).join('')}</div>
-    <h3>Backup</h3><div class="row"><button class="btn sm" id="bExp">⬇ Exportar JSON</button><button class="btn ghost sm" id="bImp">⬆ Importar JSON</button><button class="btn ghost sm" id="bRst">Restaurar padrão</button></div>
+  ${lancCard()}
+  <div class="card"><h2>Atualizar após compra</h2><div class="row"><button class="btn ghost sm" id="qBtc">BTC: qtd real</button>${S.classes.map(c => `<button class="btn ghost sm" data-ed="${c.id}">${svgI('edit')} ${esc(c.nome)}</button>`).join('')}</div>
+    <h3>Backup</h3><div class="row"><button class="btn sm" id="bExp">${svgI('down')} Exportar JSON</button><button class="btn ghost sm" id="bImp">${svgI('up')} Importar JSON</button><button class="btn ghost sm" id="bRst">Restaurar padrão</button></div>
     <input type="file" id="fImp" accept="application/json,.json" hidden>
     <p class="sm mut">Dados ficam só neste aparelho (localStorage). Exporte o backup de vez em quando.</p></div>`;
-  $$('[data-ed]').forEach(b => b.onclick = () => editClass(b.dataset.ed));
+  $$('[data-ed]').forEach(b => b.onclick = () => editClass(b.dataset.ed)); lancBind();
   $('#qGo').onclick = () => atualizarPrecos(true);
   $('#qBtc').onclick = () => { const q = num(prompt('Quantidade real de BTC que você possui (ex.: 0,0002):')); const a = S.ativos.find(k => k.ticker === 'BTC'); if (!(q > 0) || !a) return; a.preco = vAt(a) / q; a.qtd = q; a.nota1 = false; changed(); toast('BTC ajustado — agora atualiza sozinho'); };
   $('#qBtc').onclick = () => { const q = num(prompt('Quantidade real de BTC que você possui (ex.: 0,0002):')); const a = S.ativos.find(k => k.ticker === 'BTC'); if (!(q > 0) || !a) return; a.preco = vAt(a) / q; a.qtd = q; a.nota1 = false; changed(); toast('BTC ajustado — agora atualiza sozinho'); };
@@ -330,7 +565,7 @@ function editClass(id) {
     <div class="eg"><label>Qtd<input inputmode="decimal" data-f="qtd" value="${fin(a.qtd, 8)}"></label><label>Preço unit. (${sym(a)})<input inputmode="decimal" data-f="preco" value="${fin(a.preco, 4)}"></label><label>Valor total (${sym(a)})<input inputmode="decimal" data-f="valor" value="${fin((a.qtd || 0) * (a.preco || 0), 2)}"></label></div><label style="margin-top:6px">Preço médio pago (${sym(a)}) — p/ Yield on Cost<input inputmode="decimal" data-f="pm" value="${fin(a.pm, 4)}"></label></div>`).join('');
   const body = `<div class="g3"><label>Meta %<input inputmode="decimal" id="cM" value="${c.meta}"></label><label>Banda mín %<input inputmode="decimal" id="cMin" value="${c.min}"></label><label>Banda máx %<input inputmode="decimal" id="cMax" value="${c.max}"></label></div>
     ${usd ? `<label style="margin-top:8px">Câmbio US$ → R$<input inputmode="decimal" id="cFx" value="${fin(S.fx, 4)}"></label>` : ''}
-    <h3>Posições</h3><div id="rows">${rows()}</div>
+    <button class="btn block" id="eL">${svgI('plus')} Lançar compra/venda</button><h3>Posições</h3><div id="rows">${rows()}</div>
     <h3>Adicionar ativo</h3><div class="g2"><label>Ticker<input id="nT"></label><label>Setor<input id="nS" placeholder="${usd || id === 'tesouro' || id === 'cripto' ? '—' : 'ex.: Logística'}"></label></div>
     <div class="g2" style="margin-top:6px"><label>Qtd<input inputmode="decimal" id="nQ"></label><label>Preço unit.<input inputmode="decimal" id="nP"></label></div>`;
   sheet('Editar — ' + c.nome, body, el => {
@@ -341,6 +576,7 @@ function editClass(id) {
     for (const r of $$('.erow', el)) {
       if (!r.dataset.dirty) continue;
       const a = S.ativos.find(k => k.id === r.dataset.id); if (!a) continue;
+      if (lancPend(a.ticker).length) { toast(a.ticker + ' tem lançamentos pendentes: ajuste por lançamento (ou desfaça-os antes).'); return false; }
       const q = num($('[data-f=qtd]', r).value) ?? 0, p = num($('[data-f=preco]', r).value), v = num($('[data-f=valor]', r).value);
       a.qtd = Math.max(0, q); const pmv = num($('[data-f=pm]', r).value); if (pmv != null) a.pm = pmv;
       if (r.dataset.last === 'valor' && v != null && q > 0) a.preco = v / q; else if (p != null) a.preco = p;
@@ -353,7 +589,7 @@ function editClass(id) {
     }
     changed(); toast('Carteira atualizada');
   });
-  const el = $('#sheet'); el._del = [];
+  const el = $('#sheet'); el._del = []; $('#eL', el).onclick = () => lancSheet('');
   $('#rows', el).addEventListener('input', e => {
     const r = e.target.closest('.erow'); if (!r) return; const f = e.target.dataset.f; r.dataset.dirty = 1; r.dataset.last = f;
     const q = num($('[data-f=qtd]', r).value) || 0, p = num($('[data-f=preco]', r).value) || 0, v = num($('[data-f=valor]', r).value) || 0;
@@ -365,11 +601,113 @@ function editClass(id) {
   });
 }
 
+// ───────────────────────── LANÇAMENTOS (compras/vendas reais) ─────────────────────────
+// <LANC-PURO>
+// Funções puras: preço médio ponderado sobre a base do Comitê. Base = a.qtdBase/a.pmBase (valores do servidor);
+// qtd/pm exibidos = base + lançamentos pendentes (os que o servidor ainda não listou em lancamentosAplicados). Idempotente.
+const lancRnd = (x, d) => Math.sign(x) * Math.round(Math.abs(x) * 10 ** d + 1e-9) / 10 ** d;
+const lancOrdem = (a, b) => String(a.data || '').localeCompare(String(b.data || '')) || String(a.criadoEm || '').localeCompare(String(b.criadoEm || ''));
+function lancAplica(base, op) {
+  const q = op.qtd, qb = base.qtd || 0, tx = op.taxas || 0;
+  if (!(q > 0) || !(op.preco > 0)) return { erro: 'Quantidade e preço devem ser maiores que zero.' };
+  if (op.tipo === 'venda') {
+    if (q > qb + 1e-9) return { erro: 'Venda de ' + q + ' maior que a quantidade em carteira (' + qb + ').' };
+    return { qtd: lancRnd(Math.max(0, qb - q), 8), pm: base.pm ?? null };
+  }
+  const nq = qb + q;
+  let pm;
+  if (qb > 0 && !(base.pm > 0)) pm = null;               // PM anterior desconhecido: não inventa
+  else pm = lancRnd(((qb > 0 ? qb * base.pm : 0) + q * op.preco + tx) / nq, 4);
+  return { qtd: lancRnd(nq, 8), pm };
+}
+function lancSimular(base, ops) {
+  let b = { qtd: base.qtd || 0, pm: base.pm ?? null }; const erros = {};
+  for (const o of ops.slice().sort(lancOrdem)) { const r = lancAplica(b, o); if (r.erro) erros[o.id] = r.erro; else b = r; }
+  return { res: b, erros };
+}
+function lancRecomputar(ativos, ops, aplicados, criar) {
+  const ap = new Set(aplicados || []), por = {};
+  for (const o of ops) { o.aplicado = ap.has(o.id); o.erro = null; if (!o.aplicado) (por[o.ticker] = por[o.ticker] || []).push(o); }
+  for (const a of ativos) if (!por[a.ticker] && a.qtdBase !== undefined) { a.qtd = a.qtdBase; a.pm = a.pmBase; }
+  for (const t of Object.keys(por)) {
+    let a = ativos.find(k => k.ticker === t);
+    if (!a) { a = criar(por[t][0]); ativos.push(a); }
+    if (a.qtdBase === undefined) { a.qtdBase = a.qtd || 0; a.pmBase = a.pm ?? null; }
+    const r = lancSimular({ qtd: a.qtdBase, pm: a.pmBase }, por[t]);
+    for (const o of por[t]) o.erro = r.erros[o.id] || null;
+    a.qtd = r.res.qtd; a.pm = r.res.pm;
+  }
+  return ativos;
+}
+// </LANC-PURO>
+const lancCriar = o => mk(o.ticker, o.classe || 'acoes', '—', 0, 0, null, o.classe === 'fiis' ? 13 : 10, { preco: o.preco, moeda: o.classe === 'etfs' ? 'USD' : 'BRL' });
+const lancRefazer = () => lancRecomputar(S.ativos, S.ops, S.lancApl, lancCriar);
+const lancPend = t => S.ops.filter(o => !o.aplicado && (t == null || o.ticker === t));
+function lancFmt(o) { const a = S.ativos.find(k => k.ticker === o.ticker), m = a && a.moeda === 'USD' ? 'US$ ' : 'R$ '; return `${dBR(o.data)} · <b>${esc(o.ticker)}</b> · ${o.tipo === 'venda' ? 'venda' : 'compra'} de ${fin(o.qtd, 8)} a ${m}${nf(o.preco, 4)}${o.taxas ? ' (taxas ' + m + nf(o.taxas) + ')' : ''}`; }
+function lancCard() {
+  const L = S.ops.slice().sort((a, b) => lancOrdem(b, a));
+  return `<div class="card"><div class="row sp"><h2>Lançamentos</h2><span class="chip info">${lancPend().length} pendente(s)</span></div>
+    <button class="btn block" data-lanc>${svgI('plus')} Lançar compra/venda</button>
+    <p class="sm mut" style="margin:8px 0">Registre o que você executou na corretora: a quantidade e o preço médio são recalculados sobre a carteira atual.</p>
+    ${L.length ? L.map(o => `<div class="lanc-row sm"><span>${lancFmt(o)}<br><small class="mut">${o.erro ? '<b style="color:var(--bad)">⚠ ' + esc(o.erro) + '</b>' : o.aplicado ? '<span style="color:var(--ok)">● aplicado na carteira oficial</span>' : '<span style="color:var(--warn)">● pendente de envio ao Comitê</span>'}</small></span>${o.aplicado ? '' : `<button class="btn ghost sm" data-lund="${esc(o.id)}">Desfazer</button>`}</div>`).join('') : '<p class="sm mut">Nenhum lançamento ainda.</p>'}
+    ${lancPend().length ? `<button class="btn ghost block" id="lCopy" style="margin-top:8px">${svgI('copy')} Copiar lançamentos para o Comitê</button>` : ''}</div>`;
+}
+function lancBind() {
+  $$('[data-lanc]').forEach(b => b.onclick = () => lancSheet(b.dataset.lanc || ''));
+  $$('[data-lund]').forEach(b => b.onclick = () => {
+    const o = S.ops.find(k => k.id === b.dataset.lund); if (!o || o.aplicado) return;
+    if (!confirm('Desfazer o lançamento?\n' + lancFmt(o).replace(/<[^>]+>/g, ''))) return;
+    S.ops = S.ops.filter(k => k.id !== o.id); lancRefazer(); changed(); toast('Lançamento desfeito');
+  });
+  const c = $('#lCopy'); if (c) c.onclick = lancCopiar;
+}
+async function lancCopiar() {
+  const P = lancPend(); if (!P.length) return toast('Nada pendente');
+  const t = 'LANCAMENTOS HOLDING PP\n' + JSON.stringify({ ops: P.map(o => ({ id: o.id, ticker: o.ticker, tipo: o.tipo, data: o.data, qtd: o.qtd, preco: o.preco, taxas: o.taxas || 0, criadoEm: o.criadoEm, ...(o.classe ? { classe: o.classe } : {}) })) });
+  try { await navigator.clipboard.writeText(t); toast('Lançamentos copiados ✔ — cole no Comitê'); }
+  catch (e) { sheet('Copie os lançamentos', `<textarea style="min-height:40vh" readonly>${esc(t)}</textarea>`, () => true); const ta = $('#sheet textarea'); ta.focus(); ta.select(); }
+}
+function lancSheet(pre) {
+  const opts = S.ativos.filter(a => a.classe !== 'caixa').map(a => `<option value="${esc(a.ticker)}" ${a.ticker === pre ? 'selected' : ''}>${esc(a.ticker)}</option>`).join('');
+  const body = `<label>Ativo<select id="lA">${opts}<option value="__novo">＋ Ativo novo (digitar)</option></select></label>
+    <div class="g2" id="lN" hidden style="margin-top:6px"><label>Ticker<input id="lT"></label><label>Classe<select id="lC">${S.classes.filter(c => c.id !== 'caixa').map(c => `<option value="${c.id}">${esc(c.nome)}</option>`).join('')}</select></label></div>
+    <div class="g2" style="margin-top:6px"><label>Tipo<select id="lK"><option value="compra">Compra</option><option value="venda">Venda</option></select></label><label>Data<input type="date" id="lD" value="${today()}" max="${today()}"></label></div>
+    <div class="g3" style="margin-top:6px"><label>Quantidade<input inputmode="decimal" id="lQ"></label><label>Preço unit.<input inputmode="decimal" id="lP"></label><label>Taxas (opc.)<input inputmode="decimal" id="lX"></label></div>
+    <div id="lV" style="margin-top:12px"></div>`;
+  const el = sheet('Lançar compra/venda', body, el => {
+    const f = lancLer(el); if (f.erro) { toast(f.erro); return false; }
+    const op = { id: 'op-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), ticker: f.ticker, tipo: f.tipo, data: f.data, qtd: f.qtd, preco: f.preco, taxas: f.taxas, criadoEm: new Date().toISOString() };
+    if (f.novo) op.classe = f.classe;
+    S.ops.push(op); lancRefazer(); changed(); toast('Lançamento registrado — carteira atualizada');
+  });
+  const upd = () => { const f = lancLer(el); $('#lN', el).hidden = $('#lA', el).value !== '__novo'; $('#lV', el).innerHTML = f.erro ? `<span class="sm mut">${esc(f.erro)}</span>` : `<div class="kpi"><div><small>Hoje</small><b>${fin(f.base.qtd, 8)}</b><small>PM ${f.base.pm > 0 ? brl(f.base.pm) : '—'}</small></div><div><small>Depois do lançamento</small><b style="color:var(--em)">${fin(f.res.qtd, 8)}</b><small>PM ${f.res.pm > 0 ? brl(f.res.pm) : '—'}</small></div></div>${f.aviso ? `<div class="sm" style="color:var(--warn)">${esc(f.aviso)}</div>` : ''}`; };
+  el.addEventListener('input', upd); el.addEventListener('change', upd); upd();
+}
+function lancLer(el) {
+  const novo = $('#lA', el).value === '__novo', ticker = novo ? $('#lT', el).value.trim().toUpperCase() : $('#lA', el).value;
+  const tipo = $('#lK', el).value, data = $('#lD', el).value, qtd = num($('#lQ', el).value), preco = num($('#lP', el).value), taxas = num($('#lX', el).value) || 0, classe = $('#lC', el).value;
+  const a = novo ? null : S.ativos.find(k => k.ticker === ticker);
+  const base = { qtd: a ? (a.qtd || 0) : 0, pm: a ? (a.pm ?? null) : null }, r = { novo, ticker, tipo, data, qtd, preco, taxas, classe, base, res: base };
+  if (!ticker) return { ...r, erro: 'Informe o ticker.' };
+  if (novo && S.ativos.some(k => k.ticker === ticker)) return { ...r, erro: 'Esse ticker já existe: escolha-o na lista.' };
+  if (!data || data > today()) return { ...r, erro: 'Data inválida (não pode ser futura).' };
+  if (!(qtd > 0)) return { ...r, erro: 'Quantidade deve ser maior que zero.' };
+  if (!(preco > 0)) return { ...r, erro: 'Preço unitário deve ser maior que zero.' };
+  if (taxas < 0) return { ...r, erro: 'Taxas não podem ser negativas.' };
+  const op = { id: '__novo', ticker, tipo, data, qtd: lancRnd(qtd, 8), preco, taxas, criadoEm: '9' };
+  const pend = lancPend(ticker).map(o => ({ ...o }));
+  const sim = lancSimular({ qtd: a ? (a.qtdBase ?? a.qtd ?? 0) : 0, pm: a ? (a.pmBase !== undefined ? a.pmBase : (a.pm ?? null)) : null }, [...pend, op]);
+  if (sim.erros.__novo) return { ...r, erro: sim.erros.__novo };
+  const outro = Object.keys(sim.erros)[0]; if (outro) return { ...r, erro: 'Este lançamento deixaria outro lançamento pendente inválido (venda acima da quantidade).' };
+  const aviso = tipo === 'compra' && base.qtd > 0 && !(base.pm > 0) ? 'Você tem esse ativo sem preço médio cadastrado: o novo PM ficará desconhecido (—).' : '';
+  return { ...r, res: sim.res, aviso };
+}
+
 // ───────────────────────── ABA 2 ─────────────────────────
 let lastPlan = null;
 function r2() {
   $('#t3').innerHTML = `<div class="card"><h2>Motor de Aporte (Simulador CIO)</h2>
-    <label>Aporte do mês (R$)<input id="aIn" inputmode="decimal" value="${nf(S.settings.aporte)}" style="font-size:20px;font-weight:700"></label>
+    <label>Aporte do mês (R$)<input id="aIn" inputmode="decimal" value="${nf(S.settings.aporte)}" style="font-size:24px;font-weight:700;letter-spacing:-.02em;min-height:56px"></label>
     <div class="g2" style="margin:8px 0"><label>Nota mínima p/ comprar (0–10)<input id="aMin" inputmode="decimal" value="${fin(S.settings.minNota, 1)}"></label><label>Teto por setor (%)<input id="aCap" inputmode="decimal" value="${fin(S.settings.capSetor, 1)}"></label></div>
     <label class="sm" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="aStr" ${S.settings.estrito ? 'checked' : ''}> Modo estrito da política (sem Nível 2 acima do teto; a sobra fica em caixa)</label><button class="btn block" id="aGo">Calcular distribuição</button></div><div id="aOut"></div>`;
   $('#aGo').onclick = calcular; calcular();
@@ -391,10 +729,10 @@ function calcular() {
     return `<h3>Ranking — ${nm}</h3>` + r.map((x, i) => `<div class="sm" style="padding:2px 0">${x.ok ? `<b>${i + 1}. ${esc(x.a.ticker)}</b> — ${nivelTxt(x.nivel, x.a)} · teto ${nf(x.tetoPct, 1)}% · Nota Final ${nf(x.score, 2)} (Cerrado ${nf(nNorm(x.a), 1)}${pvEf(x.a) != null ? ', P/VP ' + nf(pvEf(x.a)) : ''})${escolas(x.a) ? ' — ' + escolas(x.a) : ''}` : `<span class="mut">✕ ${esc(x.a.ticker)} — ${esc(x.reasons.join('; '))}</span>`}</div>`).join('');
   }).join('');
   $('#aOut').innerHTML = `
-  <div class="card"><div class="kpi"><div><small>Patrimônio atual</small><b>${brl(P.T)}</b></div><div><small>Pós-aporte</small><b>${brl(P.Tn)}</b></div><div><small>Caixa liberado</small><b>${brl(P.caixa)}</b></div><div><small>Distribuído</small><b style="color:var(--ok)">${brl(P.gasto)}</b></div><div><small>Sobra (carregar)</small><b style="color:${P.sobra > .5 ? 'var(--warn)' : 'inherit'}">${brl(P.sobra)}</b></div></div></div>
+  <div class="card hero"><div class="kpi"><div><small>Patrimônio atual</small><b>${brl(P.T)}</b></div><div><small>Pós-aporte</small><b>${brl(P.Tn)}</b></div><div><small>Caixa liberado</small><b>${brl(P.caixa)}</b></div><div><small>Distribuído</small><b style="color:var(--ok)">${brl(P.gasto)}</b></div><div><small>Sobra (carregar)</small><b style="color:${P.sobra > .5 ? 'var(--warn)' : 'inherit'}">${brl(P.sobra)}</b></div><div><small>Compras sugeridas</small><b>${P.compras.length}</b></div></div></div>
   <div class="card"><h2>Distribuição por classe</h2><table><tr><th>Classe</th><th>Hoje</th><th>Banda</th><th>Aporte</th><th>Depois</th></tr>${clRows}</table></div>
   <div class="card"><h2>Compras sugeridas</h2>${comp}${P.notas.map(n => `<div class="alert warn" style="margin-top:8px"><div><span>${esc(n)}</span></div></div>`).join('')}${rk}</div>
-  <div class="card"><div class="row"><button class="btn block" id="aCopy">📋 Copiar Resumo para o Maestri</button><button class="btn ghost block" id="aApply">✔ Registrei estas compras — atualizar carteira</button></div>
+  <div class="card"><div class="row"><button class="btn block" id="aCopy">${svgI('copy')} Copiar resumo para o Maestri</button><button class="btn ghost block" id="aApply">${svgI('check')} Registrei estas compras — atualizar carteira</button></div>
   <p class="sm mut"><b>Regra de ouro:</b> metas, teto por ativo (10%) e por setor (15%) usam o patrimônio <b>pós-aporte</b> (atual + aporte; o caixa/trânsito é liberado para investir). <b>Comitê humanizado:</b> bloqueio total (R$ 0,00) só quando &quot;o bicho pegou&quot; (Quarentena por risco real de quebra, fraude ou prejuízo crônico) ou Papel com P/VP &gt; 1,00. Todo o resto é elegível e recebe peso proporcional à qualidade × risco, com <b>teto de exposição calibrado</b> pelo consenso dos especialistas (ex.: 2% ou 4% em vez de 10%). Nível 1 = ações abaixo do preço-teto ou FIIs com P/VP ≤ 1,00; Nível 2 (Qualidade Plausível) = acima do teto, mas de qualidade. Os números vêm do motor (valuation.ps1); o app só distribui.</p></div>`;
   $('#aCopy').onclick = copiarRelatorio; $('#aApply').onclick = aplicarCompras;
 }
@@ -422,7 +760,7 @@ function relatorio() {
   const sn = S.ativos.filter(a => (a.classe === 'acoes' || a.classe === 'fiis') && a.nota == null);
   if (sn.length) L.push('', '6) SEM NOTA DO CERRADO: ' + sn.map(a => a.ticker).join(', '));
   if (S.pareceres.length) { L.push('', '7) ÚLTIMOS PARECERES (Bull vs Bear)'); S.pareceres.slice(0, 3).forEach(p => L.push(`- ${p.ticker}: ${p.concl || ''}\n  Bull: ${(p.bull || '').slice(0, 220)}\n  Bear: ${(p.bear || '').slice(0, 220)}`)); }
-  { const PV = provCalc(); L.push('', 'PROVENTOS: recebido no mês ' + brl(PV.recMes) + ' | previsto a receber ' + brl(PV.previsto) + ' | renda média ' + brl(PV.media) + '/mês' + (PV.yoc != null ? ' | YoC ' + pc(PV.yoc) : '')); }
+  { const PV = provCalc(); L.push('', 'PROVENTOS: recebido no mês ' + brl(PV.recMes) + ' | pagamentos anunciados em aberto: ' + PV.abertos + ' | renda média ' + brl(PV.media) + '/mês (' + PV.meses + 'm de registros)' + (PV.yoc != null ? ' | YoC 12m (recebido ÷ custo atual) ' + pc(PV.yoc) : '')); }
   L.push('', 'PEDIDO AO MAESTRI: valide a distribuição, confirme os rankings do Cerrado, aponte riscos (setor/liquidez) e diga se algum ativo corre risco real de quebra/fraude (Quarentena) ou se o peso-alvo calibrado de algum ativo deve subir/descer.');
   return L.join('\n');
 }
@@ -434,7 +772,7 @@ async function copiarRelatorio() {
 function aplicarCompras() {
   const P = lastPlan; if (!P || !P.compras.length) return toast('Nada a aplicar');
   if (!confirm(`Somar as ${P.compras.length} compras sugeridas às quantidades da carteira?\n(Use só depois de executar as ordens.)`)) return;
-  for (const c of P.compras) { const a = S.ativos.find(k => k.id === c.a.id); if (a) a.qtd = +((a.qtd || 0) + c.un).toFixed(8); }
+  for (const c of P.compras) { const a = S.ativos.find(k => k.id === c.a.id); if (a) { a.qtd = +((a.qtd || 0) + c.un).toFixed(8); if (a.qtdBase !== undefined) a.qtdBase = +(a.qtdBase + c.un).toFixed(8); } }
   changed(); toast('Carteira atualizada com o aporte');
 }
 
@@ -442,11 +780,11 @@ function aplicarCompras() {
 let fq = '', fc = '';
 function r3() {
   const opts = S.ativos.map(a => `<option>${esc(a.ticker)}</option>`).join('');
-  $('#t4').innerHTML = `<div class="card"><h2>Comitê & Diagrama do Cerrado</h2><div class="g2"><input id="q" type="search" placeholder="🔎 Buscar ticker, setor, status…" value="${esc(fq)}"><select id="qc"><option value="">Todas as classes</option>${S.classes.map(c => `<option value="${c.id}" ${fc === c.id ? 'selected' : ''}>${esc(c.nome)}</option>`).join('')}</select></div></div>
+  $('#t4').innerHTML = `<div class="card"><h2>Comitê & Diagrama do Cerrado</h2><div class="g2"><input id="q" type="search" placeholder="Buscar ticker, setor, status…" value="${esc(fq)}"><select id="qc"><option value="">Todas as classes</option>${S.classes.map(c => `<option value="${c.id}" ${fc === c.id ? 'selected' : ''}>${esc(c.nome)}</option>`).join('')}</select></div></div>
     <div id="list"></div>
     <div class="card"><h2>Pareceres Bull vs. Bear</h2>
     <div class="g2"><label>Ativo<select id="pT"><option>Geral / Carteira</option>${opts}</select></label><label>Conclusão<input id="pC" placeholder="Comprar / Manter / Evitar…"></label></div>
-    <label style="margin-top:8px">🐂 Bull (cole do Maestri)<textarea id="pB"></textarea></label><label style="margin-top:8px">🐻 Bear (cole do Maestri)<textarea id="pR"></textarea></label>
+    <label style="margin-top:8px">Bull — a favor (cole do Maestri)<textarea id="pB"></textarea></label><label style="margin-top:8px">Bear — contra (cole do Maestri)<textarea id="pR"></textarea></label>
     <button class="btn block" id="pS" style="margin-top:8px">Salvar parecer</button><div id="pL" style="margin-top:12px"></div></div>`;
   $('#q').oninput = e => { fq = e.target.value; lista(); }; $('#qc').onchange = e => { fc = e.target.value; lista(); };
   $('#pS').onclick = () => {
@@ -483,7 +821,7 @@ function lista() {
     if (canon) {
       // Topo + linha de resumo leem os MESMOS campos canônicos (F) do bloco "Valuation do Comitê". Sem inputs e sem cálculo local.
       const f = F(a), m = isAcao(a) ? magicRanks()[a.id] : null;
-      const cell = (lb, v) => `<div style="background:var(--card2);border-radius:8px;padding:6px 8px"><small class="mut" style="display:block;font-size:10px">${lb}</small><b style="font-size:13px">${v}</b></div>`;
+      const cell = (lb, v) => `<div style="background:var(--card2);border-radius:10px;padding:7px 9px;min-width:0"><small class="mut" style="display:block;font-size:10.5px;line-height:1.25">${lb}</small><b style="font-size:13.5px;font-weight:650">${v}</b></div>`;
       const grid = cs => `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0">${cs.join('')}</div>`;
       if (isAcao(a)) {
         body = grid([cell('Nota', f.nota), cell('Preço (base Comitê)', f.preco), cell('Preço-teto', f.teto), cell('P/VP', f.pvp)])
@@ -501,7 +839,7 @@ function lista() {
       body = a.radar ? `<div class="sm mut">Radar anticíclico — sem saldo. ${a.val && a.val.info ? esc(a.val.info) : ''}</div>` : `<div class="g2">${I(a, 'preco', 'Preço atual (' + sym + ')', 4)}${stSel(a)}</div>`;
     }
     return `<div class="acard ${stCls(a.status)} ${over ? 'over' : ''}" data-id="${esc(a.id)}"><div class="ah"><b>${esc(a.ticker)}</b><span class="mut sm">${esc(cn(a.classe))}${a.setor !== '—' ? ' · ' + esc(a.setor) : ''}${a.alvo ? ' · lista-alvo' : ''}</span><span class="val">${a.qtd ? brl(vAt(a)) : 'sem posição'}</span></div>
-    <div style="margin:-2px 0 6px">${badgeHTML(a)}</div>${pesosHTML(a)}${body}${info ? `<div class="sm mut" style="margin:6px 0">${info}</div>` : ''}${over ? '<div class="sm" style="color:var(--warn)">⚠ Preço acima do teto</div>' : ''}${valHTML(a)}</div>`;
+    <div style="margin:-2px 0 6px">${badgeHTML(a)}</div>${pesosHTML(a)}${body}${info ? `<div class="sm mut" style="margin:6px 0">${info}</div>` : ''}${over ? '<div class="sm" style="color:var(--warn);margin:2px 0 6px"><i class="dot warn"></i>Preço acima do teto: aguardar</div>' : ''}${valHTML(a)}</div>`;
   }).join('') || '<p class="mut">Nada encontrado.</p>';
   $$('#list [data-f]').forEach(inp => inp.onchange = () => {
     const a = S.ativos.find(k => k.id === inp.closest('.acard').dataset.id), f = inp.dataset.f;
@@ -528,7 +866,7 @@ function F(a) {
 }
 function valHTML(a) {
   const v = a.val; if (!v) return '';
-  if (a.radar) return `<details style="margin-top:6px" open><summary class="sm" style="cursor:pointer">📡 Radar anticíclico ${badgeHTML(a)}</summary><div class="sm" style="margin-top:6px">${v.tese ? `<b>Parecer:</b> ${esc(v.tese)}` : ''}${v.cri ? `<br><b>Composição/risco:</b> ${esc(v.cri)}` : ''}${v.fontes ? `<br><span class="mut">Fontes: ${esc(v.fontes)}</span>` : ''}${v.motivos && v.motivos.length ? `<br><span style="color:var(--warn)">${esc(v.motivos.join('; '))}</span>` : ''}</div></details>`;
+  if (a.radar) return `<details style="margin-top:6px" open><summary class="sm">Radar anticíclico ${badgeHTML(a)}</summary><div class="sm" style="margin-top:6px">${v.tese ? `<b>Parecer:</b> ${esc(v.tese)}` : ''}${v.cri ? `<br><b>Composição/risco:</b> ${esc(v.cri)}` : ''}${v.fontes ? `<br><span class="mut">Fontes: ${esc(v.fontes)}</span>` : ''}${v.motivos && v.motivos.length ? `<br><span style="color:var(--warn)">${esc(v.motivos.join('; '))}</span>` : ''}</div></details>`;
   const ver = v.veredito ? `<span class="chip ${verCls(v.veredito)}">${esc(v.veredito)}</span>` : '';
   const crit = v.criterios ? `<div class="sm" style="margin-top:6px"><b>Diagrama do Cerrado — ${v.pontos}/${v.criterios.length}</b><div style="columns:2;column-gap:12px;margin-top:2px">${v.criterios.map(c => `<div style="color:var(${c.ok ? '--ok' : '--mut'})">${c.ok ? '✔' : '✕'} ${esc(c.c)}</div>`).join('')}</div></div>` : '';
   let nums = '';
@@ -548,76 +886,174 @@ function valHTML(a) {
   } else {
     nums = `<div class="sm">${esc(v.info || '')}${v.investido != null ? ` · investido ${brl(v.investido)} → saldo ${brl(v.saldo)}` : ''}</div>`;
   }
-  return `<details style="margin-top:6px"><summary class="sm" style="cursor:pointer">📑 Valuation do Comitê ${ver}</summary>
+  return `<details style="margin-top:6px"><summary class="sm">Valuation do Comitê ${ver}</summary>
     <div style="margin-top:6px">${v.alertaDados ? `<div class="sm" style="color:var(--bad);margin-bottom:6px"><b>⚠ Dado defasado:</b> ${esc(v.alertaDados)}</div>` : ''}${v.naoConfirmado ? `<div class="sm mut" style="margin-bottom:6px">⚠ Dados não confirmados em RI/CVM (fonte: ${esc(v.fontes || 'secundária')}). Confirmar antes de comprar.</div>` : ''}${nums}${v.tese ? `<div class="sm" style="margin-top:6px"><b>Tese:</b> ${esc(v.tese)}</div>` : ''}${lis('Catalisadores', v.catalisadores)}${lis('Riscos', v.riscos)}${buffettHTML(v)}${crit}
     ${v.motivos && v.motivos.length ? `<div class="sm" style="margin-top:6px;color:var(--warn)">Por que não comprar agora: ${esc(v.motivos.join('; '))}</div>` : ''}${v.obs ? `<div class="sm" style="margin-top:4px;color:var(--warn)">${esc(v.obs)}</div>` : ''}</div></details>`;
 }
 function pareceres() {
-  $('#pL').innerHTML = S.pareceres.map(p => `<div class="card" style="background:var(--card2)"><div class="row sp"><b>${esc(p.ticker)}</b><span class="sm mut">${new Date(p.ts).toLocaleDateString('pt-BR')} <button class="btn ghost sm" data-d="${p.id}">🗑</button></span></div>
-    ${p.concl ? `<span class="chip info">${esc(p.concl)}</span>` : ''}${p.bull ? `<div class="bull">🐂 ${esc(p.bull)}</div>` : ''}${p.bear ? `<div class="bear">🐻 ${esc(p.bear)}</div>` : ''}</div>`).join('') || '<p class="mut sm">Nenhum parecer salvo ainda.</p>';
+  $('#pL').innerHTML = S.pareceres.map(p => `<div class="card" style="background:var(--card2)"><div class="row sp"><b>${esc(p.ticker)}</b><span class="sm mut">${new Date(p.ts).toLocaleDateString('pt-BR')} <button class="btn ghost sm" data-d="${p.id}" aria-label="Apagar parecer">${svgI('trash')}</button></span></div>
+    ${p.concl ? `<span class="chip info">${esc(p.concl)}</span>` : ''}${p.bull ? `<div class="bull"><b>Bull</b> ${esc(p.bull)}</div>` : ''}${p.bear ? `<div class="bear"><b>Bear</b> ${esc(p.bear)}</div>` : ''}</div>`).join('') || '<p class="mut sm">Nenhum parecer salvo ainda.</p>';
   $$('#pL [data-d]').forEach(b => b.onclick = () => { if (confirm('Apagar parecer?')) { S.pareceres = S.pareceres.filter(p => p.id != b.dataset.d); save(); pareceres(); } });
 }
 
 // ───────────────────────── ABA 4 ─────────────────────────
 // ───────────────────────── PROVENTOS ─────────────────────────
-const ehJCP = t => /JCP|JUROS/.test(t);
+const tipoN = t => (PR ? PR.normalizarTipo(t) : String(t || '').toUpperCase()) || 'OUTRO';
+const valPorUn = v => (PR ? PR.nfValor(v) : nf(v, 4));
 function diaRet(total) {
   let v = 0;
   for (const a of S.ativos) if (a.prev > 0 && px(a) > 0 && a.qtd) v += a.qtd * (px(a) - a.prev) * (a.moeda === 'USD' ? S.fx : 1);
   const base = total - v; return { v, p: base > 0 ? v / base * 100 : 0 };
 }
+// Agenda e conferência: fonte principal = proventos_eventos.json (robô, com semântica do pagamento); sem ele, Brapi como
+// fonte secundária (data da Brapi pode ser prazo máximo). Sem total estimado, sem "Provisionado" inventado pela média.
 function provCalc() {
-  const t = today(), items = [], conf = [];
-  const held = S.ativos.filter(a => a.qtd > 0 && a.divs && a.divs.length);
-  const tot = (a, d) => a.qtd * d.v * (ehJCP(d.t) ? 0.85 : 1);
-  for (const a of held) for (const d of a.divs) {
-    if (d.pag >= t) items.push({ a, ticker: a.ticker, com: d.com, pag: d.pag, v: d.v, tipo: d.t, total: tot(a, d), st: 'Anunciado' });
-    else if (d.pag >= addMonths(t, -2) && !S.proventos.some(p => p.ticker === a.ticker && p.data === d.pag)) conf.push({ a, ticker: a.ticker, pag: d.pag, v: d.v, tipo: d.t, total: tot(a, d) });
+  const t = PR ? PR.hojeBR() : today(), conf = [];
+  const jaReg = (tk, tipo, data) => S.proventos.some(p => p.ticker === tk && p.data === data && tipoN(p.tipo) === tipoN(tipo));
+  let agenda = [], fonte = 'brapi';
+  if (PR && PEst === 'ok') {
+    fonte = 'pe'; const held = heldSet(), ag = new Date();
+    agenda = agendaEventos(eventosPE(), held, ag);
+    for (const ev of conferirEventos(eventosPE(), held, ag)) if (!jaReg(ev.ticker, ev.tipo, ev.pagamento.data)) conf.push({ ev, ticker: ev.ticker, pag: ev.pagamento.data, v: ev.valor, tipo: ev.tipo });
+  } else {
+    for (const a of S.ativos.filter(k => k.qtd > 0 && Array.isArray(k.divs))) for (const d of a.divs) {
+      if (!(d.v > 0)) continue;
+      if (d.pag ? d.pag >= t : (d.com && d.com >= t)) agenda.push({ a, ticker: a.ticker, com: d.com, pag: d.pag || null, v: d.v, tipo: d.t });
+      else if (d.pag && d.pag < t && d.pag >= diaMenos(t, 60) && !jaReg(a.ticker, d.t, d.pag)) conf.push({ ticker: a.ticker, pag: d.pag, v: d.v, tipo: d.t });
+    }
+    agenda.sort((x, y) => (x.pag || '9999').localeCompare(y.pag || '9999'));
   }
-  for (const a of held.filter(k => k.classe === 'fiis')) {
-    const ds = a.divs.filter(d => d.pag < t).slice(0, 3);
-    if (ds.length < 3 || items.some(i => i.ticker === a.ticker)) continue;
-    const pag = addMonths(ds[0].pag, 1); if (pag < t) continue;
-    const v = ds.reduce((s, d) => s + d.v, 0) / 3;
-    items.push({ a, ticker: a.ticker, com: '—', pag, v, tipo: 'RENDIMENTO', total: a.qtd * v, st: 'Provisionado' });
-  }
-  items.sort((x, y) => x.pag.localeCompare(y.pag)); conf.sort((x, y) => y.pag.localeCompare(x.pag));
-  const mes = t.slice(0, 7), lim = addMonths(t, -12);
-  const rec = S.proventos.slice().sort((x, y) => y.data.localeCompare(x.data));
+  conf.sort((x, y) => y.pag.localeCompare(x.pag));
+  // recebidos = só lançamentos liquidados até hoje (registro manual/importado com data futura não conta)
+  const mes = t.slice(0, 7), lim = diaMenos(t, 365);
+  const rec = S.proventos.filter(p => p.data <= t).sort((x, y) => y.data.localeCompare(x.data));
   const recMes = rec.filter(p => p.data.slice(0, 7) === mes).reduce((s, p) => s + p.total, 0);
-  const r12 = rec.filter(p => p.data >= lim);
+  const r12 = rec.filter(p => p.data > lim);
   const first = r12.length ? r12[r12.length - 1].data : t;
   const meses = clamp((+t.slice(0, 4) - +first.slice(0, 4)) * 12 + (+t.slice(5, 7) - +first.slice(5, 7)) + 1, 1, 12);
   const sum12 = r12.reduce((s, p) => s + p.total, 0), media = sum12 / meses;
+  // YoC 12m = soma RECEBIDA em 12 meses ÷ custo atual (sem anualizar mês isolado)
   const comPM = S.ativos.filter(a => a.pm > 0 && a.qtd > 0), custo = comPM.reduce((s, a) => s + a.qtd * a.pm * (a.moeda === 'USD' ? S.fx : 1), 0);
   const tk = new Set(comPM.map(a => a.ticker));
-  const rendPM = r12.filter(p => tk.has(p.ticker)).reduce((s, p) => s + p.total, 0) / meses * 12;
-  return { items, conf, rec, recMes, previsto: items.reduce((s, i) => s + i.total, 0), media, meses, yoc: custo > 0 && rendPM > 0 ? rendPM / custo * 100 : null };
+  const rendPM = r12.filter(p => tk.has(p.ticker)).reduce((s, p) => s + p.total, 0);
+  return { agenda, fonte, conf, rec, recMes, abertos: agenda.length, media, meses, yoc: custo > 0 && rendPM > 0 ? rendPM / custo * 100 : null };
+}
+// ── Central de notificações de proventos (aba 2) ──
+const FL = { tk: '', tipo: '', per: '', pag: '', cat: '', lida: '', lim: 40 };
+const OPT = (v, rot, sel) => `<option value="${esc(v)}"${v === sel ? ' selected' : ''}>${esc(rot)}</option>`;
+const ROT_PAG = { confirmado: 'Pagamento confirmado', informado: 'Data informada pela B3', ate: 'Pagamento “até”', previsao: 'Previsão de mês', indefinido: 'Data não divulgada', pago: 'Pago', cancelado: 'Cancelado' };
+const ROT_CAT = { novo: 'Novos (até 3 dias)', anuncio: 'Anúncio', atrasado: 'Identificado com atraso', atualizacao: 'Atualização', confirmacao: 'Confirmação de pagamento', cancelamento: 'Cancelamento', historico: 'Histórico', sem_data: 'Data do anúncio não confirmada' };
+function centralHTML() {
+  const h = n => `<div class="row sp"><h2>Central de proventos${n ? ` <span class="chip info">${n} não lida(s)</span>` : ''}</h2><button class="btn ghost sm" id="pcRe" aria-label="Atualizar">${svgI('refresh')}</button></div>`;
+  if (!PR) return h(0) + '<p class="sm" style="color:var(--warn)">As regras de proventos (proventos_regras.js) não carregaram. Recarregue o app com internet.</p>';
+  if (PEst === 'carregando') return h(0) + '<span class="skel w80"></span><span class="skel lg"></span><span class="skel lg"></span><span class="skel w60"></span><p class="sm mut" aria-live="polite">Carregando o monitoramento de proventos…</p>';
+  if (PEst === 'ausente') return h(0) + '<p class="sm mut">Monitoramento ainda não publicado: o robô de proventos ainda não gerou <code>proventos_eventos.json</code>. Os avisos de anúncio chegam pelo ntfy do servidor; o restante do app funciona normalmente.</p>';
+  if (PEst === 'erro') return h(0) + `<p class="sm" style="color:var(--warn)">Não foi possível ler <code>proventos_eventos.json</code> (${esc(PEerr)}). Sem conexão ou arquivo indisponível.</p>`;
+  const agora = new Date(), L = lidasLS(), evs = eventosPE(), nl = evs.filter(ev => !lidaEv(ev, L)).length;
+  const lista = filtrarEventos(evs, FL, L, agora), mig = lerLS(MIG_KEY, null);
+  const tks = [...new Set(evs.map(e => e.ticker))].sort(), tipos = [...new Set(evs.map(e => PR.normalizarTipo(e.tipo) || 'OUTRO'))].sort();
+  const filtros = `<div class="g3 pcf" id="pcF">
+    <label>Ativo<select data-f="tk">${OPT('', 'Todos', FL.tk)}${tks.map(t => OPT(t, t, FL.tk)).join('')}</select></label>
+    <label>Tipo<select data-f="tipo">${OPT('', 'Todos', FL.tipo)}${tipos.map(t => OPT(t, TIPO_NOME[t] || t, FL.tipo)).join('')}</select></label>
+    <label>Período<select data-f="per">${[['', 'Tudo'], ['7', '7 dias'], ['30', '30 dias'], ['90', '90 dias'], ['365', '12 meses']].map(([v, r]) => OPT(v, r, FL.per)).join('')}</select></label>
+    <label>Pagamento<select data-f="pag">${OPT('', 'Todos', FL.pag)}${Object.entries(ROT_PAG).map(([v, r]) => OPT(v, r, FL.pag)).join('')}</select></label>
+    <label>Evento<select data-f="cat">${OPT('', 'Todos', FL.cat)}${Object.entries(ROT_CAT).map(([v, r]) => OPT(v, r, FL.cat)).join('')}</select></label>
+    <label>Leitura<select data-f="lida">${[['', 'Todas'], ['nao', 'Não lidas'], ['sim', 'Lidas']].map(([v, r]) => OPT(v, r, FL.lida)).join('')}</select></label></div>`;
+  const linha = ev => {
+    const c = categoriaEv(ev, agora), lida = lidaEv(ev, L);
+    let pg = ''; try { pg = PR.textoPagamento(ev, PR.hojeBR(agora))[0] || ''; } catch (e) {}
+    return `<div class="pev${lida ? '' : ' nl'}" data-evk="${esc(ev.chave)}"><div class="row sp"><span><b>${esc(ev.ticker)}</b> <span class="mut sm">${esc(nomeTipo(ev.tipo))}</span></span><span class="chip ${c.cor || 'mut'}">${esc(c.rotulo)}</span></div>
+      <div class="sm">R$ ${valPorUn(ev.valor)} por ${unidadeEv(ev)}${ev.valorBase === 'liquido' ? ' (líquido)' : ''} · ${esc(pg)}</div><div class="sm mut">${esc(PR.textoAnuncio(ev, agora))}</div></div>`;
+  };
+  return h(nl) + `${mig ? `<p class="sm mut">Sincronização concluída em ${fmtInst(mig.em)}: ${mig.historicos} registros históricos, ${mig.novos} novos anúncios.</p>` : ''}${filtros}
+    <div class="row sp" style="margin:8px 0 2px"><span class="sm mut">${lista.length} de ${evs.length} registro(s) · ordem: data oficial do anúncio</span>${nl ? '<button class="btn ghost sm" id="pcAll">Marcar todas como lidas</button>' : ''}</div>
+    ${lista.slice(0, FL.lim).map(linha).join('') || '<p class="mut sm">Nenhum registro com esses filtros.</p>'}
+    ${lista.length > FL.lim ? `<button class="btn ghost block sm" id="pcMais" style="margin-top:8px">Mostrar mais (${lista.length - FL.lim})</button>` : ''}
+    <p class="sm mut" style="margin-top:8px">Toque num registro para ver os detalhes. O aviso no celular é enviado pelo servidor (ntfy), uma vez por anúncio; o app só mostra aqui, sem repetir.</p>`;
+}
+function renderCentral() {
+  const el = $('#pcCard'); if (!el) return;
+  el.innerHTML = centralHTML();
+  const re = $('#pcRe', el); if (re) re.onclick = () => carregarProventos(true);
+  $$('#pcF select', el).forEach(s => s.onchange = () => { FL[s.dataset.f] = s.value; FL.lim = 40; renderCentral(); });
+  $$('[data-evk]', el).forEach(d => d.onclick = () => abrirEvento(d.dataset.evk));
+  const all = $('#pcAll', el); if (all) all.onclick = () => { marcarLidas(eventosPE()); renderCentral(); refreshHeader(); };
+  const mais = $('#pcMais', el); if (mais) mais.onclick = () => { FL.lim += 40; renderCentral(); };
+}
+function abrirEvento(chave) {
+  if (!PR) return;
+  const ev = eventosPE().find(e => e.chave === chave); if (!ev) return;
+  let av; try { av = avisoDe(ev); } catch (e) { av = { titulo: ev.ticker + ' — ' + nomeTipo(ev.tipo), corpo: 'Não foi possível montar o aviso: ' + (e.message || e) }; }
+  const an = ev.anuncio || {}, link = [an.link, ev.link].find(u => /^https:\/\//i.test(u || ''));
+  const avs = Array.isArray(ev.avisos) ? ev.avisos : [], ROT_AV = { enviado: 'enviado', incerto: 'incerto (sem confirmação do ntfy; não reenviado)', falhou: 'falhou' };
+  const body = `<div class="pre">${esc(av.corpo)}</div>
+    <p class="sm mut" style="margin-top:10px">Detectado pelo robô em ${fmtInst(ev.detectadoEm)} — complemento; a data que vale é a do anúncio oficial${an.fonte ? ` (${esc(an.fonte)}${an.protocolo ? ', protocolo ' + esc(an.protocolo) : ''})` : ''}.${ev.atualizadoEm ? (ev.atualizadoDaFonte === true ? ' Última atualização divulgada pela fonte: ' : ' Última atualização detectada pelo robô: ') + fmtInst(ev.atualizadoEm) + '.' : ''}</p>
+    ${link ? `<a class="btn ghost sm" href="${esc(link)}" target="_blank" rel="noopener">Abrir documento da fonte</a>` : '<p class="sm mut">Fonte sem link público.</p>'}
+    ${avs.length ? `<h3>Avisos do servidor (ntfy)</h3>${avs.map(x => `<div class="sm">${fmtInst(x.em)} · ${esc(x.tipo || '')} · ${esc(ROT_AV[x.status] || x.status || '—')}</div>`).join('')}` : ''}`;
+  sheet(av.titulo, body, null);
+  marcarLidas([ev]); renderCentral(); refreshHeader();
+}
+// ── Painel "Monitoramento de mercado" (saúde do robô de proventos) ──
+const NOME_FONTE = { b3: 'B3', cvm_rad: 'CVM RAD', fundosnet: 'Fundos.NET', yahoo: 'Yahoo (reserva)' };
+const COR_ST = { atualizado: 'ok', parcial: 'warn', atrasado: 'warn', fonte_indisponivel: 'warn', falha: 'bad', inativo: 'bad' };
+function monitorHTML() {
+  const vv = x => x == null || x === '' ? '—' : typeof x === 'number' ? nf(x, 0) : esc(String(x));
+  const lin = (r, v) => `<div class="row sp sm" style="padding:3px 0;border-bottom:1px solid var(--line)"><span class="mut">${r}</span><b style="text-align:right">${v}</b></div>`;
+  const tit = '<h2>Monitoramento de mercado</h2>';
+  if (!PR) return tit + '<p class="sm mut">—</p>';
+  if (PEst === 'carregando') return tit + '<span class="skel w60"></span><span class="skel"></span><span class="skel w80"></span><span class="skel"></span>';
+  if (PEst === 'ausente') return tit + '<p class="sm"><span class="chip mut">Monitoramento ainda não publicado</span></p>';
+  if (PEst === 'erro') return tit + `<p class="sm"><span class="chip bad">Falha de sincronização</span></p><p class="sm mut">O app não conseguiu ler o arquivo do robô (${esc(PEerr)}).</p>`;
+  const sd = PE.saude && typeof PE.saude === 'object' ? PE.saude : null, agora = new Date(), st = statusMonitor(sd, agora);
+  if (!sd) return tit + '<p class="sm"><span class="chip mut">—</span> O arquivo do robô não trouxe o bloco de saúde.</p>';
+  const hoje = PR.hojeBR(agora), ontem = diaMenos(hoje, 1), dias = sd.dias && typeof sd.dias === 'object' ? sd.dias : {}, dH = dias[hoje] || {}, dO = dias[ontem] || {};
+  const fontes = sd.fontes && typeof sd.fontes === 'object' ? Object.entries(sd.fontes) : [];
+  const fH = fontes.map(([k, f]) => { f = f || {}; return lin(esc(NOME_FONTE[k] || k), `${f.ok === true ? '<span style="color:var(--ok)">ok</span>' : f.ok === false ? '<span style="color:var(--bad)">indisponível</span>' : '—'} · última consulta ok ${fmtInst(f.ultimaConsultaOk)}${f.ultimoErro ? `<br><span class="mut">${esc(String(f.ultimoErro).slice(0, 120))}</span>` : ''}`); }).join('');
+  const falhas = Array.isArray(sd.falhas) ? sd.falhas : [], sinc = Array.isArray(PE.sincronizacoes) && PE.sincronizacoes.length ? PE.sincronizacoes[PE.sincronizacoes.length - 1] : null;
+  return tit + `<p class="sm"><span class="chip ${COR_ST[st.cod] || 'mut'}">${esc(st.rotulo)}</span>${st.ajustado ? ' <span class="mut">(pela idade da última execução)</span>' : ''}</p>
+    ${lin('Última verificação', fmtInst(sd.ultimaExecucao))}${lin('Última sincronização bem-sucedida', fmtInst(sd.ultimaExecucaoOk))}${lin('Próxima execução prevista', fmtInst(sd.proximaExecucaoPrevista))}
+    ${lin('Ativos monitorados', vv(sd.ativosMonitorados))}${lin('Novos anúncios hoje / ontem', vv(dH.novos) + ' / ' + vv(dO.novos))}${lin('Atualizações hoje', vv(dH.atualizacoes))}
+    ${lin('Históricos importados hoje', vv(dH.historicos))}${lin('Avisos enviados hoje (ntfy)', vv(dH.avisosEnviados))}${lin('Avisos incertos', vv(sd.avisosIncertos))}
+    ${lin('Tempo médio de detecção', sd.tempoMedioDeteccaoMin != null && Number.isFinite(+sd.tempoMedioDeteccaoMin) ? nf(+sd.tempoMedioDeteccaoMin, 0) + ' min' : '—')}${lin('Falhas hoje', vv(dH.falhas))}
+    <h3>Fontes</h3>${fH || '<p class="sm mut">—</p>'}
+    ${falhas.length ? `<h3>Falhas recentes</h3>${falhas.slice(0, 8).map(f => `<div class="sm mut">• ${esc(String(f).slice(0, 160))}</div>`).join('')}` : ''}
+    <p class="sm mut" style="margin-top:8px">Arquivo gerado em ${fmtInst(PE.geradoEm)}${sinc && sinc.resumo ? ' · ' + esc(sinc.resumo) : ''}. Horários de Brasília.</p>`;
 }
 function rProv() {
-  const P = provCalc(), t = today();
+  const P = provCalc(), t = PR ? PR.hojeBR() : today();
   const ms = []; for (let i = 11; i >= 0; i--) ms.push(addMonths(t.slice(0, 8) + '01', -i).slice(0, 7));
-  const rv = Object.fromEntries(ms.map(m => [m, 0])); S.proventos.forEach(p => { const m = p.data.slice(0, 7); if (m in rv) rv[m] += p.total; });
-  const pv = {}; P.items.forEach(i => { const m = i.pag.slice(0, 7); pv[m] = (pv[m] || 0) + i.total; });
-  const mx = Math.max(1, ...ms.map(m => rv[m] + (m === t.slice(0, 7) ? pv[m] || 0 : 0)));
-  const bars = ms.map(m => { const h = rv[m] / mx * 100, hp = (m === t.slice(0, 7) ? (pv[m] || 0) : 0) / mx * 100; return `<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%"><div style="width:100%;height:${hp}%;background:#60A5FA55;border-radius:3px 3px 0 0"></div><div style="width:100%;height:${h}%;background:var(--ok);border-radius:${hp ? 0 : '3px 3px'} 0 0;min-height:${rv[m] ? 2 : 0}px"></div><small style="font-size:9px;color:var(--mut);margin-top:3px">${m.slice(5)}</small></div>`; }).join('');
+  const rv = Object.fromEntries(ms.map(m => [m, 0])); P.rec.forEach(p => { const m = p.data.slice(0, 7); if (m in rv) rv[m] += p.total; });
+  const mx = Math.max(1, ...ms.map(m => rv[m]));
+  const bars = ms.map(m => { const h = rv[m] / mx * 100; return `<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%"><div style="width:72%;height:${h}%;background:linear-gradient(180deg,var(--ok),var(--em-d));border-radius:5px 5px 2px 2px;min-height:${rv[m] ? 3 : 0}px;transition:height .6s var(--ease)"></div><small style="font-size:9.5px;color:var(--mut);margin-top:4px">${m.slice(5)}</small></div>`; }).join('');
   const sem = S.ativos.some(a => a.qtd > 0 && a.divs && a.divs.length);
-  const ag = P.items.map(i => `<div class="buy"><div><b>${esc(i.ticker)}</b> <span class="chip ${i.st === 'Anunciado' ? 'info' : 'ok'}">${i.st}</span><div class="sm mut">Com ${dBR(i.com)} · Pgto ${dBR(i.pag)} · ${esc(i.tipo)}${ehJCP(i.tipo) ? ' (líq. 15% IR)' : ''}</div></div><div style="text-align:right"><b>${brl(i.total)}</b><div class="sm mut">${nf(i.a.qtd, 0)} × ${nf(i.v, 4)}</div></div></div>`).join('');
-  const cf = P.conf.map(i => `<div class="buy"><div><b>${esc(i.ticker)}</b> <span class="mut sm">pgto ${dBR(i.pag)} · ${esc(i.tipo)}</span></div><div style="text-align:right"><b>${brl(i.total)}</b> <button class="btn sm" data-cf="${esc(i.ticker)}|${i.pag}">✔ Recebi</button></div></div>`).join('');
-  $('#t2').innerHTML = `<div class="card"><h2>Proventos</h2><div class="kpi"><div><small>Recebido no mês</small><b style="color:var(--ok)">${brl(P.recMes)}</b></div><div><small>Previsto a receber</small><b style="color:var(--info)">${brl(P.previsto)}</b></div><div><small>Renda média mensal (${P.meses}m)</small><b>${brl(P.media)}</b></div><div><small>Yield on Cost (a.a.)</small><b>${P.yoc != null ? pc(P.yoc) : '—'}</b></div></div>
-    ${P.yoc == null ? '<p class="sm mut">YoC precisa do preço médio (aba 1 → ✎ classe) e de proventos registrados.</p>' : ''}</div>
-  <div class="card"><h2>Agenda de dividendos previstos</h2>${ag || `<p class="mut sm">${sem ? 'Nenhum pagamento futuro anunciado.' : 'Sem dados: cole o token da Brapi em ⚙ e toque em “Atualizar Cotações” na aba 1.'}</p>`}
-    <p class="sm mut">🔵 Anunciado = declarado pela empresa/fundo (Brapi). 🟢 Provisionado = estimativa pela média dos 3 últimos rendimentos do FII. Valores usam sua quantidade atual.</p></div>
+  const ag = P.fonte === 'pe'
+    ? P.agenda.map(ev => `<div class="buy pev" data-evk="${esc(ev.chave)}"><div><b>${esc(ev.ticker)}</b> <span class="chip info">${esc(nomeTipo(ev.tipo))}</span><div class="sm mut">${esc(PR.textoPagamento(ev, t).join(' '))}${ev.dataCom ? ' · Data-com ' + esc(PR.dataBR(ev.dataCom)) : ''}</div></div><div style="text-align:right"><b>R$ ${valPorUn(ev.valor)}</b><div class="sm mut">por ${unidadeEv(ev)}${ev.valorBase === 'liquido' ? ' (líquido)' : ' (bruto)'}</div></div></div>`).join('')
+    : P.agenda.map(i => `<div class="buy"><div><b>${esc(i.ticker)}</b> <span class="chip mut">${esc(nomeTipo(i.tipo))}</span><div class="sm mut">${i.pag ? `Pagamento: ${dBR(i.pag)} (data informada pela Brapi; pode ser prazo máximo)` : 'Data de pagamento não informada pela Brapi'}${i.com ? ' · Data-com ' + dBR(i.com) : ''}</div></div><div style="text-align:right"><b>R$ ${valPorUn(i.v)}</b><div class="sm mut">por ${i.a.classe === 'fiis' ? 'cota' : 'ação'}</div></div></div>`).join('');
+  const agVazio = P.fonte === 'pe' ? 'Nenhum pagamento futuro anunciado para os ativos em carteira.' : sem ? 'Nenhum pagamento futuro na Brapi.' : 'Sem dados: o monitoramento ainda não foi publicado e a Brapi não está configurada (⚙).';
+  const cf = P.conf.map(i => `<div class="buy"><div><b>${esc(i.ticker)}</b> <span class="mut sm">pgto ${dBR(i.pag)} · ${esc(nomeTipo(i.tipo))} · R$ ${valPorUn(i.v)} por ${i.ev ? unidadeEv(i.ev) : 'ação/cota'}</span></div><div style="text-align:right"><button class="btn sm" data-cf="${esc(i.ticker)}|${i.pag}|${esc(tipoN(i.tipo))}">Registrar valor</button></div></div>`).join('');
+  $('#t2').innerHTML = `<div class="card" id="pcCard"></div>
+  <div class="card"><h2>Proventos</h2><div class="kpi"><div><small>Recebido no mês</small><b style="color:var(--ok)">${brl(P.recMes)}</b></div><div><small>Pagamentos anunciados em aberto</small><b style="color:var(--info)">${P.abertos}</b></div><div><small>Renda média mensal (${P.meses}m de registros)</small><b>${brl(P.media)}</b></div><div><small>Yield on Cost 12m</small><b>${P.yoc != null ? pc(P.yoc) : '—'}</b></div></div>
+    <p class="sm mut">${P.yoc == null ? 'YoC precisa do preço médio (Carteira → Atualizar após compra → classe) e de proventos registrados. ' : ''}YoC 12m = proventos registrados nos últimos 12 meses ÷ custo atual (preço médio × quantidade), sem anualizar.</p></div>
+  <div class="card"><h2>Agenda de pagamentos</h2>${ag || `<p class="mut sm">${agVazio}</p>`}
+    <p class="sm mut">${P.fonte === 'pe' ? 'Fonte: robô de proventos (B3/CVM/Fundos.NET). Valores por ação ou cota; “até” é prazo máximo, não data confirmada.' : 'Fonte secundária (Brapi): a data pode ser prazo máximo. Valores por ação ou cota.'} O app não estima o total a receber.</p></div>
   ${S.dados && S.dados.aReceber && S.dados.aReceber.length ? `<div class="card"><h2>Valores em trânsito (BTG)</h2>${S.dados.aReceber.map(r => `<div class="row sp sm" style="padding:3px 0"><span>${esc(r.mes.split('-').reverse().join('/'))}</span><b>${brl(r.valor)}</b></div>`).join('')}<p class="sm mut">Proventos já provisionados pelo BTG, ainda não creditados.</p></div>` : ''}
-  ${cf ? `<div class="card"><h2>A confirmar (já pagos)</h2>${cf}<button class="btn ghost block sm" id="cfAll" style="margin-top:8px">Confirmar todos</button></div>` : ''}
-  <div class="card"><h2>Histórico recebido (12 meses)</h2><div style="display:flex;gap:3px;height:120px;align-items:flex-end">${bars}</div><p class="sm mut">Verde = recebido · azul = previsto no mês atual.</p>
+  ${cf ? `<div class="card"><h2>Conferir no extrato (já deveriam ter caído)</h2>${cf}<p class="sm mut">Informe o valor líquido que caiu no BTG: o app não presume quanto você recebeu.</p></div>` : ''}
+  <div class="card" id="pmCard">${monitorHTML()}</div>
+  <div class="card"><h2>Histórico recebido (12 meses)</h2><div style="display:flex;gap:3px;height:120px;align-items:flex-end;padding-top:6px;border-bottom:1px solid var(--line)">${bars}</div><p class="sm mut">Verde = recebido (registros até hoje).</p>
     <h3>Registrar provento recebido (BTG)</h3><div class="g2"><label>Ativo<select id="vT">${S.ativos.map(a => `<option>${esc(a.ticker)}</option>`).join('')}</select></label><label>Data<input type="date" id="vD" value="${t}"></label></div>
     <div class="g2" style="margin-top:6px"><label>Valor líquido total (R$)<input id="vV" inputmode="decimal"></label><label>Tipo<select id="vK"><option>DIVIDENDO</option><option>JCP</option><option>RENDIMENTO</option></select></label></div>
     <button class="btn block" id="vS" style="margin-top:8px">Registrar</button>
-    <h3>Últimos registros</h3>${P.rec.slice(0, 12).map(p => `<div class="row sp sm" style="padding:3px 0"><span>${dBR(p.data)} · <b>${esc(p.ticker)}</b> <span class="mut">${esc(p.tipo || '')}</span></span><span>${brl(p.total)} <button class="x" style="background:none;border:0;color:var(--mut)" data-pd="${p.id}">✕</button></span></div>`).join('') || '<p class="mut sm">Nenhum registro. O Maestri também pode enviar (aba 5).</p>'}</div>`;
+    <h3>Últimos registros</h3>${P.rec.slice(0, 12).map(p => `<div class="row sp sm" style="padding:3px 0"><span>${dBR(p.data)} · <b>${esc(p.ticker)}</b> <span class="mut">${esc(p.tipo || '')}</span></span><span>${brl(p.total)} <button class="x" style="background:none;border:0;color:var(--mut);cursor:pointer;padding:4px 6px" data-pd="${p.id}" aria-label="Apagar registro">✕</button></span></div>`).join('') || '<p class="mut sm">Nenhum registro. O Maestri também pode enviar (aba Alertas).</p>'}</div>`;
   const reg = (a, data, total, tipo, fonte) => { if (!S.proventos.some(p => p.ticker === a && p.data === data && p.tipo === tipo)) S.proventos.push({ id: 'v' + Date.now() + Math.random().toString(36).slice(2, 6), ticker: a, data, total, tipo, fonte }); };
-  $$('[data-cf]').forEach(b => b.onclick = () => { const [tk, d] = b.dataset.cf.split('|'), i = P.conf.find(x => x.ticker === tk && x.pag === d); reg(tk, d, +i.total.toFixed(2), i.tipo, 'brapi'); changed(); });
-  const ca = $('#cfAll'); if (ca) ca.onclick = () => { P.conf.forEach(i => reg(i.ticker, i.pag, +i.total.toFixed(2), i.tipo, 'brapi')); changed(); toast('Proventos confirmados'); };
+  // "Registrar valor": só preenche o formulário (ativo, data, tipo); o valor é o que o dono lê no extrato
+  $$('[data-cf]').forEach(b => b.onclick = () => {
+    const [tk, d, tp] = b.dataset.cf.split('|');
+    if ($('#vT') && [...$('#vT').options].some(o => o.value === tk)) $('#vT').value = tk;
+    $('#vD').value = d; $('#vK').value = tp === 'JCP' ? 'JCP' : tp === 'RENDIMENTO' || tp === 'AMORTIZACAO' ? 'RENDIMENTO' : 'DIVIDENDO';
+    $('#vV').value = ''; $('#vV').scrollIntoView({ block: 'center' }); $('#vV').focus();
+  });
+  renderCentral();
+  $$('#t2 .buy[data-evk]').forEach(d => d.onclick = () => abrirEvento(d.dataset.evk));
   $('#vS').onclick = () => { const v = num($('#vV').value), d = $('#vD').value; if (!(v > 0) || !d) return toast('Informe data e valor'); reg($('#vT').value, d, v, $('#vK').value, 'manual'); changed(); toast('Provento registrado'); };
   $$('[data-pd]').forEach(b => b.onclick = () => { S.proventos = S.proventos.filter(p => p.id !== b.dataset.pd); changed(); });
 }
@@ -625,30 +1061,33 @@ function rProv() {
 // ───────────────────────── ABA 5 ─────────────────────────
 function r4() {
   const al = gerarAlertas(), perm = 'Notification' in window ? Notification.permission : 'unsupported';
-  const ic = { danger: '🔴', warn: '🟡', info: '🔵', ok: '🟢' };
-  const feed = [...S.custom.map(c => ({ ...c, custom: true })), ...al].map(a => `<div class="alert ${a.n}"><span style="font-size:14px">${ic[a.n] || '🔵'}</span><div><b>${esc(a.t)}</b>${a.d ? `<span>${esc(a.d)}</span>` : ''}${a.custom ? `<span style="font-size:11px">Maestri · ${new Date(a.ts).toLocaleString('pt-BR')}</span>` : ''}</div>${a.custom ? `<button class="x" data-c="${a.id}">✕</button>` : ''}</div>`).join('');
+  // Feed em 3 grupos (só apresentação; a lista e a ordem de cada grupo vêm de gerarAlertas/S.custom)
+  const acao = al.filter(a => a.n === 'danger' || a.n === 'warn'), saber = al.filter(a => a.n !== 'danger' && a.n !== 'warn'), com = S.custom.map(c => ({ ...c, custom: true }));
+  const grp = (t, l, k = 5) => l.length ? `<div class="al-group">${t} · ${l.length}</div>${l.slice(0, k).map(a => alertaHTML(a)).join('')}${l.length > k ? `<details class="al-rest"><summary>Ver mais ${l.length - k}</summary>${l.slice(k).map(a => alertaHTML(a)).join('')}</details>` : ''}` : '';
+  const feed = (acao.length + saber.length + com.length) ? `<div class="al-sum"><div class="${acao.length ? 'bad' : 'ok'}"><b>${acao.length}</b><small>pedem sua atenção</small></div><div class="gold"><b>${com.length}</b><small>informes do Comitê e do robô</small></div><div><b>${saber.length}</b><small>para acompanhar</small></div></div>`
+    + grp('Pedem sua atenção', acao) + grp('Do Comitê e do robô', com) + grp('Para acompanhar', saber) : '';
   const evs = S.eventos.filter(e => daysTo(e.data) >= -1).sort((a, b) => a.data.localeCompare(b.data));
-  const evH = evs.map(e => `<div class="alert info"><div><b>${esc(e.ticker)} — ${esc(e.titulo || 'Balanço')}</b><span>${dBR(e.data)} (${daysTo(e.data) <= 0 ? 'hoje' : 'em ' + daysTo(e.data) + ' dias'})</span><div class="row" style="margin-top:6px"><button class="btn sm" data-w="${e.id}">▶ Abrir Webcast</button><button class="btn ghost sm" data-ed2="${e.id}">🗑</button></div></div></div>`).join('');
+  const evH = evs.map(e => `<div class="alert info"><div><b>${esc(e.ticker)} — ${esc(e.titulo || 'Balanço')}</b><span>${dBR(e.data)} (${daysTo(e.data) <= 0 ? 'hoje' : 'em ' + daysTo(e.data) + ' dias'})</span><div class="row" style="margin-top:6px"><button class="btn sm" data-w="${e.id}">${svgI('play')} Abrir webcast</button><button class="btn ghost sm" data-ed2="${e.id}" aria-label="Apagar evento">${svgI('trash')}</button></div></div></div>`).join('');
   const D = S.dados || {}, B = D.boletim, RF = D.politicaRF;
-  const bol = `<div class="card"><div class="row sp"><h2>Boletim do Robô CIO</h2><button class="btn ghost sm" id="dRe">⟳ Recarregar</button></div>
+  const bol = `<div class="card"><div class="row sp"><h2>Boletim do Robô CIO</h2><button class="btn ghost sm" id="dRe">${svgI('refresh')} Recarregar</button></div>
     ${B ? `<div class="sm mut">${esc(B.tipo === 'mensal' ? 'Comitê Mensal' : B.tipo === 'diario' ? 'Cobertura diária 18:30' : 'Boletim')} · ${esc(B.data || '')}</div><div style="white-space:pre-wrap;margin-top:6px">${esc(B.texto || '')}</div>${lis('Destaques', B.itens)}` : '<p class="mut sm">Nenhum boletim ainda — o robô das 18:30 publica aqui.</p>'}
     ${RF ? `<div class="alert info" style="margin-top:8px"><div><b>Renda Fixa anticíclica: IPCA+ ${nf(RF.ipcaLongoAtual, 2)}% a.a.</b><span>${esc(RF.regraAtual || '')}</span></div></div>` : ''}
     <p class="sm mut">${D.versao ? 'Dados do Comitê: ' + esc(D.versao.replace('T', ' ')) + (D.aviso ? ' — ' + esc(D.aviso) : '') : 'carteira_dados.json ainda não carregado.'}</p></div>`;
-  $('#t5').innerHTML = `${bol}<div class="card"><h2>Feed de alertas</h2>${feed || '<p class="mut">Tudo em ordem.</p>'}</div>
+  $('#t5').innerHTML = `<div class="card"><h2>Alertas</h2><p class="sm mut" style="margin:-6px 0 10px">Cada aviso começa pelo que aconteceu, em linguagem simples; o detalhe técnico vem logo abaixo.</p>${feed || `<div class="al-empty"><i>${svgI('check', '')}</i><b>Tudo em ordem</b><span class="sm">Nenhum alerta agora.</span></div>`}</div>${bol}
   <div class="card"><h2>Calendário de balanços & webcasts</h2>${evH || '<p class="mut sm">Nenhum evento. Cadastre abaixo ou o Maestri envia em <code>eventos</code>.</p>'}
     <div class="g2" style="margin-top:8px"><label>Ticker<select id="eT">${S.ativos.map(a => `<option>${esc(a.ticker)}</option>`).join('')}</select></label><label>Data<input type="date" id="eD" value="${today()}"></label></div>
     <div class="g2" style="margin-top:6px"><label>Evento<input id="eN" value="Balanço 4T"></label><label>Link do webcast (opcional)<input id="eW" placeholder="https://…"></label></div>
     <button class="btn ghost block" id="eA" style="margin-top:8px">Adicionar evento</button>
     <p class="sm mut">A Brapi não fornece calendário de balanços. Sem link, o botão busca “webcast resultado” do ativo no Google.</p></div>
   <div class="card"><h2>Notificações no Android</h2><p class="sm mut">Status: <b>${perm === 'granted' ? '✅ ativadas' : perm === 'denied' ? '⛔ bloqueadas (libere nas configurações do site)' : perm === 'unsupported' ? 'não suportado neste navegador' : 'desativadas'}</b></p>
-    <div class="row"><button class="btn" id="nOn">🔔 Ativar notificações</button><button class="btn ghost" id="nTest">Testar</button></div>
-    <p class="sm mut">Com o app instalado: alertas críticos, proventos do dia e balanços próximos disparam ao abrir o app e, no Chrome Android, em verificações periódicas (o Android decide a frequência). Push de servidor exige servidor próprio com chaves VAPID — o service worker já tem o handler <code>push</code>.</p></div>
+    <div class="row"><button class="btn" id="nOn">${svgI('bell')} Ativar notificações</button><button class="btn ghost" id="nTest">Testar</button></div>
+    <p class="sm mut">Com o app instalado: alertas críticos, pagamento de provento <b>confirmado</b> no dia e balanços próximos disparam ao abrir o app e, no Chrome Android, em verificações periódicas (o Android decide a frequência). Cada aviso sai uma vez só, mesmo com várias abas abertas. <b>Anúncios de proventos</b> chegam pelo ntfy do servidor; o app não repete esse aviso e os mostra na Central de proventos (aba Proventos).</p></div>
   <div class="card"><h2>Sincronizar com o Maestri</h2>
-    <div class="row"><button class="btn" id="mF">⟳ Sincronizar agora</button><button class="btn ghost sm" id="mC">⚙ URL / chave</button></div>
+    <div class="row"><button class="btn" id="mF">${svgI('sync')} Sincronizar agora</button><button class="btn ghost" id="mC">URL / chave</button></div>
     <p class="sm mut">${S.settings.url ? 'URL: ' + esc(S.settings.url.slice(0, 60)) : 'Nenhuma URL configurada.'}${S.ultSync ? '<br>Última sync: ' + new Date(S.ultSync.ts).toLocaleString('pt-BR') + ' — ' + esc(S.ultSync.msg) : ''}</p>
     <label>Ou cole aqui (JSON, CSV ou texto: uma linha = um alerta)<textarea id="mT" placeholder='{"ativos":[{"ticker":"ITSA4","qtd":8,"pm":9.8}],"proventos":[{"ticker":"HGLG11","data":"2026-12-14","total":1.2}],"eventos":[{"ticker":"ITSA4","data":"2027-02-10","titulo":"Balanço 4T","webcast":"https://…"}],"alertas":[{"titulo":"…","nivel":"warn"}]}'></textarea></label>
     <button class="btn block" id="mA" style="margin-top:8px">Aplicar</button></div>
-  <div class="card"><h2>Lembretes mensais</h2>${S.lembretes.map(l => `<div class="row sp" style="margin-bottom:6px"><span>${esc(l.texto)} <span class="mut sm">· dia ${l.dia}</span></span><button class="btn ghost sm" data-l="${l.id}">🗑</button></div>`).join('')}
+  <div class="card"><h2>Lembretes mensais</h2>${S.lembretes.map(l => `<div class="row sp" style="margin-bottom:6px"><span>${esc(l.texto)} <span class="mut sm">· dia ${l.dia}</span></span><button class="btn ghost sm" data-l="${l.id}" aria-label="Apagar lembrete">${svgI('trash')}</button></div>`).join('')}
     <div class="g2" style="margin-top:8px"><input id="lT" placeholder="Novo lembrete"><input id="lD" inputmode="numeric" placeholder="Dia do mês (1–28)"></div><button class="btn ghost block" id="lA" style="margin-top:6px">Adicionar lembrete</button></div>`;
   $$('[data-c]').forEach(b => b.onclick = () => { S.custom = S.custom.filter(c => c.id != b.dataset.c); changed(); });
   $$('[data-w]').forEach(b => b.onclick = () => { const e = S.eventos.find(x => x.id === b.dataset.w); const u = /^https?:\/\//.test(e.webcast || '') ? e.webcast : 'https://www.google.com/search?q=' + encodeURIComponent(e.ticker + ' webcast teleconferência resultados RI'); window.open(u, '_blank', 'noopener'); });
@@ -745,12 +1184,13 @@ function aplicarDados(j) {
     const keep = { divs: a.divs, prev: a.prev };
     // Campos legados (Brapi) nunca sobrevivem: o JSON do Comitê é a única fonte dos números de valuation.
     for (const k of ['graham', 'pvpAuto', 'dy', 'd12', 'justo', 'bazin', 'pvp']) delete a[k];
-    Object.assign(a, u, { id });
-    a.precoVivo = null; // dado novo do Comitê substitui a cotação ao vivo antiga
+    Object.assign(a, u, { id }); a.qtdBase = a.qtd ?? 0; a.pmBase = a.pm ?? null;
+    a.precoVivo = null; a.precoVivoEm = null; // dado novo do Comitê substitui a cotação ao vivo antiga
     a.divs = u.divs || keep.divs || []; a.prev = keep.prev ?? null;
   }
   S.ativos = S.ativos.filter(a => ids.has(a.id) || (a.alvo && !(a.qtd > 0))); // posições fora do arquivo saem; lista-alvo fica
   const arr = x => Array.isArray(x) ? x : x ? [x] : [];
+  S.lancApl = arr(j.lancamentosAplicados).map(String); lancRefazer();
   for (const al of arr(j.alertas)) {
     const key = 'robo-' + (al.id || (al.data || '') + (al.titulo || ''));
     if (S.custom.some(c => c.key === key)) continue;
@@ -782,7 +1222,7 @@ async function sincronizar(manual) {
 async function notify(title, body, tag, force) {
   if (!('Notification' in window) || Notification.permission !== 'granted') { if (force) toast('Ative as notificações primeiro'); return false; }
   try {
-    const reg = 'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration() : null;
+    const reg = navigator.serviceWorker ? await navigator.serviceWorker.getRegistration() : null;
     if (reg) await reg.showNotification(title, { body, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag }); else new Notification(title, { body });
     return true;
   } catch (e) { if (force) toast('Não foi possível notificar'); return false; }
@@ -797,22 +1237,46 @@ async function ativarNotif() {
   } else toast('Permissão negada');
   r4();
 }
+// Periodic sync (sw.js): cada item tem o DIA em que vale; o sw só mostra itens do dia, uma vez por chave.
+// Nada de texto relativo ("em N dias") que envelhece: o lembrete de pagamento é escrito para o próprio dia do pagamento.
+const chaveAviso = (id, dia, unico) => unico ? id : id + '@' + dia;
 function pushAlertsToSW() {
   try {
-    const crit = gerarAlertas().filter(a => a.n === 'danger' || a.n === 'warn' || a.notif).map(a => a.t);
-    if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({ type: 'alerts', alerts: crit });
+    if (!navigator.serviceWorker || !navigator.serviceWorker.controller) return;
+    const hoje = PR ? PR.hojeBR() : today(), av = lerAv(), itens = [];
+    for (const a of gerarAlertas()) if (!a.pg && (a.n === 'danger' || a.notif)) itens.push({ id: a.id, t: a.t, d: a.d || '', dia: hoje });
+    if (PR && PEst === 'ok') for (const ev of pagConfirmados(eventosPE(), heldSet(), hoje, diaMenos(hoje, -7))) {
+      const dia = ev.pagamento.data, tx = textoAvisoPagamento(ev, dia);
+      itens.push({ id: 'pg:' + ev.chave + '|' + dia, t: tx.titulo, d: tx.corpo, dia, unico: true });
+    }
+    navigator.serviceWorker.controller.postMessage({ type: 'alerts', v: 2, itens: itens.filter(x => !av[chaveAviso(x.id, x.dia, x.unico)]) });
   } catch (e) {}
 }
+// Ao abrir: alertas críticos (máx. 3 por abertura, 1x por dia) + lembrete de pagamento CONFIRMADO no dia (faixa própria, 1x por evento).
+// Anúncio de provento NÃO dispara notificação aqui (servidor/ntfy). Reivindica no localStorage ANTES de notificar.
 async function alertasAoAbrir() {
   if (!('Notification' in window) || Notification.permission !== 'granted') return;
-  const d = today(); let n = 0;
-  for (const a of gerarAlertas()) {
-    if (a.n !== 'danger' && !a.notif) continue;
-    const anuncio = a.id.startsWith('an-');
-    if (anuncio ? S.notified[a.id] : (S.notified[a.id] === d || n >= 3)) continue;
-    if (await notify(a.t, a.d, a.id)) { S.notified[a.id] = anuncio ? true : d; if (!anuncio) n++; }
+  if (alertasAoAbrir.run) { alertasAoAbrir.again = true; return; }   // dados novos chegaram no meio: roda de novo ao terminar
+  alertasAoAbrir.run = true; alertasAoAbrir.again = false;
+  try {
+    const d = PR ? PR.hojeBR() : today(); let n = 0;
+    for (const a of gerarAlertas()) {
+      if (a.n !== 'danger' && !a.notif) continue;
+      if (!a.pg && n >= 3) continue;
+      const k = chaveAviso(a.id, d, !!a.pg);
+      if (lerAv()[k] || await jaMostradoSW(k) || !(await reivindicar(k))) continue;
+      if (await notify(a.t, a.d, a.id)) { avisarSW(k); if (!a.pg) n++; }
+    }
+  } finally { alertasAoAbrir.run = false; if (alertasAoAbrir.again) setTimeout(alertasAoAbrir, 50); }
+}
+// Migração v2: chaves antigas ('an-' anúncio, 'p-' pagamento) não geram reaviso; avisos diários já dados hoje são herdados
+function migrarAvisosLegados() {
+  const old = S.notified || {}, av = lerAv(), d = today(); let mudou = false;
+  for (const [id, v] of Object.entries(old)) {
+    if (!id.startsWith('an-') && !id.startsWith('p-') && v === d) { av[chaveAviso(id, PR ? PR.hojeBR() : d, false)] = { ts: Date.now(), tok: 'legado' }; mudou = true; }
   }
-  save();
+  if (mudou) gravarLS(AV_KEY, av);
+  S.notified = {};
 }
 
 
@@ -851,18 +1315,28 @@ function aplicarQuote(a, q) {
   const p = num(q.regularMarketPrice); if (!(p > 0)) throw new Error('preço inválido');
   // Cotação ao vivo: SÓ patrimônio, variação do dia e agenda de proventos. NUNCA grava preco/P-VP/Graham/Bazin/DY (campos canônicos do Comitê).
   a.precoVivo = p; const pv = num(q.regularMarketPreviousClose); a.prev = pv > 0 ? pv : null;
+  a.precoVivoEm = instISO(q.regularMarketTime);   // horário de mercado da cotação (sem ele, o DY do provento não é calculado)
+  // Proventos da Brapi = fonte SECUNDÁRIA (só agenda/conferência quando o robô ainda não publicou). Provento sem data de pagamento fica.
   const cd = (q.dividendsData && q.dividendsData.cashDividends) || [];
   if (cd.length) {
-    a.divs = cd.map(d => ({ t: String(d.label || d.type || 'DIVIDENDO').toUpperCase(), com: iso(d.lastDatePrior), pag: iso(d.paymentDate), v: num(d.rate) })).filter(d => d.pag && d.v > 0).sort((x, y) => y.pag.localeCompare(x.pag)).slice(0, 40);
+    a.divs = cd.map(d => ({ t: String(d.label || d.type || 'DIVIDENDO').toUpperCase(), com: iso(d.lastDatePrior), pag: iso(d.paymentDate), ap: iso(d.approvedOn), v: num(d.rate) }))
+      .filter(d => d.v > 0 && (d.pag || d.com)).sort((x, y) => (y.pag || y.com).localeCompare(x.pag || x.com)).slice(0, 40);
   }
+}
+// horário de mercado → ISO (aceita ISO ou epoch em segundos); inválido = null
+function instISO(x) {
+  if (x == null || x === '') return null;
+  const d = typeof x === 'number' ? new Date(x < 1e12 ? x * 1000 : x) : new Date(x);
+  return isNaN(d) ? null : d.toISOString();
 }
 async function atualizarPrecos(manual) {
   if (atualizarPrecos.run) return; atualizarPrecos.run = true;
   const ok = [], fail = [], btn = $('#qGo'); if (btn) { btn.disabled = true; btn.textContent = '⏳ Atualizando…'; }
+  let cotTxt = '';   // fora do try: o finally usa (antes ficava no bloco do try e o finally lançava ReferenceError)
   try {
     if (navigator.onLine === false) { if (manual) toast('Offline — mantendo o último cache'); return; }
     // 1) cotacoes.json do servidor (Yahoo via GitHub Actions, mesmo dominio, sem CORS/token). So vai para precoVivo/prev (nunca para o valuation).
-    const cobertos = new Set(); let cotTxt = '';
+    const cobertos = new Set();
     try {
       const cj = await getJSON('cotacoes.json?t=' + Date.now(), 10000);
       if (cj && cj.versao && Date.now() - new Date(cj.versao) < 36 * 3600 * 1000) {
@@ -871,7 +1345,12 @@ async function atualizarPrecos(manual) {
         if (b && !b.nota1 && cj.btcBRL > 0) { b.preco = cj.btcBRL; cobertos.add('BTC'); ok.push('BTC'); }
         for (const a of S.ativos) {
           const q = cj.cotacoes && cj.cotacoes[a.ticker]; if (!q || !(q.p > 0) || (a.classe !== 'etfs' && a.classe !== 'acoes' && a.classe !== 'fiis')) continue;
-          a.precoVivo = q.p; a.prev = q.prev > 0 ? q.prev : null; cobertos.add(a.ticker); ok.push(a.ticker);
+          a.precoVivo = q.p; a.precoVivoEm = instISO(q.t); a.prev = q.prev > 0 ? q.prev : null; cobertos.add(a.ticker); ok.push(a.ticker);
+        }
+        // Tesouro Direto: PU de venda oficial (Tesouro Transparente, base D-1) -> so precoVivo (patrimonio), sem variacao do dia
+        for (const a of S.ativos.filter(k => k.classe === 'tesouro')) {
+          const q = cj.tesouro && cj.tesouro[a.ticker]; if (!q || !(q.pu > 0)) continue;
+          a.precoVivo = q.pu; a.precoVivoEm = q.data ? q.data + 'T18:00:00-03:00' : null; a.prev = null; cobertos.add(a.ticker); ok.push(a.ticker);
         }
         const d = new Date(cj.versao); cotTxt = 'cotações de ' + String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
       }
@@ -885,9 +1364,9 @@ async function atualizarPrecos(manual) {
       try {
         const j = await getJSON('https://corsproxy.io/?' + encodeURIComponent(`https://query1.finance.yahoo.com/v8/finance/chart/${a.ticker}`), 12000);
         const m = j.chart.result[0].meta, c = num(m.regularMarketPrice); if (!(c > 0)) throw 0;
-        a.precoVivo = c; const pv = num(m.chartPreviousClose ?? m.previousClose); a.prev = pv > 0 ? pv : null; ok.push(a.ticker); // preço em US$; o saldo em R$ = qtd × US$ × USD-BRL (S.fx)
+        a.precoVivo = c; a.precoVivoEm = instISO(m.regularMarketTime); const pv = num(m.chartPreviousClose ?? m.previousClose); a.prev = pv > 0 ? pv : null; ok.push(a.ticker); // preço em US$; o saldo em R$ = qtd × US$ × USD-BRL (S.fx)
       } catch (e) {
-        try { const t = await (await fetch(`https://stooq.com/q/l/?s=${a.ticker.toLowerCase()}.us&f=sd2t2ohlcv&h&e=csv`, { cache: 'no-store' })).text(); const c = parseFloat(t.split('\n')[1].split(',')[6]); if (!(c > 0)) throw 0; a.precoVivo = c; ok.push(a.ticker + ' (Stooq)'); } catch (e2) { fail.push(a.ticker + ' (manual)'); }
+        try { const t = await (await fetch(`https://stooq.com/q/l/?s=${a.ticker.toLowerCase()}.us&f=sd2t2ohlcv&h&e=csv`, { cache: 'no-store' })).text(); const c = parseFloat(t.split('\n')[1].split(',')[6]); if (!(c > 0)) throw 0; a.precoVivo = c; a.precoVivoEm = null; ok.push(a.ticker + ' (Stooq)'); } catch (e2) { fail.push(a.ticker + ' (manual)'); }
       }
     }
     const tok = S.settings.token;
@@ -900,7 +1379,7 @@ async function atualizarPrecos(manual) {
         const lote = list.slice(i, i + 10);
         try {
           const res = await brapiBatch(lote.map(a => a.ticker), tok), by = {}; res.forEach(q => by[String(q.symbol).toUpperCase()] = q);
-          for (const a of lote) { const q = by[a.ticker.toUpperCase()]; try { if (!q) throw 0; if (cobertos.has(a.ticker)) { const pv0 = a.precoVivo, pr0 = a.prev; aplicarQuote(a, q); a.precoVivo = pv0; a.prev = pr0; } else { aplicarQuote(a, q); ok.push(a.ticker); } } catch (e) { fail.push(a.ticker); } }
+          for (const a of lote) { const q = by[a.ticker.toUpperCase()]; try { if (!q) throw 0; if (cobertos.has(a.ticker)) { const pv0 = a.precoVivo, pe0 = a.precoVivoEm, pr0 = a.prev; aplicarQuote(a, q); a.precoVivo = pv0; a.precoVivoEm = pe0; a.prev = pr0; } else { aplicarQuote(a, q); ok.push(a.ticker); } } catch (e) { fail.push(a.ticker); } }
         } catch (e) { if (e.message === 'limite' || e.message === 'token') stop = e.message; else lote.forEach(a => fail.push(a.ticker)); }
       }
       if (stop === 'limite') fail.push('limite da Brapi atingido — tente depois');
@@ -919,14 +1398,17 @@ async function atualizarPrecos(manual) {
 function init() {
   S = load(); S.settings = { ...seed().settings, ...S.settings }; S.custom = S.custom || []; S.proventos = S.proventos || []; S.eventos = S.eventos || [];
   S.ativos.forEach(a => { for (const [k, v] of Object.entries({ pm: null, prev: null, pvpAuto: null, bazin: null, graham: null, justo: null, dy: null })) if (a[k] === undefined) a[k] = v; if (!a.divs) a.divs = []; }); S.notified = S.notified || {}; S.lembretes = S.lembretes || [];
+  migrarAvisosLegados(); save();
   buildNav(); $('#gear').onclick = configurar;
   let t = 0; try { t = +localStorage.getItem('hpp_tab') || 0; } catch (e) {}
   go(clamp(t, 0, 4)); refreshHeader();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(pushAlertsToSW).catch(() => {});
-  setTimeout(alertasAoAbrir, 1500);
-  carregarDados(false).finally(() => { if (!S.ultCot || Date.now() - new Date(S.ultCot.ts) > 30 * 60 * 1000) setTimeout(() => atualizarPrecos(false), 1500); });
+  if (navigator.serviceWorker) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(pushAlertsToSW).catch(() => {});
+  // proventos_eventos.json primeiro (migração silenciosa) e só depois os avisos do sistema; reavalia quando dados novos chegam
+  carregarProventos(false).finally(() => setTimeout(alertasAoAbrir, 800));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - PEts > 5 * 60 * 1000) carregarProventos(false).then(alertasAoAbrir); });
+  carregarDados(false).finally(() => { alertasAoAbrir(); if (!S.ultCot || Date.now() - new Date(S.ultCot.ts) > 30 * 60 * 1000) setTimeout(() => atualizarPrecos(false), 1500); });
   if (S.settings.url) { sincronizar(false); setInterval(() => sincronizar(false), 15 * 60 * 1000); }
-  window.__hpp = { get S() { return S; }, resumo, plan, gerarAlertas, relatorio, carregarDados };
+  window.__hpp = { get S() { return S; }, get PE() { return PE; }, resumo, plan, gerarAlertas, relatorio, carregarDados, carregarProventos };
 }
 init();
 })();

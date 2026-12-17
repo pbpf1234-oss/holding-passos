@@ -116,8 +116,9 @@ foreach ($f in $P.fiis) {
   if ($g -gt $G_MAX) { throw "$($f.ticker): g $g acima de 0,04" }
   $recA = [double]$f.rec * 12
   $justo = $recA * (1 + $g) / ($ke - $g); $maxC = (Rnd $justo 2) * (1 - $MS)
-  $pvp = $preco / [double]$f.vp; $cob = [double]$f.rec / [double]$f.pago
-  $c10 = ($cob -ge 1); $c13 = ($pvp -le 1.0)
+  # pago = 0 (mes sem distribuicao): cobertura indefinida -> null (evita Infinity, JSON invalido)
+  $pvp = $preco / [double]$f.vp; $cob = if ([double]$f.pago -gt 0) { [double]$f.rec / [double]$f.pago } else { $null }
+  $c10 = ([double]$f.rec -ge [double]$f.pago); $c13 = ($pvp -le 1.0)
   $m = $f.cerrado.ToCharArray() | ForEach-Object { $_ -eq '1' }
   $bits = @($m[0..8]) + @($c10) + @($m[9], $m[10]) + @($c13)
   $nota = @($bits | Where-Object { $_ }).Count
@@ -141,7 +142,7 @@ foreach ($f in $P.fiis) {
       premissas = [ordered]@{ ke = $ke; g = $g; recMensal = $f.rec; naoRecMensal = $f.naoRec; pagoMensal = $f.pago; vp = $f.vp }
       dcf = (Rnd $justo); precoMaxCompra = (Rnd $maxC); margem = (Rnd (($justo - $preco) / $justo * 100) 1)
       dyRec = (Rnd ($recA / $preco * 100) 1); dyPago = (Rnd ([double]$f.pago * 12 / $preco * 100) 1); pvp = (Rnd $pvp); pffo = (Rnd ($preco / $recA) 1)
-      cobertura = (Rnd ($cob * 100) 0); coberto = [bool]$c10; vacancia = $f.vacancia; liquidezMi = $f.liquidezMi; cri = $f.cri
+      cobertura = $(if ($null -eq $cob) { $null } else { Rnd ($cob * 100) 0 }); coberto = [bool]$c10; vacancia = $f.vacancia; liquidezMi = $f.liquidezMi; cri = $f.cri
       criterios = $crit; pontos = $nota; motivos = $motivos; notaFinal = (Rnd ($nota / 13 * 10) 2); indexador = $f.indexador; wault = $f.wault
       tese = $f.tese; catalisadores = $f.catalisadores; riscos = $f.riscos; veredito = $ver; veto = [string]$f.vetoAdvogado; consenso = $f.consenso; trava = [bool]$trava; recomendacaoQual = $f.recomendacaoQual; porqueQual = $f.porqueQual
     }
@@ -250,6 +251,7 @@ $dados = [ordered]@{
   fx = $fx; fonteFx = $P.fonteFx; classes = $P.classes; settings = $P.settings
   politicaRF = [ordered]@{ ipcaLongoAtual = $taxa; regraAtual = $regraRF; fonteTaxa = $P.politicaRF.fonteTaxa }
   contas = $P.contas; aReceber = $P.aReceber
+  lancamentosAplicados = @(if ($P.lancamentosAplicados) { $P.lancamentosAplicados | ForEach-Object { [string]$_ } })
   resumo = [ordered]@{ total = (Rnd $tot); totalUSD = $P.contas.offshore.totalUSD; classes = $cls; setores = $sets; fiis = $fiisSplit }
   ativos = $ativos
   alertas = @(if ($old -and $old.alertas) { $old.alertas | Where-Object { $_.titulo } })

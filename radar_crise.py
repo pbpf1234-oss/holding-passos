@@ -30,14 +30,15 @@ DRY = os.environ.get("RADAR_DRY") == "1"
 
 # Termos de evento GRAVE (titulo ou resumo precisa conter pelo menos um)
 GRAVE = re.compile(
-    r"recupera[cç][aã]o (judicial|extrajudicial)|pedido de fal[eê]ncia|fal[eê]ncia|\bcalote\b|\bdefault\b|"
+    # \b(?: ... )\b: so palavra inteira ("rombo" nao pode casar dentro de "trombone")
+    r"\b(?:recupera[cç][aã]o (judicial|extrajudicial)|pedido de fal[eê]ncia|fal[eê]ncia|\bcalote\b|\bdefault\b|"
     r"inadimpl[eê]ncia (do|de) cri|cri[s]? inadimplente|inadimplente|vencimento antecipado|"
     r"\bfraude\b|esc[aâ]ndalo|rombo|inconsist[eê]ncias? cont[aá]beis|maquiagem cont[aá]bil|"
     r"opera[cç][aã]o da (pf|pol[ií]cia federal)|busca e apreens[aã]o|pris[aã]o de (executivo|diretor|ceo)|"
     r"rebaixa(mento|da|do)? .*rating|downgrade|suspens[aã]o (de|dos) (dividendos|rendimentos|pagamentos)|"
     r"corta? (os |de )?(dividendos|rendimentos)|cancelamento de registro|interven[cç][aã]o|liquida[cç][aã]o extrajudicial|"
     r"renuncia do (ceo|presidente)|ren[uú]ncia (do|de) (ceo|presidente|cfo)|investiga[cç][aã]o (da cvm|pela cvm)|"
-    r"fato relevante.*(preju[ií]zo|baixa cont[aá]bil|impairment|rompimento|acidente)",
+    r"fato relevante.*(preju[ií]zo|baixa cont[aá]bil|impairment|rompimento|acidente))\b",
     re.IGNORECASE,
 )
 

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Holding Paulo Passos">
+  <title>Holding Paulo Passos</title>
+  <defs>
+    <radialGradient id="hpp-bg" cx="22%" cy="12%" r="105%">
+      <stop offset="0" stop-color="#15473a"/>
+      <stop offset=".55" stop-color="#0a1f19"/>
+      <stop offset="1" stop-color="#050a09"/>
+    </radialGradient>
+    <linearGradient id="hpp-em" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5df0bb"/>
+      <stop offset="1" stop-color="#14b884"/>
+    </linearGradient>
+    <linearGradient id="hpp-au" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6dc96"/>
+      <stop offset="1" stop-color="#c8963c"/>
+    </linearGradient>
+    <linearGradient id="hpp-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#hpp-bg)"/>
+  <rect x="3" y="3" width="506" height="506" rx="113" fill="none" stroke="url(#hpp-rim)" stroke-width="6"/>
+  <!-- PP em degraus: o segundo P mais alto = patrimonio que cresce -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="34">
+    <path d="M117 376V228h50a46 46 0 0 1 0 92h-50" stroke="url(#hpp-em)"/>
+    <path d="M265 376V118h56a74 74 0 0 1 0 148h-56" stroke="url(#hpp-au)"/>
+  </g>
+  <path d="M98 412h316" stroke="#e9c97a" stroke-opacity=".5" stroke-width="6" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,52 @@
+name: Proventos (anuncios oficiais CVM/B3/Fundos.NET -> proventos_eventos.json + ntfy)
+
+on:
+  schedule:
+    # Brasilia = UTC-3. Seg-sex a cada 30 min das 08h00 as 23h30 (anuncios saem muito apos o pregao, ate ~21h)
+    - cron: "0,30 11-23 * * 1-5"
+    - cron: "0,30 0-2 * * 2-6"
+    # sab/dom a cada 3h (eventos raros, mas acontecem)
+    - cron: "15 0,3,12,15,18,21 * * 0,6"
+  workflow_dispatch:
+    inputs:
+      simulacao:
+        description: "1 = so simula (nao envia ntfy nem grava)"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: proventos
+  cancel-in-progress: false
+
+jobs:
+  proventos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Atualizar a base antes da coleta (execucao enfileirada pode ter checkout antigo)
+        run: git pull --rebase
+
+      - name: Testes (regras, PDF, coletor, app; falhou = nao roda o robo)
+        run: node --test testes/
+
+      - name: Robo de proventos v2
+        env:
+          PROVENTOS_ENVIAR: ${{ github.event.inputs.simulacao == '1' && '0' || '1' }}
+          # reserva duravel: o robo grava o estado (commit + push) ANTES de cada POST ao ntfy; se o push falhar, nao envia
+          PROVENTOS_SALVAR_CMD: bash proventos_salvar.sh
+        run: node proventos.js
+
+      - name: Salvar estado (confere que o commit chegou ao remoto; roda tambem se o robo falhou depois de reservar)
+        if: ${{ always() && github.event.inputs.simulacao != '1' }}
+        env:
+          PROVENTOS_FASE: final
+        run: bash proventos_salvar.sh

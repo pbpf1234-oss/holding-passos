@@ -4,17 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Holding Paulo Passos — Gestor Previdenciário</title>
-<meta name="theme-color" content="#0B0F19">
+<meta name="theme-color" content="#070A09">
+<meta name="color-scheme" content="dark">
 <meta name="description" content="Carteira, bandas, motor de aporte e comitê do Cerrado.">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="top">
-  <div><small>HOLDING PAULO PASSOS</small><h1 id="hTitle">Gestor Previdenciário</h1></div>
-  <div class="tot"><small>Patrimônio</small><b id="hTotal">—</b></div><button id="gear" class="gear" aria-label="Configurações">⚙</button>
+  <img class="logo" src="icons/logo.svg" width="40" height="40" alt="">
+  <div class="brand"><small>Holding Paulo Passos</small><h1 id="hTitle">Gestor Previdenciário</h1></div>
+  <div class="tot"><small>Patrimônio</small><b id="hTotal">—</b></div><button id="gear" class="gear" aria-label="Configurações"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 <main>
   <section id="t1" class="tab"></section>
@@ -26,6 +30,6 @@
 <nav class="nav" id="nav"></nav>
 <div id="sheet" hidden></div>
 <div id="toast" role="status"></div>
-<script src="motor_aporte.js"></script><script src="app.js"></script>
+<script src="motor_aporte.js"></script><script src="proventos_regras.js"></script><script src="app.js"></script>
 </body>
 </html>

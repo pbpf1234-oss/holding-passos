@@ -170,7 +170,7 @@ foreach ($pf in $P.fiis) {
   $ke = [math]::Max([double]$pf.ke, $KE_MIN); $g = [math]::Min([double]$pf.g, $G_MAX)
   Chk ([double]$pf.ke -ge $KE_MIN -and [double]$pf.ke -le $KE_MAX) "$t : ke fora de 0,13-0,15"
   Chk ([double]$pf.g -le $G_MAX) "$t : g acima de 0,04"
-  $justo = $rec * 12 * (1 + $g) / ($ke - $g); $maxC = $justo * (1 - $MS); $pvp = $preco / $vp; $cob = $rec / $pago * 100
+  $justo = $rec * 12 * (1 + $g) / ($ke - $g); $maxC = $justo * (1 - $MS); $pvp = $preco / $vp; $cob = if ($pago -gt 0) { $rec / $pago * 100 } else { $null }
   $dyRec = $rec * 12 / $preco * 100; $dyPago = $pago * 12 / $preco * 100; $pffo = $preco / ($rec * 12)
   Near $a.preco $preco 0.0051 "$t : preco (json x premissas)"
   Near $vpm.vp $vp 0.00001 "$t : VP (val.premissas x premissas)"
@@ -180,7 +180,7 @@ foreach ($pf in $P.fiis) {
   Near $a.justo $v.dcf 0.00001 "$t : valor justo (topo x val)"
   Near $v.precoMaxCompra ($v.dcf * 0.80) 0.0051 "$t : Preco maximo = justo x 0,80"
   Near $a.teto $v.precoMaxCompra 0.00001 "$t : teto (topo x val)"
-  Near $v.cobertura $cob 0.51 "$t : cobertura = rec/pago"
+  if ($null -ne $cob) { Near $v.cobertura $cob 0.51 "$t : cobertura = rec/pago" } else { Chk ($null -eq $v.cobertura) "$t : cobertura deve ser nula quando pago = 0" }
   Chk ([bool]$v.coberto -eq ($rec -ge $pago)) "$t : flag 'coberto' incoerente"
   Near $v.dyRec $dyRec 0.051 "$t : DY recorrente"
   Near $v.dyPago $dyPago 0.051 "$t : DY pago"

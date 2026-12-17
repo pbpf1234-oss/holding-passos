@@ -1,11 +1,15 @@
 logs/
-saida/
-
+saida/*
 pareceres/arquivo/
 pareceres/.inicio
-saida/
+saida/*
 saida/tesouro_base.csv
 saida/radar_rf_*.md
 logs/
 
 .maestri/
+
+# amostras reais das fontes: os testes do coletor (CI) dependem delas
+!saida/proventos_auditoria/
+saida/proventos_auditoria/*
+!saida/proventos_auditoria/amostras/

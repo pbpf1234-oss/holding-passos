@@ -1,468 +1,204 @@
-# PARECER 06 - ADVOGADO DO DIABO & AUDITORIA (contraponto construtivo) - Comite Mensal 03/12/2026
-
-## Transparencia e metodo
-- Li `CLAUDE.md`, `prompts/regra_suprema_consenso.md` e os pareceres 02, 03, 04 e 05 completos, mais a saida do validador. **Nao fiz pesquisa web propria nesta rodada**: os pareceres 02 e 03 fizeram pesquisa parcial em fontes secundarias de imprensa (3T26) e o 04 nao confirmou nenhum informe em FundosNet; nenhum leu RI/CVM/B3, entao todo numero de mercado abaixo e **NAO CONFIRMADO** e vem de `premissas.json`/`carteira_dados.json` ou dos proprios pareceres. Nenhum numero novo foi inventado.
-- Papel do 06: contraponto, nao bloqueio. **Nenhuma Quarentena nova** nesta rodada (`quarentenas` vazio). A unica trava automatica mantida e Papel com P/VP > 1,00.
-- Nao editei `premissas.json`, `carteira_dados.json` nem o relatorio.
+# PARECER 06 — ADVOGADO DO DIABO & AUDITORIA (contraponto construtivo)
+**Comitê Mensal · rodada de 09–15/12/2026 · Card 06 · hoje: 15/12/2026.** Li `CLAUDE.md`, `prompts/regra_suprema_consenso.md`, os pareceres 02, 03, 04 e 05 desta rodada, `premissas.json`, `carteira_dados.json` (gerado em 15/12 11:51) e `saida/simulacao_dia25.md`. Não editei nenhum arquivo de dados. Regra aplicada: **ninguém é bloqueado sem "o bicho pegou"**; a única trava mecânica é Papel com P/VP > 1,00. **Quarentenas propostas: nenhuma.**
 
 ## Parecer do Advogado do Diabo
 
-### Acoes (15)
-| Ativo | Risco real apontado | Evidencia | Veredito |
+### Ações (15)
+| Ativo | Risco real apontado | Evidência | Veredito |
 |---|---|---|---|
-| KLBN4 | Payout 129%, ROE 12m 8,9% x 5a 28,9%, divida liquida ~R$ 24,0 bi (3,3x EBITDA), FCF fraco | Validador (aviso) + parecer 02 (3T26) | MANTEM 3% |
-| CMIG4 | Lucro nao recorrente tratado como recorrente; risco politico; concessoes a vencer | Parecer 02 (3T26, imprensa) | CALIBRA para 4% |
-| BBAS3 | ROE 12m ~7% (LPA/VPA), inadimplencia agro ~6,9%, Basileia ~13,5% | Pareceres 02/03; validador sem divergencia | MANTEM 2% (sem Quarentena) |
-| WEGE3 | Premissa de g=4% e gIni=9% otimistas; DCF R$ 18,11 x preco R$ 48,63 | Parecer 03 (tabela) | CALIBRA para 7% |
-| ITSA4 | Concentracao em um unico banco; desconto de holding pode persistir | Pareceres 02/03 | MANTEM 8% |
-| ABEV3 | Preco sem margem; reforma tributaria; volume | Pareceres 02 x 03 | CALIBRA para 6% |
-| BBDC3 | PDD em alta, moat Fraco | Parecer 02 | CALIBRA para 3% |
-| VALE3 | LPA nao normalizado de ciclica, divida liquida ~US$ 16,4 bi | Validador (aviso) + parecer 02 | CALIBRA para 3% |
-| EGIE3 | ND/EBITDA ~3,1x, aumento de capital jul/26, margem DCF negativa | Pareceres 02/03 | MANTEM 6% |
-| FLRY3 | Lucro do 3T26 de fonte unica; pressao das operadoras | Parecer 02 | CALIBRA para 3% |
-| PSSA3 | Queda recorrente de lucro, sinistralidade, corte de juros reduz resultado financeiro | Pareceres 02 x 03 | CALIBRA para 6% |
-| PETR4 | Risco politico estrutural, LPA nao normalizado | Pareceres 02/03 | CALIBRA para 2% |
-| BBSE3 | Concentracao de canal; roe5a de 78% e artefato de VPA baixo; Bazin R$ 77,50 inflado | Pareceres 02 x 03; premissas | CALIBRA para 5% |
-| SAPR4 | DCF R$ 0,81 x preco R$ 6,87 e ROE 12m 4,2% sugerem LPA nao recorrente ou DCF distorcido | Validador (aviso) + parecer 03 | MANTEM 3% |
-| ALUP4 | Alavancagem, liquidez da PN, lucro IFRS -72,7% por efeito de base | Pareceres 02/03 | CALIBRA para 3% |
+| ITSA4 | Bazin sobre DPA ordinário (0,37) dá teto de R$ 6,17, bem abaixo do DCF (R$ 13,17). O "extraordinário" de dez/2025 (R$ 0,7754) veio da corrida antes da tributação de dividendos de 2026: tende a não se repetir. ~90% do lucro vem de um só banco. | Card 03 §7 pt. 1; card 02 | **MANTÉM 8%.** Não elevar o DPA na mão: ITSA4 fica no Nível 2 pelo Bazin e o teto de 8% vem do setor Bancos. |
+| PSSA3 | Preço máximo (R$ 42,61) está só 1,8% acima do preço (R$ 41,84): margem mínima. Saúde (−34%) e Porto Bank (perdas +48%, guidance pior). Payout alto é modelo asset-light, **não é dividend trap**. | 03 tabela; 02 ficha | **MANTÉM 6%** (compra gradual). |
+| BBSE3 | Prêmios Brasilseg −19% no 3T26, guidance cortado; fontes divergem na faixa. Contrato com o BB até 2033 (03) e "NÃO CONFIRMADO" (02): divergência sobre dado central. Payout 87–97% é o modelo, não trap. | 02 x 03 | **MANTÉM 5%.** |
+| EGIE3 | Dívida líquida R$ 25,3 bi (3,1x), curtailment de 26%, lucro ajustado −2,1%. O 03 cortou o DCF de 24,81 para 15,24 (o LPA 2,78 tinha ganho não recorrente de R$ 1,26 bi). Preço R$ 25,84 = 2,0x o preço máximo. | 02, 03 | **MANTÉM 5%** (risco de "baixo" para "temporário"). |
+| WEGE3 | Melhor negócio, mas P/L ~33 e preço 3,9x o teto Bazin (R$ 12,67): só entra em correção. | 02, 03 | **MANTÉM 7%** (teto de exposição, não de preço). |
+| ABEV3 | Preço 2,1x o preço máximo (R$ 7,61); volume Brasil +0,5%; Imposto Seletivo de 4,2% a partir de 02/2027 (MP 1.399/2026, no Congresso), risco que o 02 não citou. 02 COMPRAR x 03 AGUARDAR. | 02 x 03 | **CALIBRA 6% → 5%.** |
+| BBDC3 | 02 e 03 discordam do ROAE do 3T26: 15,6% (16,1% "sem" o aumento de capital) contra 16,1% (já com o aumento). **NÃO CONFIRMADO qual vale.** PDD +24%, inadimplência 4,6%. Preço abaixo do preço máximo (R$ 15,00). | 02, 03 | **CALIBRA 3,5%** (02: 3; 03: 4). |
+| CMIG4 | Lucro contábil inflado por reversão de R$ 774,6 mi (02) ou R$ 1.071 mi (03): números diferentes para o mesmo evento. Usinas Emborcação/Nova Ponte (2027) sem decisão do MME. Novo presidente em 06/01/2027. | 02 x 03 | **CALIBRA 3,5%** (02: 3,5; 03: 4). |
+| VALE3 | Lucro −53%, dívida expandida US$ 16,4 bi, preço 1,5x o preço máximo; passivos de Mariana/Brumadinho. O 03 usa LPA proforma (7,33); o contábil 12m é R$ 0,51 (baixas de US$ 6,3 bi no 4T25). | 03 §7 pt. 3 | **MANTÉM 3%.** |
+| PETR4 | 02 AGUARDAR x 03 COMPRAR até R$ 40,73; preço R$ 40,59 está no teto. CVM: preços "controlados"; capex US$ 122 bi. O LPA normalizado (7,91) é bem menor que o de 12m (11,88): o DCF depende dessa escolha. | 02, 03 | **MANTÉM 2%** (risco alto, comprável só até o teto). |
+| BBAS3 | **O 03 diz que usar LPA 2,21 é "o caso mais conservador". Não é**: o guidance novo (R$ 9–11 bi ÷ 5,73 bi ações) implica ~R$ 1,75; 2,21 é *maior* e infla DCF, Graham e preço máximo. ROE 12m calculado 7,0% x 2,8% no 3T26. Guidance cortado três vezes; CET1 10,80%. Não é insolvência. | 02 (alerta), 03 §4 | **MANTÉM 2%** e **o CEO deve pedir ao 03 LPA prospectivo ~1,75** (NÃO CONFIRMADO). Com LPA menor o preço máximo de R$ 8,66 cai (o motor refaz). |
+| KLBN4 | LPA 12m real R$ 0,07 (não 0,14), ROE 4,4%, payout DPA/LPA **257%** (validador), FCF ≈ zero (02 e 03 divergem: −R$ 1 mi x +R$ 73 mi), alavancagem 3,3x e **explosão da caldeira de Otacílio Costa em 18/11 (~19% da capacidade de papel; até R$ 540 mi de EBITDA, Safra)**. O 02 **não cita o evento e ainda usa o LPA velho** (ROE 8,9%). O dividendo de R$ 0,18 vem de 2025 e não se sustenta: **o Bazin de R$ 2,25 é otimista**. Ainda assim: florestas próprias, dívida alongada até 2033–34, dividendos de R$ 278 mi no 3T26: não é "bicho pegou". | 02, 03, validador | **CALIBRA 3% → 2%** (03 certo). |
+| SAPR4 | Sem bug de escala (ver seção própria). Lucro recorrente forte, dívida 0,8x, mas JCP do 1S26 cancelado e precatório em disputa com a Agepar. O Bazin (R$ 1,83) trava o teto por um DPA suspenso; o DCF (R$ 7,59) diz outra coisa. O LPA recorrente 1,13 inclui o 4T25 "derivado por diferença" (03 admite). | 03 §2 | **CALIBRA 3,5%** (02: 3; 03: 4). |
+| ALUP4 | Dívida regulatória 3,2x, capex R$ 10,4 bi até 2031, DY ~3%, PN pouco líquida. LPA IFRS (1,04) x regulatório (0,72): pelo regulatório o DCF cairia de 6,82 para 3,58 (03). | 02, 03 | **MANTÉM 2,5%.** |
+| FLRY3 | 02 COMPRAR x 03 AGUARDAR (preço 2,5x o preço máximo; ROE 12m 14,3% ≈ ke 14%). Virada real (lucro +42,9%), mas ROE de 5 anos 13,3%. | 02 x 03 | **CALIBRA 3%** (02: 3,5; 03: 3). |
 
-### FIIs (19 + IFRI11)
-| Ativo | Risco real apontado | Evidencia | Veredito |
+### FIIs de tijolo (13)
+| Ativo | Risco real apontado | Evidência | Veredito |
 |---|---|---|---|
-| HGLG11 | Fusao LVBI11->HGLG11: relacao de troca nao confirmada, risco de duplicar exposicao | Parecer 04 | CALIBRA para 7% |
-| LVBI11 | Fusao pendente; peso migra para o HGLG11 | Parecer 04 (CVM dispensou reembolso 03/11/2026, via agregadores) | CALIBRA para 3% |
-| BTLG11 | Concentracao em logistica | Parecer 04 | CALIBRA para 8% |
-| HGRE11 | Vacancia em lajes | Parecer 04 | MANTEM 4% |
-| XPML11 | Concentracao em shoppings | Parecer 04 | CALIBRA para 6% |
-| HGRU11 | Dados de base nao confirmados em FundosNet | Parecer 04 | CALIBRA para 7% |
-| HGBS11 | Concentracao em shoppings | Parecer 04 | CALIBRA para 5% |
-| PMLL11 | Dado nao confirmado, liquidez | Parecer 04 | CALIBRA para 2% |
-| RBVA11 | Cobertura 69%, vacancia 9,7% | Parecer 04 (base de premissas.json) | MANTEM 1% (sem Quarentena) |
-| KNRI11 | Dado de vacancia nao confirmado em FundosNet | Parecer 04 | MANTEM 10% |
-| HSLG11 | Liquidez, historico curto | Parecer 04 | MANTEM 2% |
-| JSRE11 | VP possivelmente defasado (desconto de 41%) | Parecer 04 | MANTEM 3% |
-| ALZR11 | Cerrado FII nao atualizado nesta rodada | Parecer 04 | CALIBRA para 5% |
-| HGCR11 | CRIs sem LTV/concentracao verificados | Parecer 04 | MANTEM 6% |
-| AFHI11 | Cobertura 81% < 95% | Parecer 04 x Regra Suprema (secao 3) | CALIBRA para 2% |
-| KNSC11 | Dados de CRI nao confirmados | Parecer 04 | MANTEM 4% |
-| KNCR11 | P/VP > 1,00 (agio em papel) | Parecer 04 (json atual trava=true) | CALIBRA para 0% (trava P/VP) |
-| CDII11 | Cobertura/composicao nao verificadas | Parecer 04 | MANTEM 4% |
-| JURO11 | Historico curto | Parecer 04 | MANTEM 3% |
-| IFRI11 | Dados nao confirmados | Parecer 04 | MANTEM 0% (radar) |
+| HGLG11 + LVBI11 | O 04 dá 8% + 3% = **11% na mesma pasta pós-fusão, acima do teto de 10% por ativo**, contradizendo o próprio texto do 04 ("somados não passam de 10%"). Relação de troca não divulgada. Cobertura 88% usa reserva; CRIs ~15% do PL. | 04 | **CALIBRA HGLG11 7% + LVBI11 3% = 10%.** |
+| BTLG11 | Obrigações de aquisição (R$ 159 mi + R$ 280 mi) e AGE até 28/12 (R$ 798,5 mi) elevam a alavancagem; 32% de contratos atípicos. | 04 | **MANTÉM 8%.** |
+| KNRI11 | O 04 dá teto 10% e risco "baixo", mas o pago (1,10) está **31% acima do recorrente (~0,84)**: cobertura ~76%, vive de reserva. O próprio 04 diz "espere o pago convergir". Vacância no texto (1,73% física) e no json (4,52%) diverge. | 04 | **CALIBRA 10% → 8%, risco "temporário".** |
+| XPML11 | Guidance 0,74–0,84 até jun/27 contra pago 0,80; inadimplência 3,6%; recorrente NÃO CONFIRMADO. | 04 | **MANTÉM 6%.** |
+| HGRU11 | Pago 0,95 sobre recorrente ~0,85 (lucro de venda). Fundamento sólido (vacância 0,8%, WAULT 8,9a). | 04 | **MANTÉM 6%.** |
+| ALZR11 | Venda Coca-Cola não confirmada; 9ª emissão fracassou; CRIs ~19% do PL. | 04 | **MANTÉM 6%.** |
+| HGRE11 | Compras de R$ 787,6 mi (~44% do PL), 10ª emissão fraca, vacância 5,9%. | 04 | **MANTÉM 4%.** |
+| HGBS11 / PMLL11 | Cobertura 68% e 77%; PMLL11 troca de administrador. | 04 | **MANTÉM 3% / 3%.** |
+| JSRE11 | P/VP 0,58 sem dívida, mas parte do recorrente vem de cotas subordinadas e vacância 9,8%: VP possivelmente otimista. | 04 | **MANTÉM 3%.** |
+| HSLG11 | Casas Bahia em recuperação judicial (30,5% → ~22%), 10,7% da ABL vaga em 31/01/27, CRIs 31% do PL. | 04 | **MANTÉM 2%.** |
+| RBVA11 | Cobertura 69%, vacância 9,7%, Cogna 27%, CRIs 11,4% do PL. Sem sinal de insolvência. **Primeiro candidato a Quarentena** se o informe confirmar cobertura < 60% e vacância > 12%. | 04 | **MANTÉM 1%.** |
+
+### FIIs de papel e FI-Infra (7)
+| Ativo | Risco real apontado | Evidência | Veredito |
+|---|---|---|---|
+| **Todo o Papel** | **O 04 não obteve o informe oficial de nov/26 de nenhum fundo de Papel.** Todo VP de Papel vem de `premissas.json` (data desconhecida), e a única trava automática (P/VP > 1,00) depende exatamente desse VP. | 04 cabeçalho | Alerta geral: tetos abaixo são provisórios. |
+| HGCR11 | Composição, LTV e concentração NÃO CONFIRMADOS, mas o 04 marcou risco "baixo". Cobertura 102%, P/VP 0,89. | 04 | **CALIBRA 6% → 5%, risco "temporário".** |
+| AFHI11 | Cobertura ~81% (lucro 0,79 x pago 0,97), abaixo dos 95% do 04; P/VP 0,97 ≤ 1,00: **liberado** no Papel. | 04 | **MANTÉM 2%.** |
+| KNSC11 | Informe de nov NÃO CONFIRMADO; `rec` 0,08 = `pago` 0,08 (arredondado, cobertura exata desconhecida). | 04 | **CALIBRA 4% → 3%.** |
+| **KNCR11** | P/VP = 101,94 ÷ 101,85 = **1,0009**: a trava dispara por **R$ 0,09**. Outra fonte dá VP 102,48 (P/VP 0,995, liberaria). Pago de nov 1,00 x 1,10 diverge. A premissa anterior do 06 citava P/VP 1,03: obsoleta. | 04 | **MANTÉM a trava (0%)** por ser a única regra automática, mas **a decisão está no nível do ruído**: liberar quando o informe oficial de nov mostrar VP ≥ R$ 101,94. |
+| CDII11 | Sem informe de nov; VP ~99,3 (RadarFII, out) x 98,27 na base; renda CDI cai na virada do ciclo. | 04 | **MANTÉM 3%.** |
+| JURO11 | **Sem distribuição em nov/26** (pago 0,00; motivo NÃO CONFIRMADO). Cobertura "infinita" no json (ver validador). | 04, carteira_dados | **MANTÉM 2%.** |
+| IFRI11 | Só monitorada, sem informe, liquidez ~R$ 2 mi/dia. Teto 0% é política ("só monitorada"), **não Quarentena**. | 04, CLAUDE.md | **MANTÉM 0% (radar).** |
 
 ### ETFs, Tesouro e Bitcoin
-| Ativo | Risco real apontado | Evidencia | Veredito |
+| Ativo | Risco real apontado | Evidência | Veredito |
 |---|---|---|---|
-| VOO | Correcao das bolsas dos EUA, Fed possivelmente em alta | Parecer 05 | MANTEM 10% |
-| SPHQ | Preco/cotacao do dia nao confirmados | Parecer 05 | MANTEM 10% |
-| XLP | Cotacao nao confirmada | Parecer 05 | MANTEM 8% |
-| VEA | Cambio e crescimento europeu | Parecer 05 | MANTEM 6% |
-| IAU | Sem fluxo de caixa; ouro volatil | Parecer 05 (Schwab out/2026) | MANTEM 6% |
-| VWO | Fed em alta, dolar forte | Parecer 05 | MANTEM 4% |
-| IXC | Ciclicidade | Parecer 05 | MANTEM 4% |
-| TD-IPCA2032 | Marcacao a mercado; concentracao de vertice | Parecer 05 (taxa do site do Tesouro NAO confirmada) | MANTEM 10% |
-| TD-IPCA2035 | Taxa nao confirmada no site do Tesouro | Parecer 05 | MANTEM 10% |
-| TD-IPCA2045 | Duracao e marcacao a mercado | Parecer 05 (7,15% a 7,59% conforme fonte) | MANTEM 10% |
-| BTC | Volatilidade; cotacao ao vivo nao confirmada | Parecer 05 | MANTEM 3% |
-
-### Posicao final por ativo (consenso do 06)
-- **KLBN4** - teto 3% (temporario): Klabin carrega divida alta porque investiu no Puma II e colhe na frente; payout de 129% e ROE 12m de 8,9% pedem prudencia, nao zeragem. Sobe com desalavancagem abaixo de 3x.
-- **CMIG4** - teto 4% (temporario): Eletrica perene e rentavel, mas lucro do 3T26 inflado por reversao de provisao (reportado R$ 1,717 bi x ajustado R$ 922,8 mi) e controlador politico: 4% ate a governanca avancar.
-- **BBAS3** - teto 2% (alto): Banco barato por motivo real (agro, ROE ~2,8% no 3T26, guidance cortado, uso politico); segue lucrativo e capitalizado, entao peso minimo de 2% e nao bloqueio.
-- **WEGE3** - teto 7% (baixo): Melhor negocio da lista (ROE ~30%, caixa liquido, exterior), mas P/L ~33x e P/VP ~10x: a qualidade comanda o teto (7%) e o motor de preco regula a compra, que so ocorre em correcao.
-- **ITSA4** - teto 8% (baixo): Holding do Itau, ROE ~21%, divida baixa, Cerrado 15/15; o limite de 8% vem do teto setorial de Bancos (15%) somado a BBAS3 e BBDC3.
-- **ABEV3** - teto 6% (baixo): Negocio previsivel e de caixa liquido, porem DCF R$ 8,96 e teto R$ 7,62 muito abaixo de R$ 15,90 e volume fraco no Brasil: 6% e compra gradual.
-- **BBDC3** - teto 3% (temporario): Turnaround em curso (ROAE ~15-16%), mas ROE 5a de 12,8%, inadimplencia ~4,6% e provisoes +24%: 3% ate haver duas leituras limpas acima de 15%.
-- **VALE3** - teto 3% (temporario): Ciclica: lucro -53% no 3T26 e LPA/VPA nao normalizados (ROE 12m 13,6% x 5a 30,4%); passivos ambientais e interferencia politica. 3% e compra so em fundo de ciclo.
-- **EGIE3** - teto 6% (baixo): Maior geradora privada, contratos indexados e concessoes perenes; alavancagem sobe com capex de transmissao e DCF ~ preco: 6%.
-- **FLRY3** - teto 3% (temporario): Bom negocio com retorno ainda abaixo da regua (ROE 5a 12,3%, ROIC ~11%) e lucro +42,9% de fonte unica nao confirmada: 3%.
-- **PSSA3** - teto 6% (baixo): Seguradora lider; payout alto NAO e dividend trap (modelo asset-light), mas lucro recorrente do 3T26 caiu 14,3% e Porto Saude -33,5%: 6% ate estabilizar.
-- **PETR4** - teto 2% (alto): Pre-sal de custo baixo e caixa enorme, mas governanca sob influencia do controlador e divida liquida ~US$ 57,8 bi: protecao de 2%, nao aposta.
-- **BBSE3** - teto 5% (temporario): Negocio excelente (ROE alto, asset-light, payout ~98% por modelo, nao e trap), mas dependencia do contrato com o BB e DPA com possivel extraordinario: 5%.
-- **SAPR4** - teto 3% (temporario): Monopolio regional lucrativo (+22,8% no 3T26), mas sem JCP no 1S26, precatorio aberto e capex pesado. Nao e Quarentena: 3%.
-- **ALUP4** - teto 3% (temporario): Transmissao com RAP indexada, porem alavancada (divida liquida ~R$ 9,7 bi), DY ~3% e liquidez baixa da PN: 3% ate desalavancar.
-- **HGLG11** - teto 7% (baixo): Triple-A logistico, vacancia ~2,9%. Como absorve o LVBI11 por troca a VP, 7% aqui e 3% no LVBI11 mantem a exposicao conjunta no teto de 10% por ativo.
-- **LVBI11** - teto 3% (temporario): Logistico de qualidade (vacancia 0%), mas sera incorporado ao HGLG11; aporte aqui so pelo desconto e com teto baixo para nao duplicar.
-- **BTLG11** - teto 8% (baixo): Ativos AAA e liquidez alta, mas o setor Logistica (HGLG+LVBI+BTLG+HSLG) esbarra no teto setorial de 15%; 8% preserva espaco.
-- **HGRE11** - teto 4% (temporario): Lajes com vacancia ~5,9% e P/VP ~0,76: desconto grande, ciclo de ocupacao ainda fragil. 4%.
-- **XPML11** - teto 6% (baixo): Shoppings diversificados com P/VP ~0,82 e vacancia ~5,3%. Setor Shoppings soma XPML11, HGBS11 e PMLL11, entao 6% e nao 8%.
-- **HGRU11** - teto 7% (baixo): Renda urbana pulverizada, vacancia minima, P/VP ~0,89. 7% mantem espaco para o nucleo logistico.
-- **HGBS11** - teto 5% (temporario): Shoppings com desconto de ~16% e vacancia ~4,7%; peso moderado dentro do setor Shoppings.
-- **PMLL11** - teto 2% (temporario): Desconto de ~18%, mas liquidez baixa (R$ 5 mi/dia) e fonte oficial recente nao confirmada: 2%.
-- **RBVA11** - teto 1% (alto): Vacancia ~9,7% e cobertura de ~69% do pago: fragil, mas sem prova de colapso. Peso minimo de 1%; vira Quarentena se o informe oficial confirmar cobertura abaixo de 60% e vacancia acima de 12% (corte de distribuicao com venda de ativo).
-- **KNRI11** - teto 10% (baixo): Hibrido diversificado, gestora de 1a linha, vacancia ~1,8% e liquidez alta: nucleo de seguranca sem restricao alem do teto global.
-- **HSLG11** - teto 2% (alto): P/VP ~0,69 e vacancia 0%, mas liquidez de R$ 1,7 mi/dia, historico curto e logistica ja concentrada: 2%.
-- **JSRE11** - teto 3% (temporario): P/VP ~0,59 e alto demais para ser verdade sem conferir o VP oficial; lajes premium. 3% ate confirmar.
-- **ALZR11** - teto 5% (temporario): Contratos longos, vacancia 0% e P/VP ~0,92; peso moderado enquanto o Cerrado FII nao foi reconferido.
-- **HGCR11** - teto 6% (baixo): Papel IPCA High Grade com P/VP ~0,92 e cobertura 100% na base; maior fatia do Papel, mas composicao, LTV e concentracao de CRI nao verificados.
-- **AFHI11** - teto 2% (temporario): Cobertura de ~81% do pago, abaixo do piso de 95% que o proprio card 04 exige para peso cheio; o card recomendou COMPRAR e deu 3%, o 06 reduz para 2%.
-- **KNSC11** - teto 4% (baixo): Papel misto IPCA/CDI, P/VP ~0,96 e cobertura 100% na base.
-- **KNCR11** - teto 0% (baixo): TRAVA unica mantida: P/VP 1,03 no json do card 04 (fonte web de maio/2026, sem data oficial), ou seja acima de 1,00; a base antiga de premissas.json era 1,004. Sem aporte enquanto houver agio; volta quando P/VP <= 1,00.
-- **CDII11** - teto 4% (temporario): FI-Infra CDI com P/VP ~0,91, hedge se os juros ficarem altos; liquidez media.
-- **JURO11** - teto 3% (temporario): FI-Infra IPCA com P/VP ~0,93 e gestor/historico menores: 3%.
-- **IFRI11** - teto 0% (temporario): Apenas monitorado: entra so com P/VP < 1,00 e dados oficiais confirmados (P/VP base 0,92, liquidez R$ 2 mi/dia).
-- **VOO** - teto 10% (baixo): Nucleo passivo de menor custo (0,03%), sem restricao alem do teto global; entrar em tranches pelo Fed.
-- **SPHQ** - teto 10% (baixo): Fator qualidade, defende melhor com juro alto; nucleo do bloco com VOO e XLP.
-- **XLP** - teto 8% (baixo): Defensivo de consumo basico com dividendo recorrente; peso moderado.
-- **VEA** - teto 6% (temporario): Diversificacao ex-EUA a custo baixo; peso moderado.
-- **IAU** - teto 6% (temporario): Seguro anticiclico sem fluxo de caixa; ouro -10% no ano abre entrada gradual.
-- **VWO** - teto 4% (temporario): Emergentes sensiveis a dolar forte e ao Fed; fatia minima, amplia na virada do ciclo.
-- **IXC** - teto 4% (temporario): Energia global e ciclica: hedge geopolitico, nao nucleo.
-- **TD-IPCA2032** - teto 10% (baixo): Posicao atual travada a IPCA+ 7,60%; segue ao vencimento, sem risco de credito (Tesouro). Marcacao a mercado negativa nao e motivo de venda.
-- **TD-IPCA2035** - teto 10% (baixo): Vertice candidato para travar taxa real >= 7,0% com a Selic em 13,75%; sem risco de credito.
-- **TD-IPCA2045** - teto 10% (baixo): Vertice mais longo, preferido em empate de taxa; maior duracao exige aporte em tranches.
-- **BTC** - teto 3% (alto): Unico cripto permitido; meta 3% e risco alto (queda adicional em dezembro, fluxo de ETFs saindo). Teto de 3% e compra em duas parcelas.
+| VOO | CAPE 38x, 8 megacaps = 34% do índice; Fed em alta. | 05 | **MANTÉM 10%.** |
+| SPHQ | Pós-aporte chega a 9,94% do patrimônio (alerta amarelo; qualquer alta do preço quebra o teto de 10%). P/L próprio NÃO CONFIRMADO. | 05 | **CALIBRA 10% → 9%.** |
+| XLP | Só −2,0% da máxima, +17% no ano, setor a 23,5x: **não é compra anticíclica**, mas recebe o 3º maior peso (17% do bloco). | 05 | **CALIBRA 9% → 8%.** |
+| IAU | −30% da máxima, mas −8,8% em 1 mês com Fed subindo: compra parcelada. | 05 | **MANTÉM 9%.** |
+| VEA / VWO | VEA: dólar forte. VWO: Fed em alta e sobreposição com Brasil (~66% da carteira). | 05 | **MANTÉM 9% / 6%.** |
+| IXC | O 05 diz AGUARDAR mas o motor ainda aloca ~R$ 20: rótulo e dinheiro se contradizem. Energia +37% no ano, Brent caindo. Taxa NÃO CONFIRMADA. | 05 | **CALIBRA 5% → 3%.** |
+| Tesouro IPCA+ 2035 / 2032 | Taxa 7,62% / posição travada em 7,60%; sem risco de crédito. | 05 | **MANTÉM 10%.** |
+| Tesouro IPCA+ 2045 | AGUARDAR (39 pb abaixo do 2035, duration maior), mas o 05 deu teto 10%. | 05 | **CALIBRA 10% → 8%.** |
+| Bitcoin | −59% da máxima, abaixo do preço realizado, saída de ETFs. Teto na meta (3%), nunca 4%. | 05 | **MANTÉM 3%.** |
 
 ## Debate de consenso
+- **02 x 03 em ações.** Concordamos no núcleo (ITSA4, PSSA3, BBSE3, WEGE3, ABEV3, EGIE3) e em ninguém em Quarentena. O 02 olha o negócio, o 03 olha o preço; onde divergem (ABEV3, FLRY3, PETR4, BBDC3) usei a menor dose que mantém a ação comprável. Em KLBN4 o 03 está certo e o 02 está desatualizado (LPA velho, sem a caldeira). Em BBAS3 o 02 acerta ao alertar que o LPA de 2,21 é incompatível com o guidance, e o 03 não corrigiu.
+- **Núcleo de 75–80%.** Pela soma dos tetos finais, o núcleo (8+6+5+5+7+5 = 36 p.p.) tem ~59% do bloco; com o proxy nota³ × teto/10 (notas atuais de `carteira_dados.json`) fica perto de **64%**. É **estimativa minha, NÃO CONFIRMADA**: quem decide é o `motor_aporte.js` (`qNucleoAcoes` = 7,75 em `settings`). Hoje só ITSA4, PSSA3 e BBSE3 têm nota ≥ 7; WEGE3, ABEV3 e EGIE3 têm nota 4,3–5,0 (preço alto). O "núcleo de 75–80%" não se materializa sem o motor separar qualidade do negócio de preço. Rodar `simular_dia25.ps1` antes de publicar.
+- **04.** Concordo com o desenho (Tijolo ≥ 60%, Papel enxuto). Discordo de KNRI11 em 10%/baixo e da soma HGLG11+LVBI11 de 11%. Faltam dados oficiais de Papel (fontes bloqueadas, não é culpa do 04), mas o peso deve refletir a incerteza.
+- **05.** Boa lógica de RF (IPCA+ 2035) e de ETFs, mas **o parecer foi escrito às 15h28 de 09/12, antes do FOMC (16h) e do Copom (18h30)**. Hoje é 15/12: as decisões, o CPI de 10/12 e a ata do Copom de 15/12 já aconteceram. As "parcelas" condicionadas a esses eventos precisam de atualização antes do aporte.
 
-**Card 02 (qualitativo).** Concordo com a leitura de que KLBN4, SAPR4, PETR4 e BBAS3 nao sao "o bicho pegou" e saem de Quarentena. Discordo de dois pontos: (1) o bit 1 do Cerrado e automatico por `roe5a`, e varios `roe5a` parecem inflados (KLBN4 28,9%, VALE3 30,4%, PETR4 29,7%, EGIE3 28,4%, BBSE3 78,2%), entao o criterio "ROE 5a > 15%" passa sem que a qualidade recorrente exista; (2) ABEV3 e BBSE3 viram COMPRAR enquanto o 03 mostra ABEV3 com preco R$ 15,90 contra teto R$ 7,62. Teto de exposicao e risco, nao preco; mas a recomendacao convicta deveria dizer que a compra so ocorre se o motor liberar.
+## Trava P/VP e fusão LVBI11-HGLG11
+- **Trava Papel > 1,00:** correta e única. KNCR11 (P/VP 1,0009) é o único travado. HGCR11 0,89, AFHI11 0,97, KNSC11 0,95, CDII11 0,91, JURO11 0,91, IFRI11 0,895 estão abaixo de 1,00. Risco: VP desatualizado.
+- **Fusão:** AGEs de 30/12/2025; CVM dispensou o reembolso em 03/11/2026; **relação de troca, data-base e implementação NÃO divulgadas** (04, até 07/12). A troca implícita de ~0,728 por VP é cálculo do 04, não oficial. Peso conjunto limitado a 10% (HGLG11 7% + LVBI11 3%). Se a troca sair abaixo do VP, o cotista do LVBI11 (P/VP 0,83) é diluído: acompanhar o fato relevante.
 
-**Card 03 (valuation).** Concordo com a regra setorial (bancos e seguradoras sem EV/EBIT, eletricas por RAP e concessao). Discordo/aviso: (1) DCF de KLBN4 (R$ 0,76 contra preco R$ 3,20) e SAPR4 (R$ 0,81 contra preco R$ 6,87, com VPA de R$ 8,18) sao resultado de LPA baixo ou nao normalizado com Ke de 15%, nao de um valor justo crivel; `lpaNormalizado` esta `null` para todos, incluindo KLBN4, VALE3 e PETR4, que o proprio 03 diz precisar de normalizacao. (2) O card diz que "o motor aplica o piso de 20% enquanto o CEO nao aprovar a margem dinamica", mas a tabela e o CLAUDE.md ja usam margem dinamica (10% WEGE3/ABEV3, 15% ITSA4/PSSA3/EGIE3/BBSE3, 25% ciclicas): descrever com precisao qual esta vigente. (3) PSSA3 e descrita com "payout alto", mas DPA 3,00 / LPA 5,71 = ~53%; o argumento anti-dividend-trap esta certo, o adjetivo nao. (4) Bazin de BBSE3 (R$ 77,50) e inflado por DPA com extraordinario, o proprio card admite.
+## KLBN4 e SAPR4 (escala Unit x PN)
+**Conclusão: não há erro de escala Unit x PN. O erro era de LPA (KLBN4) e de evento não recorrente (SAPR4).** Conferi a aritmética do 03 e fiz 2 buscas web próprias em 15/12/2026.
+- **KLBN4:** LL controladores 12m R$ 451,2 mi ÷ 6.241,48 mi ações = **R$ 0,072**; PL R$ 9.882,9 mi ÷ 6.241,48 = **R$ 1,58**; DPA R$ 0,18 (data-com 15/12/2025). A base antiga (LPA 0,14) estava velha (anterior ao prejuízo de R$ 497 mi do 1T26). **Valores a gravar: LPA 0,07 / VPA 1,58 / DPA 0,18** (já estão em `premissas.json`). Preço R$ 3,06 (08/12, card 03). Teto do motor R$ 0,14 (DCF R$ 0,19 × 0,75): **não plausível como referência** (4,6% do preço), artefato do DCF de FCFE com ROE 4,4%; a referência prática é o Bazin R$ 2,25, **mas ele usa um DPA de 0,18 que o lucro não paga (payout 257%)**. Confirmado por busca própria: lucro 3T26 R$ 393 mi (−18%), dívida líquida R$ 23,977 bi (3,3x), dividendos de R$ 278 mi (Investidor10, brapi, euqueroinvestir, out/2026). **LPA/VPA por PN: NÃO CONFIRMADO em fonte própria após 2 buscas** (as páginas só trazem a unit KLBN11); a confirmação vem da aritmética do 03 com Fundamentus/DdM.
+- **SAPR4:** LPA contábil 12m 511,4 ÷ 1.511,2 = R$ 0,34 (correto, mas contaminado pelo prejuízo de R$ 505 mi do 2T26 por causa do precatório); **LPA recorrente 1,13** = (1.348 + 361) ÷ 1.511,2; **VPA 12.406,4 ÷ 1.511,2 = R$ 8,21**; DPA 0,11 (JCP 0,1125/PN, 30/12/2025). Busca própria: HG Brasil mostrava VPA R$ 8,17 em 17/07/2026 e preço R$ 6,97 em 03/08/2026, coerentes com R$ 8,21 e R$ 6,55. LPA da SAPR4 e preço de dezembro: **NÃO CONFIRMADO em fonte própria após 2 buscas** (fontes: Status Invest, Investidor10, HG Brasil, BB Investalk; o Status Invest mostra 0,81, que parece ser de outra série). **Valores a gravar: LPA 1,13 / VPA 8,21 / DPA 0,11.** Teto do motor R$ 1,83 (Bazin sobre JCP cancelado): trava artificial; DCF R$ 7,59 e preço máximo R$ 6,07 mostram a Sanepar perto do preço justo. Risco: o 4T25 usado sem ajuste pode deixar o 1,13 levemente alto.
 
-**Card 04 (FIIs).** Concordo que Tijolo e o nucleo e que cobertura de 70-100% nao bloqueia. Discordo de: (1) HGLG11 10% + LVBI11 6% somam 16% no mesmo ativo-destino da fusao, o que o proprio card diz que nao deve passar de 10%; (2) AFHI11 marcado COMPRAR com cobertura de ~81% enquanto o criterio do card exige >= 95%; (3) KNCR11 ja esta coerente no json atual (trava true, pvpReal 1,03), mas o pvpReal vem de fonte web de maio/2026 sem data oficial e o texto ainda cita "P/VP base 1": conferir no informe; BTLG11 aparece com P/VP 0,92 no texto e 0,88 no json; (4) todos os campos numericos estao `null`, entao nada foi atualizado; o card recomenda "rodada com fonte primaria antes do aporte" e eu endosso; (5) setor Logistica (HGLG11 + LVBI11 + BTLG11 + HSLG11) e Shoppings (XPML11 + HGBS11 + PMLL11) concentram o teto setorial de 15%.
-
-**Card 05 (macro).** Concordo com a leitura anticiclica: Internacional bem abaixo da meta, IPCA+ longo acima de 7,0% (faixa "Premio alto") e Fed em modo de aperto pedem tranches. Discordo/aviso: (1) a base de aporte usada e **R$ 1.000,00** (patrimonio R$ 4.637,56 + aporte), enquanto o historico recente do repositorio registra aportes de R$ 100.000 e o motor/CEO podem estar em outra escala; os percentuais atuais tambem divergem do CLAUDE.md (41,7/15,7/9,8/25,2/1,6% contra 43/17/11/27/2%): o CEO precisa confirmar a base antes de usar a divisao em reais; (2) a divisao do bloco em ETFs fraciona cotas (VOO 0,038): confirmar com a corretora; (3) taxa do Tesouro, IPCA, Focus, FedWatch e cotacoes dos 7 ETFs ficaram NC; (4) a sugestao de mandar o residuo de Acoes para FIIs/RF "se a banda for estrita" e decisao do CEO.
-
-## Trava P/VP e fusao LVBI11-HGLG11
-
-**Trava P/VP do Papel (unica trava automatica).**
-| Fundo | P/VP base (premissas) | Trava | Observacao |
-|---|---|---|---|
-| KNCR11 | 1,03 (json do 04; base antiga 1,004) | **SIM, 0%** | agio; json atual do 04 marca trava true; confirmar P/VP no informe oficial |
-| HGCR11 | 0,92 (fonte web 0,98, sem data) | nao | ok |
-| AFHI11 | 0,96 | nao | cobertura 81% reduz o teto, nao a trava |
-| KNSC11 | 0,96 | nao | ok |
-| CDII11 | 0,91 | nao | ok |
-| JURO11 | 0,93 | nao | ok |
-| IFRI11 | 0,92 | radar | so monitorada |
-Todos os P/VP sao **NAO CONFIRMADOS** em informe oficial (FundosNet).
-
-**Fusao LVBI11 -> HGLG11 (alerta permanente).**
-- Fatos citados pelo card 04 (agregadores, nao oficial): CVM dispensou o direito de reembolso (decisao de 03/11/2026, divulgada 04/11/2026); troca por cotas do HGLG11 a valor patrimonial. **Relacao de troca, data-base e conclusao: NAO CONFIRMADAS**; datas de assembleia antigas (30/12/2025) inconsistentes.
-- Riscos reais: diluicao do HGLG11 (emite cotas a VP enquanto ambos negociam com desconto de P/VP 0,87 e 0,85, a troca a VP e quase neutra em preco, mas muda cotistas e liquidez); P/VP e vacancia do conjunto (HGLG ~2,9% + LVBI 0%) mudam apos a conclusao; o peso de LVBI11 migra para HGLG11.
-- Posicao do 06: HGLG11 7% + LVBI11 3% = 10% no destino. Se a fusao for confirmada, LVBI11 vai a 0% (nova compra) e HGLG11 volta ao teto de 10%.
-
-## Saida do validador
-Comando: `powershell -NoProfile -ExecutionPolicy Bypass -File validar_dados.ps1 -SemRelatorio` (03/12/2026). Saida literal:
+## Saída do validador
+Comando: `validar_dados.ps1 -SemRelatorio` em 15/12/2026, **exit 1**:
 ```
 validar_dados: 1654 verificacoes em 15 acoes + 20 FIIs (11 em custodia + radar com dados completos)
 AVISOS (nao reprovam; o Advogado do Diabo deve tratar):
-  ! KLBN4 : payout DPA/LPA = 129% (> 100%)
-  ! KLBN4 : ROE 12m (8.9%) x ROE 5a (28.9%) divergem > 10 p.p.
-  ! VALE3 : ROE 12m (13.6%) x ROE 5a (30.4%) divergem > 10 p.p.
-  ! SAPR4 : ROE 12m (4.2%) x ROE 5a (14.9%) divergem > 10 p.p.
-RESULTADO: ZERO DIVERGENCIAS
+  ! KLBN4 : payout DPA/LPA = 257% (> 100%)
+  ! KLBN4 : ROE 12m (4.4%) x ROE 5a (28.9%) divergem > 10 p.p.
+  ! BBAS3 : ROE 12m (7%) x ROE 5a (18.3%) divergem > 10 p.p.
+  ! VALE3 : ROE 12m (16%) x ROE 5a (32.7%) divergem > 10 p.p.
+  ! EGIE3 : ROE 12m (13.8%) x ROE 5a (30.2%) divergem > 10 p.p.
+  ! BBSE3 : ROE 12m (67.4%) x ROE 5a (78.2%) divergem > 10 p.p.
+RESULTADO: 13 DIVERGENCIA(S)
+  - KNRI11 : rec + naoRec (1) nao fecha com o pago (1.1)
+  - HGLG11 : rec + naoRec (1.24) nao fecha com o pago (1.17)
+  - JSRE11 : rec + naoRec (0.51) nao fecha com o pago (0.5)
+  - HGRE11 : rec + naoRec (0.87) nao fecha com o pago (0.85)
+  - LVBI11 : rec + naoRec (0.98) nao fecha com o pago (1)
+  - BTLG11 : rec + naoRec (0.85) nao fecha com o pago (0.81)
+  - PMLL11 : rec + naoRec (0.77) nao fecha com o pago (1)
+  - HSLG11 : rec + naoRec (0.77) nao fecha com o pago (0.65)
+  - HGBS11 : rec + naoRec (0.136) nao fecha com o pago (0.17)
+  - HGRU11 : rec + naoRec (1) nao fecha com o pago (0.95)
+  - HGCR11 : rec + naoRec (1.02) nao fecha com o pago (1)
+  - KNCR11 : rec + naoRec (0.97) nao fecha com o pago (1)
+  - JURO11 : rec + naoRec (0.75) nao fecha com o pago (0)
 ```
-Tratamento dos avisos: KLBN4 (payout > 100% e ROE 5a inflado) reduz teto e exige normalizar LPA/roe5a; VALE3 e SAPR4 idem. Nenhum e "o bicho pegou" isoladamente. Observacao: o validador compara arquivos entre si, nao contra RI/CVM; "zero divergencias" nao prova que as premissas estejam corretas.
+**Causa provável:** o 04 enviou `naoRec: null` e o `aplicar_pareceres.ps1` mantém o valor anterior ("dado nulo = mantém"), então o `naoRec` antigo foi somado ao `rec` novo (HGLG11: rec 1,03 + naoRec 0,21 = 1,24 ≠ pago 1,17). O CEO deve gravar `naoRec` explícito na **fonte** (`premissas.json`), não ajustar o resultado na mão. **Outro achado:** `carteira_dados.json` contém `"cobertura": Infinity` (JURO11, ~linha 5558), **JSON inválido**: `JSON.parse` falha (reproduzi com Node) e o app não carrega a versão nova. Corrigir no `valuation.ps1` (cobertura com pago 0 → `null`).
 
-## Contradicoes entre pareceres
-| Ponto | Parecer A | Parecer B | Tratamento do 06 |
-|---|---|---|---|
-| ABEV3 | 02: COMPRAR, teto 8% | 03: AGUARDAR, teto 5% (preco R$ 15,90 x teto R$ 7,62) | teto 6%; o motor decide pelo preco |
-| BBSE3 | 02: COMPRAR, 6% | 03: AGUARDAR, 5% (teto R$ 36,86 colado ao preco R$ 36,65) | teto 5% |
-| PSSA3 | 02: AGUARDAR, 6% | 03: COMPRAR, 7% | teto 6% |
-| KLBN4 | 02: teto 3% | 03: teto 4% | 3% |
-| HGLG11 + LVBI11 | 04: 10% + 6% = 16% | 04 (fusao): somados <= 10% | 7% + 3% |
-| AFHI11 | 04: COMPRAR | 04: exige cobertura >= 95% e ele tem ~81% | AGUARDAR/2% |
-| BTLG11 | 04 texto: P/VP 0,92 | 04 json: pvpReal 0,88 | conferir no informe |
-| Margem do DCF | 03 texto: piso de 20% | 03 tabela e CLAUDE.md: margem dinamica | CEO confirma o vigente |
-| Base de aporte | 05: R$ 1.000,00 sobre patrimonio R$ 4.637,56 | repositorio: aportes de R$ 100.000 recentes | CEO confirma |
-| % atuais por classe | 05/json: 41,7/15,7/9,8/25,2/1,6 | CLAUDE.md: 43/17/11/27/2 | usar o json (mais recente) |
-| roe5a | 03/premissas: KLBN4 28,9%, VALE3 30,4%, PETR4 29,7%, EGIE3 28,4%, BBSE3 78,2% | 02: Cerrado bit 1 automatico | revisar normalizacao |
+## Contradições entre pareceres
+1. **ABEV3, FLRY3, BBSE3:** 02 COMPRAR x 03 AGUARDAR. **BBDC3 e PETR4:** 02 AGUARDAR x 03 COMPRAR.
+2. **KLBN4:** 02 usa ROE 8,9% (LPA velho) e não cita a caldeira; 03 usa 4,4% e a caldeira. FCF do 3T26: −R$ 1 mi (02) x +R$ 73 mi (03).
+3. **BBDC3:** ROAE 15,6% (02) x 16,1% (03); o 03 diz "já com aumento de capital", o 02 diz "sem".
+4. **CMIG4:** reversão de provisão R$ 774,6 mi (02) x R$ 1.071 mi (03).
+5. **BBSE3:** contrato com o BB até 2033 (03) x "NÃO CONFIRMADO" (02).
+6. **04 interno:** HGLG11 8% + LVBI11 3% = 11% x "somados não passam de 10%"; KNRI11 vacância 1,73% (texto) x 4,52% (json).
+7. **05:** IXC "AGUARDAR" com alocação; base de patrimônio (R$ 4.590,48 em 08/12; Internacional R$ 470,11) já desatualizada: `carteira_dados.json` de 15/12 mostra total R$ 4.584,91 e Internacional R$ 463,83. Base do 05 (aporte R$ 1.000 + caixa R$ 267,28) x simulação do dia 25 (R$ 100.000): os valores por ativo do 05 não são o aporte real. As 3 inconsistências aritméticas que o 05 apontou (offshore US$ 0,72; `contas.brasil` R$ 137,25; coluna "Atual na ordem" do CLAUDE.md) **continuam sem resolução**.
+8. **Premissa antiga:** o `consenso` atual de KNCR11 em `premissas.json` fala em P/VP 1,03; o 04 novo diz 1,001. O consenso deste parecer substitui o anterior.
+
+## Auditoria final do dia 25
+Li `saida/simulacao_dia25.md` (gerada em **03/12/2026**, aporte R$ 100.000, patrimônio R$ 4.643,58); ela **não reflete** os pareceres de 09–15/12, o `carteira_dados.json` de 15/12 nem os tetos novos. **Não refiz a conta ponta a ponta** (não rodei o motor; sou só leitura). Marco o que li e o que NÃO foi refeito.
+- **(a) Sobra:** na simulação de 03/12, **R$ 5,28 não alocados** (marcado ❌ pelo próprio relatório). Refazer.
+- **(b) Tetos 10%/ativo e 15%/setor:** simulação de 03/12: maior ativo VOO 8,06%, maior setor Bancos 8,71%, sem violações. **NÃO REFEITO** com os tetos novos.
+- **(c) Classes 35/25/22/15/3:** na simulação de 03/12 fecham em 35,00 / 25,00 / 22,00 / 15,00 / 3,00%. Hoje (carteira de 15/12): Ações 41,4% (acima da banda 30–40%), Internacional 10,1% (abaixo de 20%), Bitcoin ~1,6% (abaixo de 2%).
+- **(d) Papel ≤ 40% / Tijolo ≥ 60% pós-aporte:** **NÃO REFEITO.** Pelos tetos finais: Tijolo 62 p.p. e Papel 15 p.p. somados (Papel ~19%): folga ampla, mas teto não é alocação.
+- **(e) 7 ETFs com preço real e pesos distintos:** o 05 traz preços do Yahoo de 09/12 (VOO 664,27; SPHQ 83,26; XLP 90,85; IAU 70,94; VEA 67,93; VWO 53,95; IXC 57,54) e pesos distintos (25/23/17/15/10/6/4). A simulação de 03/12 usa outros preços (VOO 679,57; SPHQ 84,03; XLP 91,68). Atualizar `premissas.json`/`cotacoes.json`.
+- **(f) Bloqueados a R$ 0,00:** KNCR11 (P/VP 1,0009, trava do Papel) e IFRI11 (radar por política). Nenhum "bicho pegou".
+- **(g) Fonte única app x json x relatório:** **QUEBRADA** hoje: `carteira_dados.json` é JSON inválido (Infinity), o validador reprova com 13 divergências e o `comite.ata` atual ainda cita Quarentenas antigas.
+- **(h) O que impede publicar:** ver abaixo.
 
 ## Pontos que o CEO deve corrigir antes de publicar
-1. **Confirmar a base do aporte** (R$ 1.000,00 do card 05 contra os valores do historico) antes de usar qualquer divisao em reais.
-2. **Conferir KNCR11**: o json do 04 ja marca trava true com P/VP 1,03, mas a cotacao vem de fonte web de maio/2026; confirmar no informe antes do aporte. Conferir tambem BTLG11 (P/VP 0,92 no texto x 0,88 no json).
-3. **Aplicar o consenso do 06** (bloco abaixo): especialmente HGLG11 7% + LVBI11 3% e AFHI11 2%.
-4. **Dados nao confirmados**: os pareceres 02, 03 e 04 nao tem fonte primaria; a publicacao deve dizer isso. O card 04 recomenda nova rodada com FundosNet antes do aporte.
-5. **Normalizar LPA/roe5a** de KLBN4, VALE3, PETR4, SAPR4, BBSE3 e EGIE3 (os DCFs de KLBN4 e SAPR4 estao distorcidos); esclarecer a margem do DCF vigente.
-6. **Taxas do Tesouro, cotacoes dos ETFs, IPCA e Focus** estao NC no card 05: conferir no dia da execucao.
-7. **Responder por escrito** as CALIBRA acima no relatorio (secao `## Parecer do Advogado do Diabo`), como exige a politica.
-8. O 06 nao veta nenhuma compra; se o CEO publicar compra de ativo com teto reduzido, registrar o motivo.
+1. **Corrigir `"cobertura": Infinity`** (JURO11) no `valuation.ps1` e regerar `carteira_dados.json` com JSON válido.
+2. **Corrigir `naoRec` desatualizado** na fonte (`premissas.json`) e levar o validador a **ZERO DIVERGENCIAS** (exit 0).
+3. **Pedir ao 05 a atualização pós-FOMC/Copom/CPI/ata de 15/12** e refazer o rateio com patrimônio e aporte reais.
+4. **Pedir ao 03 o LPA de BBAS3** coerente com o guidance (~1,75, NÃO CONFIRMADO) e uma resposta sobre o DPA de KLBN4 (payout 257%).
+5. **Rodar `simular_dia25.ps1` (normal e `-Estrito`)** com este consenso e conferir sobra, tetos, Papel ≤ 40% e o peso do núcleo de ações (meta ~75–80%, estimado ~64%).
+6. **Decidir ITSA4 (DPA):** recomendo manter 0,37 (o extraordinário de 2025 foi pontual).
+7. **Informe oficial de nov/26 do Papel** (7 fundos): sem ele o VP e a trava de KNCR11 são provisórios.
+8. **Responder por escrito** onde o CEO divergir deste parecer (HGLG11+LVBI11 = 10%; KNRI11 8%; KLBN4 2%) e preencher `comite.ata`.
+9. **Reconciliar** as 3 inconsistências aritméticas apontadas pelo 05.
 
-## Bloco final
+## Postura de gestor (resumo do 06)
+- **AGUARDAR KLBN4 PORQUE** o lucro 12m é R$ 0,07/ação, o payout 257% e a caldeira parou: sobe com LPA recorrente > R$ 0,20 e dívida < 3x.
+- **AGUARDAR BBAS3 PORQUE** o LPA de 2,21 sobrestima o lucro de 2026–27; peso mínimo até dois trimestres de inadimplência agro em queda.
+- **CHEGOU A HORA DE COMPRAR ITSA4 E PSSA3 PORQUE** têm margem de preço e ROE acima de 17%, com dose gradual na PSSA3 (margem de 1,8%).
+- **CHEGOU A HORA DE COMPRAR HGLG11 (7%) PORQUE** P/VP 0,86 e vacância 3,2%, com a fusão ainda por definir.
+- **AGUARDAR KNCR11 PORQUE** a trava dispara por R$ 0,09; reavaliar com o informe de nov.
+
 ```json
 {
- "consenso": {
-  "KLBN4": {
-   "tetoExposicaoPct": 3,
-   "risco": "temporario",
-   "racional": "Klabin carrega divida alta porque investiu no Puma II e colhe na frente; payout de 129% e ROE 12m de 8,9% pedem prudencia, nao zeragem. Sobe com desalavancagem abaixo de 3x.",
-   "divergencia": "02 propos 3%, 03 propos 4%; 06 fica em 3% (payout acima de 100% e DCF/teto do motor muito abaixo do preco)."
+  "consenso": {
+    "KLBN4": { "tetoExposicaoPct": 2.0, "risco": "temporario", "racional": "Klabin esta mais endividada porque investiu no Puma II e vai colher na frente, mas hoje o lucro ao acionista e quase zero (LPA 0,07), o dividendo de 0,18 nao se sustenta (payout 257%) e a caldeira de Otacilio Costa parou: 2% por prudencia, sem zerar. Sobe para 3-4% com LPA recorrente acima de 0,20 e divida abaixo de 3x.", "divergencia": "02 propos 3% (LPA velho, sem a caldeira); 03 propos 2%; 06 fica em 2%." },
+    "CMIG4": { "tetoExposicaoPct": 3.5, "risco": "temporario", "racional": "Eletrica rentavel e boa pagadora (alavancagem 2,43x), mas lucro inflado por reversao de provisao, controlador estadual e usinas vencendo em 2027: 3,5% ate a decisao do MME e a nova gestao.", "divergencia": "02 propos 3,5%, 03 propos 4%; 06 fica em 3,5%." },
+    "BBAS3": { "tetoExposicaoPct": 2.0, "risco": "alto", "racional": "Banco barato por motivo real (ROE 2,8%, guidance cortado tres vezes, inadimplencia agro 6,92%), mas lucrativo e capitalizado: peso minimo de 2% em vez de zero. O LPA de 2,21 em premissas e maior que o implicito no guidance (~1,75), entao o preco-teto esta otimista.", "divergencia": "02 e 03 propuseram 2%; sem divergencia no peso, mas o 06 contesta o LPA usado pelo 03." },
+    "WEGE3": { "tetoExposicaoPct": 7.0, "risco": "baixo", "racional": "Melhor negocio da carteira, caixa liquido e ROIC acima de 23%; o risco e so de preco (P/L 33). Teto de exposicao alto pela qualidade, compra apenas em correcao.", "divergencia": "02 e 03 propuseram 7%; sem divergencia." },
+    "ITSA4": { "tetoExposicaoPct": 8.0, "risco": "baixo", "racional": "Ancora do nucleo: ROE recorrente acima de 20%, divida da holding em queda, Cerrado 15/15. O limite de 8% vem do teto setorial de Bancos (15%) somado a BBDC3 e BBAS3. DPA ordinario 0,37 mantido; o extraordinario de 2025 foi pontual.", "divergencia": "02 e 03 propuseram 8%; sem divergencia." },
+    "ABEV3": { "tetoExposicaoPct": 5.0, "risco": "baixo", "racional": "Caixa liquido e marca dominante, mas preco 2x o preco maximo, volume Brasil parado e Imposto Seletivo de 4,2% a partir de 02/2027: 5% e compra gradual.", "divergencia": "02 e 03 propuseram 6%; o 06 reduz para 5% pelo preco e pelo risco tributario." },
+    "BBDC3": { "tetoExposicaoPct": 3.5, "risco": "temporario", "racional": "Turnaround entregando e preco abaixo do teto, mas 02 e 03 divergem no ROAE do 3T26 (15,6% x 16,1%) e a PDD cresce 24%: 3,5%.", "divergencia": "02 propos 3%, 03 propos 4%; 06 fica no meio, 3,5%." },
+    "VALE3": { "tetoExposicaoPct": 3.0, "risco": "temporario", "racional": "Minerio de alto teor e custo baixo, mas ciclo de commodity no vale, divida expandida de US$ 16,4 bi e passivos ambientais: 3%, compra so em fundo de ciclo.", "divergencia": "02 e 03 propuseram 3%; sem divergencia." },
+    "EGIE3": { "tetoExposicaoPct": 5.0, "risco": "temporario", "racional": "Concessoes perenes e controlador disciplinado seguram a Engie no nucleo, mas esta mais endividada (3,1x) porque investe em Jirau e transmissao que so geram caixa em 2029-30, e o curtailment come geracao: 5%, sobe com a desalavancagem.", "divergencia": "02 e 03 propuseram 5%; o 06 muda apenas o risco de baixo para temporario." },
+    "FLRY3": { "tetoExposicaoPct": 3.0, "risco": "temporario", "racional": "Retomada real (lucro +42,9%, ROIC 18,7%), mas o ROE de 5 anos (13,3%) ainda nao paga o custo de capital e o preco ja antecipa a virada: 3%.", "divergencia": "02 propos 3,5% (COMPRAR), 03 propos 3% (AGUARDAR); 06 fica em 3%." },
+    "PSSA3": { "tetoExposicaoPct": 6.0, "risco": "temporario", "racional": "Seguradora lider; payout alto e o modelo asset-light, nao dividend trap. Saude (-34%) e Porto Bank (perdas +48%) justificam 6% e compra gradual, porque a margem de preco e de so 1,8%.", "divergencia": "02 e 03 propuseram 6%; sem divergencia." },
+    "PETR4": { "tetoExposicaoPct": 2.0, "risco": "alto", "racional": "Pre-sal de custo baixo e caixa enorme, mas o minoritario nao controla a politica de precos nem o destino do caixa: 2% como protecao de petroleo e cambio, comprada so ate o teto.", "divergencia": "02 e 03 propuseram 2%; recomendacoes opostas (AGUARDAR x COMPRAR) nao mudam o peso." },
+    "BBSE3": { "tetoExposicaoPct": 5.0, "risco": "temporario", "racional": "Maquina de dividendos asset-light (payout alto e o modelo), mas premios da Brasilseg em queda e dependencia do contrato com o BB: 5% e compra no preco-teto.", "divergencia": "02 e 03 propuseram 5%; sem divergencia." },
+    "SAPR4": { "tetoExposicaoPct": 3.5, "risco": "temporario", "racional": "Monopolio regional com divida baixa (0,8x) e lucro recorrente forte; o risco e regulatorio e temporario (precatorio, JCP suspenso), nao de negocio: 3,5%, sobe com a volta do JCP.", "divergencia": "02 propos 3%, 03 propos 4%; 06 fica em 3,5%." },
+    "ALUP4": { "tetoExposicaoPct": 2.5, "risco": "temporario", "racional": "Transmissao com receita protegida da inflacao, mas alavancada (3,2x) e com R$ 10,4 bi de obras ate 2031; PN pouco liquida: 2,5% ate desalavancar.", "divergencia": "02 propos 2,5%, 03 propos 3%; 06 fica em 2,5%." },
+
+    "HGLG11": { "tetoExposicaoPct": 7.0, "risco": "temporario", "racional": "Triple-A logistico com P/VP 0,86 e vacancia 3,2%, mas cobertura de 88% com reserva. Absorve o LVBI11 na fusao, entao 7% aqui e 3% no LVBI11 mantem a exposicao conjunta no teto de 10%.", "divergencia": "04 propos 8% + 3% = 11%, acima do teto de 10% por ativo; 06 reduz o HGLG11 para 7%." },
+    "LVBI11": { "tetoExposicaoPct": 3.0, "risco": "temporario", "racional": "Ativo-destino e o HGLG11; exposicao no LVBI11 so residual ate sair a relacao de troca da fusao.", "divergencia": "Sem divergencia (04: 3%)." },
+    "BTLG11": { "tetoExposicaoPct": 8.0, "risco": "temporario", "racional": "Logistico AAA e liquido; o risco e a execucao das aquisicoes (R$ 159 mi + R$ 280 mi) e a AGE de ate R$ 798,5 mi, que elevam a alavancagem.", "divergencia": "Sem divergencia (04: 8%)." },
+    "HGRE11": { "tetoExposicaoPct": 4.0, "risco": "temporario", "racional": "Desconto grande (P/VP 0,73), mas compras de 44% do PL e a 10a emissao fraca pedem peso reduzido ate a emissao fechar.", "divergencia": "Sem divergencia (04: 4%)." },
+    "XPML11": { "tetoExposicaoPct": 6.0, "risco": "temporario", "racional": "Shopping de qualidade com P/VP 0,85 e resultado acumulado de folga; o corte do pago para 0,80 ja esta no preco.", "divergencia": "Sem divergencia (04: 6%)." },
+    "HGRU11": { "tetoExposicaoPct": 6.0, "risco": "baixo", "racional": "Vacancia 0,8%, WAULT 8,9 anos e 104 imoveis; a diferenca entre pago e recorrente e temporaria.", "divergencia": "Sem divergencia (04: 6%)." },
+    "HGBS11": { "tetoExposicaoPct": 3.0, "risco": "temporario", "racional": "Cobertura de 68%: o pago esta acima do recorrente. Nao e quebra, e calibragem ate o pago convergir.", "divergencia": "Sem divergencia (04: 3%)." },
+    "PMLL11": { "tetoExposicaoPct": 3.0, "risco": "temporario", "racional": "A reserva sustenta cerca de 2 anos de diferenca entre pago e recorrente, mas ha troca de administrador em curso.", "divergencia": "Sem divergencia (04: 3%)." },
+    "RBVA11": { "tetoExposicaoPct": 1.0, "risco": "alto", "racional": "Cobertura de 69%, vacancia de 9,7% e concentracao em um inquilino (27%). Sem prova de quebra: peso minimo, nao Quarentena. Primeiro candidato se o informe oficial mostrar cobertura abaixo de 60% e vacancia acima de 12%.", "divergencia": "Sem divergencia (04: 1%)." },
+    "KNRI11": { "tetoExposicaoPct": 8.0, "risco": "temporario", "racional": "Nucleo de seguranca (securitizacao so 5,8% do PL, sem alavancagem), mas o pago de 1,10 esta 31% acima do recorrente (~0,84) e vive de reserva: 8% ate o pago convergir.", "divergencia": "04 propos 10% com risco baixo; 06 reduz para 8% e risco temporario." },
+    "HSLG11": { "tetoExposicaoPct": 2.0, "risco": "alto", "racional": "Risco concentrado (Casas Bahia em recuperacao judicial, ABL vaga em jan/27, CRIs 31% do PL) e liquidez baixa; sem sinal de quebra: 2%.", "divergencia": "Sem divergencia (04: 2%)." },
+    "JSRE11": { "tetoExposicaoPct": 3.0, "risco": "temporario", "racional": "P/VP 0,58 sem divida, mas parte do recorrente vem de cotas subordinadas e a vacancia e 9,8%: o VP pode estar otimista.", "divergencia": "Sem divergencia (04: 3%)." },
+    "ALZR11": { "tetoExposicaoPct": 6.0, "risco": "temporario", "racional": "Contratos longos (WAULT 9,4a) e cobertura de 98%; risco de alavancagem (CRIs 19% do PL) e concentracao em poucos inquilinos.", "divergencia": "Sem divergencia (04: 6%)." },
+    "HGCR11": { "tetoExposicaoPct": 5.0, "risco": "temporario", "racional": "P/VP 0,89 e cobertura de 102% com carteira IPCA que colhe na queda dos juros, mas composicao, LTV e concentracao dos CRIs nao foram confirmados em informe oficial: 5% em vez de 6%.", "divergencia": "04 propos 6% com risco baixo; 06 reduz para 5% e risco temporario." },
+    "AFHI11": { "tetoExposicaoPct": 2.0, "risco": "temporario", "racional": "P/VP 0,97 (liberado no Papel), mas cobertura de 81% esta abaixo do piso de 95% exigido pelo proprio card 04: 2% ate o recorrente voltar a 0,92 ou mais.", "divergencia": "Sem divergencia (04: 2%)." },
+    "KNSC11": { "tetoExposicaoPct": 3.0, "risco": "temporario", "racional": "Gestora de primeira linha e P/VP 0,95, mas o informe de novembro nao foi confirmado e a cobertura exata e desconhecida: 3%.", "divergencia": "04 propos 4% com risco baixo; 06 reduz para 3%." },
+    "KNCR11": { "tetoExposicaoPct": 0.0, "risco": "baixo", "racional": "Trava unica mantida: P/VP de 1,0009 (preco 101,94 x VP 101,85) acima de 1,00, sem aporte enquanto houver agio. A margem e de R$ 0,09 e outra fonte da VP 102,48, entao reavaliar assim que o informe oficial de novembro sair.", "divergencia": "Sem divergencia (04: 0%, trava=true); o 06 apenas registra que a decisao esta no nivel do ruido." },
+    "CDII11": { "tetoExposicaoPct": 3.0, "risco": "temporario", "racional": "FI-Infra CDI como hedge, mas sem informe de novembro e com renda que cai na virada do ciclo; desconto menor que o do HGCR11.", "divergencia": "Sem divergencia (04: 3%)." },
+    "JURO11": { "tetoExposicaoPct": 2.0, "risco": "temporario", "racional": "Debentures incentivadas IPCA com P/VP 0,91, mas sem distribuicao em novembro (motivo nao confirmado): sem renda corrente, 2%.", "divergencia": "Sem divergencia (04: 2%)." },
+    "IFRI11": { "tetoExposicaoPct": 0.0, "risco": "temporario", "racional": "Apenas monitorada por politica (nao e Quarentena): P/VP 0,895 cumpre a condicao de entrada, mas nao ha informe oficial de out/nov e a liquidez e baixa.", "divergencia": "Sem divergencia (04: 0%)." },
+
+    "VOO": { "tetoExposicaoPct": 10.0, "risco": "baixo", "racional": "Nucleo passivo mais barato e liquido do bloco internacional; Fed em alta pede so parcelamento, nao reducao de peso.", "divergencia": "Sem divergencia (05: 10%)." },
+    "SPHQ": { "tetoExposicaoPct": 9.0, "risco": "baixo", "racional": "Nucleo de qualidade, mas pos-aporte chega a cerca de 9,9% do patrimonio (alerta amarelo): teto de 9% para nao estourar o limite de 10% com a variacao do preco; a sobra vai ao VOO.", "divergencia": "05 propos 10%; 06 reduz para 9% pela folga do teto por ativo." },
+    "XLP": { "tetoExposicaoPct": 8.0, "risco": "baixo", "racional": "Defensivo de qualidade, mas so 2% abaixo da maxima e com o setor a 23,5x: nao e compra anticiclica. Peso calibrado em 8%, sobe se o setor corrigir 8-10%.", "divergencia": "05 propos 9%; 06 reduz para 8% pelo preco." },
+    "IAU": { "tetoExposicaoPct": 9.0, "risco": "temporario", "racional": "Seguro contra cauda fiscal e geopolitica, 30% abaixo da maxima; compra em parcelas porque o ouro ainda cai com os juros reais americanos altos.", "divergencia": "Sem divergencia (05: 9%)." },
+    "VEA": { "tetoExposicaoPct": 9.0, "risco": "temporario", "racional": "Diversificacao barata fora dos EUA (cerca de 15x contra 17,5x do S&P); o risco e cambial e do ciclo do dolar.", "divergencia": "Sem divergencia (05: 9%)." },
+    "VWO": { "tetoExposicaoPct": 6.0, "risco": "temporario", "racional": "Emergentes baratos, mas Fed em alta e dolar forte sao o pior cenario de curto prazo, e a carteira ja tem cerca de 66% em Brasil: fatia minima, amplia na virada do Fed.", "divergencia": "Sem divergencia (05: 6%)." },
+    "IXC": { "tetoExposicaoPct": 3.0, "risco": "temporario", "racional": "Hedge geopolitico simbolico depois de alta de 37% no ano e com o Brent caindo; 3% para ficar coerente com AGUARDAR sem zerar.", "divergencia": "05 propos 5% com recomendacao AGUARDAR; 06 reduz para 3%." },
+
+    "TD-IPCA2035": { "tetoExposicaoPct": 10.0, "risco": "baixo", "racional": "Vertice preferido: IPCA + 7,62% (base 08/12), sem risco de credito. Taxa minima IPCA + 7,0%.", "divergencia": "Sem divergencia (05: 10%)." },
+    "TD-IPCA2045": { "tetoExposicaoPct": 8.0, "risco": "baixo", "racional": "AGUARDAR: paga 39 pb menos que o 2035 e tem duration maior; volta a 10% se empatar ou passar de 7,5%.", "divergencia": "05 recomendou AGUARDAR mas deu teto 10%; 06 ajusta para 8%." },
+    "TD-IPCA2032": { "tetoExposicaoPct": 10.0, "risco": "baixo", "racional": "Posicao travada a IPCA + 7,60%: manter ate o vencimento; marcacao a mercado negativa nao e motivo de venda.", "divergencia": "Sem divergencia (05: 10%)." },
+    "BTC": { "tetoExposicaoPct": 3.0, "risco": "alto", "racional": "Unico cripto permitido; volatilidade extrema, 59% abaixo da maxima e saida de ETFs. Teto na meta de 3% (nunca acima de 4%), compra em duas parcelas.", "divergencia": "Sem divergencia (05: 3%)." }
   },
-  "CMIG4": {
-   "tetoExposicaoPct": 4,
-   "risco": "temporario",
-   "racional": "Eletrica perene e rentavel, mas lucro do 3T26 inflado por reversao de provisao (reportado R$ 1,717 bi x ajustado R$ 922,8 mi) e controlador politico: 4% ate a governanca avancar.",
-   "divergencia": "02 propos 5%, 03 propos 4%; 06 adota 4% (lucro nao recorrente e vencimento de usinas)."
-  },
-  "BBAS3": {
-   "tetoExposicaoPct": 2,
-   "risco": "alto",
-   "racional": "Banco barato por motivo real (agro, ROE ~2,8% no 3T26, guidance cortado, uso politico); segue lucrativo e capitalizado, entao peso minimo de 2% e nao bloqueio.",
-   "divergencia": "02 e 03 propuseram 2%; sem divergencia."
-  },
-  "WEGE3": {
-   "tetoExposicaoPct": 7,
-   "risco": "baixo",
-   "racional": "Melhor negocio da lista (ROE ~30%, caixa liquido, exterior), mas P/L ~33x e P/VP ~10x: a qualidade comanda o teto (7%) e o motor de preco regula a compra, que so ocorre em correcao.",
-   "divergencia": "02 propos 8%, 03 propos 6%; 06 fica no meio (7%)."
-  },
-  "ITSA4": {
-   "tetoExposicaoPct": 8,
-   "risco": "baixo",
-   "racional": "Holding do Itau, ROE ~21%, divida baixa, Cerrado 15/15; o limite de 8% vem do teto setorial de Bancos (15%) somado a BBAS3 e BBDC3.",
-   "divergencia": "02 e 03 propuseram 8%; sem divergencia."
-  },
-  "ABEV3": {
-   "tetoExposicaoPct": 6,
-   "risco": "baixo",
-   "racional": "Negocio previsivel e de caixa liquido, porem DCF R$ 8,96 e teto R$ 7,62 muito abaixo de R$ 15,90 e volume fraco no Brasil: 6% e compra gradual.",
-   "divergencia": "02 propos 8% (COMPRAR), 03 propos 5% (AGUARDAR); 06 adota 6% e registra a contradicao de recomendacao."
-  },
-  "BBDC3": {
-   "tetoExposicaoPct": 3,
-   "risco": "temporario",
-   "racional": "Turnaround em curso (ROAE ~15-16%), mas ROE 5a de 12,8%, inadimplencia ~4,6% e provisoes +24%: 3% ate haver duas leituras limpas acima de 15%.",
-   "divergencia": "02 propos 4%, 03 propos 3%; 06 adota 3% (teto do motor colado ao preco, moat Fraco)."
-  },
-  "VALE3": {
-   "tetoExposicaoPct": 3,
-   "risco": "temporario",
-   "racional": "Ciclica: lucro -53% no 3T26 e LPA/VPA nao normalizados (ROE 12m 13,6% x 5a 30,4%); passivos ambientais e interferencia politica. 3% e compra so em fundo de ciclo.",
-   "divergencia": "02 propos 4%, 03 propos 3%; 06 adota 3%."
-  },
-  "EGIE3": {
-   "tetoExposicaoPct": 6,
-   "risco": "baixo",
-   "racional": "Maior geradora privada, contratos indexados e concessoes perenes; alavancagem sobe com capex de transmissao e DCF ~ preco: 6%.",
-   "divergencia": "02 e 03 propuseram 6%; sem divergencia."
-  },
-  "FLRY3": {
-   "tetoExposicaoPct": 3,
-   "risco": "temporario",
-   "racional": "Bom negocio com retorno ainda abaixo da regua (ROE 5a 12,3%, ROIC ~11%) e lucro +42,9% de fonte unica nao confirmada: 3%.",
-   "divergencia": "02 propos 4%, 03 propos 3%; 06 adota 3%."
-  },
-  "PSSA3": {
-   "tetoExposicaoPct": 6,
-   "risco": "baixo",
-   "racional": "Seguradora lider; payout alto NAO e dividend trap (modelo asset-light), mas lucro recorrente do 3T26 caiu 14,3% e Porto Saude -33,5%: 6% ate estabilizar.",
-   "divergencia": "02 propos 6% (AGUARDAR), 03 propos 7% (COMPRAR); 06 fica em 6%."
-  },
-  "PETR4": {
-   "tetoExposicaoPct": 2,
-   "risco": "alto",
-   "racional": "Pre-sal de custo baixo e caixa enorme, mas governanca sob influencia do controlador e divida liquida ~US$ 57,8 bi: protecao de 2%, nao aposta.",
-   "divergencia": "02 propos 2%, 03 propos 3%; 06 adota 2%."
-  },
-  "BBSE3": {
-   "tetoExposicaoPct": 5,
-   "risco": "temporario",
-   "racional": "Negocio excelente (ROE alto, asset-light, payout ~98% por modelo, nao e trap), mas dependencia do contrato com o BB e DPA com possivel extraordinario: 5%.",
-   "divergencia": "02 propos 6% (COMPRAR), 03 propos 5% (AGUARDAR); 06 adota 5%."
-  },
-  "SAPR4": {
-   "tetoExposicaoPct": 3,
-   "risco": "temporario",
-   "racional": "Monopolio regional lucrativo (+22,8% no 3T26), mas sem JCP no 1S26, precatorio aberto e capex pesado. Nao e Quarentena: 3%.",
-   "divergencia": "02 e 03 propuseram 3%; sem divergencia."
-  },
-  "ALUP4": {
-   "tetoExposicaoPct": 3,
-   "risco": "temporario",
-   "racional": "Transmissao com RAP indexada, porem alavancada (divida liquida ~R$ 9,7 bi), DY ~3% e liquidez baixa da PN: 3% ate desalavancar.",
-   "divergencia": "02 propos 4%, 03 propos 3%; 06 adota 3%."
-  },
-  "HGLG11": {
-   "tetoExposicaoPct": 7,
-   "risco": "baixo",
-   "racional": "Triple-A logistico, vacancia ~2,9%. Como absorve o LVBI11 por troca a VP, 7% aqui e 3% no LVBI11 mantem a exposicao conjunta no teto de 10% por ativo.",
-   "divergencia": "04 propos 10% (HGLG11) + 6% (LVBI11) = 16% no mesmo destino; 06 reduz para 7% + 3% = 10%."
-  },
-  "LVBI11": {
-   "tetoExposicaoPct": 3,
-   "risco": "temporario",
-   "racional": "Logistico de qualidade (vacancia 0%), mas sera incorporado ao HGLG11; aporte aqui so pelo desconto e com teto baixo para nao duplicar.",
-   "divergencia": "04 propos 6%; 06 reduz para 3% pelo teto conjunto com o HGLG11."
-  },
-  "BTLG11": {
-   "tetoExposicaoPct": 8,
-   "risco": "baixo",
-   "racional": "Ativos AAA e liquidez alta, mas o setor Logistica (HGLG+LVBI+BTLG+HSLG) esbarra no teto setorial de 15%; 8% preserva espaco.",
-   "divergencia": "04 propos 10%; 06 reduz para 8% pela concentracao setorial."
-  },
-  "HGRE11": {
-   "tetoExposicaoPct": 4,
-   "risco": "temporario",
-   "racional": "Lajes com vacancia ~5,9% e P/VP ~0,76: desconto grande, ciclo de ocupacao ainda fragil. 4%.",
-   "divergencia": "Sem divergencia (04: 4%)."
-  },
-  "XPML11": {
-   "tetoExposicaoPct": 6,
-   "risco": "baixo",
-   "racional": "Shoppings diversificados com P/VP ~0,82 e vacancia ~5,3%. Setor Shoppings soma XPML11, HGBS11 e PMLL11, entao 6% e nao 8%.",
-   "divergencia": "04 propos 8%; 06 reduz para 6% pela concentracao em shoppings e vacancia de 5,3%."
-  },
-  "HGRU11": {
-   "tetoExposicaoPct": 7,
-   "risco": "baixo",
-   "racional": "Renda urbana pulverizada, vacancia minima, P/VP ~0,89. 7% mantem espaco para o nucleo logistico.",
-   "divergencia": "04 propos 8%; 06 ajusta para 7%."
-  },
-  "HGBS11": {
-   "tetoExposicaoPct": 5,
-   "risco": "temporario",
-   "racional": "Shoppings com desconto de ~16% e vacancia ~4,7%; peso moderado dentro do setor Shoppings.",
-   "divergencia": "04 propos 6%; 06 ajusta para 5%."
-  },
-  "PMLL11": {
-   "tetoExposicaoPct": 2,
-   "risco": "temporario",
-   "racional": "Desconto de ~18%, mas liquidez baixa (R$ 5 mi/dia) e fonte oficial recente nao confirmada: 2%.",
-   "divergencia": "04 propos 3%; 06 reduz para 2% ate haver informe oficial."
-  },
-  "RBVA11": {
-   "tetoExposicaoPct": 1,
-   "risco": "alto",
-   "racional": "Vacancia ~9,7% e cobertura de ~69% do pago: fragil, mas sem prova de colapso. Peso minimo de 1%; vira Quarentena se o informe oficial confirmar cobertura abaixo de 60% e vacancia acima de 12% (corte de distribuicao com venda de ativo).",
-   "divergencia": "Sem divergencia (04: 1%)."
-  },
-  "KNRI11": {
-   "tetoExposicaoPct": 10,
-   "risco": "baixo",
-   "racional": "Hibrido diversificado, gestora de 1a linha, vacancia ~1,8% e liquidez alta: nucleo de seguranca sem restricao alem do teto global.",
-   "divergencia": "Sem divergencia (04: 10%)."
-  },
-  "HSLG11": {
-   "tetoExposicaoPct": 2,
-   "risco": "alto",
-   "racional": "P/VP ~0,69 e vacancia 0%, mas liquidez de R$ 1,7 mi/dia, historico curto e logistica ja concentrada: 2%.",
-   "divergencia": "Sem divergencia (04: 2%)."
-  },
-  "JSRE11": {
-   "tetoExposicaoPct": 3,
-   "risco": "temporario",
-   "racional": "P/VP ~0,59 e alto demais para ser verdade sem conferir o VP oficial; lajes premium. 3% ate confirmar.",
-   "divergencia": "Sem divergencia (04: 3%)."
-  },
-  "ALZR11": {
-   "tetoExposicaoPct": 5,
-   "risco": "temporario",
-   "racional": "Contratos longos, vacancia 0% e P/VP ~0,92; peso moderado enquanto o Cerrado FII nao foi reconferido.",
-   "divergencia": "04 propos 6%; 06 ajusta para 5%."
-  },
-  "HGCR11": {
-   "tetoExposicaoPct": 6,
-   "risco": "baixo",
-   "racional": "Papel IPCA High Grade com P/VP ~0,92 e cobertura 100% na base; maior fatia do Papel, mas composicao, LTV e concentracao de CRI nao verificados.",
-   "divergencia": "Sem divergencia (04: 6%)."
-  },
-  "AFHI11": {
-   "tetoExposicaoPct": 2,
-   "risco": "temporario",
-   "racional": "Cobertura de ~81% do pago, abaixo do piso de 95% que o proprio card 04 exige para peso cheio; o card recomendou COMPRAR e deu 3%, o 06 reduz para 2%.",
-   "divergencia": "04 propos 3% com recomendacao COMPRAR (contradiz seu criterio de >= 95%); 06 reduz para 2%."
-  },
-  "KNSC11": {
-   "tetoExposicaoPct": 4,
-   "risco": "baixo",
-   "racional": "Papel misto IPCA/CDI, P/VP ~0,96 e cobertura 100% na base.",
-   "divergencia": "Sem divergencia (04: 4%)."
-  },
-  "KNCR11": {
-   "tetoExposicaoPct": 0,
-   "risco": "baixo",
-   "racional": "TRAVA unica mantida: P/VP 1,03 no json do card 04 (fonte web de maio/2026, sem data oficial), ou seja acima de 1,00; a base antiga de premissas.json era 1,004. Sem aporte enquanto houver agio; volta quando P/VP <= 1,00.",
-   "divergencia": "Sem divergencia (04: 0%, trava=true, pvpReal 1,03 no json atual)."
-  },
-  "CDII11": {
-   "tetoExposicaoPct": 4,
-   "risco": "temporario",
-   "racional": "FI-Infra CDI com P/VP ~0,91, hedge se os juros ficarem altos; liquidez media.",
-   "divergencia": "Sem divergencia (04: 4%)."
-  },
-  "JURO11": {
-   "tetoExposicaoPct": 3,
-   "risco": "temporario",
-   "racional": "FI-Infra IPCA com P/VP ~0,93 e gestor/historico menores: 3%.",
-   "divergencia": "Sem divergencia (04: 3%)."
-  },
-  "IFRI11": {
-   "tetoExposicaoPct": 0,
-   "risco": "temporario",
-   "racional": "Apenas monitorado: entra so com P/VP < 1,00 e dados oficiais confirmados (P/VP base 0,92, liquidez R$ 2 mi/dia).",
-   "divergencia": "Sem divergencia (04: 0%)."
-  },
-  "VOO": {
-   "tetoExposicaoPct": 10,
-   "risco": "baixo",
-   "racional": "Nucleo passivo de menor custo (0,03%), sem restricao alem do teto global; entrar em tranches pelo Fed.",
-   "divergencia": "Sem divergencia (05: 10%)."
-  },
-  "SPHQ": {
-   "tetoExposicaoPct": 10,
-   "risco": "baixo",
-   "racional": "Fator qualidade, defende melhor com juro alto; nucleo do bloco com VOO e XLP.",
-   "divergencia": "Sem divergencia (05: 10%)."
-  },
-  "XLP": {
-   "tetoExposicaoPct": 8,
-   "risco": "baixo",
-   "racional": "Defensivo de consumo basico com dividendo recorrente; peso moderado.",
-   "divergencia": "Sem divergencia (05: 8%)."
-  },
-  "VEA": {
-   "tetoExposicaoPct": 6,
-   "risco": "temporario",
-   "racional": "Diversificacao ex-EUA a custo baixo; peso moderado.",
-   "divergencia": "Sem divergencia (05: 6%)."
-  },
-  "IAU": {
-   "tetoExposicaoPct": 6,
-   "risco": "temporario",
-   "racional": "Seguro anticiclico sem fluxo de caixa; ouro -10% no ano abre entrada gradual.",
-   "divergencia": "Sem divergencia (05: 6%)."
-  },
-  "VWO": {
-   "tetoExposicaoPct": 4,
-   "risco": "temporario",
-   "racional": "Emergentes sensiveis a dolar forte e ao Fed; fatia minima, amplia na virada do ciclo.",
-   "divergencia": "Sem divergencia (05: 4%)."
-  },
-  "IXC": {
-   "tetoExposicaoPct": 4,
-   "risco": "temporario",
-   "racional": "Energia global e ciclica: hedge geopolitico, nao nucleo.",
-   "divergencia": "Sem divergencia (05: 4%)."
-  },
-  "TD-IPCA2032": {
-   "tetoExposicaoPct": 10,
-   "risco": "baixo",
-   "racional": "Posicao atual travada a IPCA+ 7,60%; segue ao vencimento, sem risco de credito (Tesouro). Marcacao a mercado negativa nao e motivo de venda.",
-   "divergencia": "Sem divergencia (05 trata o Tesouro como um bloco, teto 10%)."
-  },
-  "TD-IPCA2035": {
-   "tetoExposicaoPct": 10,
-   "risco": "baixo",
-   "racional": "Vertice candidato para travar taxa real >= 7,0% com a Selic em 13,75%; sem risco de credito.",
-   "divergencia": "Sem divergencia (05: 10%)."
-  },
-  "TD-IPCA2045": {
-   "tetoExposicaoPct": 10,
-   "risco": "baixo",
-   "racional": "Vertice mais longo, preferido em empate de taxa; maior duracao exige aporte em tranches.",
-   "divergencia": "Sem divergencia (05: 10%)."
-  },
-  "BTC": {
-   "tetoExposicaoPct": 3,
-   "risco": "alto",
-   "racional": "Unico cripto permitido; meta 3% e risco alto (queda adicional em dezembro, fluxo de ETFs saindo). Teto de 3% e compra em duas parcelas.",
-   "divergencia": "Sem divergencia (05: 3%)."
-  }
- },
- "quarentenas": {},
- "ata": "O Comite concorda que nenhum ativo vive o 'o bicho pegou': KLBN4, SAPR4, PETR4, BBAS3, HSLG11 e RBVA11 saem de Quarentena e ficam com peso reduzido (1% a 3%), porque a divida alta de Klabin e Puma II, o ciclo do agro no BB e a cobertura fraca de RBVA11 ainda nao configuram insolvencia, fraude ou prejuizo cronico (RBVA11 e o primeiro candidato se o informe oficial confirmar cobertura < 60% e vacancia > 12%). A unica trava automatica mantida e a do Papel com P/VP > 1,00: KNCR11 fica em 0% (P/VP 1,03 no json do 04). O 06 reduziu o teto onde os cards 02 a 05 divergiram ou onde havia concentracao: LVBI11 e HGLG11 somam 10% pela fusao, BTLG11 e XPML11 cedem espaco por causa dos setores Logistica e Shoppings, e AFHI11 cai para 2% porque a cobertura de 81% contradiz o piso de 95% do proprio card 04. Em acoes, o nucleo de qualidade (ITSA4 8%, WEGE3 7%, EGIE3 6%, PSSA3 6%, ABEV3 6%) segue com mais peso do que ciclicas e politicas. O ponto mais sensivel e o dado: os pareceres 02, 03 e 04 se apoiam em premissas.json e imprensa, sem RI/CVM/FundosNet, e o card 05 calculou o aporte sobre R$ 1.000,00, valor que o CEO precisa conferir. O consenso e uma calibragem prudente, nao uma ordem de compra: quem decide o preco e o motor."
+  "quarentenas": {},
+  "ata": "O Comite concorda que nenhum ativo vive o bicho pegou: KLBN4, BBAS3, PETR4, RBVA11 e HSLG11 ficam com peso reduzido (1% a 2%) e nenhum e zerado por indicador isolado. A unica trava automatica mantida e a do Papel com P/VP acima de 1,00 (KNCR11, P/VP 1,0009, por R$ 0,09, a reavaliar com o informe oficial de novembro). Em acoes, o 03 estava certo em KLBN4 (LPA real de 0,07, payout de 257% e caldeira de Otacilio Costa parada) e o 06 contesta o LPA de BBAS3 usado pelo 03 (2,21 contra cerca de 1,75 implicito no guidance). Nao ha erro de escala Unit x PN em KLBN4, SAPR4 nem ALUP4. Em FIIs, HGLG11 7% e LVBI11 3% mantem a pasta da fusao no teto de 10%; KNRI11 cai para 8% porque o pago esta 31% acima do recorrente; todo o Papel esta sem informe oficial de novembro e o peso e provisorio. O parecer 05 foi escrito antes do FOMC e do Copom de 09/12 e precisa de atualizacao. Antes de publicar: corrigir o valor Infinity em carteira_dados.json, o naoRec desatualizado (13 divergencias do validador) e refazer a simulacao do dia 25."
 }
 ```
 
