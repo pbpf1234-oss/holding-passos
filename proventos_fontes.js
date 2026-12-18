@@ -62,14 +62,25 @@ function linhasB3ParaEventos(linhas, ativo, classeAtivo) {
   }
   return out;
 }
+// B3 responde devagar nas primeiras consultas (madrugada/frio): so tempo esgotado ganha nova tentativa,
+// com espera maior; HTTP de erro e bloqueio Cloudflare falham na hora.
+async function reqB3(ctx, url) {
+  for (let t = 0; ; t++) {
+    try { return await req(ctx, 'b3', url, { timeoutMs: t === 0 ? 20000 : 40000 }); }
+    catch (e) {
+      ctx.b3Novas = ctx.b3Novas ?? 6; // teto por rodada: B3 fora do ar nao pode estourar o limite de 15 min do job
+      if (e.name !== 'AbortError' || t >= 2 || ctx.b3Novas <= 0) throw e;
+      ctx.b3Novas--; await new Promise(r => setTimeout(r, ctx.pausaB3Ms ?? 3000)); }
+  }
+}
 async function b3Acao(ctx, ativo) {
-  const tx = await req(ctx, 'b3', B3 + 'listedCompaniesProxy/CompanyCall/GetListedSupplementCompany/' + b64({ issuingCompany: ativo.emissor, language: 'pt-br' }));
+  const tx = await reqB3(ctx, B3 + 'listedCompaniesProxy/CompanyCall/GetListedSupplementCompany/' + b64({ issuingCompany: ativo.emissor, language: 'pt-br' }));
   const j = jsonB3(tx), s = Array.isArray(j) ? j[0] : j;
   if (!s || !Array.isArray(s.cashDividends)) throw new Error('B3: resposta sem cashDividends');
   return { eventos: linhasB3ParaEventos(s.cashDividends, ativo, 'acoes'), bonificacoes: s.stockDividends || [] };
 }
 async function b3Fundo(ctx, ativo) {
-  const tx = await req(ctx, 'b3', B3 + 'fundsProxy/fundsCall/GetListedSupplementFunds/' + b64({ identifierFund: ativo.emissor, typeFund: 7 }));
+  const tx = await reqB3(ctx, B3 + 'fundsProxy/fundsCall/GetListedSupplementFunds/' + b64({ identifierFund: ativo.emissor, typeFund: 7 }));
   const s = jsonB3(tx);
   if (!s || !Array.isArray(s.cashDividends)) throw new Error('B3 fundos: resposta sem cashDividends');
   return { eventos: linhasB3ParaEventos(s.cashDividends, ativo, 'fiis') };
