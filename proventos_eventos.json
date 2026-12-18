@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-18T22:03:17.635Z",
+ "geradoEm": "2026-12-18T23:01:46.045Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
@@ -8,9 +8,9 @@
  "saude": {
   "status": "parcial",
   "rotulo": "Fonte indisponivel: b3",
-  "ultimaExecucao": "2026-12-18T22:03:17.635Z",
+  "ultimaExecucao": "2026-12-18T23:01:46.045Z",
   "ultimaExecucaoOk": "2026-12-18T17:31:29.289Z",
-  "proximaExecucaoPrevista": "2026-12-18T22:30:00.000Z",
+  "proximaExecucaoPrevista": "2026-12-18T23:30:00.000Z",
   "ativosMonitorados": 26,
   "fontes": {
    "b3": {
@@ -18,8 +18,8 @@
     "chamadas": 32,
     "erros": 32,
     "ultimaConsultaOk": "2026-12-18T21:15:54.201Z",
-    "ultimoErro": "tempo esgotado (2026-12-18T22:16:31.654Z)",
-    "msTotal": 760022
+    "ultimoErro": "tempo esgotado (2026-12-18T23:15:03.885Z)",
+    "msTotal": 760030
    },
    "cvm_rad": {
     "ok": null,
@@ -32,17 +32,17 @@
     "ok": true,
     "chamadas": 11,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-18T22:16:11.303Z",
+    "ultimaConsultaOk": "2026-12-18T23:14:43.534Z",
     "ultimoErro": null,
-    "msTotal": 5651
+    "msTotal": 7279
    },
    "yahoo": {
     "ok": true,
     "chamadas": 15,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-18T22:12:41.789Z",
+    "ultimaConsultaOk": "2026-12-18T23:11:12.389Z",
     "ultimoErro": null,
-    "msTotal": 1213
+    "msTotal": 3397
    }
   },
   "dias": {
@@ -64,7 +64,7 @@
     "historicos": 5,
     "avisosEnviados": 5,
     "falhas": 0,
-    "execucoes": 13
+    "execucoes": 14
    }
   },
   "hoje": {
@@ -75,7 +75,7 @@
    "historicos": 5,
    "avisosEnviados": 5,
    "falhas": 0,
-   "execucoes": 13
+   "execucoes": 14
   },
   "ontem": {
    "novos": 0,
