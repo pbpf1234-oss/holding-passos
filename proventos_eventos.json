@@ -89,7 +89,7 @@
    "execucoes": 2
   },
   "tempoMedioDeteccaoMin": 9060,
-  "avisosIncertos": 5,
+  "avisosIncertos": 0,
   "falhas": [
    "KLBN4: This operation was aborted"
   ]
@@ -214,7 +214,7 @@
      "tipo": "anuncio",
      "classe": "atrasado",
      "titulo": "EGIE3 - JCP anunciado",
-     "status": "enviando",
+     "status": "enviado",
      "rev": "id:BREGIEACNOR9|JRS CAP PROPRIO|2026-12-11|2026-12-17|1#r1"
     }
    ],
@@ -307,7 +307,7 @@
      "tipo": "anuncio",
      "classe": "atrasado",
      "titulo": "ABEV3 - Dividendo anunciado",
-     "status": "enviando",
+     "status": "enviado",
      "rev": "id:BRABEVACNOR1|DIVIDENDO|2026-12-10|2026-12-17|1#r1"
     }
    ],
@@ -357,7 +357,7 @@
      "tipo": "anuncio",
      "classe": "atrasado",
      "titulo": "ABEV3 - JCP anunciado",
-     "status": "enviando",
+     "status": "enviado",
      "rev": "id:BRABEVACNOR1|JRS CAP PROPRIO|2026-12-10|2026-12-17|1#r1"
     }
    ],
@@ -3359,7 +3359,7 @@
      "tipo": "atualizacao",
      "classe": "historico",
      "titulo": "ABEV3 - Data de pagamento confirmada",
-     "status": "enviando",
+     "status": "enviado",
      "rev": "id:BRABEVACNOR1|JRS CAP PROPRIO|2026-07-29|2026-09-21|1#r2"
     }
    ],
@@ -4746,7 +4746,7 @@
      "tipo": "atualizacao",
      "classe": "historico",
      "titulo": "ABEV3 - Data de pagamento confirmada",
-     "status": "enviando",
+     "status": "enviado",
      "rev": "id:BRABEVACNOR1|JRS CAP PROPRIO|2026-05-04|2026-06-22|1#r2"
     }
    ],
