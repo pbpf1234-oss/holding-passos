@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-18T03:15:52.643Z",
+ "geradoEm": "2026-12-18T11:34:26.329Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
@@ -8,42 +8,42 @@
  "saude": {
   "status": "parcial",
   "rotulo": "Parcialmente atualizado",
-  "ultimaExecucao": "2026-12-18T03:15:52.643Z",
+  "ultimaExecucao": "2026-12-18T11:34:26.329Z",
   "ultimaExecucaoOk": null,
-  "proximaExecucaoPrevista": "2026-12-18T11:00:00.000Z",
+  "proximaExecucaoPrevista": "2026-12-18T12:00:00.000Z",
   "ativosMonitorados": 26,
   "fontes": {
    "b3": {
     "ok": false,
-    "chamadas": 26,
-    "erros": 6,
-    "ultimaConsultaOk": "2026-12-18T03:18:45.316Z",
-    "ultimoErro": "tempo esgotado (2026-12-18T03:18:22.721Z)",
-    "msTotal": 138648
+    "chamadas": 29,
+    "erros": 4,
+    "ultimaConsultaOk": "2026-12-18T11:37:25.732Z",
+    "ultimoErro": "tempo esgotado (2026-12-18T11:36:32.836Z)",
+    "msTotal": 130195
    },
    "cvm_rad": {
     "ok": true,
-    "chamadas": 16,
+    "chamadas": 19,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-18T03:16:17.143Z",
+    "ultimaConsultaOk": "2026-12-18T11:37:06.260Z",
     "ultimoErro": null,
-    "msTotal": 8648
+    "msTotal": 10483
    },
    "fundosnet": {
     "ok": true,
     "chamadas": 11,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-18T03:18:44.767Z",
+    "ultimaConsultaOk": "2026-12-18T11:37:25.162Z",
     "ultimoErro": null,
-    "msTotal": 7033
+    "msTotal": 9198
    },
    "yahoo": {
     "ok": true,
-    "chamadas": 2,
+    "chamadas": 1,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-18T03:16:58.223Z",
+    "ultimaConsultaOk": "2026-12-18T11:36:12.484Z",
     "ultimoErro": null,
-    "msTotal": 377
+    "msTotal": 139
    }
   },
   "dias": {
@@ -88,15 +88,10 @@
    "falhas": 0,
    "execucoes": 2
   },
-  "tempoMedioDeteccaoMin": null,
-  "avisosIncertos": 0,
+  "tempoMedioDeteccaoMin": 9060,
+  "avisosIncertos": 5,
   "falhas": [
-   "SAPR4: This operation was aborted",
-   "ALUP4: This operation was aborted",
-   "B3 fundos RBVA11: This operation was aborted",
-   "B3 fundos KNRI11: This operation was aborted",
-   "B3 fundos HGLG11: This operation was aborted",
-   "B3 fundos JSRE11: This operation was aborted"
+   "KLBN4: This operation was aborted"
   ]
  },
  "eventos": [
@@ -177,6 +172,56 @@
    "revisao": "id:BRBTLGCTF000|RENDIMENTO|2026-12-15|1#r1"
   },
   {
+   "ticker": "EGIE3",
+   "classeAtivo": "acoes",
+   "isin": "BREGIEACNOR9",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.07236750731,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-12-11",
+   "dataCom": "2026-12-17",
+   "pagamento": {
+    "tipo": "informado",
+    "data": "2027-01-12"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 1,
+   "relativoA": "Anual/2026",
+   "obsFonte": null,
+   "idFonte": "BREGIEACNOR9|JRS CAP PROPRIO|2026-12-11|2026-12-17",
+   "fonte": "B3 + CVM RAD",
+   "anuncioBuscadoEm": "2026-12-18",
+   "anuncio": {
+    "em": "2026-12-14T11:50:23-03:00",
+    "horaConfirmada": true,
+    "fonte": "CVM RAD (Relatório Proventos)",
+    "protocolo": "1600379",
+    "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600379"
+   },
+   "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600379",
+   "pdfPendente": false,
+   "tipo": "JCP",
+   "dataEx": "2026-12-18",
+   "chave": "id:BREGIEACNOR9|JRS CAP PROPRIO|2026-12-11|2026-12-17|1",
+   "detectadoEm": "2026-12-18T11:34:26.329Z",
+   "atualizadoEm": "2026-12-18T11:34:26.329Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [
+    {
+     "em": "2026-12-18T11:34:26.329Z",
+     "tipo": "anuncio",
+     "classe": "atrasado",
+     "titulo": "EGIE3 - JCP anunciado",
+     "status": "enviando",
+     "rev": "id:BREGIEACNOR9|JRS CAP PROPRIO|2026-12-11|2026-12-17|1#r1"
+    }
+   ],
+   "classe": "atrasado",
+   "revisao": "id:BREGIEACNOR9|JRS CAP PROPRIO|2026-12-11|2026-12-17|1#r1"
+  },
+  {
    "ticker": "PSSA3",
    "classeAtivo": "acoes",
    "isin": "BRPSSAACNOR7",
@@ -218,6 +263,106 @@
    "avisos": [],
    "classe": "historico",
    "revisao": "id:BRPSSAACNOR7|JRS CAP PROPRIO|2026-12-11|2026-12-16|1#r1"
+  },
+  {
+   "ticker": "ABEV3",
+   "classeAtivo": "acoes",
+   "isin": "BRABEVACNOR1",
+   "tipoFonte": "DIVIDENDO",
+   "valor": 0.1881,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-12-10",
+   "dataCom": "2026-12-17",
+   "pagamento": {
+    "tipo": "confirmado",
+    "data": "2026-12-30"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 1,
+   "relativoA": "Anual/2026",
+   "obsFonte": null,
+   "idFonte": "BRABEVACNOR1|DIVIDENDO|2026-12-10|2026-12-17",
+   "fonte": "B3 + CVM RAD",
+   "anuncioBuscadoEm": "2026-12-18",
+   "anuncio": {
+    "em": "2026-12-10T20:26:17-03:00",
+    "horaConfirmada": true,
+    "fonte": "CVM RAD (Aviso aos Acionistas)",
+    "protocolo": "1599784",
+    "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599784"
+   },
+   "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599784",
+   "pdfPendente": false,
+   "tipo": "DIVIDENDO",
+   "dataEx": "2026-12-18",
+   "chave": "id:BRABEVACNOR1|DIVIDENDO|2026-12-10|2026-12-17|1",
+   "detectadoEm": "2026-12-18T11:34:26.329Z",
+   "atualizadoEm": "2026-12-18T11:34:26.329Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [
+    {
+     "em": "2026-12-18T11:34:26.329Z",
+     "tipo": "anuncio",
+     "classe": "atrasado",
+     "titulo": "ABEV3 - Dividendo anunciado",
+     "status": "enviando",
+     "rev": "id:BRABEVACNOR1|DIVIDENDO|2026-12-10|2026-12-17|1#r1"
+    }
+   ],
+   "classe": "atrasado",
+   "revisao": "id:BRABEVACNOR1|DIVIDENDO|2026-12-10|2026-12-17|1#r1"
+  },
+  {
+   "ticker": "ABEV3",
+   "classeAtivo": "acoes",
+   "isin": "BRABEVACNOR1",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.227,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-12-10",
+   "dataCom": "2026-12-17",
+   "pagamento": {
+    "tipo": "confirmado",
+    "data": "2026-12-30"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 1,
+   "relativoA": "Anual/2026",
+   "obsFonte": null,
+   "idFonte": "BRABEVACNOR1|JRS CAP PROPRIO|2026-12-10|2026-12-17",
+   "fonte": "B3 + CVM RAD",
+   "anuncioBuscadoEm": "2026-12-18",
+   "anuncio": {
+    "em": "2026-12-10T20:26:17-03:00",
+    "horaConfirmada": true,
+    "fonte": "CVM RAD (Aviso aos Acionistas)",
+    "protocolo": "1599784",
+    "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599784"
+   },
+   "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599784",
+   "pdfPendente": false,
+   "tipo": "JCP",
+   "dataEx": "2026-12-18",
+   "chave": "id:BRABEVACNOR1|JRS CAP PROPRIO|2026-12-10|2026-12-17|1",
+   "detectadoEm": "2026-12-18T11:34:26.329Z",
+   "atualizadoEm": "2026-12-18T11:34:26.329Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [
+    {
+     "em": "2026-12-18T11:34:26.329Z",
+     "tipo": "anuncio",
+     "classe": "atrasado",
+     "titulo": "ABEV3 - JCP anunciado",
+     "status": "enviando",
+     "rev": "id:BRABEVACNOR1|JRS CAP PROPRIO|2026-12-10|2026-12-17|1#r1"
+    }
+   ],
+   "classe": "atrasado",
+   "revisao": "id:BRABEVACNOR1|JRS CAP PROPRIO|2026-12-10|2026-12-17|1#r1"
   },
   {
    "ticker": "BBDC3",
@@ -3163,7 +3308,7 @@
    "aprovadoEm": "2026-07-29",
    "dataCom": "2026-09-21",
    "pagamento": {
-    "tipo": "informado",
+    "tipo": "confirmado",
     "data": "2026-12-30"
    },
    "situacao": "aprovado",
@@ -3187,12 +3332,41 @@
    "dataEx": "2026-09-22",
    "chave": "id:BRABEVACNOR1|JRS CAP PROPRIO|2026-07-29|2026-09-21|1",
    "detectadoEm": "2026-12-18T03:15:52.643Z",
-   "atualizadoEm": "2026-12-18T03:15:52.643Z",
-   "rev": 1,
-   "historico": [],
-   "avisos": [],
+   "atualizadoEm": "2026-12-10T20:25:00-03:00",
+   "rev": 2,
+   "historico": [
+    {
+     "em": "2026-12-18T11:34:26.329Z",
+     "mudancas": [
+      {
+       "campo": "pagamento",
+       "tipo": "confirmacao_pagamento",
+       "de": {
+        "tipo": "informado",
+        "data": "2026-12-30"
+       },
+       "para": {
+        "tipo": "confirmado",
+        "data": "2026-12-30"
+       }
+      }
+     ]
+    }
+   ],
+   "avisos": [
+    {
+     "em": "2026-12-18T11:34:26.329Z",
+     "tipo": "atualizacao",
+     "classe": "historico",
+     "titulo": "ABEV3 - Data de pagamento confirmada",
+     "status": "enviando",
+     "rev": "id:BRABEVACNOR1|JRS CAP PROPRIO|2026-07-29|2026-09-21|1#r2"
+    }
+   ],
    "classe": "historico",
-   "revisao": "id:BRABEVACNOR1|JRS CAP PROPRIO|2026-07-29|2026-09-21|1#r1"
+   "revisao": "id:BRABEVACNOR1|JRS CAP PROPRIO|2026-07-29|2026-09-21|1#r2",
+   "atualizadoDaFonte": true,
+   "linkAtualizacao": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599783"
   },
   {
    "ticker": "ALZR11",
@@ -4521,7 +4695,7 @@
    "aprovadoEm": "2026-05-04",
    "dataCom": "2026-06-22",
    "pagamento": {
-    "tipo": "informado",
+    "tipo": "confirmado",
     "data": "2026-12-30"
    },
    "situacao": "aprovado",
@@ -4545,12 +4719,41 @@
    "dataEx": "2026-06-23",
    "chave": "id:BRABEVACNOR1|JRS CAP PROPRIO|2026-05-04|2026-06-22|1",
    "detectadoEm": "2026-12-18T03:15:52.643Z",
-   "atualizadoEm": "2026-12-18T03:15:52.643Z",
-   "rev": 1,
-   "historico": [],
-   "avisos": [],
+   "atualizadoEm": "2026-12-10T20:25:00-03:00",
+   "rev": 2,
+   "historico": [
+    {
+     "em": "2026-12-18T11:34:26.329Z",
+     "mudancas": [
+      {
+       "campo": "pagamento",
+       "tipo": "confirmacao_pagamento",
+       "de": {
+        "tipo": "informado",
+        "data": "2026-12-30"
+       },
+       "para": {
+        "tipo": "confirmado",
+        "data": "2026-12-30"
+       }
+      }
+     ]
+    }
+   ],
+   "avisos": [
+    {
+     "em": "2026-12-18T11:34:26.329Z",
+     "tipo": "atualizacao",
+     "classe": "historico",
+     "titulo": "ABEV3 - Data de pagamento confirmada",
+     "status": "enviando",
+     "rev": "id:BRABEVACNOR1|JRS CAP PROPRIO|2026-05-04|2026-06-22|1#r2"
+    }
+   ],
    "classe": "historico",
-   "revisao": "id:BRABEVACNOR1|JRS CAP PROPRIO|2026-05-04|2026-06-22|1#r1"
+   "revisao": "id:BRABEVACNOR1|JRS CAP PROPRIO|2026-05-04|2026-06-22|1#r2",
+   "atualizadoDaFonte": true,
+   "linkAtualizacao": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599783"
   },
   {
    "ticker": "BBDC3",
@@ -7771,7 +7974,8 @@
   "1533120v1": "2026-06-10T17:42:00-03:00",
   "1600544v1": "2026-12-14T17:52:00-03:00",
   "1490845v1": "2026-03-16T18:16:00-03:00",
-  "1549508v1": "2026-07-30T01:43:00-03:00"
+  "1549508v1": "2026-07-30T01:43:00-03:00",
+  "1599783v1": "2026-12-10T20:25:00-03:00"
  },
  "fnetVistos": {
   "1397446v1": {
@@ -10780,6 +10984,61 @@
     "mencionaLei15270": false,
     "assunto": "novo_provento",
     "documento": "aviso"
+   }
+  },
+  "1599784v1": {
+   "em": "2026-12-18T11:34:26.329Z",
+   "r": {
+    "pagamento": {
+     "tipo": "confirmado",
+     "data": "2026-12-30",
+     "porParcela": [
+      {
+       "tipo": "confirmado",
+       "data": "2026-12-30"
+      }
+     ]
+    },
+    "valorEstimado": false,
+    "aliquotaJcp": null,
+    "mencionaLei15270": false,
+    "assunto": "novo_provento",
+    "documento": "aviso"
+   }
+  },
+  "1599783v1": {
+   "em": "2026-12-18T11:34:26.329Z",
+   "r": {
+    "pagamento": {
+     "tipo": "confirmado",
+     "data": "2026-12-30",
+     "porParcela": [
+      {
+       "tipo": "confirmado",
+       "data": "2026-12-30"
+      }
+     ]
+    },
+    "valorEstimado": false,
+    "aliquotaJcp": null,
+    "mencionaLei15270": false,
+    "assunto": "novo_provento",
+    "documento": "aviso"
+   }
+  },
+  "1600379v1": {
+   "em": "2026-12-18T11:34:26.329Z",
+   "r": {
+    "pagamento": {
+     "tipo": null,
+     "data": null,
+     "porParcela": []
+    },
+    "valorEstimado": false,
+    "aliquotaJcp": null,
+    "mencionaLei15270": false,
+    "assunto": "outro",
+    "documento": "relatorio_proventos"
    }
   }
  }
