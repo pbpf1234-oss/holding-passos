@@ -1,9 +1,9 @@
 {
-    "versao":  "2026-12-17T21:34:26",
-    "dataBase":  "2026-12-17",
+    "versao":  "2026-12-18T18:32:18",
+    "dataBase":  "2026-12-18",
     "aviso":  "Comite Mensal de 01/12/2026: LPA/ROE/DPA recalibrados com os resultados do 3T26 (fontes: noticias); VPA e varios DPA de 12m NAO confirmados nos RIs (mantidos do comite anterior). FIIs: informes de ago-out/2026 via noticias. Confirmar nos RIs/FundosNet antes de qualquer compra.",
-    "fx":  5.6645,
-    "fonteFx":  "AwesomeAPI USD-BRL bid 17/12/2026 18:24",
+    "fx":  5.6782,
+    "fonteFx":  "AwesomeAPI USD-BRL bid 18/12/2026 18:13",
     "classes":  [
                     {
                         "id":  "acoes",
@@ -94,7 +94,7 @@
 
                              ],
     "resumo":  {
-                   "total":  4565.18,
+                   "total":  4566.25,
                    "totalUSD":  81.62,
                    "classes":  [
                                    {
@@ -116,7 +116,7 @@
                                    {
                                        "id":  "etfs",
                                        "nome":  "Internacional",
-                                       "valor":  444.1,
+                                       "valor":  445.17,
                                        "pct":  9.7,
                                        "meta":  25,
                                        "st":  "abaixo"
@@ -6353,6 +6353,41 @@
                ],
     "alertas":  [
                     {
+                        "id":  "PETR4-2026-12-18-1",
+                        "data":  "2026-12-18",
+                        "nivel":  "info",
+                        "titulo":  "PETR4: proventos do 3T26 R$ 1,1873 por ação (fonte secundária)",
+                        "texto":  "Versão mais provável (SeuDinheiro, Análise de Ações, Cenário Energia): R$ 1,18732774 por ação, duas parcelas (22/02/2027 JCP; 22/03/2027 JCP + dividendos), data-com 21/12, ex 22/12, corrigidas pela Selic. Uma única fonte (Investidor10) fala em R$ 1,21 extraordinário com pagamento em 23/12; não confirmado. Comunicado oficial da Petrobras (RI/CVM) não localizado: conferir antes de contar o valor. Risco: valor e divisão dividendo x JCP ainda sem fonte primária."
+                    },
+                    {
+                        "id":  "LVBI11-2026-12-18-1",
+                        "data":  "2026-12-18",
+                        "nivel":  "warn",
+                        "titulo":  "LVBI11 -\u003e HGLG11: conversão ainda sem confirmação na custódia",
+                        "texto":  "Relação 0,73155207316 por cota, efetivada em 14/12; conversão prevista para a abertura de 17/12 (11.791.569 novas cotas; HGLG11 com 58.521.212). Frações vão a leilão na B3 no início de 2027, sem tributação imediata e com custo preservado. Não confirmado: crédito na custódia e data do leilão. O que fazer: conferir a posição no BTG e o teto de 10% por ativo e de logística pós-fusão. Fonte: fiis.com.br (16/12), comunicado do fundo de 15/12."
+                    },
+                    {
+                        "id":  "KNCR11-2026-12-18-1",
+                        "data":  "2026-12-18",
+                        "nivel":  "warn",
+                        "titulo":  "KNCR11: rendimento em queda e P/VP no limite da trava",
+                        "texto":  "Rendimento de novembro R$ 1,00 por cota (outra fonte cita R$ 0,95), 4ª redução seguida. A trava de Papel (P/VP \u003e 1,00) segue valendo, sem aporte; o P/VP de 1,02 vem da base anterior e deve ser reconfirmado com o informe oficial. Fontes: Status Invest, Suno, fiis.com.br (secundárias)."
+                    },
+                    {
+                        "id":  "BBAS3-2026-12-18-1",
+                        "data":  "2026-12-18",
+                        "nivel":  "warn",
+                        "titulo":  "BBAS3: possível nome político para a presidência (não confirmado)",
+                        "texto":  "Forbes (08/12), com base em coluna de O Globo, diz que o governo convidou Rossano Maranhão para suceder Tarciana Medeiros. Sem confirmação da Fazenda, do BB ou da CVM. Risco de governança já calibrado no teto de 2%; sem Quarentena."
+                    },
+                    {
+                        "id":  "CMIG4-2026-12-18-1",
+                        "data":  "2026-12-18",
+                        "nivel":  "info",
+                        "titulo":  "CMIG4: plano 2027-31 de R$ 40,5 bi e novo presidente em 06/01/2027",
+                        "texto":  "Plano aprovado em 10/12 (fato relevante 11/12), com revisão prevista no 1T27; Otto Levy Reis assume a presidência em 06/01/2027; escriturador passa ao BTG. JCP de cerca de R$ 0,23 por ação sem data-com confirmada. Acompanhar payout e alavancagem. Fontes: Status Invest, Suno."
+                    },
+                    {
                         "id":  "LVBI11-2026-12-17-1",
                         "data":  "2026-12-17",
                         "nivel":  "warn",
@@ -6526,41 +6561,6 @@
                         "nivel":  "warn",
                         "titulo":  "VALE3: minério de ferro no menor preço desde 2022",
                         "texto":  "O minério caiu 3,05% em Dalian e tocou US$ 85,55 por tonelada em Cingapura, menor preço desde 07/11/2022, com demanda chinesa fraca por aço e estoques altos nos portos. A ação fechou a R$ 55,48 (-4,33%). Não houve fato societário nem novidade sobre a cobrança de royalties. O dividendo de 12 meses usado na base (R$ 4,05 por ação) vem de minério mais caro e não deve ser lido como recorrente. É movimento de ciclo: sem Quarentena e sem recomendação de venda; o teto do Comitê para a Vale já é reduzido (3%) e a classe Ações está acima da banda, sem aporte. Fontes: SpaceMoney e InfoMoney (14/12); preço do Yahoo Finance."
-                    },
-                    {
-                        "id":  "KLBN4-2026-12-14-1",
-                        "data":  "2026-12-14",
-                        "nivel":  "info",
-                        "titulo":  "KLBN4: queda de 3,85% sem fato identificado",
-                        "texto":  "A ação fechou a R$ 2,75 e acumula cerca de -10% desde 08/12; não foi encontrado comunicado, provento ou resultado que explique. É uma das maiores posições da carteira (cerca de 8% do patrimônio) e está 22% abaixo do preço médio. Na base, o dividendo de 12 meses (R$ 0,18) supera o lucro por ação (R$ 0,14), ou seja, a empresa distribuiu mais do que lucrou: o Comitê deve rever o dividendo recorrente. Queda de preço sozinha não é motivo de venda nem de Quarentena. Fontes: Yahoo Finance e Investidor10 (14/12)."
-                    },
-                    {
-                        "id":  "CMIG4-2026-12-14-1",
-                        "data":  "2026-12-14",
-                        "nivel":  "info",
-                        "titulo":  "CMIG4: plano de investimento de R$ 40,5 bi para 2027-2031",
-                        "texto":  "A Cemig divulgou em 11/12 plano de R$ 40,5 bilhões em cinco anos, com R$ 7,4 bilhões em 2027, dos quais R$ 6,0 bilhões em distribuição. O plano está sujeito a revisão no 1T27. Investimento em rede regulada aumenta a base que a tarifa remunera, mas disputa caixa com o dividendo; o efeito sobre dívida e payout não foi divulgado e será medido no Comitê. Fonte: fato relevante da Cemig de 11/12 (CVM, via Investidor10)."
-                    },
-                    {
-                        "id":  "SAPR4-2026-12-14-1",
-                        "data":  "2026-12-14",
-                        "nivel":  "info",
-                        "titulo":  "SAPR4: conselho adia licitação e pede avaliação independente",
-                        "texto":  "A ata do conselho de 02/12, publicada agora, mostra que o Plano de Negócios 2027-2031 foi aprovado, que a homologação da licitação de locação de ativos no Norte do Paraná (cerca de R$ 2 bilhões) foi adiada por causa de uma ação popular e que três conselheiros pediram avaliação independente do projeto chamado biofazenda. O risco é de atraso de obra e de alocação de capital em estatal, não de solvência; o conselho agiu com cautela. Fonte: ata do conselho da Sanepar (CVM, via Investidor10)."
-                    },
-                    {
-                        "id":  "HGLG11-2026-12-14-1",
-                        "data":  "2026-12-14",
-                        "nivel":  "info",
-                        "titulo":  "HGLG11: novembro acima do distribuído, parte contábil",
-                        "texto":  "O relatório de novembro (divulgado em 10/12) indica resultado de R$ 1,31 por cota contra R$ 1,17 pagos, mas parte vem de lucro contábil de sociedades investidas, não de caixa recorrente. Vacância de 2,9%, com projeção da gestão de 3,9% em janeiro de 2027. Os números são anteriores à incorporação do LVBI11 e vêm de fonte secundária (AVNews e Funds Explorer); o documento original não foi lido, por isso o rendimento recorrente da base não foi alterado."
-                    },
-                    {
-                        "id":  "HGRU11-2026-12-14-1",
-                        "data":  "2026-12-14",
-                        "nivel":  "info",
-                        "titulo":  "HGRU11 (radar): compra de campus por R$ 83,54 mi",
-                        "texto":  "O fundo concluiu em 11/12 a compra do campus São Miguel da Universidade Cruzeiro do Sul, em São Paulo, com retorno de aluguel de 9,9% ao ano sobre o preço e imóvel 100% locado até janeiro de 2033. Pontos de atenção: é um único inquilino e R$ 14,27 milhões do preço dependem de regularizações pelos vendedores. O impacto no rendimento não foi divulgado. O fundo está no radar, sem posição. Fonte: fiis.com.br (11/12)."
                     }
                 ],
     "eventos":  [
@@ -6701,6 +6701,12 @@
                         "data":  "2027-03-31",
                         "titulo":  "Pagamento do JCP de R$ 0,32 por acao (agenda de portal, nao conferida)",
                         "webcast":  ""
+                    },
+                    {
+                        "ticker":  "CMIG4",
+                        "data":  "2027-01-06",
+                        "titulo":  "Posse de Otto Levy Reis na presidencia da Cemig",
+                        "webcast":  ""
                     }
                 ],
     "comite":  {
@@ -6717,21 +6723,21 @@
                },
     "boletim":  {
                     "tipo":  "diario",
-                    "data":  "2026-12-17",
-                    "texto":  "Dia sem fato grave nas 15 ações e nos FIIs: nenhuma Quarentena. O dólar caiu para R$ 5,6645 (era 5,7625) e o Ibovespa ficou perto de 165 mil pontos (fechamento oficial não confirmado). Preços das 13 ações vêm de fonte única (Yahoo Finance, ~18h); ABEV3 e BBDC3 ficam no fechamento de 16/12 (R$ 15,51 e R$ 12,61) porque o dado de hoje parece intradiário. Os FIIs seguem na base de 15/12 (sem fonte do dia). LVBI11 foi incorporado ao HGLG11 (efetivado em 14/12; 1 x 0,73155; crédito das cotas previsto para 17/12, ainda sem confirmação da custódia; frações vão a leilão). KNCR11 mantém a trava de Papel (P/VP 1,02). HGRE11 segue em verificação (queda de 8,4% sem causa confirmada). Selic 13,75% e Fed em 4,00%-4,25%; Tesouro IPCA+ longo entre 7,15% e 7,55% (base 15/12, fonte secundária) acima do gatilho de 7%. Patrimônio estimado R$ 4.482,03.",
+                    "data":  "2026-12-18",
+                    "texto":  "Dia sem fato grave e sem Quarentena. Cobertura limitada: nao ha fonte confiavel de fechamento de 18/12 para acoes e FIIs, que seguem na base anterior; so o dolar (R$ 5,6782) e o Bitcoin (US$ 45.552) tem dado do dia. ABEV3 fica ex-direito hoje (R$ 0,4151 por acao, pagamento 30/12); PETR4 tem data-com em 21/12 do provento do 3T26 (R$ 1,1873 por acao, fonte secundaria). LVBI11 virou HGLG11 (1 x 0,73155), crédito na custodia a confirmar. KNCR11 mantem a trava de Papel. Patrimonio estimado R$ 4.566,25.",
                     "itens":  [
-                                  "MACRO: Selic 13,75% (Copom manteve em 09/12); Fed subiu 0,25 p.p. em 09/12 (4,00%-4,25%); dólar R$ 5,6645; Bitcoin US$ 45,98 mil (+4,4% no dia)",
-                                  "ABEV3: data-com hoje de dividendos R$ 0,1881 + JCP R$ 0,2270 (R$ 0,4151 por ação), pagamento 30/12; preço cai ex-direito a partir de 18/12",
-                                  "EGIE3: JCP R$ 0,0723 por ação, pagamento 12/01/2027 (data-com não confirmada)",
-                                  "PSSA3: JCP R$ 0,5308 por ação, pagamento até 30/04/2027 (fonte fraca; conferir no RI)",
-                                  "PETR4: proventos do 3T26 com valor e datas divergentes entre fontes (R$ 1,1873 x R$ 1,21); a confirmar na CVM",
-                                  "BBAS3: sucessão da presidência em aberto; 2027 tratado como ano de transição; sem veto",
-                                  "CMIG4: plano 2027/31 com capex maior (10/12); acompanhar payout e alavancagem",
-                                  "LVBI11 -\u003e HGLG11: incorporação efetivada em 14/12 (1 x 0,73155); crédito das cotas e leilão das frações a confirmar",
-                                  "KNCR11: P/VP 1,02, trava de Papel acionada (sem aporte); KNSC11 0,99, AFHI11 0,98, HGCR11 0,98 perto da trava, reconfirmar com preço de fechamento",
-                                  "HGRE11: queda de 8,4% sem causa confirmada; RBVA11: vacância 9,7% e cobertura de 69% a 84% conforme a fonte",
-                                  "RF: Tesouro IPCA+ 2032 7,55%, 2035 7,51%, 2045 7,15% (15/12, fonte secundária): gatilho de prêmio alto disparado; confirmar no Tesouro Transparente"
+                                  "MACRO: dolar R$ 5,6782 (AwesomeAPI 18/12 18:13); Bitcoin US$ 45.552 / R$ 259.041; Selic, Fed, Ibovespa e ETFs de 17-18/12 nao confirmados",
+                                  "PETR4: R$ 1,1873 por acao (2 parcelas, 22/02 e 22/03/2027), data-com 21/12, ex 22/12; R$ 1,21 nao confirmado; conferir no RI",
+                                  "ABEV3: ex-direito hoje, R$ 0,4151 por acao, pagamento 30/12",
+                                  "EGIE3: JCP R$ 0,0723 por acao (ex 18/12), pagamento 12/01/2027",
+                                  "PSSA3: JCP R$ 0,5308 por acao (ex 17/12), pagamento ate 30/04/2027",
+                                  "BBAS3: nome político cotado para a presidencia (Forbes 08/12), sem confirmacao; sem veto",
+                                  "CMIG4: plano 2027-31 de R$ 40,5 bi; novo presidente em 06/01/2027",
+                                  "LVBI11 -\u003e HGLG11: conversao a confirmar na custodia; frações em leilao no inicio de 2027",
+                                  "KNCR11: rendimento de novembro R$ 1,00 (4a queda); trava de Papel mantida",
+                                  "Tesouro: sem dado de 17-18/12; ultima base achada 03/12 (IPCA+ 2032 7,46%, 2045 7,15%)",
+                                  "FIIs/CRIs: sem informe novo de HGRE11, RBVA11 ou do Papel; AGUARDAR sem dado confirmado"
                               ],
-                    "advogado":  "Advogado do Diabo (06): sem Quarentena e sem dividend trap confirmado. Preços das ações: fonte única (Yahoo); ABEV3 e BBDC3 não usam o dado de 17/12 por parecer intradiário e ficam no fechamento de 16/12 (a base tem uma única data, aviso registrado). FIIs em base defasada de 15/12, rotulada; Papel com P/VP entre 0,97 e 1,03 (KNCR11, KNSC11, AFHI11, HGCR11) fica sem aporte até reconfirmar P/VP com preço de fechamento. KNCR11: trava mantida, sem calibragem. PETR4: valor do provento fora da base até haver fonte primária. LVBI11/HGLG11: fusão como alerta permanente; conferir teto de logística e 10% por ativo pós-fusão. RBVA11: divergência de cobertura (69% x 84%) a esclarecer, teto já em 1%. BBAS3 (sucessão) e CMIG4 (capex): tetos já calibrados em 2% e 4%, sem veto. Tesouro IPCA+ em gatilho de prêmio alto: confirmar no Tesouro antes de executar e escalonar. Decisão do CEO: aceitas todas as recomendações, sem divergência dos cards 02-05."
+                    "advogado":  "Advogado do Diabo (06), 18/12: sem Quarentena e sem dividend trap; nada indica que o bicho pegou. Precos de acoes e FIIs NAO tem fonte de fechamento de 18/12 e ficam na base anterior (so o dolar e atualizado: R$ 5,6782). PETR4: a versao de R$ 1,1873 (2 parcelas em 2027, data-com 21/12) e a mais provavel; R$ 1,21 so em uma fonte (nao confirmado); comunicado oficial a conferir. LVBI11/HGLG11: conversao sem confirmacao na custodia, alerta permanente. KNCR11: trava de Papel mantida, rendimento em queda. BBAS3 (Forbes, nao confirmado) e CMIG4 (capex) ficam com tetos ja calibrados. Tesouro sem dado de 17-18/12: gatilho de premio alto segue so como base de 14-15/12. Decisao do CEO: aceitas as recomendacoes, sem divergencia dos cards 02-05."
                 }
 }
