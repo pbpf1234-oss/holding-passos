@@ -1,25 +1,25 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-18T14:41:40.798Z",
+ "geradoEm": "2026-12-18T15:34:03.388Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
  },
  "saude": {
   "status": "parcial",
-  "rotulo": "Fonte indisponivel: b3",
-  "ultimaExecucao": "2026-12-18T14:41:40.798Z",
+  "rotulo": "Parcialmente atualizado",
+  "ultimaExecucao": "2026-12-18T15:34:03.388Z",
   "ultimaExecucaoOk": "2026-12-18T12:44:47.156Z",
-  "proximaExecucaoPrevista": "2026-12-18T15:00:00.000Z",
+  "proximaExecucaoPrevista": "2026-12-18T16:00:00.000Z",
   "ativosMonitorados": 26,
   "fontes": {
    "b3": {
     "ok": false,
     "chamadas": 32,
-    "erros": 32,
-    "ultimaConsultaOk": "2026-12-18T13:50:58.158Z",
-    "ultimoErro": "tempo esgotado (2026-12-18T14:54:58.555Z)",
-    "msTotal": 760020
+    "erros": 24,
+    "ultimaConsultaOk": "2026-12-18T15:44:59.943Z",
+    "ultimoErro": "tempo esgotado (2026-12-18T15:44:32.586Z)",
+    "msTotal": 616626
    },
    "cvm_rad": {
     "ok": null,
@@ -32,17 +32,17 @@
     "ok": true,
     "chamadas": 11,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-18T14:54:38.204Z",
+    "ultimaConsultaOk": "2026-12-18T15:44:59.306Z",
     "ultimoErro": null,
-    "msTotal": 8478
+    "msTotal": 7779
    },
    "yahoo": {
     "ok": true,
     "chamadas": 15,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-18T14:51:05.861Z",
+    "ultimaConsultaOk": "2026-12-18T15:43:28.894Z",
     "ultimoErro": null,
-    "msTotal": 2126
+    "msTotal": 2564
    }
   },
   "dias": {
@@ -64,7 +64,7 @@
     "historicos": 5,
     "avisosEnviados": 5,
     "falhas": 0,
-    "execucoes": 5
+    "execucoes": 6
    }
   },
   "hoje": {
@@ -75,7 +75,7 @@
    "historicos": 5,
    "avisosEnviados": 5,
    "falhas": 0,
-   "execucoes": 5
+   "execucoes": 6
   },
   "ontem": {
    "novos": 0,
@@ -107,15 +107,7 @@
    "ALUP4: This operation was aborted",
    "B3 fundos RBVA11: This operation was aborted",
    "B3 fundos KNRI11: This operation was aborted",
-   "B3 fundos HGLG11: This operation was aborted",
-   "B3 fundos JSRE11: This operation was aborted",
-   "B3 fundos HGRE11: This operation was aborted",
-   "B3 fundos LVBI11: This operation was aborted",
-   "B3 fundos BTLG11: This operation was aborted",
-   "B3 fundos PMLL11: This operation was aborted",
-   "B3 fundos HSLG11: This operation was aborted",
-   "B3 fundos HGBS11: This operation was aborted",
-   "B3 fundos ALZR11: This operation was aborted"
+   "B3 fundos HGLG11: This operation was aborted"
   ]
  },
  "eventos": [
