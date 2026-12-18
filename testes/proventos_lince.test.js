@@ -201,7 +201,7 @@ test('[LI-A2] estado perdido depois do POST (push do estado falhou; proximo runn
 });
 test('[LI-A2b] o workflow atualiza a base ANTES da coleta e roda o coletor nos testes obrigatorios', () => {
   const y = fs.readFileSync(path.join(RAIZ, '.github', 'workflows', 'proventos.yml'), 'utf8');
-  assert.match(y, /proventos_coletor|node --test testes\/?(\s|$|")/, 'proventos.yml nao roda o teste do coletor antes do robo (CI parcial)');
+  assert.match(y, /proventos_coletor|node --test "?testes\/(\*\.test\.js"?)?(\s|$|")/, 'proventos.yml nao roda o teste do coletor antes do robo (CI parcial)');
   const iColeta = y.search(/node proventos\.js/), iPull = y.search(/git (pull|fetch|reset)/);
   assert.ok(iPull >= 0 && iPull < iColeta, 'o workflow deve atualizar a base (git pull/fetch) antes de rodar o coletor');
 });
@@ -316,5 +316,5 @@ test('[LI-M2] o workflow roda TODOS os arquivos de teste antes do robo', () => {
   const y = fs.readFileSync(path.join(RAIZ, '.github', 'workflows', 'proventos.yml'), 'utf8');
   const ln = y.split('\n').filter(l => /node --test/.test(l)).join('\n');
   assert.ok(ln, 'nenhum "node --test" no workflow');
-  assert.ok(/node --test testes\/?(\s|$)/.test(ln) || ['proventos_regras', 'proventos_coletor', 'proventos_pdf', 'app_proventos'].every(n => ln.includes(n)), 'testes obrigatorios incompletos:\n' + ln);
+  assert.ok(/node --test "?testes\/(\*\.test\.js"?)?(\s|$)/.test(ln) || ['proventos_regras', 'proventos_coletor', 'proventos_pdf', 'app_proventos'].every(n => ln.includes(n)), 'testes obrigatorios incompletos:\n' + ln);
 });
