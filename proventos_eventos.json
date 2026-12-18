@@ -1,25 +1,25 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-18T21:10:11.469Z",
+ "geradoEm": "2026-12-18T22:03:17.635Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
  },
  "saude": {
   "status": "parcial",
-  "rotulo": "Parcialmente atualizado",
-  "ultimaExecucao": "2026-12-18T21:10:11.469Z",
+  "rotulo": "Fonte indisponivel: b3",
+  "ultimaExecucao": "2026-12-18T22:03:17.635Z",
   "ultimaExecucaoOk": "2026-12-18T17:31:29.289Z",
-  "proximaExecucaoPrevista": "2026-12-18T21:30:00.000Z",
+  "proximaExecucaoPrevista": "2026-12-18T22:30:00.000Z",
   "ativosMonitorados": 26,
   "fontes": {
    "b3": {
     "ok": false,
     "chamadas": 32,
-    "erros": 11,
+    "erros": 32,
     "ultimaConsultaOk": "2026-12-18T21:15:54.201Z",
-    "ultimoErro": "tempo esgotado (2026-12-18T21:15:49.914Z)",
-    "msTotal": 305367
+    "ultimoErro": "tempo esgotado (2026-12-18T22:16:31.654Z)",
+    "msTotal": 760022
    },
    "cvm_rad": {
     "ok": null,
@@ -32,17 +32,17 @@
     "ok": true,
     "chamadas": 11,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-18T21:15:53.636Z",
+    "ultimaConsultaOk": "2026-12-18T22:16:11.303Z",
     "ultimoErro": null,
-    "msTotal": 9242
+    "msTotal": 5651
    },
    "yahoo": {
     "ok": true,
     "chamadas": 15,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-18T21:15:18.397Z",
+    "ultimaConsultaOk": "2026-12-18T22:12:41.789Z",
     "ultimoErro": null,
-    "msTotal": 987
+    "msTotal": 1213
    }
   },
   "dias": {
@@ -64,7 +64,7 @@
     "historicos": 5,
     "avisosEnviados": 5,
     "falhas": 0,
-    "execucoes": 12
+    "execucoes": 13
    }
   },
   "hoje": {
@@ -75,7 +75,7 @@
    "historicos": 5,
    "avisosEnviados": 5,
    "falhas": 0,
-   "execucoes": 12
+   "execucoes": 13
   },
   "ontem": {
    "novos": 0,
@@ -92,30 +92,30 @@
   "falhas": [
    "KLBN4: This operation was aborted",
    "CMIG4: This operation was aborted",
-   "BBAS3: Unexpected end of JSON input",
-   "WEGE3: Unexpected end of JSON input",
-   "ITSA4: Unexpected end of JSON input",
-   "ABEV3: Unexpected end of JSON input",
+   "BBAS3: This operation was aborted",
+   "WEGE3: This operation was aborted",
+   "ITSA4: This operation was aborted",
+   "ABEV3: This operation was aborted",
    "BBDC3: This operation was aborted",
-   "VALE3: Unexpected end of JSON input",
-   "EGIE3: Unexpected end of JSON input",
-   "FLRY3: Unexpected end of JSON input",
+   "VALE3: This operation was aborted",
+   "EGIE3: This operation was aborted",
+   "FLRY3: This operation was aborted",
    "PSSA3: This operation was aborted",
-   "PETR4: Unexpected end of JSON input",
-   "BBSE3: Unexpected end of JSON input",
-   "SAPR4: Unexpected end of JSON input",
-   "ALUP4: Unexpected end of JSON input",
-   "B3 fundos RBVA11: Unexpected end of JSON input",
-   "B3 fundos KNRI11: Unexpected end of JSON input",
-   "B3 fundos HGLG11: Unexpected end of JSON input",
-   "B3 fundos JSRE11: Unexpected end of JSON input",
-   "B3 fundos HGRE11: Unexpected end of JSON input",
-   "B3 fundos LVBI11: Unexpected end of JSON input",
-   "B3 fundos BTLG11: Unexpected end of JSON input",
+   "PETR4: This operation was aborted",
+   "BBSE3: This operation was aborted",
+   "SAPR4: This operation was aborted",
+   "ALUP4: This operation was aborted",
+   "B3 fundos RBVA11: This operation was aborted",
+   "B3 fundos KNRI11: This operation was aborted",
+   "B3 fundos HGLG11: This operation was aborted",
+   "B3 fundos JSRE11: This operation was aborted",
+   "B3 fundos HGRE11: This operation was aborted",
+   "B3 fundos LVBI11: This operation was aborted",
+   "B3 fundos BTLG11: This operation was aborted",
    "B3 fundos PMLL11: This operation was aborted",
-   "B3 fundos HSLG11: Unexpected end of JSON input",
-   "B3 fundos HGBS11: Unexpected end of JSON input",
-   "B3 fundos ALZR11: Unexpected end of JSON input"
+   "B3 fundos HSLG11: This operation was aborted",
+   "B3 fundos HGBS11: This operation was aborted",
+   "B3 fundos ALZR11: This operation was aborted"
   ]
  },
  "eventos": [
