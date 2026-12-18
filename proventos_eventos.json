@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-18T20:30:13.886Z",
+ "geradoEm": "2026-12-18T21:10:11.469Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
@@ -8,42 +8,41 @@
  "saude": {
   "status": "parcial",
   "rotulo": "Parcialmente atualizado",
-  "ultimaExecucao": "2026-12-18T20:30:13.886Z",
+  "ultimaExecucao": "2026-12-18T21:10:11.469Z",
   "ultimaExecucaoOk": "2026-12-18T17:31:29.289Z",
-  "proximaExecucaoPrevista": "2026-12-18T21:00:00.000Z",
+  "proximaExecucaoPrevista": "2026-12-18T21:30:00.000Z",
   "ativosMonitorados": 26,
   "fontes": {
    "b3": {
     "ok": false,
-    "chamadas": 31,
-    "erros": 7,
-    "ultimaConsultaOk": "2026-12-18T20:35:15.617Z",
-    "ultimoErro": "tempo esgotado (2026-12-18T20:34:06.785Z)",
-    "msTotal": 256400
+    "chamadas": 32,
+    "erros": 11,
+    "ultimaConsultaOk": "2026-12-18T21:15:54.201Z",
+    "ultimoErro": "tempo esgotado (2026-12-18T21:15:49.914Z)",
+    "msTotal": 305367
    },
    "cvm_rad": {
-    "ok": true,
-    "chamadas": 13,
+    "ok": null,
+    "chamadas": 0,
     "erros": 0,
     "ultimaConsultaOk": "2026-12-18T20:34:55.346Z",
-    "ultimoErro": null,
-    "msTotal": 3462
+    "ultimoErro": null
    },
    "fundosnet": {
     "ok": true,
     "chamadas": 11,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-18T20:35:15.015Z",
+    "ultimaConsultaOk": "2026-12-18T21:15:53.636Z",
     "ultimoErro": null,
-    "msTotal": 9496
+    "msTotal": 9242
    },
    "yahoo": {
     "ok": true,
-    "chamadas": 2,
+    "chamadas": 15,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-18T20:33:46.433Z",
+    "ultimaConsultaOk": "2026-12-18T21:15:18.397Z",
     "ultimoErro": null,
-    "msTotal": 174
+    "msTotal": 987
    }
   },
   "dias": {
@@ -65,7 +64,7 @@
     "historicos": 5,
     "avisosEnviados": 5,
     "falhas": 0,
-    "execucoes": 11
+    "execucoes": 12
    }
   },
   "hoje": {
@@ -76,7 +75,7 @@
    "historicos": 5,
    "avisosEnviados": 5,
    "falhas": 0,
-   "execucoes": 11
+   "execucoes": 12
   },
   "ontem": {
    "novos": 0,
@@ -92,7 +91,31 @@
   "avisosIncertos": 0,
   "falhas": [
    "KLBN4: This operation was aborted",
-   "CMIG4: This operation was aborted"
+   "CMIG4: This operation was aborted",
+   "BBAS3: Unexpected end of JSON input",
+   "WEGE3: Unexpected end of JSON input",
+   "ITSA4: Unexpected end of JSON input",
+   "ABEV3: Unexpected end of JSON input",
+   "BBDC3: This operation was aborted",
+   "VALE3: Unexpected end of JSON input",
+   "EGIE3: Unexpected end of JSON input",
+   "FLRY3: Unexpected end of JSON input",
+   "PSSA3: This operation was aborted",
+   "PETR4: Unexpected end of JSON input",
+   "BBSE3: Unexpected end of JSON input",
+   "SAPR4: Unexpected end of JSON input",
+   "ALUP4: Unexpected end of JSON input",
+   "B3 fundos RBVA11: Unexpected end of JSON input",
+   "B3 fundos KNRI11: Unexpected end of JSON input",
+   "B3 fundos HGLG11: Unexpected end of JSON input",
+   "B3 fundos JSRE11: Unexpected end of JSON input",
+   "B3 fundos HGRE11: Unexpected end of JSON input",
+   "B3 fundos LVBI11: Unexpected end of JSON input",
+   "B3 fundos BTLG11: Unexpected end of JSON input",
+   "B3 fundos PMLL11: This operation was aborted",
+   "B3 fundos HSLG11: Unexpected end of JSON input",
+   "B3 fundos HGBS11: Unexpected end of JSON input",
+   "B3 fundos ALZR11: Unexpected end of JSON input"
   ]
  },
  "eventos": [
