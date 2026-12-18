@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-18T01:22:07.235Z",
+ "geradoEm": "2026-12-18T02:14:12.695Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
@@ -8,42 +8,42 @@
  "saude": {
   "status": "parcial",
   "rotulo": "Parcialmente atualizado",
-  "ultimaExecucao": "2026-12-18T01:22:07.235Z",
+  "ultimaExecucao": "2026-12-18T02:14:12.695Z",
   "ultimaExecucaoOk": null,
-  "proximaExecucaoPrevista": "2026-12-18T01:30:00.000Z",
+  "proximaExecucaoPrevista": "2026-12-18T02:30:00.000Z",
   "ativosMonitorados": 26,
   "fontes": {
    "b3": {
     "ok": false,
     "chamadas": 26,
-    "erros": 6,
-    "ultimaConsultaOk": "2026-12-18T01:26:44.154Z",
-    "ultimoErro": "tempo esgotado (2026-12-18T01:24:09.501Z)",
-    "msTotal": 128973
+    "erros": 4,
+    "ultimaConsultaOk": "2026-12-18T02:17:06.459Z",
+    "ultimoErro": "tempo esgotado (2026-12-18T02:16:22.187Z)",
+    "msTotal": 104720
    },
    "cvm_rad": {
     "ok": true,
-    "chamadas": 46,
+    "chamadas": 30,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-18T01:25:34.917Z",
+    "ultimaConsultaOk": "2026-12-18T02:16:46.588Z",
     "ultimoErro": null,
-    "msTotal": 46686
+    "msTotal": 31711
    },
    "fundosnet": {
     "ok": true,
-    "chamadas": 55,
+    "chamadas": 11,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-18T01:26:43.505Z",
+    "ultimaConsultaOk": "2026-12-18T02:17:05.862Z",
     "ultimoErro": null,
-    "msTotal": 40325
+    "msTotal": 8574
    },
    "yahoo": {
     "ok": true,
-    "chamadas": 6,
+    "chamadas": 4,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-18T01:24:09.590Z",
+    "ultimaConsultaOk": "2026-12-18T02:16:22.391Z",
     "ultimoErro": null,
-    "msTotal": 589
+    "msTotal": 624
    }
   },
   "dias": {
@@ -72,12 +72,10 @@
   "tempoMedioDeteccaoMin": null,
   "avisosIncertos": 0,
   "falhas": [
-   "KLBN4: This operation was aborted",
-   "CMIG4: This operation was aborted",
-   "BBAS3: This operation was aborted",
-   "WEGE3: This operation was aborted",
-   "ITSA4: This operation was aborted",
-   "ABEV3: This operation was aborted"
+   "ABEV3: This operation was aborted",
+   "BBDC3: This operation was aborted",
+   "VALE3: This operation was aborted",
+   "EGIE3: This operation was aborted"
   ]
  },
  "eventos": [
@@ -614,6 +612,37 @@
    "avisos": [],
    "classe": "historico",
    "revisao": "id:BRHSLGCTF009|RENDIMENTO|2026-11-30|1#r1"
+  },
+  {
+   "ticker": "ITSA4",
+   "classeAtivo": "acoes",
+   "isin": "BRITSAACNPR7",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.0242425,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-02-09",
+   "dataCom": "2026-11-30",
+   "pagamento": {
+    "tipo": "informado",
+    "data": "2027-01-04"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 1,
+   "relativoA": "4º Trimestre/2026",
+   "obsFonte": null,
+   "idFonte": "BRITSAACNPR7|JRS CAP PROPRIO|2026-02-09|2026-11-30",
+   "fonte": "B3",
+   "tipo": "JCP",
+   "dataEx": "2026-12-01",
+   "chave": "id:BRITSAACNPR7|JRS CAP PROPRIO|2026-02-09|2026-11-30|1",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRITSAACNPR7|JRS CAP PROPRIO|2026-02-09|2026-11-30|1#r1"
   },
   {
    "ticker": "PETR4",
@@ -1720,6 +1749,131 @@
    "revisao": "id:BRALZRCTF006|RENDIMENTO|2026-09-18|1#r1"
   },
   {
+   "ticker": "CMIG4",
+   "classeAtivo": "acoes",
+   "isin": "BRCMIGACNPR3",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.03495670057,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-09-17",
+   "dataCom": "2026-09-22",
+   "pagamento": {
+    "tipo": "ate",
+    "data": "2027-06-30"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 2,
+   "relativoA": "Anual/2026",
+   "obsFonte": null,
+   "idFonte": "BRCMIGACNPR3|JRS CAP PROPRIO|2026-09-17|2026-09-22",
+   "fonte": "B3 + CVM RAD",
+   "anuncioBuscadoEm": "2026-12-17",
+   "anuncio": {
+    "em": "2026-09-17T18:14:51-03:00",
+    "horaConfirmada": true,
+    "fonte": "CVM RAD (Aviso aos Acionistas)",
+    "protocolo": "1569176",
+    "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1569176"
+   },
+   "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1569176",
+   "pdfPendente": false,
+   "tipo": "JCP",
+   "dataEx": "2026-09-23",
+   "chave": "id:BRCMIGACNPR3|JRS CAP PROPRIO|2026-09-17|2026-09-22|1",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRCMIGACNPR3|JRS CAP PROPRIO|2026-09-17|2026-09-22|1#r1"
+  },
+  {
+   "ticker": "CMIG4",
+   "classeAtivo": "acoes",
+   "isin": "BRCMIGACNPR3",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.03495670057,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-09-17",
+   "dataCom": "2026-09-22",
+   "pagamento": {
+    "tipo": "ate",
+    "data": "2027-12-30"
+   },
+   "situacao": "aprovado",
+   "parcela": 2,
+   "parcelas": 2,
+   "relativoA": "Anual/2026",
+   "obsFonte": null,
+   "idFonte": "BRCMIGACNPR3|JRS CAP PROPRIO|2026-09-17|2026-09-22",
+   "fonte": "B3 + CVM RAD",
+   "anuncioBuscadoEm": "2026-12-17",
+   "anuncio": {
+    "em": "2026-09-17T18:14:51-03:00",
+    "horaConfirmada": true,
+    "fonte": "CVM RAD (Aviso aos Acionistas)",
+    "protocolo": "1569176",
+    "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1569176"
+   },
+   "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1569176",
+   "pdfPendente": false,
+   "tipo": "JCP",
+   "dataEx": "2026-09-23",
+   "chave": "id:BRCMIGACNPR3|JRS CAP PROPRIO|2026-09-17|2026-09-22|2",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRCMIGACNPR3|JRS CAP PROPRIO|2026-09-17|2026-09-22|2#r1"
+  },
+  {
+   "ticker": "WEGE3",
+   "classeAtivo": "acoes",
+   "isin": "BRWEGEACNOR0",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.107212121,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-09-15",
+   "dataCom": "2026-09-18",
+   "pagamento": {
+    "tipo": "confirmado",
+    "data": "2027-03-10",
+    "termo": "previsto"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 1,
+   "relativoA": "3º Trimestre/2026",
+   "obsFonte": null,
+   "idFonte": "BRWEGEACNOR0|JRS CAP PROPRIO|2026-09-15|2026-09-18",
+   "fonte": "B3 + CVM RAD",
+   "anuncioBuscadoEm": "2026-12-17",
+   "anuncio": {
+    "em": "2026-09-15T17:10:25-03:00",
+    "horaConfirmada": true,
+    "fonte": "CVM RAD (Reunião da Administração)",
+    "protocolo": "1568314",
+    "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1568314"
+   },
+   "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1568314",
+   "pdfPendente": false,
+   "aliquotaAviso": 0.175,
+   "tipo": "JCP",
+   "dataEx": "2026-09-21",
+   "chave": "id:BRWEGEACNOR0|JRS CAP PROPRIO|2026-09-15|2026-09-18|1",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRWEGEACNOR0|JRS CAP PROPRIO|2026-09-15|2026-09-18|1#r1"
+  },
+  {
    "ticker": "BTLG11",
    "classeAtivo": "fiis",
    "isin": "BRBTLGCTF000",
@@ -1787,6 +1941,38 @@
    "avisos": [],
    "classe": "historico",
    "revisao": "id:BRBBDCACNOR1|JRS CAP PROPRIO|2025-12-18|2026-09-01|1#r1"
+  },
+  {
+   "ticker": "BBAS3",
+   "classeAtivo": "acoes",
+   "isin": "BRBBASACNOR3",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.03450628312,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-08-14",
+   "dataCom": "2026-09-01",
+   "pagamento": {
+    "tipo": "informado",
+    "data": "2026-09-11"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 1,
+   "relativoA": "3º Trimestre/2026",
+   "obsFonte": null,
+   "idFonte": "BRBBASACNOR3|JRS CAP PROPRIO|2026-08-14|2026-09-01",
+   "fonte": "B3",
+   "anuncioBuscadoEm": "2026-12-17",
+   "tipo": "JCP",
+   "dataEx": "2026-09-02",
+   "chave": "id:BRBBASACNOR3|JRS CAP PROPRIO|2026-08-14|2026-09-01|1",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRBBASACNOR3|JRS CAP PROPRIO|2026-08-14|2026-09-01|1#r1"
   },
   {
    "ticker": "HGLG11",
@@ -2131,6 +2317,37 @@
    "revisao": "id:BRHSLGCTF009|RENDIMENTO|2026-08-31|1#r1"
   },
   {
+   "ticker": "ITSA4",
+   "classeAtivo": "acoes",
+   "isin": "BRITSAACNPR7",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.0242425,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-02-09",
+   "dataCom": "2026-08-31",
+   "pagamento": {
+    "tipo": "informado",
+    "data": "2026-10-01"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 1,
+   "relativoA": "3º Trimestre/2026",
+   "obsFonte": null,
+   "idFonte": "BRITSAACNPR7|JRS CAP PROPRIO|2026-02-09|2026-08-31",
+   "fonte": "B3",
+   "tipo": "JCP",
+   "dataEx": "2026-09-01",
+   "chave": "id:BRITSAACNPR7|JRS CAP PROPRIO|2026-02-09|2026-08-31|1",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRITSAACNPR7|JRS CAP PROPRIO|2026-02-09|2026-08-31|1#r1"
+  },
+  {
    "ticker": "ALZR11",
    "classeAtivo": "fiis",
    "isin": "BRALZRCTF006",
@@ -2191,6 +2408,88 @@
    "avisos": [],
    "classe": "historico",
    "revisao": "id:BRBTLGCTF000|RENDIMENTO|2026-08-14|1#r1"
+  },
+  {
+   "ticker": "BBAS3",
+   "classeAtivo": "acoes",
+   "isin": "BRBBASACNOR3",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.10245643978,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-08-10",
+   "dataCom": "2026-09-01",
+   "pagamento": {
+    "tipo": "informado",
+    "data": "2026-09-11"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 1,
+   "relativoA": "2º Trimestre/2026",
+   "obsFonte": null,
+   "idFonte": "BRBBASACNOR3|JRS CAP PROPRIO|2026-08-10|2026-09-01",
+   "fonte": "B3 + CVM RAD",
+   "anuncioBuscadoEm": "2026-12-17",
+   "anuncio": {
+    "em": "2026-08-13T15:51:33-03:00",
+    "horaConfirmada": true,
+    "fonte": "CVM RAD (Relatório Proventos)",
+    "protocolo": "1557037",
+    "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1557037"
+   },
+   "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1557037",
+   "pdfPendente": false,
+   "tipo": "JCP",
+   "dataEx": "2026-09-02",
+   "chave": "id:BRBBASACNOR3|JRS CAP PROPRIO|2026-08-10|2026-09-01|1",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRBBASACNOR3|JRS CAP PROPRIO|2026-08-10|2026-09-01|1#r1"
+  },
+  {
+   "ticker": "BBAS3",
+   "classeAtivo": "acoes",
+   "isin": "BRBBASACNOR3",
+   "tipoFonte": "RENDIMENTO",
+   "valor": 0.00281361809,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-08-10",
+   "dataCom": "2026-09-01",
+   "pagamento": {
+    "tipo": "informado",
+    "data": "2026-09-11"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 1,
+   "relativoA": "2º Trimestre/2026",
+   "obsFonte": null,
+   "idFonte": "BRBBASACNOR3|RENDIMENTO|2026-08-10|2026-09-01",
+   "fonte": "B3 + CVM RAD",
+   "anuncioBuscadoEm": "2026-12-17",
+   "anuncio": {
+    "em": "2026-08-13T15:51:33-03:00",
+    "horaConfirmada": true,
+    "fonte": "CVM RAD (Relatório Proventos)",
+    "protocolo": "1557037",
+    "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1557037"
+   },
+   "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1557037",
+   "pdfPendente": false,
+   "tipo": "RENDIMENTO",
+   "dataEx": "2026-09-02",
+   "chave": "id:BRBBASACNOR3|RENDIMENTO|2026-08-10|2026-09-01|1",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRBBASACNOR3|RENDIMENTO|2026-08-10|2026-09-01|1#r1"
   },
   {
    "ticker": "PETR4",
@@ -3289,6 +3588,88 @@
    "revisao": "id:BRBBDCACNOR1|JRS CAP PROPRIO|2026-06-23|2026-07-03|1#r1"
   },
   {
+   "ticker": "CMIG4",
+   "classeAtivo": "acoes",
+   "isin": "BRCMIGACNPR3",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.11020257159,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-06-18",
+   "dataCom": "2026-06-23",
+   "pagamento": {
+    "tipo": "ate",
+    "data": "2027-06-30"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 2,
+   "relativoA": "Anual/2026",
+   "obsFonte": null,
+   "idFonte": "BRCMIGACNPR3|JRS CAP PROPRIO|2026-06-18|2026-06-23",
+   "fonte": "B3 + CVM RAD",
+   "anuncioBuscadoEm": "2026-12-17",
+   "anuncio": {
+    "em": "2026-06-18T17:26:23-03:00",
+    "horaConfirmada": true,
+    "fonte": "CVM RAD (Aviso aos Acionistas)",
+    "protocolo": "1536174",
+    "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1536174"
+   },
+   "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1536174",
+   "pdfPendente": false,
+   "tipo": "JCP",
+   "dataEx": "2026-06-24",
+   "chave": "id:BRCMIGACNPR3|JRS CAP PROPRIO|2026-06-18|2026-06-23|1",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRCMIGACNPR3|JRS CAP PROPRIO|2026-06-18|2026-06-23|1#r1"
+  },
+  {
+   "ticker": "CMIG4",
+   "classeAtivo": "acoes",
+   "isin": "BRCMIGACNPR3",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.11020257159,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-06-18",
+   "dataCom": "2026-06-23",
+   "pagamento": {
+    "tipo": "ate",
+    "data": "2027-12-30"
+   },
+   "situacao": "aprovado",
+   "parcela": 2,
+   "parcelas": 2,
+   "relativoA": "Anual/2026",
+   "obsFonte": null,
+   "idFonte": "BRCMIGACNPR3|JRS CAP PROPRIO|2026-06-18|2026-06-23",
+   "fonte": "B3 + CVM RAD",
+   "anuncioBuscadoEm": "2026-12-17",
+   "anuncio": {
+    "em": "2026-06-18T17:26:23-03:00",
+    "horaConfirmada": true,
+    "fonte": "CVM RAD (Aviso aos Acionistas)",
+    "protocolo": "1536174",
+    "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1536174"
+   },
+   "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1536174",
+   "pdfPendente": false,
+   "tipo": "JCP",
+   "dataEx": "2026-06-24",
+   "chave": "id:BRCMIGACNPR3|JRS CAP PROPRIO|2026-06-18|2026-06-23|2",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRCMIGACNPR3|JRS CAP PROPRIO|2026-06-18|2026-06-23|2#r1"
+  },
+  {
    "ticker": "ALZR11",
    "classeAtivo": "fiis",
    "isin": "BRALZRCTF006",
@@ -3363,6 +3744,91 @@
    "revisao": "id:BRPSSAACNOR7|JRS CAP PROPRIO|2026-06-17|2026-06-22|1#r1"
   },
   {
+   "ticker": "WEGE3",
+   "classeAtivo": "acoes",
+   "isin": "BRWEGEACNOR0",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.104424242,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-06-16",
+   "dataCom": "2026-06-19",
+   "pagamento": {
+    "tipo": "confirmado",
+    "data": "2027-03-10",
+    "termo": "previsto"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 1,
+   "relativoA": "2º Trimestre/2026",
+   "obsFonte": null,
+   "idFonte": "BRWEGEACNOR0|JRS CAP PROPRIO|2026-06-16|2026-06-19",
+   "fonte": "B3 + CVM RAD",
+   "anuncioBuscadoEm": "2026-12-17",
+   "anuncio": {
+    "em": "2026-06-16T17:07:58-03:00",
+    "horaConfirmada": true,
+    "fonte": "CVM RAD (Reunião da Administração)",
+    "protocolo": "1535093",
+    "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1535093"
+   },
+   "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1535093",
+   "pdfPendente": false,
+   "aliquotaAviso": 0.175,
+   "tipo": "JCP",
+   "dataEx": "2026-06-22",
+   "chave": "id:BRWEGEACNOR0|JRS CAP PROPRIO|2026-06-16|2026-06-19|1",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRWEGEACNOR0|JRS CAP PROPRIO|2026-06-16|2026-06-19|1#r1"
+  },
+  {
+   "ticker": "ITSA4",
+   "classeAtivo": "acoes",
+   "isin": "BRITSAACNPR7",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.138,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-06-15",
+   "dataCom": "2026-06-18",
+   "pagamento": {
+    "tipo": "informado",
+    "data": "2026-08-28"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 1,
+   "relativoA": "Anual/2026",
+   "obsFonte": null,
+   "idFonte": "BRITSAACNPR7|JRS CAP PROPRIO|2026-06-15|2026-06-18",
+   "fonte": "B3 + CVM RAD",
+   "anuncioBuscadoEm": "2026-12-17",
+   "anuncio": {
+    "em": "2026-06-15T18:07:40-03:00",
+    "horaConfirmada": true,
+    "fonte": "CVM RAD (Reunião da Administração)",
+    "protocolo": "1534703",
+    "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1534703"
+   },
+   "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1534703",
+   "pdfPendente": false,
+   "aliquotaAviso": 0.175,
+   "tipo": "JCP",
+   "dataEx": "2026-06-19",
+   "chave": "id:BRITSAACNPR7|JRS CAP PROPRIO|2026-06-15|2026-06-18|1",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRITSAACNPR7|JRS CAP PROPRIO|2026-06-15|2026-06-18|1#r1"
+  },
+  {
    "ticker": "BTLG11",
    "classeAtivo": "fiis",
    "isin": "BRBTLGCTF000",
@@ -3423,6 +3889,70 @@
    "avisos": [],
    "classe": "historico",
    "revisao": "id:BRBBDCACNOR1|JRS CAP PROPRIO|2025-12-18|2026-06-01|1#r1"
+  },
+  {
+   "ticker": "BBAS3",
+   "classeAtivo": "acoes",
+   "isin": "BRBBASACNOR3",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.08157785203,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-05-11",
+   "dataCom": "2026-06-01",
+   "pagamento": {
+    "tipo": "informado",
+    "data": "2026-06-11"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 1,
+   "relativoA": "1º Trimestre/2026",
+   "obsFonte": null,
+   "idFonte": "BRBBASACNOR3|JRS CAP PROPRIO|2026-05-11|2026-06-01",
+   "fonte": "B3",
+   "anuncioBuscadoEm": "2026-12-17",
+   "tipo": "JCP",
+   "dataEx": "2026-06-02",
+   "chave": "id:BRBBASACNOR3|JRS CAP PROPRIO|2026-05-11|2026-06-01|1",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRBBASACNOR3|JRS CAP PROPRIO|2026-05-11|2026-06-01|1#r1"
+  },
+  {
+   "ticker": "BBAS3",
+   "classeAtivo": "acoes",
+   "isin": "BRBBASACNOR3",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.05968401166,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-05-15",
+   "dataCom": "2026-06-01",
+   "pagamento": {
+    "tipo": "informado",
+    "data": "2026-06-11"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 1,
+   "relativoA": "2º Trimestre/2026",
+   "obsFonte": null,
+   "idFonte": "BRBBASACNOR3|JRS CAP PROPRIO|2026-05-15|2026-06-01",
+   "fonte": "B3",
+   "anuncioBuscadoEm": "2026-12-17",
+   "tipo": "JCP",
+   "dataEx": "2026-06-02",
+   "chave": "id:BRBBASACNOR3|JRS CAP PROPRIO|2026-05-15|2026-06-01|1",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRBBASACNOR3|JRS CAP PROPRIO|2026-05-15|2026-06-01|1#r1"
   },
   {
    "ticker": "RBVA11",
@@ -3704,6 +4234,37 @@
    "revisao": "id:BRHGBSCTF000|RENDIMENTO|2026-05-29|1#r1"
   },
   {
+   "ticker": "ITSA4",
+   "classeAtivo": "acoes",
+   "isin": "BRITSAACNPR7",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.0242425,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-02-09",
+   "dataCom": "2026-05-29",
+   "pagamento": {
+    "tipo": "informado",
+    "data": "2026-07-01"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 1,
+   "relativoA": "2º Trimestre/2026",
+   "obsFonte": null,
+   "idFonte": "BRITSAACNPR7|JRS CAP PROPRIO|2026-02-09|2026-05-29",
+   "fonte": "B3",
+   "tipo": "JCP",
+   "dataEx": "2026-06-01",
+   "chave": "id:BRITSAACNPR7|JRS CAP PROPRIO|2026-02-09|2026-05-29|1",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRITSAACNPR7|JRS CAP PROPRIO|2026-02-09|2026-05-29|1#r1"
+  },
+  {
    "ticker": "ALZR11",
    "classeAtivo": "fiis",
    "isin": "BRALZRCTF006",
@@ -3918,6 +4479,92 @@
    "avisos": [],
    "classe": "historico",
    "revisao": "id:BRBBDCACNOR1|JRS CAP PROPRIO|2025-12-18|2026-05-04|1#r1"
+  },
+  {
+   "ticker": "CMIG4",
+   "classeAtivo": "acoes",
+   "isin": "BRCMIGACNPR3",
+   "tipoFonte": "DIVIDENDO",
+   "valor": 0.11817794282,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-04-30",
+   "dataCom": "2026-04-30",
+   "pagamento": {
+    "tipo": "confirmado",
+    "data": "2026-06-30"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 2,
+   "relativoA": "Anual/2025",
+   "obsFonte": null,
+   "idFonte": "BRCMIGACNPR3|DIVIDENDO|2026-04-30|2026-04-30",
+   "fonte": "B3 + CVM RAD",
+   "anuncioBuscadoEm": "2026-12-17",
+   "anuncio": {
+    "em": "2026-04-30T15:26:58-03:00",
+    "horaConfirmada": true,
+    "fonte": "CVM RAD (Aviso aos Acionistas)",
+    "protocolo": "1512726",
+    "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1512726"
+   },
+   "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1512726",
+   "pdfPendente": false,
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoDaFonte": true,
+   "linkAtualizacao": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1533120",
+   "tipo": "DIVIDENDO",
+   "dataEx": "2026-05-04",
+   "chave": "id:BRCMIGACNPR3|DIVIDENDO|2026-04-30|2026-04-30|1",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRCMIGACNPR3|DIVIDENDO|2026-04-30|2026-04-30|1#r1"
+  },
+  {
+   "ticker": "CMIG4",
+   "classeAtivo": "acoes",
+   "isin": "BRCMIGACNPR3",
+   "tipoFonte": "DIVIDENDO",
+   "valor": 0.11817794282,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-04-30",
+   "dataCom": "2026-04-30",
+   "pagamento": {
+    "tipo": "confirmado",
+    "data": "2026-12-30"
+   },
+   "situacao": "aprovado",
+   "parcela": 2,
+   "parcelas": 2,
+   "relativoA": "Anual/2025",
+   "obsFonte": null,
+   "idFonte": "BRCMIGACNPR3|DIVIDENDO|2026-04-30|2026-04-30",
+   "fonte": "B3 + CVM RAD",
+   "anuncioBuscadoEm": "2026-12-17",
+   "anuncio": {
+    "em": "2026-04-30T15:26:58-03:00",
+    "horaConfirmada": true,
+    "fonte": "CVM RAD (Aviso aos Acionistas)",
+    "protocolo": "1512726",
+    "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1512726"
+   },
+   "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1512726",
+   "pdfPendente": false,
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoDaFonte": true,
+   "linkAtualizacao": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600544",
+   "tipo": "DIVIDENDO",
+   "dataEx": "2026-05-04",
+   "chave": "id:BRCMIGACNPR3|DIVIDENDO|2026-04-30|2026-04-30|2",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRCMIGACNPR3|DIVIDENDO|2026-04-30|2026-04-30|2#r1"
   },
   {
    "ticker": "RBVA11",
@@ -4941,6 +5588,88 @@
    "revisao": "id:BRPSSAACNOR7|JRS CAP PROPRIO|2026-03-25|2026-03-30|1#r1"
   },
   {
+   "ticker": "CMIG4",
+   "classeAtivo": "acoes",
+   "isin": "BRCMIGACNPR3",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.11500002917,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-03-19",
+   "dataCom": "2026-03-24",
+   "pagamento": {
+    "tipo": "ate",
+    "data": "2027-06-30"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 2,
+   "relativoA": "Anual/2026",
+   "obsFonte": null,
+   "idFonte": "BRCMIGACNPR3|JRS CAP PROPRIO|2026-03-19|2026-03-24",
+   "fonte": "B3 + CVM RAD",
+   "anuncioBuscadoEm": "2026-12-17",
+   "anuncio": {
+    "em": "2026-03-19T18:32:00-03:00",
+    "horaConfirmada": true,
+    "fonte": "CVM RAD (Aviso aos Acionistas)",
+    "protocolo": "1492764",
+    "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1492764"
+   },
+   "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1492764",
+   "pdfPendente": false,
+   "tipo": "JCP",
+   "dataEx": "2026-03-25",
+   "chave": "id:BRCMIGACNPR3|JRS CAP PROPRIO|2026-03-19|2026-03-24|1",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRCMIGACNPR3|JRS CAP PROPRIO|2026-03-19|2026-03-24|1#r1"
+  },
+  {
+   "ticker": "CMIG4",
+   "classeAtivo": "acoes",
+   "isin": "BRCMIGACNPR3",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.11500002917,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-03-19",
+   "dataCom": "2026-03-24",
+   "pagamento": {
+    "tipo": "ate",
+    "data": "2027-12-30"
+   },
+   "situacao": "aprovado",
+   "parcela": 2,
+   "parcelas": 2,
+   "relativoA": "Anual/2026",
+   "obsFonte": null,
+   "idFonte": "BRCMIGACNPR3|JRS CAP PROPRIO|2026-03-19|2026-03-24",
+   "fonte": "B3 + CVM RAD",
+   "anuncioBuscadoEm": "2026-12-17",
+   "anuncio": {
+    "em": "2026-03-19T18:32:00-03:00",
+    "horaConfirmada": true,
+    "fonte": "CVM RAD (Aviso aos Acionistas)",
+    "protocolo": "1492764",
+    "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1492764"
+   },
+   "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1492764",
+   "pdfPendente": false,
+   "tipo": "JCP",
+   "dataEx": "2026-03-25",
+   "chave": "id:BRCMIGACNPR3|JRS CAP PROPRIO|2026-03-19|2026-03-24|2",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRCMIGACNPR3|JRS CAP PROPRIO|2026-03-19|2026-03-24|2#r1"
+  },
+  {
    "ticker": "ALZR11",
    "classeAtivo": "fiis",
    "isin": "BRALZRCTF006",
@@ -4970,6 +5699,90 @@
    "avisos": [],
    "classe": "historico",
    "revisao": "id:BRALZRCTF006|RENDIMENTO|2026-03-18|1#r1"
+  },
+  {
+   "ticker": "WEGE3",
+   "classeAtivo": "acoes",
+   "isin": "BRWEGEACNOR0",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.100121212,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-03-17",
+   "dataCom": "2026-03-20",
+   "pagamento": {
+    "tipo": "confirmado",
+    "data": "2027-03-10",
+    "termo": "previsto"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 1,
+   "relativoA": "1º Trimestre/2026",
+   "obsFonte": null,
+   "idFonte": "BRWEGEACNOR0|JRS CAP PROPRIO|2026-03-17|2026-03-20",
+   "fonte": "B3 + CVM RAD",
+   "anuncioBuscadoEm": "2026-12-17",
+   "anuncio": {
+    "em": "2026-03-17T17:03:00-03:00",
+    "horaConfirmada": true,
+    "fonte": "CVM RAD (Reunião da Administração)",
+    "protocolo": "1491272",
+    "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1491272"
+   },
+   "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1491272",
+   "pdfPendente": false,
+   "aliquotaAviso": 0.175,
+   "tipo": "JCP",
+   "dataEx": "2026-03-23",
+   "chave": "id:BRWEGEACNOR0|JRS CAP PROPRIO|2026-03-17|2026-03-20|1",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRWEGEACNOR0|JRS CAP PROPRIO|2026-03-17|2026-03-20|1#r1"
+  },
+  {
+   "ticker": "ITSA4",
+   "classeAtivo": "acoes",
+   "isin": "BRITSAACNPR7",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.116,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-03-16",
+   "dataCom": "2026-03-19",
+   "pagamento": {
+    "tipo": "informado",
+    "data": "2026-08-28"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 1,
+   "relativoA": "Anual/2026",
+   "obsFonte": null,
+   "idFonte": "BRITSAACNPR7|JRS CAP PROPRIO|2026-03-16|2026-03-19",
+   "fonte": "B3 + CVM RAD",
+   "anuncioBuscadoEm": "2026-12-17",
+   "anuncio": {
+    "em": "2026-03-16T18:24:58-03:00",
+    "horaConfirmada": true,
+    "fonte": "CVM RAD (Relatório Proventos)",
+    "protocolo": "1490853",
+    "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1490853"
+   },
+   "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1490853",
+   "pdfPendente": false,
+   "tipo": "JCP",
+   "dataEx": "2026-03-20",
+   "chave": "id:BRITSAACNPR7|JRS CAP PROPRIO|2026-03-16|2026-03-19|1",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRITSAACNPR7|JRS CAP PROPRIO|2026-03-16|2026-03-19|1#r1"
   },
   {
    "ticker": "BTLG11",
@@ -5032,6 +5845,37 @@
    "avisos": [],
    "classe": "historico",
    "revisao": "id:BRBBDCACNOR1|JRS CAP PROPRIO|2025-12-18|2026-03-02|1#r1"
+  },
+  {
+   "ticker": "BBAS3",
+   "classeAtivo": "acoes",
+   "isin": "BRBBASACNOR3",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.07014190105,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-02-12",
+   "dataCom": "2026-03-02",
+   "pagamento": {
+    "tipo": "informado",
+    "data": "2026-03-11"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 1,
+   "relativoA": "1º Trimestre/2026",
+   "obsFonte": null,
+   "idFonte": "BRBBASACNOR3|JRS CAP PROPRIO|2026-02-12|2026-03-02",
+   "fonte": "B3",
+   "tipo": "JCP",
+   "dataEx": "2026-03-03",
+   "chave": "id:BRBBASACNOR3|JRS CAP PROPRIO|2026-02-12|2026-03-02|1",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRBBASACNOR3|JRS CAP PROPRIO|2026-02-12|2026-03-02|1#r1"
   },
   {
    "ticker": "RBVA11",
@@ -5311,6 +6155,99 @@
    "avisos": [],
    "classe": "historico",
    "revisao": "id:BRHGBSCTF000|RENDIMENTO|2026-02-27|1#r1"
+  },
+  {
+   "ticker": "ITSA4",
+   "classeAtivo": "acoes",
+   "isin": "BRITSAACNPR7",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.0242425,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-02-09",
+   "dataCom": "2026-02-27",
+   "pagamento": {
+    "tipo": "informado",
+    "data": "2026-04-01"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 1,
+   "relativoA": "1º Trimestre/2026",
+   "obsFonte": null,
+   "idFonte": "BRITSAACNPR7|JRS CAP PROPRIO|2026-02-09|2026-02-27",
+   "fonte": "B3",
+   "tipo": "JCP",
+   "dataEx": "2026-03-02",
+   "chave": "id:BRITSAACNPR7|JRS CAP PROPRIO|2026-02-09|2026-02-27|1",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRITSAACNPR7|JRS CAP PROPRIO|2026-02-09|2026-02-27|1#r1"
+  },
+  {
+   "ticker": "BBAS3",
+   "classeAtivo": "acoes",
+   "isin": "BRBBASACNOR3",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.21630429188,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-02-10",
+   "dataCom": "2026-02-23",
+   "pagamento": {
+    "tipo": "informado",
+    "data": "2026-03-05"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 1,
+   "relativoA": "4º Trimestre/2025",
+   "obsFonte": null,
+   "idFonte": "BRBBASACNOR3|JRS CAP PROPRIO|2026-02-10|2026-02-23",
+   "fonte": "B3",
+   "tipo": "JCP",
+   "dataEx": "2026-02-24",
+   "chave": "id:BRBBASACNOR3|JRS CAP PROPRIO|2026-02-10|2026-02-23|1",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRBBASACNOR3|JRS CAP PROPRIO|2026-02-10|2026-02-23|1#r1"
+  },
+  {
+   "ticker": "BBAS3",
+   "classeAtivo": "acoes",
+   "isin": "BRBBASACNOR3",
+   "tipoFonte": "RENDIMENTO",
+   "valor": 0.00518759764,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-02-10",
+   "dataCom": "2026-02-23",
+   "pagamento": {
+    "tipo": "informado",
+    "data": "2026-03-05"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 1,
+   "relativoA": "4º Trimestre/2025",
+   "obsFonte": null,
+   "idFonte": "BRBBASACNOR3|RENDIMENTO|2026-02-10|2026-02-23",
+   "fonte": "B3",
+   "tipo": "RENDIMENTO",
+   "dataEx": "2026-02-24",
+   "chave": "id:BRBBASACNOR3|RENDIMENTO|2026-02-10|2026-02-23|1",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRBBASACNOR3|RENDIMENTO|2026-02-10|2026-02-23|1#r1"
   },
   {
    "ticker": "ALZR11",
@@ -6245,6 +7182,72 @@
    "revisao": "id:BRALUPACNPR5|DIVIDENDO|2025-12-18|2025-12-26|1#r1"
   },
   {
+   "ticker": "CMIG4",
+   "classeAtivo": "acoes",
+   "isin": "BRCMIGACNPR3",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.11840131614,
+   "valorBase": "bruto",
+   "aprovadoEm": "2025-12-18",
+   "dataCom": "2025-12-23",
+   "pagamento": {
+    "tipo": "confirmado",
+    "data": "2026-06-30"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 2,
+   "relativoA": "Anual/2025",
+   "obsFonte": null,
+   "idFonte": "BRCMIGACNPR3|JRS CAP PROPRIO|2025-12-18|2025-12-23",
+   "fonte": "B3",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoDaFonte": true,
+   "linkAtualizacao": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1533120",
+   "tipo": "JCP",
+   "dataEx": "2025-12-24",
+   "chave": "id:BRCMIGACNPR3|JRS CAP PROPRIO|2025-12-18|2025-12-23|1",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRCMIGACNPR3|JRS CAP PROPRIO|2025-12-18|2025-12-23|1#r1"
+  },
+  {
+   "ticker": "CMIG4",
+   "classeAtivo": "acoes",
+   "isin": "BRCMIGACNPR3",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.11840131614,
+   "valorBase": "bruto",
+   "aprovadoEm": "2025-12-18",
+   "dataCom": "2025-12-23",
+   "pagamento": {
+    "tipo": "confirmado",
+    "data": "2026-12-30"
+   },
+   "situacao": "aprovado",
+   "parcela": 2,
+   "parcelas": 2,
+   "relativoA": "Anual/2025",
+   "obsFonte": null,
+   "idFonte": "BRCMIGACNPR3|JRS CAP PROPRIO|2025-12-18|2025-12-23",
+   "fonte": "B3",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoDaFonte": true,
+   "linkAtualizacao": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1600544",
+   "tipo": "JCP",
+   "dataEx": "2025-12-24",
+   "chave": "id:BRCMIGACNPR3|JRS CAP PROPRIO|2025-12-18|2025-12-23|2",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRCMIGACNPR3|JRS CAP PROPRIO|2025-12-18|2025-12-23|2#r1"
+  },
+  {
    "ticker": "PETR4",
    "classeAtivo": "acoes",
    "isin": "BRPETRACNPR6",
@@ -6338,6 +7341,130 @@
    "revisao": "id:BRPETRACNPR6|JRS CAP PROPRIO|2025-12-11|2025-12-22|2#r1"
   },
   {
+   "ticker": "CMIG4",
+   "classeAtivo": "acoes",
+   "isin": "BRCMIGACNPR3",
+   "tipoFonte": "DIVIDENDO",
+   "valor": 0.1458748316,
+   "valorBase": "bruto",
+   "aprovadoEm": "2025-12-17",
+   "dataCom": "2025-12-22",
+   "pagamento": {
+    "tipo": "informado",
+    "data": "2025-12-30"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 1,
+   "relativoA": "Anual/2025",
+   "obsFonte": null,
+   "idFonte": "BRCMIGACNPR3|DIVIDENDO|2025-12-17|2025-12-22",
+   "fonte": "B3",
+   "tipo": "DIVIDENDO",
+   "dataEx": "2025-12-23",
+   "chave": "id:BRCMIGACNPR3|DIVIDENDO|2025-12-17|2025-12-22|1",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRCMIGACNPR3|DIVIDENDO|2025-12-17|2025-12-22|1#r1"
+  },
+  {
+   "ticker": "WEGE3",
+   "classeAtivo": "acoes",
+   "isin": "BRWEGEACNOR0",
+   "tipoFonte": "DIVIDENDO",
+   "valor": 0.412831673,
+   "valorBase": "bruto",
+   "aprovadoEm": "2025-12-19",
+   "dataCom": "2025-12-19",
+   "pagamento": {
+    "tipo": "informado",
+    "data": "2026-08-12"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 3,
+   "relativoA": "1º Semestre/2025",
+   "obsFonte": null,
+   "idFonte": "BRWEGEACNOR0|DIVIDENDO|2025-12-19|2025-12-19",
+   "fonte": "B3",
+   "tipo": "DIVIDENDO",
+   "dataEx": "2025-12-22",
+   "chave": "id:BRWEGEACNOR0|DIVIDENDO|2025-12-19|2025-12-19|1",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRWEGEACNOR0|DIVIDENDO|2025-12-19|2025-12-19|1#r1"
+  },
+  {
+   "ticker": "WEGE3",
+   "classeAtivo": "acoes",
+   "isin": "BRWEGEACNOR0",
+   "tipoFonte": "DIVIDENDO",
+   "valor": 0.412831673,
+   "valorBase": "bruto",
+   "aprovadoEm": "2025-12-19",
+   "dataCom": "2025-12-19",
+   "pagamento": {
+    "tipo": "informado",
+    "data": "2027-08-11"
+   },
+   "situacao": "aprovado",
+   "parcela": 2,
+   "parcelas": 3,
+   "relativoA": "1º Semestre/2025",
+   "obsFonte": null,
+   "idFonte": "BRWEGEACNOR0|DIVIDENDO|2025-12-19|2025-12-19",
+   "fonte": "B3",
+   "tipo": "DIVIDENDO",
+   "dataEx": "2025-12-22",
+   "chave": "id:BRWEGEACNOR0|DIVIDENDO|2025-12-19|2025-12-19|2",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRWEGEACNOR0|DIVIDENDO|2025-12-19|2025-12-19|2#r1"
+  },
+  {
+   "ticker": "WEGE3",
+   "classeAtivo": "acoes",
+   "isin": "BRWEGEACNOR0",
+   "tipoFonte": "DIVIDENDO",
+   "valor": 0.412831673,
+   "valorBase": "bruto",
+   "aprovadoEm": "2025-12-19",
+   "dataCom": "2025-12-19",
+   "pagamento": {
+    "tipo": "informado",
+    "data": "2028-08-16"
+   },
+   "situacao": "aprovado",
+   "parcela": 3,
+   "parcelas": 3,
+   "relativoA": "1º Semestre/2025",
+   "obsFonte": null,
+   "idFonte": "BRWEGEACNOR0|DIVIDENDO|2025-12-19|2025-12-19",
+   "fonte": "B3",
+   "tipo": "DIVIDENDO",
+   "dataEx": "2025-12-22",
+   "chave": "id:BRWEGEACNOR0|DIVIDENDO|2025-12-19|2025-12-19|3",
+   "detectadoEm": "2026-12-18T02:14:12.695Z",
+   "atualizadoEm": "2026-12-18T02:14:12.695Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:BRWEGEACNOR0|DIVIDENDO|2025-12-19|2025-12-19|3#r1"
+  },
+  {
    "ticker": "EGIE3",
    "classeAtivo": "acoes",
    "isin": "BREGIEACNOR9",
@@ -6398,6 +7525,19 @@
    ],
    "resumo": "Sincronizacao concluida: 183 registro(s) historico(s) importado(s) sem aviso individual (BBDC3, VALE3, EGIE3, FLRY3, PSSA3, PETR4, BBSE3, SAPR4, ALUP4, RBVA11, KNRI11, HGLG11, JSRE11, HGRE11, LVBI11, BTLG11, PMLL11, HSLG11, HGBS11, ALZR11) e 0 novo(s) anuncio(s) identificado(s).",
    "envio": "enviado"
+  },
+  {
+   "em": "2026-12-18T02:14:12.695Z",
+   "historicos": 31,
+   "novos": 0,
+   "tickers": [
+    "CMIG4",
+    "BBAS3",
+    "WEGE3",
+    "ITSA4"
+   ],
+   "resumo": "Sincronizacao concluida: 31 registro(s) historico(s) importado(s) sem aviso individual (CMIG4, BBAS3, WEGE3, ITSA4) e 0 novo(s) anuncio(s) identificado(s).",
+   "envio": "enviando"
   }
  ],
  "cobertura": {
@@ -6420,7 +7560,12 @@
   "PMLL11": "2026-12-18T01:22:07.235Z",
   "HSLG11": "2026-12-18T01:22:07.235Z",
   "HGBS11": "2026-12-18T01:22:07.235Z",
-  "ALZR11": "2026-12-18T01:22:07.235Z"
+  "ALZR11": "2026-12-18T01:22:07.235Z",
+  "KLBN4": "2026-12-18T02:14:12.695Z",
+  "CMIG4": "2026-12-18T02:14:12.695Z",
+  "BBAS3": "2026-12-18T02:14:12.695Z",
+  "WEGE3": "2026-12-18T02:14:12.695Z",
+  "ITSA4": "2026-12-18T02:14:12.695Z"
  },
  "radVistos": {
   "1495078v1": "2026-03-25T18:07:00-03:00",
@@ -6445,7 +7590,11 @@
   "1590187v1": "2026-11-16T20:08:00-03:00",
   "1600768v1": "2026-12-14T22:23:00-03:00",
   "1571755v1": "2026-09-25T18:01:00-03:00",
-  "1599778v1": "2026-12-10T20:11:00-03:00"
+  "1599778v1": "2026-12-10T20:11:00-03:00",
+  "1509318v1": "2026-04-27T18:32:00-03:00",
+  "1533120v1": "2026-06-10T17:42:00-03:00",
+  "1600544v1": "2026-12-14T17:52:00-03:00",
+  "1490845v1": "2026-03-16T18:16:00-03:00"
  },
  "fnetVistos": {
   "1397446v1": {
@@ -9100,6 +10249,298 @@
     "valorEstimado": false,
     "aliquotaJcp": null,
     "mencionaLei15270": true,
+    "assunto": "novo_provento",
+    "documento": "aviso"
+   }
+  },
+  "1569176v1": {
+   "em": "2026-12-18T02:14:12.695Z",
+   "r": {
+    "pagamento": {
+     "tipo": "ate",
+     "data": null,
+     "porParcela": [
+      {
+       "tipo": "ate",
+       "data": "2027-06-30"
+      },
+      {
+       "tipo": "ate",
+       "data": "2027-12-30"
+      }
+     ]
+    },
+    "valorEstimado": false,
+    "aliquotaJcp": null,
+    "mencionaLei15270": false,
+    "assunto": "novo_provento",
+    "documento": "aviso"
+   }
+  },
+  "1536174v1": {
+   "em": "2026-12-18T02:14:12.695Z",
+   "r": {
+    "pagamento": {
+     "tipo": "ate",
+     "data": null,
+     "porParcela": [
+      {
+       "tipo": "ate",
+       "data": "2027-06-30"
+      },
+      {
+       "tipo": "ate",
+       "data": "2027-12-30"
+      }
+     ]
+    },
+    "valorEstimado": false,
+    "aliquotaJcp": null,
+    "mencionaLei15270": false,
+    "assunto": "novo_provento",
+    "documento": "aviso"
+   }
+  },
+  "1512726v1": {
+   "em": "2026-12-18T02:14:12.695Z",
+   "r": {
+    "pagamento": {
+     "tipo": "ate",
+     "data": null,
+     "porParcela": [
+      {
+       "tipo": "ate",
+       "data": "2026-06-30"
+      },
+      {
+       "tipo": "ate",
+       "data": "2026-12-30"
+      }
+     ]
+    },
+    "valorEstimado": false,
+    "aliquotaJcp": null,
+    "mencionaLei15270": false,
+    "assunto": "novo_provento",
+    "documento": "aviso"
+   }
+  },
+  "1492764v1": {
+   "em": "2026-12-18T02:14:12.695Z",
+   "r": {
+    "pagamento": {
+     "tipo": "ate",
+     "data": null,
+     "porParcela": [
+      {
+       "tipo": "ate",
+       "data": "2027-06-30"
+      },
+      {
+       "tipo": "ate",
+       "data": "2027-12-30"
+      }
+     ]
+    },
+    "valorEstimado": false,
+    "aliquotaJcp": null,
+    "mencionaLei15270": false,
+    "assunto": "novo_provento",
+    "documento": "aviso"
+   }
+  },
+  "1509318v1": {
+   "em": "2026-12-18T02:14:12.695Z",
+   "r": {
+    "pagamento": {
+     "tipo": "confirmado",
+     "data": "2026-03-02",
+     "porParcela": [
+      {
+       "tipo": "confirmado",
+       "data": "2026-03-02"
+      }
+     ]
+    },
+    "valorEstimado": false,
+    "aliquotaJcp": null,
+    "mencionaLei15270": false,
+    "assunto": "outro",
+    "documento": "aviso"
+   }
+  },
+  "1533120v1": {
+   "em": "2026-12-18T02:14:12.695Z",
+   "r": {
+    "pagamento": {
+     "tipo": "confirmado",
+     "data": "2026-06-30",
+     "porParcela": [
+      {
+       "tipo": "confirmado",
+       "data": "2026-06-30"
+      }
+     ]
+    },
+    "valorEstimado": false,
+    "aliquotaJcp": 0.15,
+    "mencionaLei15270": true,
+    "assunto": "pagamento_parcela",
+    "documento": "aviso"
+   }
+  },
+  "1600544v1": {
+   "em": "2026-12-18T02:14:12.695Z",
+   "r": {
+    "pagamento": {
+     "tipo": "confirmado",
+     "data": "2026-12-30",
+     "porParcela": [
+      {
+       "tipo": "confirmado",
+       "data": "2026-12-30"
+      }
+     ]
+    },
+    "valorEstimado": false,
+    "aliquotaJcp": 0.15,
+    "mencionaLei15270": true,
+    "assunto": "pagamento_parcela",
+    "documento": "aviso"
+   }
+  },
+  "1557037v1": {
+   "em": "2026-12-18T02:14:12.695Z",
+   "r": {
+    "pagamento": {
+     "tipo": null,
+     "data": null,
+     "porParcela": []
+    },
+    "valorEstimado": false,
+    "aliquotaJcp": null,
+    "mencionaLei15270": false,
+    "assunto": "outro",
+    "documento": "relatorio_proventos"
+   }
+  },
+  "1568334v1": {
+   "em": "2026-12-18T02:14:12.695Z",
+   "r": {
+    "pagamento": {
+     "tipo": "confirmado",
+     "data": "2027-03-10",
+     "porParcela": [
+      {
+       "tipo": "confirmado",
+       "data": "2027-03-10",
+       "termo": "previsto"
+      }
+     ],
+     "termo": "previsto"
+    },
+    "valorEstimado": false,
+    "aliquotaJcp": 0.175,
+    "mencionaLei15270": false,
+    "assunto": "novo_provento",
+    "documento": "aviso"
+   }
+  },
+  "1535095v1": {
+   "em": "2026-12-18T02:14:12.695Z",
+   "r": {
+    "pagamento": {
+     "tipo": "confirmado",
+     "data": "2027-03-10",
+     "porParcela": [
+      {
+       "tipo": "confirmado",
+       "data": "2027-03-10",
+       "termo": "previsto"
+      }
+     ],
+     "termo": "previsto"
+    },
+    "valorEstimado": false,
+    "aliquotaJcp": 0.175,
+    "mencionaLei15270": false,
+    "assunto": "novo_provento",
+    "documento": "aviso"
+   }
+  },
+  "1491274v1": {
+   "em": "2026-12-18T02:14:12.695Z",
+   "r": {
+    "pagamento": {
+     "tipo": "confirmado",
+     "data": "2027-03-10",
+     "porParcela": [
+      {
+       "tipo": "confirmado",
+       "data": "2027-03-10",
+       "termo": "previsto"
+      }
+     ],
+     "termo": "previsto"
+    },
+    "valorEstimado": false,
+    "aliquotaJcp": 0.175,
+    "mencionaLei15270": false,
+    "assunto": "novo_provento",
+    "documento": "aviso"
+   }
+  },
+  "1534704v1": {
+   "em": "2026-12-18T02:14:12.695Z",
+   "r": {
+    "pagamento": {
+     "tipo": "ate",
+     "data": "2026-08-31",
+     "porParcela": [
+      {
+       "tipo": "ate",
+       "data": "2026-08-31"
+      }
+     ]
+    },
+    "valorEstimado": false,
+    "aliquotaJcp": 0.175,
+    "mencionaLei15270": false,
+    "assunto": "novo_provento",
+    "documento": "aviso"
+   }
+  },
+  "1490853v1": {
+   "em": "2026-12-18T02:14:12.695Z",
+   "r": {
+    "pagamento": {
+     "tipo": null,
+     "data": null,
+     "porParcela": []
+    },
+    "valorEstimado": false,
+    "aliquotaJcp": null,
+    "mencionaLei15270": false,
+    "assunto": "outro",
+    "documento": "relatorio_proventos"
+   }
+  },
+  "1490845v1": {
+   "em": "2026-12-18T02:14:12.695Z",
+   "r": {
+    "pagamento": {
+     "tipo": "ate",
+     "data": "2026-08-31",
+     "porParcela": [
+      {
+       "tipo": "ate",
+       "data": "2026-08-31"
+      }
+     ]
+    },
+    "valorEstimado": false,
+    "aliquotaJcp": 0.175,
+    "mencionaLei15270": false,
     "assunto": "novo_provento",
     "documento": "aviso"
    }
