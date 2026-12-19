@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-19T03:55:05.588Z",
+ "geradoEm": "2026-12-19T13:00:22.240Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
@@ -8,41 +8,42 @@
  "saude": {
   "status": "parcial",
   "rotulo": "Fonte indisponivel: cvm_rad",
-  "ultimaExecucao": "2026-12-19T03:55:05.588Z",
+  "ultimaExecucao": "2026-12-19T13:00:22.240Z",
   "ultimaExecucaoOk": "2026-12-18T17:31:29.289Z",
-  "proximaExecucaoPrevista": "2026-12-19T12:15:00.000Z",
+  "proximaExecucaoPrevista": "2026-12-19T15:15:00.000Z",
   "ativosMonitorados": 26,
   "fontes": {
    "b3": {
-    "ok": true,
-    "chamadas": 26,
-    "erros": 0,
-    "ultimaConsultaOk": "2026-12-19T03:58:09.653Z",
-    "ultimoErro": null,
-    "msTotal": 7982
+    "ok": false,
+    "chamadas": 32,
+    "erros": 8,
+    "ultimaConsultaOk": "2026-12-19T13:07:54.016Z",
+    "ultimoErro": "tempo esgotado (2026-12-19T13:04:58.254Z)",
+    "msTotal": 279224
    },
    "cvm_rad": {
     "ok": false,
-    "chamadas": 15,
-    "erros": 15,
+    "chamadas": 13,
+    "erros": 13,
     "ultimaConsultaOk": "2026-12-18T20:34:55.346Z",
-    "ultimoErro": "fetch failed (2026-12-19T03:57:53.126Z)",
-    "msTotal": 156696
+    "ultimoErro": "fetch failed (2026-12-19T13:07:38.251Z)",
+    "msTotal": 135347
    },
    "fundosnet": {
     "ok": true,
     "chamadas": 11,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-19T03:58:09.096Z",
+    "ultimaConsultaOk": "2026-12-19T13:07:53.370Z",
     "ultimoErro": null,
-    "msTotal": 6759
+    "msTotal": 6274
    },
    "yahoo": {
-    "ok": null,
-    "chamadas": 0,
+    "ok": true,
+    "chamadas": 2,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-19T02:41:58.429Z",
-    "ultimoErro": null
+    "ultimaConsultaOk": "2026-12-19T13:03:54.902Z",
+    "ultimoErro": null,
+    "msTotal": 288
    }
   },
   "dias": {
@@ -74,7 +75,7 @@
     "historicos": 0,
     "avisosEnviados": 0,
     "falhas": 0,
-    "execucoes": 1
+    "execucoes": 2
    }
   },
   "hoje": {
@@ -85,7 +86,7 @@
    "historicos": 0,
    "avisosEnviados": 0,
    "falhas": 0,
-   "execucoes": 1
+   "execucoes": 2
   },
   "ontem": {
    "novos": 0,
@@ -100,8 +101,8 @@
   "tempoMedioDeteccaoMin": 9060,
   "avisosIncertos": 0,
   "falhas": [
-   "CVM RAD KLBN4: fetch failed",
-   "CVM RAD CMIG4: fetch failed",
+   "KLBN4: This operation was aborted",
+   "CMIG4: This operation was aborted",
    "CVM RAD BBAS3: fetch failed",
    "CVM RAD WEGE3: fetch failed",
    "CVM RAD ITSA4: fetch failed",
@@ -7944,7 +7945,7 @@
     "tipo": "informado",
     "data": "2026-12-31"
    },
-   "situacao": "aprovado",
+   "situacao": "nao_localizado",
    "parcela": 1,
    "parcelas": 1,
    "relativoA": "Anual/2025",
@@ -7957,7 +7958,17 @@
    "detectadoEm": "2026-12-18T03:15:52.643Z",
    "atualizadoEm": "2026-12-18T03:15:52.643Z",
    "rev": 1,
-   "historico": [],
+   "historico": [
+    {
+     "em": "2026-12-19T13:00:22.240Z",
+     "mudancas": [
+      {
+       "campo": "situacao",
+       "tipo": "nao_localizado"
+      }
+     ]
+    }
+   ],
    "avisos": [],
    "classe": "historico",
    "revisao": "id:BRABEVACNOR1|JRS CAP PROPRIO|2025-12-09|2025-12-18|1#r1"
