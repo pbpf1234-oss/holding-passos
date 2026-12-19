@@ -20,11 +20,26 @@ function aplica(base, op) {
   return { qtd: rnd(nq, 8), pm };
 }
 
+// Saldo livre na corretora informado no app (opcional). Grava em CAIXA (investido = saldo = valor).
+function lerCaixa(texto) {
+  const i = texto.search(/[{[]/); if (i < 0) return null;
+  let j; try { j = JSON.parse(texto.slice(i).trim()); } catch (e) { return null; }
+  const c = j && !Array.isArray(j) ? j.caixa : null; if (!c) return null;
+  if (!(Number(c.valor) >= 0) || !/^\d{4}-\d{2}-\d{2}$/.test(String(c.em))) throw new Error('caixa invalido: ' + JSON.stringify(c));
+  return { valor: rnd(Number(c.valor), 2), em: c.em };
+}
+function aplicarCaixa(texto, cx) {
+  const f = faixaAtivo(texto, 'Caixa BTG'); if (!f) throw new Error('ativo "Caixa BTG" nao encontrado em premissas.json');
+  let tr = texto.slice(f[0], f[1]); const antes = lerCampo(tr, 'saldo');
+  tr = setCampo(setCampo(tr, 'investido', cx.valor), 'saldo', cx.valor);
+  texto = texto.slice(0, f[0]) + tr + texto.slice(f[1]); JSON.parse(texto);
+  return { texto, antes };
+}
 function lerOps(texto) {
   const i = texto.search(/[{[]/);
   if (i < 0) throw new Error('nenhum bloco JSON encontrado no arquivo');
   let j; try { j = JSON.parse(texto.slice(i).trim()); } catch (e) { throw new Error('JSON invalido: ' + e.message); }
-  const ops = Array.isArray(j) ? j : j.ops;
+  const ops = Array.isArray(j) ? j : (j.ops || (j.caixa ? [] : undefined));
   if (!Array.isArray(ops)) throw new Error('bloco sem lista "ops"');
   for (const o of ops) {
     if (!o.id || !o.ticker || !['compra', 'venda'].includes(o.tipo) || !/^\d{4}-\d{2}-\d{2}$/.test(o.data) || !(o.qtd > 0) || !(o.preco > 0)) throw new Error('lancamento invalido: ' + JSON.stringify(o));
@@ -92,10 +107,12 @@ function main(argv) {
   if (!arq) { console.error('Uso: node aplicar_lancamentos.js <arquivo-com-bloco-colado> [premissas.json]'); return 2; }
   let ops, orig;
   try {
-    ops = lerOps(fs.readFileSync(arq, 'utf8').replace(/^﻿/, ''));
+    const bloco = fs.readFileSync(arq, 'utf8').replace(/^﻿/, '');
+    ops = lerOps(bloco); const cx = lerCaixa(bloco);
     orig = fs.readFileSync(alvo, 'utf8').replace(/^﻿/, '');
     const r = aplicarNoTexto(orig, ops);
-    if (!r.aplicados) { console.log(`Nada a aplicar (${r.ignorados} lancamento(s) ja constavam em lancamentosAplicados).`); return 0; }
+    if (cx) { const k = aplicarCaixa(r.texto, cx); r.texto = k.texto; console.log(`Caixa BTG: ${k.antes} -> ${cx.valor} (informado em ${cx.em})`); }
+    if (!r.aplicados && !cx) { console.log(`Nada a aplicar (${r.ignorados} lancamento(s) ja constavam em lancamentosAplicados).`); return 0; }
     const tmp = alvo + '.tmp'; fs.writeFileSync(tmp, r.texto, 'utf8'); fs.renameSync(tmp, alvo);   // utf8 sem BOM
     for (const x of r.resumo) console.log(`${x.ticker}: qtd ${x.qtdAntes} -> ${x.qtdDepois} | PM ${x.pmAntes ?? '-'} -> ${x.pmDepois ?? '-'} (${x.ops} lancamento(s))`);
     console.log(`Aplicados: ${r.aplicados} | ja constavam: ${r.ignorados}. Proximo passo: valuation.ps1, validar_dados.ps1, commit.`);
@@ -103,4 +120,4 @@ function main(argv) {
   } catch (e) { console.error('ERRO (nada foi gravado): ' + e.message); return 1; }
 }
 if (require.main === module) process.exit(main(process.argv));
-module.exports = { aplica, lerOps, aplicarNoTexto, rnd };
+module.exports = { aplica, lerOps, lerCaixa, aplicarCaixa, aplicarNoTexto, rnd };

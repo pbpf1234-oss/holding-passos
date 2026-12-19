@@ -155,8 +155,19 @@ function escolas(a) {
 }
 function nivelTxt(n, a) { return n === 1 ? (a && a.classe === 'fiis' ? 'Nível 1 (P/VP ≤ 1,00)' : 'Nível 1 (Abaixo do Teto)') : n === 2 ? 'Nível 2 (Qualidade Plausível)' : 'Bloqueio total (Nível 0)'; }
 function consTxt(a) { const c = a.val && a.val.consenso; return c && c.racional ? `Comitê: teto ${nf(c.tetoExposicaoPct != null ? c.tetoExposicaoPct : (S.settings.capAtivo || 10), 1)}% — ${c.racional}` : ''; }
+// Caixa livre informado pelo dono na tela de aporte. Vale ate o Comite gravar um caixa novo (Caixa BTG do servidor mudar).
+function caixaServidor() { const a = S.ativos.find(k => k.id === 'CAIXA'); return a ? vAt(a) : 0; }
+function caixaInformado() {
+  const c = S.settings.caixaReal; if (!c || !(c.valor >= 0)) return null;
+  if (c.base != null && Math.abs(caixaServidor() - c.base) > 0.005) { delete S.settings.caixaReal; save(); return null; } // Comite ja atualizou
+  return c;
+}
+function ativosComCaixa() {
+  const c = caixaInformado(); if (!c) return S.ativos;
+  return S.ativos.map(a => a.id === 'CAIXA' ? { ...a, qtd: 1, preco: c.valor, precoVivo: null } : a.id === 'TRANSITO' ? { ...a, qtd: 0 } : a);
+}
 function plan(A) { // fonte unica: motor_aporte.js (pos-aporte, cascata Nivel 0/1/2); o app so renderiza
-  return MotorAporte.planoAporte({ ativos: S.ativos, classes: S.classes, fx: S.fx, settings: S.settings, aporte: A, estrito: !!S.settings.estrito });
+  return MotorAporte.planoAporte({ ativos: ativosComCaixa(), classes: S.classes, fx: S.fx, settings: S.settings, aporte: A, estrito: !!S.settings.estrito });
 }
 // ───────────────────────── PROVENTOS v2 (proventos_eventos.json + ProvRegras) ─────────────────────────
 // Regra da casa (09/12/2026): DY, YoC, IR, texto de pagamento, classificação e texto do aviso vêm SÓ de proventos_regras.js
@@ -662,8 +673,8 @@ function lancBind() {
   const c = $('#lCopy'); if (c) c.onclick = lancCopiar;
 }
 async function lancCopiar() {
-  const P = lancPend(); if (!P.length) return toast('Nada pendente');
-  const t = 'LANCAMENTOS HOLDING PP\n' + JSON.stringify({ ops: P.map(o => ({ id: o.id, ticker: o.ticker, tipo: o.tipo, data: o.data, qtd: o.qtd, preco: o.preco, taxas: o.taxas || 0, criadoEm: o.criadoEm, ...(o.classe ? { classe: o.classe } : {}) })) });
+  const P = lancPend(), cx = caixaInformado(); if (!P.length && !cx) return toast('Nada pendente');
+  const t = 'LANCAMENTOS HOLDING PP\n' + JSON.stringify({ ...(cx ? { caixa: { valor: cx.valor, em: cx.em } } : {}), ops: P.map(o => ({ id: o.id, ticker: o.ticker, tipo: o.tipo, data: o.data, qtd: o.qtd, preco: o.preco, taxas: o.taxas || 0, criadoEm: o.criadoEm, ...(o.classe ? { classe: o.classe } : {}) })) });
   try { await navigator.clipboard.writeText(t); toast('Lançamentos copiados ✔ — cole no Comitê'); }
   catch (e) { sheet('Copie os lançamentos', `<textarea style="min-height:40vh" readonly>${esc(t)}</textarea>`, () => true); const ta = $('#sheet textarea'); ta.focus(); ta.select(); }
 }
@@ -707,7 +718,9 @@ function lancLer(el) {
 let lastPlan = null;
 function r2() {
   $('#t3').innerHTML = `<div class="card"><h2>Motor de Aporte (Simulador CIO)</h2>
-    <label>Aporte do mês (R$)<input id="aIn" inputmode="decimal" value="${nf(S.settings.aporte)}" style="font-size:24px;font-weight:700;letter-spacing:-.02em;min-height:56px"></label>
+    <label>Dinheiro novo que vou colocar (R$)<input id="aIn" inputmode="decimal" value="${nf(S.settings.aporte)}" style="font-size:24px;font-weight:700;letter-spacing:-.02em;min-height:56px"></label>
+    <label style="margin-top:8px">Saldo livre na corretora hoje (R$)<input id="aCx" inputmode="decimal" value="${nf(caixaInformado() ? caixaInformado().valor : caixaServidor())}"></label>
+    <p class="sm mut" style="margin:4px 0 8px">O app <b>soma os dois</b> sozinho. Não some o caixa no campo de cima: coloque lá só o dinheiro novo. Confira o saldo livre no app da BTG antes de calcular.</p>
     <div class="g2" style="margin:8px 0"><label>Nota mínima p/ comprar (0–10)<input id="aMin" inputmode="decimal" value="${fin(S.settings.minNota, 1)}"></label><label>Teto por setor (%)<input id="aCap" inputmode="decimal" value="${fin(S.settings.capSetor, 1)}"></label></div>
     <label class="sm" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="aStr" ${S.settings.estrito ? 'checked' : ''}> Modo estrito da política (sem Nível 2 acima do teto; a sobra fica em caixa)</label><button class="btn block" id="aGo">Calcular distribuição</button></div><div id="aOut"></div>`;
   $('#aGo').onclick = calcular; calcular();
@@ -715,6 +728,9 @@ function r2() {
 function calcular() {
   const A = num($('#aIn').value);
   if (A == null || A < 0) { $('#aOut').innerHTML = '<div class="alert warn"><div><b>Digite um valor de aporte válido.</b></div></div>'; return; }
+  const cx = num($('#aCx').value);
+  if (cx == null || cx < 0) { $('#aOut').innerHTML = '<div class="alert warn"><div><b>Digite o saldo livre na corretora (pode ser 0).</b></div></div>'; return; }
+  if (Math.abs(cx - (caixaInformado() ? caixaInformado().valor : caixaServidor())) > 0.005) S.settings.caixaReal = { valor: cx, em: today(), base: caixaServidor() };
   S.settings.estrito = !!$('#aStr').checked; S.settings.aporte = A; S.settings.minNota = num($('#aMin').value) ?? 7; S.settings.capSetor = num($('#aCap').value) ?? 15; save();
   const P = lastPlan = plan(A);
   const clRows = P.cl.map(x => `<tr><td>${esc(x.c.nome)}</td><td>${pc(x.pct)}</td><td style="color:var(--${stColor(x.st) === 'ok' ? 'ok' : stColor(x.st)})">${x.st === 'dentro' ? 'ok' : x.st}</td><td><b>${brl(x.apl)}</b></td><td>${pc(x.posPct)}</td></tr>`).join('');
