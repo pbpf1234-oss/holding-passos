@@ -1,48 +1,49 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-18T23:01:46.045Z",
+ "geradoEm": "2026-12-18T23:58:00.330Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
  },
  "saude": {
   "status": "parcial",
-  "rotulo": "Fonte indisponivel: b3",
-  "ultimaExecucao": "2026-12-18T23:01:46.045Z",
+  "rotulo": "Fonte indisponivel: cvm_rad",
+  "ultimaExecucao": "2026-12-18T23:58:00.330Z",
   "ultimaExecucaoOk": "2026-12-18T17:31:29.289Z",
-  "proximaExecucaoPrevista": "2026-12-18T23:30:00.000Z",
+  "proximaExecucaoPrevista": "2026-12-19T00:00:00.000Z",
   "ativosMonitorados": 26,
   "fontes": {
    "b3": {
     "ok": false,
     "chamadas": 32,
-    "erros": 32,
-    "ultimaConsultaOk": "2026-12-18T21:15:54.201Z",
-    "ultimoErro": "tempo esgotado (2026-12-18T23:15:03.885Z)",
-    "msTotal": 760030
+    "erros": 24,
+    "ultimaConsultaOk": "2026-12-18T23:59:24.322Z",
+    "ultimoErro": "tempo esgotado (2026-12-19T00:10:09.163Z)",
+    "msTotal": 608095
    },
    "cvm_rad": {
-    "ok": null,
-    "chamadas": 0,
-    "erros": 0,
+    "ok": false,
+    "chamadas": 8,
+    "erros": 8,
     "ultimaConsultaOk": "2026-12-18T20:34:55.346Z",
-    "ultimoErro": null
+    "ultimoErro": "fetch failed (2026-12-18T23:59:35.166Z)",
+    "msTotal": 83948
    },
    "fundosnet": {
     "ok": true,
     "chamadas": 11,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-18T23:14:43.534Z",
+    "ultimaConsultaOk": "2026-12-19T00:09:48.812Z",
     "ultimoErro": null,
-    "msTotal": 7279
+    "msTotal": 8593
    },
    "yahoo": {
     "ok": true,
-    "chamadas": 15,
+    "chamadas": 7,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-18T23:11:12.389Z",
+    "ultimaConsultaOk": "2026-12-19T00:06:16.355Z",
     "ultimoErro": null,
-    "msTotal": 3397
+    "msTotal": 1070
    }
   },
   "dias": {
@@ -64,7 +65,7 @@
     "historicos": 5,
     "avisosEnviados": 5,
     "falhas": 0,
-    "execucoes": 14
+    "execucoes": 15
    }
   },
   "hoje": {
@@ -75,7 +76,7 @@
    "historicos": 5,
    "avisosEnviados": 5,
    "falhas": 0,
-   "execucoes": 14
+   "execucoes": 15
   },
   "ontem": {
    "novos": 0,
@@ -90,14 +91,14 @@
   "tempoMedioDeteccaoMin": 9060,
   "avisosIncertos": 0,
   "falhas": [
-   "KLBN4: This operation was aborted",
-   "CMIG4: This operation was aborted",
-   "BBAS3: This operation was aborted",
-   "WEGE3: This operation was aborted",
-   "ITSA4: This operation was aborted",
-   "ABEV3: This operation was aborted",
-   "BBDC3: This operation was aborted",
-   "VALE3: This operation was aborted",
+   "CVM RAD KLBN4: fetch failed",
+   "CVM RAD CMIG4: fetch failed",
+   "CVM RAD BBAS3: fetch failed",
+   "CVM RAD WEGE3: fetch failed",
+   "CVM RAD ITSA4: fetch failed",
+   "CVM RAD ABEV3: fetch failed",
+   "CVM RAD BBDC3: fetch failed",
+   "CVM RAD VALE3: fetch failed",
    "EGIE3: This operation was aborted",
    "FLRY3: This operation was aborted",
    "PSSA3: This operation was aborted",
