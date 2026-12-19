@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-19T02:38:42.450Z",
+ "geradoEm": "2026-12-19T03:55:05.588Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
@@ -8,42 +8,41 @@
  "saude": {
   "status": "parcial",
   "rotulo": "Fonte indisponivel: cvm_rad",
-  "ultimaExecucao": "2026-12-19T02:38:42.450Z",
+  "ultimaExecucao": "2026-12-19T03:55:05.588Z",
   "ultimaExecucaoOk": "2026-12-18T17:31:29.289Z",
-  "proximaExecucaoPrevista": "2026-12-19T03:15:00.000Z",
+  "proximaExecucaoPrevista": "2026-12-19T12:15:00.000Z",
   "ativosMonitorados": 26,
   "fontes": {
    "b3": {
-    "ok": false,
-    "chamadas": 30,
-    "erros": 5,
-    "ultimaConsultaOk": "2026-12-19T02:44:43.619Z",
-    "ultimoErro": "tempo esgotado (2026-12-19T02:43:01.784Z)",
-    "msTotal": 185310
+    "ok": true,
+    "chamadas": 26,
+    "erros": 0,
+    "ultimaConsultaOk": "2026-12-19T03:58:09.653Z",
+    "ultimoErro": null,
+    "msTotal": 7982
    },
    "cvm_rad": {
     "ok": false,
-    "chamadas": 14,
-    "erros": 14,
+    "chamadas": 15,
+    "erros": 15,
     "ultimaConsultaOk": "2026-12-18T20:34:55.346Z",
-    "ultimoErro": "fetch failed (2026-12-19T02:44:28.568Z)",
-    "msTotal": 145501
+    "ultimoErro": "fetch failed (2026-12-19T03:57:53.126Z)",
+    "msTotal": 156696
    },
    "fundosnet": {
     "ok": true,
     "chamadas": 11,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-19T02:44:43.096Z",
+    "ultimaConsultaOk": "2026-12-19T03:58:09.096Z",
     "ultimoErro": null,
-    "msTotal": 5623
+    "msTotal": 6759
    },
    "yahoo": {
-    "ok": true,
-    "chamadas": 1,
+    "ok": null,
+    "chamadas": 0,
     "erros": 0,
     "ultimaConsultaOk": "2026-12-19T02:41:58.429Z",
-    "ultimoErro": null,
-    "msTotal": 93
+    "ultimoErro": null
    }
   },
   "dias": {
@@ -66,9 +65,29 @@
     "avisosEnviados": 5,
     "falhas": 0,
     "execucoes": 19
+   },
+   "2026-12-19": {
+    "novos": 0,
+    "atrasados": 0,
+    "semDataOficial": 0,
+    "atualizacoes": 0,
+    "historicos": 0,
+    "avisosEnviados": 0,
+    "falhas": 0,
+    "execucoes": 1
    }
   },
   "hoje": {
+   "novos": 0,
+   "atrasados": 0,
+   "semDataOficial": 0,
+   "atualizacoes": 0,
+   "historicos": 0,
+   "avisosEnviados": 0,
+   "falhas": 0,
+   "execucoes": 1
+  },
+  "ontem": {
    "novos": 0,
    "atrasados": 3,
    "semDataOficial": 2,
@@ -77,16 +96,6 @@
    "avisosEnviados": 5,
    "falhas": 0,
    "execucoes": 19
-  },
-  "ontem": {
-   "novos": 0,
-   "atrasados": 0,
-   "semDataOficial": 0,
-   "atualizacoes": 0,
-   "historicos": 214,
-   "avisosEnviados": 0,
-   "falhas": 0,
-   "execucoes": 2
   },
   "tempoMedioDeteccaoMin": 9060,
   "avisosIncertos": 0,
@@ -99,7 +108,7 @@
    "CVM RAD ABEV3: fetch failed",
    "CVM RAD BBDC3: fetch failed",
    "CVM RAD VALE3: fetch failed",
-   "EGIE3: This operation was aborted",
+   "CVM RAD EGIE3: fetch failed",
    "CVM RAD FLRY3: fetch failed",
    "CVM RAD PSSA3: fetch failed",
    "CVM RAD PETR4: fetch failed",
