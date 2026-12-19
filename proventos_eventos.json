@@ -1,48 +1,49 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-19T01:16:39.980Z",
+ "geradoEm": "2026-12-19T01:48:49.470Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
  },
  "saude": {
   "status": "parcial",
-  "rotulo": "Parcialmente atualizado",
-  "ultimaExecucao": "2026-12-19T01:16:39.980Z",
+  "rotulo": "Fonte indisponivel: cvm_rad",
+  "ultimaExecucao": "2026-12-19T01:48:49.470Z",
   "ultimaExecucaoOk": "2026-12-18T17:31:29.289Z",
-  "proximaExecucaoPrevista": "2026-12-19T01:30:00.000Z",
+  "proximaExecucaoPrevista": "2026-12-19T02:00:00.000Z",
   "ativosMonitorados": 26,
   "fontes": {
    "b3": {
     "ok": false,
-    "chamadas": 32,
-    "erros": 7,
-    "ultimaConsultaOk": "2026-12-19T01:20:43.439Z",
-    "ultimoErro": "tempo esgotado (2026-12-19T01:20:25.898Z)",
-    "msTotal": 205796
+    "chamadas": 29,
+    "erros": 4,
+    "ultimaConsultaOk": "2026-12-19T01:54:04.227Z",
+    "ultimoErro": "tempo esgotado (2026-12-19T01:52:19.674Z)",
+    "msTotal": 140230
    },
    "cvm_rad": {
-    "ok": null,
-    "chamadas": 0,
-    "erros": 0,
+    "ok": false,
+    "chamadas": 14,
+    "erros": 14,
     "ultimaConsultaOk": "2026-12-18T20:34:55.346Z",
-    "ultimoErro": null
+    "ultimoErro": "fetch failed (2026-12-19T01:53:47.273Z)",
+    "msTotal": 145482
    },
    "fundosnet": {
     "ok": true,
     "chamadas": 11,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-19T01:20:42.877Z",
+    "ultimaConsultaOk": "2026-12-19T01:54:03.682Z",
     "ultimoErro": null,
-    "msTotal": 9654
+    "msTotal": 7259
    },
    "yahoo": {
     "ok": true,
-    "chamadas": 15,
+    "chamadas": 1,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-19T01:20:04.211Z",
+    "ultimaConsultaOk": "2026-12-19T01:51:59.323Z",
     "ultimoErro": null,
-    "msTotal": 881
+    "msTotal": 152
    }
   },
   "dias": {
@@ -64,7 +65,7 @@
     "historicos": 5,
     "avisosEnviados": 5,
     "falhas": 0,
-    "execucoes": 17
+    "execucoes": 18
    }
   },
   "hoje": {
@@ -75,7 +76,7 @@
    "historicos": 5,
    "avisosEnviados": 5,
    "falhas": 0,
-   "execucoes": 17
+   "execucoes": 18
   },
   "ontem": {
    "novos": 0,
@@ -90,32 +91,21 @@
   "tempoMedioDeteccaoMin": 9060,
   "avisosIncertos": 0,
   "falhas": [
-   "KLBN4: This operation was aborted",
-   "CMIG4: Unexpected end of JSON input",
-   "BBAS3: Unexpected end of JSON input",
-   "WEGE3: Unexpected end of JSON input",
-   "ITSA4: Unexpected end of JSON input",
-   "ABEV3: Unexpected end of JSON input",
-   "BBDC3: Unexpected end of JSON input",
-   "VALE3: Unexpected end of JSON input",
-   "EGIE3: Unexpected end of JSON input",
-   "FLRY3: Unexpected end of JSON input",
-   "PSSA3: Unexpected end of JSON input",
-   "PETR4: Unexpected end of JSON input",
-   "BBSE3: Unexpected end of JSON input",
-   "SAPR4: Unexpected end of JSON input",
-   "ALUP4: Unexpected end of JSON input",
-   "B3 fundos RBVA11: Unexpected end of JSON input",
-   "B3 fundos KNRI11: Unexpected end of JSON input",
-   "B3 fundos HGLG11: Unexpected end of JSON input",
-   "B3 fundos JSRE11: Unexpected end of JSON input",
-   "B3 fundos HGRE11: Unexpected end of JSON input",
-   "B3 fundos LVBI11: Unexpected end of JSON input",
-   "B3 fundos BTLG11: Unexpected end of JSON input",
-   "B3 fundos PMLL11: Unexpected end of JSON input",
-   "B3 fundos HSLG11: Unexpected end of JSON input",
-   "B3 fundos HGBS11: Unexpected end of JSON input",
-   "B3 fundos ALZR11: Unexpected end of JSON input"
+   "CVM RAD KLBN4: fetch failed",
+   "CVM RAD CMIG4: fetch failed",
+   "CVM RAD BBAS3: fetch failed",
+   "CVM RAD WEGE3: fetch failed",
+   "CVM RAD ITSA4: fetch failed",
+   "CVM RAD ABEV3: fetch failed",
+   "CVM RAD BBDC3: fetch failed",
+   "VALE3: This operation was aborted",
+   "CVM RAD EGIE3: fetch failed",
+   "CVM RAD FLRY3: fetch failed",
+   "CVM RAD PSSA3: fetch failed",
+   "CVM RAD PETR4: fetch failed",
+   "CVM RAD BBSE3: fetch failed",
+   "CVM RAD SAPR4: fetch failed",
+   "CVM RAD ALUP4: fetch failed"
   ]
  },
  "eventos": [
