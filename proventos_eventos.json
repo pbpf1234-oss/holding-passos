@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-20T03:55:06.321Z",
+ "geradoEm": "2026-12-20T13:05:01.936Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
@@ -8,34 +8,34 @@
  "saude": {
   "status": "parcial",
   "rotulo": "Fonte indisponivel: cvm_rad",
-  "ultimaExecucao": "2026-12-20T03:55:06.321Z",
+  "ultimaExecucao": "2026-12-20T13:05:01.936Z",
   "ultimaExecucaoOk": "2026-12-18T17:31:29.289Z",
-  "proximaExecucaoPrevista": "2026-12-20T12:15:00.000Z",
+  "proximaExecucaoPrevista": "2026-12-20T15:15:00.000Z",
   "ativosMonitorados": 26,
   "fontes": {
    "b3": {
-    "ok": true,
-    "chamadas": 26,
-    "erros": 0,
-    "ultimaConsultaOk": "2026-12-20T03:58:20.252Z",
-    "ultimoErro": null,
-    "msTotal": 17776
+    "ok": false,
+    "chamadas": 27,
+    "erros": 1,
+    "ultimaConsultaOk": "2026-12-20T13:09:04.937Z",
+    "ultimoErro": "tempo esgotado (2026-12-20T13:05:21.945Z)",
+    "msTotal": 64157
    },
    "cvm_rad": {
     "ok": false,
     "chamadas": 15,
     "erros": 15,
     "ultimaConsultaOk": "2026-12-18T20:34:55.346Z",
-    "ultimoErro": "fetch failed (2026-12-20T03:58:03.088Z)",
-    "msTotal": 156352
+    "ultimoErro": "fetch failed (2026-12-20T13:08:47.619Z)",
+    "msTotal": 155634
    },
    "fundosnet": {
     "ok": true,
     "chamadas": 11,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-20T03:58:19.712Z",
+    "ultimaConsultaOk": "2026-12-20T13:09:04.324Z",
     "ultimoErro": null,
-    "msTotal": 7175
+    "msTotal": 7582
    },
    "yahoo": {
     "ok": null,
@@ -108,7 +108,7 @@
    "execucoes": 6
   },
   "tempoMedioDeteccaoMin": 9060,
-  "avisosIncertos": 0,
+  "avisosIncertos": 1,
   "falhas": [
    "CVM RAD KLBN4: fetch failed",
    "CVM RAD CMIG4: fetch failed",
@@ -179,6 +179,46 @@
    "classe": "sem_data_oficial",
    "jaAvisadoPor": "fonte oficial",
    "revisao": "id:yh:EGIE3|2026-12-18|1#r1"
+  },
+  {
+   "ticker": "WEGE3",
+   "classeAtivo": "acoes",
+   "isin": "BRWEGEACNOR0",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.087575758,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-12-15",
+   "dataCom": "2026-12-18",
+   "pagamento": {
+    "tipo": "informado",
+    "data": "2027-03-10"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 1,
+   "relativoA": "4º Trimestre/2026",
+   "obsFonte": null,
+   "idFonte": "BRWEGEACNOR0|JRS CAP PROPRIO|2026-12-15|2026-12-18",
+   "fonte": "B3",
+   "tipo": "JCP",
+   "dataEx": "2026-12-21",
+   "chave": "id:BRWEGEACNOR0|JRS CAP PROPRIO|2026-12-15|2026-12-18|1",
+   "detectadoEm": "2026-12-20T13:05:01.936Z",
+   "atualizadoEm": "2026-12-20T13:05:01.936Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [
+    {
+     "em": "2026-12-20T13:05:01.936Z",
+     "tipo": "anuncio",
+     "classe": "sem_data_oficial",
+     "titulo": "WEGE3 - JCP anunciado",
+     "status": "enviando",
+     "rev": "id:BRWEGEACNOR0|JRS CAP PROPRIO|2026-12-15|2026-12-18|1#r1"
+    }
+   ],
+   "classe": "sem_data_oficial",
+   "revisao": "id:BRWEGEACNOR0|JRS CAP PROPRIO|2026-12-15|2026-12-18|1#r1"
   },
   {
    "ticker": "PSSA3",
