@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-20T13:05:01.936Z",
+ "geradoEm": "2026-12-20T15:50:55.173Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
@@ -8,34 +8,34 @@
  "saude": {
   "status": "parcial",
   "rotulo": "Fonte indisponivel: cvm_rad",
-  "ultimaExecucao": "2026-12-20T13:05:01.936Z",
+  "ultimaExecucao": "2026-12-20T15:50:55.173Z",
   "ultimaExecucaoOk": "2026-12-18T17:31:29.289Z",
-  "proximaExecucaoPrevista": "2026-12-20T15:15:00.000Z",
+  "proximaExecucaoPrevista": "2026-12-20T18:15:00.000Z",
   "ativosMonitorados": 26,
   "fontes": {
    "b3": {
-    "ok": false,
-    "chamadas": 27,
-    "erros": 1,
-    "ultimaConsultaOk": "2026-12-20T13:09:04.937Z",
-    "ultimoErro": "tempo esgotado (2026-12-20T13:05:21.945Z)",
-    "msTotal": 64157
+    "ok": true,
+    "chamadas": 26,
+    "erros": 0,
+    "ultimaConsultaOk": "2026-12-20T15:54:00.577Z",
+    "ultimoErro": null,
+    "msTotal": 7808
    },
    "cvm_rad": {
     "ok": false,
     "chamadas": 15,
     "erros": 15,
     "ultimaConsultaOk": "2026-12-18T20:34:55.346Z",
-    "ultimoErro": "fetch failed (2026-12-20T13:08:47.619Z)",
-    "msTotal": 155634
+    "ultimoErro": "fetch failed (2026-12-20T15:53:43.106Z)",
+    "msTotal": 157401
    },
    "fundosnet": {
     "ok": true,
     "chamadas": 11,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-20T13:09:04.324Z",
+    "ultimaConsultaOk": "2026-12-20T15:54:00.023Z",
     "ultimoErro": null,
-    "msTotal": 7582
+    "msTotal": 7566
    },
    "yahoo": {
     "ok": null,
@@ -84,7 +84,7 @@
     "historicos": 0,
     "avisosEnviados": 1,
     "falhas": 0,
-    "execucoes": 2
+    "execucoes": 3
    }
   },
   "hoje": {
@@ -95,7 +95,7 @@
    "historicos": 0,
    "avisosEnviados": 1,
    "falhas": 0,
-   "execucoes": 2
+   "execucoes": 3
   },
   "ontem": {
    "novos": 0,
