@@ -7,6 +7,10 @@
   const BASE = 'https://ntfy.sh/';
   const MAX_CLARO = 2600; // o ntfy vira anexo acima de 4096 bytes; 2600 de texto claro da ~3500 cifrados
 
+  // Impressao SHA-256 do par oficial do Comite ("topico.chave"). Publicar e seguro (o par tem mais de 256 bits aleatorios);
+  // o app recusa qualquer outro link. Trocou os secrets = atualizar esta linha.
+  const IDENTIDADE = '1-S78ZeulkieMHFsU0PV6vKIu02rqlNqargN_mHqfLw';
+
   const b64u = u8 => { let s = ''; for (const b of u8) s += String.fromCharCode(b); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
   const deb64u = t => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 
@@ -16,9 +20,15 @@
     return m ? { topico: m[1], chave: m[2] } : null;
   }
   const importar = (chave, uso) => C.subtle.importKey('raw', deb64u(chave), { name: 'AES-GCM' }, false, [uso]);
+  // chave para o app guardar: CryptoKey nao exportavel
+  const chaveLocal = chave => importar(chave, 'encrypt');
+  async function identidadeConfere(par) {
+    const d = await C.subtle.digest('SHA-256', new TextEncoder().encode(par.topico + '.' + par.chave));
+    return b64u(new Uint8Array(d)) === api.IDENTIDADE;
+  }
   async function cifrar(obj, chave) {
     const iv = C.getRandomValues(new Uint8Array(12));
-    const k = await importar(chave, 'encrypt');
+    const k = typeof chave === 'string' ? await importar(chave, 'encrypt') : chave;
     const ct = await C.subtle.encrypt({ name: 'AES-GCM', iv }, k, new TextEncoder().encode(JSON.stringify(obj)));
     return 'HPP1.' + b64u(iv) + '.' + b64u(new Uint8Array(ct));
   }
@@ -32,18 +42,23 @@
       return j && typeof j === 'object' && Array.isArray(j.ops) ? j : null;
     } catch (e) { return null; }
   }
-  // Divide o bloco em partes que cabem numa mensagem. Caixa e cancelamentos vao na primeira.
+  // Divide o bloco (cancelamentos e operacoes) em partes que cabem numa mensagem. Cada parte leva lote/i/n:
+  // o receptor so usa o lote quando todas as partes chegaram.
   function partir(bloco, max = MAX_CLARO) {
     const tam = o => new TextEncoder().encode(JSON.stringify(o)).length;
-    const nova = () => ({ v: 1, enviadoEm: bloco.enviadoEm, ops: [] });
-    const partes = []; let p = nova();
-    if (bloco.caixa) p.caixa = bloco.caixa;
-    if (bloco.cancelados && bloco.cancelados.length) p.cancelados = bloco.cancelados;
-    for (const o of bloco.ops || []) {
-      p.ops.push(o);
-      if (tam(p) > max && p.ops.length > 1) { p.ops.pop(); partes.push(p); p = nova(); p.ops.push(o); }
-    }
-    partes.push(p);
+    const lote = b64u(C.getRandomValues(new Uint8Array(9)));
+    const nova = () => ({ v: 2, lote, i: 999, n: 999, enviadoEm: bloco.enviadoEm, cancelados: [], ops: [] });
+    const partes = [nova()];
+    if (bloco.caixa) partes[0].caixa = bloco.caixa;
+    const por = (campo, item) => {
+      let p = partes[partes.length - 1]; p[campo].push(item);
+      if (tam(p) <= max) return;
+      p[campo].pop(); p = nova(); p[campo].push(item); partes.push(p);
+      if (tam(p) > max) throw new Error('item grande demais para o canal');
+    };
+    for (const id of bloco.cancelados || []) por('cancelados', id);
+    for (const o of bloco.ops || []) por('ops', o);
+    partes.forEach((p, i) => { p.i = i; p.n = partes.length; });
     return partes;
   }
   // Publica o bloco no topico secreto. Lanca se qualquer parte falhar (o app tenta de novo depois).
@@ -59,6 +74,6 @@
     }
   }
 
-  const api = { BASE, MAX_CLARO, b64u, deb64u, lerPareamento, cifrar, decifrar, partir, enviar };
+  const api = { BASE, MAX_CLARO, IDENTIDADE, chaveLocal, identidadeConfere, b64u, deb64u, lerPareamento, cifrar, decifrar, partir, enviar };
   if (typeof module === 'object' && module.exports) module.exports = api; else raiz.LancCanal = api;
 })(typeof self !== 'undefined' ? self : globalThis);

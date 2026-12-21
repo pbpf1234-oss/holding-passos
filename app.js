@@ -155,11 +155,14 @@ function escolas(a) {
 }
 function nivelTxt(n, a) { return n === 1 ? (a && a.classe === 'fiis' ? 'Nível 1 (P/VP ≤ 1,00)' : 'Nível 1 (Abaixo do Teto)') : n === 2 ? 'Nível 2 (Qualidade Plausível)' : 'Bloqueio total (Nível 0)'; }
 function consTxt(a) { const c = a.val && a.val.consenso; return c && c.racional ? `Comitê: teto ${nf(c.tetoExposicaoPct != null ? c.tetoExposicaoPct : (S.settings.capAtivo || 10), 1)}% — ${c.racional}` : ''; }
-// Caixa livre informado pelo dono na tela de aporte. Vale ate o Comite gravar um caixa novo (Caixa BTG do servidor mudar).
+// Caixa livre informado pelo dono na tela de aporte. So a base oficial decide se ele foi aceito (caixaDecididos).
 function caixaServidor() { const a = S.ativos.find(k => k.id === 'CAIXA'); return a ? vAt(a) : 0; }
+const caixaDecisao = c => (c && S.caixaDec && S.caixaDec[c.cid]) || null;
 function caixaInformado() {
   const c = S.settings.caixaReal; if (!c || !(c.valor >= 0)) return null;
-  if (c.base != null && Math.abs(caixaServidor() - c.base) > 0.005) { delete S.settings.caixaReal; save(); return null; } // Comite ja atualizou
+  const d = caixaDecisao(c);
+  if (!c.cid || d === 'aplicado' || d === 'substituido') { delete S.settings.caixaReal; save(); return null; }
+  if (d === 'conflito' || Math.abs(caixaServidor() - c.base) > 0.005) return null; // a base mudou: vale o oficial
   return c;
 }
 function ativosComCaixa() {
@@ -638,7 +641,7 @@ function lancSimular(base, ops) {
 }
 function lancRecomputar(ativos, ops, aplicados, criar) {
   const ap = new Set(aplicados || []), por = {};
-  for (const o of ops) { o.aplicado = ap.has(o.id); o.erro = null; if (!o.aplicado) (por[o.ticker] = por[o.ticker] || []).push(o); }
+  for (const o of ops) { o.aplicado = ap.has(o.id); o.erro = null; if (!o.aplicado && !o.cancelando) (por[o.ticker] = por[o.ticker] || []).push(o); }
   for (const a of ativos) if (!por[a.ticker] && a.qtdBase !== undefined) { a.qtd = a.qtdBase; a.pm = a.pmBase; }
   for (const t of Object.keys(por)) {
     let a = ativos.find(k => k.ticker === t);
@@ -653,14 +656,20 @@ function lancRecomputar(ativos, ops, aplicados, criar) {
 // </LANC-PURO>
 const lancCriar = o => mk(o.ticker, o.classe || 'acoes', '—', 0, 0, null, o.classe === 'fiis' ? 13 : 10, { preco: o.preco, moeda: o.classe === 'etfs' ? 'USD' : 'BRL' });
 const lancRefazer = () => lancRecomputar(S.ativos, S.ops, S.lancApl, lancCriar);
-const lancPend = t => S.ops.filter(o => !o.aplicado && (t == null || o.ticker === t));
+const lancPend = t => S.ops.filter(o => !o.aplicado && !o.cancelando && (t == null || o.ticker === t));
 function lancFmt(o) { const a = S.ativos.find(k => k.ticker === o.ticker), m = a && a.moeda === 'USD' ? 'US$ ' : 'R$ '; return `${dBR(o.data)} · <b>${esc(o.ticker)}</b> · ${o.tipo === 'venda' ? 'venda' : 'compra'} de ${fin(o.qtd, 8)} a ${m}${nf(o.preco, 4)}${o.taxas ? ' (taxas ' + m + nf(o.taxas) + ')' : ''}`; }
+function lancSituacao(o) {
+  const cor = (v, t) => '<span style="color:var(--' + v + ')">● ' + t + '</span>';
+  if (o.cancelando) return o.aplicado ? cor('bad', 'já aplicado antes do cancelamento: peça a conciliação ao Comitê') : cor('warn', 'cancelamento pendente — aguardando o Comitê confirmar');
+  if (o.erro) return '<b style="color:var(--bad)">⚠ ' + esc(o.erro) + '</b>';
+  return o.aplicado ? cor('ok', 'aplicado na carteira oficial') : envMarca(o.id);
+}
 function lancCard() {
   const L = S.ops.slice().sort((a, b) => lancOrdem(b, a));
   return `<div class="card lanc-card"><div class="row sp"><h2>Lançamentos</h2><span class="chip info">${lancPend().length} pendente(s)</span></div>
     <button class="btn block" data-lanc>${svgI('plus')} Lançar compra/venda</button>
     <p class="sm mut" style="margin:8px 0">Registre o que você executou na corretora: a quantidade e o preço médio são recalculados sobre a carteira atual.</p>
-    ${L.length ? L.map(o => `<div class="lanc-row sm"><span>${lancFmt(o)}<br><small class="mut">${o.erro ? '<b style="color:var(--bad)">⚠ ' + esc(o.erro) + '</b>' : o.aplicado ? '<span style="color:var(--ok)">● aplicado na carteira oficial</span>' : envMarca(o.id)}</small></span>${o.aplicado ? '' : `<button class="btn ghost sm" data-lund="${esc(o.id)}">Desfazer</button>`}</div>`).join('') : '<p class="sm mut">Nenhum lançamento ainda.</p>'}
+    ${L.length ? L.map(o => `<div class="lanc-row sm"><span>${lancFmt(o)}<br><small class="mut">${lancSituacao(o)}</small></span>${o.aplicado || o.cancelando ? '' : `<button class="btn ghost sm" data-lund="${esc(o.id)}">Desfazer</button>`}</div>`).join('') : '<p class="sm mut">Nenhum lançamento ainda.</p>'}
     ${envRodape()}</div>`;
 }
 function lancBind() {
@@ -668,14 +677,20 @@ function lancBind() {
   $$('[data-lund]').forEach(b => b.onclick = () => {
     const o = S.ops.find(k => k.id === b.dataset.lund); if (!o || o.aplicado) return;
     if (!confirm('Desfazer o lançamento?\n' + lancFmt(o).replace(/<[^>]+>/g, ''))) return;
-    S.ops = S.ops.filter(k => k.id !== o.id); (S.lancCancel = S.lancCancel || []).push({ id: o.id, em: new Date().toISOString() }); lancRefazer(); changed(); toast('Lançamento desfeito'); envEnviar();
+    (S.lancCancel = S.lancCancel || []).push({ id: o.id, em: new Date().toISOString() });
+    // só some na hora se nunca pôde ter saído deste aparelho; senão fica pendente até a base oficial confirmar
+    const saiu = envPar() || o.copiado;
+    if (saiu) o.cancelando = true; else S.ops = S.ops.filter(k => k.id !== o.id);
+    lancRefazer(); changed(); toast(saiu ? 'Cancelamento pendente — aguardando o Comitê' : 'Lançamento desfeito'); envEnviar();
   });
   const c = $('#lCopy'); if (c) c.onclick = e => { e.preventDefault(); lancCopiar(); };
   const p = $('#lPar'); if (p) p.onclick = e => { e.preventDefault(); envColarLink(); };
+  const x = $('#lOff'); if (x) x.onclick = e => { e.preventDefault(); envDesconectar(); };
 }
 async function lancCopiar() {
-  const P = lancPend(), cx = caixaInformado(); if (!P.length && !cx) return toast('Nada pendente');
-  const t = 'LANCAMENTOS HOLDING PP\n' + JSON.stringify({ ...(cx ? { caixa: { valor: cx.valor, em: cx.em } } : {}), ops: P.map(o => ({ id: o.id, ticker: o.ticker, tipo: o.tipo, data: o.data, qtd: o.qtd, preco: o.preco, taxas: o.taxas || 0, criadoEm: o.criadoEm, ...(o.classe ? { classe: o.classe } : {}) })) });
+  const P = lancPend(), cx = envCaixaPend(), canc = envCancelados(); if (!P.length && !cx && !canc.length) return toast('Nada pendente');
+  P.forEach(o => { o.copiado = true; }); save();
+  const t = 'LANCAMENTOS HOLDING PP\n' + JSON.stringify({ ...(cx ? { caixa: envCaixaDados(cx) } : {}), ...(canc.length ? { cancelados: canc } : {}), ops: P.map(o => ({ id: o.id, ticker: o.ticker, tipo: o.tipo, data: o.data, qtd: o.qtd, preco: o.preco, taxas: o.taxas || 0, criadoEm: o.criadoEm, ...(o.classe ? { classe: o.classe } : {}) })) });
   try { await navigator.clipboard.writeText(t); toast('Lançamentos copiados ✔ — cole no Comitê'); }
   catch (e) { sheet('Copie os lançamentos', `<textarea style="min-height:40vh" readonly>${esc(t)}</textarea>`, () => true); const ta = $('#sheet textarea'); ta.focus(); ta.select(); }
 }
@@ -731,7 +746,7 @@ function calcular() {
   if (A == null || A < 0) { $('#aOut').innerHTML = '<div class="alert warn"><div><b>Digite um valor de aporte válido.</b></div></div>'; return; }
   const cx = num($('#aCx').value);
   if (cx == null || cx < 0) { $('#aOut').innerHTML = '<div class="alert warn"><div><b>Digite o saldo livre na corretora (pode ser 0).</b></div></div>'; return; }
-  if (Math.abs(cx - (caixaInformado() ? caixaInformado().valor : caixaServidor())) > 0.005) { S.settings.caixaReal = { valor: cx, em: today(), base: caixaServidor(), ts: new Date().toISOString() }; envEnviar(); }
+  if (Math.abs(cx - (caixaInformado() ? caixaInformado().valor : caixaServidor())) > 0.005) { S.settings.caixaReal = { valor: cx, em: today(), ts: new Date().toISOString(), base: caixaServidor(), rev: S.caixaRev || 0, ap: aparelhoId(), cid: 'cx-' + idAleatorio() }; envEnviar(); }
   S.settings.estrito = !!$('#aStr').checked; S.settings.aporte = A; S.settings.minNota = num($('#aMin').value) ?? 7; S.settings.capSetor = num($('#aCap').value) ?? 15; save();
   const P = lastPlan = plan(A);
   const clRows = P.cl.map(x => `<tr><td>${esc(x.c.nome)}</td><td>${pc(x.pct)}</td><td style="color:var(--${stColor(x.st) === 'ok' ? 'ok' : stColor(x.st)})">${x.st === 'dentro' ? 'ok' : x.st}</td><td><b>${brl(x.apl)}</b></td><td>${pc(x.posPct)}</td></tr>`).join('');
@@ -1207,7 +1222,12 @@ function aplicarDados(j) {
   }
   S.ativos = S.ativos.filter(a => ids.has(a.id) || (a.alvo && !(a.qtd > 0))); // posições fora do arquivo saem; lista-alvo fica
   const arr = x => Array.isArray(x) ? x : x ? [x] : [];
-  S.lancApl = arr(j.lancamentosAplicados).map(String); lancRefazer();
+  S.lancApl = arr(j.lancamentosAplicados).map(String);
+  const canc = arr(j.lancamentosCancelados).map(String), conc = arr(j.lancamentosConciliar).map(String);
+  S.ops = S.ops.filter(o => !canc.includes(o.id)); // cancelamento confirmado pela base oficial
+  S.lancCancel = (S.lancCancel || []).filter(c => !canc.includes(c.id) && !conc.includes(c.id));
+  S.caixaDec = j.caixaDecididos || {}; S.caixaRev = j.caixaRev || 0;
+  lancRefazer();
   for (const al of arr(j.alertas)) {
     const key = 'robo-' + (al.id || (al.data || '') + (al.titulo || ''));
     if (S.custom.some(c => c.key === key)) continue;
@@ -1412,55 +1432,81 @@ async function atualizarPrecos(manual) {
 
 
 // ───────────────────────── ENVIO AUTOMÁTICO AO COMITÊ ─────────────────────────
-// O pareamento (tópico e chave) fica só neste aparelho, fora do estado S (não vai no backup exportado).
+// Pareamento fica só neste aparelho, fora do estado S (não vai no backup): o canal no localStorage e a chave,
+// não exportável, no IndexedDB. Só vale depois da confirmação do dono na tela.
 const PAR_KEY = 'hpp_par';
-const envPar = () => { const p = lerLS(PAR_KEY, null); return p && p.topico && p.chave ? p : null; };
-function envParear(texto) {
-  const p = LancCanal.lerPareamento(texto); if (!p) return false;
+const envPar = () => { const p = lerLS(PAR_KEY, null); return p && p.topico && p.confirmado ? p : null; };
+const idAleatorio = () => LancCanal.b64u(crypto.getRandomValues(new Uint8Array(12)));
+function aparelhoId() { let a = lerLS('hpp_ap', null); if (!a) { a = idAleatorio(); gravarLS('hpp_ap', a); } return a; }
+function cofre(modo, fn) {
+  return new Promise((ok, falha) => {
+    const ab = indexedDB.open('hpp-cofre', 1);
+    ab.onupgradeneeded = () => ab.result.createObjectStore('k');
+    ab.onerror = () => falha(ab.error);
+    ab.onsuccess = () => {
+      const db = ab.result, tx = db.transaction('k', modo), r = fn(tx.objectStore('k'));
+      tx.oncomplete = () => { db.close(); ok(r.result); }; tx.onerror = tx.onabort = () => { db.close(); falha(tx.error); };
+    };
+  });
+}
+async function envParear(texto) {
+  const p = LancCanal.lerPareamento(texto); if (!p) return toast('Link de pareamento inválido');
+  if (!await LancCanal.identidadeConfere(p)) return void sheet('Link recusado', '<p><b>Este link NÃO é do Comitê.</b> Nada foi ativado e nada foi enviado.</p>');
   const atual = envPar();
-  if (atual && atual.topico !== p.topico && !confirm('Este aparelho já envia ao Comitê por outro canal. Trocar?')) return false;
-  gravarLS(PAR_KEY, p); if (!atual || atual.topico !== p.topico) S.envio = null; save();
-  toast('Envio automático ao Comitê ativado'); return true;
+  envEnviar.suspenso = true; // nada sai enquanto o dono não decide
+  const el = sheet(atual ? 'Trocar o canal de envio?' : 'Ativar envio automático?',
+    '<p>Seus lançamentos e o saldo de caixa passarão a ser enviados ao Comitê por este aparelho' + (atual ? ', por um canal novo no lugar do atual' : '') + '.</p><p><b>Confirme só se foi você que pediu este link ao Comitê.</b></p>',
+    () => { envAtivar(p); });
+  $('[data-save]', el).textContent = 'Ativar envio';
+  $$('[data-x]', el).forEach(x => x.addEventListener('click', () => { envEnviar.suspenso = false; }));
+}
+async function envAtivar(p) {
+  try {
+    const k = await LancCanal.chaveLocal(p.chave);
+    await cofre('readwrite', st => st.put(k, 'lanc'));
+    if (!await cofre('readonly', st => st.get('lanc'))) throw new Error('chave não gravada');
+    gravarLS(PAR_KEY, { topico: p.topico, confirmado: new Date().toISOString() });
+    if (!envPar()) throw new Error('canal não gravado');
+  } catch (e) { envEnviar.suspenso = false; return toast('Não consegui ativar neste navegador. Use o botão Copiar.'); }
+  envEnviar.suspenso = false; S.envio = null; save(); renderTab(tab); toast('Envio automático ao Comitê ativado'); envEnviar();
+}
+async function envDesconectar() {
+  if (!confirm('Desligar o envio automático neste aparelho?')) return;
+  try { localStorage.removeItem(PAR_KEY); await cofre('readwrite', st => st.delete('lanc')); } catch (e) {}
+  S.envio = null; save(); renderTab(tab); toast('Envio automático desligado');
 }
 function envDoEndereco() {
   if (!/^#par=/.test(location.hash)) return;
   const h = location.hash; history.replaceState(null, '', location.pathname + location.search); // apaga o segredo da barra
-  if (!envParear(h)) toast('Link de pareamento inválido');
+  envParear(h);
 }
 function envColarLink() {
-  sheet('Ativar envio automático', '<label>Cole aqui o link de pareamento<input id="lParTxt" autocomplete="off"></label>', el => {
-    if (!envParear($('#lParTxt', el).value)) { toast('Link de pareamento inválido'); return false; }
-    renderTab(tab); envEnviar();
+  sheet('Ativar envio automático', '<label>Cole aqui o link de pareamento<input id="lParTxt" type="password" autocomplete="off"></label>', el => {
+    const v = $('#lParTxt', el).value; setTimeout(() => envParear(v), 250); // abre a confirmação depois que esta folha fechar
   });
 }
-// caixa informado que o Comitê ainda não refletiu (ou mudança ainda não enviada)
-function envCaixaPend() {
-  const c = caixaInformado(); if (!c) return null;
-  const ts = c.ts || c.em + 'T00:00:00.000Z';
-  const difere = Math.abs(c.valor - caixaServidor()) > 0.005, naoEnviado = !(S.envio && S.envio.caixaTs >= ts);
-  return difere || naoEnviado ? { valor: c.valor, em: c.em, ts, difere, naoEnviado } : null;
-}
-function envCancelados() {
-  const lim = Date.now() - 48 * 3600e3;
-  S.lancCancel = (S.lancCancel || []).filter(c => Date.parse(c.em) > lim);
-  return S.lancCancel.map(c => c.id);
-}
+// caixa informado que a base oficial ainda não decidiu
+function envCaixaPend() { const c = S.settings.caixaReal; return c && c.cid && !caixaDecisao(c) ? c : null; }
+const envCaixaDados = c => ({ valor: c.valor, em: c.em, ts: c.ts, base: c.base, rev: c.rev, ap: c.ap, cid: c.cid });
+// cancelamentos ainda não confirmados pela base oficial (sem prazo para expirar)
+function envCancelados() { return (S.lancCancel || []).map(c => c.id); }
 async function envEnviar() {
-  const par = envPar(); if (!par) return;
+  const par = envPar(); if (!par || envEnviar.suspenso) return;
   if (envEnviar.run) { envEnviar.denovo = true; return; }
   const P = lancPend().filter(o => !o.erro), cx = envCaixaPend(), canc = envCancelados();
-  const cancNovo = canc.some(id => !(S.envio && (S.envio.canc || []).includes(id)));
-  if (!P.length && !cx && !cancNovo) { envPintar(); return; }
+  if (!P.length && !cx && !canc.length) { envPintar(); return; }
   envEnviar.run = true;
   const agora = new Date().toISOString();
   try {
+    const chave = await cofre('readonly', st => st.get('lanc'));
+    if (!chave) throw new Error('sem chave');
     await LancCanal.enviar({
-      enviadoEm: agora, cancelados: canc, ...(cx ? { caixa: { valor: cx.valor, em: cx.em, ts: cx.ts } } : {}),
+      enviadoEm: agora, cancelados: canc, ...(cx ? { caixa: envCaixaDados(cx) } : {}),
       ops: P.map(o => ({ id: o.id, ticker: o.ticker, tipo: o.tipo, data: o.data, qtd: o.qtd, preco: o.preco, taxas: o.taxas || 0, criadoEm: o.criadoEm, ...(o.classe ? { classe: o.classe } : {}) }))
-    }, par);
+    }, { topico: par.topico, chave });
     const antes = (S.envio && S.envio.ids) || {}, ids = {};
     for (const o of P) ids[o.id] = antes[o.id] || agora;
-    S.envio = { em: agora, ids, canc, caixaTs: cx ? cx.ts : S.envio && S.envio.caixaTs, erro: false };
+    S.envio = { em: agora, ids, cid: cx ? cx.cid : null, desde: (S.envio && S.envio.desde) || agora, erro: false };
   } catch (e) { S.envio = { ...(S.envio || {}), erro: true }; } // sem alarde: tenta de novo ao abrir ou quando a conexão voltar
   envEnviar.run = false; save(); envPintar();
   if (envEnviar.denovo) { envEnviar.denovo = false; return envEnviar(); }
@@ -1472,20 +1518,23 @@ function envMarca(id) {
   return '<span style="color:var(--warn)">● ' + t + '</span>';
 }
 function envStatus() {
-  const P = lancPend().filter(o => !o.erro), cx = envCaixaPend(), e = S.envio;
-  if (P.length || (cx && (cx.difere || cx.naoEnviado))) {
+  const P = lancPend().filter(o => !o.erro), cx = envCaixaPend(), canc = envCancelados(), e = S.envio;
+  if (P.length || cx || canc.length) {
     if (e && e.erro) return 'Sem conexão — envio quando abrir de novo';
-    if (!e || !e.em || !P.every(o => envFoi(o.id)) || (cx && cx.naoEnviado)) return 'Enviando ao Comitê…';
-    const desde = Math.min(...P.map(o => Date.parse(e.ids[o.id])), cx ? Date.parse(cx.ts) : Infinity);
-    return `Enviado ao Comitê às ${envHora(e.em)} — aguardando aplicação` + (Date.now() - desde > 3 * 3600e3 ? ' (passou do prazo normal: avise o Comitê)' : '');
+    if (!e || !e.em || !P.every(o => envFoi(o.id)) || (cx && e.cid !== cx.cid)) return 'Enviando ao Comitê…';
+    return `Enviado ao Comitê às ${envHora(e.em)} — aguardando ` + (canc.length ? 'confirmação' : 'aplicação') + (Date.now() - Date.parse(e.desde) > 3 * 3600e3 ? ' (passou do prazo normal: avise o Comitê)' : '');
   }
-  const aplicou = e && (e.caixaTs || Object.keys(e.ids || {}).some(id => S.lancApl.includes(id)));
-  return aplicou ? 'Aplicado na base oficial' : 'Envio automático ao Comitê ativado';
+  if (e) delete e.desde;
+  return e && e.em ? 'Confirmado pela base oficial' : 'Envio automático ao Comitê ativado';
+}
+function envAvisoCaixa() {
+  const c = S.settings.caixaReal;
+  return caixaDecisao(c) === 'conflito' ? `<p class="sm" style="margin:8px 0 0;color:var(--bad)"><b>Caixa de ${brl(c.valor)} NÃO aplicado:</b> a base oficial mudou depois que você digitou (hoje: ${brl(caixaServidor())}). Confira o saldo e informe de novo.</p>` : '';
 }
 function envRodape() {
-  const temPend = lancPend().length || envCaixaPend();
-  if (envPar()) return `<p class="sm" style="margin:8px 0 0"><b>${envStatus()}</b>${temPend ? ' <a href="#" id="lCopy" class="mut" style="font-size:12px">copiar (reserva)</a>' : ''}</p>`;
-  return (temPend ? `<button class="btn ghost block" id="lCopy" style="margin-top:8px">${svgI('copy')} Copiar lançamentos para o Comitê</button>` : '') +
+  const temPend = lancPend().length || envCaixaPend() || envCancelados().length;
+  if (envPar()) return envAvisoCaixa() + `<p class="sm" style="margin:8px 0 0"><b>${envStatus()}</b>${temPend ? ' <a href="#" id="lCopy" class="mut" style="font-size:12px">copiar (reserva)</a>' : ''} <a href="#" id="lOff" class="mut" style="font-size:12px">desconectar</a></p>`;
+  return envAvisoCaixa() + (temPend ? `<button class="btn ghost block" id="lCopy" style="margin-top:8px">${svgI('copy')} Copiar lançamentos para o Comitê</button>` : '') +
     '<p class="sm" style="margin:8px 0 0"><a href="#" id="lPar" class="mut">Tenho o link de pareamento (envio automático)</a></p>';
 }
 function envPintar() {

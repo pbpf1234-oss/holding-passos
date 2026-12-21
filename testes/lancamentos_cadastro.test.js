@@ -40,9 +40,9 @@ test('[CAD-04] ticker fora da politica continua recusado; FII radar (qtd 0) apli
   assert.equal(P(AL.aplicarNoTexto(base(), [op('XPML11')])).fiis[0].qtd, 2);
 });
 test('[CAD-05] receptor: venda de ETF sem posicao falha sem cadastrar; reaplicar nao duplica', () => {
-  const j = o => ({ ops: o, cancelados: new Set(), caixa: null });
+  const j = o => ({ ops: o, cancelados: new Set(), caixas: [] });
   const v = R.aplicar(base(), j([op('XLP', { tipo: 'venda' }), op('IAU')]), TES);
-  assert.deepEqual(v.falhas, ['XLP']); assert.deepEqual(v.cadastrados, ['IAU']);
+  assert.equal(v.falhas, 1); assert.equal(v.cadastrados, 1);
   assert.deepEqual(P(v).radarEtfs.map(x => x.ticker), ['VEA', 'XLP']);
   assert.equal(R.aplicar(v.texto, j([op('IAU')]), TES).texto, v.texto);
 });

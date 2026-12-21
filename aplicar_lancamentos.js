@@ -21,12 +21,89 @@ function aplica(base, op) {
 }
 
 // Saldo livre na corretora informado no app (opcional). Grava em CAIXA (investido = saldo = valor).
+// cid = id da informacao, ap = aparelho, base/rev = saldo e revisao oficiais que o dono via quando digitou.
 function lerCaixa(texto) {
   const i = texto.search(/[{[]/); if (i < 0) return null;
   let j; try { j = JSON.parse(texto.slice(i).trim()); } catch (e) { return null; }
   const c = j && !Array.isArray(j) ? j.caixa : null; if (!c) return null;
   if (!(Number(c.valor) >= 0) || !/^\d{4}-\d{2}-\d{2}$/.test(String(c.em))) throw new Error('caixa invalido: ' + JSON.stringify(c));
-  return { valor: rnd(Number(c.valor), 2), em: c.em };
+  const cx = { valor: rnd(Number(c.valor), 2), em: c.em };
+  for (const k of ['cid', 'ap', 'ts', 'base', 'rev']) if (c[k] !== undefined) cx[k] = c[k];
+  return cx;
+}
+const caixaComOrigem = c => !!c && typeof c.cid === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(c.cid) && typeof c.ap === 'string' && typeof c.ts === 'string' && Number.isFinite(c.base) && Number.isInteger(c.rev);
+
+// Grava um campo da raiz do premissas (substitui o valor inteiro ou insere como primeiro campo), sem reformatar o resto.
+function gravarRaiz(texto, nome, valor) {
+  const json = JSON.stringify(valor), m = new RegExp('"' + nome + '"\\s*:\\s*').exec(texto);
+  if (!m) {
+    const a = texto.match(/^(\s*\{)(\r?\n)([ \t]*)/); if (!a) throw new Error('formato inesperado de premissas.json');
+    return a[1] + a[2] + a[3] + '"' + nome + '":  ' + json + ',' + a[2] + a[3] + texto.slice(a[0].length);
+  }
+  const ini = m.index + m[0].length; let n = 0, str = false, i = ini;
+  for (; i < texto.length; i++) {
+    const c = texto[i];
+    if (str) { if (c === '\\') i++; else if (c === '"') { str = false; if (!n) { i++; break; } } continue; }
+    if (c === '"') str = true;
+    else if (c === '[' || c === '{') n++;
+    else if (c === ']' || c === '}') { if (n === 0) break; if (--n === 0) { i++; break; } }
+    else if (!n && (c === ',' || c === '\n' || c === '\r')) break;
+  }
+  return texto.slice(0, ini) + json + texto.slice(i);
+}
+
+// Desfazer duravel: id ainda nao aplicado entra em lancamentosCancelados (nunca mais aplica);
+// id ja aplicado entra em lancamentosConciliar (o Comite precisa conferir; nada e revertido sozinho).
+function registrarCancelados(texto, ids) {
+  const P = JSON.parse(texto), ap = new Set((P.lancamentosAplicados || []).map(String));
+  const canc = new Set((P.lancamentosCancelados || []).map(String)), conc = new Set((P.lancamentosConciliar || []).map(String));
+  let novos = 0, conciliar = 0;
+  for (const id of ids) {
+    if (ap.has(id)) { if (!conc.has(id)) { conc.add(id); conciliar++; } }
+    else if (!canc.has(id)) { canc.add(id); novos++; }
+  }
+  if (novos) texto = gravarRaiz(texto, 'lancamentosCancelados', [...canc]);
+  if (conciliar) texto = gravarRaiz(texto, 'lancamentosConciliar', [...conc]);
+  return { texto, novos, conciliar };
+}
+
+// Caixa: so grava se a base oficial ainda e a que o dono via (saldo + revisao), ou se ele corrigiu, partindo da mesma
+// origem, o valor que o proprio aparelho acabou de gravar (ainda sem ver a resposta) e ninguem mexeu depois. Divergencia vira 'conflito' definitivo. Ordem entre aparelhos NUNCA pelo relogio.
+// revAtual = caixaRev do carteira_dados.json (o valuation.ps1 incrementa a cada mudanca, seja quem for o escritor).
+function decidirCaixas(texto, caixas, revAtual) {
+  const P = JSON.parse(texto), dec = { ...(P.caixaDecididos || {}) };
+  const unicos = new Map(); for (const c of caixas) if (caixaComOrigem(c) && !dec[c.cid]) unicos.set(c.cid, c);
+  const res = { texto, aplicado: false, conflitos: 0 };
+  if (!unicos.size) return res;
+  const porAp = new Map(); // do mesmo aparelho so a informacao mais nova vale (o relogio e o dele mesmo)
+  for (const c of unicos.values()) {
+    const a = porAp.get(c.ap);
+    if (!a) porAp.set(c.ap, c);
+    else { const [velho, novo] = a.ts < c.ts ? [a, c] : [c, a]; dec[velho.cid] = 'substituido'; porAp.set(c.ap, novo); }
+  }
+  const f = faixaAtivo(texto, 'Caixa BTG'); if (!f) throw new Error('ativo "Caixa BTG" nao encontrado em premissas.json');
+  const atual = lerCampo(texto.slice(f[0], f[1]), 'saldo'), ult = P.caixaApp, igual = (x, y) => Math.abs(x - y) < 0.005;
+  let ok = [];
+  for (const c of porAp.values()) {
+    if (ult && ult.ap === c.ap && c.ts <= ult.ts) { dec[c.cid] = 'substituido'; continue; }
+    if ((c.rev === revAtual && igual(c.base, atual)) || (ult && ult.ap === c.ap && c.rev === ult.revBase && igual(c.base, ult.base) && revAtual === ult.rev && igual(ult.valor, atual))) ok.push(c);
+    else { dec[c.cid] = 'conflito'; res.conflitos++; }
+  }
+  if (ok.some(c => !igual(c.valor, ok[0].valor))) { for (const c of ok) { dec[c.cid] = 'conflito'; res.conflitos++; } ok = []; }
+  if (ok.length) {
+    const c = ok[0], valor = rnd(c.valor, 2);
+    texto = aplicarCaixa(texto, { valor, em: c.em }).texto;
+    texto = gravarRaiz(texto, 'caixaApp', { ap: c.ap, ts: c.ts, valor, rev: revAtual + (igual(valor, atual) ? 0 : 1), base: c.base, revBase: c.rev });
+    for (const x of ok) dec[x.cid] = 'aplicado';
+    res.aplicado = true;
+  }
+  texto = gravarRaiz(texto, 'caixaDecididos', Object.fromEntries(Object.entries(dec).slice(-100)));
+  JSON.parse(texto); res.texto = texto;
+  return res;
+}
+function lerRevCaixa(arqPremissas) {
+  try { return JSON.parse(fs.readFileSync(path.join(path.dirname(arqPremissas), 'carteira_dados.json'), 'utf8').replace(/^\uFEFF/, '')).caixaRev || 0; }
+  catch (e) { return 0; }
 }
 function aplicarCaixa(texto, cx) {
   const f = faixaAtivo(texto, 'Caixa BTG'); if (!f) throw new Error('ativo "Caixa BTG" nao encontrado em premissas.json');
@@ -121,7 +198,8 @@ function lerTesouro(arqPremissas) {
 function aplicarNoTexto(texto, ops, { tesouro } = {}) {
   const P = JSON.parse(texto);
   const ja = new Set((P.lancamentosAplicados || []).map(String));
-  const novos = ops.filter(o => !ja.has(String(o.id)));
+  const canc = new Set((P.lancamentosCancelados || []).map(String));      // desfeito nunca mais e aplicado
+  const novos = ops.filter(o => !ja.has(String(o.id)) && !canc.has(String(o.id)));
   const resumo = [], ids = [], cadastrados = [];
   const porTicker = {};
   for (const o of novos) {
@@ -171,10 +249,17 @@ function main(argv) {
     const bloco = fs.readFileSync(arq, 'utf8').replace(/^﻿/, '');
     ops = lerOps(bloco); const cx = lerCaixa(bloco);
     orig = fs.readFileSync(alvo, 'utf8').replace(/^﻿/, '');
-    const r = aplicarNoTexto(orig, ops, { tesouro: lerTesouro(alvo) });
+    const j = JSON.parse(bloco.slice(bloco.search(/[{[]/)).trim());
+    const can = registrarCancelados(orig, Array.isArray(j.cancelados) ? j.cancelados.map(String) : []);
+    if (can.conciliar) console.log(`ATENCAO: ${can.conciliar} cancelamento(s) de lancamento ja aplicado: conciliar.`);
+    const r = aplicarNoTexto(can.texto, ops, { tesouro: lerTesouro(alvo) });
     for (const t of r.cadastrados) console.log('Cadastrado: ' + t);
-    if (cx) { const k = aplicarCaixa(r.texto, cx); r.texto = k.texto; console.log(`Caixa BTG: ${k.antes} -> ${cx.valor} (informado em ${cx.em})`); }
-    if (!r.aplicados && !cx) { console.log(`Nada a aplicar (${r.ignorados} lancamento(s) ja constavam em lancamentosAplicados).`); return 0; }
+    if (cx) {
+      if (!caixaComOrigem(cx)) throw new Error('caixa sem a revisao de origem: atualize o app e copie de novo');
+      const k = decidirCaixas(r.texto, [cx], lerRevCaixa(alvo)); r.texto = k.texto;
+      console.log(k.conflitos ? 'ATENCAO: caixa NAO aplicado (a base oficial mudou depois que o dono digitou).' : k.aplicado ? 'Caixa BTG atualizado.' : 'Caixa ja decidido antes.');
+    }
+    if (r.texto === orig) { console.log(`Nada a aplicar (${r.ignorados} lancamento(s) ja constavam em lancamentosAplicados).`); return 0; }
     const tmp = alvo + '.tmp'; fs.writeFileSync(tmp, r.texto, 'utf8'); fs.renameSync(tmp, alvo);   // utf8 sem BOM
     for (const x of r.resumo) console.log(`${x.ticker}: qtd ${x.qtdAntes} -> ${x.qtdDepois} | PM ${x.pmAntes ?? '-'} -> ${x.pmDepois ?? '-'} (${x.ops} lancamento(s))`);
     console.log(`Aplicados: ${r.aplicados} | ja constavam: ${r.ignorados}. Proximo passo: valuation.ps1, validar_dados.ps1, commit.`);
@@ -182,4 +267,4 @@ function main(argv) {
   } catch (e) { console.error('ERRO (nada foi gravado): ' + e.message); return 1; }
 }
 if (require.main === module) process.exit(main(process.argv));
-module.exports = { aplica, lerOps, lerCaixa, aplicarCaixa, aplicarNoTexto, cadastrar, lerTesouro, rnd };
+module.exports = { aplica, lerOps, lerCaixa, aplicarCaixa, aplicarNoTexto, cadastrar, lerTesouro, lerRevCaixa, registrarCancelados, decidirCaixas, gravarRaiz, caixaComOrigem, rnd };

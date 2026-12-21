@@ -246,12 +246,21 @@ $fiisSplit = [ordered]@{ tijoloPct = $(if ($vT + $vP -gt 0) { Rnd ($vT / ($vT + 
 $taxa = [double]$P.politicaRF.ipcaLongoAtual
 $regraRF = ($P.politicaRF.faixas | Where-Object { $taxa -ge $_.min } | Select-Object -First 1).acao
 
+# Revisao unica do caixa: sobe sempre que o saldo oficial muda, seja quem for que editou o premissas.
+$cxAtivo = @($P.outros | Where-Object { $_.ticker -eq 'Caixa BTG' })
+$cxVal = $(if ($cxAtivo.Count) { Rnd ([double]$cxAtivo[0].saldo) } else { 0.0 })
+$cxRev = 1
+if ($old -and $old.caixaRev) { $cxRev = [int]$old.caixaRev; if ([math]::Abs([double]$old.caixaValor - $cxVal) -gt 0.005) { $cxRev++ } }
+
 $dados = [ordered]@{
   versao = (Get-Date).ToString('yyyy-MM-ddTHH:mm:ss'); dataBase = $P.data; aviso = $P.aviso
   fx = $fx; fonteFx = $P.fonteFx; classes = $P.classes; settings = $P.settings
   politicaRF = [ordered]@{ ipcaLongoAtual = $taxa; regraAtual = $regraRF; fonteTaxa = $P.politicaRF.fonteTaxa }
   contas = $P.contas; aReceber = $P.aReceber
   lancamentosAplicados = @(if ($P.lancamentosAplicados) { $P.lancamentosAplicados | ForEach-Object { [string]$_ } })
+  lancamentosCancelados = @(if ($P.lancamentosCancelados) { $P.lancamentosCancelados | ForEach-Object { [string]$_ } })
+  lancamentosConciliar = @(if ($P.lancamentosConciliar) { $P.lancamentosConciliar | ForEach-Object { [string]$_ } })
+  caixaRev = $cxRev; caixaValor = $cxVal; caixaDecididos = $(if ($P.caixaDecididos) { $P.caixaDecididos } else { @{} })
   resumo = [ordered]@{ total = (Rnd $tot); totalUSD = $P.contas.offshore.totalUSD; classes = $cls; setores = $sets; fiis = $fiisSplit }
   ativos = $ativos
   alertas = @(if ($old -and $old.alertas) { $old.alertas | Where-Object { $_.titulo } })

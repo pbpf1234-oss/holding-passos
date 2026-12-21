@@ -1,6 +1,6 @@
 'use strict';
 // Roda na Action lancamentos.yml: le o topico secreto do ntfy, decifra, junta e aplica em premissas.json.
-// Repositorio PUBLICO = log publico: so imprimir ticker, quantidade e contagens. Nunca topico, chave, preco ou caixa.
+// Repositorio PUBLICO = log publico: so imprimir categorias e contagens. Nunca topico, chave, ticker ou valores.
 // Uso: LANC_TOPIC=... LANC_KEY=... node lancamentos_receber.js [premissas.json]
 const fs = require('node:fs');
 const path = require('node:path');
@@ -9,8 +9,8 @@ const AL = require('./aplicar_lancamentos.js');
 
 const reData = /^\d{4}-\d{2}-\d{2}$/;
 const reInstante = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
-const nomeSeguro = t => String(t).replace(/[^A-Za-z0-9+ .\-]/g, '').slice(0, 40);
-const opValida = o => !!o && typeof o.id === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(o.id) && typeof o.ticker === 'string' &&
+const reId = /^[A-Za-z0-9_-]{1,64}$/;
+const opValida = o => !!o && typeof o.id === 'string' && reId.test(o.id) && typeof o.ticker === 'string' && o.ticker.length <= 60 &&
   ['compra', 'venda'].includes(o.tipo) && reData.test(o.data) && Number.isFinite(o.qtd) && o.qtd > 0 && Number.isFinite(o.preco) && o.preco > 0;
 
 async function baixar(topico, fetchFn = fetch) {
@@ -24,48 +24,47 @@ async function baixar(topico, fetchFn = fetch) {
   return out;
 }
 
-// Uniao das mensagens: ops por id, cancelamentos somados, caixa = o informado por ultimo.
+// Uniao das mensagens: so lotes completos; ops por id, cancelamentos somados, todas as informacoes de caixa.
 async function juntar(mensagens, chave) {
-  const ops = new Map(), cancelados = new Set(); let caixa = null, ignoradas = 0;
+  const lotes = new Map(); let ignoradas = 0;
   for (const m of mensagens) {
     const j = await Canal.decifrar(m, chave);
-    if (!j) { ignoradas++; continue; }
-    for (const o of j.ops) if (opValida(o) && !ops.has(o.id)) ops.set(o.id, { ...o, taxas: Number(o.taxas) > 0 ? Number(o.taxas) : 0 });
-    for (const id of Array.isArray(j.cancelados) ? j.cancelados : []) cancelados.add(String(id));
-    const c = j.caixa;
-    if (c && Number.isFinite(c.valor) && c.valor >= 0 && reData.test(c.em) && reInstante.test(c.ts) && (!caixa || c.ts > caixa.ts)) caixa = c;
+    if (!j || typeof j.lote !== 'string' || !Number.isInteger(j.n) || !Number.isInteger(j.i) || j.i < 0 || j.i >= j.n) { ignoradas++; continue; }
+    (lotes.get(j.lote) || lotes.set(j.lote, new Map()).get(j.lote)).set(j.i, j);
+  }
+  const ops = new Map(), cancelados = new Set(), caixas = []; let incompletos = 0;
+  for (const partes of lotes.values()) {
+    if (partes.size !== [...partes.values()][0].n) { incompletos++; continue; }
+    for (const j of partes.values()) {
+      for (const o of j.ops) if (opValida(o) && !ops.has(o.id)) ops.set(o.id, { ...o, taxas: Number(o.taxas) > 0 ? Number(o.taxas) : 0 });
+      for (const id of Array.isArray(j.cancelados) ? j.cancelados : []) if (reId.test(id)) cancelados.add(id);
+      const x = j.caixa;
+      if (x && Number.isFinite(x.valor) && x.valor >= 0 && reData.test(x.em) && reInstante.test(x.ts) && AL.caixaComOrigem(x)) caixas.push(x);
+    }
   }
   const ordenadas = [...ops.values()].sort((a, b) => a.data.localeCompare(b.data) || String(a.criadoEm || '').localeCompare(String(b.criadoEm || '')));
-  return { ops: ordenadas.filter(o => !cancelados.has(o.id)), cancelados, caixa, ignoradas };
+  return { ops: ordenadas.filter(o => !cancelados.has(o.id)), cancelados, caixas, ignoradas, incompletos };
 }
 
-// Aplica no texto do premissas.json. Um ticker com problema nao trava os demais (fica pendente no app).
-function aplicar(texto, { ops, cancelados, caixa }, tesouro) {
+// Aplica no texto do premissas.json. Com QUALQUER falha, o workflow nao publica nada deste lote.
+function aplicar(texto, { ops, cancelados, caixas }, tesouro, revCaixa = 0) {
+  const can = AL.registrarCancelados(texto, [...cancelados]); texto = can.texto;
   const P = JSON.parse(texto);
-  const ja = new Set((P.lancamentosAplicados || []).map(String));
+  const ja = new Set([...(P.lancamentosAplicados || []), ...(P.lancamentosCancelados || [])].map(String));
   const porTicker = new Map();
   for (const o of ops) if (!ja.has(o.id)) (porTicker.get(o.ticker) || porTicker.set(o.ticker, []).get(o.ticker)).push(o);
-  const resumo = [], falhas = [], cadastrados = [];
-  for (const [t, grupo] of porTicker) {
+  let aplicados = 0, falhas = 0, cadastrados = 0;
+  for (const grupo of porTicker.values()) {
     try {
       const r = AL.aplicarNoTexto(texto, grupo, { tesouro });
-      texto = r.texto; cadastrados.push(...r.cadastrados.map(nomeSeguro));
-      const liq = AL.rnd(grupo.reduce((s, o) => s + (o.tipo === 'venda' ? -o.qtd : o.qtd), 0), 8);
-      resumo.push(`${nomeSeguro(t)} ${liq >= 0 ? '+' : ''}${liq}`);
-    } catch (e) { falhas.push(nomeSeguro(t)); }
+      texto = r.texto; cadastrados += r.cadastrados.length; aplicados += r.aplicados;
+    } catch (e) { falhas++; }
   }
-  // caixaAppEm impede que a mesma mensagem (12h no cache) sobrescreva um caixa gravado depois pelo Comite
-  if (caixa && !(P.caixaAppEm && caixa.ts <= P.caixaAppEm)) {
-    texto = AL.aplicarCaixa(texto, { valor: AL.rnd(caixa.valor, 2), em: caixa.em }).texto;
-    if (/"caixaAppEm"\s*:/.test(texto)) texto = texto.replace(/("caixaAppEm"\s*:\s*)"[^"]*"/, (_, p) => p + JSON.stringify(caixa.ts));
-    else texto = texto.replace(/^(\s*\{)(\r?\n)([ \t]*)/, (_, a, nl, ind) => a + nl + ind + '"caixaAppEm":  ' + JSON.stringify(caixa.ts) + ',' + nl + ind);
-    JSON.parse(texto);
-    resumo.push('caixa');
-  }
-  const desfeitosTarde = [...cancelados].filter(id => ja.has(id)).length;
-  return { texto, resumo, falhas, cadastrados, desfeitosTarde };
+  const k = AL.decidirCaixas(texto, caixas, revCaixa); texto = k.texto;
+  return { texto, aplicados, falhas, cadastrados, cancelados: can.novos, conciliar: can.conciliar, caixa: k.aplicado, conflitos: k.conflitos };
 }
 
+// Log e mensagem de commit sao publicos: so categorias e contagens.
 async function main() {
   const { LANC_TOPIC: topico, LANC_KEY: chave } = process.env;
   if (!topico || !chave) { console.error('LANC_TOPIC/LANC_KEY ausentes nos secrets.'); return 1; }
@@ -73,17 +72,19 @@ async function main() {
   let msgs;
   try { msgs = await baixar(topico); } catch (e) { console.error('Nao foi possivel ler o canal (rede ou ntfy).'); return 1; }
   const j = await juntar(msgs, chave);
-  const orig = fs.readFileSync(alvo, 'utf8').replace(/^﻿/, '');
-  const r = aplicar(orig, j, AL.lerTesouro(alvo));
-  if (r.cadastrados.length) console.log('Cadastrado(s) automaticamente: ' + r.cadastrados.join(', '));
-  console.log(`Mensagens: ${msgs.length} | ignoradas (invalidas): ${j.ignoradas} | lancamentos recebidos: ${j.ops.length}`);
-  if (r.desfeitosTarde) console.log(`::warning::${r.desfeitosTarde} lancamento(s) desfeito(s) no app depois de ja aplicado(s): conferir.`);
-  if (r.falhas.length) console.log(`::warning::Nao aplicado (ativo nao cadastrado ou venda maior que a posicao): ${r.falhas.join(', ')}`);
-  const mudou = r.texto !== orig;
+  const orig = fs.readFileSync(alvo, 'utf8').replace(/^\uFEFF/, '');
+  const r = aplicar(orig, j, AL.lerTesouro(alvo), AL.lerRevCaixa(alvo));
+  console.log(`Mensagens: ${msgs.length} | invalidas: ${j.ignoradas} | lotes incompletos: ${j.incompletos}`);
+  if (r.conciliar) console.log(`::warning::Cancelamento de lancamento ja aplicado (conciliar): ${r.conciliar}`);
+  if (r.conflitos) console.log(`::warning::Caixa com divergencia, nao aplicado: ${r.conflitos}`);
+  if (r.falhas) console.log(`::warning::Falha em ${r.falhas} ativo(s) (nao cadastrado ou venda maior que a posicao). Nada sera publicado.`);
+  const resumo = [['lancamento(s)', r.aplicados], ['ativo(s) novo(s)', r.cadastrados], ['cancelamento(s)', r.cancelados], ['conciliacao(oes)', r.conciliar], ['caixa', r.caixa ? 1 : 0], ['divergencia(s) de caixa', r.conflitos]]
+    .filter(([, n]) => n).map(([c, n]) => n + ' ' + c).join(', ');
+  const mudou = !r.falhas && r.texto !== orig;
   if (mudou) { fs.writeFileSync(alvo + '.tmp', r.texto, 'utf8'); fs.renameSync(alvo + '.tmp', alvo); }
-  console.log(mudou ? 'Aplicando: ' + r.resumo.join(', ') : 'Nada novo.');
-  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `mudou=${mudou ? 1 : 0}\nfalhas=${r.falhas.length}\n`);
-  if (process.env.LANC_MSG && mudou) fs.writeFileSync(process.env.LANC_MSG, 'Lancamentos do app: ' + r.resumo.join(', ') + '\n', 'utf8');
+  console.log(mudou ? 'Aplicando: ' + (resumo || 'registro') : 'Nada a publicar.');
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `mudou=${mudou ? 1 : 0}\nfalhas=${r.falhas}\n`);
+  if (process.env.LANC_MSG && mudou) fs.writeFileSync(process.env.LANC_MSG, 'Lancamentos do app: ' + (resumo || 'registro') + '\n', 'utf8');
   return 0;
 }
 if (require.main === module) main().then(c => { process.exitCode = c; }, () => { console.error('Falha inesperada ao processar lancamentos.'); process.exitCode = 1; });

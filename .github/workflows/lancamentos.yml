@@ -37,36 +37,43 @@ jobs:
           LANC_MSG: ${{ runner.temp }}\lanc_msg.txt
         run: |
           [Threading.Thread]::CurrentThread.CurrentCulture = [Globalization.CultureInfo]'pt-BR'
-          git config user.name "lancamentos-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          $falhas = 0
+          # o log deste repositorio e publico: so categorias e contagens
+          function Falhar($msg) { Write-Host "::error::$msg"; exit 1 }
+          function Conferir($msg) { if ($LASTEXITCODE -ne 0) { Falhar $msg } }
+          $topico = $env:LANC_TOPIC; $chave = $env:LANC_KEY
+          Remove-Item Env:LANC_TOPIC, Env:LANC_KEY -ErrorAction SilentlyContinue
+          git config user.name "lancamentos-bot"; Conferir 'git config falhou'
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; Conferir 'git config falhou'
           $ok = $false
           foreach ($tentativa in 1..3) {
             # sempre parte da versao mais nova e reaplica (idempotente): nao ha conflito de merge para resolver
-            git fetch origin main
+            git fetch -q origin main
             if ($LASTEXITCODE -ne 0) { Start-Sleep 10; continue }
-            git reset --hard origin/main | Out-Null
+            git reset -q --hard origin/main; Conferir 'git reset falhou'
             $saida = Join-Path $env:RUNNER_TEMP 'lanc_out.txt'
             Set-Content $saida ''
             $ghOut = $env:GITHUB_OUTPUT
-            $env:GITHUB_OUTPUT = $saida
+            $env:GITHUB_OUTPUT = $saida; $env:LANC_TOPIC = $topico; $env:LANC_KEY = $chave   # segredos so para o receptor
             node lancamentos_receber.js
             $rc = $LASTEXITCODE
+            Remove-Item Env:LANC_TOPIC, Env:LANC_KEY
             $env:GITHUB_OUTPUT = $ghOut
-            if ($rc -ne 0) { exit 1 }
+            if ($rc -ne 0) { Falhar 'receptor falhou' }
             $res = Get-Content $saida -Raw
-            if ($res -match 'falhas=(\d+)') { $falhas = [int]$Matches[1] }
+            if ($res -notmatch 'falhas=0\b') { Falhar 'lote com falha: nada foi publicado' }
             if ($res -notmatch 'mudou=1') { $ok = $true; break }
-            & .\valuation.ps1 | Out-Null
-            $val = & .\validar_dados.ps1
-            if ($LASTEXITCODE -ne 0) { Write-Host "::error::Validador reprovou ($(@($val)[-1])). Nada foi publicado."; exit 1 }
-            git add premissas.json carteira_dados.json
-            git commit -F $env:LANC_MSG
-            if ($LASTEXITCODE -ne 0) { Write-Host '::error::commit falhou'; exit 1 }
-            git push origin HEAD:main
+            try { & .\valuation.ps1 | Out-Null } catch { Falhar 'valuation.ps1 falhou: nada foi publicado' }
+            try { $val = @(& .\validar_dados.ps1) } catch { Falhar 'validador quebrou: nada foi publicado' }
+            if ($LASTEXITCODE -ne 0 -or -not ($val -ccontains 'RESULTADO: ZERO DIVERGENCIAS')) {
+              Falhar "validador reprovou ($(@($val | Where-Object { $_ -match '^  - ' }).Count) divergencia(s)): nada foi publicado"
+            }
+            git add premissas.json carteira_dados.json; Conferir 'git add falhou'
+            $prontos = @(git diff --cached --name-only); Conferir 'git diff falhou'
+            if ($prontos -notcontains 'premissas.json' -or @($prontos | Where-Object { $_ -notin 'premissas.json', 'carteira_dados.json' }).Count) { Falhar 'arquivos preparados inesperados' }
+            git commit -q -F $env:LANC_MSG; Conferir 'git commit falhou'
+            git push -q origin HEAD:main
             if ($LASTEXITCODE -eq 0) { $ok = $true; break }
             Start-Sleep 10
           }
-          if (-not $ok) { Write-Host '::error::push falhou 3 vezes'; exit 1 }
-          if ($falhas -gt 0) { Write-Host "::error::$falhas ativo(s) nao aplicado(s); ver aviso acima. O app continua mostrando como pendente."; exit 1 }
+          if (-not $ok) { Falhar 'push falhou 3 vezes' }
           exit 0
