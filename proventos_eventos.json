@@ -1,49 +1,48 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-21T22:36:19.236Z",
+ "geradoEm": "2026-12-21T23:30:20.570Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
  },
  "saude": {
   "status": "parcial",
-  "rotulo": "Parcialmente atualizado",
-  "ultimaExecucao": "2026-12-21T22:36:19.236Z",
+  "rotulo": "Fonte indisponivel: b3",
+  "ultimaExecucao": "2026-12-21T23:30:20.570Z",
   "ultimaExecucaoOk": "2026-12-21T21:35:43.603Z",
-  "proximaExecucaoPrevista": "2026-12-21T23:00:00.000Z",
+  "proximaExecucaoPrevista": "2026-12-22T00:00:00.000Z",
   "ativosMonitorados": 25,
   "fontes": {
    "b3": {
     "ok": false,
-    "chamadas": 27,
-    "erros": 3,
+    "chamadas": 31,
+    "erros": 31,
     "ultimaConsultaOk": "2026-12-21T22:39:39.746Z",
-    "ultimoErro": "tempo esgotado (2026-12-21T22:38:05.259Z)",
-    "msTotal": 110126
+    "ultimoErro": "tempo esgotado (2026-12-21T23:44:13.123Z)",
+    "msTotal": 740020
    },
    "cvm_rad": {
-    "ok": true,
-    "chamadas": 14,
+    "ok": null,
+    "chamadas": 0,
     "erros": 0,
     "ultimaConsultaOk": "2026-12-21T22:38:24.875Z",
-    "ultimoErro": null,
-    "msTotal": 3317
+    "ultimoErro": null
    },
    "fundosnet": {
     "ok": false,
     "chamadas": 10,
     "erros": 3,
-    "ultimaConsultaOk": "2026-12-21T22:39:18.363Z",
-    "ultimoErro": "tempo esgotado (2026-12-21T22:39:39.327Z)",
-    "msTotal": 65092
+    "ultimaConsultaOk": "2026-12-21T23:43:12.772Z",
+    "ultimoErro": "tempo esgotado (2026-12-21T23:43:53.122Z)",
+    "msTotal": 64713
    },
    "yahoo": {
     "ok": true,
-    "chamadas": 1,
+    "chamadas": 18,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-21T22:38:05.431Z",
+    "ultimaConsultaOk": "2026-12-21T23:44:13.195Z",
     "ultimoErro": null,
-    "msTotal": 172
+    "msTotal": 1452
    }
   },
   "dias": {
@@ -90,23 +89,23 @@
    "2026-12-21": {
     "novos": 0,
     "atrasados": 0,
-    "semDataOficial": 0,
+    "semDataOficial": 1,
     "atualizacoes": 0,
-    "historicos": 0,
+    "historicos": 1,
     "avisosEnviados": 0,
     "falhas": 0,
-    "execucoes": 12
+    "execucoes": 13
    }
   },
   "hoje": {
    "novos": 0,
    "atrasados": 0,
-   "semDataOficial": 0,
+   "semDataOficial": 1,
    "atualizacoes": 0,
-   "historicos": 0,
+   "historicos": 1,
    "avisosEnviados": 0,
    "falhas": 0,
-   "execucoes": 12
+   "execucoes": 13
   },
   "ontem": {
    "novos": 0,
@@ -122,12 +121,62 @@
   "avisosIncertos": 0,
   "falhas": [
    "KLBN4: This operation was aborted",
-   "Fundos.NET KNRI11: This operation was aborted",
+   "CMIG4: This operation was aborted",
+   "BBAS3: This operation was aborted",
+   "WEGE3: This operation was aborted",
+   "ITSA4: This operation was aborted",
+   "ABEV3: This operation was aborted",
+   "BBDC3: This operation was aborted",
+   "VALE3: This operation was aborted",
+   "EGIE3: This operation was aborted",
+   "FLRY3: This operation was aborted",
+   "PSSA3: This operation was aborted",
+   "PETR4: This operation was aborted",
+   "BBSE3: This operation was aborted",
+   "SAPR4: This operation was aborted",
+   "ALUP4: This operation was aborted",
+   "B3 fundos RBVA11: This operation was aborted",
+   "B3 fundos KNRI11: This operation was aborted",
+   "B3 fundos HGLG11: This operation was aborted",
+   "B3 fundos JSRE11: This operation was aborted",
+   "Fundos.NET HGRE11: This operation was aborted",
+   "HGRE11: This operation was aborted",
+   "B3 fundos BTLG11: This operation was aborted",
+   "B3 fundos PMLL11: This operation was aborted",
    "Fundos.NET HSLG11: This operation was aborted",
-   "Fundos.NET ALZR11: This operation was aborted"
+   "HSLG11: This operation was aborted",
+   "B3 fundos HGBS11: This operation was aborted",
+   "Fundos.NET ALZR11: This operation was aborted",
+   "ALZR11: This operation was aborted"
   ]
  },
  "eventos": [
+  {
+   "ticker": "WEGE3",
+   "classeAtivo": "acoes",
+   "tipoFonte": "PROVENTO",
+   "valor": 0.087576,
+   "valorBase": "bruto",
+   "dataEx": "2026-12-21",
+   "pagamento": {
+    "tipo": "indefinido"
+   },
+   "situacao": "substituido",
+   "idFonte": "yh:WEGE3|2026-12-21",
+   "reserva": true,
+   "fonte": "Yahoo Finance (reserva: fonte oficial indisponivel; valor pode somar parcelas e tipos)",
+   "tipo": "OUTRO",
+   "chave": "id:yh:WEGE3|2026-12-21|1",
+   "detectadoEm": "2026-12-21T23:30:20.570Z",
+   "atualizadoEm": "2026-12-21T23:30:20.570Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "substituidoPor": "id:BRWEGEACNOR0|JRS CAP PROPRIO|2026-12-15|2026-12-18|1",
+   "classe": "sem_data_oficial",
+   "jaAvisadoPor": "fonte oficial",
+   "revisao": "id:yh:WEGE3|2026-12-21|1#r1"
+  },
   {
    "ticker": "ABEV3",
    "classeAtivo": "acoes",
@@ -203,6 +252,30 @@
    "avisos": [],
    "classe": "historico",
    "revisao": "id:yh:PSSA3|2026-12-17|1#r1"
+  },
+  {
+   "ticker": "ALZR11",
+   "classeAtivo": "fiis",
+   "tipoFonte": "RENDIMENTO",
+   "valor": 0.085,
+   "valorBase": "bruto",
+   "dataEx": "2026-12-17",
+   "pagamento": {
+    "tipo": "indefinido"
+   },
+   "situacao": "aprovado",
+   "idFonte": "yh:ALZR11|2026-12-17",
+   "reserva": true,
+   "fonte": "Yahoo Finance (reserva: fonte oficial indisponivel; valor pode somar parcelas e tipos)",
+   "tipo": "RENDIMENTO",
+   "chave": "id:yh:ALZR11|2026-12-17|1",
+   "detectadoEm": "2026-12-21T23:30:20.570Z",
+   "atualizadoEm": "2026-12-21T23:30:20.570Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "classe": "historico",
+   "revisao": "id:yh:ALZR11|2026-12-17|1#r1"
   },
   {
    "ticker": "ALZR11",
@@ -692,7 +765,7 @@
     "versao": 1,
     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1397433&cvm=true"
    },
-   "fonte": "B3",
+   "fonte": "Fundos.NET (B3)",
    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1397433&cvm=true",
    "tipo": "RENDIMENTO",
    "dataEx": "2026-12-01",
@@ -1379,7 +1452,7 @@
     "versao": 1,
     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1365640&cvm=true"
    },
-   "fonte": "B3",
+   "fonte": "Fundos.NET (B3)",
    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1365640&cvm=true",
    "tipo": "RENDIMENTO",
    "dataEx": "2026-11-03",
@@ -1840,7 +1913,7 @@
     "versao": 1,
     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1335908&cvm=true"
    },
-   "fonte": "B3",
+   "fonte": "Fundos.NET (B3)",
    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1335908&cvm=true",
    "tipo": "RENDIMENTO",
    "dataEx": "2026-10-01",
@@ -2574,7 +2647,7 @@
     "versao": 1,
     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1305698&cvm=true"
    },
-   "fonte": "B3",
+   "fonte": "Fundos.NET (B3)",
    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1305698&cvm=true",
    "tipo": "RENDIMENTO",
    "dataEx": "2026-09-01",
