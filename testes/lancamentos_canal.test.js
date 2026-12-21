@@ -152,3 +152,68 @@ test('[LIN-1b] app: ativar passa pela identidade e pela confirmacao, sem mostrar
   assert.ok(f.indexOf('sheet(') < f.indexOf('gravarLS(PAR_KEY'));
   assert.doesNotMatch(f.slice(f.indexOf('sheet('), f.indexOf('async function envAtivar')), /p\.topico|p\.chave \+|\+ p\./);
 });
+
+// ── Lince reteste 2 ──
+test('[LIN-4b] compra valida + item invalido no mesmo lote: lote inteiro recusado, falha contada, nada gravado', async () => {
+  const ruins = [op({ id: 'op-r', qtd: -1 }), op({ id: 'op-r', preco: 0 }), op({ id: 'op-r', ticker: 'ZZZZ3' }), op({ id: 'op-r', taxas: -5 }), null];
+  for (const ruim of ruins) {
+    const r = await rodar(BASE, 1, await msg({ ops: [op(), ruim] }));
+    assert.equal(r.falhas, 1, JSON.stringify(ruim));
+  }
+  const caixaRuim = await rodar(BASE, 1, await msg({ ops: [op()], caixa: cx(-1, '2026-12-21T12:00:00.000Z') }));
+  assert.equal(caixaRuim.falhas, 1); assert.equal(JSON.parse(caixaRuim.texto).acoes[0].qtd, 130);
+  const desfeito = await rodar(BASE, 1, await msg({ ops: [op(), op({ id: 'op-r', qtd: -1 })] }), await msg({ cancelados: ['op-r'] }));
+  assert.equal(desfeito.falhas, 0); assert.equal(JSON.parse(desfeito.texto).acoes[0].qtd, 220);
+});
+test('[LIN-4c] main: o caso do Lince nao grava o arquivo, mudou=0 e falhas=1', async () => {
+  const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lin4-')), alvo = path.join(dir, 'premissas.json'), saida = path.join(dir, 'saida.txt');
+  const m = await msg({ ops: [op(), op({ id: 'op-r', qtd: -1 })] });
+  const antes = { f: global.fetch, env: { ...process.env }, argv: process.argv, log: console.log };
+  try {
+    fs.writeFileSync(alvo, BASE); fs.writeFileSync(saida, '');
+    global.fetch = async () => ({ ok: true, text: async () => JSON.stringify({ event: 'message', message: m }) });
+    Object.assign(process.env, { LANC_TOPIC: TOPICO, LANC_KEY: CHAVE, GITHUB_OUTPUT: saida }); delete process.env.LANC_MSG;
+    process.argv = ['node', 'x', alvo]; console.log = () => {};
+    assert.equal(await R.main(), 0);
+    assert.equal(fs.readFileSync(alvo, 'utf8'), BASE);
+    assert.equal(fs.readFileSync(saida, 'utf8'), 'mudou=0\nfalhas=1\n');
+  } finally { global.fetch = antes.f; process.env = antes.env; process.argv = antes.argv; console.log = antes.log; }
+});
+// Executa o trecho de envio do app.js com o navegador simulado.
+function appSimulado({ par = null, legado = null, envio = 'ok' } = {}) {
+  const app = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'app.js'), 'utf8');
+  const trecho = app.slice(app.indexOf('const PAR_KEY'), app.indexOf('─ INIT ─')).replace(/\/\/[^\n]*$/, '');
+  const ls = new Map(), posts = [], toasts = [], S = { ops: [op()], lancCancel: [], settings: {}, envio: null };
+  if (par) ls.set('hpp_par', JSON.stringify({ topico: TOPICO, confirmado: 'x' }));
+  if (legado) ls.set('hpp_par', JSON.stringify(legado));
+  const localStorage = { getItem: k => ls.get(k) ?? null, setItem: (k, v) => ls.set(k, v), removeItem: k => ls.delete(k) };
+  const canal = { ...Canal, enviar: async b => { posts.push({ b, gravado: JSON.parse(ls.get('estado') || '{}') }); if (envio === 'falha') throw new Error('x'); } };
+  const nada = () => {};
+  const api = new Function('S', 'localStorage', 'LancCanal', 'toast', 'lerLS', 'gravarLS', 'KEY', 'save', 'changed', 'lancPend', 'lancRefazer', 'caixaDecisao', 'caixaInformado', '$$', 'confirm', 'renderTab', 'tab', 'lancCard', 'lancBind',
+    trecho + '\ncofre = async () => "chave"; envPintar = () => {}; return { envEnviar, lancDesfazer, envDesconectar, envLimparLegado };')(
+    S, localStorage, canal, t => toasts.push(t), k => { const v = ls.get(k); return v ? JSON.parse(v) : null; }, (k, v) => ls.set(k, JSON.stringify(v)), 'estado',
+    () => ls.set('estado', JSON.stringify(S)), nada, () => S.ops.filter(o => !o.aplicado && !o.cancelando), nada, () => null, () => null, () => [], () => true, nada, 0, nada, nada);
+  return { S, api, posts, toasts, ls };
+}
+test('[LIN-2c] marca "enviada" gravada antes do POST; enviar, desconectar e desfazer = cancelamento pendente, nunca desfeito', async () => {
+  for (const envio of ['ok', 'falha']) {
+    const a = appSimulado({ par: true, envio });
+    await a.api.envEnviar();
+    assert.equal(a.posts[0].gravado.ops[0].enviada, true, 'gravada antes do POST');
+    await a.api.envDesconectar();
+    assert.equal(a.S.ops[0].enviada, true);
+    a.api.lancDesfazer(a.S.ops[0]);
+    assert.equal(a.S.ops.length, 1); assert.equal(a.S.ops[0].cancelando, true); assert.deepEqual(a.S.lancCancel.map(c => c.id), ['op-1']);
+    assert.match(a.toasts.at(-1), /^Cancelamento pendente/); assert.ok(!a.toasts.includes('Lançamento desfeito'));
+  }
+  const nunca = appSimulado();
+  nunca.api.lancDesfazer(nunca.S.ops[0]);
+  assert.equal(nunca.S.ops.length, 0); assert.equal(nunca.toasts.at(-1), 'Lançamento desfeito');
+});
+test('[LIN-5] chave legada no localStorage e apagada e o pendente conta como possivelmente enviado; par atual fica', () => {
+  const a = appSimulado({ legado: { topico: TOPICO, chave: CHAVE } });
+  a.api.envLimparLegado();
+  assert.equal(a.ls.has('hpp_par'), false); assert.equal(a.S.ops[0].enviada, true);
+  const b = appSimulado({ par: true }); b.api.envLimparLegado(); assert.equal(b.ls.has('hpp_par'), true);
+});

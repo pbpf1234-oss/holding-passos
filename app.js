@@ -677,11 +677,7 @@ function lancBind() {
   $$('[data-lund]').forEach(b => b.onclick = () => {
     const o = S.ops.find(k => k.id === b.dataset.lund); if (!o || o.aplicado) return;
     if (!confirm('Desfazer o lançamento?\n' + lancFmt(o).replace(/<[^>]+>/g, ''))) return;
-    (S.lancCancel = S.lancCancel || []).push({ id: o.id, em: new Date().toISOString() });
-    // só some na hora se nunca pôde ter saído deste aparelho; senão fica pendente até a base oficial confirmar
-    const saiu = envPar() || o.copiado;
-    if (saiu) o.cancelando = true; else S.ops = S.ops.filter(k => k.id !== o.id);
-    lancRefazer(); changed(); toast(saiu ? 'Cancelamento pendente — aguardando o Comitê' : 'Lançamento desfeito'); envEnviar();
+    lancDesfazer(o);
   });
   const c = $('#lCopy'); if (c) c.onclick = e => { e.preventDefault(); lancCopiar(); };
   const p = $('#lPar'); if (p) p.onclick = e => { e.preventDefault(); envColarLink(); };
@@ -1485,6 +1481,20 @@ function envColarLink() {
     const v = $('#lParTxt', el).value; setTimeout(() => envParear(v), 250); // abre a confirmação depois que esta folha fechar
   });
 }
+// só some na hora se nunca pôde ter saído deste aparelho; senão fica pendente até a base oficial confirmar ou conciliar
+function lancDesfazer(o) {
+  (S.lancCancel = S.lancCancel || []).push({ id: o.id, em: new Date().toISOString() });
+  const saiu = !!(o.enviada || o.copiado || envPar());
+  if (saiu) o.cancelando = true; else S.ops = S.ops.filter(k => k.id !== o.id);
+  lancRefazer(); changed(); toast(saiu ? 'Cancelamento pendente — aguardando o Comitê' : 'Lançamento desfeito'); envEnviar();
+}
+// versão anterior guardava a chave legível no localStorage: apagar. O que estava pendente pode já ter sido enviado.
+function envLimparLegado() {
+  const p = lerLS(PAR_KEY, null); if (!p || (p.confirmado && !p.chave)) return;
+  if (p.chave) lancPend().forEach(o => { o.enviada = true; });
+  try { localStorage.removeItem(PAR_KEY); } catch (e) {}
+  S.envio = null; save();
+}
 // caixa informado que a base oficial ainda não decidiu
 function envCaixaPend() { const c = S.settings.caixaReal; return c && c.cid && !caixaDecisao(c) ? c : null; }
 const envCaixaDados = c => ({ valor: c.valor, em: c.em, ts: c.ts, base: c.base, rev: c.rev, ap: c.ap, cid: c.cid });
@@ -1500,6 +1510,9 @@ async function envEnviar() {
   try {
     const chave = await cofre('readonly', st => st.get('lanc'));
     if (!chave) throw new Error('sem chave');
+    // marca "pode já ter sido enviada" gravada ANTES do POST; se não gravar, não envia
+    P.forEach(o => { o.enviada = true; });
+    localStorage.setItem(KEY, JSON.stringify(S));
     await LancCanal.enviar({
       enviadoEm: agora, cancelados: canc, ...(cx ? { caixa: envCaixaDados(cx) } : {}),
       ops: P.map(o => ({ id: o.id, ticker: o.ticker, tipo: o.tipo, data: o.data, qtd: o.qtd, preco: o.preco, taxas: o.taxas || 0, criadoEm: o.criadoEm, ...(o.classe ? { classe: o.classe } : {}) }))
@@ -1548,6 +1561,7 @@ function init() {
   S = load(); S.settings = { ...seed().settings, ...S.settings }; S.custom = S.custom || []; S.proventos = S.proventos || []; S.eventos = S.eventos || [];
   S.ativos.forEach(a => { for (const [k, v] of Object.entries({ pm: null, prev: null, pvpAuto: null, bazin: null, graham: null, justo: null, dy: null })) if (a[k] === undefined) a[k] = v; if (!a.divs) a.divs = []; }); S.notified = S.notified || {}; S.lembretes = S.lembretes || [];
   migrarAvisosLegados(); save();
+  envLimparLegado();
   envDoEndereco();
   window.addEventListener('hashchange', () => { envDoEndereco(); renderTab(tab); envEnviar(); });
   window.addEventListener('online', () => envEnviar());
