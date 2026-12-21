@@ -1,48 +1,49 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-21T21:35:43.603Z",
+ "geradoEm": "2026-12-21T22:36:19.236Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
  },
  "saude": {
-  "status": "atualizado",
-  "rotulo": "Atualizado nas fontes monitoradas",
-  "ultimaExecucao": "2026-12-21T21:35:43.603Z",
+  "status": "parcial",
+  "rotulo": "Parcialmente atualizado",
+  "ultimaExecucao": "2026-12-21T22:36:19.236Z",
   "ultimaExecucaoOk": "2026-12-21T21:35:43.603Z",
-  "proximaExecucaoPrevista": "2026-12-21T22:00:00.000Z",
+  "proximaExecucaoPrevista": "2026-12-21T23:00:00.000Z",
   "ativosMonitorados": 25,
   "fontes": {
    "b3": {
-    "ok": true,
-    "chamadas": 25,
-    "erros": 0,
-    "ultimaConsultaOk": "2026-12-21T21:36:31.923Z",
-    "ultimoErro": null,
-    "msTotal": 18411
+    "ok": false,
+    "chamadas": 27,
+    "erros": 3,
+    "ultimaConsultaOk": "2026-12-21T22:39:39.746Z",
+    "ultimoErro": "tempo esgotado (2026-12-21T22:38:05.259Z)",
+    "msTotal": 110126
    },
    "cvm_rad": {
     "ok": true,
-    "chamadas": 15,
+    "chamadas": 14,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-21T21:36:13.184Z",
+    "ultimaConsultaOk": "2026-12-21T22:38:24.875Z",
     "ultimoErro": null,
-    "msTotal": 4285
+    "msTotal": 3317
    },
    "fundosnet": {
-    "ok": true,
+    "ok": false,
     "chamadas": 10,
-    "erros": 0,
-    "ultimaConsultaOk": "2026-12-21T21:36:31.334Z",
-    "ultimoErro": null,
-    "msTotal": 8434
+    "erros": 3,
+    "ultimaConsultaOk": "2026-12-21T22:39:18.363Z",
+    "ultimoErro": "tempo esgotado (2026-12-21T22:39:39.327Z)",
+    "msTotal": 65092
    },
    "yahoo": {
-    "ok": null,
-    "chamadas": 0,
+    "ok": true,
+    "chamadas": 1,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-21T19:42:05.437Z",
-    "ultimoErro": null
+    "ultimaConsultaOk": "2026-12-21T22:38:05.431Z",
+    "ultimoErro": null,
+    "msTotal": 172
    }
   },
   "dias": {
@@ -94,7 +95,7 @@
     "historicos": 0,
     "avisosEnviados": 0,
     "falhas": 0,
-    "execucoes": 11
+    "execucoes": 12
    }
   },
   "hoje": {
@@ -105,7 +106,7 @@
    "historicos": 0,
    "avisosEnviados": 0,
    "falhas": 0,
-   "execucoes": 11
+   "execucoes": 12
   },
   "ontem": {
    "novos": 0,
@@ -119,7 +120,12 @@
   },
   "tempoMedioDeteccaoMin": 8467,
   "avisosIncertos": 0,
-  "falhas": []
+  "falhas": [
+   "KLBN4: This operation was aborted",
+   "Fundos.NET KNRI11: This operation was aborted",
+   "Fundos.NET HSLG11: This operation was aborted",
+   "Fundos.NET ALZR11: This operation was aborted"
+  ]
  },
  "eventos": [
   {
@@ -223,7 +229,7 @@
     "versao": 1,
     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1414583&cvm=true"
    },
-   "fonte": "Fundos.NET (B3)",
+   "fonte": "B3",
    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1414583&cvm=true",
    "tipo": "RENDIMENTO",
    "dataEx": "2026-12-17",
@@ -234,7 +240,10 @@
    "historico": [],
    "avisos": [],
    "classe": "historico",
-   "revisao": "id:BRALZRCTF006|RENDIMENTO|2026-12-16|1#r1"
+   "revisao": "id:BRALZRCTF006|RENDIMENTO|2026-12-16|1#r1",
+   "aprovadoEm": "2026-12-16",
+   "relativoA": "Novembro-2026/2026",
+   "obsFonte": null
   },
   {
    "ticker": "WEGE3",
@@ -683,7 +692,7 @@
     "versao": 1,
     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1397433&cvm=true"
    },
-   "fonte": "Fundos.NET (B3)",
+   "fonte": "B3",
    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1397433&cvm=true",
    "tipo": "RENDIMENTO",
    "dataEx": "2026-12-01",
@@ -694,7 +703,10 @@
    "historico": [],
    "avisos": [],
    "classe": "historico",
-   "revisao": "id:BRKNRICTF007|RENDIMENTO|2026-11-30|1#r1"
+   "revisao": "id:BRKNRICTF007|RENDIMENTO|2026-11-30|1#r1",
+   "aprovadoEm": "2026-11-30",
+   "relativoA": "NOVEMBRO 2026/2026",
+   "obsFonte": null
   },
   {
    "ticker": "HGBS11",
@@ -949,7 +961,7 @@
     "versao": 1,
     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1396716&cvm=true"
    },
-   "fonte": "Fundos.NET (B3)",
+   "fonte": "B3",
    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1396716&cvm=true",
    "tipo": "RENDIMENTO",
    "dataEx": "2026-12-01",
@@ -960,7 +972,10 @@
    "historico": [],
    "avisos": [],
    "classe": "historico",
-   "revisao": "id:BRHSLGCTF009|RENDIMENTO|2026-11-30|1#r1"
+   "revisao": "id:BRHSLGCTF009|RENDIMENTO|2026-11-30|1#r1",
+   "aprovadoEm": "2026-11-30",
+   "relativoA": "Novembro/2026",
+   "obsFonte": null
   },
   {
    "ticker": "ITSA4",
@@ -1059,7 +1074,7 @@
     "versao": 1,
     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1387797&cvm=true"
    },
-   "fonte": "Fundos.NET (B3)",
+   "fonte": "B3",
    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1387797&cvm=true",
    "tipo": "RENDIMENTO",
    "dataEx": "2026-11-18",
@@ -1070,7 +1085,10 @@
    "historico": [],
    "avisos": [],
    "classe": "historico",
-   "revisao": "id:BRALZRCTF006|RENDIMENTO|2026-11-17|1#r1"
+   "revisao": "id:BRALZRCTF006|RENDIMENTO|2026-11-17|1#r1",
+   "aprovadoEm": "2026-11-17",
+   "relativoA": "Outubro-2026/2026",
+   "obsFonte": null
   },
   {
    "ticker": "BTLG11",
@@ -1361,7 +1379,7 @@
     "versao": 1,
     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1365640&cvm=true"
    },
-   "fonte": "Fundos.NET (B3)",
+   "fonte": "B3",
    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1365640&cvm=true",
    "tipo": "RENDIMENTO",
    "dataEx": "2026-11-03",
@@ -1372,7 +1390,10 @@
    "historico": [],
    "avisos": [],
    "classe": "historico",
-   "revisao": "id:BRKNRICTF007|RENDIMENTO|2026-10-30|1#r1"
+   "revisao": "id:BRKNRICTF007|RENDIMENTO|2026-10-30|1#r1",
+   "aprovadoEm": "2026-10-30",
+   "relativoA": "OUTUBRO 2026/2026",
+   "obsFonte": null
   },
   {
    "ticker": "RBVA11",
@@ -1475,7 +1496,7 @@
     "versao": 1,
     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1365329&cvm=true"
    },
-   "fonte": "Fundos.NET (B3)",
+   "fonte": "B3",
    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1365329&cvm=true",
    "tipo": "RENDIMENTO",
    "dataEx": "2026-11-03",
@@ -1486,7 +1507,10 @@
    "historico": [],
    "avisos": [],
    "classe": "historico",
-   "revisao": "id:BRHSLGCTF009|RENDIMENTO|2026-10-30|1#r1"
+   "revisao": "id:BRHSLGCTF009|RENDIMENTO|2026-10-30|1#r1",
+   "aprovadoEm": "2026-10-30",
+   "relativoA": "Outumbro/2026",
+   "obsFonte": null
   },
   {
    "ticker": "LVBI11",
@@ -1551,7 +1575,7 @@
     "versao": 1,
     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1353548&cvm=true"
    },
-   "fonte": "Fundos.NET (B3)",
+   "fonte": "B3",
    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1353548&cvm=true",
    "tipo": "RENDIMENTO",
    "dataEx": "2026-10-19",
@@ -1562,7 +1586,10 @@
    "historico": [],
    "avisos": [],
    "classe": "historico",
-   "revisao": "id:BRALZRCTF006|RENDIMENTO|2026-10-16|1#r1"
+   "revisao": "id:BRALZRCTF006|RENDIMENTO|2026-10-16|1#r1",
+   "aprovadoEm": "2026-10-16",
+   "relativoA": "Setembro-2026/2026",
+   "obsFonte": null
   },
   {
    "ticker": "BTLG11",
@@ -1813,7 +1840,7 @@
     "versao": 1,
     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1335908&cvm=true"
    },
-   "fonte": "Fundos.NET (B3)",
+   "fonte": "B3",
    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1335908&cvm=true",
    "tipo": "RENDIMENTO",
    "dataEx": "2026-10-01",
@@ -1824,7 +1851,10 @@
    "historico": [],
    "avisos": [],
    "classe": "historico",
-   "revisao": "id:BRKNRICTF007|RENDIMENTO|2026-09-30|1#r1"
+   "revisao": "id:BRKNRICTF007|RENDIMENTO|2026-09-30|1#r1",
+   "aprovadoEm": "2026-09-30",
+   "relativoA": "SETEMBRO 2026/2026",
+   "obsFonte": null
   },
   {
    "ticker": "JSRE11",
@@ -1965,7 +1995,7 @@
     "versao": 1,
     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1335550&cvm=true"
    },
-   "fonte": "Fundos.NET (B3)",
+   "fonte": "B3",
    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1335550&cvm=true",
    "tipo": "RENDIMENTO",
    "dataEx": "2026-10-01",
@@ -1976,7 +2006,10 @@
    "historico": [],
    "avisos": [],
    "classe": "historico",
-   "revisao": "id:BRHSLGCTF009|RENDIMENTO|2026-09-30|1#r1"
+   "revisao": "id:BRHSLGCTF009|RENDIMENTO|2026-09-30|1#r1",
+   "aprovadoEm": "2026-09-30",
+   "relativoA": "Setembro/2026",
+   "obsFonte": null
   },
   {
    "ticker": "LVBI11",
@@ -2084,7 +2117,7 @@
     "versao": 1,
     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1324003&cvm=true"
    },
-   "fonte": "Fundos.NET (B3)",
+   "fonte": "B3",
    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1324003&cvm=true",
    "tipo": "RENDIMENTO",
    "dataEx": "2026-09-21",
@@ -2095,7 +2128,10 @@
    "historico": [],
    "avisos": [],
    "classe": "historico",
-   "revisao": "id:BRALZRCTF006|RENDIMENTO|2026-09-18|1#r1"
+   "revisao": "id:BRALZRCTF006|RENDIMENTO|2026-09-18|1#r1",
+   "aprovadoEm": "2026-09-18",
+   "relativoA": "Agosto-2026/2026",
+   "obsFonte": null
   },
   {
    "ticker": "CMIG4",
@@ -2538,7 +2574,7 @@
     "versao": 1,
     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1305698&cvm=true"
    },
-   "fonte": "Fundos.NET (B3)",
+   "fonte": "B3",
    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1305698&cvm=true",
    "tipo": "RENDIMENTO",
    "dataEx": "2026-09-01",
@@ -2549,7 +2585,10 @@
    "historico": [],
    "avisos": [],
    "classe": "historico",
-   "revisao": "id:BRKNRICTF007|RENDIMENTO|2026-08-31|1#r1"
+   "revisao": "id:BRKNRICTF007|RENDIMENTO|2026-08-31|1#r1",
+   "aprovadoEm": "2026-08-31",
+   "relativoA": "AGOSTO 2026/2026",
+   "obsFonte": null
   },
   {
    "ticker": "RBVA11",
@@ -2652,7 +2691,7 @@
     "versao": 1,
     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1305132&cvm=true"
    },
-   "fonte": "Fundos.NET (B3)",
+   "fonte": "B3",
    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1305132&cvm=true",
    "tipo": "RENDIMENTO",
    "dataEx": "2026-09-01",
@@ -2663,7 +2702,10 @@
    "historico": [],
    "avisos": [],
    "classe": "historico",
-   "revisao": "id:BRHSLGCTF009|RENDIMENTO|2026-08-31|1#r1"
+   "revisao": "id:BRHSLGCTF009|RENDIMENTO|2026-08-31|1#r1",
+   "aprovadoEm": "2026-08-31",
+   "relativoA": "Agosto/2026",
+   "obsFonte": null
   },
   {
    "ticker": "ITSA4",
