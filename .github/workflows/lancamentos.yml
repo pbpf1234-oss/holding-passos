@@ -1,0 +1,72 @@
+name: Lancamentos do app (canal cifrado -> premissas -> carteira)
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lancamentos
+  cancel-in-progress: false
+
+jobs:
+  lancamentos:
+    runs-on: windows-latest   # Windows PowerShell 5.1 para valuation.ps1 e validar_dados.ps1
+    timeout-minutes: 15
+    steps:
+      - name: Fim de linha e fuso iguais aos da base
+        shell: powershell
+        run: |
+          git config --global core.autocrlf true
+          tzutil /s "E. South America Standard Time"
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Receber, aplicar, validar e publicar
+        shell: powershell
+        env:
+          LANC_TOPIC: ${{ secrets.LANC_TOPIC }}
+          LANC_KEY: ${{ secrets.LANC_KEY }}
+          LANC_MSG: ${{ runner.temp }}\lanc_msg.txt
+        run: |
+          [Threading.Thread]::CurrentThread.CurrentCulture = [Globalization.CultureInfo]'pt-BR'
+          git config user.name "lancamentos-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          $falhas = 0
+          $ok = $false
+          foreach ($tentativa in 1..3) {
+            # sempre parte da versao mais nova e reaplica (idempotente): nao ha conflito de merge para resolver
+            git fetch origin main
+            if ($LASTEXITCODE -ne 0) { Start-Sleep 10; continue }
+            git reset --hard origin/main | Out-Null
+            $saida = Join-Path $env:RUNNER_TEMP 'lanc_out.txt'
+            Set-Content $saida ''
+            $ghOut = $env:GITHUB_OUTPUT
+            $env:GITHUB_OUTPUT = $saida
+            node lancamentos_receber.js
+            $rc = $LASTEXITCODE
+            $env:GITHUB_OUTPUT = $ghOut
+            if ($rc -ne 0) { exit 1 }
+            $res = Get-Content $saida -Raw
+            if ($res -match 'falhas=(\d+)') { $falhas = [int]$Matches[1] }
+            if ($res -notmatch 'mudou=1') { $ok = $true; break }
+            & .\valuation.ps1 | Out-Null
+            $val = & .\validar_dados.ps1
+            if ($LASTEXITCODE -ne 0) { Write-Host "::error::Validador reprovou ($(@($val)[-1])). Nada foi publicado."; exit 1 }
+            git add premissas.json carteira_dados.json
+            git commit -F $env:LANC_MSG
+            if ($LASTEXITCODE -ne 0) { Write-Host '::error::commit falhou'; exit 1 }
+            git push origin HEAD:main
+            if ($LASTEXITCODE -eq 0) { $ok = $true; break }
+            Start-Sleep 10
+          }
+          if (-not $ok) { Write-Host '::error::push falhou 3 vezes'; exit 1 }
+          if ($falhas -gt 0) { Write-Host "::error::$falhas ativo(s) nao aplicado(s); ver aviso acima. O app continua mostrando como pendente."; exit 1 }
+          exit 0

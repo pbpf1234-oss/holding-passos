@@ -84,7 +84,7 @@ test('venda invalida na reaplicacao e sinalizada e ignorada (nao corrompe a quan
   assert.ok(ops[0].erro); assert.equal(ats[0].qtd, 130);
 });
 
-test('estaticas: app le lancamentosAplicados, nao usa rede/ntfy nos lancamentos, e sw foi atualizado', () => {
+test('estaticas: app le lancamentosAplicados, cartao/regra dos lancamentos sem rede direta (o envio fica em lanc_canal.js), e sw foi atualizado', () => {
   assert.match(APP, /j\.lancamentosAplicados/);
   const bloco = APP.slice(APP.indexOf('function lancCard'), APP.indexOf('// ───────────────────────── ABA 2'));
   assert.doesNotMatch(bloco, /fetch\(|ntfy|XMLHttpRequest/);
@@ -110,7 +110,7 @@ test('aplicar_lancamentos.js: aplica uma vez, e idempotente, preserva o resto e 
   assert.notEqual(txt.charCodeAt(0), 0xFEFF);
   const k1 = P1.acoes.find(a => a.ticker === 'KLBN4');
   assert.equal(k1.qtd, k0.qtd + 90); assert.equal(k1.pm, F.lancRnd((k0.qtd * k0.pm + 90 * 3.05) / (k0.qtd + 90), 4));
-  assert.deepEqual(P1.lancamentosAplicados, ['op-1']);
+  assert.deepEqual(P1.lancamentosAplicados, [...(P0.lancamentosAplicados || []), 'op-1']); // a base real pode ja ter ids
   const semK = o => { const c = JSON.parse(JSON.stringify(o)); c.acoes = c.acoes.filter(a => a.ticker !== 'KLBN4'); delete c.lancamentosAplicados; return c; };
   assert.deepEqual(semK(P1), semK(P0));
   const r2 = rodar(dir, [op()]);                             // segunda vez: nada muda

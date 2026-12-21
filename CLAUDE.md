@@ -61,6 +61,7 @@ negocio, debatem pros e contras e chegam a um **consenso humanizado** sobre o **
 | `orquestrador_maestri.ps1` / `aplicar_pareceres.ps1` | Despacho aos cards 02–06, auditoria e publicação / transcrição dos blocos json dos pareceres. |
 | `prompts/*.md` | Instruções dos robôs (diário e mensal). |
 | `radar_crise.py` + `.github/workflows/radar_crise.yml` | Radar intradiário de eventos graves (GitHub Actions). |
+| `lanc_canal.js` + `lancamentos_receber.js` + `.github/workflows/lancamentos.yml` | **Canal automático de lançamentos:** o app pareado (link `#par=`) envia compras/vendas e caixa cifrados (AES-GCM) a um tópico ntfy secreto; a Action (30 em 30 min) aplica em `premissas.json`, roda `valuation.ps1` + validador e publica. Tópico e chave só nos secrets `LANC_TOPIC`/`LANC_KEY` e no aparelho — **nunca no git**. |
 | `relatorio_aporte_mensal.md` | Saída do Comitê Mensal. |
 
 Fluxo para mudar qualquer número: editar `premissas.json` → `powershell -File valuation.ps1` →

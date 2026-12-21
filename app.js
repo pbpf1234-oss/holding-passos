@@ -657,20 +657,21 @@ const lancPend = t => S.ops.filter(o => !o.aplicado && (t == null || o.ticker ==
 function lancFmt(o) { const a = S.ativos.find(k => k.ticker === o.ticker), m = a && a.moeda === 'USD' ? 'US$ ' : 'R$ '; return `${dBR(o.data)} · <b>${esc(o.ticker)}</b> · ${o.tipo === 'venda' ? 'venda' : 'compra'} de ${fin(o.qtd, 8)} a ${m}${nf(o.preco, 4)}${o.taxas ? ' (taxas ' + m + nf(o.taxas) + ')' : ''}`; }
 function lancCard() {
   const L = S.ops.slice().sort((a, b) => lancOrdem(b, a));
-  return `<div class="card"><div class="row sp"><h2>Lançamentos</h2><span class="chip info">${lancPend().length} pendente(s)</span></div>
+  return `<div class="card lanc-card"><div class="row sp"><h2>Lançamentos</h2><span class="chip info">${lancPend().length} pendente(s)</span></div>
     <button class="btn block" data-lanc>${svgI('plus')} Lançar compra/venda</button>
     <p class="sm mut" style="margin:8px 0">Registre o que você executou na corretora: a quantidade e o preço médio são recalculados sobre a carteira atual.</p>
-    ${L.length ? L.map(o => `<div class="lanc-row sm"><span>${lancFmt(o)}<br><small class="mut">${o.erro ? '<b style="color:var(--bad)">⚠ ' + esc(o.erro) + '</b>' : o.aplicado ? '<span style="color:var(--ok)">● aplicado na carteira oficial</span>' : '<span style="color:var(--warn)">● pendente de envio ao Comitê</span>'}</small></span>${o.aplicado ? '' : `<button class="btn ghost sm" data-lund="${esc(o.id)}">Desfazer</button>`}</div>`).join('') : '<p class="sm mut">Nenhum lançamento ainda.</p>'}
-    ${lancPend().length ? `<button class="btn ghost block" id="lCopy" style="margin-top:8px">${svgI('copy')} Copiar lançamentos para o Comitê</button>` : ''}</div>`;
+    ${L.length ? L.map(o => `<div class="lanc-row sm"><span>${lancFmt(o)}<br><small class="mut">${o.erro ? '<b style="color:var(--bad)">⚠ ' + esc(o.erro) + '</b>' : o.aplicado ? '<span style="color:var(--ok)">● aplicado na carteira oficial</span>' : envMarca(o.id)}</small></span>${o.aplicado ? '' : `<button class="btn ghost sm" data-lund="${esc(o.id)}">Desfazer</button>`}</div>`).join('') : '<p class="sm mut">Nenhum lançamento ainda.</p>'}
+    ${envRodape()}</div>`;
 }
 function lancBind() {
   $$('[data-lanc]').forEach(b => b.onclick = () => lancSheet(b.dataset.lanc || ''));
   $$('[data-lund]').forEach(b => b.onclick = () => {
     const o = S.ops.find(k => k.id === b.dataset.lund); if (!o || o.aplicado) return;
     if (!confirm('Desfazer o lançamento?\n' + lancFmt(o).replace(/<[^>]+>/g, ''))) return;
-    S.ops = S.ops.filter(k => k.id !== o.id); lancRefazer(); changed(); toast('Lançamento desfeito');
+    S.ops = S.ops.filter(k => k.id !== o.id); (S.lancCancel = S.lancCancel || []).push({ id: o.id, em: new Date().toISOString() }); lancRefazer(); changed(); toast('Lançamento desfeito'); envEnviar();
   });
-  const c = $('#lCopy'); if (c) c.onclick = lancCopiar;
+  const c = $('#lCopy'); if (c) c.onclick = e => { e.preventDefault(); lancCopiar(); };
+  const p = $('#lPar'); if (p) p.onclick = e => { e.preventDefault(); envColarLink(); };
 }
 async function lancCopiar() {
   const P = lancPend(), cx = caixaInformado(); if (!P.length && !cx) return toast('Nada pendente');
@@ -689,7 +690,7 @@ function lancSheet(pre) {
     const f = lancLer(el); if (f.erro) { toast(f.erro); return false; }
     const op = { id: 'op-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), ticker: f.ticker, tipo: f.tipo, data: f.data, qtd: f.qtd, preco: f.preco, taxas: f.taxas, criadoEm: new Date().toISOString() };
     if (f.novo) op.classe = f.classe;
-    S.ops.push(op); lancRefazer(); changed(); toast('Lançamento registrado — carteira atualizada');
+    S.ops.push(op); lancRefazer(); changed(); toast('Lançamento registrado — carteira atualizada'); envEnviar();
   });
   const upd = () => { const f = lancLer(el); $('#lN', el).hidden = $('#lA', el).value !== '__novo'; $('#lV', el).innerHTML = f.erro ? `<span class="sm mut">${esc(f.erro)}</span>` : `<div class="kpi"><div><small>Hoje</small><b>${fin(f.base.qtd, 8)}</b><small>PM ${f.base.pm > 0 ? brl(f.base.pm) : '—'}</small></div><div><small>Depois do lançamento</small><b style="color:var(--em)">${fin(f.res.qtd, 8)}</b><small>PM ${f.res.pm > 0 ? brl(f.res.pm) : '—'}</small></div></div>${f.aviso ? `<div class="sm" style="color:var(--warn)">${esc(f.aviso)}</div>` : ''}`; };
   el.addEventListener('input', upd); el.addEventListener('change', upd); upd();
@@ -730,7 +731,7 @@ function calcular() {
   if (A == null || A < 0) { $('#aOut').innerHTML = '<div class="alert warn"><div><b>Digite um valor de aporte válido.</b></div></div>'; return; }
   const cx = num($('#aCx').value);
   if (cx == null || cx < 0) { $('#aOut').innerHTML = '<div class="alert warn"><div><b>Digite o saldo livre na corretora (pode ser 0).</b></div></div>'; return; }
-  if (Math.abs(cx - (caixaInformado() ? caixaInformado().valor : caixaServidor())) > 0.005) S.settings.caixaReal = { valor: cx, em: today(), base: caixaServidor() };
+  if (Math.abs(cx - (caixaInformado() ? caixaInformado().valor : caixaServidor())) > 0.005) { S.settings.caixaReal = { valor: cx, em: today(), base: caixaServidor(), ts: new Date().toISOString() }; envEnviar(); }
   S.settings.estrito = !!$('#aStr').checked; S.settings.aporte = A; S.settings.minNota = num($('#aMin').value) ?? 7; S.settings.capSetor = num($('#aCap').value) ?? 15; save();
   const P = lastPlan = plan(A);
   const clRows = P.cl.map(x => `<tr><td>${esc(x.c.nome)}</td><td>${pc(x.pct)}</td><td style="color:var(--${stColor(x.st) === 'ok' ? 'ok' : stColor(x.st)})">${x.st === 'dentro' ? 'ok' : x.st}</td><td><b>${brl(x.apl)}</b></td><td>${pc(x.posPct)}</td></tr>`).join('');
@@ -1410,19 +1411,107 @@ async function atualizarPrecos(manual) {
 }
 
 
+// ───────────────────────── ENVIO AUTOMÁTICO AO COMITÊ ─────────────────────────
+// O pareamento (tópico e chave) fica só neste aparelho, fora do estado S (não vai no backup exportado).
+const PAR_KEY = 'hpp_par';
+const envPar = () => { const p = lerLS(PAR_KEY, null); return p && p.topico && p.chave ? p : null; };
+function envParear(texto) {
+  const p = LancCanal.lerPareamento(texto); if (!p) return false;
+  const atual = envPar();
+  if (atual && atual.topico !== p.topico && !confirm('Este aparelho já envia ao Comitê por outro canal. Trocar?')) return false;
+  gravarLS(PAR_KEY, p); if (!atual || atual.topico !== p.topico) S.envio = null; save();
+  toast('Envio automático ao Comitê ativado'); return true;
+}
+function envDoEndereco() {
+  if (!/^#par=/.test(location.hash)) return;
+  const h = location.hash; history.replaceState(null, '', location.pathname + location.search); // apaga o segredo da barra
+  if (!envParear(h)) toast('Link de pareamento inválido');
+}
+function envColarLink() {
+  sheet('Ativar envio automático', '<label>Cole aqui o link de pareamento<input id="lParTxt" autocomplete="off"></label>', el => {
+    if (!envParear($('#lParTxt', el).value)) { toast('Link de pareamento inválido'); return false; }
+    renderTab(tab); envEnviar();
+  });
+}
+// caixa informado que o Comitê ainda não refletiu (ou mudança ainda não enviada)
+function envCaixaPend() {
+  const c = caixaInformado(); if (!c) return null;
+  const ts = c.ts || c.em + 'T00:00:00.000Z';
+  const difere = Math.abs(c.valor - caixaServidor()) > 0.005, naoEnviado = !(S.envio && S.envio.caixaTs >= ts);
+  return difere || naoEnviado ? { valor: c.valor, em: c.em, ts, difere, naoEnviado } : null;
+}
+function envCancelados() {
+  const lim = Date.now() - 48 * 3600e3;
+  S.lancCancel = (S.lancCancel || []).filter(c => Date.parse(c.em) > lim);
+  return S.lancCancel.map(c => c.id);
+}
+async function envEnviar() {
+  const par = envPar(); if (!par) return;
+  if (envEnviar.run) { envEnviar.denovo = true; return; }
+  const P = lancPend().filter(o => !o.erro), cx = envCaixaPend(), canc = envCancelados();
+  const cancNovo = canc.some(id => !(S.envio && (S.envio.canc || []).includes(id)));
+  if (!P.length && !cx && !cancNovo) { envPintar(); return; }
+  envEnviar.run = true;
+  const agora = new Date().toISOString();
+  try {
+    await LancCanal.enviar({
+      enviadoEm: agora, cancelados: canc, ...(cx ? { caixa: { valor: cx.valor, em: cx.em, ts: cx.ts } } : {}),
+      ops: P.map(o => ({ id: o.id, ticker: o.ticker, tipo: o.tipo, data: o.data, qtd: o.qtd, preco: o.preco, taxas: o.taxas || 0, criadoEm: o.criadoEm, ...(o.classe ? { classe: o.classe } : {}) }))
+    }, par);
+    const antes = (S.envio && S.envio.ids) || {}, ids = {};
+    for (const o of P) ids[o.id] = antes[o.id] || agora;
+    S.envio = { em: agora, ids, canc, caixaTs: cx ? cx.ts : S.envio && S.envio.caixaTs, erro: false };
+  } catch (e) { S.envio = { ...(S.envio || {}), erro: true }; } // sem alarde: tenta de novo ao abrir ou quando a conexão voltar
+  envEnviar.run = false; save(); envPintar();
+  if (envEnviar.denovo) { envEnviar.denovo = false; return envEnviar(); }
+}
+const envHora = iso => new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+const envFoi = id => !!(S.envio && S.envio.ids && S.envio.ids[id]);
+function envMarca(id) {
+  const t = !envPar() ? 'pendente de envio ao Comitê' : envFoi(id) ? 'enviado ao Comitê — aguardando aplicação' : 'ainda não enviado';
+  return '<span style="color:var(--warn)">● ' + t + '</span>';
+}
+function envStatus() {
+  const P = lancPend().filter(o => !o.erro), cx = envCaixaPend(), e = S.envio;
+  if (P.length || (cx && (cx.difere || cx.naoEnviado))) {
+    if (e && e.erro) return 'Sem conexão — envio quando abrir de novo';
+    if (!e || !e.em || !P.every(o => envFoi(o.id)) || (cx && cx.naoEnviado)) return 'Enviando ao Comitê…';
+    const desde = Math.min(...P.map(o => Date.parse(e.ids[o.id])), cx ? Date.parse(cx.ts) : Infinity);
+    return `Enviado ao Comitê às ${envHora(e.em)} — aguardando aplicação` + (Date.now() - desde > 3 * 3600e3 ? ' (passou do prazo normal: avise o Comitê)' : '');
+  }
+  const aplicou = e && (e.caixaTs || Object.keys(e.ids || {}).some(id => S.lancApl.includes(id)));
+  return aplicou ? 'Aplicado na base oficial' : 'Envio automático ao Comitê ativado';
+}
+function envRodape() {
+  const temPend = lancPend().length || envCaixaPend();
+  if (envPar()) return `<p class="sm" style="margin:8px 0 0"><b>${envStatus()}</b>${temPend ? ' <a href="#" id="lCopy" class="mut" style="font-size:12px">copiar (reserva)</a>' : ''}</p>`;
+  return (temPend ? `<button class="btn ghost block" id="lCopy" style="margin-top:8px">${svgI('copy')} Copiar lançamentos para o Comitê</button>` : '') +
+    '<p class="sm" style="margin:8px 0 0"><a href="#" id="lPar" class="mut">Tenho o link de pareamento (envio automático)</a></p>';
+}
+function envPintar() {
+  const cards = $$('.lanc-card'); if (!cards.length) return;
+  cards.forEach(el => { el.outerHTML = lancCard(); }); lancBind();
+}
+
+
 // ───────────────────────── INIT ─────────────────────────
 function init() {
   S = load(); S.settings = { ...seed().settings, ...S.settings }; S.custom = S.custom || []; S.proventos = S.proventos || []; S.eventos = S.eventos || [];
   S.ativos.forEach(a => { for (const [k, v] of Object.entries({ pm: null, prev: null, pvpAuto: null, bazin: null, graham: null, justo: null, dy: null })) if (a[k] === undefined) a[k] = v; if (!a.divs) a.divs = []; }); S.notified = S.notified || {}; S.lembretes = S.lembretes || [];
   migrarAvisosLegados(); save();
+  envDoEndereco();
+  window.addEventListener('hashchange', () => { envDoEndereco(); renderTab(tab); envEnviar(); });
+  window.addEventListener('online', () => envEnviar());
   buildNav(); $('#gear').onclick = configurar;
   let t = 0; try { t = +localStorage.getItem('hpp_tab') || 0; } catch (e) {}
   go(clamp(t, 0, 4)); refreshHeader();
   if (navigator.serviceWorker) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(pushAlertsToSW).catch(() => {});
   // proventos_eventos.json primeiro (migração silenciosa) e só depois os avisos do sistema; reavalia quando dados novos chegam
   carregarProventos(false).finally(() => setTimeout(alertasAoAbrir, 800));
+  // ao voltar para o app: busca a base oficial (para mostrar "Aplicado") e reenvia o que ainda estiver pendente
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && envPar() && Date.now() - (init.volta || 0) > 10 * 60 * 1000) { init.volta = Date.now(); carregarDados(false).finally(() => envEnviar()); } });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - PEts > 5 * 60 * 1000) carregarProventos(false).then(alertasAoAbrir); });
-  carregarDados(false).finally(() => { alertasAoAbrir(); if (!S.ultCot || Date.now() - new Date(S.ultCot.ts) > 30 * 60 * 1000) setTimeout(() => atualizarPrecos(false), 1500); });
+  carregarDados(false).finally(() => { envEnviar(); alertasAoAbrir(); if (!S.ultCot || Date.now() - new Date(S.ultCot.ts) > 30 * 60 * 1000) setTimeout(() => atualizarPrecos(false), 1500); });
   if (S.settings.url) { sincronizar(false); setInterval(() => sincronizar(false), 15 * 60 * 1000); }
   window.__hpp = { get S() { return S; }, get PE() { return PE; }, resumo, plan, gerarAlertas, relatorio, carregarDados, carregarProventos };
 }
