@@ -9,7 +9,7 @@ Trabalhe SÓ neste card; **não edite** `premissas.json`, `carteira_dados.json` 
 ## Leia (nesta ordem)
 `CLAUDE.md`, `01_POLICY.md`, `prompts/regra_suprema_consenso.md`, os quatro pareceres em `pareceres/` (`parecer_02_qualitativo.md`, `parecer_03_valuation.md`, `parecer_04_fiis.md`, `parecer_05_macro.md`) e `premissas.json` / `carteira_dados.json`.
 
-## Missão — contraponto por ativo (todos: 15 ações, 19 FIIs, 7 ETFs, Tesouro, Bitcoin)
+## Missão — contraponto por ativo (todos: 15 ações, 19 FIIs, 3 ETFs da B3, Tesouro, Bitcoin)
 - **Premissas otimistas:** g, ROE normalizado, lucro não recorrente tratado como recorrente, LPA normalizado de cíclicas, VPA defasado, margem de segurança concedida cedo demais.
 - **Risco real x ruído de planilha:** distinga *dividend trap verdadeiro* (payout insustentável pago com reserva/venda de imóvel) de payout alto por modelo de negócio (seguradora asset-light 90–96%); distinga alavancagem pós-investimento
   que vai gerar caixa (calibrar) de alavancagem com insolvência à vista (Quarentena).
@@ -26,7 +26,7 @@ depois `## Debate de consenso` (onde você concorda e discorda de cada card 02�
 ## Bloco json final = CONSENSO FINAL de TODOS os ativos
 Depois de ler os pareceres 02–05, o último bloco ```json do arquivo traz (formato exato da seção 4 de `prompts/regra_suprema_consenso.md`) `consenso` por ticker
 (`tetoExposicaoPct` 0–10, `risco`, `racional` humano, `divergencia`), `quarentenas` (normalmente vazio ou 1–2 casos de verdade) e `ata` (resumo executivo do debate).
-Cubra: KLBN4, CMIG4, BBAS3, WEGE3, ITSA4, ABEV3, BBDC3, VALE3, EGIE3, FLRY3, PSSA3, PETR4, BBSE3, SAPR4, ALUP4; os 19 FIIs + IFRI11; SPHQ, VOO, XLP, VWO, VEA, IXC, IAU; e os títulos de Tesouro e Bitcoin da carteira (chave = id do ativo em `carteira_dados.json`).
+Cubra: KLBN4, CMIG4, BBAS3, WEGE3, ITSA4, ABEV3, BBDC3, VALE3, EGIE3, FLRY3, PSSA3, PETR4, BBSE3, SAPR4, ALUP4; os 19 FIIs + IFRI11; GPUS11, GOLD11, MUND11 (pesos fixos 20/12/68 por decisão do dono: aponte riscos, não altere o peso; SPHQ e VOO estão sem novos aportes, o que NÃO é perda de fundamento); e os títulos de Tesouro e Bitcoin da carteira (chave = id do ativo em `carteira_dados.json`).
 **A última linha do arquivo deve ser exatamente:** `## FIM DO PARECER`
 
 ## AJUSTE FINO (ordem do dono, 03/12/2026) — validação final

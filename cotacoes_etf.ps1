@@ -38,13 +38,15 @@ foreach ($e in @($j.radarEtfs)) {
   Set-Prop $e 'precoData' "$dt (Yahoo)"
 }
 foreach ($o in @($j.outros | Where-Object { $_.classe -eq 'etfs' })) {
-  $q = Get-Yahoo $o.ticker
+  $sim = if ($o.moeda -eq 'BRL') { $o.ticker + '.SA' } else { $o.ticker }
+  $q = Get-Yahoo $sim
   if (-not $q) { $mud += "FALHOU $($o.ticker) (carteira): mantido saldo $($o.saldo)"; continue }
   $novo = [math]::Round($q.p, 2, [MidpointRounding]::AwayFromZero)
   $dt = $q.t.ToString('yyyy-MM-dd')
   $saldo = [math]::Round([double]$o.qtd * $novo, 2, [MidpointRounding]::AwayFromZero)
   $mud += "$($o.ticker) (carteira): preco $novo, saldo $($o.saldo) -> $saldo ($dt)"
   Set-Prop $o 'saldo' $saldo
+  if ($o.moeda -eq 'BRL') { Set-Prop $o 'preco' $novo }
   Set-Prop $o 'precoData' "$dt (Yahoo)"
 }
 

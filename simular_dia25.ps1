@@ -18,8 +18,8 @@ const P = MotorAporte.planoAporte({ ativos: D.ativos, classes: D.classes, fx: D.
 const f2 = v => Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const brl = v => 'R$ ' + f2(v);
 const comp = P.compras.slice().sort((a, b) => b.valor - a.valor).map(c => ({ ticker: c.a.ticker, classe: c.classe, setor: c.a.setor, nivel: c.nivel, frac: c.frac, un: c.frac ? +c.un.toFixed(6) : c.un, valor: +c.valor.toFixed(2), n1: +c.n1.toFixed(2), n2: +c.n2.toFixed(2), preco: c.a.preco, teto: c.a.teto, notaFinal: c.a.val && c.a.val.notaFinal, pctPos: +((((c.a.qtd || 0) * (c.a.preco || 0) * (c.a.moeda === 'USD' ? D.fx : 1)) + c.valor) / P.Tn * 100).toFixed(2) }));
-const bloq = [];
-for (const id of ['acoes', 'fiis', 'etfs']) for (const r of (P.rank[id] || [])) if (!r.ok) bloq.push({ ticker: r.a.ticker, classe: id, motivos: r.reasons });
+const bloq = [], semAp = [];
+for (const id of ['acoes', 'fiis', 'etfs']) for (const r of (P.rank[id] || [])) if (r.semAporte) semAp.push({ ticker: r.a.ticker, motivos: r.reasons }); else if (!r.ok) bloq.push({ ticker: r.a.ticker, classe: id, motivos: r.reasons });
 const au = P.auditoria;
 let md = '# Simulação do dia 25 — ' + (au.modo === 'estrito' ? 'MODO ESTRITO (política: sem Nível 2, sobra em caixa)' : 'motor pós-aporte em CASCATA (Níveis 0/1/2)') + '\n\n';
 md += `- Patrimônio atual: **${brl(au.patrimonioAtual)}** | Aporte: **${brl(au.aporte)}** | Caixa/trânsito liberado (já incluso no patrimônio): **${brl(au.caixaLiberado)}** | **Pós-aporte: ${brl(au.patrimonioPosAporte)}**\n`;
@@ -30,13 +30,15 @@ md += '\n## Compras (Nível 1 = abaixo do teto; Nível 2 = cascata)\n\n| Ativo |
 for (const c of comp) md += `| ${c.ticker} | ${c.classe} | ${c.nivel} | ${c.frac ? String(c.un) : c.un} | ${brl(c.valor)} | ${f2(c.pctPos)}% | ${f2(c.preco)} | ${c.teto == null ? '—' : f2(c.teto)} | ${c.notaFinal == null ? '—' : f2(c.notaFinal)} |\n`;
 md += '\n## Nível 0 (bloqueio total)\n\n| Ativo | Motivos |\n|---|---|\n';
 for (const b of bloq) md += `| ${b.ticker} | ${b.motivos.join('; ')} |\n`;
+md += '\n## Sem novos aportes (decisão do dono, não é bloqueio por fundamento)\n\n| Ativo | Motivo |\n|---|---|\n';
+for (const b of semAp) md += `| ${b.ticker} | ${b.motivos.join('; ')} |\n`;
 md += '\n## Auditoria automática\n\n';
 md += `- (a) Sobra não alocada: ${brl(au.sobraNaoAlocada)} ${au.sobraNaoAlocada <= 5 ? '✅' : '❌'}\n`;
 md += `- (b) Maior ativo pós-aporte: ${au.maiorAtivo ? au.maiorAtivo.ticker + ' ' + f2(au.maiorAtivo.pct) + '%' : '—'} (teto 10%); violações por ativo: ${au.violacoesAtivo.length ? au.violacoesAtivo.join(', ') : 'nenhuma'} ${au.violacoesAtivo.length ? '❌' : '✅'}\n`;
 md += `- (b) Maior setor pós-aporte: ${au.maiorSetor ? au.maiorSetor.setor + ' ' + f2(au.maiorSetor.pct) + '%' : '—'} (teto 15%); violações por setor: ${au.violacoesSetor.length ? au.violacoesSetor.join(', ') : 'nenhuma'} ${au.violacoesSetor.length ? '❌' : '✅'}\n`;
 md += `- (c) FIIs com nota e preço-teto: ${au.fiisComNotaETeto}; ETFs com nota e preço: ${au.etfsComNotaEPreco}\n`;
 md += `- Compras em ativo de Nível 0: ${au.nivel0Comprado.length ? au.nivel0Comprado.join(', ') + ' ❌' : 'nenhuma ✅'}\n`;
-const out = { auditoria: au, classes: P.cl.map(x => ({ id: x.c.id, nome: x.c.nome, meta: x.c.meta, hoje: +x.pct.toFixed(2), aporte: +x.apl.toFixed(2), pos: +x.posPct.toFixed(2) })), compras: comp, nivel0: bloq, notas: P.notas, md };
+const out = { auditoria: au, classes: P.cl.map(x => ({ id: x.c.id, nome: x.c.nome, meta: x.c.meta, hoje: +x.pct.toFixed(2), aporte: +x.apl.toFixed(2), pos: +x.posPct.toFixed(2) })), compras: comp, nivel0: bloq, semAporte: semAp, notas: P.notas, md };
 const pre = document.createElement('pre'); pre.id = 'res'; pre.textContent = JSON.stringify(out); document.body.appendChild(pre);
 '@
 $js = $js.Replace('__APORTE__', $Aporte.ToString([Globalization.CultureInfo]::InvariantCulture)).Replace('__ESTRITO__', $(if ($Estrito) { 'true' } else { 'false' }))

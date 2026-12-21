@@ -90,7 +90,7 @@ SetP $P 'data' (Get-Date).ToString('yyyy-MM-dd')
 foreach ($f in $P.fiis) { if (-not ($D4.fiis.PSObject.Properties.Name -contains $f.ticker)) { throw "parecer 04 sem dados do FII $($f.ticker)" } }
 SetP $P.politicaRF 'ipcaLongoAtual' ([double]$D5.politicaRF.ipcaLongoAtual)
 SetP $P.politicaRF 'fonteTaxa' $D5.politicaRF.fonteTaxa
-# ETFs: SPHQ/VOO em carteira (outros); os 5 restantes viram radar
+# ETFs (dono, 21/12/2026): aporte so em GPUS11/GOLD11/MUND11 (B3, peso fixo por notaAUVP em premissas; o parecer NAO muda o peso); os do exterior sao referencia sem aporte
 $info = @{ XLP = 'Consumer Staples Select Sector SPDR - defensivo (consumo basico EUA)'; VWO = 'Vanguard FTSE Emerging Markets - emergentes'; VEA = 'Vanguard FTSE Developed Markets - mundo desenvolvido ex-EUA'; IXC = 'iShares Global Energy - energia global'; IAU = 'iShares Gold Trust - ouro (hedge)' }
 $rE = @(); $oldE = @{}; foreach ($e0 in @($P.radarEtfs)) { if ($e0) { $oldE[$e0.ticker] = $e0 } }
 foreach ($pr in $D5.etfs.PSObject.Properties) {
@@ -100,6 +100,8 @@ foreach ($pr in $D5.etfs.PSObject.Properties) {
     if ((Has $d 'preco') -and [double]$d.preco -gt 0 -and [double]$o.qtd -gt 0) { SetP $o 'saldo' ([math]::Round([double]$o.qtd * [double]$d.preco, 2)); SetP $o 'precoData' ([string]$d.precoData) } }
   else { $rE += [pscustomobject]@{ ticker = $tk; nome = $tk; info = $info[$tk]; score = [double]$d.score; rank = [int]$d.rank; recomendacao = [string]$d.recomendacao; porque = [string]$d.porque; preco = $(if (Has $d 'preco') { [double]$d.preco } elseif ($oldE[$tk]) { $oldE[$tk].preco } else { $null }); precoData = $(if (Has $d 'precoData') { [string]$d.precoData } elseif ($oldE[$tk]) { $oldE[$tk].precoData } else { $null }); pesoAnticiclico = $(if (Has $d 'pesoAnticiclico') { [double]$d.pesoAnticiclico } else { $null }); vetoAdvogado = $(if ($oldE[$tk]) { $oldE[$tk].vetoAdvogado } else { $null }); limiteAporte = $(if ($oldE[$tk]) { $oldE[$tk].limiteAporte } else { $null }) } }
 }
+# ETFs que o parecer nao citou continuam no radar como referencia (sem aporte)
+foreach ($k0 in $oldE.Keys) { if (-not ($D5.etfs.PSObject.Properties.Name -contains $k0) -and -not ($P.outros | Where-Object { $_.ticker -eq $k0 })) { $rE += $oldE[$k0] } }
 SetP $P 'radarEtfs' $rE
 # ---------------- CONSENSO HUMANIZADO (regra suprema 03/12/2026): o CEO so TRANSCREVE ----------------
 # Consenso final = json do parecer 06 (contraponto construtivo, depois de ler 02-05). Sem consenso do 06 para o ativo => MEDIA das propostas dos cards 02-05.

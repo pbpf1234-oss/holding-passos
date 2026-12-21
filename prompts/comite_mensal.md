@@ -7,7 +7,7 @@ e o `relatorio_aporte_mensal.md` anterior (se existir).
 
 ## 0.5 ARQUITETURA MULTI-AGENTES OBRIGATÓRIA (leia a seção "Arquitetura Multi-Agentes" do `CLAUDE.md`)
 Você, CEO, está **PROIBIDO de fazer a análise fundamentalista sozinho**. As seções 1 e 2 abaixo são executadas pelos subagentes:
-1. **Fase 1:** na MESMA mensagem, chame a ferramenta `Agent` quatro vezes em paralelo (contextos isolados, sem passar opinião sua nem de outro), usando como briefing `prompts/ordem_02_qualitativo.md`, `ordem_03_valuation.md`, `ordem_04_fiis.md` e `ordem_05_macro.md` (mesmos 4 papéis dos cards 02-05 do Maestri: Buffett & Cerrado; Valuation & Quant com margem dinâmica; FIIs Papel & Tijolo da Carteira Ideal de 19; Macro, 7 ETFs e RF anticíclica).
+1. **Fase 1:** na MESMA mensagem, chame a ferramenta `Agent` quatro vezes em paralelo (contextos isolados, sem passar opinião sua nem de outro), usando como briefing `prompts/ordem_02_qualitativo.md`, `ordem_03_valuation.md`, `ordem_04_fiis.md` e `ordem_05_macro.md` (mesmos 4 papéis dos cards 02-05 do Maestri: Buffett & Cerrado; Valuation & Quant com margem dinâmica; FIIs Papel & Tijolo da Carteira Ideal de 19; Macro, ETFs da B3 e RF anticíclica).
 
    Peça a cada um: dados com fonte e data, o que não foi confirmado, e os campos de `premissas.json` que propõe alterar.
 2. **Fase 2:** com os 4 pareceres em mãos, chame o 5º `Agent` (card 06, `prompts/ordem_06_advogado.md`): **Advogado do Diabo & Auditoria** (contesta premissas otimistas, dividend traps, governança/estatais, CRIs e falhas de margem de segurança de cada ativo recomendado).
@@ -38,7 +38,7 @@ Aporte do mês = R$ 1.000,00 + caixa disponível (`contas.brasil.caixa` + proven
 2. Distribuição do aporte pela regra do `01_POLICY.md` (abaixo do mínimo primeiro; nenhuma classe acima do máximo; sem vender).
 3. Dentro de Ações/FIIs: só ativos com veredito COMPRAR e setor < 15%; se nenhum, o valor da classe vai para a próxima prioridade ou fica em caixa.
 4. Renda Fixa: título e vértice indicados pela regra anticíclica. Tesouro: mínimo ~R$ 30.
-5. ETFs (VOO/SPHQ) e Bitcoin: pela banda.
+5. ETFs: só GPUS11 20% / GOLD11 12% / MUND11 68% (fixo, decisão do dono; SPHQ e VOO sem novos aportes). Bitcoin: pela banda.
 
 ## 5. Saídas
 - `relatorio_aporte_mensal.md` (substitua o anterior), com: resumo executivo (5 linhas), tabela de bandas, decisão de RF com as taxas,

@@ -132,8 +132,8 @@ async function main() {
   const dados = JSON.parse(fs.readFileSync(path.join(DIR, 'carteira_dados.json'), 'utf8').replace(/^\uFEFF/, ''));
   const alvos = []; // {chave, simbolo, ref}
   for (const a of dados.ativos || []) {
-    if (a.classe === 'etfs') alvos.push({ chave: a.ticker, ref: a.preco, fontes: [['Yahoo', () => yahoo(a.ticker)], ['Nasdaq', () => nasdaqEtf(a.ticker)]] });
-    else if ((a.classe === 'acoes' || a.classe === 'fiis') && !/\s/.test(a.ticker)) alvos.push({ chave: a.ticker, ref: a.preco, fontes: [['Yahoo', () => yahoo(a.ticker + '.SA')], ['B3', () => b3Oficial(a.ticker)]] });
+    if (a.classe === 'etfs' && a.moeda === 'USD') alvos.push({ chave: a.ticker, ref: a.preco, fontes: [['Yahoo', () => yahoo(a.ticker)], ['Nasdaq', () => nasdaqEtf(a.ticker)]] });
+    else if ((a.classe === 'acoes' || a.classe === 'fiis' || a.classe === 'etfs') && !/\s/.test(a.ticker)) alvos.push({ chave: a.ticker, ref: a.preco, fontes: [['Yahoo', () => yahoo(a.ticker + '.SA')], ['B3', () => b3Oficial(a.ticker)]] });
   }
   // BTC-BRL nao existe no Yahoo (404): principal = Mercado Bitcoin (preco em R$ de exchange brasileira), reserva = Binance; BTC-USD (Yahoo, reserva Coinbase) so deriva R$ se as duas falharem
   const extras = [{ chave: '__FX', ref: dados.fx, fontes: [['Yahoo', () => yahoo('BRL=X')], ['AwesomeAPI', awesomeFx]] },

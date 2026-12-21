@@ -31,14 +31,14 @@ e cheguem a um **consenso humanizado** sobre o **peso-alvo** de cada ativo. Proi
 - **04 (FIIs — 19 fundos):** Tijolo (HGLG11, LVBI11, BTLG11, HGRE11, XPML11, HGRU11, HGBS11, PMLL11, RBVA11, KNRI11, HSLG11, JSRE11, ALZR11) é o núcleo de segurança patrimonial (60% a 70% do bloco FIIs).
   Cobertura de FFO entre 70% e 100% e linearização normal de reservas e carências **jamais bloqueiam** um fundo de tijolo: a qualidade imobiliária comanda o peso.
   Papel & FI-Infra (HGCR11, AFHI11, KNSC11, KNCR11, CDII11, JURO11, IFRI11 — 30% a 40% do bloco): exigir carteira High Grade/Middle Risk saudável, cobertura ≥ 95% e P/VP ≤ 1,00 para compra anticíclica (trava só se P/VP > 1,00).
-- **05 (Macro/Exterior/RF/BTC):** ancora o bloco internacional (25%) em `VOO`, `SPHQ`, `XLP`, complementado por `IAU`, `VEA`, `VWO`, `IXC`; define a estratégia anticíclica de Renda Fixa (15%: Tesouro IPCA+ longo e secundário AAA com FGC na AUVP/BTG) e os 3% em Bitcoin.
+- **05 (Macro/Exterior/RF/BTC):** acompanha o bloco internacional (25%), que por decisão do dono (21/12/2026) recebe aporte só em `GPUS11` 20% / `GOLD11` 12% / `MUND11` 68% (pesos fixos, sem calibragem; SPHQ e VOO sem novos aportes); define a estratégia anticíclica de Renda Fixa (15%: Tesouro IPCA+ longo e secundário AAA com FGC na AUVP/BTG) e os 3% em Bitcoin.
   Emite `consenso` também para cada ETF e para os instrumentos de RF/BTC (se não houver restrição, `tetoExposicaoPct` = 10).
 - **06 (Advogado do Diabo — contraponto construtivo):** **não é bloqueador automático.** Aponta os riscos reais de cada ativo (alavancagem, ciclo, concentração, fusão LVBI11/HGLG11) para ajudar o Comitê a **dosar** o peso:
   reduzir a fatia onde há mais risco e aumentar onde há mais segurança. Só propõe Quarentena no caso "o bicho pegou".
 - **01 (@CEO):** proibido calcular ou analisar sozinho. Despacha, recebe os pareceres e o contraponto do 06, e **consolida o consenso final de peso-alvo** de cada ativo com justificativa executiva clara.
 
 ## 4. Consenso final (Card 06) — bloco json
-O último bloco ```json do parecer 06 traz o consenso final de TODOS os ativos (15 ações, 19 FIIs, 7 ETFs, Tesouro e BTC), depois de ler os pareceres 02–05:
+O último bloco ```json do parecer 06 traz o consenso final de TODOS os ativos (15 ações, 19 FIIs, os 3 ETFs da B3 (GPUS11, GOLD11, MUND11), Tesouro e BTC), depois de ler os pareceres 02–05:
 ```json
 { "consenso": { "TICKER": { "tetoExposicaoPct": 0.0, "risco": "baixo|temporario|alto", "racional": "...", "divergencia": "o que 02/03/04/05 propuseram e por que o 06 ajustou (ou 'sem divergencia')" } },
   "quarentenas": { "TICKER": "motivo 'o bicho pegou' (vazio se nenhuma)" },

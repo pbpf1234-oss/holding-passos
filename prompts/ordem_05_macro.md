@@ -11,7 +11,7 @@ Ações BR 35% (teto 15% por setor) | FIIs 22% | ETFs Internacionais 25% | Tesou
 
 ## Missão
 1. **Ciclo e macro:** juros EUA (Fed funds, curva), Selic e Focus, IPCA 12m e expectativa, curva de juros prefixada (DI1/Tesouro Prefixado), câmbio USD/BRL e valuation global (CAPE/P-L do S&P 500, EM e Europa). Cite fonte, data e hora.
-2. **Ranking de aporte anticíclico entre os 7 ETFs internacionais: SPHQ, VOO, XLP, VWO, VEA, IXC, IAU.** Para cada um: preço, drawdown desde a máxima, P/L, taxa de despesa, papel na carteira e **score 0–10 de atratividade anticíclica**; devolva o **ranking 1–7** e a divisão sugerida do aporte. Hoje só há SPHQ e VOO em carteira; os outros 5 são radar.
+2. **ETFs internacionais — decisão do dono (21/12/2026), não reabrir:** aportes SÓ em **GPUS11 (20%), GOLD11 (12%) e MUND11 (68%)**, todos na B3 em reais, pesos fixos pelas notas AUVP 5/3/17. SPHQ e VOO ficam em carteira sem novos aportes; XLP, VWO, VEA, IXC, IAU são só referência. Para cada um dos 3: preço em R$, o que tem dentro, taxa, drawdown e riscos (câmbio, liquidez). Não proponha outra divisão nem pese por score.
 3. **Renda Fixa anticíclica:**
    - Selic **alta** e curva **aberta** → **travar Prefixado longo com taxa gorda ou IPCA+ > 6,5%** (diga o título e a taxa do dia: IPCA+ 2032/2035/2045, Prefixado 2029/2032/2035, com data/hora e fonte).
    - Selic **baixa** e spread aberto → buscar **CDI+ / %CDI alto** (crédito bancário/FGC no secundário).
@@ -24,10 +24,10 @@ Cite fonte e data de cada número; se não confirmar, escreva "NÃO CONFIRMADO" 
 
 ## Formato (Markdown)
 Seções `## Macro`, `## ETFs (ranking anticíclico)`, `## Renda Fixa`, `## Bitcoin`, `## Rebalanceamento`, `## Agenda`, `## Riscos e recomendações` e um bloco ```json final com
-`{ "politicaRF": {"ipcaLongoAtual": 0.0, "fonteTaxa": "", "faixa": "", "titulo": ""}, "taxasTesouro": {...}, "etfs": { "SPHQ": {"score":0,"rank":0,"recomendacao":"","porque":""}, "...": {} }, "fx": {...}, "aporte": {...} }`.
+`{ "politicaRF": {"ipcaLongoAtual": 0.0, "fonteTaxa": "", "faixa": "", "titulo": ""}, "taxasTesouro": {...}, "etfs": { "GPUS11": {"score":0,"rank":0,"recomendacao":"","porque":""}, "GOLD11": {}, "MUND11": {} }, "fx": {...}, "aporte": {...} }`.
 **A última linha do arquivo deve ser exatamente:** `## FIM DO PARECER`
 
 ## REGRA SUPREMA — CONSENSO HUMANIZADO (OBRIGATÓRIO, ordem do dono 03/12/2026)
 **Leia primeiro `prompts/regra_suprema_consenso.md`** e obedeça: nada de guilhotinas. Pesquise de novo na web (NÃO copie parecer antigo) e sobrescreva seu parecer.
-Tarefas desta rodada: (1) ranking anticíclico com **pesos distintos** dos 7 ETFs (nucleo VOO + SPHQ + XLP = 65–70% do bloco; IAU, VEA, VWO, IXC como proteção); XLP e demais **não ficam em AGUARDAR/zero** só por indicador isolado — calibre o `pesoAnticiclico`;
-(2) estratégia anticíclica de Renda Fixa (Tesouro IPCA+ longo / Selic / secundário AAA com FGC) e Bitcoin (único cripto, 3%); (3) inclua `consenso` (`tetoExposicaoPct`, `risco`, `racional`) para cada ETF no json de `etfs`.
+Tarefas desta rodada: (1) acompanhar GPUS11, GOLD11 e MUND11 (pesos fixos 20/12/68, sem `pesoAnticiclico` e sem propor mudança);
+(2) estratégia anticíclica de Renda Fixa (Tesouro IPCA+ longo / Selic / secundário AAA com FGC) e Bitcoin (único cripto, 3%); (3) no json de `etfs` traga só os 3 da B3.

@@ -176,19 +176,28 @@ foreach ($r in @($P.radarEtfs)) {
   $obj = [ordered]@{
     id = $r.ticker; ticker = $r.ticker; nome = $r.nome; classe = 'etfs'; setor = [string][char]0x2014; moeda = 'USD'
     qtd = 0; pm = $null; preco = $(if ($null -ne $r.preco) { [double]$r.preco } else { $null }); nota = $null; notaMax = 10; teto = $null; status = (U 'Saudável'); radar = $true; score = $r.score
-    val = [ordered]@{ radar = $true; info = $r.info; veredito = 'RADAR ANTICICLICO'; tese = $r.porque; rank = $r.rank; recomendacao = $r.recomendacao; pesoAnticiclico = $r.pesoAnticiclico; precoData = $r.precoData; veto = [string]$r.vetoAdvogado; consenso = $r.consenso }
+    val = [ordered]@{ radar = $true; semAporte = (U 'Só referência: sem aporte por decisão do dono (aportes pequenos demais para remessa ao exterior)'); info = $r.info; veredito = 'RADAR ANTICICLICO'; tese = $r.porque; rank = $r.rank; recomendacao = $r.recomendacao; pesoAnticiclico = $r.pesoAnticiclico; precoData = $r.precoData; veto = [string]$r.vetoAdvogado; consenso = $r.consenso }
   }
+  # sem aporte: textos antigos de "compre" do card 05 nao vao para o app
+  $obj.val.tese = $obj.val.semAporte; $obj.val.recomendacao = $null; $obj.val.pesoAnticiclico = $null; $obj.val.consenso = $null
   [void]$ativos.Add($obj)
 }
 
 # ---------------- RF, ETFs, BTC, Caixa ----------------
+# Internacional (decisao do dono, 21/12/2026): aporte SO nos ETFs com notaAUVP (B3), em divisao fixa pelo peso das notas; os demais ficam sem aporte.
+$somaAUVP = 0.0; foreach ($o in $P.outros) { if ($o.classe -eq 'etfs' -and [double]$o.notaAUVP -gt 0) { $somaAUVP += [double]$o.notaAUVP } }
 foreach ($o in $P.outros) {
+  $peso = $null; $semAp = $null; $cons = $o.consenso; $ver0 = $o.veredito; $rec0 = $o.recomendacao; $tese0 = $o.porque
+  if ($o.classe -eq 'etfs') {
+    if ([double]$o.notaAUVP -gt 0) { $peso = Rnd ([double]$o.notaAUVP / $somaAUVP * 100) 2; $cons = [ordered]@{ tetoExposicaoPct = 10; risco = 'baixo'; racional = (U ('Divisão fixa decidida pelo dono: nota AUVP ' + $o.notaAUVP + ' de ' + $somaAUVP + '.')) } }
+    else { $semAp = (U 'Mantido no exterior, sem novos aportes por decisão do dono'); $ver0 = $semAp; $tese0 = $semAp; $rec0 = $null; $cons = $null }
+  }
   $id = if ($o.id) { $o.id } else { $o.ticker }
   $moeda = if ($o.moeda) { $o.moeda } else { 'BRL' }
   [void]$ativos.Add([ordered]@{
     id = $id; ticker = $o.ticker; classe = $o.classe; setor = [string][char]0x2014; moeda = $moeda; qtd = $o.qtd
     pm = $(if ([double]$o.qtd -gt 0) { Rnd ($o.investido / $o.qtd) 4 } else { $null }); preco = $(if ([double]$o.qtd -gt 0) { Rnd ($o.saldo / $o.qtd) 4 } else { [double]$o.preco }); nota = $null; notaMax = 10; teto = $null; status = (U 'Saudável')
-    nota1 = $false; score = $o.score; val = [ordered]@{ info = $o.info; investido = $o.investido; saldo = $o.saldo; veredito = $o.veredito; rank = $o.rank; recomendacao = $o.recomendacao; tese = $o.porque; pesoAnticiclico = $o.pesoAnticiclico; pesoRF = $o.pesoRF; precoData = $o.precoData; veto = [string]$o.vetoAdvogado; consenso = $o.consenso }
+    nota1 = $false; score = $o.score; val = [ordered]@{ info = $o.info; investido = $o.investido; saldo = $o.saldo; veredito = $ver0; rank = $o.rank; recomendacao = $rec0; tese = $tese0; pesoAnticiclico = $o.pesoAnticiclico; pesoRF = $o.pesoRF; precoData = $o.precoData; veto = [string]$o.vetoAdvogado; consenso = $cons; notaAUVP = $o.notaAUVP; pesoFixo = $peso; semAporte = $semAp }
   })
 }
 
@@ -219,17 +228,17 @@ foreach ($a in $ativos) {
   $nt = $null; $g = $a.classe; $gpct = 100.0
   if ($a.classe -eq 'acoes' -and $a.val.notaFinal) { $nt = [double]$a.val.notaFinal }
   elseif ($a.classe -eq 'fiis') { $g = 'fiis-' + $a.tipoF; $gpct = $(if ($a.tipoF -eq 'Papel') { 30.0 } else { 70.0 }); if ($null -ne $a.nota) { $nt = [double]$a.val.notaFinal } }
-  elseif ($a.classe -eq 'etfs' -and $null -ne $a.score) { $nt = [double]$a.score }
+  elseif ($a.classe -eq 'etfs') { if ($a.val.pesoFixo) { $nt = [double]$a.val.pesoFixo } }
   elseif ($a.classe -in 'tesouro', 'cripto') { $nt = 1.0 }
   $gp[$a.id] = @{ g = $g; pct = $gpct; nota = $nt }
   if ($null -ne $nt) { $gn[$g] = [double]$gn[$g] + $nt }
 }
 foreach ($a in $ativos) {
   $v = $a.val; $x = $gp[$a.id]; $badge = $null
-  if ($a.radar) { $badge = $(if ($v.trava) { 'TRAVADO P/VP > 1' } else { 'RADAR ANTICICLICO' }) }
+  if ($a.classe -eq 'etfs') { $badge = $(if ($v.semAporte) { 'SEM APORTE' } else { 'APORTE FIXO' }) }
+  elseif ($a.radar) { $badge = $(if ($v.trava) { 'TRAVADO P/VP > 1' } else { 'RADAR ANTICICLICO' }) }
   elseif ($a.classe -eq 'fiis' -and $a.tipoF -eq 'Papel' -and [double]$a.val.pvp -gt 1.0) { $badge = 'TRAVADO P/VP > 1' }
   elseif ($a.classe -in 'acoes', 'fiis') { $badge = $(if ($v.veredito -eq 'COMPRAR' -and -not $v.obs) { 'COMPRAR' } else { 'AGUARDAR' }) }
-  elseif ($a.classe -eq 'etfs') { $badge = $(if ($v.recomendacao -eq 'COMPRAR') { 'COMPRAR' } else { 'AGUARDAR' }) }
   $pCA = $null; $pCAl = $null
   if ($null -ne $x.nota -and $gn[$x.g] -gt 0) { $pCAl = $x.nota / $gn[$x.g] * $x.pct }
   $pCt = [double]$porClasse[$a.classe]; if ($pCt -gt 0) { $pCA = $vl[$a.id] / $pCt * 100 }

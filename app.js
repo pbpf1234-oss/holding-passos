@@ -153,7 +153,7 @@ function escolas(a) {
   else if (isFII(a)) { const y = yRec(a), c = cobertura(a); o.push((highGrade(a) ? 'High Grade ' : '') + tipoFII(a)); if (a.vp > 0) o.push('P/VP real ' + nf(pvEf(a))); if (y != null) o.push('yield rec. ' + nf(y, 1) + '%'); if (pFFO(a)) o.push('P/FFO ' + nf(pFFO(a), 1)); if (c != null) o.push('cobertura ' + nf(c * 100, 0) + '%'); }
   return o.join(' · ');
 }
-function nivelTxt(n, a) { return n === 1 ? (a && a.classe === 'fiis' ? 'Nível 1 (P/VP ≤ 1,00)' : 'Nível 1 (Abaixo do Teto)') : n === 2 ? 'Nível 2 (Qualidade Plausível)' : 'Bloqueio total (Nível 0)'; }
+function nivelTxt(n, a) { return a && a.val && a.val.pesoFixo ? 'Divisão fixa (nota AUVP)' : n === 1 ? (a && a.classe === 'fiis' ? 'Nível 1 (P/VP ≤ 1,00)' : 'Nível 1 (Abaixo do Teto)') : n === 2 ? 'Nível 2 (Qualidade Plausível)' : 'Bloqueio total (Nível 0)'; }
 function consTxt(a) { const c = a.val && a.val.consenso; return c && c.racional ? `Comitê: teto ${nf(c.tetoExposicaoPct != null ? c.tetoExposicaoPct : (S.settings.capAtivo || 10), 1)}% — ${c.racional}` : ''; }
 // Caixa livre informado pelo dono na tela de aporte. So a base oficial decide se ele foi aceito (caixaDecididos).
 function caixaServidor() { const a = S.ativos.find(k => k.id === 'CAIXA'); return a ? vAt(a) : 0; }
@@ -654,7 +654,7 @@ function lancRecomputar(ativos, ops, aplicados, criar) {
   return ativos;
 }
 // </LANC-PURO>
-const lancCriar = o => mk(o.ticker, o.classe || 'acoes', '—', 0, 0, null, o.classe === 'fiis' ? 13 : 10, { preco: o.preco, moeda: o.classe === 'etfs' ? 'USD' : 'BRL' });
+const lancCriar = o => mk(o.ticker, o.classe || 'acoes', '—', 0, 0, null, o.classe === 'fiis' ? 13 : 10, { preco: o.preco, moeda: o.classe === 'etfs' && !/11$/.test(o.ticker) ? 'USD' : 'BRL' });
 const lancRefazer = () => lancRecomputar(S.ativos, S.ops, S.lancApl, lancCriar);
 const lancPend = t => S.ops.filter(o => !o.aplicado && !o.cancelando && (t == null || o.ticker === t));
 function lancFmt(o) { const a = S.ativos.find(k => k.ticker === o.ticker), m = a && a.moeda === 'USD' ? 'US$ ' : 'R$ '; return `${dBR(o.data)} · <b>${esc(o.ticker)}</b> · ${o.tipo === 'venda' ? 'venda' : 'compra'} de ${fin(o.qtd, 8)} a ${m}${nf(o.preco, 4)}${o.taxas ? ' (taxas ' + m + nf(o.taxas) + ')' : ''}`; }
@@ -751,11 +751,12 @@ function calcular() {
     return `<div class="buy"><div><b>${esc(a.ticker)}</b> <span class="mut sm">${esc(c.classe)}${a.setor !== '—' ? ' · ' + esc(a.setor) : ''} · ${nivelTxt(c.nivel, a)}</span><div class="sm mut">${a.nota != null ? 'Nota ' + nf(a.nota, 1) + '/' + a.notaMax : ''}${pvEf(a) != null ? ' · P/VP ' + nf(pvEf(a)) : ''}${tetoEf(a) ? ' · teto ' + nf(tetoEf(a)) : ''}${escolas(a) ? '<br>' + escolas(a) : ''}${consTxt(a) ? '<br><i>' + esc(consTxt(a)) + '</i>' : ''}</div></div>
       <div style="text-align:right"><b>${qtxt}</b><div class="sm mut">${c.frac || a.nota1 ? '' : '@ ' + sym + ' ' + nf(px(a)) + ' = '}${a.nota1 ? '' : brl(c.valor)}</div></div></div>`;
   }).join('') : '<p class="mut">Nenhuma compra sugerida.</p>';
+  const inter = (P.rank.etfs || []).map(x => `<div class="sm" style="padding:2px 0">${x.ok ? `<b>${esc(x.a.ticker)}</b> — ${nf(x.score, 0)}% do aporte Internacional` : `<span class="mut">${esc(x.a.ticker)} — ${esc(x.reasons.join('; '))}</span>`}</div>`).join('');
   const rk = ['acoes', 'fiis'].map(id => {
     const r = P.rank[id]; if (!r) return '';
     const nm = S.classes.find(c => c.id === id).nome;
     return `<h3>Ranking — ${nm}</h3>` + r.map((x, i) => `<div class="sm" style="padding:2px 0">${x.ok ? `<b>${i + 1}. ${esc(x.a.ticker)}</b> — ${nivelTxt(x.nivel, x.a)} · teto ${nf(x.tetoPct, 1)}% · Nota Final ${nf(x.score, 2)} (Cerrado ${nf(nNorm(x.a), 1)}${pvEf(x.a) != null ? ', P/VP ' + nf(pvEf(x.a)) : ''})${escolas(x.a) ? ' — ' + escolas(x.a) : ''}` : `<span class="mut">✕ ${esc(x.a.ticker)} — ${esc(x.reasons.join('; '))}</span>`}</div>`).join('');
-  }).join('');
+  }).join('') + (inter ? '<h3>Internacional (divisão fixa)</h3>' + inter : '');
   $('#aOut').innerHTML = `
   <div class="card hero"><div class="kpi"><div><small>Patrimônio atual</small><b>${brl(P.T)}</b></div><div><small>Pós-aporte</small><b>${brl(P.Tn)}</b></div><div><small>Caixa liberado</small><b>${brl(P.caixa)}</b></div><div><small>Distribuído</small><b style="color:var(--ok)">${brl(P.gasto)}</b></div><div><small>Sobra (carregar)</small><b style="color:${P.sobra > .5 ? 'var(--warn)' : 'inherit'}">${brl(P.sobra)}</b></div><div><small>Compras sugeridas</small><b>${P.compras.length}</b></div></div></div>
   <div class="card"><h2>Distribuição por classe</h2><table><tr><th>Classe</th><th>Hoje</th><th>Banda</th><th>Aporte</th><th>Depois</th></tr>${clRows}</table></div>
@@ -823,7 +824,7 @@ function r3() {
   lista(); pareceres();
 }
 // Badges e pesos vêm prontos do motor (a.badge, a.pesos): o frontend só LÊ — nenhuma conta aqui.
-const BADGE_CLS = { 'COMPRAR': 'ok', 'AGUARDAR': 'warn', 'RADAR ANTICICLICO': 'info', 'TRAVADO P/VP > 1': 'bad' };
+const BADGE_CLS = { 'APORTE FIXO': 'ok', 'SEM APORTE': 'info', 'COMPRAR': 'ok', 'AGUARDAR': 'warn', 'RADAR ANTICICLICO': 'info', 'TRAVADO P/VP > 1': 'bad' };
 const badgeHTML = a => a.badge ? `<span class="chip ${BADGE_CLS[a.badge] || 'info'}">${esc(a.badge)}</span>` : '';
 const pesosHTML = a => {
   const p = a.pesos; if (!p) return '';
@@ -1393,7 +1394,7 @@ async function atualizarPrecos(manual) {
     if (btc && !btc.nota1 && !cobertos.has('BTC')) {
       try { let p; try { p = (await getJSON('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=brl')).bitcoin.brl; } catch (e) { p = parseFloat((await getJSON('https://economia.awesomeapi.com.br/json/last/BTC-BRL')).BTCBRL.bid); } if (!(p > 0)) throw 0; btc.preco = p; ok.push('BTC'); } catch (e) { fail.push('BTC'); }
     }
-    for (const a of S.ativos.filter(k => k.classe === 'etfs' && !cobertos.has(k.ticker))) {
+    for (const a of S.ativos.filter(k => k.classe === 'etfs' && k.moeda === 'USD' && !cobertos.has(k.ticker))) {
       try {
         const j = await getJSON('https://corsproxy.io/?' + encodeURIComponent(`https://query1.finance.yahoo.com/v8/finance/chart/${a.ticker}`), 12000);
         const m = j.chart.result[0].meta, c = num(m.regularMarketPrice); if (!(c > 0)) throw 0;

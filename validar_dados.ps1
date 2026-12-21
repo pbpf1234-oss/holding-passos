@@ -43,7 +43,14 @@ foreach ($a in $D.ativos) { Chk (-not ($UNITS_PROIBIDAS -contains $a.ticker)) ("
 # Carteira Ideal de 19 FIIs (13 Tijolo + 6 Papel/FI-Infra) + IFRI11 em monitoramento; ETFs-alvo; trava de P/VP > 1 nos de papel; pesos-alvo fecham
 $IDEAL = @('HGLG11','LVBI11','BTLG11','HGRE11','XPML11','HGRU11','HGBS11','PMLL11','RBVA11','KNRI11','HSLG11','JSRE11','ALZR11','HGCR11','AFHI11','KNSC11','KNCR11','CDII11','JURO11','IFRI11')
 foreach ($t in $IDEAL) { Chk ($byId.ContainsKey($t)) "carteira ideal de FIIs: falta $t" }
-foreach ($t in @('SPHQ','VOO','XLP','VWO','VEA','IXC','IAU')) { Chk ($byId.ContainsKey($t)) "ETF-alvo ausente: $t" }
+# Internacional (dono, 21/12/2026): 3 ETFs da B3 com divisao fixa 5/3/17 (20/12/68); ETFs no exterior sem novos aportes
+$AUVP = @{ GPUS11 = 5; GOLD11 = 3; MUND11 = 17 }
+foreach ($t in $AUVP.Keys) {
+  Chk ($byId.ContainsKey($t)) "ETF-alvo ausente: $t"
+  if ($byId.ContainsKey($t)) { $a = $byId[$t]; Chk ($a.moeda -eq 'BRL') "$t : moeda deve ser BRL"; Near $a.val.pesoFixo (R2 ($AUVP[$t] / 25 * 100)) 0.001 "$t : peso fixo da nota AUVP"; Chk (-not $a.val.semAporte) "$t : nao pode estar sem aporte" }
+}
+foreach ($t in @('SPHQ','VOO')) { Chk ($byId.ContainsKey($t)) "posicao no exterior ausente: $t" }
+foreach ($a in $D.ativos) { if ($a.classe -eq 'etfs' -and -not $AUVP.ContainsKey([string]$a.ticker)) { Chk ([bool]$a.val.semAporte) ($a.ticker + ': ETF fora dos 3 da B3 precisa estar sem aporte') } }
 foreach ($a in $D.ativos) {
   if ($a.classe -eq 'fiis' -and $a.tipoF -eq 'Papel') {
     $pv = $a.val.pvp; if ($a.val.radar -and $null -ne $a.val.pvp) { $pv = $a.val.pvp }

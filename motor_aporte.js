@@ -8,6 +8,8 @@
  *  - Todo o resto e ELEGIVEL e recebe peso proporcional a (qualidade x risco): o consenso do Comite grava em val.consenso.tetoExposicaoPct o teto de
  *    exposicao calibrado do ativo (ex.: 2% ou 4% em vez de 10%); o peso na distribuicao e reduzido na mesma proporcao (teto/10).
  *  - Base = Patrimonio POS-APORTE Tn = Atual + Aporte (caixa liberado). Metas de classe (35/25/22/15/3), teto 10%/ativo, 15%/setor, Papel <= 40% dos FIIs.
+ *  - Internacional (dono, 21/12/2026): so os ETFs da B3 com val.pesoFixo (nota AUVP) recebem aporte, em divisao FIXA e cotas inteiras;
+ *    val.semAporte (ETFs no exterior) conta no peso da classe, mas nao compra. O excedente do teto de 10% nao vai para os outros ETFs.
  *  - Rotulos: Nivel 1 (Abaixo do Teto) = preco <= preco-teto (acoes) / P/VP <= 1 ou teto Gordon (FIIs); Nivel 2 (Qualidade Plausivel) = acima do teto,
  *    mas com qualidade; modo estrito = so Nivel 1 e sobra em caixa.
  */
@@ -41,8 +43,10 @@
     const semTetoAtivo = a => false;   // o teto de 10% vale para TODO ativo/titulo (RF: IPCA+ 2035 e 2045 dividem a verba)
     const setorDe = a => (a.setor && a.setor !== '—' && (a.classe === 'acoes' || a.classe === 'fiis')) ? a.setor : null;
     // consenso do Comite: teto de exposicao calibrado (% do patrimonio pos-aporte) e fator de risco proporcional (teto / teto padrao)
-    const tetoPct = a => { const c = V(a).consenso; return (c && c.tetoExposicaoPct != null && +c.tetoExposicaoPct >= 0) ? Math.min(+c.tetoExposicaoPct, capAPct) : capAPct; };
+    const tetoPct = a => { const c = V(a).pesoFixo > 0 ? null : V(a).consenso; return (c && c.tetoExposicaoPct != null && +c.tetoExposicaoPct >= 0) ? Math.min(+c.tetoExposicaoPct, capAPct) : capAPct; };
     const capAx = a => tetoPct(a) / 100 * Tn;
+    const fixo = a => V(a).pesoFixo > 0;
+    const emCotas = a => LOTE[a.classe] || (a.classe === 'etfs' && a.moeda !== 'USD');   // B3 so vende cota inteira
     const fRisco = a => Math.max(0.05, tetoPct(a) / capAPct);
     const headA = (a, T0) => capAx(a) - vAt(a) - (ctx.bv[a.id] || 0) - ((T0 && T0[a.id]) || 0);
     // grupo Papel/FI-Infra: no maximo 40% da classe FIIs pos-aporte (banda Tijolo x Papel 70/30, ate 60/40)
@@ -55,6 +59,7 @@
     function classificar(a) {
       const r = [], v = V(a), c = a.classe;
       if (c === 'caixa') return { ok: false, reasons: ['caixa: liberado para investir'] };
+      if (v.semAporte) return { ok: false, n1ok: false, reasons: [v.semAporte], semAporte: true };
       // NIVEL 0 = so "o bicho pegou" (status gravado pelo Comite) + impossibilidade pratica (sem preco) + trava de agio do Papel
       if (a.status && !/^Sa/i.test(a.status)) r.push(/^Quar/i.test(a.status) ? 'em quarentena (risco real de quebra/fraude/prejuizo cronico/governanca terminal)' : 'perda de fundamento');
       if (!(px(a) > 0)) r.push('sem preco atual');
@@ -87,6 +92,25 @@
       c.un += un; c.valor += valor; if (nivel === 1) c.n1 += valor; else c.n2 += valor;
       ctx.bv[a.id] = (ctx.bv[a.id] || 0) + valor; for (const s of keysDe(a)) ctx.secAdd[s] = (ctx.secAdd[s] || 0) + valor;
     }
+    // divisao fixa: cada ETF recebe a sua fatia do TOTAL ja colocado na classe neste plano; cota inteira, no maximo meia cota acima da fatia
+    function alocarFixo(items, budget, nivel) {
+      if (budget <= 0.005 || !items.length) return budget;
+      const sw = items.reduce((s, i) => s + i.w, 0), ja = i => ctx.bv[i.a.id] || 0;
+      const total = budget + items.reduce((s, i) => s + ja(i), 0), alvo = i => i.w / sw * total - ja(i);
+      const buy = {}; let rem = budget;
+      for (const min of [1, 0.5]) for (let g = 0; g < 2000; g++) {   // 1o as cotas inteiras da fatia; depois arredonda
+        let best = null;
+        for (const i of items) {
+          const p = pB(i.a); if (!(p > 0) || p > rem + 1e-9) continue;
+          const b = (buy[i.a.id] || 0) * p, def = alvo(i) - b;
+          if (def < min * p - 1e-9 || vAt(i.a) + ja(i) + b + p > capAx(i.a) + 1e-9) continue;
+          if (!best || def > best.def) best = { i, def, p };
+        }
+        if (!best) break; buy[best.i.a.id] = (buy[best.i.a.id] || 0) + 1; rem -= best.p;
+      }
+      for (const i of items) { const un = buy[i.a.id] || 0; if (un > 0) reg(i.a, un, un * pB(i.a), nivel); }
+      return rem;
+    }
     // aloca 'budget' entre 'items' (w>0); devolve a sobra nao colocada
     function alocar(items, budget, nivel, cid) {
       if (budget <= 0.005 || !items.length) return budget;
@@ -116,6 +140,7 @@
         const sg = {}; for (const a of elig) sg[tipo(a)] = (sg[tipo(a)] || 0) + bw(a);
         for (const a of elig) out.push({ a, w: (bw(a) / sg[tipo(a)]) * (PCT_GRUPO[tipo(a)] || 30) });
       } else if (elig.length && elig[0].classe === 'acoes') for (const a of elig) out.push({ a, w: Math.pow(qOf(a), 3) * fRisco(a) });
+      else if (elig.length && elig[0].classe === 'etfs' && elig.some(fixo)) for (const a of elig) out.push({ a, w: +V(a).pesoFixo || 0 });
       else if (elig.length && elig[0].classe === 'etfs') for (const a of elig) out.push({ a, w: (V(a).pesoAnticiclico != null && +V(a).pesoAnticiclico > 0 ? +V(a).pesoAnticiclico : (+a.score > 0 ? +a.score : 1)) * fRisco(a) });
       else for (const a of elig) out.push({ a, w: (V(a).pesoRF != null ? +V(a).pesoRF : 1) * fRisco(a) });
       return out;
@@ -127,6 +152,7 @@
       const elig = cl.filter(x => x.ok).map(x => x.a);
       // COMITE HUMANIZADO: o peso vem da qualidade x risco (consenso); o preco so decide o rotulo Nivel 1/2 no modo normal.
       // Modo estrito: alem da qualidade, so abaixo do preco-teto (acoes) / P/VP <= 1,00 ou teto Gordon (FIIs) e sem Nivel 2.
+      if (cid === 'etfs' && elig.some(fixo)) return alocarFixo(pesosNivel(elig.filter(fixo), 1), rem, 1);
       const abaixo = abaixoTeto;
       const base = (cid === 'acoes' || cid === 'fiis') ? elig.filter(a => !inp.estrito || abaixo(a)) : elig;
       rem = alocar(pesosNivel(base, 1), rem, 1, cid);
@@ -164,7 +190,7 @@
     function compras_classe(id) { return Object.values(compras).filter(c => c.a.classe === id).reduce((s, c) => s + c.valor, 0); }
 
     // ---------- saida ----------
-    const lista = Object.values(compras).map(c => ({ ...c, classe: (byId[c.a.classe] || {}).nome || c.a.classe, frac: !LOTE[c.a.classe], nivel: nivelDe(c.a) })).filter(c => c.valor > 0.004);
+    const lista = Object.values(compras).map(c => ({ ...c, classe: (byId[c.a.classe] || {}).nome || c.a.classe, frac: !emCotas(c.a), nivel: nivelDe(c.a) })).filter(c => c.valor > 0.004);
     const gasto = lista.reduce((s, c) => s + c.valor, 0);
     const sobraFinal = investivel - gasto;
     const apl = {}; for (const c of lista) apl[c.a.classe] = (apl[c.a.classe] || 0) + c.valor;
@@ -178,7 +204,7 @@
       rank[id] = ativos.filter(a => a.classe === id).map(a => {
         const r = classificar(a), c = compras[a.id];
         const dyn = []; if (r.ok && c && (vAt(a) + (ctx.bv[a.id] || 0)) >= capAx(a) - px(a) * (a.moeda === 'USD' ? fx : 1) - 1e-9) dyn.push('atingiu o teto calibrado de exposicao (' + R2(tetoPct(a)) + '% do patrimonio' + (tetoPct(a) < capAPct ? ', calibrado pelo Comite' : '') + ')');
-        return { a, ok: r.ok, reasons: r.reasons.concat(dyn), score: (a.classe === 'acoes' || a.classe === 'fiis') ? qOf(a) : (V(a).pesoAnticiclico != null ? +V(a).pesoAnticiclico : (+a.score || 0)), nivel: !r.ok ? 0 : nivelDe(a), tetoPct: R2(tetoPct(a)), racional: (V(a).consenso && V(a).consenso.racional) || null };
+        return { a, ok: r.ok, semAporte: !!r.semAporte, reasons: r.reasons.concat(dyn), score: (a.classe === 'acoes' || a.classe === 'fiis') ? qOf(a) : V(a).pesoFixo > 0 ? +V(a).pesoFixo : (V(a).pesoAnticiclico != null ? +V(a).pesoAnticiclico : (+a.score || 0)), nivel: !r.ok ? 0 : nivelDe(a), tetoPct: R2(tetoPct(a)), racional: (V(a).consenso && V(a).consenso.racional) || null };
       }).sort((p, q) => (q.ok - p.ok) || (q.score - p.score));
     }
     // ---------- auditoria ----------
@@ -196,7 +222,7 @@
       maiorAtivo: maxA.id ? { ticker: maxA.id, pct: R2(maxA.pct) } : null, maiorSetor: maxS ? { setor: maxS, pct: R2(sPos[maxS] / Tn * 100) } : null,
       violacoesAtivo: violA, violacoesSetor: violS, nivel0Comprado,
       fiisComNotaETeto: fiisN.filter(a => a.nota != null && a.teto > 0).length + '/' + fiisN.length,
-      etfsComNotaEPreco: etfsN.filter(a => (a.score != null || V(a).pesoAnticiclico != null) && px(a) > 0).length + '/' + etfsN.length,
+      etfsComNotaEPreco: etfsN.filter(a => !V(a).semAporte && (V(a).pesoFixo > 0 || a.score != null || V(a).pesoAnticiclico != null) && px(a) > 0).length + '/' + etfsN.filter(a => !V(a).semAporte).length,
       classesPosAporte: cl.map(x => ({ id: x.c.id, meta: x.c.meta, posPct: R2(x.posPct) }))
     };
     if (sobraFinal > 1) notas.push('Sobra nao alocada: R$ ' + R2(sobraFinal).toFixed(2) + ' (todos os elegiveis no teto ou sem lote que caiba).');

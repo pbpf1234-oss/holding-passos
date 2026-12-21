@@ -63,5 +63,5 @@ Ke ≥ 13% (13% tijolo high grade; 14% demais) e g ≤ 4% (3,5% para lajes e sho
 Compra exige preço ≤ Justo × 0,80 **e** P/VP ≤ 1,05.
 
 ## 7. ETFs internacionais e Bitcoin
-- ETFs (VOO, SPHQ): aporte passivo pela banda, sem valuation individual; exposição cambial é desejada (diversificação).
+- ETFs (GPUS11, GOLD11, MUND11, na B3): aporte passivo em divisão fixa 20/12/68 (decisão do dono, 21/12/2026), sem valuation individual; SPHQ e VOO ficam sem novos aportes; exposição cambial é desejada (diversificação).
 - Bitcoin: alocação fixa de 3%, rebalanceada por aporte; nunca acima de 4%. Sem valuation.

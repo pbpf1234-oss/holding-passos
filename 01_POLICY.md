@@ -5,7 +5,7 @@
 |---|---|---|---|---|
 | Ações BR | 35% | 30% | 40% | Abaixo: prioridade de aporte. Acima: aporte zero na classe. |
 | Renda Fixa | 15% | 10% | 20% | Idem — ver Política Anticíclica (seção 3). |
-| Internacional (7 ETFs em US$: SPHQ, VOO, XLP, VWO, VEA, IXC, IAU) | 25% | 20% | 30% | Idem. |
+| Internacional (aportes só em GPUS11 20% / GOLD11 12% / MUND11 68%, na B3; SPHQ e VOO mantidos sem novos aportes) | 25% | 20% | 30% | Idem. |
 | FIIs (19 fundos: 70% Tijolo / 30% Papel; até 60/40 se Papel abrir P/VP < 1,00) | 22% | 17% | 27% | Idem. |
 | Bitcoin | 3% | 2% | 4% | Idem. Nunca acima de 4%. |
 
