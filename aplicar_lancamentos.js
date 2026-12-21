@@ -60,13 +60,74 @@ const reCampo = nome => new RegExp('("' + nome + '"\\s*:\\s*)(-?\\d+(?:\\.\\d+)?
 function lerCampo(trecho, nome) { const m = trecho.match(reCampo(nome)); return m ? (m[2] === 'null' ? null : Number(m[2])) : undefined; }
 function setCampo(trecho, nome, v) { return trecho.replace(reCampo(nome), (_, p) => p + (v == null ? 'null' : String(v))); }
 
-function aplicarNoTexto(texto, ops) {
+// ───── Cadastro automatico: so o que ja esta na politica (radar de ETFs, carteira/radar do premissas, Tesouro Direto oficial) ─────
+// Faixa [ini, fim] dos colchetes da lista "nome" e de cada objeto dentro dela (respeita strings).
+function lista(texto, nome) {
+  const m = new RegExp('"' + nome + '"\\s*:\\s*\\[').exec(texto); if (!m) return null;
+  const ini = m.index + m[0].length - 1, itens = []; let nivel = 0, str = false, a = -1;
+  for (let i = ini; i < texto.length; i++) {
+    const c = texto[i];
+    if (str) { if (c === '\\') i++; else if (c === '"') str = false; continue; }
+    if (c === '"') str = true;
+    else if (c === '[' || c === '{') { if (++nivel === 2 && c === '{') a = i; }
+    else if (c === ']' || c === '}') { if (nivel === 2 && c === '}') itens.push([a, i + 1]); if (--nivel === 0) return { ini, fim: i, itens }; }
+  }
+  return null;
+}
+function inserir(texto, nome, obj) {
+  const L = lista(texto, nome); if (!L) throw new Error(`lista "${nome}" nao encontrada em premissas.json`);
+  const nl = texto.includes('\r\n') ? '\r\n' : '\n';
+  const novo = JSON.stringify(obj, null, 4).split('\n').join(nl + '        ');
+  const corte = L.itens.length ? L.itens[L.itens.length - 1][1] : L.ini + 1;
+  return texto.slice(0, corte) + (L.itens.length ? ',' : '') + nl + '        ' + novo + texto.slice(corte);
+}
+function remover(texto, nome, k) {
+  const L = lista(texto, nome), it = L.itens;
+  const [a, b] = it.length === 1 ? [L.ini + 1, L.fim] : k + 1 < it.length ? [it[k][0], it[k + 1][0]] : [it[k - 1][1], it[k][1]];
+  return texto.slice(0, a) + texto.slice(b);
+}
+// Devolve o nome oficial do ativo e, se ele so existe no radar de ETFs ou no Tesouro cotado, cria a posicao zerada em "outros".
+// Ticker fora dessas listas volta como veio (e e recusado adiante). `tesouro` = bloco tesouro do cotacoes.json.
+function cadastrar(texto, ticker, tesouro = {}) {
+  const P = JSON.parse(texto), chave = String(ticker).trim().toUpperCase();
+  const igual = t => String(t).toUpperCase() === chave;
+  const posicao = ['acoes', 'fiis', 'outros'].flatMap(k => P[k] || []).find(a => igual(a.ticker));
+  if (posicao) return { texto, ticker: posicao.ticker, novo: false };
+  const zerado = { qtd: 0, investido: 0, saldo: 0 };
+  const k = (P.radarEtfs || []).findIndex(r => igual(r.ticker));
+  if (k >= 0) {
+    const { ticker: t, nome, preco, limiteAporte, travaQualidade, ...resto } = P.radarEtfs[k];
+    const obj = { ticker: t, classe: 'etfs', moeda: 'USD', ...zerado, preco, ...resto, veredito: 'Posição cadastrada pelo lançamento do app (era radar).' };
+    texto = inserir(remover(texto, 'radarEtfs', k), 'outros', obj); JSON.parse(texto);
+    return { texto, ticker: t, novo: true };
+  }
+  const t = Object.keys(tesouro || {}).find(igual);
+  if (t && /^Tesouro (IPCA\+|Prefixado|Selic|RendA\+|Educa\+)( com Juros Semestrais)? \d{4}$/.test(t)) {
+    const q = tesouro[t];
+    texto = inserir(texto, 'outros', {
+      ticker: t, classe: 'tesouro', ...zerado, preco: q.pu, info: `Tesouro Direto · vencimento ${String(q.vencimento || '').split('-').reverse().join('/')} · taxa ${String(q.taxa).replace('.', ',')}% em ${String(q.data).split('-').reverse().join('/')}`,
+      veredito: 'Posição cadastrada pelo lançamento do app; aguarda parecer do Comitê.', vetoAdvogado: null
+    });
+    JSON.parse(texto);
+    return { texto, ticker: t, novo: true };
+  }
+  return { texto, ticker, novo: false };
+}
+function lerTesouro(arqPremissas) {
+  try { return JSON.parse(fs.readFileSync(path.join(path.dirname(arqPremissas), 'cotacoes.json'), 'utf8').replace(/^\uFEFF/, '')).tesouro || {}; }
+  catch (e) { return {}; }
+}
+
+function aplicarNoTexto(texto, ops, { tesouro } = {}) {
   const P = JSON.parse(texto);
   const ja = new Set((P.lancamentosAplicados || []).map(String));
   const novos = ops.filter(o => !ja.has(String(o.id)));
-  const resumo = [], ids = [];
+  const resumo = [], ids = [], cadastrados = [];
   const porTicker = {};
-  for (const o of novos) (porTicker[o.ticker] = porTicker[o.ticker] || []).push(o);
+  for (const o of novos) {
+    const c = cadastrar(texto, o.ticker, tesouro); texto = c.texto; if (c.novo) cadastrados.push(c.ticker);
+    (porTicker[c.ticker] = porTicker[c.ticker] || []).push(o);
+  }
   for (const t of Object.keys(porTicker)) {
     const f = faixaAtivo(texto, t);
     if (!f) throw new Error(`ticker ${t} nao encontrado em premissas.json (acoes/fiis/outros/radar): cadastre o ativo antes de aplicar`);
@@ -99,7 +160,7 @@ function aplicarNoTexto(texto, ops) {
     }
   }
   JSON.parse(texto);                                                  // sanidade: precisa continuar JSON valido
-  return { texto, resumo, aplicados: ids.length, ignorados: ops.length - novos.length };
+  return { texto, resumo, cadastrados, aplicados: ids.length, ignorados: ops.length - novos.length };
 }
 
 function main(argv) {
@@ -110,7 +171,8 @@ function main(argv) {
     const bloco = fs.readFileSync(arq, 'utf8').replace(/^﻿/, '');
     ops = lerOps(bloco); const cx = lerCaixa(bloco);
     orig = fs.readFileSync(alvo, 'utf8').replace(/^﻿/, '');
-    const r = aplicarNoTexto(orig, ops);
+    const r = aplicarNoTexto(orig, ops, { tesouro: lerTesouro(alvo) });
+    for (const t of r.cadastrados) console.log('Cadastrado: ' + t);
     if (cx) { const k = aplicarCaixa(r.texto, cx); r.texto = k.texto; console.log(`Caixa BTG: ${k.antes} -> ${cx.valor} (informado em ${cx.em})`); }
     if (!r.aplicados && !cx) { console.log(`Nada a aplicar (${r.ignorados} lancamento(s) ja constavam em lancamentosAplicados).`); return 0; }
     const tmp = alvo + '.tmp'; fs.writeFileSync(tmp, r.texto, 'utf8'); fs.renameSync(tmp, alvo);   // utf8 sem BOM
@@ -120,4 +182,4 @@ function main(argv) {
   } catch (e) { console.error('ERRO (nada foi gravado): ' + e.message); return 1; }
 }
 if (require.main === module) process.exit(main(process.argv));
-module.exports = { aplica, lerOps, lerCaixa, aplicarCaixa, aplicarNoTexto, rnd };
+module.exports = { aplica, lerOps, lerCaixa, aplicarCaixa, aplicarNoTexto, cadastrar, lerTesouro, rnd };

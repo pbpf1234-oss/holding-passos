@@ -40,16 +40,16 @@ async function juntar(mensagens, chave) {
 }
 
 // Aplica no texto do premissas.json. Um ticker com problema nao trava os demais (fica pendente no app).
-function aplicar(texto, { ops, cancelados, caixa }) {
+function aplicar(texto, { ops, cancelados, caixa }, tesouro) {
   const P = JSON.parse(texto);
   const ja = new Set((P.lancamentosAplicados || []).map(String));
   const porTicker = new Map();
   for (const o of ops) if (!ja.has(o.id)) (porTicker.get(o.ticker) || porTicker.set(o.ticker, []).get(o.ticker)).push(o);
-  const resumo = [], falhas = [];
+  const resumo = [], falhas = [], cadastrados = [];
   for (const [t, grupo] of porTicker) {
     try {
-      const r = AL.aplicarNoTexto(texto, grupo);
-      texto = r.texto;
+      const r = AL.aplicarNoTexto(texto, grupo, { tesouro });
+      texto = r.texto; cadastrados.push(...r.cadastrados.map(nomeSeguro));
       const liq = AL.rnd(grupo.reduce((s, o) => s + (o.tipo === 'venda' ? -o.qtd : o.qtd), 0), 8);
       resumo.push(`${nomeSeguro(t)} ${liq >= 0 ? '+' : ''}${liq}`);
     } catch (e) { falhas.push(nomeSeguro(t)); }
@@ -63,7 +63,7 @@ function aplicar(texto, { ops, cancelados, caixa }) {
     resumo.push('caixa');
   }
   const desfeitosTarde = [...cancelados].filter(id => ja.has(id)).length;
-  return { texto, resumo, falhas, desfeitosTarde };
+  return { texto, resumo, falhas, cadastrados, desfeitosTarde };
 }
 
 async function main() {
@@ -74,7 +74,8 @@ async function main() {
   try { msgs = await baixar(topico); } catch (e) { console.error('Nao foi possivel ler o canal (rede ou ntfy).'); return 1; }
   const j = await juntar(msgs, chave);
   const orig = fs.readFileSync(alvo, 'utf8').replace(/^﻿/, '');
-  const r = aplicar(orig, j);
+  const r = aplicar(orig, j, AL.lerTesouro(alvo));
+  if (r.cadastrados.length) console.log('Cadastrado(s) automaticamente: ' + r.cadastrados.join(', '));
   console.log(`Mensagens: ${msgs.length} | ignoradas (invalidas): ${j.ignoradas} | lancamentos recebidos: ${j.ops.length}`);
   if (r.desfeitosTarde) console.log(`::warning::${r.desfeitosTarde} lancamento(s) desfeito(s) no app depois de ja aplicado(s): conferir.`);
   if (r.falhas.length) console.log(`::warning::Nao aplicado (ativo nao cadastrado ou venda maior que a posicao): ${r.falhas.join(', ')}`);

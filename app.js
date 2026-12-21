@@ -1200,7 +1200,7 @@ function aplicarDados(j) {
     if (!a) { a = mk(u.ticker, u.classe, u.setor || '—', 0, 0, null, u.notaMax || 10); S.ativos.push(a); }
     const keep = { divs: a.divs, prev: a.prev };
     // Campos legados (Brapi) nunca sobrevivem: o JSON do Comitê é a única fonte dos números de valuation.
-    for (const k of ['graham', 'pvpAuto', 'dy', 'd12', 'justo', 'bazin', 'pvp']) delete a[k];
+    for (const k of ['graham', 'pvpAuto', 'dy', 'd12', 'justo', 'bazin', 'pvp', 'radar']) delete a[k]; // 'radar' sai quando o ativo ganha posição
     Object.assign(a, u, { id }); a.qtdBase = a.qtd ?? 0; a.pmBase = a.pm ?? null;
     a.precoVivo = null; a.precoVivoEm = null; // dado novo do Comitê substitui a cotação ao vivo antiga
     a.divs = u.divs || keep.divs || []; a.prev = keep.prev ?? null;
