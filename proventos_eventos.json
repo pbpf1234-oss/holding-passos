@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-21T11:42:35.758Z",
+ "geradoEm": "2026-12-21T12:51:53.818Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
@@ -8,42 +8,42 @@
  "saude": {
   "status": "parcial",
   "rotulo": "Parcialmente atualizado",
-  "ultimaExecucao": "2026-12-21T11:42:35.758Z",
+  "ultimaExecucao": "2026-12-21T12:51:53.818Z",
   "ultimaExecucaoOk": "2026-12-20T21:58:16.954Z",
-  "proximaExecucaoPrevista": "2026-12-21T12:00:00.000Z",
+  "proximaExecucaoPrevista": "2026-12-21T13:00:00.000Z",
   "ativosMonitorados": 25,
   "fontes": {
    "b3": {
     "ok": false,
-    "chamadas": 27,
-    "erros": 3,
-    "ultimaConsultaOk": "2026-12-21T11:45:13.530Z",
-    "ultimoErro": "tempo esgotado (2026-12-21T11:44:21.778Z)",
-    "msTotal": 122252
+    "chamadas": 28,
+    "erros": 4,
+    "ultimaConsultaOk": "2026-12-21T12:55:11.434Z",
+    "ultimoErro": "tempo esgotado (2026-12-21T12:54:00.312Z)",
+    "msTotal": 161717
    },
    "cvm_rad": {
     "ok": true,
     "chamadas": 14,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-21T11:44:55.281Z",
+    "ultimaConsultaOk": "2026-12-21T12:54:55.379Z",
     "ultimoErro": null,
-    "msTotal": 3935
+    "msTotal": 2938
    },
    "fundosnet": {
     "ok": true,
     "chamadas": 10,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-21T11:45:12.917Z",
+    "ultimaConsultaOk": "2026-12-21T12:55:10.885Z",
     "ultimoErro": null,
-    "msTotal": 8667
+    "msTotal": 6988
    },
    "yahoo": {
     "ok": true,
     "chamadas": 1,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-21T11:44:21.855Z",
+    "ultimaConsultaOk": "2026-12-21T12:53:39.962Z",
     "ultimoErro": null,
-    "msTotal": 77
+    "msTotal": 128
    }
   },
   "dias": {
@@ -95,7 +95,7 @@
     "historicos": 0,
     "avisosEnviados": 0,
     "falhas": 0,
-    "execucoes": 1
+    "execucoes": 2
    }
   },
   "hoje": {
@@ -106,7 +106,7 @@
    "historicos": 0,
    "avisosEnviados": 0,
    "falhas": 0,
-   "execucoes": 1
+   "execucoes": 2
   },
   "ontem": {
    "novos": 0,
