@@ -1,48 +1,48 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-22T00:49:24.850Z",
+ "geradoEm": "2026-12-22T01:56:24.686Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
  },
  "saude": {
-  "status": "parcial",
-  "rotulo": "Parcialmente atualizado",
-  "ultimaExecucao": "2026-12-22T00:49:24.850Z",
-  "ultimaExecucaoOk": "2026-12-21T21:35:43.603Z",
-  "proximaExecucaoPrevista": "2026-12-22T01:00:00.000Z",
+  "status": "atualizado",
+  "rotulo": "Atualizado nas fontes monitoradas",
+  "ultimaExecucao": "2026-12-22T01:56:24.686Z",
+  "ultimaExecucaoOk": "2026-12-22T01:56:24.686Z",
+  "proximaExecucaoPrevista": "2026-12-22T02:00:00.000Z",
   "ativosMonitorados": 25,
   "fontes": {
    "b3": {
-    "ok": false,
-    "chamadas": 31,
-    "erros": 21,
-    "ultimaConsultaOk": "2026-12-22T00:59:31.767Z",
-    "ultimoErro": "tempo esgotado (2026-12-22T00:58:48.855Z)",
-    "msTotal": 548434
+    "ok": true,
+    "chamadas": 25,
+    "erros": 0,
+    "ultimaConsultaOk": "2026-12-22T01:57:01.291Z",
+    "ultimoErro": null,
+    "msTotal": 7367
    },
    "cvm_rad": {
-    "ok": null,
-    "chamadas": 0,
-    "erros": 0,
-    "ultimaConsultaOk": "2026-12-21T22:38:24.875Z",
-    "ultimoErro": null
-   },
-   "fundosnet": {
-    "ok": false,
-    "chamadas": 10,
-    "erros": 2,
-    "ultimaConsultaOk": "2026-12-22T00:59:31.169Z",
-    "ultimoErro": "tempo esgotado (2026-12-22T00:59:29.664Z)",
-    "msTotal": 28108
-   },
-   "yahoo": {
     "ok": true,
     "chamadas": 15,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-22T00:58:48.929Z",
+    "ultimaConsultaOk": "2026-12-22T01:56:43.758Z",
     "ultimoErro": null,
-    "msTotal": 1137
+    "msTotal": 3834
+   },
+   "fundosnet": {
+    "ok": true,
+    "chamadas": 10,
+    "erros": 0,
+    "ultimaConsultaOk": "2026-12-22T01:57:00.716Z",
+    "ultimoErro": null,
+    "msTotal": 8216
+   },
+   "yahoo": {
+    "ok": null,
+    "chamadas": 0,
+    "erros": 0,
+    "ultimaConsultaOk": "2026-12-22T00:58:48.929Z",
+    "ultimoErro": null
    }
   },
   "dias": {
@@ -94,7 +94,7 @@
     "historicos": 1,
     "avisosEnviados": 0,
     "falhas": 0,
-    "execucoes": 14
+    "execucoes": 15
    }
   },
   "hoje": {
@@ -105,7 +105,7 @@
    "historicos": 1,
    "avisosEnviados": 0,
    "falhas": 0,
-   "execucoes": 14
+   "execucoes": 15
   },
   "ontem": {
    "novos": 0,
@@ -119,25 +119,7 @@
   },
   "tempoMedioDeteccaoMin": 8467,
   "avisosIncertos": 0,
-  "falhas": [
-   "KLBN4: This operation was aborted",
-   "CMIG4: This operation was aborted",
-   "BBAS3: This operation was aborted",
-   "WEGE3: This operation was aborted",
-   "ITSA4: This operation was aborted",
-   "ABEV3: This operation was aborted",
-   "BBDC3: This operation was aborted",
-   "VALE3: This operation was aborted",
-   "EGIE3: This operation was aborted",
-   "FLRY3: This operation was aborted",
-   "PSSA3: This operation was aborted",
-   "PETR4: This operation was aborted",
-   "BBSE3: This operation was aborted",
-   "SAPR4: This operation was aborted",
-   "ALUP4: This operation was aborted",
-   "Fundos.NET HGRE11: HTTP 502",
-   "Fundos.NET HGBS11: This operation was aborted"
-  ]
+  "falhas": []
  },
  "eventos": [
   {
@@ -795,7 +777,7 @@
     "versao": 1,
     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1397388&cvm=true"
    },
-   "fonte": "B3",
+   "fonte": "Fundos.NET (B3)",
    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1397388&cvm=true",
    "tipo": "RENDIMENTO",
    "dataEx": "2026-12-01",
@@ -912,7 +894,7 @@
     "versao": 1,
     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1397198&cvm=true"
    },
-   "fonte": "B3",
+   "fonte": "Fundos.NET (B3)",
    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1397198&cvm=true",
    "tipo": "RENDIMENTO",
    "dataEx": "2026-12-01",
@@ -1371,7 +1353,7 @@
     "versao": 1,
     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1365795&cvm=true"
    },
-   "fonte": "B3",
+   "fonte": "Fundos.NET (B3)",
    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1365795&cvm=true",
    "tipo": "RENDIMENTO",
    "dataEx": "2026-11-03",
@@ -1412,7 +1394,7 @@
     "versao": 1,
     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1365680&cvm=true"
    },
-   "fonte": "B3",
+   "fonte": "Fundos.NET (B3)",
    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1365680&cvm=true",
    "tipo": "RENDIMENTO",
    "dataEx": "2026-11-03",
@@ -1876,7 +1858,7 @@
     "versao": 1,
     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1335996&cvm=true"
    },
-   "fonte": "B3",
+   "fonte": "Fundos.NET (B3)",
    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1335996&cvm=true",
    "tipo": "RENDIMENTO",
    "dataEx": "2026-10-01",
@@ -2034,7 +2016,7 @@
     "versao": 1,
     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1335682&cvm=true"
    },
-   "fonte": "B3",
+   "fonte": "Fundos.NET (B3)",
    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1335682&cvm=true",
    "tipo": "RENDIMENTO",
    "dataEx": "2026-10-01",
@@ -2502,7 +2484,7 @@
     "versao": 1,
     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1305808&cvm=true"
    },
-   "fonte": "B3",
+   "fonte": "Fundos.NET (B3)",
    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1305808&cvm=true",
    "tipo": "RENDIMENTO",
    "dataEx": "2026-09-01",
@@ -2736,7 +2718,7 @@
     "versao": 1,
     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1305421&cvm=true"
    },
-   "fonte": "B3",
+   "fonte": "Fundos.NET (B3)",
    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1305421&cvm=true",
    "tipo": "RENDIMENTO",
    "dataEx": "2026-09-01",
