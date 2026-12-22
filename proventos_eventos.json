@@ -1,48 +1,49 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-22T16:43:59.470Z",
+ "geradoEm": "2026-12-22T17:39:45.181Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
  },
  "saude": {
-  "status": "atualizado",
-  "rotulo": "Atualizado nas fontes monitoradas",
-  "ultimaExecucao": "2026-12-22T16:43:59.470Z",
+  "status": "parcial",
+  "rotulo": "Parcialmente atualizado",
+  "ultimaExecucao": "2026-12-22T17:39:45.181Z",
   "ultimaExecucaoOk": "2026-12-22T16:43:59.470Z",
-  "proximaExecucaoPrevista": "2026-12-22T17:00:00.000Z",
+  "proximaExecucaoPrevista": "2026-12-22T18:00:00.000Z",
   "ativosMonitorados": 25,
   "fontes": {
    "b3": {
-    "ok": true,
-    "chamadas": 25,
-    "erros": 0,
-    "ultimaConsultaOk": "2026-12-22T16:44:32.721Z",
-    "ultimoErro": null,
-    "msTotal": 5836
+    "ok": false,
+    "chamadas": 28,
+    "erros": 4,
+    "ultimaConsultaOk": "2026-12-22T17:42:50.787Z",
+    "ultimoErro": "tempo esgotado (2026-12-22T17:41:51.653Z)",
+    "msTotal": 147368
    },
    "cvm_rad": {
     "ok": true,
-    "chamadas": 15,
+    "chamadas": 14,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-22T16:44:17.658Z",
+    "ultimaConsultaOk": "2026-12-22T17:42:32.331Z",
     "ultimoErro": null,
-    "msTotal": 4157
+    "msTotal": 3367
    },
    "fundosnet": {
     "ok": true,
     "chamadas": 10,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-22T16:44:32.161Z",
+    "ultimaConsultaOk": "2026-12-22T17:42:50.165Z",
     "ultimoErro": null,
-    "msTotal": 6078
+    "msTotal": 8922
    },
    "yahoo": {
-    "ok": null,
-    "chamadas": 0,
+    "ok": true,
+    "chamadas": 1,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-22T15:49:15.457Z",
-    "ultimoErro": null
+    "ultimaConsultaOk": "2026-12-22T17:41:31.302Z",
+    "ultimoErro": null,
+    "msTotal": 100
    }
   },
   "dias": {
@@ -104,7 +105,7 @@
     "historicos": 0,
     "avisosEnviados": 2,
     "falhas": 2,
-    "execucoes": 6
+    "execucoes": 7
    }
   },
   "hoje": {
@@ -115,7 +116,7 @@
    "historicos": 0,
    "avisosEnviados": 2,
    "falhas": 2,
-   "execucoes": 6
+   "execucoes": 7
   },
   "ontem": {
    "novos": 0,
@@ -129,7 +130,9 @@
   },
   "tempoMedioDeteccaoMin": 8467,
   "avisosIncertos": 0,
-  "falhas": []
+  "falhas": [
+   "KLBN4: This operation was aborted"
+  ]
  },
  "eventos": [
   {
