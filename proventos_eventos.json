@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-22T02:49:22.989Z",
+ "geradoEm": "2026-12-22T11:39:08.040Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
@@ -8,34 +8,34 @@
  "saude": {
   "status": "atualizado",
   "rotulo": "Atualizado nas fontes monitoradas",
-  "ultimaExecucao": "2026-12-22T02:49:22.989Z",
-  "ultimaExecucaoOk": "2026-12-22T02:49:22.989Z",
-  "proximaExecucaoPrevista": "2026-12-22T11:00:00.000Z",
+  "ultimaExecucao": "2026-12-22T11:39:08.040Z",
+  "ultimaExecucaoOk": "2026-12-22T11:39:08.040Z",
+  "proximaExecucaoPrevista": "2026-12-22T12:00:00.000Z",
   "ativosMonitorados": 25,
   "fontes": {
    "b3": {
     "ok": true,
     "chamadas": 25,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-22T02:49:55.230Z",
+    "ultimaConsultaOk": "2026-12-22T11:39:46.272Z",
     "ultimoErro": null,
-    "msTotal": 5244
+    "msTotal": 7149
    },
    "cvm_rad": {
     "ok": true,
-    "chamadas": 15,
+    "chamadas": 16,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-22T02:49:40.020Z",
+    "ultimaConsultaOk": "2026-12-22T11:39:27.547Z",
     "ultimoErro": null,
-    "msTotal": 3522
+    "msTotal": 4562
    },
    "fundosnet": {
     "ok": true,
     "chamadas": 10,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-22T02:49:54.704Z",
+    "ultimaConsultaOk": "2026-12-22T11:39:45.663Z",
     "ultimoErro": null,
-    "msTotal": 6273
+    "msTotal": 8990
    },
    "yahoo": {
     "ok": null,
@@ -95,9 +95,29 @@
     "avisosEnviados": 0,
     "falhas": 0,
     "execucoes": 16
+   },
+   "2026-12-22": {
+    "novos": 0,
+    "atrasados": 0,
+    "semDataOficial": 0,
+    "atualizacoes": 0,
+    "historicos": 0,
+    "avisosEnviados": 0,
+    "falhas": 0,
+    "execucoes": 0
    }
   },
   "hoje": {
+   "novos": 0,
+   "atrasados": 0,
+   "semDataOficial": 0,
+   "atualizacoes": 0,
+   "historicos": 0,
+   "avisosEnviados": 0,
+   "falhas": 0,
+   "execucoes": 0
+  },
+  "ontem": {
    "novos": 0,
    "atrasados": 0,
    "semDataOficial": 1,
@@ -107,18 +127,8 @@
    "falhas": 0,
    "execucoes": 16
   },
-  "ontem": {
-   "novos": 0,
-   "atrasados": 0,
-   "semDataOficial": 1,
-   "atualizacoes": 1,
-   "historicos": 0,
-   "avisosEnviados": 2,
-   "falhas": 0,
-   "execucoes": 5
-  },
   "tempoMedioDeteccaoMin": 8467,
-  "avisosIncertos": 0,
+  "avisosIncertos": 3,
   "falhas": []
  },
  "eventos": [
@@ -147,6 +157,129 @@
    "classe": "sem_data_oficial",
    "jaAvisadoPor": "fonte oficial",
    "revisao": "id:yh:WEGE3|2026-12-21|1#r1"
+  },
+  {
+   "ticker": "PETR4",
+   "classeAtivo": "acoes",
+   "isin": "BRPETRACNPR6",
+   "tipoFonte": "DIVIDENDO",
+   "valor": 0.3619396,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-12-02",
+   "dataCom": "2026-12-21",
+   "pagamento": {
+    "tipo": "informado",
+    "data": "2027-03-22"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 1,
+   "relativoA": "Anual/2026",
+   "obsFonte": null,
+   "idFonte": "BRPETRACNPR6|DIVIDENDO|2026-12-02|2026-12-21",
+   "fonte": "B3",
+   "anuncioBuscadoEm": "2026-12-22",
+   "tipo": "DIVIDENDO",
+   "dataEx": "2026-12-22",
+   "chave": "id:BRPETRACNPR6|DIVIDENDO|2026-12-02|2026-12-21|1",
+   "detectadoEm": "2026-12-22T11:39:08.040Z",
+   "atualizadoEm": "2026-12-22T11:39:08.040Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [
+    {
+     "em": "2026-12-22T11:39:08.040Z",
+     "tipo": "anuncio",
+     "classe": "sem_data_oficial",
+     "titulo": "PETR4 - Dividendo anunciado",
+     "status": "enviando",
+     "rev": "id:BRPETRACNPR6|DIVIDENDO|2026-12-02|2026-12-21|1#r1"
+    }
+   ],
+   "classe": "sem_data_oficial",
+   "revisao": "id:BRPETRACNPR6|DIVIDENDO|2026-12-02|2026-12-21|1#r1"
+  },
+  {
+   "ticker": "PETR4",
+   "classeAtivo": "acoes",
+   "isin": "BRPETRACNPR6",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.59366387,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-12-02",
+   "dataCom": "2026-12-21",
+   "pagamento": {
+    "tipo": "informado",
+    "data": "2027-02-22"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 2,
+   "relativoA": "Anual/2026",
+   "obsFonte": null,
+   "idFonte": "BRPETRACNPR6|JRS CAP PROPRIO|2026-12-02|2026-12-21",
+   "fonte": "B3",
+   "anuncioBuscadoEm": "2026-12-22",
+   "tipo": "JCP",
+   "dataEx": "2026-12-22",
+   "chave": "id:BRPETRACNPR6|JRS CAP PROPRIO|2026-12-02|2026-12-21|1",
+   "detectadoEm": "2026-12-22T11:39:08.040Z",
+   "atualizadoEm": "2026-12-22T11:39:08.040Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [
+    {
+     "em": "2026-12-22T11:39:08.040Z",
+     "tipo": "anuncio",
+     "classe": "sem_data_oficial",
+     "titulo": "PETR4 - JCP anunciado",
+     "status": "enviando",
+     "rev": "id:BRPETRACNPR6|JRS CAP PROPRIO|2026-12-02|2026-12-21|1#r1"
+    }
+   ],
+   "classe": "sem_data_oficial",
+   "revisao": "id:BRPETRACNPR6|JRS CAP PROPRIO|2026-12-02|2026-12-21|1#r1"
+  },
+  {
+   "ticker": "PETR4",
+   "classeAtivo": "acoes",
+   "isin": "BRPETRACNPR6",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.23172427,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-12-02",
+   "dataCom": "2026-12-21",
+   "pagamento": {
+    "tipo": "informado",
+    "data": "2027-03-22"
+   },
+   "situacao": "aprovado",
+   "parcela": 2,
+   "parcelas": 2,
+   "relativoA": "Anual/2026",
+   "obsFonte": null,
+   "idFonte": "BRPETRACNPR6|JRS CAP PROPRIO|2026-12-02|2026-12-21",
+   "fonte": "B3",
+   "anuncioBuscadoEm": "2026-12-22",
+   "tipo": "JCP",
+   "dataEx": "2026-12-22",
+   "chave": "id:BRPETRACNPR6|JRS CAP PROPRIO|2026-12-02|2026-12-21|2",
+   "detectadoEm": "2026-12-22T11:39:08.040Z",
+   "atualizadoEm": "2026-12-22T11:39:08.040Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [
+    {
+     "em": "2026-12-22T11:39:08.040Z",
+     "tipo": "anuncio",
+     "classe": "sem_data_oficial",
+     "titulo": "PETR4 - JCP anunciado",
+     "status": "enviando",
+     "rev": "id:BRPETRACNPR6|JRS CAP PROPRIO|2026-12-02|2026-12-21|2#r1"
+    }
+   ],
+   "classe": "sem_data_oficial",
+   "revisao": "id:BRPETRACNPR6|JRS CAP PROPRIO|2026-12-02|2026-12-21|2#r1"
   },
   {
    "ticker": "ABEV3",
@@ -8014,7 +8147,7 @@
     "tipo": "informado",
     "data": "2027-08-11"
    },
-   "situacao": "aprovado",
+   "situacao": "nao_localizado",
    "parcela": 2,
    "parcelas": 3,
    "relativoA": "1º Semestre/2025",
@@ -8027,7 +8160,17 @@
    "detectadoEm": "2026-12-18T02:14:12.695Z",
    "atualizadoEm": "2026-12-18T02:14:12.695Z",
    "rev": 1,
-   "historico": [],
+   "historico": [
+    {
+     "em": "2026-12-22T11:39:08.040Z",
+     "mudancas": [
+      {
+       "campo": "situacao",
+       "tipo": "nao_localizado"
+      }
+     ]
+    }
+   ],
    "avisos": [],
    "classe": "historico",
    "revisao": "id:BRWEGEACNOR0|DIVIDENDO|2025-12-19|2025-12-19|2#r1"
@@ -8045,7 +8188,7 @@
     "tipo": "informado",
     "data": "2028-08-16"
    },
-   "situacao": "aprovado",
+   "situacao": "nao_localizado",
    "parcela": 3,
    "parcelas": 3,
    "relativoA": "1º Semestre/2025",
@@ -8058,7 +8201,17 @@
    "detectadoEm": "2026-12-18T02:14:12.695Z",
    "atualizadoEm": "2026-12-18T02:14:12.695Z",
    "rev": 1,
-   "historico": [],
+   "historico": [
+    {
+     "em": "2026-12-22T11:39:08.040Z",
+     "mudancas": [
+      {
+       "campo": "situacao",
+       "tipo": "nao_localizado"
+      }
+     ]
+    }
+   ],
    "avisos": [],
    "classe": "historico",
    "revisao": "id:BRWEGEACNOR0|DIVIDENDO|2025-12-19|2025-12-19|3#r1"
