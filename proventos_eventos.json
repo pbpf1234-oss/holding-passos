@@ -1,48 +1,48 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-22T21:30:03.114Z",
+ "geradoEm": "2026-12-22T22:14:59.930Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
  },
  "saude": {
-  "status": "atualizado",
-  "rotulo": "Atualizado nas fontes monitoradas",
-  "ultimaExecucao": "2026-12-22T21:30:03.114Z",
+  "status": "parcial",
+  "rotulo": "Parcialmente atualizado",
+  "ultimaExecucao": "2026-12-22T22:14:59.930Z",
   "ultimaExecucaoOk": "2026-12-22T21:30:03.114Z",
-  "proximaExecucaoPrevista": "2026-12-22T22:00:00.000Z",
+  "proximaExecucaoPrevista": "2026-12-22T22:30:00.000Z",
   "ativosMonitorados": 25,
   "fontes": {
    "b3": {
-    "ok": true,
-    "chamadas": 25,
-    "erros": 0,
-    "ultimaConsultaOk": "2026-12-22T21:30:35.671Z",
-    "ultimoErro": null,
-    "msTotal": 6004
+    "ok": false,
+    "chamadas": 31,
+    "erros": 15,
+    "ultimaConsultaOk": "2026-12-22T22:20:35.518Z",
+    "ultimoErro": "tempo esgotado (2026-12-22T22:22:21.235Z)",
+    "msTotal": 404946
    },
    "cvm_rad": {
-    "ok": true,
-    "chamadas": 15,
+    "ok": null,
+    "chamadas": 0,
     "erros": 0,
     "ultimaConsultaOk": "2026-12-22T21:30:21.415Z",
-    "ultimoErro": null,
-    "msTotal": 4037
+    "ultimoErro": null
    },
    "fundosnet": {
     "ok": true,
     "chamadas": 10,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-22T21:30:35.143Z",
+    "ultimaConsultaOk": "2026-12-22T22:22:00.883Z",
     "ultimoErro": null,
-    "msTotal": 5324
+    "msTotal": 7834
    },
    "yahoo": {
-    "ok": null,
-    "chamadas": 0,
+    "ok": true,
+    "chamadas": 15,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-22T17:41:31.302Z",
-    "ultimoErro": null
+    "ultimaConsultaOk": "2026-12-22T22:20:27.943Z",
+    "ultimoErro": null,
+    "msTotal": 1746
    }
   },
   "dias": {
@@ -99,23 +99,23 @@
    "2026-12-22": {
     "novos": 0,
     "atrasados": 0,
-    "semDataOficial": 3,
+    "semDataOficial": 4,
     "atualizacoes": 0,
     "historicos": 0,
     "avisosEnviados": 2,
     "falhas": 2,
-    "execucoes": 11
+    "execucoes": 12
    }
   },
   "hoje": {
    "novos": 0,
    "atrasados": 0,
-   "semDataOficial": 3,
+   "semDataOficial": 4,
    "atualizacoes": 0,
    "historicos": 0,
    "avisosEnviados": 2,
    "falhas": 2,
-   "execucoes": 11
+   "execucoes": 12
   },
   "ontem": {
    "novos": 0,
@@ -129,9 +129,61 @@
   },
   "tempoMedioDeteccaoMin": 8467,
   "avisosIncertos": 0,
-  "falhas": []
+  "falhas": [
+   "KLBN4: This operation was aborted",
+   "CMIG4: This operation was aborted",
+   "BBAS3: Unexpected end of JSON input",
+   "WEGE3: Unexpected end of JSON input",
+   "ITSA4: Unexpected end of JSON input",
+   "ABEV3: Unexpected end of JSON input",
+   "BBDC3: Unexpected end of JSON input",
+   "VALE3: Unexpected end of JSON input",
+   "EGIE3: This operation was aborted",
+   "FLRY3: Unexpected end of JSON input",
+   "PSSA3: This operation was aborted",
+   "PETR4: Unexpected end of JSON input",
+   "BBSE3: Unexpected end of JSON input",
+   "SAPR4: Unexpected end of JSON input",
+   "ALUP4: Unexpected end of JSON input",
+   "B3 fundos RBVA11: Unexpected end of JSON input",
+   "B3 fundos KNRI11: Unexpected end of JSON input",
+   "B3 fundos HGLG11: Unexpected end of JSON input",
+   "B3 fundos JSRE11: Unexpected end of JSON input",
+   "B3 fundos HGRE11: Unexpected end of JSON input",
+   "B3 fundos BTLG11: This operation was aborted",
+   "B3 fundos PMLL11: This operation was aborted",
+   "B3 fundos HSLG11: This operation was aborted",
+   "B3 fundos HGBS11: This operation was aborted",
+   "B3 fundos ALZR11: This operation was aborted"
+  ]
  },
  "eventos": [
+  {
+   "ticker": "PETR4",
+   "classeAtivo": "acoes",
+   "tipoFonte": "PROVENTO",
+   "valor": 1.187328,
+   "valorBase": "bruto",
+   "dataEx": "2026-12-22",
+   "pagamento": {
+    "tipo": "indefinido"
+   },
+   "situacao": "substituido",
+   "idFonte": "yh:PETR4|2026-12-22",
+   "reserva": true,
+   "fonte": "Yahoo Finance (reserva: fonte oficial indisponivel; valor pode somar parcelas e tipos)",
+   "tipo": "OUTRO",
+   "chave": "id:yh:PETR4|2026-12-22|1",
+   "detectadoEm": "2026-12-22T22:14:59.930Z",
+   "atualizadoEm": "2026-12-22T22:14:59.930Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "substituidoPor": "id:BRPETRACNPR6|DIVIDENDO|2026-12-02|2026-12-21|1",
+   "classe": "sem_data_oficial",
+   "jaAvisadoPor": "fonte oficial",
+   "revisao": "id:yh:PETR4|2026-12-22|1#r1"
+  },
   {
    "ticker": "WEGE3",
    "classeAtivo": "acoes",
