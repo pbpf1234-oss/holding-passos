@@ -1,41 +1,41 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-23T00:49:40.637Z",
+ "geradoEm": "2026-12-23T01:55:23.651Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
  },
  "saude": {
-  "status": "parcial",
-  "rotulo": "Parcialmente atualizado",
-  "ultimaExecucao": "2026-12-23T00:49:40.637Z",
-  "ultimaExecucaoOk": "2026-12-23T00:02:27.837Z",
-  "proximaExecucaoPrevista": "2026-12-23T01:00:00.000Z",
+  "status": "atualizado",
+  "rotulo": "Atualizado nas fontes monitoradas",
+  "ultimaExecucao": "2026-12-23T01:55:23.651Z",
+  "ultimaExecucaoOk": "2026-12-23T01:55:23.651Z",
+  "proximaExecucaoPrevista": "2026-12-23T02:00:00.000Z",
   "ativosMonitorados": 25,
   "fontes": {
    "b3": {
-    "ok": false,
-    "chamadas": 29,
-    "erros": 5,
-    "ultimaConsultaOk": "2026-12-23T00:53:09.872Z",
-    "ultimoErro": "tempo esgotado (2026-12-23T00:52:53.381Z)",
-    "msTotal": 170709
+    "ok": true,
+    "chamadas": 25,
+    "erros": 0,
+    "ultimaConsultaOk": "2026-12-23T01:55:54.248Z",
+    "ultimoErro": null,
+    "msTotal": 4950
    },
    "cvm_rad": {
     "ok": true,
     "chamadas": 15,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-23T00:49:57.326Z",
+    "ultimaConsultaOk": "2026-12-23T01:55:39.514Z",
     "ultimoErro": null,
-    "msTotal": 2969
+    "msTotal": 2506
    },
    "fundosnet": {
     "ok": true,
     "chamadas": 10,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-23T00:53:08.802Z",
+    "ultimaConsultaOk": "2026-12-23T01:55:53.722Z",
     "ultimoErro": null,
-    "msTotal": 6703
+    "msTotal": 5962
    },
    "yahoo": {
     "ok": null,
@@ -104,7 +104,7 @@
     "historicos": 0,
     "avisosEnviados": 2,
     "falhas": 2,
-    "execucoes": 15
+    "execucoes": 16
    }
   },
   "hoje": {
@@ -115,7 +115,7 @@
    "historicos": 0,
    "avisosEnviados": 2,
    "falhas": 2,
-   "execucoes": 15
+   "execucoes": 16
   },
   "ontem": {
    "novos": 0,
@@ -129,9 +129,7 @@
   },
   "tempoMedioDeteccaoMin": 8467,
   "avisosIncertos": 0,
-  "falhas": [
-   "B3 fundos JSRE11: This operation was aborted"
-  ]
+  "falhas": []
  },
  "eventos": [
   {
