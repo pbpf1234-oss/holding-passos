@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-23T02:45:32.288Z",
+ "geradoEm": "2026-12-23T11:39:09.118Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
@@ -8,34 +8,34 @@
  "saude": {
   "status": "atualizado",
   "rotulo": "Atualizado nas fontes monitoradas",
-  "ultimaExecucao": "2026-12-23T02:45:32.288Z",
-  "ultimaExecucaoOk": "2026-12-23T02:45:32.288Z",
-  "proximaExecucaoPrevista": "2026-12-23T11:00:00.000Z",
+  "ultimaExecucao": "2026-12-23T11:39:09.118Z",
+  "ultimaExecucaoOk": "2026-12-23T11:39:09.118Z",
+  "proximaExecucaoPrevista": "2026-12-23T12:00:00.000Z",
   "ativosMonitorados": 25,
   "fontes": {
    "b3": {
-    "ok": true,
-    "chamadas": 25,
-    "erros": 0,
-    "ultimaConsultaOk": "2026-12-23T02:46:03.979Z",
-    "ultimoErro": null,
-    "msTotal": 5828
+    "ok": false,
+    "chamadas": 26,
+    "erros": 1,
+    "ultimaConsultaOk": "2026-12-23T11:40:25.120Z",
+    "ultimoErro": "tempo esgotado (2026-12-23T11:39:29.129Z)",
+    "msTotal": 36888
    },
    "cvm_rad": {
     "ok": true,
-    "chamadas": 15,
+    "chamadas": 18,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-23T02:45:49.929Z",
+    "ultimaConsultaOk": "2026-12-23T11:40:10.255Z",
     "ultimoErro": null,
-    "msTotal": 3499
+    "msTotal": 11517
    },
    "fundosnet": {
     "ok": true,
     "chamadas": 10,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-23T02:46:03.460Z",
+    "ultimaConsultaOk": "2026-12-23T11:40:24.590Z",
     "ultimoErro": null,
-    "msTotal": 5177
+    "msTotal": 5992
    },
    "yahoo": {
     "ok": null,
@@ -105,9 +105,29 @@
     "avisosEnviados": 2,
     "falhas": 2,
     "execucoes": 17
+   },
+   "2026-12-23": {
+    "novos": 0,
+    "atrasados": 0,
+    "semDataOficial": 0,
+    "atualizacoes": 0,
+    "historicos": 0,
+    "avisosEnviados": 0,
+    "falhas": 0,
+    "execucoes": 0
    }
   },
   "hoje": {
+   "novos": 0,
+   "atrasados": 0,
+   "semDataOficial": 0,
+   "atualizacoes": 0,
+   "historicos": 0,
+   "avisosEnviados": 0,
+   "falhas": 0,
+   "execucoes": 0
+  },
+  "ontem": {
    "novos": 0,
    "atrasados": 0,
    "semDataOficial": 4,
@@ -117,18 +137,8 @@
    "falhas": 2,
    "execucoes": 17
   },
-  "ontem": {
-   "novos": 0,
-   "atrasados": 0,
-   "semDataOficial": 1,
-   "atualizacoes": 0,
-   "historicos": 1,
-   "avisosEnviados": 0,
-   "falhas": 0,
-   "execucoes": 16
-  },
-  "tempoMedioDeteccaoMin": 8467,
-  "avisosIncertos": 0,
+  "tempoMedioDeteccaoMin": 11683,
+  "avisosIncertos": 2,
   "falhas": []
  },
  "eventos": [
@@ -782,6 +792,106 @@
    ],
    "classe": "atrasado",
    "revisao": "id:BRABEVACNOR1|JRS CAP PROPRIO|2026-12-10|2026-12-17|1#r1"
+  },
+  {
+   "ticker": "CMIG4",
+   "classeAtivo": "acoes",
+   "isin": "BRCMIGACNPR3",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.11359686721,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-12-10",
+   "dataCom": "2026-12-22",
+   "pagamento": {
+    "tipo": "ate",
+    "data": "2027-06-30"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 2,
+   "relativoA": "Anual/2026",
+   "obsFonte": null,
+   "idFonte": "BRCMIGACNPR3|JRS CAP PROPRIO|2026-12-10|2026-12-22",
+   "fonte": "B3 + CVM RAD",
+   "anuncioBuscadoEm": "2026-12-23",
+   "anuncio": {
+    "em": "2026-12-10T18:45:43-03:00",
+    "horaConfirmada": true,
+    "fonte": "CVM RAD (Aviso aos Acionistas)",
+    "protocolo": "1599589",
+    "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599589"
+   },
+   "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599589",
+   "pdfPendente": false,
+   "tipo": "JCP",
+   "dataEx": "2026-12-23",
+   "chave": "id:BRCMIGACNPR3|JRS CAP PROPRIO|2026-12-10|2026-12-22|1",
+   "detectadoEm": "2026-12-23T11:39:09.118Z",
+   "atualizadoEm": "2026-12-23T11:39:09.118Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [
+    {
+     "em": "2026-12-23T11:39:09.118Z",
+     "tipo": "anuncio",
+     "classe": "atrasado",
+     "titulo": "CMIG4 - JCP anunciado",
+     "status": "enviando",
+     "rev": "id:BRCMIGACNPR3|JRS CAP PROPRIO|2026-12-10|2026-12-22|1#r1"
+    }
+   ],
+   "classe": "atrasado",
+   "revisao": "id:BRCMIGACNPR3|JRS CAP PROPRIO|2026-12-10|2026-12-22|1#r1"
+  },
+  {
+   "ticker": "CMIG4",
+   "classeAtivo": "acoes",
+   "isin": "BRCMIGACNPR3",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.11359686721,
+   "valorBase": "bruto",
+   "aprovadoEm": "2026-12-10",
+   "dataCom": "2026-12-22",
+   "pagamento": {
+    "tipo": "ate",
+    "data": "2027-12-30"
+   },
+   "situacao": "aprovado",
+   "parcela": 2,
+   "parcelas": 2,
+   "relativoA": "Anual/2026",
+   "obsFonte": null,
+   "idFonte": "BRCMIGACNPR3|JRS CAP PROPRIO|2026-12-10|2026-12-22",
+   "fonte": "B3 + CVM RAD",
+   "anuncioBuscadoEm": "2026-12-23",
+   "anuncio": {
+    "em": "2026-12-10T18:45:43-03:00",
+    "horaConfirmada": true,
+    "fonte": "CVM RAD (Aviso aos Acionistas)",
+    "protocolo": "1599589",
+    "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599589"
+   },
+   "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1599589",
+   "pdfPendente": false,
+   "tipo": "JCP",
+   "dataEx": "2026-12-23",
+   "chave": "id:BRCMIGACNPR3|JRS CAP PROPRIO|2026-12-10|2026-12-22|2",
+   "detectadoEm": "2026-12-23T11:39:09.118Z",
+   "atualizadoEm": "2026-12-23T11:39:09.118Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [
+    {
+     "em": "2026-12-23T11:39:09.118Z",
+     "tipo": "anuncio",
+     "classe": "atrasado",
+     "titulo": "CMIG4 - JCP anunciado",
+     "status": "enviando",
+     "rev": "id:BRCMIGACNPR3|JRS CAP PROPRIO|2026-12-10|2026-12-22|2#r1"
+    }
+   ],
+   "classe": "atrasado",
+   "revisao": "id:BRCMIGACNPR3|JRS CAP PROPRIO|2026-12-10|2026-12-22|2#r1"
   },
   {
    "ticker": "BBDC3",
@@ -11564,6 +11674,30 @@
     },
     "valorEstimado": false,
     "aliquotaJcp": 0.175,
+    "mencionaLei15270": false,
+    "assunto": "novo_provento",
+    "documento": "aviso"
+   }
+  },
+  "1599589v1": {
+   "em": "2026-12-23T11:39:09.118Z",
+   "r": {
+    "pagamento": {
+     "tipo": "ate",
+     "data": null,
+     "porParcela": [
+      {
+       "tipo": "ate",
+       "data": "2027-06-30"
+      },
+      {
+       "tipo": "ate",
+       "data": "2027-12-30"
+      }
+     ]
+    },
+    "valorEstimado": false,
+    "aliquotaJcp": null,
     "mencionaLei15270": false,
     "assunto": "novo_provento",
     "documento": "aviso"
