@@ -195,12 +195,23 @@ function lerTesouro(arqPremissas) {
   catch (e) { return {}; }
 }
 
+const assinatura = o => [String(o.ticker || o.papel).toUpperCase(), o.tipo, o.data, rnd(+o.qtd, 8), rnd(+o.preco, 4)].join('|');
 function aplicarNoTexto(texto, ops, { tesouro } = {}) {
   const P = JSON.parse(texto);
   const ja = new Set((P.lancamentosAplicados || []).map(String));
   const canc = new Set((P.lancamentosCancelados || []).map(String));      // desfeito nunca mais e aplicado
-  const novos = ops.filter(o => !ja.has(String(o.id)) && !canc.has(String(o.id)));
+  let novos = ops.filter(o => !ja.has(String(o.id)) && !canc.has(String(o.id)));
   const resumo = [], ids = [], cadastrados = [];
+  // Lancado a mao pelo Comite (ex.: envio do app fora do ar): a mesma operacao vinda depois do app so registra o id.
+  const man = Array.isArray(P.lancamentosManuais) ? P.lancamentosManuais.map(m => ({ ...m })) : [];
+  let absorvidos = 0;
+  if (man.length) {
+    novos = novos.filter(o => {
+      const m = man.find(x => !x.idApp && assinatura(x) === assinatura(o)); if (!m) return true;
+      m.idApp = String(o.id); ids.push(String(o.id)); absorvidos++; return false;
+    });
+    if (absorvidos) texto = gravarRaiz(texto, 'lancamentosManuais', man);
+  }
   const porTicker = {};
   for (const o of novos) {
     const c = cadastrar(texto, o.ticker, tesouro); texto = c.texto; if (c.novo) cadastrados.push(c.ticker);
@@ -238,7 +249,7 @@ function aplicarNoTexto(texto, ops, { tesouro } = {}) {
     }
   }
   JSON.parse(texto);                                                  // sanidade: precisa continuar JSON valido
-  return { texto, resumo, cadastrados, aplicados: ids.length, ignorados: ops.length - novos.length };
+  return { texto, resumo, cadastrados, aplicados: ids.length - absorvidos, absorvidos, ignorados: ops.length - novos.length - absorvidos };
 }
 
 function main(argv) {
@@ -267,4 +278,4 @@ function main(argv) {
   } catch (e) { console.error('ERRO (nada foi gravado): ' + e.message); return 1; }
 }
 if (require.main === module) process.exit(main(process.argv));
-module.exports = { aplica, lerOps, lerCaixa, aplicarCaixa, aplicarNoTexto, cadastrar, lerTesouro, lerRevCaixa, registrarCancelados, decidirCaixas, gravarRaiz, caixaComOrigem, rnd };
+module.exports = { assinatura, aplica, lerOps, lerCaixa, aplicarCaixa, aplicarNoTexto, cadastrar, lerTesouro, lerRevCaixa, registrarCancelados, decidirCaixas, gravarRaiz, caixaComOrigem, rnd };

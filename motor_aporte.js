@@ -40,14 +40,15 @@
     const clsVal = {}; for (const a of ativos) clsVal[a.classe] = (clsVal[a.classe] || 0) + vAt(a);
     const setAtual = {}; for (const a of ativos) if (a.setor && a.setor !== '—' && vAt(a) > 0) setAtual[a.setor] = (setAtual[a.setor] || 0) + vAt(a);
     const ctx = { bv: {}, secAdd: {}, capA, capS };
-    const semTetoAtivo = a => false;   // o teto de 10% vale para TODO ativo/titulo (RF: IPCA+ 2035 e 2045 dividem a verba)
+    // o teto de 10% vale para todo ativo/titulo, exceto quem o dono liberou (val.semTetoAtivo: MUND11, ETF global, decisao 21/12/2026)
+    const semTetoAtivo = a => !!V(a).semTetoAtivo;
     const setorDe = a => (a.setor && a.setor !== '—' && (a.classe === 'acoes' || a.classe === 'fiis')) ? a.setor : null;
     // consenso do Comite: teto de exposicao calibrado (% do patrimonio pos-aporte) e fator de risco proporcional (teto / teto padrao)
-    const tetoPct = a => { const c = V(a).pesoFixo > 0 ? null : V(a).consenso; return (c && c.tetoExposicaoPct != null && +c.tetoExposicaoPct >= 0) ? Math.min(+c.tetoExposicaoPct, capAPct) : capAPct; };
+    const tetoPct = a => { if (semTetoAtivo(a)) return 100; const c = V(a).pesoFixo > 0 ? null : V(a).consenso; return (c && c.tetoExposicaoPct != null && +c.tetoExposicaoPct >= 0) ? Math.min(+c.tetoExposicaoPct, capAPct) : capAPct; };
     const capAx = a => tetoPct(a) / 100 * Tn;
     const fixo = a => V(a).pesoFixo > 0;
     const emCotas = a => LOTE[a.classe] || (a.classe === 'etfs' && a.moeda !== 'USD');   // B3 so vende cota inteira
-    const fRisco = a => Math.max(0.05, tetoPct(a) / capAPct);
+    const fRisco = a => Math.min(1, Math.max(0.05, tetoPct(a) / capAPct));
     const headA = (a, T0) => capAx(a) - vAt(a) - (ctx.bv[a.id] || 0) - ((T0 && T0[a.id]) || 0);
     // grupo Papel/FI-Infra: no maximo 40% da classe FIIs pos-aporte (banda Tijolo x Papel 70/30, ate 60/40)
     const metaFii = ((inp.classes || []).find(c => c.id === 'fiis') || { meta: 22 }).meta;

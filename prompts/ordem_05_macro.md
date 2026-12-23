@@ -11,7 +11,7 @@ Ações BR 35% (teto 15% por setor) | FIIs 22% | ETFs Internacionais 25% | Tesou
 
 ## Missão
 1. **Ciclo e macro:** juros EUA (Fed funds, curva), Selic e Focus, IPCA 12m e expectativa, curva de juros prefixada (DI1/Tesouro Prefixado), câmbio USD/BRL e valuation global (CAPE/P-L do S&P 500, EM e Europa). Cite fonte, data e hora.
-2. **ETFs internacionais — decisão do dono (21/12/2026), não reabrir:** aportes SÓ em **GPUS11 (20%), GOLD11 (12%) e MUND11 (68%)**, todos na B3 em reais, pesos fixos pelas notas AUVP 5/3/17. SPHQ e VOO ficam em carteira sem novos aportes; XLP, VWO, VEA, IXC, IAU são só referência. Para cada um dos 3: preço em R$, o que tem dentro, taxa, drawdown e riscos (câmbio, liquidez). Não proponha outra divisão nem pese por score.
+2. **ETFs internacionais — decisão do dono (21/12/2026), não reabrir:** aportes SÓ em **GPUS11 (20%), GOLD11 (12%) e MUND11 (68%)**, todos na B3 em reais, pesos fixos pelas notas AUVP 5/3/17. SPHQ e VOO ficam em carteira sem novos aportes; XLP, VWO, VEA, IXC, IAU são só referência. Para cada um dos 3: preço em R$, o que tem dentro, taxa, drawdown e riscos (câmbio, liquidez). Não proponha outra divisão nem pese por score. O MUND11 é isento do teto de 10% por ativo (decisão do dono, 21/12/2026): não trate a concentração dele como problema.
 3. **Renda Fixa anticíclica:**
    - Selic **alta** e curva **aberta** → **travar Prefixado longo com taxa gorda ou IPCA+ > 6,5%** (diga o título e a taxa do dia: IPCA+ 2032/2035/2045, Prefixado 2029/2032/2035, com data/hora e fonte).
    - Selic **baixa** e spread aberto → buscar **CDI+ / %CDI alto** (crédito bancário/FGC no secundário).

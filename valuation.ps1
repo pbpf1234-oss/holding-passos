@@ -197,7 +197,7 @@ foreach ($o in $P.outros) {
   [void]$ativos.Add([ordered]@{
     id = $id; ticker = $o.ticker; classe = $o.classe; setor = [string][char]0x2014; moeda = $moeda; qtd = $o.qtd
     pm = $(if ([double]$o.qtd -gt 0) { Rnd ($o.investido / $o.qtd) 4 } else { $null }); preco = $(if ([double]$o.qtd -gt 0) { Rnd ($o.saldo / $o.qtd) 4 } else { [double]$o.preco }); nota = $null; notaMax = 10; teto = $null; status = (U 'Saudável')
-    nota1 = $false; score = $o.score; val = [ordered]@{ info = $o.info; investido = $o.investido; saldo = $o.saldo; veredito = $ver0; rank = $o.rank; recomendacao = $rec0; tese = $tese0; pesoAnticiclico = $o.pesoAnticiclico; pesoRF = $o.pesoRF; precoData = $o.precoData; veto = [string]$o.vetoAdvogado; consenso = $cons; notaAUVP = $o.notaAUVP; pesoFixo = $peso; semAporte = $semAp }
+    nota1 = $false; score = $o.score; val = [ordered]@{ info = $o.info; investido = $o.investido; saldo = $o.saldo; veredito = $ver0; rank = $o.rank; recomendacao = $rec0; tese = $tese0; pesoAnticiclico = $o.pesoAnticiclico; pesoRF = $o.pesoRF; precoData = $o.precoData; veto = [string]$o.vetoAdvogado; consenso = $cons; notaAUVP = $o.notaAUVP; pesoFixo = $peso; semAporte = $semAp; semTetoAtivo = [bool]$o.semTetoAtivo }
   })
 }
 
@@ -269,6 +269,7 @@ $dados = [ordered]@{
   lancamentosAplicados = @(if ($P.lancamentosAplicados) { $P.lancamentosAplicados | ForEach-Object { [string]$_ } })
   lancamentosCancelados = @(if ($P.lancamentosCancelados) { $P.lancamentosCancelados | ForEach-Object { [string]$_ } })
   lancamentosConciliar = @(if ($P.lancamentosConciliar) { $P.lancamentosConciliar | ForEach-Object { [string]$_ } })
+  lancamentosManuais = @(if ($P.lancamentosManuais) { $P.lancamentosManuais })
   caixaRev = $cxRev; caixaValor = $cxVal; caixaDecididos = $(if ($P.caixaDecididos) { $P.caixaDecididos } else { @{} })
   resumo = [ordered]@{ total = (Rnd $tot); totalUSD = $P.contas.offshore.totalUSD; classes = $cls; setores = $sets; fiis = $fiisSplit }
   ativos = $ativos

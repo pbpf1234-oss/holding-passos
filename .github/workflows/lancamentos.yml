@@ -63,7 +63,7 @@ jobs:
             if ($res -notmatch 'falhas=0\b') { Falhar 'lote com falha: nada foi publicado' }
             if ($res -notmatch 'mudou=1') { $ok = $true; break }
             try { & .\valuation.ps1 | Out-Null } catch { Falhar 'valuation.ps1 falhou: nada foi publicado' }
-            try { $val = @(& .\validar_dados.ps1) } catch { Falhar 'validador quebrou: nada foi publicado' }
+            try { $val = @(& .\validar_dados.ps1 -SemRelatorio) } catch { Falhar 'validador quebrou: nada foi publicado' }
             if ($LASTEXITCODE -ne 0 -or -not ($val -ccontains 'RESULTADO: ZERO DIVERGENCIAS')) {
               Falhar "validador reprovou ($(@($val | Where-Object { $_ -match '^  - ' }).Count) divergencia(s)): nada foi publicado"
             }

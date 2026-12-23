@@ -1220,6 +1220,9 @@ function aplicarDados(j) {
   S.ativos = S.ativos.filter(a => ids.has(a.id) || (a.alvo && !(a.qtd > 0))); // posições fora do arquivo saem; lista-alvo fica
   const arr = x => Array.isArray(x) ? x : x ? [x] : [];
   S.lancApl = arr(j.lancamentosAplicados).map(String);
+  { const sig = o => [String(o.ticker || o.papel).toUpperCase(), o.tipo, o.data, +(+o.qtd).toFixed(8), +(+o.preco).toFixed(4)].join('|');
+    const man = arr(j.lancamentosManuais).filter(m => !m.idApp || !S.lancApl.includes(String(m.idApp))).map(sig);
+    for (const o of S.ops) { if (S.lancApl.includes(o.id)) continue; const k = man.indexOf(sig(o)); if (k >= 0) { man.splice(k, 1); S.lancApl.push(o.id); } } }
   const canc = arr(j.lancamentosCancelados).map(String), conc = arr(j.lancamentosConciliar).map(String);
   S.ops = S.ops.filter(o => !canc.includes(o.id)); // cancelamento confirmado pela base oficial
   S.lancCancel = (S.lancCancel || []).filter(c => !canc.includes(c.id) && !conc.includes(c.id));

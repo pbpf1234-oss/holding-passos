@@ -17,7 +17,7 @@ comprando bons ativos a preços com margem de segurança e reinvestindo os prove
 | FIIs (`fiis`)               | 22%  | 17% – 27%  | 27% |
 | Bitcoin (`cripto`)          | 3%   | 2% – 4%    | 2% |
 
-- **Internacional = 3 ETFs da B3, divisão FIXA (decisão do dono, 21/12/2026):** aportes novos só em **GPUS11 20% · GOLD11 12% · MUND11 68%** (notas AUVP 5/3/17, campo `notaAUVP` em `premissas.json`; sem DCF nem score próprio). SPHQ e VOO continuam em carteira e contam no peso da classe, mas **não recebem mais aporte** (mantidos no exterior por decisão do dono, não é perda de fundamento); XLP, VWO, VEA, IXC e IAU são só referência. Motivo: aportes pequenos demais para remessa. O teto de 10% por ativo continua valendo.
+- **Internacional = 3 ETFs da B3, divisão FIXA (decisão do dono, 21/12/2026):** aportes novos só em **GPUS11 20% · GOLD11 12% · MUND11 68%** (notas AUVP 5/3/17, campo `notaAUVP` em `premissas.json`; sem DCF nem score próprio). SPHQ e VOO continuam em carteira e contam no peso da classe, mas **não recebem mais aporte** (mantidos no exterior por decisão do dono, não é perda de fundamento); XLP, VWO, VEA, IXC e IAU são só referência. Motivo: aportes pequenos demais para remessa. **MUND11 é isento do teto de 10% por ativo** (decisão do dono, 21/12/2026: ETF global com milhares de empresas; campo `semTetoAtivo` em `premissas.json`, lido pelo motor como `val.semTetoAtivo`); o limite dele é a meta da classe Internacional. Para todos os demais o teto de 10% continua valendo. **Não reabrir no Comitê.**
 - **FIIs = Carteira Ideal de 19 fundos**, banda Tijolo × Papel **70/30** no neutro, deslizando até **60/40** quando o Papel abrir oportunidade (P/VP < 1,00 e spread gordo):
   - Tijolo (13): HGLG11, LVBI11, BTLG11, HGRE11, XPML11 (radar), HGRU11 (radar), HGBS11, PMLL11, RBVA11, KNRI11, HSLG11, JSRE11, ALZR11.
   - Papel & FI-Infra (6, radar): HGCR11 (CRI IPCA), AFHI11 (CRI IPCA), KNSC11 (CRI IPCA), KNCR11 (CRI CDI), CDII11 (FI-Infra CDI), JURO11 (FI-Infra IPCA). **Trava automática: Papel com P/VP > 1,00 não recebe aporte.** IFRI11 só monitorada (entra se P/VP < 1).
@@ -41,7 +41,7 @@ negocio, debatem pros e contras e chegam a um **consenso humanizado** sobre o **
 3. **Papeis:** 01 CEO nao calcula, despacha e consolida o consenso final com justificativa executiva; 02+03 avaliam o negocio como donos (seguradora asset-light com payout 90-96% **nao e dividend trap**; banco calibra por ROE/P-VP/margem; Klabin pos-Puma II e colheita futura, nao Quarentena;
    eletricas/saneamento por regulacao, concessao, capex); 04 Tijolo e o nucleo de seguranca (60-70% do bloco, cobertura 70-100% nunca bloqueia), Papel/FI-Infra 30-40% com cobertura >= 95% e P/VP <= 1,00; 05 cuida do internacional (GPUS11/GOLD11/MUND11 com pesos fixos do dono), RF anticiclica e BTC;
    06 e **contraponto construtivo** (nao bloqueia): aponta riscos reais para dosar o peso (fusao LVBI11/HGLG11 incluida).
-4. **Mantidos como metas, nao travas:** classes 35/25/22/15/3 sobre o patrimonio **pos-aporte**, teto 10% por ativo e 15% por setor, Papel <= 40% do bloco FIIs, RF so Tesouro/AAA com FGC, cripto so Bitcoin.
+4. **Mantidos como metas, nao travas:** classes 35/25/22/15/3 sobre o patrimonio **pos-aporte**, teto 10% por ativo (exceto MUND11, isento por decisao do dono) e 15% por setor, Papel <= 40% do bloco FIIs, RF so Tesouro/AAA com FGC, cripto so Bitcoin.
 
 ## Documentos-mestre (leia antes de decidir)
 1. `01_POLICY.md` — bandas, teto setorial, política de renda fixa anticíclica, regras de venda.
