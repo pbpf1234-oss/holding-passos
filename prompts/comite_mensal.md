@@ -33,12 +33,12 @@ Consulte as taxas atuais do Tesouro IPCA+ 2032, 2035 e 2045 (site do Tesouro Dir
 `powershell -NoProfile -ExecutionPolicy Bypass -File valuation.ps1` → confira a saída (DCF, Bazin, Graham, teto, nota, veredito).
 
 ## 4. Plano de aporte
-Aporte do mês = R$ 1.000,00 + caixa disponível (`contas.brasil.caixa` + proventos creditados). Calcule:
+Aporte do mês = R$ 900,00 + caixa disponível (`contas.brasil.caixa` + proventos creditados), valor informado pelo dono em 12/2026. A distribuição oficial é a do `motor_aporte.js` (rode `simular_dia25.ps1 -Aporte 900` e use `saida/simulacao_dia25.md`; não refaça a conta na mão). Atenção: as compras de dezembro já foram feitas em 21/12 (KLBN4, GPUS11, GOLD11, MUND11, registradas em `lancamentosManuais`); este plano vale para o próximo aporte. Calcule:
 1. Situação de cada classe vs. banda (use `carteira_dados.json → resumo`).
 2. Distribuição do aporte pela regra do `01_POLICY.md` (abaixo do mínimo primeiro; nenhuma classe acima do máximo; sem vender).
 3. Dentro de Ações/FIIs: só ativos com veredito COMPRAR e setor < 15%; se nenhum, o valor da classe vai para a próxima prioridade ou fica em caixa.
 4. Renda Fixa: título e vértice indicados pela regra anticíclica. Tesouro: mínimo ~R$ 30.
-5. ETFs: só GPUS11 20% / GOLD11 12% / MUND11 68% (fixo, decisão do dono; SPHQ e VOO sem novos aportes). Bitcoin: pela banda.
+5. ETFs: só GPUS11 20% / GOLD11 12% / MUND11 68% (fixo, decisão do dono; SPHQ e VOO sem novos aportes). **MUND11 é isento do teto de 10% por ativo** (decisão do dono, 21/12/2026): não contestar nem calibrar para baixo. Bitcoin: pela banda.
 
 ## 5. Saídas
 - `relatorio_aporte_mensal.md` (substitua o anterior), com: resumo executivo (5 linhas), tabela de bandas, decisão de RF com as taxas,
