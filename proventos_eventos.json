@@ -1,48 +1,49 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-23T16:44:19.841Z",
+ "geradoEm": "2026-12-23T17:41:41.509Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
  },
  "saude": {
-  "status": "atualizado",
-  "rotulo": "Atualizado nas fontes monitoradas",
-  "ultimaExecucao": "2026-12-23T16:44:19.841Z",
+  "status": "parcial",
+  "rotulo": "Parcialmente atualizado",
+  "ultimaExecucao": "2026-12-23T17:41:41.509Z",
   "ultimaExecucaoOk": "2026-12-23T16:44:19.841Z",
-  "proximaExecucaoPrevista": "2026-12-23T17:00:00.000Z",
+  "proximaExecucaoPrevista": "2026-12-23T18:00:00.000Z",
   "ativosMonitorados": 25,
   "fontes": {
    "b3": {
-    "ok": true,
-    "chamadas": 25,
-    "erros": 0,
-    "ultimaConsultaOk": "2026-12-23T16:44:52.060Z",
-    "ultimoErro": null,
-    "msTotal": 5476
+    "ok": false,
+    "chamadas": 31,
+    "erros": 8,
+    "ultimaConsultaOk": "2026-12-23T17:46:56.924Z",
+    "ultimoErro": "tempo esgotado (2026-12-23T17:46:17.474Z)",
+    "msTotal": 271899
    },
    "cvm_rad": {
     "ok": true,
-    "chamadas": 15,
+    "chamadas": 13,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-23T16:44:37.178Z",
+    "ultimaConsultaOk": "2026-12-23T17:46:42.098Z",
     "ultimoErro": null,
-    "msTotal": 3668
+    "msTotal": 3197
    },
    "fundosnet": {
     "ok": true,
     "chamadas": 10,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-23T16:44:51.494Z",
+    "ultimaConsultaOk": "2026-12-23T17:46:56.399Z",
     "ultimoErro": null,
-    "msTotal": 5896
+    "msTotal": 5586
    },
    "yahoo": {
-    "ok": null,
-    "chamadas": 0,
+    "ok": true,
+    "chamadas": 2,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-22T23:14:07.007Z",
-    "ultimoErro": null
+    "ultimaConsultaOk": "2026-12-23T17:45:14.117Z",
+    "ultimoErro": null,
+    "msTotal": 235
    }
   },
   "dias": {
@@ -109,23 +110,23 @@
    "2026-12-23": {
     "novos": 0,
     "atrasados": 2,
-    "semDataOficial": 0,
+    "semDataOficial": 1,
     "atualizacoes": 0,
     "historicos": 0,
     "avisosEnviados": 1,
     "falhas": 0,
-    "execucoes": 6
+    "execucoes": 7
    }
   },
   "hoje": {
    "novos": 0,
    "atrasados": 2,
-   "semDataOficial": 0,
+   "semDataOficial": 1,
    "atualizacoes": 0,
    "historicos": 0,
    "avisosEnviados": 1,
    "falhas": 0,
-   "execucoes": 6
+   "execucoes": 7
   },
   "ontem": {
    "novos": 0,
@@ -139,9 +140,38 @@
   },
   "tempoMedioDeteccaoMin": 11683,
   "avisosIncertos": 0,
-  "falhas": []
+  "falhas": [
+   "KLBN4: This operation was aborted",
+   "CMIG4: This operation was aborted"
+  ]
  },
  "eventos": [
+  {
+   "ticker": "CMIG4",
+   "classeAtivo": "acoes",
+   "tipoFonte": "PROVENTO",
+   "valor": 0.113597,
+   "valorBase": "bruto",
+   "dataEx": "2026-12-23",
+   "pagamento": {
+    "tipo": "indefinido"
+   },
+   "situacao": "substituido",
+   "idFonte": "yh:CMIG4|2026-12-23",
+   "reserva": true,
+   "fonte": "Yahoo Finance (reserva: fonte oficial indisponivel; valor pode somar parcelas e tipos)",
+   "tipo": "OUTRO",
+   "chave": "id:yh:CMIG4|2026-12-23|1",
+   "detectadoEm": "2026-12-23T17:41:41.509Z",
+   "atualizadoEm": "2026-12-23T17:41:41.509Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [],
+   "substituidoPor": "id:BRCMIGACNPR3|JRS CAP PROPRIO|2026-12-10|2026-12-22|1",
+   "classe": "sem_data_oficial",
+   "jaAvisadoPor": "fonte oficial",
+   "revisao": "id:yh:CMIG4|2026-12-23|1#r1"
+  },
   {
    "ticker": "PETR4",
    "classeAtivo": "acoes",
