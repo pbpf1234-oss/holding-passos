@@ -1,48 +1,49 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-23T20:34:37.445Z",
+ "geradoEm": "2026-12-23T21:33:00.878Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
  },
  "saude": {
-  "status": "atualizado",
-  "rotulo": "Atualizado nas fontes monitoradas",
-  "ultimaExecucao": "2026-12-23T20:34:37.445Z",
+  "status": "parcial",
+  "rotulo": "Parcialmente atualizado",
+  "ultimaExecucao": "2026-12-23T21:33:00.878Z",
   "ultimaExecucaoOk": "2026-12-23T20:34:37.445Z",
-  "proximaExecucaoPrevista": "2026-12-23T21:00:00.000Z",
+  "proximaExecucaoPrevista": "2026-12-23T22:00:00.000Z",
   "ativosMonitorados": 25,
   "fontes": {
    "b3": {
     "ok": false,
-    "chamadas": 27,
-    "erros": 2,
-    "ultimaConsultaOk": "2026-12-23T20:36:25.786Z",
-    "ultimoErro": "tempo esgotado (2026-12-23T20:35:40.458Z)",
-    "msTotal": 76072
+    "chamadas": 30,
+    "erros": 6,
+    "ultimaConsultaOk": "2026-12-23T21:37:00.442Z",
+    "ultimoErro": "tempo esgotado (2026-12-23T21:36:15.812Z)",
+    "msTotal": 200622
    },
    "cvm_rad": {
     "ok": true,
-    "chamadas": 15,
+    "chamadas": 10,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-23T20:36:11.132Z",
+    "ultimaConsultaOk": "2026-12-23T21:36:45.269Z",
     "ultimoErro": null,
-    "msTotal": 3362
+    "msTotal": 2157
    },
    "fundosnet": {
     "ok": true,
     "chamadas": 10,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-23T20:36:25.245Z",
+    "ultimaConsultaOk": "2026-12-23T21:36:59.615Z",
     "ultimoErro": null,
-    "msTotal": 5714
+    "msTotal": 5883
    },
    "yahoo": {
-    "ok": null,
-    "chamadas": 0,
+    "ok": true,
+    "chamadas": 5,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-23T17:45:14.117Z",
-    "ultimoErro": null
+    "ultimaConsultaOk": "2026-12-23T21:35:55.461Z",
+    "ultimoErro": null,
+    "msTotal": 453
    }
   },
   "dias": {
@@ -114,7 +115,7 @@
     "historicos": 0,
     "avisosEnviados": 1,
     "falhas": 0,
-    "execucoes": 10
+    "execucoes": 11
    }
   },
   "hoje": {
@@ -125,7 +126,7 @@
    "historicos": 0,
    "avisosEnviados": 1,
    "falhas": 0,
-   "execucoes": 10
+   "execucoes": 11
   },
   "ontem": {
    "novos": 0,
@@ -139,7 +140,13 @@
   },
   "tempoMedioDeteccaoMin": 11683,
   "avisosIncertos": 0,
-  "falhas": []
+  "falhas": [
+   "KLBN4: Unexpected end of JSON input",
+   "CMIG4: Unexpected end of JSON input",
+   "BBAS3: Unexpected end of JSON input",
+   "WEGE3: Unexpected end of JSON input",
+   "ITSA4: This operation was aborted"
+  ]
  },
  "eventos": [
   {
