@@ -525,38 +525,77 @@ function setorCard(R, cls, titulo) {
   return `<div class="card"><div class="row sp"><h2>${titulo}</h2><span class="chip info">${brl(totCl)} · ${pc(totCl / T * 100)}</span></div>
     <div class="sm mut" style="margin-bottom:8px">Teto do setor ${capS}% · teto por ativo ${capA}% do patrimônio · linha = teto · toque no setor para ver os ativos</div>${body || '<p class="mut sm">Sem posições.</p>'}</div>`;
 }
+// Carteira no estilo "painel de investidor": resumo no topo, alocação em gráfico, lista de ativos limpa. Nada aqui calcula valuation.
+let filtroCl = 'todos';
+const custoAt = a => { const q = a.qtd || 0; if (!(q > 0)) return 0; const pm = a.pm > 0 ? a.pm : null; return pm == null ? vAt(a) : q * pm * (a.moeda === 'USD' ? S.fx : 1); };
+const sinal = v => (v > 0.004 ? '+' : v < -0.004 ? '−' : '');
+const varCls = v => v > 0.004 ? 'up' : v < -0.004 ? 'dn' : 'eq';
+function ativoLinha(a, T) {
+  const v = vAt(a), c = custoAt(a), r = c > 0 ? (v / c - 1) * 100 : 0, moeda = a.moeda === 'USD' ? 'US$ ' : 'R$ ';
+  const un = a.classe === 'tesouro' || a.classe === 'cripto' || a.moeda === 'USD' ? fin(a.qtd, a.classe === 'cripto' ? 8 : 4) : fin(a.qtd, 2);
+  return `<div class="ativo"><div class="at-l"><div class="at-t"><b>${esc(a.ticker)}</b><span class="at-p">${pc(T ? v / T * 100 : 0)}</span></div>
+    <div class="at-s">${un} × PM ${a.pm > 0 ? moeda + nf(a.pm, 2) : '—'} · Cot. ${moeda}${nf(px(a) || 0, 2)}</div></div>
+    <div class="at-r"><b>${brl(v)}</b><span class="var ${varCls(r)}">${c > 0 ? sinal(r) + nf(Math.abs(r), 2) + '%' : '—'}</span></div></div>`;
+}
 function r1() {
-  const R = resumo(), cap = S.settings.capSetor, AX = 50;
-  const ext = R.byId.etfs ? R.byId.etfs.pct : 0;
-  const bars = R.classes.map(x => {
+  const R = resumo(), T = R.total || 0, dia = diaRet(T);
+  const inv = S.ativos.filter(a => a.classe !== 'caixa' && a.qtd > 0);
+  const aplicado = inv.reduce((s, a) => s + custoAt(a), 0), valorInv = inv.reduce((s, a) => s + vAt(a), 0);
+  const res = valorInv - aplicado, resP = aplicado > 0 ? res / aplicado * 100 : 0;
+  const cap = S.settings.capSetor, AX = 50;
+  const over = Object.entries(R.setores).map(([s, v]) => [s, v / (T || 1) * 100]).filter(x => x[1] > cap).sort((a, b) => b[1] - a[1]);
+  const cls = R.classes.filter(x => x.c.id !== 'caixa' || x.val > 0);
+  const leg = cls.map(x => {
+    const st = x.c.id === 'caixa' ? '' : x.st;
+    return `<div class="lg"><i style="background:${COR[x.c.id]}"></i><span class="lg-n">${esc(x.c.nome)}</span><b>${pc(x.pct)}</b><span class="lg-m">${x.c.id === 'caixa' ? '' : 'meta ' + x.c.meta + '%'}</span><span class="st st-${st ? stColor(st) : 'nil'}" title="${st ? stTxt(st) : ''}">${st === 'acima' ? '▲' : st === 'abaixo' ? '▼' : st ? '●' : ''}</span></div>`;
+  }).join('');
+  const bars = R.classes.filter(x => x.c.id !== 'caixa').map(x => {
     const col = stColor(x.st), c = x.c;
     return `<div class="bar"><div class="bh"><b>${esc(c.nome)}</b><span class="chip ${col}">${pc(x.pct)} · ${stTxt(x.st)}</span></div>
     <div class="track"><div class="band" style="left:${c.min / AX * 100}%;width:${(c.max - c.min) / AX * 100}%"></div><div class="fill c-${col}" style="width:${clamp(x.pct / AX * 100, 0, 100)}%"></div><div class="meta" style="left:${c.meta / AX * 100}%"></div></div>
     <div class="bf"><span>${c.min}% – <b style="color:#fff">meta ${c.meta}%</b> – ${c.max}%</span><span>${brl(x.val)}</span></div></div>`;
   }).join('');
-  const sets = Object.entries(R.setores).map(([s, v]) => [s, v / R.total * 100]).sort((a, b) => b[1] - a[1]);
-  const over = sets.filter(s => s[1] > cap);
-  const dia = diaRet(R.total);
+  const FIL = [['todos', 'Todos'], ['acoes', 'Ações'], ['fiis', 'FIIs'], ['etfs', 'Internacional'], ['tesouro', 'Renda Fixa'], ['cripto', 'Bitcoin']].filter(([id]) => id === 'todos' || inv.some(a => a.classe === id));
+  if (!FIL.some(f => f[0] === filtroCl)) filtroCl = 'todos';
+  const ordemCl = ['acoes', 'fiis', 'etfs', 'tesouro', 'cripto'];
+  const lst = inv.filter(a => filtroCl === 'todos' || a.classe === filtroCl).sort((a, b) => filtroCl === 'todos' ? (ordemCl.indexOf(a.classe) - ordemCl.indexOf(b.classe)) || (vAt(b) - vAt(a)) : vAt(b) - vAt(a));
+  let lin = '', ult = null;
+  for (const a of lst) {
+    if (filtroCl === 'todos' && a.classe !== ult) { ult = a.classe; const x = R.byId[a.classe]; lin += `<div class="grp"><span><i style="background:${COR[a.classe]}"></i>${esc(x ? x.c.nome : a.classe)}</span><span>${brl(x ? x.val : 0)}</span></div>`; }
+    lin += ativoLinha(a, T);
+  }
+  const cx = R.byId.caixa ? R.byId.caixa.val : 0;
   $('#t1').innerHTML = `
-  ${over.map(([s, p]) => alertaHTML({ id: 's-' + s, n: 'danger', t: `Setor ${s} em ${pc(p)} — acima do teto de ${cap}%`, d: 'Não aportar mais neste setor.' })).join('')}
-  <div class="card hero"><div class="row sp"><span class="lbl">Patrimônio total</span><span class="chip ${dia.v >= 0 ? 'ok' : 'bad'}">Hoje ${dia.v >= 0 ? '+' : ''}${brl(dia.v)} (${dia.v >= 0 ? '+' : ''}${nf(dia.p, 2)}%)</span></div>
-    <div class="big">${brl(R.total).replace(/,(\d+)$/, '<span class="cents">,$1</span>')}</div>
-    <button class="btn ghost block" id="qGo" style="margin-top:12px">${svgI('refresh')} Atualizar cotações agora</button>
-    <p class="sm mut" id="qSt" style="margin:8px 0 0">${S.ultCot ? 'Cotações de ' + new Date(S.ultCot.ts).toLocaleString('pt-BR') + ' — ' + esc(S.ultCot.msg) : 'Cotações ainda não atualizadas (cole o token em ⚙).'}${navigator.onLine === false ? ' · <b style="color:var(--warn)">offline — usando cache</b>' : ''}</p></div>
-  <div class="card"><div class="row sp"><h2>Alocação atual</h2><span class="chip info">BR ${pc(100 - ext)} · Exterior ${pc(ext)}</span></div>
-    <div class="donutw">${donut(R)}<div class="leg">${R.classes.map(x => `<div><i style="background:${COR[x.c.id]}"></i>${esc(x.c.nome)}<b>${pc(x.pct)}</b></div>`).join('')}</div></div></div>
-  <div class="card"><h2>Atual vs. banda <small class="mut">(escala 0–50%)</small></h2>${bars}
-    <div class="sm mut">Faixa clara = banda · traço branco = meta · <i class="dot ok"></i>dentro · <i class="dot warn"></i>abaixo (priorizar aporte) · <i class="dot bad"></i>acima (segurar)</div></div>
-  ${setorCard(R, 'acoes', 'Ações BR por setor')}
-  ${setorCard(R, 'fiis', 'FIIs por setor')}
+  ${over.map(([s, p]) => alertaHTML({ id: 's-' + s, n: 'danger', t: `Setor ${s} em ${pc(p)}, acima do teto de ${cap}%`, d: 'Não aportar mais neste setor.' })).join('')}
+  <div class="card hero2">
+    <div class="row sp"><span class="lbl">Patrimônio</span><button class="ibtn" id="qGo" aria-label="Atualizar cotações">${svgI('refresh')}</button></div>
+    <div class="big">${brl(T).replace(/,(\d+)$/, '<span class="cents">,$1</span>')}</div>
+    <div class="kpis">
+      <div><span>Aplicado</span><b>${brl(aplicado)}</b></div>
+      <div><span>Resultado</span><b class="${varCls(res)}">${sinal(res)}${brl(Math.abs(res))}</b><small class="${varCls(res)}">${sinal(resP)}${nf(Math.abs(resP), 2)}%</small></div>
+      <div><span>Hoje</span><b class="${varCls(dia.v)}">${sinal(dia.v)}${brl(Math.abs(dia.v))}</b><small class="${varCls(dia.v)}">${sinal(dia.p)}${nf(Math.abs(dia.p), 2)}%</small></div>
+    </div>
+    <p class="upd" id="qSt">${S.ultCot ? 'Cotações de ' + new Date(S.ultCot.ts).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : 'Cotações ainda não atualizadas'}${navigator.onLine === false ? ' · offline' : ''}</p>
+  </div>
+  <div class="card"><h2>Alocação</h2><div class="aloc">${donut(R)}<div class="legs">${leg}</div></div>
+    <details class="more"><summary>Ver bandas de cada classe</summary>${bars}<div class="sm mut">Faixa clara = banda · traço branco = meta · ▼ abaixo (o aporte prioriza) · ▲ acima (segura)</div></details></div>
+  <div class="card"><div class="row sp"><h2 style="margin:0">Meus ativos</h2><span class="mut sm">${inv.length} ativos</span></div>
+    <div class="fil">${FIL.map(([id, n]) => `<button data-fil="${id}" class="${id === filtroCl ? 'on' : ''}">${n}</button>`).join('')}</div>
+    <div class="ativos">${lin || '<p class="mut sm">Sem posições.</p>'}</div>
+    ${cx > 0 && filtroCl === 'todos' ? `<div class="grp" style="margin-top:6px"><span><i style="background:${COR.caixa}"></i>Caixa na corretora</span><span>${brl(cx)}</span></div>` : ''}
+  </div>
   ${lancCard()}
-  <div class="card"><h2>Atualizar após compra</h2><div class="row"><button class="btn ghost sm" id="qBtc">BTC: qtd real</button>${S.classes.map(c => `<button class="btn ghost sm" data-ed="${c.id}">${svgI('edit')} ${esc(c.nome)}</button>`).join('')}</div>
-    <h3>Backup</h3><div class="row"><button class="btn sm" id="bExp">${svgI('down')} Exportar JSON</button><button class="btn ghost sm" id="bImp">${svgI('up')} Importar JSON</button><button class="btn ghost sm" id="bRst">Restaurar padrão</button></div>
-    <input type="file" id="fImp" accept="application/json,.json" hidden>
-    <p class="sm mut">Dados ficam só neste aparelho (localStorage). Exporte o backup de vez em quando.</p></div>`;
+  <details class="card more-card"><summary><h2 style="margin:0">Mais detalhes</h2><span class="mut sm">setores, ajustes e backup</span></summary>
+    ${setorCard(R, 'acoes', 'Ações BR por setor')}
+    ${setorCard(R, 'fiis', 'FIIs por setor')}
+    <div class="card"><h2>Atualizar após compra</h2><div class="row"><button class="btn ghost sm" id="qBtc">BTC: qtd real</button>${S.classes.map(c => `<button class="btn ghost sm" data-ed="${c.id}">${svgI('edit')} ${esc(c.nome)}</button>`).join('')}</div>
+      <h3>Backup</h3><div class="row"><button class="btn sm" id="bExp">${svgI('down')} Exportar JSON</button><button class="btn ghost sm" id="bImp">${svgI('up')} Importar JSON</button><button class="btn ghost sm" id="bRst">Restaurar padrão</button></div>
+      <input type="file" id="fImp" accept="application/json,.json" hidden>
+      <p class="sm mut">Dados ficam só neste aparelho (localStorage). Exporte o backup de vez em quando.</p></div>
+  </details>`;
+  $$('[data-fil]').forEach(b => b.onclick = () => { filtroCl = b.dataset.fil; r1(); });
   $$('[data-ed]').forEach(b => b.onclick = () => editClass(b.dataset.ed)); lancBind();
   $('#qGo').onclick = () => atualizarPrecos(true);
-  $('#qBtc').onclick = () => { const q = num(prompt('Quantidade real de BTC que você possui (ex.: 0,0002):')); const a = S.ativos.find(k => k.ticker === 'BTC'); if (!(q > 0) || !a) return; a.preco = vAt(a) / q; a.qtd = q; a.nota1 = false; changed(); toast('BTC ajustado — agora atualiza sozinho'); };
   $('#qBtc').onclick = () => { const q = num(prompt('Quantidade real de BTC que você possui (ex.: 0,0002):')); const a = S.ativos.find(k => k.ticker === 'BTC'); if (!(q > 0) || !a) return; a.preco = vAt(a) / q; a.qtd = q; a.nota1 = false; changed(); toast('BTC ajustado — agora atualiza sozinho'); };
   $('#bExp').onclick = exportar; $('#bImp').onclick = () => $('#fImp').click();
   $('#fImp').onchange = e => importar(e.target.files[0]);
