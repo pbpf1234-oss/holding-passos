@@ -1,9 +1,9 @@
 {
-    "versao":  "2026-12-23T18:32:33",
-    "dataBase":  "2026-12-23",
+    "versao":  "2026-12-24T18:34:27",
+    "dataBase":  "2026-12-24",
     "aviso":  "Comite Mensal de 01/12/2026: LPA/ROE/DPA recalibrados com os resultados do 3T26 (fontes: noticias); VPA e varios DPA de 12m NAO confirmados nos RIs (mantidos do comite anterior). FIIs: informes de ago-out/2026 via noticias. Confirmar nos RIs/FundosNet antes de qualquer compra.",
-    "fx":  5.6455,
-    "fonteFx":  "AwesomeAPI USD-BRL bid 23/12/2026 18:27",
+    "fx":  5.6487,
+    "fonteFx":  "AwesomeAPI USD-BRL bid 24/12/2026 09:30 (abertura; sem pregao B3)",
     "classes":  [
                     {
                         "id":  "acoes",
@@ -151,7 +151,7 @@
 
                        },
     "resumo":  {
-                   "total":  5821.66,
+                   "total":  5821.91,
                    "totalUSD":  81.62,
                    "classes":  [
                                    {
@@ -173,7 +173,7 @@
                                    {
                                        "id":  "etfs",
                                        "nome":  "Internacional",
-                                       "valor":  1298.76,
+                                       "valor":  1299.01,
                                        "pct":  22.3,
                                        "meta":  25,
                                        "st":  "dentro"
@@ -6555,6 +6555,62 @@
                ],
     "alertas":  [
                     {
+                        "id":  "WEGE3-2026-12-24-1",
+                        "data":  "2026-12-24",
+                        "nivel":  "info",
+                        "titulo":  "WEGE3: grupo de controle redefinido (fato relevante de 15/12)",
+                        "texto":  "Bloco de controle cai de ~64% para 50,1% (WPA e administradores); demais familiares saem do bloco e seguem acionistas (14,1%). Fontes: InvestNews, Cenario Energia 16/12. Mudanca de composicao, sem piora de fundamento. Sem Quarentena."
+                    },
+                    {
+                        "id":  "KNCR11-2026-12-24-1",
+                        "data":  "2026-12-24",
+                        "nivel":  "warn",
+                        "titulo":  "KNCR11: trava P/VP \u003e 1,00 do Papel (sem aporte)",
+                        "texto":  "P/VP ~1,02 (Funds Explorer, sem data de cotacao); rendimento caiu a R$ 1,00, menor em 9 meses. Trava automatica mantida. Sem default de CRI achado nas fontes consultadas (ausencia de evidencia)."
+                    },
+                    {
+                        "id":  "HSLG11-2026-12-24-1",
+                        "data":  "2026-12-24",
+                        "nivel":  "warn",
+                        "titulo":  "HSLG11: Casas Bahia rescinde em Sao Jose dos Pinhais",
+                        "texto":  "Saida ate 31/01/2027; DSV assinou 5 anos em 20.041 m2 (~27% da ABL) e a guidance subiu para R$ 0,65-0,70. Saldo liquido a acompanhar. Fonte: Empiricus/fiis.com.br."
+                    },
+                    {
+                        "id":  "BTLG11-2026-12-24-1",
+                        "data":  "2026-12-24",
+                        "nivel":  "warn",
+                        "titulo":  "BTLG11: votacao ate 28/12 da compra de R$ 798,5 mi",
+                        "texto":  "Compra de Guarulhos II e Londrina pode exigir nova emissao (diluicao/alavancagem). Venda de 49% do Embu gerou ganho de R$ 0,12/cota, NAO recorrente. Fonte: fiis.com.br."
+                    },
+                    {
+                        "id":  "ALZR11-2026-12-24-1",
+                        "data":  "2026-12-24",
+                        "nivel":  "info",
+                        "titulo":  "ALZR11: venda de galpao com ganho nao recorrente",
+                        "texto":  "Santo Andre vendido por R$ 140 mi (~12% acima do laudo); ganho de ~R$ 0,105/cota entra no rendimento de dezembro como NAO recorrente. Nao anualizar. Fonte: fiis.com.br."
+                    },
+                    {
+                        "id":  "LVBI11-2026-12-24-1",
+                        "data":  "2026-12-24",
+                        "nivel":  "warn",
+                        "titulo":  "Fusao LVBI11 para HGLG11: conversao nao confirmada",
+                        "texto":  "Troca 0,73155 cota HGLG11 por LVBI11 prevista para 17/12; sem confirmacao oficial nem posicao pos-troca. Conciliar a custodia no Comite. Fracoes serao leiloadas no inicio de 2027."
+                    },
+                    {
+                        "id":  "PETR4-2026-12-24-1",
+                        "data":  "2026-12-24",
+                        "nivel":  "info",
+                        "titulo":  "PETR4: proventos divergem entre fontes",
+                        "texto":  "Intercalar de 21/12 (R$ 0,674 x R$ 0,594) e credito do extraordinario de R$ 1,21 (23/12) nao confirmados; JCP 3T26 R$ 1,1873 em 22/02 e 22/03/2027. Conferir no extrato/CVM antes de gravar."
+                    },
+                    {
+                        "id":  "MACRO-2026-12-24-1",
+                        "data":  "2026-12-24",
+                        "nivel":  "info",
+                        "titulo":  "Sem pregao na B3 em 24/12; Tesouro IPCA+ acima do gatilho",
+                        "texto":  "B3 fechada 24/12, 25/12 e 31/12 (volta 28/12): precos mantidos no fechamento de 23/12. USD/BRL 5,6487 (abertura). Tesouro 22/12: IPCA+2035 7,43% e IPCA+2045 7,16% (gatilho 6,5%). Selic 13,75%. Confirmar no Tesouro antes de executar."
+                    },
+                    {
                         "id":  "KLBN4-2026-12-23-1",
                         "data":  "2026-12-23",
                         "nivel":  "warn",
@@ -6707,62 +6763,6 @@
                         "nivel":  "warn",
                         "titulo":  "KNCR11: trava de Papel mantida (P/VP 1,02)",
                         "texto":  "P/VP de 1,02 (Genial, dez/2026) acima de 1,00: sem aporte, regra da política (não se paga ágio em papel). Rendimento de R$ 1,00 pago em 11/12. KNSC11 (0,99), AFHI11 e HGCR11 (0,98) ficam perto da trava: reconfirmar P/VP com preço de fechamento antes de qualquer aporte. CDII11, JURO11 e IFRI11 sem P/VP verificável. Fontes: Genial, fiis.com.br."
-                    },
-                    {
-                        "id":  "HGRE11-2026-12-17-1",
-                        "data":  "2026-12-17",
-                        "nivel":  "warn",
-                        "titulo":  "HGRE11: queda de 8,4% segue sem causa confirmada",
-                        "texto":  "Nenhum fato relevante novo encontrado. Hipótese não confirmada: a 10ª emissão (R$ 146,71 por cota, acima do mercado) pesa na cota. O que fazer: manter em verificação, sem corte de peso e sem bloqueio. Risco: sinal de problema ainda não divulgado. Fontes: fiis.com.br, FundosNet (a conferir)."
-                    },
-                    {
-                        "id":  "RBVA11-2026-12-17-1",
-                        "data":  "2026-12-17",
-                        "nivel":  "warn",
-                        "titulo":  "RBVA11: vacância de 9,7% e cobertura incerta",
-                        "texto":  "Vacância física subiu de 6,5% (mai) para 9,7% (set). Cobertura do pago de R$ 0,09: 84% na projeção do 1S26 contra 69% nas premissas; divergência a esclarecer. Parte do rendimento vem de vendas (não recorrente). Teto de exposição segue em 1%. Fonte: fiis.com.br."
-                    },
-                    {
-                        "id":  "ABEV3-2026-12-17-1",
-                        "data":  "2026-12-17",
-                        "nivel":  "info",
-                        "titulo":  "ABEV3: data-com hoje, R$ 0,4151 por ação",
-                        "texto":  "Dividendos de R$ 0,1881 mais JCP de R$ 0,2270 (R$ 0,4151 bruto), pagamento em 30/12. A cota negocia ex-direito a partir de 18/12, com queda mecânica de cerca de 2,7% que não é piora de fundamento. Fontes: BP Money, Seu Dinheiro, Investidor10."
-                    },
-                    {
-                        "id":  "PETR4-2026-12-17-1",
-                        "data":  "2026-12-17",
-                        "nivel":  "info",
-                        "titulo":  "PETR4: proventos do 3T26 com valores divergentes",
-                        "texto":  "Fontes divergem: R$ 1,1873 por ação (R$ 15,3 bi, parcelas em fev e mar/2027) contra R$ 1,21 (R$ 15,6 bi). Valor e datas a confirmar na CVM. A presidente Magda Chambriard disse em 02/12 que extraordinários em 2027 não estão garantidos. Fontes: Visno Invest, Atlas Público, O Liberal."
-                    },
-                    {
-                        "id":  "BBAS3-2026-12-17-1",
-                        "data":  "2026-12-17",
-                        "nivel":  "warn",
-                        "titulo":  "BBAS3: sucessão da presidência em aberto",
-                        "texto":  "Em 11/12 o banco informou que o Ministério da Fazenda não tem informação sobre novo presidente; 2027 é tratado como ano de transição (Investor Day, 09/12). Sem veto: segue calibrado em 2%. Fontes: Status Invest, Genial."
-                    },
-                    {
-                        "id":  "CMIG4-2026-12-17-1",
-                        "data":  "2026-12-17",
-                        "nivel":  "info",
-                        "titulo":  "CMIG4: plano 2027/31 com capex maior",
-                        "texto":  "Conselho aprovou em 10/12 a atualização do plano plurianual 2027/31 com mais investimentos. O que observar: payout e alavancagem. Teto de exposição segue em 4%. Fontes: Space Money, Suno."
-                    },
-                    {
-                        "id":  "EGIE3-2026-12-17-1",
-                        "data":  "2026-12-17",
-                        "nivel":  "info",
-                        "titulo":  "EGIE3 e PSSA3: JCP anunciados (fonte fraca)",
-                        "texto":  "EGIE3: R$ 0,0723 por ação, pagamento em 12/01/2027. PSSA3: R$ 0,5308 por ação, pagamento até 30/04/2027. Datas-com não confirmadas; conferir no RI. Fonte: Investor10 e agenda de dividendos."
-                    },
-                    {
-                        "id":  "RF-2026-12-17-1",
-                        "data":  "2026-12-17",
-                        "nivel":  "info",
-                        "titulo":  "Tesouro IPCA+ longo acima de 7%: gatilho de prêmio alto",
-                        "texto":  "Taxas de 15/12 (fonte secundária): IPCA+ 2032 7,55%, 2035 7,51%, 2045 7,15%. A política manda travar IPCA+ longo (2035/2045) quando a taxa passa de 7%. O que fazer: confirmar no Tesouro Transparente e escalonar o aporte de RF no dia 25. Risco: marcação a mercado com Selic de 13,75% e Fed em alta, se não carregar até o vencimento."
                     }
                 ],
     "eventos":  [
@@ -6927,6 +6927,12 @@
                         "data":  "2026-12-30",
                         "titulo":  "Data-com do JCP do 2S26, R$ 0,0891 por acao (pagamento na AGO de 29/04/2027)",
                         "webcast":  ""
+                    },
+                    {
+                        "ticker":  "BTLG11",
+                        "data":  "2026-12-28",
+                        "titulo":  "Fim da votacao da compra de Guarulhos II e Londrina (R$ 798,5 mi)",
+                        "webcast":  ""
                     }
                 ],
     "comite":  {
@@ -6943,18 +6949,18 @@
                },
     "boletim":  {
                     "tipo":  "diario",
-                    "data":  "2026-12-23",
-                    "texto":  "Dia sem fato grave e sem Quarentena. Atualizados so os fechamentos de 23/12 das 15 acoes (Yahoo, fonte unica) e o dolar R$ 5,6455. FIIs, ETFs e Tesouro mantem a base anterior por falta de dado confirmado. KLBN4 +3,7% sem causa (warn). Pendencias para o Comite: conciliar HGLG11 qtd 1,73 apos a fusao com LVBI11, confirmar credito do intercalar da PETR4 e ler a noticia sobre o controle da WEGE3. Limite: as buscas dos especialistas so alcancaram ~21/12, entao \"sem fato grave\" vale ate essa data.",
+                    "data":  "2026-12-24",
+                    "texto":  "Sem pregao na B3 em 24/12 (vespera de Natal): precos de acoes, FIIs e ETFs mantidos no fechamento de 23/12; atualizado so o dolar (R$ 5,6487, abertura). Sem fato grave e sem Quarentena. Destaques: WEGE3 redefiniu o grupo de controle em 15/12 (bloco 50,1%, sem piora de fundamento); KNCR11 segue travado (P/VP ~1,02); HSLG11 perde a Casas Bahia ate 31/01 mas fechou 20 mil m2 com a DSV; BTLG11 vota ate 28/12 a compra de R$ 798 mi; ALZR11 e BTLG11 terao ganho nao recorrente em dezembro. Tesouro IPCA+ longo a ~7,2-7,4% (22/12), acima do gatilho de 6,5%. Pendencias para o Comite: conciliar HGLG11 pos-fusao, conferir proventos da PETR4. Limite: buscas em agregadores, sem FundosNet/CVM; \"sem fato grave\" vale como ausencia de evidencia. Setor Papel e Celulose em 14,5% (teto 15%).",
                     "itens":  [
-                                  "MACRO: dolar R$ 5,6455 (AwesomeAPI 23/12 18:27); Bitcoin R$ 266.520 (-0,37%); Selic 13,75% mantida (Copom 09/12). Fed 4,00-4,25% NAO confirmado: nao gravado",
-                                  "ACOES: precos de fechamento de 23/12 (Yahoo spark, fonte unica). KLBN4 +3,7% sem fato gerador (warn); SAPR4 -1,9%; CMIG4 -1,5%",
-                                  "PETR4: intercalar ~R$ 1,21/acao (R$ 15,3 bi x 15,6 bi segundo a fonte), pago em 23/12; confirmar credito. ABEV3: pago em 30/12 (valor nao confirmado)",
-                                  "WEGE3: noticia \"grupo de controle redefinido\" nao lida (403); monitorar",
-                                  "LVBI11 -\u003e HGLG11: fusao confirmada (0,73155 por cota), leilao de fracoes sem data; conciliar qtd 1,73 do HGLG11 no extrato BTG",
-                                  "FIIs e ETFs: sem fechamento de 23/12 confiavel; mantida base de 22/12. Papel segue com trava P/VP \u003e 1 (KNCR11 no limite)",
-                                  "RF: Tesouro de hoje nao confirmado (ultimo 18/12: IPCA+ 2032 7,47%, 2045 7,15%); radar das 10h15 atualiza",
-                                  "Demais ativos: sem fato relevante encontrado (buscas indexadas ate ~21/12); AGUARDAR sem dado confirmado"
+                                  "MACRO: B3 sem pregao 24/12; USD/BRL 5,6487 (AwesomeAPI, abertura); Bitcoin R$ 276.740 (+4,1%); Selic 13,75%",
+                                  "WEGE3: grupo de controle redefinido em 15/12 (50,1%)",
+                                  "KNCR11: trava P/VP \u003e 1,00 mantida; rendimento R$ 1,00",
+                                  "HSLG11: Casas Bahia sai ate 31/01; DSV assina 20.041 m2",
+                                  "BTLG11: votacao ate 28/12 (R$ 798,5 mi); ganho Embu nao recorrente",
+                                  "ALZR11: ganho extraordinario ~R$ 0,105/cota em dezembro (nao recorrente)",
+                                  "LVBI11/HGLG11: conversao 0,73155 prevista 17/12, nao confirmada",
+                                  "PETR4: proventos de 21/12 e 23/12 divergem entre fontes, conferir"
                               ],
-                    "advogado":  "Advogado do Diabo (06), 23/12: sem Quarentena e sem danger; nada indica que o bicho pegou (sem quebra, fraude, prejuizo cronico ou governanca terminal). Warn: KLBN4 (+3,7% fonte unica; preco aceito com ressalva). Calibra/nao confirmado: WEGE3 (controle), PETR4 e ABEV3 (valores de proventos), Fed/Selic/Tesouro (mantido dado anterior), FIIs de Papel e KNCR11/KNSC11 (conjectura de rendimento nao vira fato; trava P/VP mantida). Fusao LVBI11/HGLG11: OK, LVBI11 ja com qtd 0; HGLG11 qtd 1,73 e pendencia de conciliacao do Comite. Decisao do CEO: acatar integralmente; so precos e dolar atualizados, nenhuma posicao alterada."
+                    "advogado":  "Advogado do Diabo (card 06): sem fato grave, nenhum ativo em Quarentena; precos intactos (sem pregao), so fx e data atualizados. KNCR11 warn (unica trava automatica); HSLG11, BTLG11 e fusao LVBI11/HGLG11 warn; WEGE3, ALZR11, PETR4 info. Alertas: nao anualizar rendimento nao recorrente (ALZR11/BTLG11); ITSA4 extra de R$ 0,79 nao gravado (fonte unica); \"sem inadimplencia de CRI\" e ausencia de evidencia. Decisao do CEO: acatado integralmente; sem divergencia."
                 }
 }
