@@ -1,48 +1,48 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-24T15:43:10.241Z",
+ "geradoEm": "2026-12-24T16:42:27.044Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
  },
  "saude": {
-  "status": "atualizado",
-  "rotulo": "Atualizado nas fontes monitoradas",
-  "ultimaExecucao": "2026-12-24T15:43:10.241Z",
+  "status": "parcial",
+  "rotulo": "Fonte indisponivel: b3",
+  "ultimaExecucao": "2026-12-24T16:42:27.044Z",
   "ultimaExecucaoOk": "2026-12-24T15:43:10.241Z",
-  "proximaExecucaoPrevista": "2026-12-24T16:00:00.000Z",
+  "proximaExecucaoPrevista": "2026-12-24T17:00:00.000Z",
   "ativosMonitorados": 25,
   "fontes": {
    "b3": {
-    "ok": true,
+    "ok": false,
     "chamadas": 25,
-    "erros": 0,
+    "erros": 25,
     "ultimaConsultaOk": "2026-12-24T15:43:44.108Z",
-    "ultimoErro": null,
-    "msTotal": 5085
+    "ultimoErro": "fetch failed (2026-12-24T16:42:49.285Z)",
+    "msTotal": 6011
    },
    "cvm_rad": {
-    "ok": true,
-    "chamadas": 15,
+    "ok": null,
+    "chamadas": 0,
     "erros": 0,
     "ultimaConsultaOk": "2026-12-24T15:43:29.575Z",
-    "ultimoErro": null,
-    "msTotal": 5822
+    "ultimoErro": null
    },
    "fundosnet": {
     "ok": true,
     "chamadas": 10,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-24T15:43:43.576Z",
+    "ultimaConsultaOk": "2026-12-24T16:42:48.712Z",
     "ultimoErro": null,
-    "msTotal": 5780
+    "msTotal": 5977
    },
    "yahoo": {
-    "ok": null,
-    "chamadas": 0,
+    "ok": true,
+    "chamadas": 15,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-24T00:50:21.426Z",
-    "ultimoErro": null
+    "ultimaConsultaOk": "2026-12-24T16:42:37.304Z",
+    "ultimoErro": null,
+    "msTotal": 1483
    }
   },
   "dias": {
@@ -124,7 +124,7 @@
     "historicos": 0,
     "avisosEnviados": 0,
     "falhas": 0,
-    "execucoes": 5
+    "execucoes": 6
    }
   },
   "hoje": {
@@ -135,7 +135,7 @@
    "historicos": 0,
    "avisosEnviados": 0,
    "falhas": 0,
-   "execucoes": 5
+   "execucoes": 6
   },
   "ontem": {
    "novos": 0,
@@ -149,7 +149,33 @@
   },
   "tempoMedioDeteccaoMin": 11683,
   "avisosIncertos": 0,
-  "falhas": []
+  "falhas": [
+   "KLBN4: fetch failed",
+   "CMIG4: fetch failed",
+   "BBAS3: fetch failed",
+   "WEGE3: fetch failed",
+   "ITSA4: fetch failed",
+   "ABEV3: fetch failed",
+   "BBDC3: fetch failed",
+   "VALE3: fetch failed",
+   "EGIE3: fetch failed",
+   "FLRY3: fetch failed",
+   "PSSA3: fetch failed",
+   "PETR4: fetch failed",
+   "BBSE3: fetch failed",
+   "SAPR4: fetch failed",
+   "ALUP4: fetch failed",
+   "B3 fundos RBVA11: fetch failed",
+   "B3 fundos KNRI11: fetch failed",
+   "B3 fundos HGLG11: fetch failed",
+   "B3 fundos JSRE11: fetch failed",
+   "B3 fundos HGRE11: fetch failed",
+   "B3 fundos BTLG11: fetch failed",
+   "B3 fundos PMLL11: fetch failed",
+   "B3 fundos HSLG11: fetch failed",
+   "B3 fundos HGBS11: fetch failed",
+   "B3 fundos ALZR11: fetch failed"
+  ]
  },
  "eventos": [
   {
