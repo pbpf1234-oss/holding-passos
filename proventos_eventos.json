@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-24T02:48:18.840Z",
+ "geradoEm": "2026-12-24T11:42:05.165Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
@@ -8,34 +8,34 @@
  "saude": {
   "status": "atualizado",
   "rotulo": "Atualizado nas fontes monitoradas",
-  "ultimaExecucao": "2026-12-24T02:48:18.840Z",
-  "ultimaExecucaoOk": "2026-12-24T02:48:18.840Z",
-  "proximaExecucaoPrevista": "2026-12-24T11:00:00.000Z",
+  "ultimaExecucao": "2026-12-24T11:42:05.165Z",
+  "ultimaExecucaoOk": "2026-12-24T11:42:05.165Z",
+  "proximaExecucaoPrevista": "2026-12-24T12:00:00.000Z",
   "ativosMonitorados": 25,
   "fontes": {
    "b3": {
-    "ok": true,
-    "chamadas": 25,
-    "erros": 0,
-    "ultimaConsultaOk": "2026-12-24T02:48:51.371Z",
-    "ultimoErro": null,
-    "msTotal": 5449
+    "ok": false,
+    "chamadas": 26,
+    "erros": 1,
+    "ultimaConsultaOk": "2026-12-24T11:43:42.782Z",
+    "ultimoErro": "tempo esgotado (2026-12-24T11:42:52.766Z)",
+    "msTotal": 67234
    },
    "cvm_rad": {
     "ok": true,
     "chamadas": 15,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-24T02:48:35.825Z",
+    "ultimaConsultaOk": "2026-12-24T11:43:26.893Z",
     "ultimoErro": null,
-    "msTotal": 3233
+    "msTotal": 3547
    },
    "fundosnet": {
     "ok": true,
     "chamadas": 10,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-24T02:48:50.832Z",
+    "ultimaConsultaOk": "2026-12-24T11:43:42.230Z",
     "ultimoErro": null,
-    "msTotal": 6660
+    "msTotal": 6642
    },
    "yahoo": {
     "ok": null,
@@ -115,9 +115,29 @@
     "avisosEnviados": 1,
     "falhas": 0,
     "execucoes": 16
+   },
+   "2026-12-24": {
+    "novos": 0,
+    "atrasados": 0,
+    "semDataOficial": 0,
+    "atualizacoes": 0,
+    "historicos": 0,
+    "avisosEnviados": 0,
+    "falhas": 0,
+    "execucoes": 1
    }
   },
   "hoje": {
+   "novos": 0,
+   "atrasados": 0,
+   "semDataOficial": 0,
+   "atualizacoes": 0,
+   "historicos": 0,
+   "avisosEnviados": 0,
+   "falhas": 0,
+   "execucoes": 1
+  },
+  "ontem": {
    "novos": 0,
    "atrasados": 2,
    "semDataOficial": 1,
@@ -126,16 +146,6 @@
    "avisosEnviados": 1,
    "falhas": 0,
    "execucoes": 16
-  },
-  "ontem": {
-   "novos": 0,
-   "atrasados": 0,
-   "semDataOficial": 4,
-   "atualizacoes": 0,
-   "historicos": 0,
-   "avisosEnviados": 2,
-   "falhas": 2,
-   "execucoes": 17
   },
   "tempoMedioDeteccaoMin": 11683,
   "avisosIncertos": 0,
