@@ -1,48 +1,48 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-24T00:48:25.119Z",
+ "geradoEm": "2026-12-24T01:56:07.554Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
  },
  "saude": {
-  "status": "parcial",
-  "rotulo": "Parcialmente atualizado",
-  "ultimaExecucao": "2026-12-24T00:48:25.119Z",
-  "ultimaExecucaoOk": "2026-12-23T22:35:59.054Z",
-  "proximaExecucaoPrevista": "2026-12-24T01:00:00.000Z",
+  "status": "atualizado",
+  "rotulo": "Atualizado nas fontes monitoradas",
+  "ultimaExecucao": "2026-12-24T01:56:07.554Z",
+  "ultimaExecucaoOk": "2026-12-24T01:56:07.554Z",
+  "proximaExecucaoPrevista": "2026-12-24T02:00:00.000Z",
   "ativosMonitorados": 25,
   "fontes": {
    "b3": {
-    "ok": false,
-    "chamadas": 27,
-    "erros": 3,
-    "ultimaConsultaOk": "2026-12-24T00:50:36.512Z",
-    "ultimoErro": "tempo esgotado (2026-12-24T00:50:11.137Z)",
-    "msTotal": 106252
+    "ok": true,
+    "chamadas": 25,
+    "erros": 0,
+    "ultimaConsultaOk": "2026-12-24T01:56:39.160Z",
+    "ultimoErro": null,
+    "msTotal": 4979
    },
    "cvm_rad": {
-    "ok": null,
-    "chamadas": 0,
+    "ok": true,
+    "chamadas": 15,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-23T22:36:15.604Z",
-    "ultimoErro": null
+    "ultimaConsultaOk": "2026-12-24T01:56:23.774Z",
+    "ultimoErro": null,
+    "msTotal": 2782
    },
    "fundosnet": {
     "ok": true,
     "chamadas": 10,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-24T00:50:35.906Z",
+    "ultimaConsultaOk": "2026-12-24T01:56:38.639Z",
     "ultimoErro": null,
-    "msTotal": 9089
+    "msTotal": 6656
    },
    "yahoo": {
-    "ok": true,
-    "chamadas": 15,
+    "ok": null,
+    "chamadas": 0,
     "erros": 0,
     "ultimaConsultaOk": "2026-12-24T00:50:21.426Z",
-    "ultimoErro": null,
-    "msTotal": 1283
+    "ultimoErro": null
    }
   },
   "dias": {
@@ -114,7 +114,7 @@
     "historicos": 0,
     "avisosEnviados": 1,
     "falhas": 0,
-    "execucoes": 14
+    "execucoes": 15
    }
   },
   "hoje": {
@@ -125,7 +125,7 @@
    "historicos": 0,
    "avisosEnviados": 1,
    "falhas": 0,
-   "execucoes": 14
+   "execucoes": 15
   },
   "ontem": {
    "novos": 0,
@@ -139,33 +139,7 @@
   },
   "tempoMedioDeteccaoMin": 11683,
   "avisosIncertos": 0,
-  "falhas": [
-   "KLBN4: This operation was aborted",
-   "CMIG4: Unexpected end of JSON input",
-   "BBAS3: Unexpected end of JSON input",
-   "WEGE3: Unexpected end of JSON input",
-   "ITSA4: Unexpected end of JSON input",
-   "ABEV3: Unexpected end of JSON input",
-   "BBDC3: Unexpected end of JSON input",
-   "VALE3: Unexpected end of JSON input",
-   "EGIE3: Unexpected end of JSON input",
-   "FLRY3: Unexpected end of JSON input",
-   "PSSA3: Unexpected end of JSON input",
-   "PETR4: Unexpected end of JSON input",
-   "BBSE3: Unexpected end of JSON input",
-   "SAPR4: Unexpected end of JSON input",
-   "ALUP4: Unexpected end of JSON input",
-   "B3 fundos RBVA11: Unexpected end of JSON input",
-   "B3 fundos KNRI11: Unexpected end of JSON input",
-   "B3 fundos HGLG11: Unexpected end of JSON input",
-   "B3 fundos JSRE11: Unexpected end of JSON input",
-   "B3 fundos HGRE11: Unexpected end of JSON input",
-   "B3 fundos BTLG11: Unexpected end of JSON input",
-   "B3 fundos PMLL11: Unexpected end of JSON input",
-   "B3 fundos HSLG11: Unexpected end of JSON input",
-   "B3 fundos HGBS11: Unexpected end of JSON input",
-   "B3 fundos ALZR11: Unexpected end of JSON input"
-  ]
+  "falhas": []
  },
  "eventos": [
   {
