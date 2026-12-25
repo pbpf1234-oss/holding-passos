@@ -1,8 +1,55 @@
 {
-    "lancamentosManuais":  [{"ref":"manual-20261221-KLBN4","papel":"KLBN4","tipo":"compra","data":"2026-12-21","qtd":80,"preco":2.76,"origem":"print do cartao Lancamentos do app (envio automatico bloqueado pelo ntfy.sh)","idApp":null},{"ref":"manual-20261221-GPUS11","papel":"GPUS11","tipo":"compra","data":"2026-12-21","qtd":1,"preco":126.35,"origem":"print do cartao Lancamentos do app (envio automatico bloqueado pelo ntfy.sh)","idApp":null},{"ref":"manual-20261221-GOLD11","papel":"GOLD11","tipo":"compra","data":"2026-12-21","qtd":5,"preco":21.34,"origem":"print do cartao Lancamentos do app (envio automatico bloqueado pelo ntfy.sh)","idApp":null},{"ref":"manual-20261221-MUND11","papel":"MUND11","tipo":"compra","data":"2026-12-21","qtd":6,"preco":103.85,"origem":"print do cartao Lancamentos do app (envio automatico bloqueado pelo ntfy.sh)","idApp":null}],
+    "lancamentosManuais":  [
+                               {
+                                   "ref":  "manual-20261221-KLBN4",
+                                   "papel":  "KLBN4",
+                                   "tipo":  "compra",
+                                   "data":  "2026-12-21",
+                                   "qtd":  80,
+                                   "preco":  2.76,
+                                   "origem":  "print do cartao Lancamentos do app (envio automatico bloqueado pelo ntfy.sh)",
+                                   "idApp":  null
+                               },
+                               {
+                                   "ref":  "manual-20261221-GPUS11",
+                                   "papel":  "GPUS11",
+                                   "tipo":  "compra",
+                                   "data":  "2026-12-21",
+                                   "qtd":  1,
+                                   "preco":  126.35,
+                                   "origem":  "print do cartao Lancamentos do app (envio automatico bloqueado pelo ntfy.sh)",
+                                   "idApp":  null
+                               },
+                               {
+                                   "ref":  "manual-20261221-GOLD11",
+                                   "papel":  "GOLD11",
+                                   "tipo":  "compra",
+                                   "data":  "2026-12-21",
+                                   "qtd":  5,
+                                   "preco":  21.34,
+                                   "origem":  "print do cartao Lancamentos do app (envio automatico bloqueado pelo ntfy.sh)",
+                                   "idApp":  null
+                               },
+                               {
+                                   "ref":  "manual-20261221-MUND11",
+                                   "papel":  "MUND11",
+                                   "tipo":  "compra",
+                                   "data":  "2026-12-21",
+                                   "qtd":  6,
+                                   "preco":  103.85,
+                                   "origem":  "print do cartao Lancamentos do app (envio automatico bloqueado pelo ntfy.sh)",
+                                   "idApp":  null
+                               }
+                           ],
     "caixaAppEm":  "2026-12-21T06:19:01.721Z",
-    "lancamentosAplicados":  ["op-1797723889874-6fl5", "manual-20261221-KLBN4", "manual-20261221-GPUS11", "manual-20261221-GOLD11", "manual-20261221-MUND11"],
-    "data":  "2026-12-24",
+    "lancamentosAplicados":  [
+                                 "op-1797723889874-6fl5",
+                                 "manual-20261221-KLBN4",
+                                 "manual-20261221-GPUS11",
+                                 "manual-20261221-GOLD11",
+                                 "manual-20261221-MUND11"
+                             ],
+    "data":  "2026-12-25",
     "fonteFx":  "AwesomeAPI USD-BRL bid 24/12/2026 09:30 (abertura; sem pregao B3)",
     "fx":  5.6487,
     "aviso":  "Comite Mensal de 01/12/2026: LPA/ROE/DPA recalibrados com os resultados do 3T26 (fontes: noticias); VPA e varios DPA de 12m NAO confirmados nos RIs (mantidos do comite anterior). FIIs: informes de ago-out/2026 via noticias. Confirmar nos RIs/FundosNet antes de qualquer compra.",
@@ -63,8 +110,8 @@
                      "vacMax":  10
                  },
     "politicaRF":  {
-                       "ipcaLongoAtual":  7.12,
-                       "fonteTaxa":  "Tesouro Transparente (base oficial PrecoTaxaTesouroDireto.csv), data-base 14/12/2026, taxa de compra: IPCA+ 2045 7,12%; IPCA+ 2035 7,49%; IPCA+ 2032 7,54%.",
+                       "ipcaLongoAtual":  7.39,
+                       "fonteTaxa":  "Tesouro Transparente (PrecoTaxaTesouroDireto.csv), data-base 23/12/2026, taxa de compra da manha, consulta 25/12/2026: IPCA+ 2032 7,39%; IPCA+ 2035 7,37%; IPCA+ 2045 7,16%.",
                        "faixas":  [
                                       {
                                           "min":  8,
@@ -122,7 +169,7 @@
                       "qtd":  300,
                       "pm":  3.2123,
                       "preco":  2.81,
-                      "lpa":  0.07,
+                      "lpa":  0.08,
                       "vpa":  1.58,
                       "dpa":  0.12,
                       "gIni":  0.03,
@@ -147,7 +194,7 @@
                       "status":  "Saudável",
                       "magicaScore":  0,
                       "magicaRank":  15,
-                      "notaBuffett":  5.5,
+                      "notaBuffett":  5.7,
                       "moatClasse":  "Medio",
                       "buffett":  {
                                       "competencia":  7,
@@ -155,19 +202,19 @@
                                       "roe_roic":  4,
                                       "ownerEarnings":  3,
                                       "gestao":  6,
-                                      "precoValor":  6
+                                      "precoValor":  7
                                   },
                       "subsetor":  "Papel e Embalagens",
                       "recomendacaoQual":  "AGUARDAR",
-                      "porqueQual":  "AGUARDAR KLBN4 PORQUE a desalavancagem parou no 3T26 (3,2x para 3,3x) e o FCF zerou; divida e pos-investimento (Puma II), com vencimentos alongados para 2033-34, nao e Quarentena.",
-                      "fontes":  "Acoes 6.241.478.850 (2.312,8 mi ON + 3.928,7 mi PN; Investidor10 08/12/2025, Fundamentus 08/12/2026); LL controladores 12m R$ 451,2 mi (dadosdemercado TTM 3T26; trimestres Investidor10 4T25 +168, 1T26 -497, 2T26 +387, 3T26 +393,1); PL controladores 30/09/2026 R$ 9.882,9 mi (Fundamentus/DdM); DPA 0,1823 data-com 15/12/2025 (Investidor10/DdM); preco Fundamentus 08/12/2026; Div.Liq. R$ 23,98 bi 3,3x US$ (Investidor10 28/10/2026); fato relevante caldeira 18/11/2026. DPA recorrente 0,12 = ESTIMATIVA: piso da meta de distribuicao de 10-20% do EBITDA ajustado (politica Klabin de out/2024; 10% x ~R$ 7,3 bi / 6.241 mi acoes = 0,117); dividendo minimo estatutario = 25% do lucro ajustado (~0,05 sobre LPA normalizado). Intercalar 0,1823 (R$ 1,112 bi, data-com 15/12/2025, 4 parcelas em 2026) tratado como nao recorrente; nenhuma declaracao nova em 2026 localizada. Fato relevante/RI primario NAO ACESSADO nesta rodada. Lucro recorrente e FCL 3T26 NAO CONFIRMADO (RI Klabin 404, Status Invest 403).",
+                      "porqueQual":  "AGUARDAR KLBN4 PORQUE a desalavancagem segue lenta (3,3x segundo o BTG, que mantem Neutro em 14/12), o custo caixa de 2026 subiu para R$ 3.450-3.550/t e ha incerteza operacional em Otacilio Costa; entraram R$ 1,2 bi em 18/12 e a acao caiu ~15% em dezembro, entao nao e Quarentena: e endividamento pos-investimento (Puma II) com vencimentos alongados.",
+                      "fontes":  "Fundamentus 23/12/2026 (acoes 6.241,48 mi; LL 12m R$ 476,7 mi; PL R$ 9.882,9 mi 30/09/2026; div.liq. R$ 25,5 bi; EBIT 12m R$ 2,33 bi); fato relevante da caldeira 18/11/2026 e Safra (R$ 540 mi EBITDA) via imprensa. DPA 0,12 = ESTIMATIVA (politica de 10% do EBITDA ajustado), intercalar 0,1823 data-com 15/12/2025 fora da janela. RI Klabin NAO ACESSADO; lucro recorrente oficial NAO CONFIRMADO.",
                       "naoConfirmado":  true,
                       "vetoAdvogado":  null,
                       "consenso":  {
                                        "tetoExposicaoPct":  2,
                                        "risco":  "temporario",
-                                       "racional":  "Klabin esta mais endividada porque investiu no Puma II e vai colher na frente, mas hoje o lucro ao acionista e quase zero (LPA 0,07), o dividendo de 0,18 nao se sustenta (payout 257%) e a caldeira de Otacilio Costa parou: 2% por prudencia, sem zerar. Sobe para 3-4% com LPA recorrente acima de 0,20 e divida abaixo de 3x.",
-                                       "divergencia":  "02 propos 3% (LPA velho, sem a caldeira); 03 propos 2%; 06 fica em 2%."
+                                       "racional":  "Klabin esta endividada porque investiu no Puma II e vai colher na frente, mas hoje o lucro ao acionista e quase zero (LPA 0,08), a caldeira de Otacilio Costa segue sem prazo e a posicao ja pesa 14,5% do patrimonio (12,5% pos-aporte), acima do teto de 10% por ativo: sem aporte novo e sem venda por politica. Sobe para 3-4% com LPA recorrente acima de 0,20 e divida abaixo de 3x.",
+                                       "divergencia":  "02 propos 3%; 03 propos 2%; 06 fica em 2% pela concentracao e porque o DCF (R$ 0,09) e degenerado."
                                    }
                   },
                   {
@@ -179,11 +226,11 @@
                       "pm":  9.99,
                       "preco":  10.87,
                       "lpa":  1.41,
-                      "vpa":  10.74,
-                      "dpa":  1.14,
+                      "vpa":  10.73,
+                      "dpa":  0.76,
                       "gIni":  0.03,
                       "g":  0.03,
-                      "ke":  0.15,
+                      "ke":  0.14,
                       "fisher":  "Médio",
                       "roic":  14,
                       "evebit":  5.5,
@@ -200,8 +247,8 @@
                                      "Dividendos extraordinários não recorrentes inflam o DY"
                                  ],
                       "roe5a":  0.22,
-                      "magicaScore":  3,
-                      "magicaRank":  11,
+                      "magicaScore":  5,
+                      "magicaRank":  8,
                       "notaBuffett":  6,
                       "moatClasse":  "Medio",
                       "buffett":  {
@@ -214,16 +261,16 @@
                                   },
                       "subsetor":  "Integrada (MG)",
                       "recomendacaoQual":  "AGUARDAR",
-                      "porqueQual":  "AGUARDAR CMIG4 PORQUE o lucro do 3T26 (R$ 1,72 bi) foi inflado por reversao de provisao; o ajustado (R$ 922,8 mi) caiu frente ao 2T26 e o controlador estadual segue com historico de interferencia.",
-                      "fontes":  "Acoes 2.861,78 mi (Fundamentus 30/09/2026; 2.860,7 mi com direito ao JCP de 17/09/2026); lucro ajustado 4T25 1.022 / 1T26 979 / 2T26 1.116,5 / 3T26 922,8 (InfoMoney, Seu Dinheiro, Diario do Comercio 13/11/2026); PL R$ 30.718 mi (Fundamentus); proventos 12m R$ 1,139 (Avisos aos Acionistas Cemig RI; DdM); ROE 2021-25 (stockanalysis); Div.Liq./EBITDA 2,43x (Diario do Comercio 13/11/2026). Decisao MME Emborcacao/Nova Ponte e PL so de controladores NAO CONFIRMADO.",
+                      "porqueQual":  "AGUARDAR CMIG4 PORQUE o lucro do 3T26 (R$ 1,72 bi) foi inflado por reversao de provisao (ajustado R$ 922,8 mi), a divida liquida subiu de R$ 16,8 bi para R$ 19,6 bi com o capex e o controlador estadual tem historico de interferencia; a prorrogacao de 30 anos de duas hidreletricas (22/12) ajuda o moat.",
+                      "fontes":  "Fundamentus 23/12/2026 (acoes 2.861,8 mi; LL 12m R$ 5,515 bi contabil; PL R$ 30,72 bi; div.liq. R$ 19,6 bi; EBIT R$ 6,81 bi; DY 7,0%); 3T26 via imprensa: LL R$ 1,716 bi com reversao de contingencias R$ 774,6 mi, ajustado R$ 922,8 mi (+18%), 2,43x; JCP R$ 0,2272 data-com 22/12/2026. LPA recorrente 1,41 mantido da rodada anterior (NAO CONFIRMADO); release RI NAO ACESSADO.",
                       "naoConfirmado":  true,
                       "status":  "Saudável",
                       "vetoAdvogado":  null,
                       "consenso":  {
-                                       "tetoExposicaoPct":  3.5,
+                                       "tetoExposicaoPct":  4,
                                        "risco":  "temporario",
-                                       "racional":  "Eletrica rentavel e boa pagadora (alavancagem 2,43x), mas lucro inflado por reversao de provisao, controlador estadual e usinas vencendo em 2027: 3,5% ate a decisao do MME e a nova gestao.",
-                                       "divergencia":  "02 propos 3,5%, 03 propos 4%; 06 fica em 3,5%."
+                                       "racional":  "Eletrica rentavel e boa pagadora, com 30 anos a mais em duas hidreletricas (Emborcacao e Nova Ponte), mas o LPA de 1,41 esta acima do ritmo do 3T26 (1,29), o lucro teve reversao contabil e o preco esta 52% acima do maximo: 4% e compra so com desconto.",
+                                       "divergencia":  "02 propos 3,5%; 03 propos 5%; 06 fica em 4% (faixa de 2-4% das demais)."
                                    }
                   },
                   {
@@ -235,9 +282,9 @@
                       "pm":  16.92,
                       "preco":  14.44,
                       "status":  "Saudável",
-                      "lpa":  1.75,
+                      "lpa":  1.57,
                       "vpa":  31.63,
-                      "dpa":  0.57,
+                      "dpa":  0.4,
                       "gIni":  0.03,
                       "g":  0.03,
                       "ke":  0.15,
@@ -257,8 +304,8 @@
                                      "Payout reduzido por capital (Basileia)"
                                  ],
                       "roe5a":  0.183,
-                      "magicaScore":  2,
-                      "magicaRank":  12,
+                      "magicaScore":  1,
+                      "magicaRank":  13,
                       "notaBuffett":  4.3,
                       "moatClasse":  "Fraco",
                       "buffett":  {
@@ -271,16 +318,16 @@
                                   },
                       "subsetor":  "Varejo, Agro e Governo",
                       "recomendacaoQual":  "AGUARDAR",
-                      "porqueQual":  "AGUARDAR BBAS3 PORQUE o ROE caiu a 2,8% no 3T26, o guidance de 2026 foi cortado pela metade (R$ 9-11 bi), a inadimplencia agro esta em 6,92% e o payout foi ao minimo de 25%; mas segue lucrativo e capitalizado, entao nao e Quarentena.",
+                      "porqueQual":  "AGUARDAR BBAS3 PORQUE o ROE caiu a 2,8% no 3T26, o custo do credito de 2026 subiu para R$ 80-83 bi, as renegociacoes do agro vao abaixo do esperado, o payout foi ao minimo de 25% e a imprensa aponta troca de presidente por indicacao do governo; segue lucrativo e controlado pela Uniao, entao nao e Quarentena.",
                       "alertaDados":  "LPA/DPA provavelmente DEFASADOS (card 03: lucro 3T26 -66%, ROE reportado 2,8%, dividendos restritos; fontes divergentes). Graham e Bazin estao SUPERESTIMADOS: nao leia como \"barato\". Sem aporte ate o RI confirmar.",
-                      "fontes":  "Acoes 5.730,83 mi e PL R$ 181,263 bi (Fundamentus 30/09/2026); LL contabil 12m R$ 12,665 bi (Fundamentus) e ajustado 12m ~R$ 14,34 bi (InfoMoney, Times Brasil 11/11/2026, DGABC); guidance, inadimplencia, Basileia 13,45%/CET1 10,80%, custo do credito (Times Brasil e Seu Dinheiro 11/11/2026); payout 25% (BPMoney); proventos 12m R$ 0,5727 (DdM); ROE ajustado 2021-25 (releases via imprensa). LPA 1,75 = guidance 2026 (ponto medio R$ 10 bi, faixa R$ 9-11 bi, ajustado) / 5,73 bi acoes; confirmado por imprensa (Times Brasil, Brapi, Quartr 11/11/2026); release de RI do BB NAO ACESSADO. Lucro ajustado 9M26 R$ 8,6 bi (Visno). PL de controladores e tesouraria NAO CONFIRMADO.",
-                      "naoConfirmado":  true,
+                      "fontes":  "Fundamentus 23/12/2026 (acoes 5.730,8 mi; LL 12m contabil R$ 12,67 bi; PL R$ 181,3 bi; VPA 31,63). LPA 1,57 = piso do guidance 2026 (R$ 9 bi / 5,73 bi acoes), DPA 0,40 = 25% do LPA (payout 25% fixado em 11/11/2026), ambos via imprensa (Suno, Gazeta do Povo, JB, acionista.com.br, euqueroinvestir; nov/2026). Fato relevante e release RI NAO ACESSADOS.",
+                      "naoConfirmado":  false,
                       "vetoAdvogado":  null,
                       "consenso":  {
                                        "tetoExposicaoPct":  2,
                                        "risco":  "alto",
-                                       "racional":  "Banco barato por motivo real (ROE 2,8%, guidance cortado tres vezes, inadimplencia agro 6,92%), mas lucrativo e capitalizado: peso minimo de 2% em vez de zero. O LPA de 2,21 em premissas e maior que o implicito no guidance (~1,75), entao o preco-teto esta otimista.",
-                                       "divergencia":  "02 e 03 propuseram 2%; sem divergencia no peso, mas o 06 contesta o LPA usado pelo 03."
+                                       "racional":  "Banco barato por motivo real: ROE de 2,8%, custo do credito de R$ 80-83 bi, dividendo no minimo e troca de comando por indicacao politica (formalizacao nao confirmada). Segue lucrativo e controlado pela Uniao: 2% em vez de zero, sem aporte novo. Quarentena so com injecao de capital do Tesouro.",
+                                       "divergencia":  "02 e 03 propuseram 2%; sem divergencia."
                                    }
                   },
                   {
@@ -292,8 +339,8 @@
                       "pm":  46.13,
                       "preco":  47.09,
                       "lpa":  1.49,
-                      "vpa":  4.76,
-                      "dpa":  0.76,
+                      "vpa":  4.75,
+                      "dpa":  0.4,
                       "gIni":  0.07,
                       "g":  0.04,
                       "ke":  0.13,
@@ -314,7 +361,7 @@
                                  ],
                       "roe5a":  0.312,
                       "magicaScore":  4,
-                      "magicaRank":  9,
+                      "magicaRank":  10,
                       "notaBuffett":  8.2,
                       "moatClasse":  "Forte",
                       "buffett":  {
@@ -327,16 +374,16 @@
                                   },
                       "subsetor":  "Motores e Automacao",
                       "recomendacaoQual":  "AGUARDAR",
-                      "porqueQual":  "AGUARDAR WEGE3 PORQUE e o melhor negocio da carteira (ROIC 33,2%, caixa liquido, 62,5% da receita no exterior), mas o P/L de ~33x embute crescimento que o 3T26 nao entregou (margem EBITDA 21,6%, lucro abaixo do consenso).",
-                      "fontes":  "Acoes 4.197,32 mi, LL 12m R$ 6.268,8 mi e PL R$ 19.956,8 mi (Fundamentus 30/09/2026); 3T26 receita R$ 10,86 bi, EBITDA R$ 2,345 bi, lucro R$ 1,665 bi (DGABC/Forbes 21/10/2026); proventos ordinarios: dez/2025 0,3417+0,1113 e JCP 2026 0,10012+0,10442+0,10721 (DdM); extraordinario R$ 1,2385 excluido; ROE 2021-25 (stockanalysis); EV/EBIT e ROIC (Fundamentus 08/12/2026).",
+                      "porqueQual":  "AGUARDAR WEGE3 PORQUE e o melhor negocio da carteira (ROIC 33,2%, caixa liquido, 62,5% da receita no exterior), mas o P/L de ~31x embute crescimento que o 3T26 nao acelerou (margem EBITDA 21,6%, lucro +1%); compra em correcao.",
+                      "fontes":  "Fundamentus 23/12/2026 (acoes 4.197,3 mi; LL 12m R$ 6,27 bi; PL R$ 19,96 bi; caixa liquido R$ 2,59 bi; EBIT R$ 8,44 bi; ROIC 23,5%). DPA 0,40 = JCP 0,1001 (20/03) + 0,1044 (19/06) + 0,1072 (18/09) + 0,0876 (18/12/2026) (Dados de Mercado, Visno Invest); complementar 0,4128 data-com 19/12/2025 fora da janela e tratado como nao recorrente. Release 3T26 NAO ACESSADO.",
                       "naoConfirmado":  false,
                       "status":  "Saudável",
                       "vetoAdvogado":  null,
                       "consenso":  {
-                                       "tetoExposicaoPct":  7,
+                                       "tetoExposicaoPct":  5,
                                        "risco":  "baixo",
-                                       "racional":  "Melhor negocio da carteira, caixa liquido e ROIC acima de 23%; o risco e so de preco (P/L 33). Teto de exposicao alto pela qualidade, compra apenas em correcao.",
-                                       "divergencia":  "02 e 03 propuseram 7%; sem divergencia."
+                                       "racional":  "Melhor negocio da carteira (ROE 31%, caixa liquido), mas P/L 31,6 e preco 3,4x o maximo: o teto fica proximo do peso atual (4,2% pos-aporte) e a compra so vem em correcao. DPA de R$ 0,40 confirmado no RI.",
+                                       "divergencia":  "02 propos 7%; 03 propos 5%; 06 fica em 5% pelo preco."
                                    }
                   },
                   {
@@ -347,9 +394,9 @@
                       "qtd":  6,
                       "pm":  14.66,
                       "preco":  12.82,
-                      "lpa":  1.63,
+                      "lpa":  1.69,
                       "vpa":  8.74,
-                      "dpa":  0.37,
+                      "dpa":  0.34,
                       "gIni":  0.06,
                       "g":  0.04,
                       "ke":  0.13,
@@ -369,8 +416,8 @@
                                      "Alocação de capital em não-financeiras (Alpargatas, Aegea)"
                                  ],
                       "roe5a":  0.183,
-                      "magicaScore":  6,
-                      "magicaRank":  6,
+                      "magicaScore":  8,
+                      "magicaRank":  4,
                       "notaBuffett":  8,
                       "moatClasse":  "Forte",
                       "buffett":  {
@@ -383,16 +430,16 @@
                                   },
                       "subsetor":  "Holding Financeira",
                       "recomendacaoQual":  "COMPRAR",
-                      "porqueQual":  "CHEGOU A HORA DE COMPRAR ITSA4 PORQUE compra o Itau com desconto de holding, lucro recorrente recorde de R$ 5,06 bi (+25%), ROE recorrente de 21,1% e divida da holding em queda.",
-                      "fontes":  "Acoes 11.213,7 mi, PL R$ 97,973 bi, LL contabil 12m R$ 18,909 bi (Fundamentus 30/09/2026); recorrente 4T25 R$ 4,448 bi (Safra/Money Times), 9M26 R$ 13,859 bi e 3T26 R$ 5,062 bi (Times Brasil 09/11/2026); proventos ordinarios 12m 0,0968+0,116+0,138+0,0182 (Fundamentus); extraordinario R$ 0,7754 (data-com 09/12/2025) excluido; ROE recorrente 2021-25 (releases). Recorrente 1T26/2T26 separados e caixa da holding individual NAO CONFIRMADO.",
+                      "porqueQual":  "CHEGOU A HORA DE COMPRAR ITSA4 PORQUE compra o Itau com desconto de holding, lucro recorrente recorde de R$ 5,06 bi (+25%), ROE recorrente de 21,1% e divida da holding em queda, com JCP mensal do Itau previsto para 2027.",
+                      "fontes":  "Fundamentus 23/12/2026 (acoes 11.213,7 mi; LL 12m R$ 18,91 bi; PL R$ 97,97 bi); 3T26 via imprensa: recorrente R$ 5,06 bi, ROE 21,1%, div.liq. R$ 901 mi (Genial, Visno Invest, Investidor10). DPA 0,34 = soma dos 6 JCPs de 2026 (data-com 27/02 a 30/11/2026) segundo o parecer 06 (Status Invest/RI Itausa); busca desta rodada confirmou so o calendario de 4 JCP trimestrais de ~R$ 0,02 liquido, mais R$ 0,0182 (mar/2026) e outro JCP de R$ 0,116 (ago/2026), sem soma conferida; valor mantido em 0,34 por ser o documentado e o mais conservador. Recorrente trimestral 1T26/2T26 NAO CONFIRMADO.",
                       "naoConfirmado":  true,
                       "status":  "Saudável",
                       "vetoAdvogado":  null,
                       "consenso":  {
                                        "tetoExposicaoPct":  8,
                                        "risco":  "baixo",
-                                       "racional":  "Ancora do nucleo: ROE recorrente acima de 20%, divida da holding em queda, Cerrado 15/15. O limite de 8% vem do teto setorial de Bancos (15%) somado a BBDC3 e BBAS3. DPA ordinario 0,37 mantido; o extraordinario de 2025 foi pontual.",
-                                       "divergencia":  "02 e 03 propuseram 8%; sem divergencia."
+                                       "racional":  "Ancora do nucleo: ROE recorrente acima de 20%, Cerrado 15/15, divida minima e desconto de holding. O limite de 8% vem do teto setorial de Bancos somado a BBDC3 e BBAS3. O DPA documentado e R$ 0,34, nao 0,40.",
+                                       "divergencia":  "02 e 03 propuseram 8%; sem divergencia no peso; o 06 corrige o DPA do 03 (0,34)."
                                    }
                   },
                   {
@@ -404,8 +451,8 @@
                       "pm":  15.59,
                       "preco":  14.99,
                       "lpa":  1.02,
-                      "vpa":  5.9,
-                      "dpa":  0.74,
+                      "vpa":  5.87,
+                      "dpa":  0.53,
                       "gIni":  0.04,
                       "g":  0.035,
                       "ke":  0.13,
@@ -425,8 +472,8 @@
                                      "Concorrência da Heineken no premium"
                                  ],
                       "roe5a":  0.167,
-                      "magicaScore":  5,
-                      "magicaRank":  8,
+                      "magicaScore":  4,
+                      "magicaRank":  9,
                       "notaBuffett":  8,
                       "moatClasse":  "Forte",
                       "buffett":  {
@@ -440,15 +487,15 @@
                       "subsetor":  "Cervejas",
                       "recomendacaoQual":  "COMPRAR",
                       "porqueQual":  "CHEGOU A HORA DE COMPRAR ABEV3 PORQUE o lucro ajustado cresceu 14,3% (LPA +15,4%) com caixa liquido e recompra de ate 190 mi de acoes; e um negocio maravilhoso a preco justo, comprado aos poucos porque o volume de cerveja no Brasil esta fraco (+0,5%).",
-                      "fontes":  "Release 3T26 Ambev (ri.ambev.com.br, 29/10/2026): LL controladores 3T26 R$ 4.245,4 mi, 9M26 R$ 11.400,6 mi, PL controladores R$ 90.895,7 mi, media ponderada 15.417,7 mi acoes, caixa liquido; LL 12m R$ 15.747,2 mi (Fundamentus); proventos 12m R$ 0,8464 menos adicional ~R$ 0,11 de dez/2025 (DdM, Investidor10 09/12/2025); ROE 2021-25 (Wisesheets); EV/EBIT e ROIC (Fundamentus 08/12/2026).",
+                      "fontes":  "Fundamentus 23/12/2026 (acoes 15.484,7 mi; LL 12m R$ 15,75 bi; PL R$ 90,90 bi; caixa liquido R$ 19,2 bi; EBIT R$ 20,69 bi; ROIC 20,7%); proventos 2026: 0,0449 + 0,0713 + 0,4151 (JCP 0,2270 + dividendo 0,1881; data-com 17/12, pago 30/12/2026) = 0,5313 (BPMoney). Release 3T26 NAO ACESSADO nesta rodada.",
                       "naoConfirmado":  false,
                       "status":  "Saudável",
                       "vetoAdvogado":  null,
                       "consenso":  {
                                        "tetoExposicaoPct":  5,
                                        "risco":  "baixo",
-                                       "racional":  "Caixa liquido e marca dominante, mas preco 2x o preco maximo, volume Brasil parado e Imposto Seletivo de 4,2% a partir de 02/2027: 5% e compra gradual.",
-                                       "divergencia":  "02 e 03 propuseram 6%; o 06 reduz para 5% pelo preco e pelo risco tributario."
+                                       "racional":  "Caixa liquido e marca dominante, mas preco 1,9x o maximo e volume no Brasil parado: 5% e compra gradual so com desconto.",
+                                       "divergencia":  "02 propos 6%; 03 propos 5%; 06 fica em 5%."
                                    }
                   },
                   {
@@ -459,9 +506,9 @@
                       "qtd":  5,
                       "pm":  16.71,
                       "preco":  13.07,
-                      "lpa":  2.46,
+                      "lpa":  2.29,
                       "vpa":  16.83,
-                      "dpa":  1.47,
+                      "dpa":  1.18,
                       "gIni":  0.06,
                       "g":  0.035,
                       "ke":  0.14,
@@ -481,8 +528,8 @@
                                      "Inadimplência de pessoa física"
                                  ],
                       "roe5a":  0.135,
-                      "magicaScore":  7,
-                      "magicaRank":  5,
+                      "magicaScore":  6,
+                      "magicaRank":  7,
                       "notaBuffett":  6.5,
                       "moatClasse":  "Medio",
                       "buffett":  {
@@ -495,16 +542,16 @@
                                   },
                       "subsetor":  "Varejo e Atacado",
                       "recomendacaoQual":  "AGUARDAR",
-                      "porqueQual":  "AGUARDAR BBDC3 PORQUE o ROAE de 15,6% ainda nao tem folga e a inadimplencia subiu para 4,6% com provisoes +24,3%; o turnaround avanca, mas devagar.",
-                      "fontes":  "Acoes 11.196,9 mi (inclui 604,85 mi do aumento de capital creditado em 13/10/2026) e PL R$ 188,475 bi (Fundamentus 30/09/2026); lucro recorrente 4T25 6,516 / 1T26 6,811 / 2T26 7,050 / 3T26 7,109 bi (Bloomberg Linea, Seu Dinheiro, InfoMoney); ROAE, inadimplencia 4,6%, cobertura 142,6%, Basileia 16,0% (Genial 3T26); JCP 12m ON (Fundamentus); recompra (Seu Dinheiro). CET1 e payout formal NAO CONFIRMADO.",
+                      "porqueQual":  "AGUARDAR BBDC3 PORQUE o ROAE de 15,8% ainda nao tem folga e a inadimplencia subiu para 4,6% com provisoes +24,3% e cobertura caindo de 152% para 143%; o turnaround avanca, mas devagar.",
+                      "fontes":  "Fundamentus 23/12/2026 (acoes 11.196,9 mi; LL 12m R$ 25,66 bi contabil; PL R$ 188,5 bi; DY 10,6% = ~1,39); 3T26 via imprensa: recorrente R$ 7,1 bi, ROAE 15,6%, inadimplencia 90d 4,6%, custo do credito R$ 10,6 bi, recompra ate 53,4 mi ON. DPA: JCP por acao ON confirmado em noticias (meusdividendos, Seu Dinheiro, 25/12/2026): R$ 0,27 (data-com 06/04), R$ 0,32 (03/07), R$ 0,342 ou 0,32 (13/10; as fontes divergem) e complementar R$ 0,2745 (data-com 28/12/2026, ainda nao ocorrida) = 1,18 a 1,21. NAO CONFIRMADO: soma oficial de 12m, JCPs mensais e dividendos de dez/2025; faixa 1,06-1,47. Adotado 1,18 (mais conservador dentro da faixa documentada).",
                       "naoConfirmado":  true,
                       "status":  "Saudável",
                       "vetoAdvogado":  null,
                       "consenso":  {
-                                       "tetoExposicaoPct":  3.5,
+                                       "tetoExposicaoPct":  4,
                                        "risco":  "temporario",
-                                       "racional":  "Turnaround entregando e preco abaixo do teto, mas 02 e 03 divergem no ROAE do 3T26 (15,6% x 16,1%) e a PDD cresce 24%: 3,5%.",
-                                       "divergencia":  "02 propos 3%, 03 propos 4%; 06 fica no meio, 3,5%."
+                                       "racional":  "Turnaround real e LPA do 03 conservador (2,29 contra 2,54 do ritmo atual) com preco abaixo do maximo, mas a inadimplencia de 4,6% e as provisoes +24% mostram que o credito voltou a piorar: 4%, compra gradual ate R$ 13,52.",
+                                       "divergencia":  "02 propos 3% (AGUARDAR); 03 propos 6% (COMPRAR); 06 fica em 4%, no teto da faixa das demais."
                                    }
                   },
                   {
@@ -515,9 +562,9 @@
                       "qtd":  1,
                       "pm":  61.8,
                       "preco":  55.1,
-                      "lpa":  7.33,
-                      "vpa":  45.67,
-                      "dpa":  4.37,
+                      "lpa":  6.13,
+                      "vpa":  43.87,
+                      "dpa":  1.93,
                       "gIni":  0.02,
                       "g":  0.03,
                       "ke":  0.15,
@@ -538,7 +585,7 @@
                                  ],
                       "roe5a":  0.327,
                       "magicaScore":  9,
-                      "magicaRank":  3,
+                      "magicaRank":  2,
                       "notaBuffett":  6.3,
                       "moatClasse":  "Medio",
                       "buffett":  {
@@ -551,16 +598,16 @@
                                   },
                       "subsetor":  "Minerio de Ferro",
                       "recomendacaoQual":  "AGUARDAR",
-                      "porqueQual":  "AGUARDAR VALE3 PORQUE o lucro caiu 53% no 3T26 (US$ 1,255 bi) e a divida liquida expandida de US$ 16,4 bi, acima de US$ 15 bi, tira o dividendo extraordinario do horizonte; compra so em fundo de ciclo.",
-                      "fontes":  "6-K BR GAAP 3T26 e Performance Report 3T26 (SEC, 30/10/2026): acoes medias 4.264,5 mi, PL controladores R$ 194.758 mi, lucro proforma 12m US$ 6.178 mi (4T25 1.464 / 1T26 1.893 / 2T26 1.566 / 3T26 1.255); LL contabil 12m R$ 2.188 mi (Fundamentus); proventos 12m R$ 5,612 (DdM, Forbes); Vale Day 01/12/2026; EV/EBIT e ROIC (Fundamentus). Conversao US$-\u003eR$ do proforma (cambio implicito ~5,13-5,48) e parcela extraordinaria de dez/2025 (~R$ 1,24) NAO CONFIRMADO.",
-                      "naoConfirmado":  true,
+                      "porqueQual":  "AGUARDAR VALE3 PORQUE o lucro caiu 53% no 3T26 (US$ 1,255 bi) e a divida liquida expandida de US$ 16,4 bi, acima de US$ 15 bi, tira o dividendo extraordinario do horizonte; o Vale Day de 01/12 reforcou a tese do cobre e US$ 1 bi de economia, mas e de longo prazo; compra so em fundo de ciclo (preco-base R$ 55,10 NAO CONFIRMADO).",
+                      "fontes":  "Fundamentus 23/12/2026 (acoes 4.439,2 mi; LL 12m contabil R$ 2,19 bi, LPA 0,49 distorcido pelo prejuizo contabil de US$ 3,84 bi do 4T25 com impairment de niquel; PL R$ 194,8 bi; div.liq. R$ 67,9 bi; EBIT R$ 65,6 bi; DY 3,5%). Lucro atribuivel em US$: 4T25 proforma ~1,46 bi (Seu Dinheiro/Nord), 1T26 1,893 bi, 2T26 1,375 bi (proforma 1,566), 3T26 1,255 bi (InfoMoney, Suno, BPMoney, Investidor10; 2025 proforma ~US$ 7,7-7,8 bi, Neofeed/Isto E Dinheiro) = ~US$ 6,0 bi em 12m recorrente estimado; em R$ a ~5,0/US$ (2T26 R$ 6,85 bi / US$ 1,375 bi; 3T26 R$ 6,8 bi / 1,255 bi) = ~R$ 30 bi / 4.439 mi = LPA 6,75 (ESTIMATIVA, mistura proforma e atribuido, cambio implicito). lpaNormalizado 6,13 = R$ 6,8 bi x 4 / 4.439 mi, piso de ciclo baixo; o motor usa o menor. 6-K/release oficial NAO ACESSADO. DPA 1,93 pelo DY do Fundamentus.",
+                      "naoConfirmado":  false,
                       "status":  "Saudável",
                       "vetoAdvogado":  null,
                       "consenso":  {
                                        "tetoExposicaoPct":  3,
                                        "risco":  "temporario",
-                                       "racional":  "Minerio de alto teor e custo baixo, mas ciclo de commodity no vale, divida expandida de US$ 16,4 bi e passivos ambientais: 3%, compra so em fundo de ciclo.",
-                                       "divergencia":  "02 e 03 propuseram 3%; sem divergencia."
+                                       "racional":  "Mineradora de primeira linha (preco de R$ 55,10 confirmado), mas o LPA do 03 e um trimestre anualizado, a divida expandida de US$ 16,4 bi tira o dividendo extra e o preco esta 78% acima do maximo: 3% e compra so em fundo de ciclo.",
+                                       "divergencia":  "02 propos 3%; 03 propos 4%; 06 fica em 3%."
                                    }
                   },
                   {
@@ -571,9 +618,9 @@
                       "qtd":  2,
                       "pm":  29.8,
                       "preco":  26.19,
-                      "lpa":  2.07,
+                      "lpa":  2.06,
                       "vpa":  15.05,
-                      "dpa":  1.12,
+                      "dpa":  0.94,
                       "gIni":  0.04,
                       "g":  0.035,
                       "ke":  0.14,
@@ -593,8 +640,8 @@
                                      "Risco hidrológico"
                                  ],
                       "roe5a":  0.302,
-                      "magicaScore":  1,
-                      "magicaRank":  14,
+                      "magicaScore":  2,
+                      "magicaRank":  12,
                       "notaBuffett":  6.8,
                       "moatClasse":  "Medio",
                       "buffett":  {
@@ -607,16 +654,16 @@
                                   },
                       "subsetor":  "Geracao",
                       "recomendacaoQual":  "AGUARDAR",
-                      "porqueQual":  "AGUARDAR EGIE3 PORQUE o ciclo de investimentos elevou a divida liquida a R$ 25,3 bi e o lucro ajustado caiu 2,1% no 3T26; segue no nucleo pela perenidade das concessoes, mas hoje nao sustenta nota 8.",
-                      "fontes":  "Acoes 1.416,38 mi (Fundamentus; bonificacao 1:2,5 de 26/11/2025 + follow-on 274,08 mi acoes liquidado 17/07/2026, timesbrasil 15/07/2026); lucro ajustado 4T25 727 / 1T26 789 / 2T26 694 / 3T26 716 (Financenews, O Povo 05/08/2026, Quartr 10/11/2026); PL R$ 21.317,6 mi (Fundamentus); proventos 12m R$ 1,12 (DdM, Investidor10); Div.Liq./EBITDA 3,1x (Investidor10 10/11/2026); curtailment e capex (apresentacao 3T26/Cenario Energia). PL de controladores, prazo das concessoes, % contratado e JCP de 18/12/2025 (so DdM) NAO CONFIRMADO.",
-                      "naoConfirmado":  true,
+                      "porqueQual":  "AGUARDAR EGIE3 PORQUE o ciclo de investimentos (transmissao so opera em 2029) elevou a divida liquida a R$ 25,3 bi e o lucro ajustado caiu 2,1% no 3T26; segue no nucleo pela perenidade das concessoes, mas hoje nao sustenta nota 8, e o leilao de baterias pode pedir mais capex.",
+                      "fontes":  "Fundamentus 23/12/2026 (acoes 1.416,4 mi; PL R$ 21,32 bi; div.liq. R$ 25,35 bi; EBIT R$ 5,95 bi; DY 3,6%); lucro ajustado trimestral 4T25 727 + 1T26 792 + 2T26 694 + 3T26 711 = R$ 2.924 mi (Times Brasil, Investidor10, Nord, Visno Invest); dividendos: 2T26 R$ 0,54/acao (R$ 770,8 mi) e 4T25 R$ 557,8 mi; payout de 55% mantido em 2026 (Money Times). Release 3T26 NAO ACESSADO.",
+                      "naoConfirmado":  false,
                       "status":  "Saudável",
                       "vetoAdvogado":  null,
                       "consenso":  {
                                        "tetoExposicaoPct":  5,
                                        "risco":  "temporario",
-                                       "racional":  "Concessoes perenes e controlador disciplinado seguram a Engie no nucleo, mas esta mais endividada (3,1x) porque investe em Jirau e transmissao que so geram caixa em 2029-30, e o curtailment come geracao: 5%, sobe com a desalavancagem.",
-                                       "divergencia":  "02 e 03 propuseram 5%; o 06 muda apenas o risco de baixo para temporario."
+                                       "racional":  "Concessoes perenes e controlador disciplinado mantem a Engie no nucleo, mas a divida de R$ 25 bi sobe com capex que so gera caixa em 2029 e o preco esta no dobro do maximo: 5%.",
+                                       "divergencia":  "02 e 03 propuseram 5%; sem divergencia."
                                    }
                   },
                   {
@@ -627,8 +674,8 @@
                       "qtd":  2,
                       "pm":  23.98,
                       "preco":  21.87,
-                      "lpa":  1.44,
-                      "vpa":  10.07,
+                      "lpa":  1.43,
+                      "vpa":  10,
                       "dpa":  0.72,
                       "gIni":  0.07,
                       "g":  0.04,
@@ -650,7 +697,7 @@
                                  ],
                       "roe5a":  0.133,
                       "magicaScore":  1,
-                      "magicaRank":  13,
+                      "magicaRank":  14,
                       "notaBuffett":  6.7,
                       "moatClasse":  "Medio",
                       "buffett":  {
@@ -663,16 +710,16 @@
                                   },
                       "subsetor":  "Medicina Diagnostica",
                       "recomendacaoQual":  "COMPRAR",
-                      "porqueQual":  "CHEGOU A HORA DE COMPRAR FLRY3 PORQUE a sinergia do Pardini saiu do papel (ROIC 18,7%, lucro +42,9%, margem liquida 10,6%) e o preco ainda nao reflete; dose pequena porque o ROE de 5 anos segue abaixo de 15%.",
-                      "fontes":  "Acoes ex-tesouraria ~543,6 mi (derivado dos JCP); LL 12m R$ 783,7 mi e PL R$ 5.472,1 mi (Fundamentus 30/09/2026); 3T26 (brapi/visnoinvest 06-07/11/2026); JCP 0,40073 (11/08/2026) + 0,32051 (03/12/2026) (Money Times, DdM); dividendo de reservas 0,6642 (data-com 02/12/2025) excluido; ROE 2021-25 (stockanalysis). Lucro ajustado 1T26/3T26 e sinergias Pardini capturadas NAO CONFIRMADO.",
+                      "porqueQual":  "CHEGOU A HORA DE COMPRAR FLRY3 PORQUE a sinergia do Pardini saiu do papel (lucro +42,9%, 9M26 +36%, ROIC 18,7%, B2C +14,1%) e o preco (P/L ~15x) ainda nao reflete; dose pequena porque o ROE de 5 anos segue abaixo de 15%.",
+                      "fontes":  "Fundamentus 23/12/2026 (acoes 547,2 mi; LL 12m R$ 783,7 mi; PL R$ 5,47 bi; div.liq. R$ 3,40 bi; EBIT R$ 1,45 bi; DY 3,3%, DPA 0,72). Lucro ajustado do 3T26 e sinergias Pardini NAO CONFIRMADOS nesta rodada; ROIC 11 mantido da rodada anterior.",
                       "naoConfirmado":  true,
                       "status":  "Saudável",
                       "vetoAdvogado":  null,
                       "consenso":  {
                                        "tetoExposicaoPct":  3,
                                        "risco":  "temporario",
-                                       "racional":  "Retomada real (lucro +42,9%, ROIC 18,7%), mas o ROE de 5 anos (13,3%) ainda nao paga o custo de capital e o preco ja antecipa a virada: 3%.",
-                                       "divergencia":  "02 propos 3,5% (COMPRAR), 03 propos 3% (AGUARDAR); 06 fica em 3%."
+                                       "racional":  "Retomada real do Pardini (lucro +42,9%), mas o ROE de 14,3% mal cobre o custo de capital e o P/VP de 2,19 ja antecipa a virada: 3% ate o ROE passar de 18%.",
+                                       "divergencia":  "02 propos 3,5%; 03 propos 3%; 06 fica em 3%."
                                    }
                   },
                   {
@@ -683,7 +730,7 @@
                       "qtd":  1,
                       "pm":  48.29,
                       "preco":  40.32,
-                      "lpa":  5.26,
+                      "lpa":  4.41,
                       "vpa":  25.84,
                       "dpa":  3,
                       "gIni":  0.05,
@@ -705,8 +752,8 @@
                                      "Corte de juros reduz resultado financeiro"
                                  ],
                       "roe5a":  0.181,
-                      "magicaScore":  6,
-                      "magicaRank":  7,
+                      "magicaScore":  7,
+                      "magicaRank":  5,
                       "notaBuffett":  7.3,
                       "moatClasse":  "Medio",
                       "buffett":  {
@@ -719,16 +766,16 @@
                                   },
                       "subsetor":  "Auto e Patrimonial",
                       "recomendacaoQual":  "COMPRAR",
-                      "porqueQual":  "CHEGOU A HORA DE COMPRAR PSSA3 PORQUE a queda de 14% no lucro recorrente vem de saude (sinistralidade 82%) e credito, nao do seguro auto, que segue com ROAE de ~32%; com P/L de ~7x, o preco paga a espera.",
-                      "fontes":  "Acoes 646,586 mi, PL R$ 16,711 bi, LL contabil 12m R$ 3,691 bi (Fundamentus 30/09/2026); recorrente 1T26 958 / 2T26 889 / 3T26 713 mi (Finance News, CQCS, Revista Apolice ate 05/11/2026); 4T25 contabil R$ 838,7 mi usado como recorrente (recorrente separado NAO CONFIRMADO); guidance revisto 05/11/2026 (Quartr/Brapi); proventos 12m R$ 2,9995 (Fundamentus); sinistralidade auto 3T26 NAO CONFIRMADO.",
+                      "porqueQual":  "CHEGOU A HORA DE COMPRAR PSSA3 PORQUE a queda de 14% no lucro recorrente vem de saude (sinistralidade 82%) e credito, nao do seguro auto, que segue com ROAE de ~32%; com P/L de ~7,7x e JCP de R$ 339,9 mi aprovado em 11/12, o preco paga a espera.",
+                      "fontes":  "Fundamentus 23/12/2026 (acoes 646,6 mi; LL 12m contabil R$ 3,691 bi; PL R$ 16,71 bi; DY 8,7%). Recorrente trimestral 1T26 R$ 958 mi (InfoMoney), 2T26 R$ 889 mi, 3T26 R$ 712,7 mi (-14,3%, ROAE 17,6%; Investidor10/Visno Invest) = LPA 4,41 anualizando o 3T26. LPA de 12m 5,26 usa 4T25 contabil R$ 838,7 mi como proxy; recorrente do 4T25 NAO CONFIRMADO (busca de 25/12 nao achou). DPA 3,00 conservador (Fundamentus hoje implicaria ~3,51). Sinistralidade auto 3T26 NAO CONFIRMADA.",
                       "naoConfirmado":  true,
                       "status":  "Saudável",
                       "vetoAdvogado":  null,
                       "consenso":  {
-                                       "tetoExposicaoPct":  6,
+                                       "tetoExposicaoPct":  5,
                                        "risco":  "temporario",
-                                       "racional":  "Seguradora lider; payout alto e o modelo asset-light, nao dividend trap. Saude (-34%) e Porto Bank (perdas +48%) justificam 6% e compra gradual, porque a margem de preco e de so 1,8%.",
-                                       "divergencia":  "02 e 03 propuseram 6%; sem divergencia."
+                                       "racional":  "Seguradora lider; payout alto e modelo asset-light, nao dividend trap. Mas o LPA de 12m (5,26) esta 19% acima do ritmo do 3T26 (4,41) e a Saude tem sinistralidade de 82%: 5% ate o recorrente voltar a crescer.",
+                                       "divergencia":  "02 e 03 propuseram 6%; 06 reduz para 5% pelo LPA acima do ritmo do ultimo trimestre."
                                    }
                   },
                   {
@@ -775,15 +822,15 @@
                                   },
                       "subsetor":  "Integrada",
                       "recomendacaoQual":  "AGUARDAR",
-                      "porqueQual":  "AGUARDAR PETR4 PORQUE, apesar do lucro de R$ 39,8 bi e da divida liquida/EBITDA de 1,0x, a empresa admitiu a CVM manter precos controlados com subvencao do governo e avalia ajuste conjuntural na politica de precos.",
-                      "fontes":  "Acoes ON+PN 12.888,7 mi e PL R$ 504.698 mi (Fundamentus 30/09/2026); lucro sem eventos exclusivos 4T25 25.653 / 1T26 23.811 / 2T26 55.763 (relatorios de desempenho Petrobras) / 3T26 ~47,9 bi (imprensa); 2024 R$ 102.955 mi e 2025 R$ 100.937 mi (base do normalizado); proventos ordinarios 12m R$ 3,6786 e extraordinario R$ 1,2104 data-com 07/12/2026 excluido (DdM); Plano de Negocios 2027-31 (BPMoney 23/11/2026). Lucro recorrente 3T26 oficial e desconto do extraordinario em 2027 NAO CONFIRMADO.",
+                      "porqueQual":  "AGUARDAR PETR4 PORQUE, apesar do lucro de R$ 39,8 bi, da divida liquida/EBITDA de 1,0x e do extraordinario de R$ 15,6 bi, a diretoria estendeu em 22/12 ate 30/06/2027 o prazo da politica de precos com diesel defasado em R$ 2,28/l: o preco segue politico.",
+                      "fontes":  "Fundamentus 23/12/2026 (acoes 12.888,7 mi; LL 12m R$ 140,4 bi; PL R$ 504,7 bi; div.liq. R$ 299,9 bi; EBIT R$ 262,6 bi; ROIC 21,4%); extraordinario R$ 1,21036/acao data-com 07/12, pago 23/12/2026; 3T26 R$ 1,18733/acao a pagar em fev e mar/2027 (Investidor10, Seu Dinheiro, Visno Invest). LPA normalizado 7,91 = media 2024-25 sem eventos exclusivos (rodada anterior). DPA ordinario 3,68 (DdM, rodada anterior) NAO RECONFIRMADO. Lucro recorrente oficial 3T26 NAO CONFIRMADO.",
                       "naoConfirmado":  true,
                       "status":  "Saudável",
                       "vetoAdvogado":  null,
                       "consenso":  {
                                        "tetoExposicaoPct":  2,
                                        "risco":  "alto",
-                                       "racional":  "Pre-sal de custo baixo e caixa enorme, mas o minoritario nao controla a politica de precos nem o destino do caixa: 2% como protecao de petroleo e cambio, comprada so ate o teto.",
+                                       "racional":  "Pre-sal de custo baixo e caixa enorme, mas o prazo da politica de precos foi estendido de novo em 22/12 e o minoritario nao controla o preco do combustivel: 2% como protecao de petroleo e cambio, comprada so ate R$ 41,06.",
                                        "divergencia":  "02 e 03 propuseram 2%; recomendacoes opostas (AGUARDAR x COMPRAR) nao mudam o peso."
                                    }
                   },
@@ -795,9 +842,9 @@
                       "qtd":  1,
                       "pm":  41.2,
                       "preco":  36.26,
-                      "lpa":  4.68,
+                      "lpa":  4.73,
                       "vpa":  6.94,
-                      "dpa":  4.59,
+                      "dpa":  4.64,
                       "gIni":  0.02,
                       "g":  0.035,
                       "ke":  0.14,
@@ -818,7 +865,7 @@
                                  ],
                       "roe5a":  0.782,
                       "magicaScore":  9,
-                      "magicaRank":  2,
+                      "magicaRank":  3,
                       "notaBuffett":  7.7,
                       "moatClasse":  "Forte",
                       "buffett":  {
@@ -831,15 +878,15 @@
                                   },
                       "subsetor":  "Bancassurance",
                       "recomendacaoQual":  "COMPRAR",
-                      "porqueQual":  "CHEGOU A HORA DE COMPRAR BBSE3 PORQUE o negocio asset-light segue excelente (lucro de R$ 2,43 bi no 3T26, acima do consenso; payout de 90-96% e o modelo, nao trap) e o preco (P/L ~7,6x) ja desconta o ciclo ruim do agro; dose menor porque o corte do guidance de premios (-11% a -15%) pesa em 2027-28.",
-                      "fontes":  "Acoes 1.941,4 mi, PL R$ 13,479 bi, LL contabil 12m R$ 9,188 bi (Fundamentus 30/09/2026); lucro gerencial 4T25 R$ 2,29 bi (BPMoney), 9M26 R$ 6,804 bi e 3T26 R$ 2,432 bi (Investidor10 03/11/2026); dividendos 12m R$ 4,59 (DdM); Brasilseg/Brasilprev 3T26 (Investidor10); contrato BB 2033 (Genial); Citi 09/09/2026 (Seu Dinheiro). Faixa revisada de premios (fontes divergem) e ROAE oficial 2021-25 NAO CONFIRMADO.",
+                      "porqueQual":  "CHEGOU A HORA DE COMPRAR BBSE3 PORQUE o negocio asset-light segue excelente (lucro de R$ 2,43 bi no 3T26, acima do consenso), o conselho aprovou em 18/12 distribuir 100% do lucro de 2026 (payout alto e o modelo, nao trap) e o preco (P/L ~7,7x) ja desconta o ciclo ruim do agro; dose menor porque o corte do guidance de premios (-11% a -15%) pesa em 2027-28.",
+                      "fontes":  "Fundamentus 23/12/2026 (acoes 1.941,4 mi; LL 12m R$ 9,188 bi; PL R$ 13,48 bi; DY 12,8%, DPA ~4,64). Premios Brasilseg, guidance cortado em 03/11 e contrato BB 2033 da rodada anterior (NAO RECONFIRMADOS). ROAE oficial 2021-25 NAO CONFIRMADO.",
                       "naoConfirmado":  true,
                       "vetoAdvogado":  null,
                       "status":  "Saudável",
                       "consenso":  {
                                        "tetoExposicaoPct":  5,
                                        "risco":  "temporario",
-                                       "racional":  "Maquina de dividendos asset-light (payout alto e o modelo), mas premios da Brasilseg em queda e dependencia do contrato com o BB: 5% e compra no preco-teto.",
+                                       "racional":  "Maquina de dividendos asset-light (payout ~98% e o modelo, nao trap; 100% do lucro de 2026 aprovado), mas premios em queda e contrato com o BB que comeca a vencer entre 2031 e 2033: 5% e compra so ate R$ 35,57.",
                                        "divergencia":  "02 e 03 propuseram 5%; sem divergencia."
                                    }
                   },
@@ -852,9 +899,9 @@
                       "pm":  6.7,
                       "preco":  6.56,
                       "status":  "Saudável",
-                      "lpa":  1.13,
+                      "lpa":  1.05,
                       "vpa":  8.21,
-                      "dpa":  0.11,
+                      "dpa":  0.09,
                       "gIni":  0.03,
                       "g":  0.03,
                       "ke":  0.15,
@@ -874,29 +921,29 @@
                                      "Baixa liquidez da PN"
                                  ],
                       "roe5a":  0.149,
-                      "magicaScore":  8,
-                      "magicaRank":  4,
-                      "notaBuffett":  6.2,
+                      "magicaScore":  6,
+                      "magicaRank":  6,
+                      "notaBuffett":  6.3,
                       "moatClasse":  "Medio",
                       "buffett":  {
                                       "competencia":  8,
                                       "moat":  7,
                                       "roe_roic":  5,
-                                      "ownerEarnings":  5,
+                                      "ownerEarnings":  6,
                                       "gestao":  5,
                                       "precoValor":  7
                                   },
                       "subsetor":  "Estadual (PR)",
                       "recomendacaoQual":  "AGUARDAR",
-                      "porqueQual":  "AGUARDAR SAPR4 PORQUE, apesar do lucro de R$ 302,6 mi (+22,8%) no 3T26, o 9M26 caiu 91% com a devolucao do precatorio, nao houve JCP no 1S26 e o proximo ciclo tarifario da Agepar nao esta definido.",
-                      "fontes":  "Acoes 1.511.205.519 (503,7 mi ON + 1.007,5 mi PN; Estatuto 2025/2026 RI Sanepar); LL contabil 12m R$ 511,4 mi (Fundamentus); lucro pro forma sem precatorio 9M26 R$ 1.348 mi e PL R$ 12.406,4 mi (apresentacao 3T26, nov/2026); JCP R$ 0,112529/PN data-com 30/12/2025 e cancelamento do JCP 1S26 em 24/06/2026 (DdM, Financenews); Res. Agepar 23/2026 e 92/2026; concessoes ate 05/06/2048 (Proposta AGO 2026). 4T25 recorrente (usado sem ajuste, derivado por diferenca) NAO CONFIRMADO.",
-                      "naoConfirmado":  true,
+                      "porqueQual":  "AGUARDAR SAPR4 PORQUE, apesar do lucro de R$ 302,6 mi (+22,8%) no 3T26 e do JCP do 2S26 aprovado (R$ 130,6 mi), o 9M26 caiu 91% com a devolucao do precatorio e o proximo ciclo tarifario da Agepar nao esta definido.",
+                      "fontes":  "Fundamentus 23/12/2026 (acoes 1.511,2 mi; LL 12m contabil R$ 511,4 mi; PL R$ 12,41 bi; div.liq. R$ 2,42 bi; EBIT R$ 2,56 bi). LPA 1,13 = recorrente da rodada anterior (pro forma 9M26 R$ 1.348 mi sem o precatorio; 4T25 derivado por diferenca) NAO RECONFIRMADO. JCP 2S26 aprovado 17/12/2026: R$ 130,6 mi, ON ~R$ 0,0810, PN ~R$ 0,0891 (calculo a partir do unit R$ 0,4376, PN 10% acima da ON), data-com 30/12, pagamento 29/04/2027 (Investidor10, Visno Invest, Money Times); JCP do 1S26 cancelado em 24/06/2026.",
+                      "naoConfirmado":  false,
                       "vetoAdvogado":  null,
                       "consenso":  {
-                                       "tetoExposicaoPct":  3.5,
+                                       "tetoExposicaoPct":  3,
                                        "risco":  "temporario",
-                                       "racional":  "Monopolio regional com divida baixa (0,8x) e lucro recorrente forte; o risco e regulatorio e temporario (precatorio, JCP suspenso), nao de negocio: 3,5%, sobe com a volta do JCP.",
-                                       "divergencia":  "02 propos 3%, 03 propos 4%; 06 fica em 3,5%."
+                                       "racional":  "Monopolio regional barato com divida baixa e JCP de volta (PN R$ 0,0891), mas o LPA de 1,13 esta acima do ritmo do 3T26 (1,05), o precatorio foi para o consumidor e o preco esta no maximo sem margem: 3%, compra pequena.",
+                                       "divergencia":  "02 propos 3%; 03 propos 4%; 06 fica em 3%."
                                    }
                   },
                   {
@@ -929,8 +976,8 @@
                                      "Atrasos de obras"
                                  ],
                       "roe5a":  0.132,
-                      "magicaScore":  4,
-                      "magicaRank":  10,
+                      "magicaScore":  3,
+                      "magicaRank":  11,
                       "notaBuffett":  6.2,
                       "moatClasse":  "Medio",
                       "buffett":  {
@@ -943,16 +990,16 @@
                                   },
                       "subsetor":  "Transmissao",
                       "recomendacaoQual":  "AGUARDAR",
-                      "porqueQual":  "AGUARDAR ALUP4 PORQUE a divida liquida subiu para R$ 9,7 bi (3,1x EBITDA) e o DY de ~3% nao paga o risco, com a PN pouco liquida.",
-                      "fontes":  "Acoes 988.880.601 (329.626.867 units x 3; release 2T26 Alupar); LL controladores 12m R$ 1.030,7 mi e PL controladores ~R$ 9.668,5 mi (Fundamentus/DdM 30/09/2026); lucro regulatorio 12m ~R$ 713,7 mi (releases/Cenario Energia 06/11/2026); Div.Liq. regulatoria R$ 9,70 bi 3,2x (Cenario Energia); proventos 12m R$ 0,33 (DdM). RAP consolidada 2026/27, prazo medio das concessoes e numero exato de ON/PN NAO CONFIRMADO.",
+                      "porqueQual":  "AGUARDAR ALUP4 PORQUE a divida liquida de R$ 9,7 bi (3,1x EBITDA) e o DY de ~3% nao pagam o risco, com a PN pouco liquida; os novos projetos (armazenamento, Colombia) so geram receita adiante.",
+                      "fontes":  "Fundamentus 23/12/2026 (acoes 988,9 mi; LL 12m R$ 1,031 bi; PL R$ 9,669 bi; div.liq. R$ 9,72 bi; EBIT R$ 2,89 bi; DY 3,1%, DPA 0,33). Divida regulatoria 3,2x e lucro regulatorio da rodada anterior (NAO RECONFIRMADOS). RAP consolidada e prazo medio das concessoes NAO CONFIRMADOS.",
                       "naoConfirmado":  true,
                       "status":  "Saudável",
                       "vetoAdvogado":  null,
                       "consenso":  {
                                        "tetoExposicaoPct":  2.5,
                                        "risco":  "temporario",
-                                       "racional":  "Transmissao com receita protegida da inflacao, mas alavancada (3,2x) e com R$ 10,4 bi de obras ate 2031; PN pouco liquida: 2,5% ate desalavancar.",
-                                       "divergencia":  "02 propos 2,5%, 03 propos 3%; 06 fica em 2,5%."
+                                       "racional":  "Transmissao com RAP indexada e bom construtor, mas divida de 3,1x a 3,2x, DY de 3% e preco 66% acima do maximo: 2,5% ate desalavancar.",
+                                       "divergencia":  "02 propos 2,5%; 03 propos 3%; 06 fica em 2,5%."
                                    }
                   }
               ],
@@ -964,14 +1011,14 @@
                      "tipo":  "Tijolo",
                      "qtd":  20,
                      "pm":  8.59,
-                     "preco":  7.68,
-                     "vp":  10.618,
-                     "rec":  0.062,
-                     "naoRec":  0.028,
+                     "preco":  7.77,
+                     "vp":  10.59,
+                     "rec":  0.065,
+                     "naoRec":  0.025,
                      "pago":  0.09,
-                     "vacancia":  9.7,
-                     "liquidezMi":  2.1,
-                     "cri":  "CRIs de alavancagem ~11,4% do PL (out/26); LTV/indexador/rating NAO CONFIRMADOS",
+                     "vacancia":  9,
+                     "liquidezMi":  2.36,
+                     "cri":  "CRIs ~11,4% do PL (out/26; LTV/indexador NAO CONFIRMADO); reserva caindo; carta de intencoes para vender imovel por R$ 88,7 mi (nao fechada); locacao de 5 anos com Secretaria de Administracao Penitenciaria de PE reduziu vacancia fisica de 9,7% para 9,0%",
                      "ke":  0.14,
                      "g":  0.02,
                      "cerrado":  "11111101010",
@@ -988,13 +1035,13 @@
                      "status":  "Saudável",
                      "indexador":  "-",
                      "recomendacaoQual":  "AGUARDAR",
-                     "porqueQual":  "Cobertura ~69%, vacancia 9,7% e CRIs 11,4% do PL (longo prazo), Cogna 27%. Sem sinal de insolvencia: peso minimo, nao Quarentena.",
-                     "precoData":  "2026-12-08",
+                     "porqueQual":  "AGUARDAR RBVA11 PORQUE a distribuicao de R$ 0,09 vem de reserva e extraordinarios (resultado de nov R$ 0,065, cobertura 72%); sem risco de insolvencia, entao fica fora da Quarentena com peso minimo de 1%.",
+                     "precoData":  "2026-12-23",
                      "vetoAdvogado":  null,
                      "consenso":  {
                                       "tetoExposicaoPct":  1,
                                       "risco":  "alto",
-                                      "racional":  "Cobertura de 69%, vacancia de 9,7% e concentracao em um inquilino (27%). Sem prova de quebra: peso minimo, nao Quarentena. Primeiro candidato se o informe oficial mostrar cobertura abaixo de 60% e vacancia acima de 12%.",
+                                      "racional":  "Cobertura de 72%, vacancia de 9% e dividendo vindo de reserva, mas sem recuperacao judicial, default ou alavancagem relevante: peso minimo, nao Quarentena. Primeiro candidato se a cobertura cair abaixo de 60% ou a vacancia passar de 12%.",
                                       "divergencia":  "Sem divergencia (04: 1%)."
                                   },
                      "wault":  6.3
@@ -1006,14 +1053,14 @@
                      "tipo":  "Tijolo",
                      "qtd":  1,
                      "pm":  156.06,
-                     "preco":  155.2,
+                     "preco":  157.96,
                      "vp":  163.67,
-                     "rec":  0.84,
-                     "naoRec":  0.26,
+                     "rec":  0.94,
+                     "naoRec":  0.16,
                      "pago":  1.1,
                      "vacancia":  1.73,
-                     "liquidezMi":  7.15,
-                     "cri":  "Sem exposição relevante a CRIs (não confirmado); out/26 sustentada por R$ 4,65 mi de reservas",
+                     "liquidezMi":  6.35,
+                     "cri":  "Sem alavancagem relevante a verificar; CRI de R$ 55 mi no informe anual jun/26; vacancia financeira 4,52% (6,05% com carencia); pago de 1,10 usa reserva; rec = resultado total de nov (pontual NAO CONFIRMADO)",
                      "ke":  0.14,
                      "g":  0.02,
                      "cerrado":  "11111110101",
@@ -1027,16 +1074,16 @@
                                     "Pouco crescimento do rendimento"
                                 ],
                      "indexador":  "-",
-                     "recomendacaoQual":  "COMPRAR",
-                     "porqueQual":  "Nucleo de seguranca: vacancia fisica 1,73%, securitizacao so 5,8% do PL, sem alavancagem relevante. Pago 1,10 usa reserva (recorrente ~0,82-0,85): espere o pago convergir.",
+                     "recomendacaoQual":  "AGUARDAR",
+                     "porqueQual":  "AGUARDAR KNRI11 PORQUE e nucleo de seguranca (vacancia 1,73%, sem alavancagem), mas pagar R$ 1,10 com resultado de R$ 0,94 (cobertura 85%) exige reserva e o preco (0,965 do VP) nao da margem para corte; compra forte com P/VP \u003c= 0,93 ou distribuicao realinhada. Peso 6%.",
                      "status":  "Saudável",
-                     "precoData":  "2026-12-08",
+                     "precoData":  "2026-12-23",
                      "vetoAdvogado":  null,
                      "consenso":  {
-                                      "tetoExposicaoPct":  8,
+                                      "tetoExposicaoPct":  6,
                                       "risco":  "temporario",
-                                      "racional":  "Nucleo de seguranca (securitizacao so 5,8% do PL, sem alavancagem), mas o pago de 1,10 esta 31% acima do recorrente (~0,84) e vive de reserva: 8% ate o pago convergir.",
-                                      "divergencia":  "04 propos 10% com risco baixo; 06 reduz para 8% e risco temporario."
+                                      "racional":  "Nucleo de seguranca (vacancia 1,73%, sem alavancagem), mas o pago de 1,10 esta 17% acima do resultado de novembro e o preco esta a 96,5% do VP: 6% ate o pago convergir.",
+                                      "divergencia":  "Sem divergencia (04: 6%)."
                                   }
                  },
                  {
@@ -1046,14 +1093,14 @@
                      "tipo":  "Tijolo",
                      "qtd":  1.73,
                      "pm":  141.17,
-                     "preco":  146.91,
-                     "vp":  165.02,
-                     "rec":  1.03,
-                     "naoRec":  0.14,
+                     "preco":  148.72,
+                     "vp":  166.91,
+                     "rec":  1.04,
+                     "naoRec":  0.13,
                      "pago":  1.17,
-                     "vacancia":  3.2,
-                     "liquidezMi":  14.8,
-                     "cri":  "CRIs R$ 502,9 mi CDI+1,8% (~6,6% do PL); LTV/rating NAO CONFIRMADOS; fusão LVBI11 com condições cumpridas, relação de troca não divulgada",
+                     "vacancia":  2.9,
+                     "liquidezMi":  14.58,
+                     "cri":  "CRIs R$ 502,9 mi CDI+1,8% (LTV/rating NAO CONFIRMADO); alavancagem 12,5% (13,8% c/ SPEs); fusao LVBI11 CONCLUIDA 14/12/2026, troca 0,73155207316; 58.521.212 cotas; reserva R$ 0,69/cota; rec 1,04 e estimativa (piso 0,84)",
                      "ke":  0.14,
                      "g":  0.02,
                      "cerrado":  "11111110111",
@@ -1068,15 +1115,15 @@
                                 ],
                      "indexador":  "-",
                      "recomendacaoQual":  "COMPRAR",
-                     "porqueQual":  "Triple-A logistico com P/VP 0,86, vacancia financeira 3,2% e WALE 3,9a; cobertura ~88% (usa reserva) e CRIs de R$ 1,157 bi (~15% do PL) pedem peso calibrado, nao bloqueio. Colheita na queda da Selic via fechamento do desconto.",
+                     "porqueQual":  "CHEGOU A HORA DE COMPRAR HGLG11 PORQUE e o ativo-ancora do logistico pos-fusao (P/VP 0,89, vacancia fisica 2,9%, reserva R$ 0,69, entrega do G400 fase 2 com R$ 0,04/cota em jan/27); cobertura de 89% e 25% mais cotas pedem teto calibrado de 8%.",
                      "status":  "Saudável",
-                     "precoData":  "2026-12-08",
+                     "precoData":  "2026-12-23",
                      "vetoAdvogado":  null,
                      "consenso":  {
                                       "tetoExposicaoPct":  7,
                                       "risco":  "temporario",
-                                      "racional":  "Triple-A logistico com P/VP 0,86 e vacancia 3,2%, mas cobertura de 88% com reserva. Absorve o LVBI11 na fusao, entao 7% aqui e 3% no LVBI11 mantem a exposicao conjunta no teto de 10%.",
-                                      "divergencia":  "04 propos 8% + 3% = 11%, acima do teto de 10% por ativo; 06 reduz o HGLG11 para 7%."
+                                      "racional":  "Ancora do logistico pos-fusao (P/VP 0,89, vacancia 2,9%), mas com 25% mais cotas para sustentar os R$ 1,17, cobertura de 89% apoiada em repasse de SPEs nao classificado e mais incorporacoes sinalizadas para 2027: 7% e nao 8%. Absorve o peso logistico do antigo LVBI11, limitado pelo teto setorial de 15%.",
+                                      "divergencia":  "04 propos 8%; 06 reduz para 7% (diluicao, cobertura nao confirmada e teto de Logistica 7+7+3 = 17 \u003e 15)."
                                   },
                      "wault":  3.9
                  },
@@ -1087,14 +1134,14 @@
                      "tipo":  "Tijolo",
                      "qtd":  2,
                      "pm":  62.52,
-                     "preco":  58.71,
-                     "vp":  101.74,
+                     "preco":  59.27,
+                     "vp":  101.45,
                      "rec":  0.51,
                      "naoRec":  -0.01,
                      "pago":  0.5,
-                     "vacancia":  9.8,
-                     "liquidezMi":  3.7,
-                     "cri":  "1 CRI (Atacadão ~2,6% do PL); 18,5% do PL em cotas de FIIs; sem dívida em CRI",
+                     "vacancia":  2.9,
+                     "liquidezMi":  4.35,
+                     "cri":  "Sem divida em CRI; exposicao indireta as torres WT Nacoes Unidas I/II (R$ 580 mi) via cotas subordinadas do JSRI; rec = resultado de out/26 (nov NAO CONFIRMADO); vacancia fisica consolidada de set/26",
                      "ke":  0.14,
                      "g":  0.02,
                      "cerrado":  "11111110111",
@@ -1108,16 +1155,16 @@
                                     "Laudo de VP pode estar otimista"
                                 ],
                      "indexador":  "-",
-                     "recomendacaoQual":  "AGUARDAR",
-                     "porqueQual":  "P/VP 0,58 sem divida, mas 0,13 do recorrente vem de cotas subordinadas (JSRI) e vacancia financeira 9,8%. Desconto enorme, recorrencia duvidosa: peso pequeno.",
+                     "recomendacaoQual":  "COMPRAR",
+                     "porqueQual":  "CHEGOU A HORA DE COMPRAR JSRE11 PORQUE ha desconto de 42% ao VP, sem divida, vacancia fisica de 2,9% e cobertura \u003e= 100%; teto 4% porque parte do recorrente vem de cotas subordinadas e o laudo do VP exige margem.",
                      "status":  "Saudável",
-                     "precoData":  "2026-12-08",
+                     "precoData":  "2026-12-23",
                      "vetoAdvogado":  null,
                      "consenso":  {
-                                      "tetoExposicaoPct":  3,
+                                      "tetoExposicaoPct":  4,
                                       "risco":  "temporario",
-                                      "racional":  "P/VP 0,58 sem divida, mas parte do recorrente vem de cotas subordinadas e a vacancia e 9,8%: o VP pode estar otimista.",
-                                      "divergencia":  "Sem divergencia (04: 3%)."
+                                      "racional":  "P/VP 0,58 sem divida e vacancia de 2,9%, mas parte do recorrente vem de cotas subordinadas e o VP de lajes exige margem sobre o laudo: 4%.",
+                                      "divergencia":  "Sem divergencia (04: 4%)."
                                   },
                      "wault":  3.1
                  },
@@ -1128,14 +1175,14 @@
                      "tipo":  "Tijolo",
                      "qtd":  1,
                      "pm":  117.79,
-                     "preco":  105.24,
-                     "vp":  150.7,
-                     "rec":  0.87,
-                     "naoRec":  -0.02,
+                     "preco":  110.89,
+                     "vp":  149.89,
+                     "rec":  0.85,
+                     "naoRec":  0,
                      "pago":  0.85,
-                     "vacancia":  5.9,
-                     "liquidezMi":  1.9,
-                     "cri":  "Sem CRIs relevantes; compra de 2 edifícios R$ 205,4 mi (27/11) + aquisição adicional Módulo Rebouças (FR 01/12) com financiamento NAO CONFIRMADO",
+                     "vacancia":  7.9,
+                     "liquidezMi":  2.73,
+                     "cri":  "R$ 363 mi em obrigacoes ligadas as aquisicoes (financiamento NAO CONFIRMADO); compras R$ 787,6 mi + Torre D Rochavera R$ 287,9 mi; 10a emissao captou R$ 431,2 mi (abaixo do alvo); vacancia fisica 7,9% / financeira 5,5%; Totvs 17% da receita; consolidacao de 6 fundos de escritorios em estudo para 2027",
                      "ke":  0.14,
                      "g":  0.02,
                      "cerrado":  "11111110111",
@@ -1150,14 +1197,14 @@
                                 ],
                      "indexador":  "-",
                      "recomendacaoQual":  "AGUARDAR",
-                     "porqueQual":  "P/VP 0,73, mas compras de R$ 787,6 mi (~44% do PL) com saldo ~R$ 385 mi (IPCA+8-9%) e 10a emissao fraca (resultado final NAO CONFIRMADO); vacancia 5,9%. Peso reduzido ate a emissao fechar.",
+                     "porqueQual":  "AGUARDAR HGRE11 PORQUE o desconto de 26% ao VP e real, mas a emissao saiu menor que o necessario, ha R$ 363 mi a pagar e o rendimento so se sustenta se o IPO e os andares novos forem locados; vacancia fisica subiu para 7,9%. Peso 4%.",
                      "status":  "Saudável",
-                     "precoData":  "2026-12-08",
+                     "precoData":  "2026-12-23",
                      "vetoAdvogado":  null,
                      "consenso":  {
                                       "tetoExposicaoPct":  4,
                                       "risco":  "temporario",
-                                      "racional":  "Desconto grande (P/VP 0,73), mas compras de 44% do PL e a 10a emissao fraca pedem peso reduzido ate a emissao fechar.",
+                                      "racional":  "P/VP 0,74 e cobertura de 100%, mas vacancia fisica subindo (7,9%), R$ 363 mi a pagar e consolidacao de 6 fundos em 2027: 4% ate o financiamento e a locacao do IPO ficarem claros.",
                                       "divergencia":  "Sem divergencia (04: 4%)."
                                   },
                      "wault":  4.5
@@ -1176,7 +1223,7 @@
                      "pago":  1,
                      "vacancia":  0.4,
                      "liquidezMi":  6.4,
-                     "cri":  "Sem CRI/dívida informados; rendimento R$ 1,00 (pgto 07/12) inclui extraordinário por venda de ativo; naoRec 0,22 residual; troca estimada ~0,728 (não oficial)",
+                     "cri":  "EXTINTO: incorporado ao HGLG11 no fechamento de 14/12/2026; cotas convertidas em 17/12 a 0,73155207316 HGLG11 por cota",
                      "ke":  0.14,
                      "g":  0.02,
                      "cerrado":  "11111110111",
@@ -1191,15 +1238,15 @@
                                 ],
                      "indexador":  "-",
                      "recomendacaoQual":  "AGUARDAR",
-                     "porqueQual":  "P/VP 0,83 e vacancia 0,4%, mas o pago de 1,00 inclui extra pre-incorporacao (recorrente ~0,76) e a fusao faz o peso migrar ao HGLG11 (relacao de troca nao divulgada). Aportar no HGLG11, nao aqui.",
+                     "porqueQual":  "AGUARDAR LVBI11 PORQUE o ticker foi extinto na incorporacao pelo HGLG11 (concluida em 14/12/2026); todo aporte logistico vai ao HGLG11.",
                      "status":  "Saudável",
                      "precoData":  "2026-12-08",
                      "vetoAdvogado":  null,
                      "consenso":  {
                                       "tetoExposicaoPct":  0,
-                                      "risco":  "temporario",
-                                      "racional":  "Incorporado ao HGLG11 em 16/12/2026 (B3: 0,73 HGLG11 por cota). Nao existe mais para compra; o peso logistico vai ao HGLG11.",
-                                      "divergencia":  "Sem divergencia (04: 3%)."
+                                      "risco":  "baixo",
+                                      "racional":  "Fundo extinto pela incorporacao ao HGLG11 (fechamento de 14/12/2026, conversao em 17/12). Peso zero por inexistencia do ativo, nao por risco; remover do radar.",
+                                      "divergencia":  "Sem divergencia (04: 0%); fusao confirmada em fonte primaria (FNET)."
                                   },
                      "wault":  3.6
                  },
@@ -1210,14 +1257,14 @@
                      "tipo":  "Tijolo",
                      "qtd":  1,
                      "pm":  99.38,
-                     "preco":  96.5,
-                     "vp":  106.14,
+                     "preco":  98,
+                     "vp":  106.2,
                      "rec":  0.82,
                      "naoRec":  -0.01,
                      "pago":  0.81,
-                     "vacancia":  1.1,
-                     "liquidezMi":  22.1,
-                     "cri":  "Sem CRI/alavancagem localizado; oferta R$ 1,81 bi p/ 3 galpões (~R$ 918,5 mi); vacância 2,1% do relatório de jun/26",
+                     "vacancia":  1.2,
+                     "liquidezMi":  21.98,
+                     "cri":  "Sem CRI localizado; R$ 280,2 mi a pagar em 12 meses a IPCA+6% (compra Capitania); AGE ate 28/12/2026 para mais R$ 798,5 mi; Mercado Livre de 12% para 19% da receita; rec = resultado de out/26 (nov NAO CONFIRMADO)",
                      "ke":  0.14,
                      "g":  0.02,
                      "cerrado":  "11111110111",
@@ -1232,15 +1279,15 @@
                                 ],
                      "indexador":  "-",
                      "recomendacaoQual":  "COMPRAR",
-                     "porqueQual":  "Logistico AAA, liquidez alta, vacancia financeira 1,1% e recorrente ~0,82 cobrindo o pago de 0,81. Atencao: obrigacoes de aquisicao (R$ 159 mi + R$ 280 mi) e AGE ate 28/12 (R$ 798,5 mi) elevam a alavancagem; peso calibrado.",
+                     "porqueQual":  "CHEGOU A HORA DE COMPRAR BTLG11 PORQUE e logistico AAA muito liquido (R$ 22 mi/dia) com P/VP 0,92 e cobertura ~101%; teto de 7% pela concentracao em Mercado Livre e pelo pipeline de R$ 1,7 bi de aquisicoes ainda em execucao.",
                      "status":  "Saudável",
-                     "precoData":  "2026-12-08",
+                     "precoData":  "2026-12-23",
                      "vetoAdvogado":  null,
                      "consenso":  {
-                                      "tetoExposicaoPct":  8,
+                                      "tetoExposicaoPct":  7,
                                       "risco":  "temporario",
-                                      "racional":  "Logistico AAA e liquido; o risco e a execucao das aquisicoes (R$ 159 mi + R$ 280 mi) e a AGE de ate R$ 798,5 mi, que elevam a alavancagem.",
-                                      "divergencia":  "Sem divergencia (04: 8%)."
+                                      "racional":  "Logistico AAA, P/VP 0,92 e cobertura de ~101%, mas pipeline de R$ 1,7 bi de aquisicoes e Mercado Livre indo a 19% da receita. Se a AGE de 28/12 aprovar e a alavancagem passar de 15%, reduzimos.",
+                                      "divergencia":  "Sem divergencia (04: 7%)."
                                   },
                      "wault":  4
                  },
@@ -1251,14 +1298,14 @@
                      "tipo":  "Tijolo",
                      "qtd":  1,
                      "pm":  105,
-                     "preco":  96,
-                     "vp":  118.73,
-                     "rec":  0.77,
-                     "naoRec":  0.23,
+                     "preco":  98.6,
+                     "vp":  120.14,
+                     "rec":  0.9,
+                     "naoRec":  0.1,
                      "pago":  1,
-                     "vacancia":  3.8,
-                     "liquidezMi":  5.1,
-                     "cri":  "Sem CRIs/alavancagem localizados; emissão + incorporação RBR Malls e troca de administrador",
+                     "vacancia":  3.9,
+                     "liquidezMi":  4.29,
+                     "cri":  "Alavancagem NAO CONFIRMADA; portfolio de 15 para 22 shoppings em 14 meses; 7a emissao R$ 718 mi (set); venda do Tacaruna (R$ 45 mi) sem contrato definitivo; administracao passou a Apex em 18/11/2026",
                      "ke":  0.14,
                      "g":  0.02,
                      "cerrado":  "11111110111",
@@ -1272,16 +1319,16 @@
                                     "Concorrência do e-commerce"
                                 ],
                      "indexador":  "-",
-                     "recomendacaoQual":  "AGUARDAR",
-                     "porqueQual":  "P/VP 0,81 mas pago 1,00 vs recorrente ~0,77 (reserva ~1,5) e troca de administrador em curso; aguardar normalizacao do pago.",
+                     "recomendacaoQual":  "COMPRAR",
+                     "porqueQual":  "CHEGOU A HORA DE COMPRAR PMLL11 PORQUE o P/VP e 0,82 com recorrente subindo de 0,79 para 0,90 (sem pontual) e portfolio de shoppings dominantes; cobertura de 90% e transicao, nao ruptura. Peso 4% pela velocidade das aquisicoes e troca de administrador.",
                      "status":  "Saudável",
-                     "precoData":  "2026-12-08",
+                     "precoData":  "2026-12-23",
                      "vetoAdvogado":  null,
                      "consenso":  {
-                                      "tetoExposicaoPct":  3,
+                                      "tetoExposicaoPct":  4,
                                       "risco":  "temporario",
-                                      "racional":  "A reserva sustenta cerca de 2 anos de diferenca entre pago e recorrente, mas ha troca de administrador em curso.",
-                                      "divergencia":  "Sem divergencia (04: 3%)."
+                                      "racional":  "P/VP 0,82 e recorrente subindo (0,79 para 0,90), mas carteira cresceu de 15 para 22 shoppings, troca de administrador e alavancagem nao confirmada: 4%.",
+                                      "divergencia":  "Sem divergencia (04: 4%)."
                                   }
                  },
                  {
@@ -1291,14 +1338,14 @@
                      "tipo":  "Tijolo",
                      "qtd":  1,
                      "pm":  83.02,
-                     "preco":  77.48,
+                     "preco":  79.99,
                      "vp":  110.16,
                      "rec":  0.74,
                      "naoRec":  -0.09,
                      "pago":  0.65,
                      "vacancia":  0,
-                     "liquidezMi":  1.7,
-                     "cri":  "Alavancagem líquida ~20%; CRI R$ 75 mi CDI+1,85/1,90%; Casas Bahia (27% da receita) em RJ com ação de despejo; guidance cortado para R$ 0,60-0,65 (relatório 09/11)",
+                     "liquidezMi":  1.16,
+                     "cri":  "Casas Bahia (RJ desde ago/26) = 22% da receita contratada apos distrato de Sao Jose dos Pinhais (saida ate 31/01/2027) e locacao de 27% a DSV; Contagem (MG) segue com despejo; reserva R$ 0,96/cota; guidance elevado para R$ 0,65-0,70; alavancagem NAO CONFIRMADA",
                      "ke":  0.14,
                      "g":  0.02,
                      "cerrado":  "11111100010",
@@ -1314,15 +1361,15 @@
                                 ],
                      "status":  "Saudável",
                      "indexador":  "-",
-                     "recomendacaoQual":  "AGUARDAR",
-                     "porqueQual":  "P/VP 0,68, vacancia 0% hoje, guidance elevado a 0,65-0,70 (07/12); riscos: Casas Bahia em RJ (30,5%→~22%, acordo 04/12), ~10,7% da ABL vaga em 31/01/27, CRIs 31% do PL, liquidez baixa. Peso minimo, nao Quarentena.",
-                     "precoData":  "2026-12-08",
+                     "recomendacaoQual":  "COMPRAR",
+                     "porqueQual":  "CHEGOU A HORA DE COMPRAR HSLG11 PORQUE o P/VP e 0,73 com cobertura de 114%, reserva de R$ 0,96 e o inquilino em RJ sendo substituido pela DSV com aluguel nominal maior; teto de apenas 3% porque Contagem segue em disputa e a liquidez e R$ 1,2 mi/dia.",
+                     "precoData":  "2026-12-23",
                      "vetoAdvogado":  null,
                      "consenso":  {
-                                      "tetoExposicaoPct":  2,
-                                      "risco":  "alto",
-                                      "racional":  "Risco concentrado (Casas Bahia em recuperacao judicial, ABL vaga em jan/27, CRIs 31% do PL) e liquidez baixa; sem sinal de quebra: 2%.",
-                                      "divergencia":  "Sem divergencia (04: 2%)."
+                                      "tetoExposicaoPct":  3,
+                                      "risco":  "temporario",
+                                      "racional":  "Nao e o bicho pegou: ha saida concreta da Casas Bahia (distrato e DSV), reserva de R$ 0,96 e cobertura de 114%. Peso baixo por concentracao residual, disputa em Contagem e liquidez de R$ 1,2 mi por dia.",
+                                      "divergencia":  "Sem divergencia (04: 3%)."
                                   }
                  },
                  {
@@ -1332,14 +1379,14 @@
                      "tipo":  "Tijolo",
                      "qtd":  4,
                      "pm":  18.19,
-                     "preco":  17.62,
-                     "vp":  20.71,
-                     "rec":  0.116,
-                     "naoRec":  0.054,
+                     "preco":  17.87,
+                     "vp":  20.63,
+                     "rec":  0.123,
+                     "naoRec":  0.047,
                      "pago":  0.17,
-                     "vacancia":  5.2,
-                     "liquidezMi":  6.4,
-                     "cri":  "CRI ~R$ 216 mi (~6,7% do PL); LTV NAO CONFIRMADO; rec/naoRec NAO CONFIRMADOS (valores antigos)",
+                     "vacancia":  5,
+                     "liquidezMi":  5.61,
+                     "cri":  "Divida/PL 22,9%; CRIs convertidos em 45,3% do Shopping Sinop (R$ 94 mi, cap 10,3%); CRIs e LCIs 3,4% do ativo; resultado acumulado R$ 0,040/cota",
                      "ke":  0.14,
                      "g":  0.02,
                      "cerrado":  "11111110111",
@@ -1354,15 +1401,15 @@
                                 ],
                      "indexador":  "-",
                      "recomendacaoQual":  "AGUARDAR",
-                     "porqueQual":  "Cobertura ~68% (recorrente 0,116 vs pago 0,17), vacancia 5,2%: P/VP 0,85 nao compensa; espere corte do pago ao nivel recorrente. Nao e quebra, e calibragem.",
+                     "porqueQual":  "AGUARDAR HGBS11 PORQUE paga acima do que gera (cobertura 72%) com reserva quase esgotada (R$ 0,04) e divida de 22,9% do PL; a chance de corte em 2027 e alta e o preco ainda nao embute isso. Peso 3%.",
                      "status":  "Saudável",
-                     "precoData":  "2026-12-08",
+                     "precoData":  "2026-12-23",
                      "vetoAdvogado":  null,
                      "consenso":  {
-                                      "tetoExposicaoPct":  3,
+                                      "tetoExposicaoPct":  2,
                                       "risco":  "temporario",
-                                      "racional":  "Cobertura de 68%: o pago esta acima do recorrente. Nao e quebra, e calibragem ate o pago convergir.",
-                                      "divergencia":  "Sem divergencia (04: 3%)."
+                                      "racional":  "Shoppings com desconto de 13%, mas cobertura de 72%, reserva de R$ 0,04 e divida de 22,9% do PL tornam o corte de 2027 provavel: 2% ate o recorrente chegar a R$ 0,15.",
+                                      "divergencia":  "04 propos 3%; 06 reduz para 2% (mesmo perfil de cobertura do RBVA11, com divida)."
                                   }
                  },
                  {
@@ -1372,14 +1419,14 @@
                      "tipo":  "Tijolo",
                      "qtd":  4,
                      "pm":  9.95,
-                     "preco":  9.56,
-                     "vp":  10.7435,
-                     "rec":  0.0829,
-                     "naoRec":  0.0021,
+                     "preco":  9.85,
+                     "vp":  10.54,
+                     "rec":  0.0679,
+                     "naoRec":  0.0171,
                      "pago":  0.085,
-                     "vacancia":  0,
-                     "liquidezMi":  3.5,
-                     "cri":  "Alavancagem 18% (set/26); venda de imóvel à Coca-Cola por R$ 140 mi (29/10) e 9ª emissão em curso; carteira/LTV de CRIs NAO CONFIRMADOS",
+                     "vacancia":  3,
+                     "liquidezMi":  3.09,
+                     "cri":  "Passivo/ativo 18%; caixa e valores mobiliarios R$ 373 mi (22% do PL); venda Coca-Cola FEMSA R$ 140 mi concluida 16/12 (ganho extraordinario de ~R$ 0,105/cota em dez); compra Carandá ate R$ 84,5 mi; recompra a R$ 9,57; reserva R$ 0,0141; WALE 9,3 anos",
                      "ke":  0.14,
                      "g":  0.02,
                      "cerrado":  "11111101111",
@@ -1394,17 +1441,17 @@
                                 ],
                      "indexador":  "-",
                      "recomendacaoQual":  "COMPRAR",
-                     "porqueQual":  "Cobertura ~98%, vacancia ~0%, WALE 9,4a; CRIs ~19% do PL. Venda Coca-Cola (R$ 140 mi) NAO CONFIRMADA e 9a emissao fracassou na base: peso moderado.",
+                     "porqueQual":  "CHEGOU A HORA DE COMPRAR ALZR11 PORQUE tem WALE de 9,3 anos e 22% do PL em caixa para reinvestir ao desconto; a cobertura de 80% em nov e em parte ruido contabil (out foi 101%), mas o fundo pagou acima do teto do guidance e precisa do ganho de dez para voltar a cobrir. Peso 5%.",
                      "status":  "Saudável",
-                     "precoData":  "2026-12-08",
+                     "precoData":  "2026-12-23",
                      "vetoAdvogado":  null,
                      "consenso":  {
-                                      "tetoExposicaoPct":  6,
+                                      "tetoExposicaoPct":  4,
                                       "risco":  "temporario",
-                                      "racional":  "Contratos longos (WAULT 9,4a) e cobertura de 98%; risco de alavancagem (CRIs 19% do PL) e concentracao em poucos inquilinos.",
-                                      "divergencia":  "Sem divergencia (04: 6%)."
+                                      "racional":  "Contratos atipicos com WALE de 9,3 anos e 22% do PL em caixa, mas o pago (0,085) esta acima do guidance e a cobertura foi de 80% em novembro; o mesmo rigor aplicado a KNRI11 e HGBS11: 4% ate o ganho de dezembro sustentar o dividendo.",
+                                      "divergencia":  "04 propos 5%; 06 reduz para 4% (criterio de cobertura desigual)."
                                   },
-                     "wault":  9.4
+                     "wault":  9.3
                  },
                  {
                      "ticker":  "XPML11",
@@ -1413,30 +1460,30 @@
                      "tipo":  "Tijolo",
                      "qtd":  0,
                      "pm":  null,
-                     "preco":  87.67,
-                     "precoData":  "2026-12-08",
-                     "vp":  104.56,
+                     "preco":  91.03,
+                     "precoData":  "2026-12-23",
+                     "vp":  105.27,
                      "rec":  0.74,
                      "naoRec":  0.06,
                      "pago":  0.8,
-                     "vacancia":  5.2,
-                     "liquidezMi":  12,
+                     "vacancia":  5.1,
+                     "liquidezMi":  24.86,
                      "ke":  0.14,
                      "g":  0.02,
                      "cerrado":  "11111110110",
-                     "cri":  "Alavancagem 11,2% do PL (era 12,5%); inadimplência líquida 2,7%; reserva R$ 1,51/cota; venda de 16,99% do Cidade Jardim por R$ 456,3 mi (16/10)",
+                     "cri":  "CRI 166 (~R$ 151,9 mi) liquidado em nov/26 (economia ~R$ 0,02/cota/mes); venda de 16,99% do Shopping Cidade Jardim (R$ 456,3 mi) com antecipacao de R$ 170,5 mi; guidance de distribuicao R$ 0,74-0,84 ate jun/27; recorrente NAO CONFIRMADO",
                      "indexador":  "-",
                      "wault":  null,
                      "status":  "Saudável",
                      "vetoAdvogado":  null,
                      "tese":  "AGUARDAR XPML11 porque a vacância subiu a 5,3%, a faixa projetada caiu para R$ 0,74-0,84 e o rendimento de nov foi R$ 0,80; P/VP 0,82 e alavancagem em queda formam o caso futuro.",
                      "recomendacaoQual":  "COMPRAR",
-                     "porqueQual":  "Shopping de qualidade com P/VP 0,85; guidance 0,74-0,84 ate jun/27 e inadimplencia 3,6% mantem o peso moderado. Recorrente NAO CONFIRMADO.",
+                     "porqueQual":  "CHEGOU A HORA DE COMPRAR XPML11 PORQUE e o shopping de maior escala e liquidez, com P/VP 0,865, balanco limpo apos quitar o CRI e reinvestimento em ativos com yield acima do dividendo; peso 6% porque NOI/m2 caiu e a inadimplencia subiu (3,6%).",
                      "consenso":  {
-                                      "tetoExposicaoPct":  6,
+                                      "tetoExposicaoPct":  5,
                                       "risco":  "temporario",
-                                      "racional":  "Shopping de qualidade com P/VP 0,85 e resultado acumulado de folga; o corte do pago para 0,80 ja esta no preco.",
-                                      "divergencia":  "Sem divergencia (04: 6%)."
+                                      "racional":  "Shopping lider e liquido com P/VP 0,865, mas o recorrente nao foi confirmado, o NOI por m2 caiu cerca de 10% e a inadimplencia subiu: 5% ate os dois proximos relatorios.",
+                                      "divergencia":  "04 propos 6%; 06 reduz para 5% (comprar com recorrente desconhecido)."
                                   }
                  },
                  {
@@ -1446,30 +1493,30 @@
                      "tipo":  "Tijolo",
                      "qtd":  0,
                      "pm":  null,
-                     "preco":  115.78,
-                     "precoData":  "2026-12-08",
-                     "vp":  129.98,
-                     "rec":  0.85,
-                     "naoRec":  0.1,
+                     "preco":  118.19,
+                     "precoData":  "2026-12-23",
+                     "vp":  127.39,
+                     "rec":  0.77,
+                     "naoRec":  0.18,
                      "pago":  0.95,
                      "vacancia":  0.8,
-                     "liquidezMi":  10,
+                     "liquidezMi":  4.91,
                      "ke":  0.14,
                      "g":  0.02,
                      "cerrado":  "11111101011",
-                     "cri":  "Alavancagem 4,9% (out/26); 104 imóveis em 15 estados; vendas de imóveis (Pernambucanas) em curso; rendimento pago acima do resultado com reservas",
+                     "cri":  "Alavancagem 5,6% (inclui CRI Texas, R$ 40,1 mi); reserva R$ 0,41/cota; dez/26: 15 imoveis Atacadao R$ 744,4 mi (+R$ 0,23/cota/mes estimado pela gestora), Standard Building R$ 79,3 mi, Campus Cruzeiro R$ 83,5 mi; WAULT anterior 8,9 NAO reconfirmado",
                      "indexador":  "-",
                      "wault":  8.9,
                      "status":  "Saudável",
                      "vetoAdvogado":  null,
                      "tese":  "AGUARDAR HGRU11 porque vacância 0,8% e alavancagem 4,9% são excelentes, mas o rendimento de R$ 0,95 supera o resultado de R$ 0,80 (cobertura 84%).",
                      "recomendacaoQual":  "COMPRAR",
-                     "porqueQual":  "Vacancia 0,8%, WALE 8,9a, 104 imoveis e CRIs so 4,9% do PL; pago 0,95 acima do recorrente ~0,85 (lucro de venda a vir). Radar com peso moderado.",
+                     "porqueQual":  "CHEGOU A HORA DE COMPRAR HGRU11 PORQUE e renda urbana com contratos atipicos e longos, alavancagem baixa (5,6%) e uma onda de aquisicoes que, se entregar o estimado pela gestora, leva a cobertura a mais de 100% no 1S27; peso 6% porque o ganho de recorrente ainda e estimativa.",
                      "consenso":  {
-                                      "tetoExposicaoPct":  6,
-                                      "risco":  "baixo",
-                                      "racional":  "Vacancia 0,8%, WAULT 8,9 anos e 104 imoveis; a diferenca entre pago e recorrente e temporaria.",
-                                      "divergencia":  "Sem divergencia (04: 6%)."
+                                      "tetoExposicaoPct":  5,
+                                      "risco":  "temporario",
+                                      "racional":  "Renda urbana de contratos longos e baixa alavancagem, mas o recorrente de 0,77 cobre 81% do pago e o ganho das compras de dezembro e estimativa da gestora: 5% ate o relatorio de dezembro confirmar.",
+                                      "divergencia":  "04 propos 6%; 06 reduz para 5% (rec em estimativa)."
                                   }
                  },
                  {
@@ -1479,30 +1526,30 @@
                      "tipo":  "Papel",
                      "qtd":  0,
                      "pm":  null,
-                     "preco":  86,
-                     "precoData":  "2026-12-08",
-                     "vp":  97.4,
-                     "rec":  1.02,
-                     "naoRec":  -0.02,
+                     "preco":  88.87,
+                     "precoData":  "2026-12-23",
+                     "vp":  98.74,
+                     "rec":  0.96,
+                     "naoRec":  0.04,
                      "pago":  1,
                      "vacancia":  0,
-                     "liquidezMi":  6,
+                     "liquidezMi":  3.25,
                      "ke":  0.14,
                      "g":  0.02,
                      "cerrado":  "11111111110",
-                     "cri":  "NAO CONFIRMADO (composicao, LTV e concentracao nao verificados em informe oficial)",
-                     "indexador":  "IPCA",
+                     "cri":  "Carteira mista IPCA + CDI (gestora; % NAO CONFIRMADO); garantias reais; R$ 1,5 bi na plataforma de credito; reserva R$ 0,63 + correcao monetaria a distribuir R$ 1,07/cota; compra primaria CRI JFL Lorena II a IPCA+10,51%; LTV, atrasos e concentracao NAO CONFIRMADOS",
+                     "indexador":  "Misto",
                      "wault":  null,
                      "status":  "Saudável",
                      "vetoAdvogado":  null,
                      "tese":  "CHEGOU A HORA DE COMPRAR HGCR11 PORQUE P/VP 0,86-0,92, carteira majoritariamente IPCA (maior colheita na queda de juros) e Papel a 0% contra 30% neutro; ressalva: venda de CRIs, cotação conflitante e LTV não confirmado; entrada escalonada.",
                      "recomendacaoQual":  "COMPRAR",
-                     "porqueQual":  "CHEGOU A HORA DE COMPRAR HGCR11 PORQUE P/VP 0,89, resultado de 1,02 cobrindo o pago de 1,00 e reserva de 0,61/cota (set/26), com carteira IPCA que colhe na queda dos juros. Composicao exata, LTV e concentracao NAO CONFIRMADOS.",
+                     "porqueQual":  "CHEGOU A HORA DE COMPRAR HGCR11 PORQUE o P/VP e 0,90, a cobertura e 96% e a correcao monetaria acumulada (R$ 1,07/cota) segura o R$ 1,00 ate a virada do ciclo; na queda de juros reais os CRIs de IPCA sao marcados para cima. Peso 5%.",
                      "consenso":  {
                                       "tetoExposicaoPct":  5,
                                       "risco":  "temporario",
-                                      "racional":  "P/VP 0,89 e cobertura de 102% com carteira IPCA que colhe na queda dos juros, mas composicao, LTV e concentracao dos CRIs nao foram confirmados em informe oficial: 5% em vez de 6%.",
-                                      "divergencia":  "04 propos 6% com risco baixo; 06 reduz para 5% e risco temporario."
+                                      "racional":  "P/VP 0,90 e cobertura de 96% com colchao de correcao monetaria de R$ 1,07 por cota; LTV, atrasos e % IPCA x CDI nao confirmados mantem o teto em 5%.",
+                                      "divergencia":  "Sem divergencia (04: 5%)."
                                   }
                  },
                  {
@@ -1512,29 +1559,29 @@
                      "tipo":  "Papel",
                      "qtd":  0,
                      "pm":  null,
-                     "preco":  91.79,
-                     "precoData":  "2026-12-08",
-                     "vp":  95.17,
+                     "preco":  93.49,
+                     "precoData":  "2026-12-23",
+                     "vp":  96.49,
                      "rec":  0.79,
                      "naoRec":  0.18,
                      "pago":  0.97,
                      "vacancia":  0,
-                     "liquidezMi":  3,
+                     "liquidezMi":  0.72,
                      "ke":  0.14,
                      "g":  0.02,
-                     "cerrado":  "00111111010",
-                     "cri":  "NAO CONFIRMADO (composicao, LTV e concentracao nao verificados em informe oficial)",
-                     "indexador":  "IPCA",
+                     "cerrado":  "10011111010",
+                     "cri":  "Hibrido IPCA + CDI (% NAO CONFIRMADO); rec = resultado de out/26 (relatorio gerencial de nov NAO localizado); reserva R$ 0,21; compras recentes a IPCA+10,15%; gestora diz todas as operacoes adimplentes; LTV e concentracao NAO CONFIRMADOS; PL R$ 510 mi",
+                     "indexador":  "Misto",
                      "wault":  null,
                      "status":  "Saudável",
                      "vetoAdvogado":  null,
                      "tese":  "AGUARDAR AFHI11 porque distribui R$ 0,97 sobre lucro caixa de R$ 0,79 (reserva) e a cota patrimonial cai; P/VP 0,96.",
                      "recomendacaoQual":  "AGUARDAR",
-                     "porqueQual":  "AGUARDAR AFHI11 PORQUE o lucro caixa de out foi 0,79 (yield 13,35% a.a.) contra pago de 0,97 em nov (reserva), cobertura ~81% \u003c 95% exigida; P/VP 0,97 sem desconto relevante. Gatilho: recorrente \u003e= 0,92.",
+                     "porqueQual":  "AGUARDAR AFHI11 PORQUE a cobertura de out foi 81% com reserva de apenas R$ 0,21 e o P/VP de 0,97 da pouca margem; nao e bloqueio: com teto de 2% o motor aloca peso pequeno enquanto o relatorio de nov confirma a recuperacao do IPCA (setembro +0,82%).",
                      "consenso":  {
                                       "tetoExposicaoPct":  2,
                                       "risco":  "temporario",
-                                      "racional":  "P/VP 0,97 (liberado no Papel), mas cobertura de 81% esta abaixo do piso de 95% exigido pelo proprio card 04: 2% ate o recorrente voltar a 0,92 ou mais.",
+                                      "racional":  "Liberado pela trava (P/VP 0,969) mas com cobertura de 81%, reserva de R$ 0,21 e liquidez baixa: peso pequeno, nao zero. Sobe para 4% se o resultado voltar a 0,97 ou mais.",
                                       "divergencia":  "Sem divergencia (04: 2%)."
                                   }
                  },
@@ -1545,30 +1592,30 @@
                      "tipo":  "Papel",
                      "qtd":  0,
                      "pm":  null,
-                     "preco":  8.26,
-                     "precoData":  "2026-12-08",
-                     "vp":  8.75,
-                     "rec":  0.08,
-                     "naoRec":  0,
+                     "preco":  8.43,
+                     "precoData":  "2026-12-23",
+                     "vp":  8.87,
+                     "rec":  0.087,
+                     "naoRec":  -0.007,
                      "pago":  0.08,
                      "vacancia":  0,
-                     "liquidezMi":  12,
+                     "liquidezMi":  7.9,
                      "ke":  0.14,
                      "g":  0.02,
                      "cerrado":  "11111111110",
-                     "cri":  "NAO CONFIRMADO (composicao, LTV e concentracao nao verificados em informe oficial)",
+                     "cri":  "Hibrido IPCA + CDI (% NAO CONFIRMADO); resultado nov R$ 21,3 mi x distribuicao R$ 19,5 mi (cobertura ~109%); reserva R$ 0,05; aplicacoes de R$ 96 mi (R$ 76 mi em seniores do FII Pulverizado DI+; R$ 20 mi no CRI OPQ a CDI+4%); LTV NAO CONFIRMADO",
                      "indexador":  "Misto",
                      "wault":  null,
                      "status":  "Saudável",
                      "vetoAdvogado":  null,
                      "tese":  "AGUARDAR KNSC11 porque P/VP 0,96 oscila perto de 1,00 (1,03 em fev/26); gatilho P/VP \u003c= 0,92.",
                      "recomendacaoQual":  "COMPRAR",
-                     "porqueQual":  "CHEGOU A HORA DE COMPRAR KNSC11 PORQUE P/VP 0,95, resultado de out R$ 20,1 mi e pago 0,08/cota, composicao mista IPCA/CDI da Kinea. Informe de nov NAO CONFIRMADO.",
+                     "porqueQual":  "CHEGOU A HORA DE COMPRAR KNSC11 PORQUE a gestora e de primeira linha, a cobertura e ~109% e o P/VP de 0,95 esta dentro da trava; teto de 4% porque o desconto e pequeno e ha forte componente de credito estruturado (DI+).",
                      "consenso":  {
-                                      "tetoExposicaoPct":  3,
+                                      "tetoExposicaoPct":  4,
                                       "risco":  "temporario",
-                                      "racional":  "Gestora de primeira linha e P/VP 0,95, mas o informe de novembro nao foi confirmado e a cobertura exata e desconhecida: 3%.",
-                                      "divergencia":  "04 propos 4% com risco baixo; 06 reduz para 3%."
+                                      "racional":  "Gestora de primeira linha, cobertura de ~109% e P/VP 0,95; teto de 4% pelo desconto estreito e pela parcela de credito estruturado e cotas seniores de FII DI+.",
+                                      "divergencia":  "Sem divergencia (04: 4%)."
                                   }
                  },
                  {
@@ -1578,30 +1625,30 @@
                      "tipo":  "Papel",
                      "qtd":  0,
                      "pm":  null,
-                     "preco":  103,
-                     "precoData":  "2026-12-08",
-                     "vp":  101.85,
-                     "rec":  0.97,
-                     "naoRec":  0.03,
+                     "preco":  104.1,
+                     "precoData":  "2026-12-23",
+                     "vp":  102.4,
+                     "rec":  0.95,
+                     "naoRec":  0.05,
                      "pago":  1,
                      "vacancia":  0,
-                     "liquidezMi":  20,
+                     "liquidezMi":  25.56,
                      "ke":  0.14,
                      "g":  0.02,
                      "cerrado":  "11111111110",
-                     "cri":  "NAO CONFIRMADO (composicao, LTV e concentracao nao verificados em informe oficial)",
+                     "cri":  "CDI; CRI ~91,7% do PL; maior aporte R$ 278,9 mi no CRI Brookfield CD Green II a CDI+1,20%; 13a emissao R$ 1,66 bi a R$ 102,63; reserva R$ 0,25; LTV NAO CONFIRMADO",
                      "indexador":  "CDI",
                      "wault":  null,
                      "status":  "Saudável",
                      "vetoAdvogado":  null,
                      "tese":  "AGUARDAR KNCR11 porque P/VP ~1,00 aciona a trava (Papel \u003e 1,00) e a carteira CDI perde renda na virada do ciclo.",
                      "recomendacaoQual":  "AGUARDAR",
-                     "porqueQual":  "AGUARDAR KNCR11 PORQUE P/VP ~1,00 (preco 101,94 vs VP 101,85 da base; outra fonte sem data da VP 102,48) aciona a trava de Papel \u003e 1,00 por R$ 0,09 de margem. Pago de nov 1,00 (fontes divergem: 1,00 x 1,10), quarta reducao seguida; carteira CDI perde renda na virada do ciclo. Libera se VP oficial de nov \u003e= preco.",
+                     "porqueQual":  "AGUARDAR KNCR11 PORQUE a trava automatica de Papel esta acionada (P/VP real 1,017 \u003e 1,00 = pagar agio); destrava com preco \u003c= R$ 102,40 (VP de nov), quando o consenso passaria a 5%.",
                      "consenso":  {
                                       "tetoExposicaoPct":  0,
                                       "risco":  "baixo",
-                                      "racional":  "Trava unica mantida: P/VP de 1,0009 (preco 101,94 x VP 101,85) acima de 1,00, sem aporte enquanto houver agio. A margem e de R$ 0,09 e outra fonte da VP 102,48, entao reavaliar assim que o informe oficial de novembro sair.",
-                                      "divergencia":  "Sem divergencia (04: 0%, trava=true); o 06 apenas registra que a decisao esta no nivel do ruido."
+                                      "racional":  "Unica trava automatica mantida: P/VP de 1,0166 (preco R$ 104,10 sobre VP R$ 102,40) significa pagar agio em papel. Sem aporte ate o preco voltar a R$ 102,40 ou menos; nesse caso o peso passa a 5%.",
+                                      "divergencia":  "Sem divergencia (04: 0%, trava); conferi o calculo."
                                   }
                  },
                  {
@@ -1611,30 +1658,30 @@
                      "tipo":  "Papel",
                      "qtd":  0,
                      "pm":  null,
-                     "preco":  90.34,
-                     "precoData":  "2026-12-08",
-                     "vp":  98.27,
+                     "preco":  90.53,
+                     "precoData":  "2026-12-23",
+                     "vp":  97.79,
                      "rec":  1,
                      "naoRec":  0,
                      "pago":  1,
                      "vacancia":  0,
-                     "liquidezMi":  8,
+                     "liquidezMi":  8.71,
                      "ke":  0.14,
                      "g":  0.02,
                      "cerrado":  "01111111111",
-                     "cri":  "NAO CONFIRMADO (composicao, LTV e concentracao nao verificados em informe oficial)",
+                     "cri":  "FI-Infra CDI em debentures incentivadas; rentabilidade patrimonial -0,58% (set), +1,00% (out), -0,97% (nov) por abertura de ~0,40 p.p. nos spreads; quatro series Braskem rebaixadas a C/D em jun/26 (exposicao atual NAO CONFIRMADA); VP do investidor10 (informe nov nao lido)",
                      "indexador":  "CDI",
                      "wault":  null,
                      "status":  "Saudável",
                      "vetoAdvogado":  null,
                      "tese":  "AGUARDAR CDII11 porque P/VP 0,91 em carteira CDI (93% do CDI), cuja renda cai na virada do ciclo, com desconto menor que o do HGCR11; gatilho \u003c= 0,88.",
                      "recomendacaoQual":  "AGUARDAR",
-                     "porqueQual":  "AGUARDAR CDII11 PORQUE carteira CDI (renda cai na virada do ciclo), desconto 9% menor que o do HGCR11; pago 1,00 (jun/26) e VP ~99,3 (RadarFII, out) sem informe de nov. Gatilho P/VP \u003c= 0,88.",
+                     "porqueQual":  "AGUARDAR CDII11 PORQUE o retorno patrimonial foi negativo em 2 dos ultimos 3 meses (marcacao de credito incentivado) e ha evento de credito Braskem sem exposicao atual confirmada; peso 2%. Colheita na virada do ciclo: queda de spreads e da Selic valorizam as debentures.",
                      "consenso":  {
-                                      "tetoExposicaoPct":  3,
+                                      "tetoExposicaoPct":  2,
                                       "risco":  "temporario",
-                                      "racional":  "FI-Infra CDI como hedge, mas sem informe de novembro e com renda que cai na virada do ciclo; desconto menor que o do HGCR11.",
-                                      "divergencia":  "Sem divergencia (04: 3%)."
+                                      "racional":  "FI-Infra CDI com yield alto, mas retorno patrimonial negativo em dois dos ultimos tres meses e exposicao a debentures da Braskem nao confirmada: 2%, sem bloqueio.",
+                                      "divergencia":  "Sem divergencia (04: 2%)."
                                   }
                  },
                  {
@@ -1644,30 +1691,30 @@
                      "tipo":  "Papel",
                      "qtd":  0,
                      "pm":  null,
-                     "preco":  93.5,
-                     "precoData":  "2026-12-08",
-                     "vp":  99.67,
+                     "preco":  93.3,
+                     "precoData":  "2026-12-23",
+                     "vp":  100.33,
                      "rec":  0.75,
                      "naoRec":  -0.75,
                      "pago":  0,
                      "vacancia":  0,
-                     "liquidezMi":  6,
+                     "liquidezMi":  5,
                      "ke":  0.14,
                      "g":  0.02,
                      "cerrado":  "01111111111",
-                     "cri":  "NAO CONFIRMADO (composicao, LTV e concentracao nao verificados em informe oficial)",
+                     "cri":  "FI-Infra IPCA (cotas de fundos de infra); sem distribuicao em nov/26 (reserva insuficiente) e jun/26; jul 0,75, ago 1,00, set 0,75, out 0,75; resultado contabil do exercicio caiu (R$ 181,9 mi vs 229,3 mi); VP do investidor10 (informe nov nao lido)",
                      "indexador":  "IPCA",
                      "wault":  null,
                      "status":  "Saudável",
                      "vetoAdvogado":  null,
                      "tese":  "AGUARDAR JURO11 porque o comunicado de 30/11 informa não distribuição em novembro (motivo não confirmado); P/VP 0,93 e IPCA incentivado seguem atrativos para a virada do ciclo.",
                      "recomendacaoQual":  "AGUARDAR",
-                     "porqueQual":  "AGUARDAR JURO11 PORQUE nao houve distribuicao em nov/26 (comunicado de 30/11; motivo NAO CONFIRMADO; reportagem sem data cita regra de so distribuir com VP \u003e R$ 100, o que bate com VP 99,67). P/VP 0,91 e IPCA incentivado atraem na virada do ciclo, mas sem renda mensal.",
+                     "porqueQual":  "AGUARDAR JURO11 PORQUE a distribuicao e irregular (dois meses zerados no semestre) e nao serve a um objetivo de renda previsivel; peso 1%, sem Quarentena (sem default divulgado, P/VP 0,93, auditoria sem ressalvas). Gatilho: tres meses seguidos \u003e= R$ 0,75.",
                      "consenso":  {
-                                      "tetoExposicaoPct":  2,
-                                      "risco":  "temporario",
-                                      "racional":  "Debentures incentivadas IPCA com P/VP 0,91, mas sem distribuicao em novembro (motivo nao confirmado): sem renda corrente, 2%.",
-                                      "divergencia":  "Sem divergencia (04: 2%)."
+                                      "tetoExposicaoPct":  1,
+                                      "risco":  "alto",
+                                      "racional":  "Distribuicao irregular (dois meses zerados no semestre), mas sem default divulgado e P/VP 0,93: peso minimo ate tres meses seguidos de 0,75 ou mais.",
+                                      "divergencia":  "Sem divergencia (04: 1%)."
                                   }
                  },
                  {
@@ -1677,30 +1724,30 @@
                      "tipo":  "Papel",
                      "qtd":  0,
                      "pm":  null,
-                     "preco":  86,
-                     "precoData":  "2026-12-08",
-                     "vp":  94.8,
+                     "preco":  85.5,
+                     "precoData":  "2026-12-23",
+                     "vp":  91.22,
                      "rec":  1,
                      "naoRec":  0,
                      "pago":  1,
                      "vacancia":  0,
-                     "liquidezMi":  2,
+                     "liquidezMi":  3.87,
                      "ke":  0.14,
                      "g":  0.02,
                      "cerrado":  "01111111111",
-                     "cri":  "NAO CONFIRMADO (composicao, LTV e concentracao nao verificados em informe oficial)",
+                     "cri":  "FI-Infra CDI Itau; retorno anualizado 13,44% (carta do gestor nov/26); 2a emissao R$ 562 mi (+50% do PL); CEEE Geracao CCC+ ~0,8% da carteira (set); vendeu R$ 24,5 mi de titulos nao incentivados em nov; VP do investidor10 (informe nov nao lido)",
                      "indexador":  "CDI",
                      "wault":  null,
                      "status":  "Saudável",
                      "vetoAdvogado":  null,
                      "tese":  "AGUARDAR IFRI11: P/VP 0,92 cumpre a condição de entrada (\u003c 1,00), CDI+1,60% e duration 5,4 anos; só substitui o CDII11 se o desconto passar de 10%.",
                      "recomendacaoQual":  "RADAR",
-                     "porqueQual":  "RADAR IFRI11 PORQUE P/VP 0,90 cumpre a condicao de entrada (\u003c1,00), mas sem informe oficial de out/nov e liquidez ~R$ 2 mi/dia; so substitui CDII11 se o desconto passar de 10% com dados confirmados.",
+                     "porqueQual":  "AGUARDAR IFRI11 PORQUE segue em monitoramento: cumpriu a condicao de entrada (P/VP 0,94 \u003c 1,00), mas o historico e curto e a recorrencia nao foi confirmada; se o CEO decidir inclui-lo, peso minimo de 2%.",
                      "consenso":  {
-                                      "tetoExposicaoPct":  0,
+                                      "tetoExposicaoPct":  2,
                                       "risco":  "temporario",
-                                      "racional":  "Apenas monitorada por politica (nao e Quarentena): P/VP 0,895 cumpre a condicao de entrada, mas nao ha informe oficial de out/nov e a liquidez e baixa.",
-                                      "divergencia":  "Sem divergencia (04: 0%)."
+                                      "racional":  "Cumpre a condicao de entrada (P/VP 0,937 menor que 1,00) e tem gestora grande, mas e fundo novo, com recorrencia nao confirmada e pequena exposicao a CEEE CCC+: peso minimo se o CEO decidir incluir.",
+                                      "divergencia":  "Sem divergencia (04: 2%); hoje premissas tem 0, decisao do CEO."
                                   }
                  }
              ],
@@ -1720,7 +1767,7 @@
                                         "tetoExposicaoPct":  10,
                                         "risco":  "baixo",
                                         "racional":  "Posicao travada a IPCA + 7,60%: manter ate o vencimento; marcacao a mercado negativa nao e motivo de venda.",
-                                        "divergencia":  "Sem divergencia (05: 10%)."
+                                        "divergencia":  "Sem divergencia (05: 10)."
                                     }
                    },
                    {
@@ -1731,19 +1778,19 @@
                        "investido":  58,
                        "saldo":  53.95,
                        "info":  "Invesco S\u0026P 500 Quality — ações americanas de alta qualidade",
-                       "veredito":  "Aportar pela banda (classe abaixo da meta).",
+                       "veredito":  "Sem novos aportes (decisao do dono, 21/12/2026).",
                        "score":  8.3,
                        "rank":  2,
-                       "recomendacao":  "COMPRAR",
-                       "porque":  "Fator qualidade (ROE alto, pouca divida) defende melhor com CAPE ~37x e Treasury 10a a 4,9%; +7,0% no ano vs +2,2% do VOO. Chega exatamente a 9,00% do patrimonio pos-aporte (teto do 06): compra limitada a R$ 183,48 e a sobra vai ao VOO e demais.",
+                       "recomendacao":  "SEM NOVOS APORTES",
+                       "porque":  "Mantido no exterior por decisao do dono (21/12/2026): sem novos aportes; nao e perda de fundamento. Conta no peso da classe Internacional.",
                        "pesoAnticiclico":  25,
                        "precoData":  "2026-12-14 (fechamento, Yahoo)",
                        "vetoAdvogado":  null,
                        "consenso":  {
                                         "tetoExposicaoPct":  9,
                                         "risco":  "baixo",
-                                        "racional":  "Nucleo de qualidade, mas pos-aporte chega a cerca de 9,9% do patrimonio (alerta amarelo): teto de 9% para nao estourar o limite de 10% com a variacao do preco; a sobra vai ao VOO.",
-                                        "divergencia":  "05 propos 10%; 06 reduz para 9% pela folga do teto por ativo."
+                                        "racional":  "Sem novos aportes por decisao do dono (21/12/2026); nao e perda de fundamento. Mantido em carteira e contado no peso da classe.",
+                                        "divergencia":  "Sem divergencia; texto antigo de COMPRAR em premissas contradiz a decisao do dono e deve ser corrigido."
                                     }
                    },
                    {
@@ -1754,19 +1801,19 @@
                        "investido":  28,
                        "saldo":  24.45,
                        "info":  "Vanguard S\u0026P 500 — núcleo passivo do exterior",
-                       "veredito":  "Aportar pela banda (classe abaixo da meta).",
+                       "veredito":  "Sem novos aportes (decisao do dono, 21/12/2026).",
                        "score":  8.6,
                        "rank":  1,
-                       "recomendacao":  "COMPRAR",
-                       "porque":  "S\u0026P -10,7% da maxima (correcao) e P/L projetado ~16,9x (estimativa propria; FactSet 17,5x em 04/12); menor custo (0,03%); Internacional 10,1% vs meta 25%. Fed subiu em 09/12 (dots 4,6% em 2027): comprar em 2 parcelas (28/12 e pos-payroll de dezembro).",
+                       "recomendacao":  "SEM NOVOS APORTES",
+                       "porque":  "Mantido no exterior por decisao do dono (21/12/2026): sem novos aportes; nao e perda de fundamento. Conta no peso da classe Internacional.",
                        "pesoAnticiclico":  29,
                        "precoData":  "2026-12-14 (fechamento, Yahoo)",
                        "vetoAdvogado":  null,
                        "consenso":  {
                                         "tetoExposicaoPct":  10,
                                         "risco":  "baixo",
-                                        "racional":  "Nucleo passivo mais barato e liquido do bloco internacional; Fed em alta pede so parcelamento, nao reducao de peso.",
-                                        "divergencia":  "Sem divergencia (05: 10%)."
+                                        "racional":  "Sem novos aportes por decisao do dono (21/12/2026); nao e perda de fundamento. Mantido em carteira.",
+                                        "divergencia":  "Sem divergencia; texto antigo de COMPRAR em premissas deve ser corrigido."
                                     }
                    },
                    {
@@ -1774,15 +1821,15 @@
                        "classe":  "cripto",
                        "qtd":  0.0002158,
                        "investido":  97.03,
-                       "saldo":  73.17,
+                       "saldo":  60.91,
                        "info":  "Bitcoin — reserva de valor descorrelacionada",
                        "veredito":  "Completar até 3% via aporte.",
                        "vetoAdvogado":  null,
                        "consenso":  {
                                         "tetoExposicaoPct":  3,
                                         "risco":  "alto",
-                                        "racional":  "Unico cripto permitido; volatilidade extrema, 59% abaixo da maxima e saida de ETFs. Teto na meta de 3% (nunca acima de 4%), compra em duas parcelas.",
-                                        "divergencia":  "Sem divergencia (05: 3%)."
+                                        "racional":  "Unico cripto permitido; a classe esta em 1,0% do patrimonio, abaixo da banda minima de 2%. Teto na meta de 3% (nunca acima de 4%), compra em duas parcelas pela volatilidade; posicao vale R$ 60,91 ao preco de 25/12.",
+                                        "divergencia":  "Sem divergencia (05: 3)."
                                     }
                    },
                    {
@@ -1823,8 +1870,8 @@
                        "consenso":  {
                                         "tetoExposicaoPct":  10,
                                         "risco":  "baixo",
-                                        "racional":  "Vertice preferido: IPCA + 7,62% (base 08/12), sem risco de credito. Taxa minima IPCA + 7,0%.",
-                                        "divergencia":  "Sem divergencia (05: 10%)."
+                                        "racional":  "Vertice do mes: IPCA + 7,37% (base 23/12/2026), empate tecnico com o 2032 e escada de vencimentos, sem risco de credito. Taxa minima IPCA + 7,00%. Marcacao a mercado negativa nao e motivo de venda.",
+                                        "divergencia":  "Sem divergencia (05: 10)."
                                     }
                    },
                    {
@@ -1843,81 +1890,92 @@
                        "consenso":  {
                                         "tetoExposicaoPct":  8,
                                         "risco":  "baixo",
-                                        "racional":  "AGUARDAR: paga 39 pb menos que o 2035 e tem duration maior; volta a 10% se empatar ou passar de 7,5%.",
-                                        "divergencia":  "05 recomendou AGUARDAR mas deu teto 10%; 06 ajusta para 8%."
+                                        "racional":  "AGUARDAR: paga 21 pb menos que o 2035 com duration maior; volta a 10% se passar de 7,5% ou empatar com o 2035.",
+                                        "divergencia":  "05 deu teto 8 com AGUARDAR; sem divergencia."
                                     }
                    },
-        {
-            "ticker": "GPUS11",
-            "classe": "etfs",
-            "moeda": "BRL",
-            "setor": "Ações EUA (S&P 500)",
-            "qtd": 1,
-            "investido": 126.35,
-            "saldo": 126.35,
-            "preco":  125.83,
-            "precoData": "2026-12-21 (Yahoo)",
-            "info": "Investo GP S&P 500 — ações americanas, negociado na B3 em reais",
-            "notaAUVP": 5,
-            "veredito": "Aporte fixo da classe Internacional (nota AUVP 5).",
-            "vetoAdvogado": null
-        },
-        {
-            "ticker": "GOLD11",
-            "classe": "etfs",
-            "moeda": "BRL",
-            "setor": "Ouro",
-            "qtd": 5,
-            "investido": 106.7,
-            "saldo": 106.7,
-            "preco":  21.14,
-            "precoData": "2026-12-21 (Yahoo)",
-            "info": "Trend LBMA Ouro — ouro no exterior, negociado na B3 em reais",
-            "notaAUVP": 3,
-            "veredito": "Aporte fixo da classe Internacional (nota AUVP 3).",
-            "vetoAdvogado": null
-        },
-        {
-            "ticker": "MUND11",
-            "classe": "etfs",
-            "moeda": "BRL",
-            "setor": "Ações globais",
-            "qtd": 6,
-            "investido": 623.1,
-            "saldo": 623.1,
-            "preco":  103.14,
-            "precoData": "2026-12-21 (Yahoo)",
-            "info": "Investo FTSE Global All Cap — ações do mundo todo, negociado na B3 em reais",
-            "notaAUVP": 17,
-            "semTetoAtivo": true,
-            "semTetoMotivo": "Decisao do dono 21/12/2026: ETF global com milhares de empresas; o teto de 10% por ativo existe contra concentracao em uma empresa. Limite continua sendo a meta da classe Internacional.",
-            "veredito": "Aporte fixo da classe Internacional (nota AUVP 17).",
-            "vetoAdvogado": null
-        }
+                   {
+                       "ticker":  "GPUS11",
+                       "classe":  "etfs",
+                       "moeda":  "BRL",
+                       "setor":  "Ações EUA (S\u0026P 500)",
+                       "qtd":  1,
+                       "investido":  126.35,
+                       "saldo":  126.25,
+                       "preco":  125.83,
+                       "precoData":  "2026-12-23 (Yahoo)",
+                       "info":  "Investo GP S\u0026P 500 — ações americanas, negociado na B3 em reais",
+                       "notaAUVP":  5,
+                       "veredito":  "Aporte fixo da classe Internacional (nota AUVP 5).",
+                       "vetoAdvogado":  null,
+                       "score":  5,
+                       "rank":  2,
+                       "recomendacao":  "COMPRAR",
+                       "porque":  "Peso fixo do dono 20%. S\u0026P 500 em reais, a 3,1% da maxima de 12m, sem remessa; risco: Fed em alta e valuation americano alto.",
+                       "consenso":  {
+                                        "tetoExposicaoPct":  10,
+                                        "risco":  "baixo",
+                                        "racional":  "Miolo do mercado americano em reais, peso fixo de 20% da classe por decisao do dono. Risco apontado: Fed em alta (4,00%-4,25% em 09/12) e valuation americano alto; taxa nao confirmada. Peso nao alterado.",
+                                        "divergencia":  "Sem divergencia (05: 10)."
+                                    }
+                   },
+                   {
+                       "ticker":  "GOLD11",
+                       "classe":  "etfs",
+                       "moeda":  "BRL",
+                       "setor":  "Ouro",
+                       "qtd":  5,
+                       "investido":  106.7,
+                       "saldo":  106,
+                       "preco":  21.14,
+                       "precoData":  "2026-12-23 (Yahoo)",
+                       "info":  "Trend LBMA Ouro — ouro no exterior, negociado na B3 em reais",
+                       "notaAUVP":  3,
+                       "veredito":  "Aporte fixo da classe Internacional (nota AUVP 3).",
+                       "vetoAdvogado":  null,
+                       "score":  3,
+                       "rank":  3,
+                       "recomendacao":  "COMPRAR",
+                       "porque":  "Peso fixo do dono 12%. Hedge de ouro a 27,3% da maxima de 12m; risco: taxa divergente entre fontes (0,55% vs 1,05%, nao confirmado) e ouro sem fluxo de caixa.",
+                       "consenso":  {
+                                        "tetoExposicaoPct":  10,
+                                        "risco":  "temporario",
+                                        "racional":  "Hedge de ouro, peso fixo de 12% da classe por decisao do dono. Risco apontado: taxa nao resolvida (0,55%, 0,75-0,95% mais performance, 1,05% em fontes diferentes) e ouro sem fluxo de caixa. Peso nao alterado.",
+                                        "divergencia":  "Sem divergencia no peso (05: 10); 06 aponta a taxa divergente para conferencia no regulamento."
+                                    }
+                   },
+                   {
+                       "ticker":  "MUND11",
+                       "classe":  "etfs",
+                       "moeda":  "BRL",
+                       "setor":  "Ações globais",
+                       "qtd":  6,
+                       "investido":  623.1,
+                       "saldo":  624.18,
+                       "preco":  103.14,
+                       "precoData":  "2026-12-23 (Yahoo)",
+                       "info":  "Investo FTSE Global All Cap — ações do mundo todo, negociado na B3 em reais",
+                       "notaAUVP":  17,
+                       "semTetoAtivo":  true,
+                       "semTetoMotivo":  "Decisao do dono 21/12/2026: ETF global com milhares de empresas; o teto de 10% por ativo existe contra concentracao em uma empresa. Limite continua sendo a meta da classe Internacional.",
+                       "veredito":  "Aporte fixo da classe Internacional (nota AUVP 17).",
+                       "vetoAdvogado":  null,
+                       "score":  17,
+                       "rank":  1,
+                       "recomendacao":  "COMPRAR",
+                       "porque":  "Peso fixo do dono 68%. Acoes globais de milhares de empresas, taxa 0,19% (imprensa, a confirmar); Internacional esta em 22,3% contra meta de 25%. Isento do teto de 10%.",
+                       "consenso":  {
+                                        "tetoExposicaoPct":  10,
+                                        "risco":  "baixo",
+                                        "racional":  "ETF global diversificado, peso fixo de 68% da classe e isento do teto de 10% por decisao do dono; o limite e a meta da classe. Risco apontado: fundo novo sem 12 meses de historico e cerca de 60% em acoes dos EUA. Peso nao alterado.",
+                                        "divergencia":  "Sem divergencia (05: 10)."
+                                    }
+                   }
                ],
     "radarFiis":  [
 
                   ],
     "radarEtfs":  [
-                      {
-                          "ticker":  "IAU",
-                          "nome":  "IAU",
-                          "info":  "iShares Gold Trust - ouro (hedge)",
-                          "score":  7.5,
-                          "rank":  3,
-                          "recomendacao":  "COMPRAR",
-                          "porque":  "Ouro -32% desde a maxima de jan/2026 com juro real americano alto: seguro contra cauda fiscal (Brasil e EUA) e geopolitica. Caiu -4,9% desde 09/12 apos o Fed e dots de 4,6%: comprar em parcelas.",
-                          "preco":  67.62,
-                          "precoData":  "2026-12-14 (fechamento, Yahoo)",
-                          "pesoAnticiclico":  17,
-                          "vetoAdvogado":  null,
-                          "consenso":  {
-                                           "tetoExposicaoPct":  9,
-                                           "risco":  "temporario",
-                                           "racional":  "Seguro contra cauda fiscal e geopolitica, 30% abaixo da maxima; compra em parcelas porque o ouro ainda cai com os juros reais americanos altos.",
-                                           "divergencia":  "Sem divergencia (05: 9%)."
-                                       }
-                      },
                       {
                           "ticker":  "VEA",
                           "nome":  "VEA",
@@ -1933,46 +1991,8 @@
                           "consenso":  {
                                            "tetoExposicaoPct":  9,
                                            "risco":  "temporario",
-                                           "racional":  "Diversificacao barata fora dos EUA (cerca de 15x contra 17,5x do S\u0026P); o risco e cambial e do ciclo do dolar.",
-                                           "divergencia":  "Sem divergencia (05: 9%)."
-                                       }
-                      },
-                      {
-                          "ticker":  "XLP",
-                          "nome":  "XLP",
-                          "info":  "Consumer Staples Select Sector SPDR - defensivo (consumo basico EUA)",
-                          "score":  6.6,
-                          "rank":  5,
-                          "recomendacao":  "COMPRAR",
-                          "porque":  "NAO e compra anticiclica (so -3,9% da maxima, +14,7% no ano, setor a 23,5x FactSet): fatia estrutural defensiva do nucleo, com dividendo recorrente. Peso e teto calibrados, sem acelerar.",
-                          "preco":  87.96,
-                          "precoData":  "2026-12-14 (fechamento, Yahoo)",
-                          "pesoAnticiclico":  10,
-                          "vetoAdvogado":  null,
-                          "consenso":  {
-                                           "tetoExposicaoPct":  8,
-                                           "risco":  "baixo",
-                                           "racional":  "Defensivo de qualidade, mas so 2% abaixo da maxima e com o setor a 23,5x: nao e compra anticiclica. Peso calibrado em 8%, sobe se o setor corrigir 8-10%.",
-                                           "divergencia":  "05 propos 9%; 06 reduz para 8% pelo preco."
-                                       }
-                      },
-                      {
-                          "ticker":  "VWO",
-                          "nome":  "VWO",
-                          "info":  "Vanguard FTSE Emerging Markets - emergentes",
-                          "score":  6.5,
-                          "rank":  6,
-                          "recomendacao":  "COMPRAR",
-                          "porque":  "Emergentes baratos (~10-12x) e -14,7% da maxima, mas Fed subindo + DXY forte + dots 4,6% e a carteira ja tem ~66% em Brasil: fatia minima agora, maior potencial de colheita na virada do Fed.",
-                          "preco":  52.35,
-                          "precoData":  "2026-12-14 (fechamento, Yahoo)",
-                          "pesoAnticiclico":  6,
-                          "vetoAdvogado":  null,
-                          "consenso":  {
-                                           "tetoExposicaoPct":  6,
-                                           "risco":  "temporario",
-                                           "racional":  "Emergentes baratos, mas Fed em alta e dolar forte sao o pior cenario de curto prazo, e a carteira ja tem cerca de 66% em Brasil: fatia minima, amplia na virada do Fed.",
-                                           "divergencia":  "Sem divergencia (05: 6%)."
+                                           "racional":  "Apenas referencia, sem aporte. Valor mantido da rodada anterior.",
+                                           "divergencia":  "Sem divergencia (referencia)."
                                        }
                       },
                       {
@@ -1990,15 +2010,72 @@
                           "consenso":  {
                                            "tetoExposicaoPct":  3,
                                            "risco":  "temporario",
-                                           "racional":  "Hedge geopolitico simbolico depois de alta de 37% no ano e com o Brent caindo; 3% para ficar coerente com AGUARDAR sem zerar.",
-                                           "divergencia":  "05 propos 5% com recomendacao AGUARDAR; 06 reduz para 3%."
+                                           "racional":  "Apenas referencia, sem aporte. Valor mantido da rodada anterior.",
+                                           "divergencia":  "Sem divergencia (referencia)."
+                                       }
+                      },
+                      {
+                          "ticker":  "IAU",
+                          "nome":  "IAU",
+                          "info":  "iShares Gold Trust - ouro (hedge)",
+                          "score":  7.5,
+                          "rank":  3,
+                          "recomendacao":  "COMPRAR",
+                          "porque":  "Ouro -32% desde a maxima de jan/2026 com juro real americano alto: seguro contra cauda fiscal (Brasil e EUA) e geopolitica. Caiu -4,9% desde 09/12 apos o Fed e dots de 4,6%: comprar em parcelas.",
+                          "preco":  67.62,
+                          "precoData":  "2026-12-14 (fechamento, Yahoo)",
+                          "pesoAnticiclico":  17,
+                          "vetoAdvogado":  null,
+                          "consenso":  {
+                                           "tetoExposicaoPct":  9,
+                                           "risco":  "temporario",
+                                           "racional":  "Apenas referencia, sem aporte (o ouro da carteira e o GOLD11). Valor mantido da rodada anterior.",
+                                           "divergencia":  "Sem divergencia (referencia)."
+                                       }
+                      },
+                      {
+                          "ticker":  "XLP",
+                          "nome":  "XLP",
+                          "info":  "Consumer Staples Select Sector SPDR - defensivo (consumo basico EUA)",
+                          "score":  6.6,
+                          "rank":  5,
+                          "recomendacao":  "COMPRAR",
+                          "porque":  "NAO e compra anticiclica (so -3,9% da maxima, +14,7% no ano, setor a 23,5x FactSet): fatia estrutural defensiva do nucleo, com dividendo recorrente. Peso e teto calibrados, sem acelerar.",
+                          "preco":  87.96,
+                          "precoData":  "2026-12-14 (fechamento, Yahoo)",
+                          "pesoAnticiclico":  10,
+                          "vetoAdvogado":  null,
+                          "consenso":  {
+                                           "tetoExposicaoPct":  8,
+                                           "risco":  "baixo",
+                                           "racional":  "Apenas referencia, sem aporte. Valor mantido da rodada anterior.",
+                                           "divergencia":  "Sem divergencia (referencia)."
+                                       }
+                      },
+                      {
+                          "ticker":  "VWO",
+                          "nome":  "VWO",
+                          "info":  "Vanguard FTSE Emerging Markets - emergentes",
+                          "score":  6.5,
+                          "rank":  6,
+                          "recomendacao":  "COMPRAR",
+                          "porque":  "Emergentes baratos (~10-12x) e -14,7% da maxima, mas Fed subindo + DXY forte + dots 4,6% e a carteira ja tem ~66% em Brasil: fatia minima agora, maior potencial de colheita na virada do Fed.",
+                          "preco":  52.35,
+                          "precoData":  "2026-12-14 (fechamento, Yahoo)",
+                          "pesoAnticiclico":  6,
+                          "vetoAdvogado":  null,
+                          "consenso":  {
+                                           "tetoExposicaoPct":  6,
+                                           "risco":  "temporario",
+                                           "racional":  "Apenas referencia, sem aporte. Valor mantido da rodada anterior.",
+                                           "divergencia":  "Sem divergencia (referencia)."
                                        }
                       }
                   ],
     "comite":  {
-                   "data":  "2026-12-17",
+                   "data":  "2026-12-25",
                    "regra":  "Consenso humanizado: bloqueio total so quando o bicho pegou; demais ativos com peso e teto de exposicao calibrados proporcionalmente ao risco",
-                   "ata":  "O Comite concorda que nenhum ativo vive o bicho pegou: KLBN4, BBAS3, PETR4, RBVA11 e HSLG11 ficam com peso reduzido (1% a 2%) e nenhum e zerado por indicador isolado. A unica trava automatica mantida e a do Papel com P/VP acima de 1,00 (KNCR11, P/VP 1,0009, por R$ 0,09, a reavaliar com o informe oficial de novembro). Em acoes, o 03 estava certo em KLBN4 (LPA real de 0,07, payout de 257% e caldeira de Otacilio Costa parada) e o 06 contesta o LPA de BBAS3 usado pelo 03 (2,21 contra cerca de 1,75 implicito no guidance). Nao ha erro de escala Unit x PN em KLBN4, SAPR4 nem ALUP4. Em FIIs, HGLG11 7% e LVBI11 3% mantem a pasta da fusao no teto de 10%; KNRI11 cai para 8% porque o pago esta 31% acima do recorrente; todo o Papel esta sem informe oficial de novembro e o peso e provisorio. O parecer 05 foi escrito antes do FOMC e do Copom de 09/12 e precisa de atualizacao. Antes de publicar: corrigir o valor Infinity em carteira_dados.json, o naoRec desatualizado (13 divergencias do validador) e refazer a simulacao do dia 25.",
+                   "ata":  "O Comite concorda que nenhum ativo vive o bicho pegou: KLBN4, BBAS3, PETR4, RBVA11 e HSLG11 ficam com peso reduzido (1% a 3%) e nenhum e zerado por indicador isolado. A unica trava automatica mantida e a do Papel com P/VP acima de 1,00: KNCR11 (1,0166, destrava em R$ 102,40). O ponto de maior risco da carteira e a concentracao: KLBN4 vale 14,5% do patrimonio (12,5% pos-aporte), acima do teto de 10% por ativo, e o setor Papel e Celulose esta em 14,5% do teto de 15%; sem aporte e sem venda, a diluicao pelos aportes resolve em cerca de dois meses. A fusao LVBI11 para HGLG11 foi concluida em 14/12 (troca de 0,73155207316; 58,5 milhoes de cotas): LVBI11 sai da lista por extincao e o HGLG11 fica em 7% pela diluicao de 25%. O 06 reduziu HGLG11, XPML11, HGRU11, ALZR11, HGBS11, PSSA3, SAPR4, CMIG4 e ponderou BBDC3 (3% e 6% para 4%) e WEGE3 (7% e 5% para 5%), sempre por premissa otimista ou criterio desigual de cobertura, nunca por bloqueio. Confirmados em fonte primaria ou datada: VALE3 a R$ 55,10, Fed em 4,00%-4,25%, WEGE3 DPA 0,40, ITSA4 DPA 0,34 e JCP da SAPR4 em R$ 0,0891 por PN. Nao ha erro de escala Unit x PN em KLBN4 nem em SAPR4. Pendencias antes de publicar: transcrever os pareceres, rodar valuation e validador, rodar a simulacao do dia 25 e corrigir as inconsistencias de premissas (IPCA+, BTC, SPHQ e VOO).",
                    "quarentenas":  {
 
                                    },
