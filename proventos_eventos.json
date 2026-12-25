@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-25T02:47:05.215Z",
+ "geradoEm": "2026-12-25T11:37:00.376Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
@@ -8,34 +8,34 @@
  "saude": {
   "status": "atualizado",
   "rotulo": "Atualizado nas fontes monitoradas",
-  "ultimaExecucao": "2026-12-25T02:47:05.215Z",
-  "ultimaExecucaoOk": "2026-12-25T02:47:05.215Z",
-  "proximaExecucaoPrevista": "2026-12-25T11:00:00.000Z",
+  "ultimaExecucao": "2026-12-25T11:37:00.376Z",
+  "ultimaExecucaoOk": "2026-12-25T11:37:00.376Z",
+  "proximaExecucaoPrevista": "2026-12-25T12:00:00.000Z",
   "ativosMonitorados": 25,
   "fontes": {
    "b3": {
     "ok": true,
     "chamadas": 25,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-25T02:47:38.640Z",
+    "ultimaConsultaOk": "2026-12-25T11:37:32.577Z",
     "ultimoErro": null,
-    "msTotal": 6086
+    "msTotal": 4814
    },
    "cvm_rad": {
     "ok": true,
     "chamadas": 15,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-25T02:47:22.878Z",
+    "ultimaConsultaOk": "2026-12-25T11:37:17.773Z",
     "ultimoErro": null,
-    "msTotal": 3481
+    "msTotal": 4134
    },
    "fundosnet": {
     "ok": true,
     "chamadas": 10,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-25T02:47:38.096Z",
+    "ultimaConsultaOk": "2026-12-25T11:37:32.053Z",
     "ultimoErro": null,
-    "msTotal": 6671
+    "msTotal": 6060
    },
    "yahoo": {
     "ok": null,
@@ -125,6 +125,16 @@
     "avisosEnviados": 0,
     "falhas": 0,
     "execucoes": 16
+   },
+   "2026-12-25": {
+    "novos": 0,
+    "atrasados": 0,
+    "semDataOficial": 0,
+    "atualizacoes": 0,
+    "historicos": 0,
+    "avisosEnviados": 0,
+    "falhas": 0,
+    "execucoes": 1
    }
   },
   "hoje": {
@@ -135,15 +145,15 @@
    "historicos": 0,
    "avisosEnviados": 0,
    "falhas": 0,
-   "execucoes": 16
+   "execucoes": 1
   },
   "ontem": {
    "novos": 0,
-   "atrasados": 2,
-   "semDataOficial": 1,
+   "atrasados": 0,
+   "semDataOficial": 0,
    "atualizacoes": 0,
    "historicos": 0,
-   "avisosEnviados": 1,
+   "avisosEnviados": 0,
    "falhas": 0,
    "execucoes": 16
   },
