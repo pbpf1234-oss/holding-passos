@@ -1,0 +1,52 @@
+name: Resultados (releases CVM + relatorios/informes de FIIs -> resultados.json + ntfy)
+
+on:
+  schedule:
+    # Brasilia = UTC-3. Seg-sex a cada 30 min das 07h10 as 23h40 (releases saem antes da abertura ou depois do fechamento)
+    - cron: "10,40 10-23 * * 1-5"
+    - cron: "10,40 0-2 * * 2-6"
+    # sab/dom a cada 3h (relatorio gerencial de FII as vezes sai no fim de semana)
+    - cron: "40 0,3,12,15,18,21 * * 0,6"
+  workflow_dispatch:
+    inputs:
+      simulacao:
+        description: "1 = so simula (nao envia ntfy nem grava)"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: resultados
+  cancel-in-progress: false
+
+jobs:
+  resultados:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Atualizar a base antes da coleta
+        run: git pull --rebase
+
+      - name: Testes do robo de resultados (falhou = nao roda)
+        run: node --test testes/resultados.test.js
+
+      - name: Robo de resultados
+        env:
+          RESULTADOS_ENVIAR: ${{ github.event.inputs.simulacao == '1' && '0' || '1' }}
+          # grava o estado (commit + push) ANTES de cada aviso no ntfy: se o push falhar, nao envia (evita aviso repetido)
+          RESULTADOS_SALVAR_CMD: bash resultados_salvar.sh
+        run: node resultados.js
+
+      - name: Salvar estado (roda tambem se o robo falhou depois de reservar)
+        if: ${{ always() && github.event.inputs.simulacao != '1' }}
+        env:
+          RESULTADOS_FASE: final
+        run: bash resultados_salvar.sh

@@ -277,6 +277,7 @@ $dados = [ordered]@{
   eventos = @(if ($old -and $old.eventos) { $old.eventos | Where-Object { $_.ticker -and $_.data } })
   comite = $P.comite
   boletim = $(if ($old -and $old.boletim) { $old.boletim } else { $null })
+  analisesResultados = @(if ($old -and $old.analisesResultados) { $old.analisesResultados | Where-Object { $_.id } | Select-Object -First 40 })
 }
 $json = $dados | ConvertTo-Json -Depth 12
 [IO.File]::WriteAllText($outPath, $json, (New-Object Text.UTF8Encoding $false))

@@ -1126,6 +1126,38 @@ function rProv() {
   $$('[data-pd]').forEach(b => b.onclick = () => { S.proventos = S.proventos.filter(p => p.id !== b.dataset.pd); changed(); });
 }
 
+// ───────────────────────── RESULTADOS (resultados.json, robô de 30 em 30 min) ─────────────────────────
+let RS = null, RSts = 0;
+async function carregarResultados() {
+  try {
+    const r = await fetch('resultados.json?t=' + Date.now(), { cache: 'no-store' });
+    if (r.ok) { const j = await r.json(); if (j && Array.isArray(j.itens)) RS = j; }
+  } catch (e) { /* offline: mantém o que já tinha */ }
+  RSts = Date.now(); if (tab === 4) r4();
+}
+const VER_CHIP = { POSITIVO: 'ok', NEUTRO: 'info', NEGATIVO: 'bad' };
+const dISO = s => (s ? String(s).slice(0, 10).split('-').reverse().join('/') : '');
+function resultadoHTML(it) {
+  const an = it.analise, v = an ? String(an.veredito || '').toUpperCase() : '';
+  const docs = (it.docs || []).map(d => `<a class="sm" href="${esc(d.link)}" target="_blank" rel="noopener">${esc(d.nome)}${d.entregaEm ? ' · ' + esc(dISO(d.entregaEm)) : ''}</a>`).join(' · ');
+  const chip = an ? `<span class="chip ${VER_CHIP[v] || 'info'}">${esc(v || 'analisado')}</span>` : '<span class="chip mut">análise às 18h30</span>';
+  const corpo = an
+    ? (an.manchete ? `<p style="margin:6px 0"><b>${esc(an.manchete)}</b></p>` : '')
+      + (an.acao ? `<p class="sm" style="margin:4px 0"><b>O que fazer:</b> ${esc(an.acao)}</p>` : '')
+      + `<div class="sm" style="white-space:pre-wrap;margin-top:6px">${esc(String(an.texto || '').replace(/\*\*/g, ''))}</div>`
+      + (an.cerrado ? `<p class="sm mut" style="margin:6px 0 0">Cerrado: ${esc(an.cerrado)}</p>` : '')
+      + (an.advogado ? `<p class="sm" style="margin:6px 0 0"><b>Advogado do Diabo:</b> ${esc(an.advogado)}</p>` : '')
+    : '<p class="sm mut" style="margin:6px 0">A análise completa (especialistas + Advogado do Diabo) sai no robô das 18h30 e chega no celular.</p>';
+  const sinais = (it.sinais || []).length ? `<div class="sm" style="color:var(--warn);margin-top:6px">${it.sinais.map(x => '⚠ ' + esc(x)).join('<br>')}</div>` : '';
+  const leit = (it.leitura || []).length ? `<details class="more" style="margin-top:6px"><summary>Primeira leitura (trechos do documento oficial)</summary>${lis('', it.leitura)}</details>` : '';
+  return `<details class="more-card res-it"><summary><span><b>${esc(it.ticker)}</b> <span class="sm mut">${esc(it.rotulo || '')} · ${it.classe === 'fiis' ? 'FII' : 'resultado'}</span></span>${chip}</summary>${corpo}${sinais}${leit}<div style="margin-top:6px">${docs}</div></details>`;
+}
+function resultadosCard() {
+  const itens = RS ? RS.itens.slice(0, 10) : [];
+  const vazio = RS ? `<p class="sm mut">Nenhum resultado novo desde que o robô começou${RS.criadoEm ? ' (' + esc(dISO(RS.criadoEm)) + ')' : ''}. O próximo aviso chega quando a CVM ou o Fundos.NET publicar.</p>` : '<p class="sm mut">O robô de resultados ainda não publicou nada.</p>';
+  return `<div class="card"><h2>Resultados das empresas e FIIs</h2><p class="sm mut" style="margin:-6px 0 6px">Aviso no celular assim que a CVM ou o Fundos.NET publica (checagem a cada 30 min). A análise completa sai no robô das 18h30.</p>${itens.length ? itens.map(resultadoHTML).join('') : vazio}</div>`;
+}
+
 // ───────────────────────── ABA 5 ─────────────────────────
 function r4() {
   const al = gerarAlertas(), perm = 'Notification' in window ? Notification.permission : 'unsupported';
@@ -1141,7 +1173,7 @@ function r4() {
     ${B ? `<div class="sm mut">${esc(B.tipo === 'mensal' ? 'Comitê Mensal' : B.tipo === 'diario' ? 'Cobertura diária 18:30' : 'Boletim')} · ${esc(B.data || '')}</div><div style="white-space:pre-wrap;margin-top:6px">${esc(B.texto || '')}</div>${lis('Destaques', B.itens)}` : '<p class="mut sm">Nenhum boletim ainda — o robô das 18:30 publica aqui.</p>'}
     ${RF ? `<div class="alert info" style="margin-top:8px"><div><b>Renda Fixa anticíclica: IPCA+ ${nf(RF.ipcaLongoAtual, 2)}% a.a.</b><span>${esc(RF.regraAtual || '')}</span></div></div>` : ''}
     <p class="sm mut">${D.versao ? 'Dados do Comitê: ' + esc(D.versao.replace('T', ' ')) + (D.aviso ? ' — ' + esc(D.aviso) : '') : 'carteira_dados.json ainda não carregado.'}</p></div>`;
-  $('#t5').innerHTML = `<div class="card"><h2>Alertas</h2><p class="sm mut" style="margin:-6px 0 10px">Cada aviso começa pelo que aconteceu, em linguagem simples; o detalhe técnico vem logo abaixo.</p>${feed || `<div class="al-empty"><i>${svgI('check', '')}</i><b>Tudo em ordem</b><span class="sm">Nenhum alerta agora.</span></div>`}</div>${bol}
+  $('#t5').innerHTML = `<div class="card"><h2>Alertas</h2><p class="sm mut" style="margin:-6px 0 10px">Cada aviso começa pelo que aconteceu, em linguagem simples; o detalhe técnico vem logo abaixo.</p>${feed || `<div class="al-empty"><i>${svgI('check', '')}</i><b>Tudo em ordem</b><span class="sm">Nenhum alerta agora.</span></div>`}</div>${resultadosCard()}${bol}
   <div class="card"><h2>Calendário de balanços & webcasts</h2>${evH || '<p class="mut sm">Nenhum evento. Cadastre abaixo ou o Maestri envia em <code>eventos</code>.</p>'}
     <div class="g2" style="margin-top:8px"><label>Ticker<select id="eT">${S.ativos.map(a => `<option>${esc(a.ticker)}</option>`).join('')}</select></label><label>Data<input type="date" id="eD" value="${today()}"></label></div>
     <div class="g2" style="margin-top:6px"><label>Evento<input id="eN" value="Balanço 4T"></label><label>Link do webcast (opcional)<input id="eW" placeholder="https://…"></label></div>
@@ -1614,6 +1646,8 @@ function init() {
   if (navigator.serviceWorker) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(pushAlertsToSW).catch(() => {});
   // proventos_eventos.json primeiro (migração silenciosa) e só depois os avisos do sistema; reavalia quando dados novos chegam
   carregarProventos(false).finally(() => setTimeout(alertasAoAbrir, 800));
+  carregarResultados();
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - RSts > 5 * 60 * 1000) carregarResultados(); });
   // ao voltar para o app: busca a base oficial (para mostrar "Aplicado") e reenvia o que ainda estiver pendente
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && envPar() && Date.now() - (init.volta || 0) > 10 * 60 * 1000) { init.volta = Date.now(); carregarDados(false).finally(() => envEnviar()); } });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - PEts > 5 * 60 * 1000) carregarProventos(false).then(alertasAoAbrir); });

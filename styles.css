@@ -343,3 +343,8 @@ details.more-card[open] > summary::after { transform: rotate(-135deg); }
 details.more-card[open] > summary { margin-bottom: var(--s3); }
 details.more-card > .card { background: transparent; box-shadow: none; border-color: var(--line); padding: var(--s3); }
 @media (max-width: 360px) { .aloc { flex-direction: column; align-items: stretch; } .aloc .donut { margin: 0 auto; } .hero2 .big { font-size: 1.9rem; } }
+
+/* Resultados (aba Alertas) */
+details.res-it { border-top: 1px solid var(--line, rgba(255,255,255,.08)); padding: 8px 0; }
+details.res-it > summary { cursor: pointer; list-style: none; }
+details.res-it a { color: var(--em); }

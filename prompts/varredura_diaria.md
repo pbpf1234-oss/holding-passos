@@ -13,6 +13,17 @@ Você, CEO, está **PROIBIDO de fazer a análise sozinho**. A pesquisa da seçã
 3b. **Validador obrigatório:** depois do motor, rode `powershell -NoProfile -ExecutionPolicy Bypass -File validar_dados.ps1 -SemRelatorio` até dar `ZERO DIVERGENCIAS`; se não der, corrija a fonte (premissas) ou reverta sua alteração.
 Se a ferramenta `Agent` falhar, ABORTE sem alterar arquivos. Nunca improvise a análise sozinho.
 
+## 0.6 Resultados novos das empresas e FIIs da carteira: análise completa (pedido do dono, 25/12/2026)
+O robô `resultados.js` (GitHub Actions, de 30 em 30 min) já avisou o dono no celular quando o documento saiu e registrou em `resultados.json` → `itens[]`.
+Para cada item com `"status": "aguardando_analise"` ou `"reanalisar": true` (do mais antigo para o mais novo; no máximo 6 por rodada, o resto fica para a próxima):
+1. **Fonte:** os documentos de `docs[]` (`link` oficial da CVM/Fundos.NET; `texto` = texto já extraído do PDF em `resultados_textos/`, quando houver; `numeros` = informe mensal do FII) e o RI da empresa/gestora. Dado não encontrado fica escrito "não encontrado"; nunca estime.
+2. **Fase 1** (na mesma mensagem dos Agents da seção 0.5, que recebem esta tarefa a mais): **ação** → card 02 (Buffett e Cerrado 17: o que o período muda no fosso, ROE, dívida, alocação de capital, governança) e card 03 (receita, lucro e LPA 12m, DPA, dívida líquida, margens, comparação com o mesmo período do ano anterior; se o DCF/preço-teto mudaria e para quanto, **sem editar** `lpa`/`vpa`/`dpa`, que são do Comitê Mensal). **FII** → card 04 (Cerrado FIIs 13: resultado recorrente × não recorrente por cota, distribuição × resultado, reserva acumulada, vacância física e financeira, inadimplência, LTV e CRIs, P/VP com a cota do dia, guidance).
+3. **Fase 2:** o card 06 contesta cada análise de resultado.
+4. Grave em `carteira_dados.json` → `analisesResultados` (no início da lista; no máximo 40) um objeto por item analisado:
+   `{ "id": "<id do item>", "ticker": "...", "data": "{{DATA_ISO}}", "revisao": "{{DATA_ISO}}", "veredito": "POSITIVO|NEUTRO|NEGATIVO", "manchete": "<1 linha>", "acao": "<MANTER | SEGUIR APORTANDO PELO MOTOR | AGUARDAR | LEVAR AO COMITÊ>", "texto": "<análise completa em português claro, até 2.500 caracteres: números do período × ano anterior, o que melhorou, o que piorou, Cerrado (x/17 ou x/13), o que muda na tese, fonte e data>", "cerrado": "x/17", "advogado": "<contraponto do 06 e decisão do CEO>", "fontes": ["<link>"] }`
+   Venda só por perda de fundamento (`01_POLICY.md`): no máximo "LEVAR AO COMITÊ". Se o resultado for grave de verdade ("o bicho pegou"), siga também a regra de Quarentena da seção 2.
+5. **Não edite `resultados.json`** (é do robô: ele copia a análise para o app e manda o texto completo ao celular na rodada seguinte). Cite cada resultado analisado em `boletim.itens` e no resumo do celular.
+
 ## 1. O que fazer (cobertura diária — NÃO refaça o DCF) — executado pelos Especialistas (Fase 1)
 Para **cada uma das 15 ações e 11 FIIs** de `premissas.json`, pesquise na web (WebSearch/WebFetch) o que saiu **hoje** (e ontem após 18h):
 - Fatos relevantes e comunicados ao mercado (CVM/RI/B3), resultados trimestrais, guidance.
