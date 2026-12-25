@@ -47,7 +47,24 @@ function num(s) {
 }
 const ST = ['Saudável', 'Quarentena', 'Perda de Fundamento — Avaliar Venda'];
 const stCls = s => s === ST[1] ? 'st-q' : s === ST[2] ? 'st-p' : '';
-const COR = { acoes: '#60A5FA', fiis: '#A78BFA', tesouro: '#2DD4BF', etfs: '#F472B6', cripto: '#FB923C', caixa: '#94A3B8' };
+const COR = { acoes: '#3b6fd8', fiis: '#7c5cd6', tesouro: '#14a38b', etfs: '#d6558f', cripto: '#e08a1e', caixa: '#94A3B8' };
+// ── Logos dos ativos: SVG guardado no próprio app (logos/), sem depender de rede; sem logo = iniciais ──
+const LOGOS = new Set(["ABEV3","AFHI11","ALUP4","BBAS3","BBDC3","BBSE3","BTLG11","CDII11","CMIG4","EGIE3","FLRY3","GOLD11","GPUS11","HGBS11","HGCR11","HGLG11","HGRE11","IFRI11","ITSA4","JSRE11","JURO11","KLBN4","KNCR11","KNRI11","KNSC11","LVBI11","MUND11","PETR4","PMLL11","PSSA3","RBVA11","SAPR4","VALE3","WEGE3","XPML11"]);
+const corIni = t => { let h = 0; for (const c of String(t)) h = (h * 31 + c.charCodeAt(0)) % 360; return 'hsl(' + h + ' 42% 46%)'; };
+function logoHTML(tk, cls = '') {
+  tk = String(tk || '').toUpperCase();
+  if (LOGOS.has(tk)) return `<span class="lg-at ${cls}" style="background-image:url(logos/${tk}.svg)" aria-hidden="true"></span>`;
+  const ini = tk === 'BTC' ? '₿' : /^TESOURO/.test(tk) ? 'TD' : tk.replace(/\d+$/, '').slice(0, 4);
+  return `<span class="lg-at ${cls}" style="background:${corIni(tk)};color:#fff;box-shadow:none">${esc(ini)}</span>`;
+}
+// ── Tema: claro (padrão) / escuro / automático, guardado no aparelho ──
+const TEMA_K = 'hpp-tema';
+function aplicarTema(t) {
+  t = t || localStorage.getItem(TEMA_K) || 'claro';
+  const esc2 = t === 'escuro' || (t === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = esc2 ? 'dark' : 'light';
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = esc2 ? '#15181d' : '#ffffff';
+}
 
 // ───────────────────────── ESTADO INICIAL ─────────────────────────
 // Fallback offline: posição BTG de 01/12/2026. Ao abrir online, carteira_dados.json (gerado pelo valuation.ps1) sobrescreve tudo.
@@ -519,7 +536,7 @@ function setorCard(R, cls, titulo) {
     const nota = Math.abs(pS - pCl) > 0.05 ? ` <span class="mut sm">(com a outra classe: ${pc(pS)})</span>` : '';
     const ativos = g.ativos.slice().sort((x, y) => y.v - x.v).map(({ a, v }) => {
       const p = v / T * 100;
-      return `<div style="padding:6px 0;border-top:1px solid rgba(255,255,255,.06)"><div class="row sp sm"><span><b>${esc(a.ticker)}</b> <span class="mut">${brl(v)} · ${pc(v / g.val * 100)} do setor</span></span><span class="chip ${cor(p, capA)}">${pc(p)} <small>/ teto ${capA}%</small></span></div>${bar(p, capA, Math.max(capA * 1.6, p * 1.1))}</div>`;
+      return `<div style="padding:6px 0;border-top:1px solid var(--line)"><div class="row sp sm"><span><b>${esc(a.ticker)}</b> <span class="mut">${brl(v)} · ${pc(v / g.val * 100)} do setor</span></span><span class="chip ${cor(p, capA)}">${pc(p)} <small>/ teto ${capA}%</small></span></div>${bar(p, capA, Math.max(capA * 1.6, p * 1.1))}</div>`;
     }).join('');
     return `<details style="margin-bottom:8px"><summary style="cursor:pointer;list-style:none"><div class="bar" style="margin:0"><div class="bh"><span>${esc(s)} <small class="mut">· ${g.ativos.length} ativo(s) ▾</small></span><span class="chip ${cor(pS, capS)}">${pc(pCl)} <small>/ teto ${capS}%</small></span></div>${bar(pS, capS, 20)}</div></summary>
       <div style="margin:6px 0 2px 6px">${ativos}<div class="sm mut" style="margin-top:6px">Setor: ${brl(g.val)} (${pc(pCl)} do patrimônio total)${nota}</div></div></details>`;
@@ -535,9 +552,31 @@ const varCls = v => v > 0.004 ? 'up' : v < -0.004 ? 'dn' : 'eq';
 function ativoLinha(a, T) {
   const v = vAt(a), c = custoAt(a), r = c > 0 ? (v / c - 1) * 100 : 0, moeda = a.moeda === 'USD' ? 'US$ ' : 'R$ ';
   const un = a.classe === 'tesouro' || a.classe === 'cripto' || a.moeda === 'USD' ? fin(a.qtd, a.classe === 'cripto' ? 8 : 4) : fin(a.qtd, 2);
-  return `<div class="ativo"><div class="at-l"><div class="at-t"><b>${esc(a.ticker)}</b><span class="at-p">${pc(T ? v / T * 100 : 0)}</span></div>
-    <div class="at-s">${un} × PM ${a.pm > 0 ? moeda + nf(a.pm, 2) : '—'} · Cot. ${moeda}${nf(px(a) || 0, 2)}</div></div>
-    <div class="at-r"><b>${brl(v)}</b><span class="var ${varCls(r)}">${c > 0 ? sinal(r) + nf(Math.abs(r), 2) + '%' : '—'}</span></div></div>`;
+  return `<div class="ativo" data-at="${esc(a.id)}" role="button" tabindex="0">${logoHTML(a.ticker)}<div class="at-l"><div class="at-t"><b>${esc(a.ticker)}</b></div>
+    <div class="at-s">${un} · ${pc(T ? v / T * 100 : 0)} da carteira</div></div>
+    <div class="at-r"><b>${brl(v)}</b><span class="at-pill ${varCls(r)}">${c > 0 ? sinal(r) + nf(Math.abs(r), 2) + '%' : '—'}</span></div></div>`;
+}
+// Detalhe completo do ativo (folha): posição, resultado, valuation do Comitê, proventos recebidos. Só lê campos canônicos.
+function abrirAtivo(id) {
+  const a = S.ativos.find(k => k.id === id); if (!a) return;
+  const T = resumo().total || 0, v = vAt(a), c = custoAt(a), res = v - c, r = c > 0 ? (v / c - 1) * 100 : 0, moeda = a.moeda === 'USD' ? 'US$ ' : 'R$ ';
+  const nomeCl = (S.classes.find(k => k.id === a.classe) || {}).nome || a.classe;
+  const un = a.classe === 'tesouro' || a.classe === 'cripto' || a.moeda === 'USD' ? fin(a.qtd, a.classe === 'cripto' ? 8 : 4) : fin(a.qtd, 2);
+  const k = (lb, val, sub) => `<div><span>${lb}</span><b>${val}</b>${sub ? `<small>${sub}</small>` : ''}</div>`;
+  let prov = '';
+  try { const LV = livroProv(); if (LV) { const ls = LV.linhas.filter(l => l.papel === a.ticker && l.status === 'recebido'), ar = LV.linhas.filter(l => l.papel === a.ticker && l.status === 'a_receber');
+    const tot = ls.reduce((q, l) => q + (l.liquido || 0), 0), tar = ar.reduce((q, l) => q + (l.liquido || 0), 0);
+    if (ls.length || ar.length) prov = k('Proventos recebidos', brl(tot), ls.length + ' pagamento(s)' + (tar ? ' · a receber ' + brl(tar) : '')); } } catch (e) { /* livro indisponível */ }
+  let val = '';
+  if ((isAcao(a) || isFII(a)) && a.val && !a.radar) {
+    const f = F(a);
+    val = `<h3>Valuation do Comitê</h3><div class="dkp">${k('Nota', f.nota)}${k('Preço-teto', f.teto, 'preço-base ' + f.preco)}${isAcao(a) ? k('DCF (justo)', f.dcf, 'máx. compra ' + f.max) + k('P/L · P/VP', f.pl + ' · ' + f.pvp) + k('Bazin', f.bazin, 'DY 12m ' + f.dy) + k('Graham', f.graham, 'ROE 12m ' + f.roe12) : k('P/VP real', f.pvp, 'VP/cota ' + f.vp) + k('Valor justo', f.dcf, 'máx. compra ' + f.max) + k('Yield recorrente', f.dyRec, 'pago ' + f.dyPago) + k('Cobertura', f.cob, 'vacância ' + f.vac)}</div>`;
+  }
+  const body = `<div class="dh">${logoHTML(a.ticker, 'lg')}<div><b>${esc(a.ticker)}</b><small>${esc(nomeCl)}${a.setor && a.setor !== '—' ? ' · ' + esc(a.setor) : ''}</small></div><div style="margin-left:auto">${badgeHTML(a)}</div></div>
+    <div class="dkp">${k('Posição', brl(v), pc(T ? v / T * 100 : 0) + ' da carteira')}${k('Resultado', `<span class="${varCls(res)}">${sinal(res)}${brl(Math.abs(res))}</span>`, c > 0 ? `<span class="${varCls(r)}">${sinal(r)}${nf(Math.abs(r), 2)}%</span> sobre ${brl(c)}` : '')}
+      ${k('Quantidade', un, a.pm > 0 ? 'preço médio ' + moeda + nf(a.pm, 2) : '')}${k('Cotação', moeda + nf(px(a) || 0, 2), a.precoVivo > 0 ? 'ao vivo' : 'preço-base do Comitê')}${prov}</div>
+    ${pesosHTML(a)}${val}${valHTML(a)}`;
+  sheet('Detalhe do ativo', body, null);
 }
 function r1() {
   const R = resumo(), T = R.total || 0, dia = diaRet(T);
@@ -555,7 +594,7 @@ function r1() {
     const col = stColor(x.st), c = x.c;
     return `<div class="bar"><div class="bh"><b>${esc(c.nome)}</b><span class="chip ${col}">${pc(x.pct)} · ${stTxt(x.st)}</span></div>
     <div class="track"><div class="band" style="left:${c.min / AX * 100}%;width:${(c.max - c.min) / AX * 100}%"></div><div class="fill c-${col}" style="width:${clamp(x.pct / AX * 100, 0, 100)}%"></div><div class="meta" style="left:${c.meta / AX * 100}%"></div></div>
-    <div class="bf"><span>${c.min}% – <b style="color:#fff">meta ${c.meta}%</b> – ${c.max}%</span><span>${brl(x.val)}</span></div></div>`;
+    <div class="bf"><span>${c.min}% – <b style="color:var(--tx)">meta ${c.meta}%</b> – ${c.max}%</span><span>${brl(x.val)}</span></div></div>`;
   }).join('');
   const FIL = [['todos', 'Todos'], ['acoes', 'Ações'], ['fiis', 'FIIs'], ['etfs', 'Internacional'], ['tesouro', 'Renda Fixa'], ['cripto', 'Bitcoin']].filter(([id]) => id === 'todos' || inv.some(a => a.classe === id));
   if (!FIL.some(f => f[0] === filtroCl)) filtroCl = 'todos';
@@ -596,6 +635,7 @@ function r1() {
       <p class="sm mut">Dados ficam só neste aparelho (localStorage). Exporte o backup de vez em quando.</p></div>
   </details>`;
   $$('[data-fil]').forEach(b => b.onclick = () => { filtroCl = b.dataset.fil; r1(); });
+  $$('#t1 .ativo[data-at]').forEach(d => { d.onclick = () => abrirAtivo(d.dataset.at); d.onkeydown = e => { if (e.key === 'Enter') abrirAtivo(d.dataset.at); }; });
   $$('[data-ed]').forEach(b => b.onclick = () => editClass(b.dataset.ed)); lancBind();
   $('#qGo').onclick = () => atualizarPrecos(true);
   $('#qBtc').onclick = () => { const q = num(prompt('Quantidade real de BTC que você possui (ex.: 0,0002):')); const a = S.ativos.find(k => k.ticker === 'BTC'); if (!(q > 0) || !a) return; a.preco = vAt(a) / q; a.qtd = q; a.nota1 = false; changed(); toast('BTC ajustado — agora atualiza sozinho'); };
@@ -775,7 +815,7 @@ function r2() {
     <label style="margin-top:8px">Saldo livre na corretora hoje (R$)<input id="aCx" inputmode="decimal" value="${nf(caixaInformado() ? caixaInformado().valor : caixaServidor())}"></label>
     <p class="sm mut" style="margin:4px 0 8px">O app <b>soma os dois</b> sozinho. Não some o caixa no campo de cima: coloque lá só o dinheiro novo. Confira o saldo livre no app da BTG antes de calcular.</p>
     <div class="g2" style="margin:8px 0"><label>Nota mínima p/ comprar (0–10)<input id="aMin" inputmode="decimal" value="${fin(S.settings.minNota, 1)}"></label><label>Teto por setor (%)<input id="aCap" inputmode="decimal" value="${fin(S.settings.capSetor, 1)}"></label></div>
-    <label class="sm" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="aStr" ${S.settings.estrito ? 'checked' : ''}> Modo estrito da política (sem Nível 2 acima do teto; a sobra fica em caixa)</label><button class="btn block" id="aGo">Calcular distribuição</button></div><div id="aOut"></div>`;
+    <label class="sm" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="aStr" ${S.settings.estrito ? 'checked' : ''}> Modo estrito da política (só ativos abaixo do preço-teto)</label><button class="btn block" id="aGo">Calcular distribuição</button></div><div id="aOut"></div>`;
   $('#aGo').onclick = calcular; calcular();
 }
 function calcular() {
@@ -799,7 +839,7 @@ function calcular() {
     return `<h3>Ranking — ${nm}</h3>` + r.map((x, i) => `<div class="sm" style="padding:2px 0">${x.ok ? `<b>${i + 1}. ${esc(x.a.ticker)}</b> — ${nivelTxt(x.nivel, x.a)} · teto ${nf(x.tetoPct, 1)}% · Nota Final ${nf(x.score, 2)} (Cerrado ${nf(nNorm(x.a), 1)}${pvEf(x.a) != null ? ', P/VP ' + nf(pvEf(x.a)) : ''})${escolas(x.a) ? ' — ' + escolas(x.a) : ''}` : `<span class="mut">✕ ${esc(x.a.ticker)} — ${esc(x.reasons.join('; '))}</span>`}</div>`).join('');
   }).join('') + (inter ? '<h3>Internacional (divisão fixa)</h3>' + inter : '');
   $('#aOut').innerHTML = `
-  <div class="card hero"><div class="kpi"><div><small>Patrimônio atual</small><b>${brl(P.T)}</b></div><div><small>Pós-aporte</small><b>${brl(P.Tn)}</b></div><div><small>Caixa liberado</small><b>${brl(P.caixa)}</b></div><div><small>Distribuído</small><b style="color:var(--ok)">${brl(P.gasto)}</b></div><div><small>Sobra (carregar)</small><b style="color:${P.sobra > .5 ? 'var(--warn)' : 'inherit'}">${brl(P.sobra)}</b></div><div><small>Compras sugeridas</small><b>${P.compras.length}</b></div></div></div>
+  <div class="card hero"><div class="kpi"><div><small>Patrimônio atual</small><b>${brl(P.T)}</b></div><div><small>Pós-aporte</small><b>${brl(P.Tn)}</b></div><div><small>Caixa liberado</small><b>${brl(P.caixa)}</b></div><div><small>Distribuído</small><b style="color:var(--ok)">${brl(P.gasto)}</b></div><div><small>Sobra no caixa</small><b style="color:${P.sobra > .5 ? 'var(--warn)' : 'inherit'}">${brl(Math.max(0, P.sobra))}</b></div><div><small>Compras sugeridas</small><b>${P.compras.length}</b></div></div></div>
   <div class="card"><h2>Distribuição por classe</h2><table><tr><th>Classe</th><th>Hoje</th><th>Banda</th><th>Aporte</th><th>Depois</th></tr>${clRows}</table></div>
   <div class="card"><h2>Compras sugeridas</h2>${comp}${P.notas.map(n => `<div class="alert warn" style="margin-top:8px"><div><span>${esc(n)}</span></div></div>`).join('')}${rk}</div>
   <div class="card"><div class="row"><button class="btn block" id="aCopy">${svgI('copy')} Copiar resumo para o Maestri</button><button class="btn ghost block" id="aApply">${svgI('check')} Registrei estas compras — atualizar carteira</button></div>
@@ -878,6 +918,7 @@ function buffettHTML(v) {
   const pil = b.pilares ? Object.keys(PIL).filter(k => b.pilares[k] != null).map(k => `<div style="color:var(${b.pilares[k] >= 7 ? '--ok' : b.pilares[k] >= 5 ? '--warn' : '--bad'})">${b.pilares[k] >= 7 ? '✔' : b.pilares[k] >= 5 ? '◐' : '✕'} ${PIL[k]}: <b>${nf(b.pilares[k], 1)}</b>/10</div>`).join('') : '';
   return `<div class="sm" style="margin-top:6px"><b>Checklist de Warren Buffett — Nota ${nf(b.nota, 1)}/10 · Moat ${esc(b.moat || '—')}</b>${b.subsetor ? ` · ${esc(b.subsetor)}` : ''}<div style="columns:1;margin-top:2px">${pil}</div>${b.porque ? `<div class="mut" style="margin-top:2px">${esc(b.porque)}</div>` : ''}</div>`;
 }
+const abertosCerr = new Set();
 function lista() {
   const q = fq.toLowerCase(), cn = id => S.classes.find(c => c.id === id)?.nome || id;
   const items = S.ativos.filter(a => (!fc || a.classe === fc) && (!q || [a.ticker, a.setor, a.status, cn(a.classe)].join(' ').toLowerCase().includes(q)));
@@ -908,9 +949,11 @@ function lista() {
     } else {
       body = a.radar ? `<div class="sm mut">Radar anticíclico — sem saldo. ${a.val && a.val.info ? esc(a.val.info) : ''}</div>` : `<div class="g2">${I(a, 'preco', 'Preço atual (' + sym + ')', 4)}${stSel(a)}</div>`;
     }
-    return `<div class="acard ${stCls(a.status)} ${over ? 'over' : ''}" data-id="${esc(a.id)}"><div class="ah"><b>${esc(a.ticker)}</b><span class="mut sm">${esc(cn(a.classe))}${a.setor !== '—' ? ' · ' + esc(a.setor) : ''}${a.alvo ? ' · lista-alvo' : ''}</span><span class="val">${a.qtd ? brl(vAt(a)) : 'sem posição'}</span></div>
-    <div style="margin:-2px 0 6px">${badgeHTML(a)}</div>${pesosHTML(a)}${body}${info ? `<div class="sm mut" style="margin:6px 0">${info}</div>` : ''}${over ? '<div class="sm" style="color:var(--warn);margin:2px 0 6px"><i class="dot warn"></i>Preço acima do teto: aguardar</div>' : ''}${valHTML(a)}</div>`;
+    const ver = a.val && a.val.veredito ? `<span class="chip ${verCls(a.val.veredito)}">${esc(String(a.val.veredito).split(/[ (—-]/)[0])}</span>` : a.badge ? badgeHTML(a) : '';
+    return `<div class="acard ${stCls(a.status)} ${over ? 'over' : ''}" data-id="${esc(a.id)}"><details${abertosCerr.has(a.id) ? ' open' : ''}><summary class="ac-s">${logoHTML(a.ticker)}<div class="ac-m"><b>${esc(a.ticker)}</b><small>${a.setor !== '—' ? esc(a.setor) : esc(cn(a.classe))}${a.qtd ? ' · ' + brl(vAt(a)) : ' · radar'}</small></div><div class="ac-r"><b>${a.nota != null ? 'Nota ' + nf(a.nota, 1) : ''}</b>${ver}</div></summary>
+    <div class="ac-b"><div style="margin:0 0 6px">${badgeHTML(a)}</div>${pesosHTML(a)}${body}${info ? `<div class="sm mut" style="margin:6px 0">${info}</div>` : ''}${over ? '<div class="sm" style="color:var(--warn);margin:2px 0 6px"><i class="dot warn"></i>Preço acima do teto: aguardar</div>' : ''}${valHTML(a)}</div></details></div>`;
   }).join('') || '<p class="mut">Nada encontrado.</p>';
+  $$('#list .acard > details').forEach(d => d.ontoggle = () => { const id = d.parentElement.dataset.id; if (d.open) abertosCerr.add(id); else abertosCerr.delete(id); });
   $$('#list [data-f]').forEach(inp => inp.onchange = () => {
     const a = S.ativos.find(k => k.id === inp.closest('.acard').dataset.id), f = inp.dataset.f;
     if (['status', 'perfil', 'tipoF'].includes(f)) a[f] = inp.value; else if (f === 'fisher') a.fisher = inp.value || null; else { const v = num(inp.value); if (f === 'notaMax') a.notaMax = v > 0 ? v : 10; else a[f] = v; }
@@ -1093,7 +1136,7 @@ function monitorHTML() {
 // Livro único (proventos_carteira.js): R$ por ação/cota do anúncio oficial × quantidade que ele TINHA NA DATA-COM
 // (premissas.json → movimentos, conferido com o extrato da B3) − IR do JCP. O app só lê e mostra; nada é estimado pela média.
 const PC = (typeof window !== 'undefined' && window.ProvCarteira) || null;
-const provFil = { cl: 'todos', per: '12m', hist: 12 };
+const provFil = { cl: 'todos', per: '12m', hist: 12, mes: null };
 function livroProv() {
   if (!PC || !S.dados || !S.dados.movimentos || !S.dados.movimentos.length) return null;
   return PC.montar({ eventos: PEst === 'ok' ? eventosPE() : [], movimentos: S.dados.movimentos, creditos: S.dados.proventosB3 || [], ativos: S.dados.posOficial || [], hoje: PR ? PR.hojeBR() : today() });
@@ -1107,19 +1150,39 @@ function provBarras(X, t) {
   const ms = []; const ini = addMonths(t.slice(0, 8) + '01', provFil.per === 'ano' ? -(+t.slice(5, 7) - 1) : provFil.per === 'tudo' ? -24 : -11).slice(0, 7);
   const futuros = Object.keys(X.porMes).filter(m => m > t.slice(0, 7) && X.porMes[m].aReceber > 0).sort();
   const ate = futuros.length ? futuros[Math.min(futuros.length - 1, 5)] : t.slice(0, 7);
-  const ate2 = ate < addMonths(t.slice(0, 8) + '01', 2).slice(0, 7) ? addMonths(t.slice(0, 8) + '01', 2).slice(0, 7) : ate;
+  const lim6 = addMonths(t.slice(0, 8) + '01', 6).slice(0, 7);   // no gráfico, no máximo 6 meses à frente (o resto fica na lista "A receber")
+  const ate2 = ate < addMonths(t.slice(0, 8) + '01', 2).slice(0, 7) ? addMonths(t.slice(0, 8) + '01', 2).slice(0, 7) : ate > lim6 ? lim6 : ate;
   for (let m = ini; m <= ate2; m = addMonths(m + '-01', 1).slice(0, 7)) ms.push(m);
   const primeiro = ms.findIndex(m => (X.porMes[m] || {}).recebido > 0 || (X.porMes[m] || {}).aReceber > 0);
   const vis = primeiro > 0 ? ms.slice(primeiro) : ms; // começa no 1º mês com provento (carteira nova não mostra meses vazios)
-  const mx = Math.max(0.01, ...vis.map(m => { const x = X.porMes[m] || {}; return (x.recebido || 0) + (x.aReceber || 0); }));
-  return `<div class="pbars">${vis.map(m => { const x = X.porMes[m] || { recebido: 0, aReceber: 0 }, tot = x.recebido + x.aReceber, hoje = m === t.slice(0, 7);
-    return `<div class="pb${hoje ? ' hoje' : ''}" title="${mesRot(m)}: recebido ${brl(x.recebido)}${x.aReceber ? ' · a receber ' + brl(x.aReceber) : ''}"><small class="pv">${tot ? nf(tot, tot < 100 ? 2 : 0) : ''}</small><div class="pcol"><i class="ar" style="height:${x.aReceber / mx * 100}%"></i><i class="rc" style="height:${x.recebido / mx * 100}%"></i></div><small class="pm">${mesRot(m)}</small></div>`; }).join('')}</div>
-    <div class="pleg"><span><i class="rc"></i>Recebido</span><span><i class="ar"></i>A receber</span><span class="mut">valores líquidos em R$</span></div>`;
+  const mx0 = Math.max(0.01, ...vis.map(m => { const x = X.porMes[m] || {}; return (x.recebido || 0) + (x.aReceber || 0); }));
+  // eixo "redondo": 4 faixas iguais (como nos painéis de investidor)
+  const passo = (() => { const bruto = mx0 / 4, p10 = Math.pow(10, Math.floor(Math.log10(bruto))); for (const k of [1, 2, 2.5, 5, 10]) if (k * p10 >= bruto) return k * p10; return 10 * p10; })();
+  const mx = passo * 4, dec = passo < 1 ? 2 : 0;
+  const sel = vis.includes(provFil.mes) ? provFil.mes : (vis.slice().reverse().find(m => m <= t.slice(0, 7) && (X.porMes[m] || {}).recebido > 0) || vis[vis.length - 1]);
+  const tt = m => { const x = X.porMes[m] || { recebido: 0, aReceber: 0 }; return `<span>${MES3[+m.slice(5, 7) - 1]}/${m.slice(0, 4)}</span><span><b>${brl(x.recebido)}</b> recebido${x.aReceber ? ` · <b style="color:var(--gold)">${brl(x.aReceber)}</b> a receber` : ''}</span>`; };
+  const lbl = (m, i) => vis.length <= 8 || i % 2 === (vis.length - 1) % 2 ? mesRot(m) : '';
+  return `<div class="pg-tt" id="pgTT">${tt(sel)}</div>
+    <div class="pg"><div class="pg-y">${[4, 3, 2, 1, 0].map(k => `<span>${k ? nf(passo * k, dec) : '0'}</span>`).join('')}</div>
+    <div class="pg-sc" id="pgSc"><div class="pg-in">${vis.map(m => { const x = X.porMes[m] || { recebido: 0, aReceber: 0 };
+      return `<button class="pg-b${m === sel ? ' sel' : ''}" data-pm="${m}" aria-label="${mesRot(m)}: recebido ${brl(x.recebido)}${x.aReceber ? ', a receber ' + brl(x.aReceber) : ''}">${x.aReceber ? `<i class="ar" style="height:${x.aReceber / mx * 100}%"></i>` : ''}${x.recebido ? `<i class="rc" style="height:${x.recebido / mx * 100}%"></i>` : ''}</button>`; }).join('')}</div>
+      <div class="pg-x">${vis.map((m, i) => `<span class="${m === t.slice(0, 7) ? 'hoje' : ''}">${lbl(m, i)}</span>`).join('')}</div></div></div>
+    <div class="pleg"><span><i class="rc"></i>Recebido</span><span><i class="ar"></i>A receber</span><span class="mut">valores líquidos em R$ · toque no mês</span></div>`;
+}
+function provBarrasBind(X) {
+  const sc = $('#pgSc'); if (!sc) return;
+  const sb = $('#pgSc .pg-b.sel');   // abre com o mês escolhido (padrão: o último com recebimento) à vista
+  sc.scrollLeft = sb ? Math.max(0, sb.offsetLeft + sb.offsetWidth * 3 - sc.clientWidth) : sc.scrollWidth;
+  $$('#pgSc .pg-b').forEach(b => b.onclick = () => {
+    provFil.mes = b.dataset.pm; $$('#pgSc .pg-b').forEach(k => k.classList.toggle('sel', k === b));
+    const x = X.porMes[b.dataset.pm] || { recebido: 0, aReceber: 0 }, m = b.dataset.pm;
+    $('#pgTT').innerHTML = `<span>${MES3[+m.slice(5, 7) - 1]}/${m.slice(0, 4)}</span><span><b>${brl(x.recebido)}</b> recebido${x.aReceber ? ` · <b style="color:var(--gold)">${brl(x.aReceber)}</b> a receber` : ''}</span>`;
+  });
 }
 function provLinha(l, aRec) {
   const qtd = l.qtd != null ? fin(l.qtd, l.qtd % 1 ? 2 : 0) + ' × R$ ' + valPorUn(l.porUnidade) : '';
   const ir = l.tipo === 'JCP' && l.aliquota ? ` · IR ${nf(l.aliquota * 100, 1)}%` : '';
-  return `<div class="ativo"${l.chave ? ` data-evk="${esc(l.chave)}"` : ''}><div class="at-l"><div class="at-t"><b>${esc(l.papel)}</b><span class="at-p">${esc(nomeTipo(l.tipo))}</span>${l.conferidoB3 ? '<span class="chip ok" title="Crédito conferido no extrato da B3">B3 ✓</span>' : ''}${l.parcelas > 1 ? `<span class="at-p">parcela ${l.parcela}/${l.parcelas}</span>` : ''}</div>
+  return `<div class="ativo"${l.chave ? ` data-evk="${esc(l.chave)}"` : ''}>${logoHTML(l.papel, 'sm')}<div class="at-l"><div class="at-t"><b>${esc(l.papel)}</b><span class="at-p">${esc(nomeTipo(l.tipo))}</span>${l.conferidoB3 ? '<span class="chip ok" title="Crédito conferido no extrato da B3">B3 ✓</span>' : ''}${l.parcelas > 1 ? `<span class="at-p">parcela ${l.parcela}/${l.parcelas}</span>` : ''}</div>
     <div class="at-s">${aRec ? 'Pagamento ' + pagRot(l) : 'Pago em ' + dBR(l.pagamento)}${l.dataCom ? ' · data-com ' + dBR(l.dataCom) : ''}</div><div class="at-s">${qtd}${ir}</div></div>
     <div class="at-r"><b${aRec ? ' style="color:var(--gold)"' : ''}>${brl(l.liquido)}</b><span class="sm mut">${l.tipo === 'JCP' ? 'líquido' : 'isento'}</span></div></div>`;
 }
@@ -1135,7 +1198,7 @@ function rProv() {
   const perRot = { '12m': 'nos últimos 12 meses', ano: 'em ' + t.slice(0, 4), tudo: desde ? 'desde ' + desde : 'no total' }[provFil.per];
   const chips = (k, ops) => `<div class="fil">${ops.map(([v, r]) => `<button data-pf="${k}:${v}" class="${provFil[k] === v ? 'on' : ''}">${r}</button>`).join('')}</div>`;
   const totPA = X.porAtivo.reduce((s, a) => s + a.recebido, 0) || 1;
-  const porAtivo = X.porAtivo.map(a => `<div class="ativo"><div class="at-l"><div class="at-t"><b>${esc(a.papel)}</b><span class="at-p">${pc(a.recebido / totPA * 100)}</span>${a.yoc != null ? `<span class="at-p">YoC ${nf(a.yoc, 2)}%</span>` : ''}</div>
+  const porAtivo = X.porAtivo.map(a => `<div class="ativo">${logoHTML(a.papel, 'sm')}<div class="at-l"><div class="at-t"><b>${esc(a.papel)}</b><span class="at-p">${pc(a.recebido / totPA * 100)}</span>${a.yoc != null ? `<span class="at-p">YoC ${nf(a.yoc, 2)}%</span>` : ''}</div>
     <div class="ptrack"><i style="width:${clamp(a.recebido / totPA * 100, 0, 100)}%"></i></div><div class="at-s">${a.pagamentos} pagamento(s)${a.aReceber ? ' · a receber ' + brl(a.aReceber) : ''}</div></div>
     <div class="at-r"><b>${brl(a.recebido)}</b><span class="sm mut">${a.classe === 'fiis' ? 'FII' : 'ação'}</span></div></div>`).join('');
   const hist = X.recebidos.slice().sort((a, b) => b.pagamento.localeCompare(a.pagamento));
@@ -1169,6 +1232,7 @@ function rProv() {
     <p class="sm mut">Como o app calcula: valor por ação/cota do anúncio oficial (B3, CVM ou Fundos.NET) × quantidade que você tinha na data-com (histórico de compras conferido com o extrato da B3), menos o IR na fonte do JCP (17,5% desde 2026). Dividendos e rendimentos de FII são isentos.</p>
   </details>`;
   $$('[data-pf]').forEach(b => b.onclick = () => { const [k, v] = b.dataset.pf.split(':'); provFil[k] = v; provFil.hist = 12; rProv(); });
+  provBarrasBind(X);
   const ph = $('#pHist'); if (ph) ph.onclick = () => { provFil.hist += 24; rProv(); };
   $('#pcRe2').onclick = () => carregarProventos(true);
   renderCentral();
@@ -1250,7 +1314,9 @@ function r4() {
 }
 function configurar() {
   const st = S.settings;
-  sheet('Configurações', `<label>Token Brapi (BRAPI_TOKEN)<input id="cTok" value="${esc(st.token || '')}" placeholder="cole o token grátis de brapi.dev"></label>
+  const temaAt = localStorage.getItem(TEMA_K) || 'claro';
+  const el0 = sheet('Configurações', `<label>Aparência</label><div class="seg" id="cTema">${[['claro', 'Claro'], ['escuro', 'Escuro'], ['auto', 'Automático']].map(([v, r]) => `<button type="button" data-tema="${v}" class="${v === temaAt ? 'on' : ''}">${r}</button>`).join('')}</div>
+    <h3>Cotações</h3><label>Token Brapi (BRAPI_TOKEN)<input id="cTok" value="${esc(st.token || '')}" placeholder="cole o token grátis de brapi.dev"></label>
     <h3>Sincronização com o Maestri</h3><label>URL (Google Sheets publicado como CSV, JSON público ou Supabase REST)<input id="cUrl" value="${esc(st.url || '')}" placeholder="https://…"></label>
     <label style="margin-top:6px">Chave de API (opcional — ex.: Supabase anon key)<input id="cKey" value="${esc(st.key || '')}"></label>
     <h3>Parâmetros</h3><div class="g3"><label>Bazin perenes %<input id="cBp" inputmode="decimal" value="${fin(st.bazinPer, 2)}"></label><label>Bazin cíclicas %<input id="cBc" inputmode="decimal" value="${fin(st.bazinCic, 2)}"></label><label>Teto setor %<input id="cCap" inputmode="decimal" value="${fin(st.capSetor, 1)}"></label><label>Teto por ativo %<input id="cCapA" inputmode="decimal" value="${fin(st.capAtivo, 1)}"></label><label>Nota mín. (0–10)<input id="cMin" inputmode="decimal" value="${fin(st.minNota, 1)}"></label></div>
@@ -1259,6 +1325,7 @@ function configurar() {
     st.bazinPer = num($('#cBp', el).value) > 0 ? num($('#cBp', el).value) : 6; st.bazinCic = num($('#cBc', el).value) > 0 ? num($('#cBc', el).value) : 8; st.capSetor = num($('#cCap', el).value) > 0 ? num($('#cCap', el).value) : 15; st.capAtivo = num($('#cCapA', el).value) > 0 ? num($('#cCapA', el).value) : 10; st.minNota = num($('#cMin', el).value) ?? 7;
     changed(); toast('Configurações salvas');
   });
+  $$('#cTema [data-tema]', el0).forEach(b => b.onclick = () => { localStorage.setItem(TEMA_K, b.dataset.tema); aplicarTema(b.dataset.tema); $$('#cTema [data-tema]', el0).forEach(k => k.classList.toggle('on', k === b)); });
 }
 function normStatus(s) { s = String(s || '').toLowerCase(); return s.includes('quarent') ? ST[1] : s.includes('perda') || s.includes('venda') ? ST[2] : ST[0]; }
 function csvRows(t) {
@@ -1690,6 +1757,7 @@ function init() {
   envDoEndereco();
   window.addEventListener('hashchange', () => { envDoEndereco(); renderTab(tab); envEnviar(); });
   window.addEventListener('online', () => envEnviar());
+  aplicarTema(); if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => aplicarTema());
   buildNav(); $('#gear').onclick = configurar;
   let t = 0; try { t = +localStorage.getItem('hpp_tab') || 0; } catch (e) {}
   go(clamp(t, 0, 4)); refreshHeader();
