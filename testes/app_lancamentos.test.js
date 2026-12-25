@@ -111,8 +111,11 @@ test('aplicar_lancamentos.js: aplica uma vez, e idempotente, preserva o resto e 
   const k1 = P1.acoes.find(a => a.ticker === 'KLBN4');
   assert.equal(k1.qtd, k0.qtd + 90); assert.equal(k1.pm, F.lancRnd((k0.qtd * k0.pm + 90 * 3.05) / (k0.qtd + 90), 4));
   assert.deepEqual(P1.lancamentosAplicados, [...(P0.lancamentosAplicados || []), 'op-1']); // a base real pode ja ter ids
-  const semK = o => { const c = JSON.parse(JSON.stringify(o)); c.acoes = c.acoes.filter(a => a.ticker !== 'KLBN4'); delete c.lancamentosAplicados; return c; };
+  const semK = o => { const c = JSON.parse(JSON.stringify(o)); c.acoes = c.acoes.filter(a => a.ticker !== 'KLBN4'); delete c.lancamentosAplicados; delete c.movimentos; return c; };
   assert.deepEqual(semK(P1), semK(P0));
+  // historico de posicao (base dos proventos): a compra entra uma vez em movimentos, com a chave "papel"
+  assert.deepEqual(P1.movimentos.slice(-1)[0], { data: op().data, papel: 'KLBN4', qtd: 90, tipo: 'compra', fonte: 'app (canal de lancamentos)', ref: 'op-1' });
+  assert.equal(P1.movimentos.length, (P0.movimentos || []).length + 1);
   const r2 = rodar(dir, [op()]);                             // segunda vez: nada muda
   assert.equal(r2.status, 0); assert.equal(fs.readFileSync(alvo, 'utf8'), txt);
   assert.match(r2.stdout, /Nada a aplicar/);

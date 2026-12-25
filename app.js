@@ -174,7 +174,8 @@ function plan(A) { // fonte unica: motor_aporte.js (pos-aporte, cascata Nivel 0/
 }
 // ───────────────────────── PROVENTOS v2 (proventos_eventos.json + ProvRegras) ─────────────────────────
 // Regra da casa (09/12/2026): DY, YoC, IR, texto de pagamento, classificação e texto do aviso vêm SÓ de proventos_regras.js
-// (window.ProvRegras). O app nunca mostra total a receber, nunca anualiza provento isolado, nunca diz "paga em N dias"
+// (window.ProvRegras). Total recebido/a receber só pelo livro proventos_carteira.js (quantidade NA DATA-COM, conferida com o extrato
+// da B3; desde 25/12/2026); o app nunca estima pela média, nunca anualiza provento isolado, nunca diz "paga em N dias"
 // sem data confirmada e NÃO dispara notificação do sistema para anúncio (o push de anúncio é do servidor, via ntfy).
 const PR = (typeof window !== 'undefined' && window.ProvRegras) || null;
 // <PROV-PURO> funções puras (sem DOM/estado); testes/app_proventos.test.js extrai e testa este bloco
@@ -387,7 +388,8 @@ function gerarAlertas() {
   // Lembrete só para pagamento CONFIRMADO (data firme), texto recalculado a cada exibição, valor por ação/cota.
   if (PR && PEst === 'ok') {
     const hoje = PR.hojeBR(), ag = new Date();
-    for (const ev of pagConfirmados(eventosPE(), heldSet(), hoje, diaMenos(hoje, -3))) {
+    const meus = chavesMinhas();
+    for (const ev of pagConfirmados(eventosPE(), heldSet(), hoje, diaMenos(hoje, -3)).filter(ev => !meus || meus.has(ev.chave))) {
       const tx = textoAvisoPagamento(ev, hoje);
       out.push({ id: 'pg:' + ev.chave + '|' + ev.pagamento.data, n: 'ok', pg: true, notif: ev.pagamento.data === hoje, t: tx.titulo, d: tx.corpo });
     }
@@ -828,7 +830,7 @@ function relatorio() {
   const sn = S.ativos.filter(a => (a.classe === 'acoes' || a.classe === 'fiis') && a.nota == null);
   if (sn.length) L.push('', '6) SEM NOTA DO CERRADO: ' + sn.map(a => a.ticker).join(', '));
   if (S.pareceres.length) { L.push('', '7) ÚLTIMOS PARECERES (Bull vs Bear)'); S.pareceres.slice(0, 3).forEach(p => L.push(`- ${p.ticker}: ${p.concl || ''}\n  Bull: ${(p.bull || '').slice(0, 220)}\n  Bear: ${(p.bear || '').slice(0, 220)}`)); }
-  { const PV = provCalc(); L.push('', 'PROVENTOS: recebido no mês ' + brl(PV.recMes) + ' | pagamentos anunciados em aberto: ' + PV.abertos + ' | renda média ' + brl(PV.media) + '/mês (' + PV.meses + 'm de registros)' + (PV.yoc != null ? ' | YoC 12m (recebido ÷ custo atual) ' + pc(PV.yoc) : '')); }
+  { const LV = livroProv(); if (LV) { const X = PC.resumir(LV, { hoje: PR ? PR.hojeBR() : today(), ativos: S.dados.posOficial }); L.push('', 'PROVENTOS (líquidos, anúncio oficial × quantidade na data-com): recebido 12m ' + brl(X.recebido12m) + ' | a receber ' + brl(X.aReceber) + ' | média ' + brl(X.mediaMensal) + '/mês (' + X.meses + 'm)' + (X.yoc != null ? ' | YoC 12m ' + pc(X.yoc) : '')); } }
   L.push('', 'PEDIDO AO MAESTRI: valide a distribuição, confirme os rankings do Cerrado, aponte riscos (setor/liquidez) e diga se algum ativo corre risco real de quebra/fraude (Quarentena) ou se o peso-alvo calibrado de algum ativo deve subir/descer.');
   return L.join('\n');
 }
@@ -1087,43 +1089,90 @@ function monitorHTML() {
     ${falhas.length ? `<h3>Falhas recentes</h3>${falhas.slice(0, 8).map(f => `<div class="sm mut">• ${esc(String(f).slice(0, 160))}</div>`).join('')}` : ''}
     <p class="sm mut" style="margin-top:8px">Arquivo gerado em ${fmtInst(PE.geradoEm)}${sinc && sinc.resumo ? ' · ' + esc(sinc.resumo) : ''}. Horários de Brasília.</p>`;
 }
+// ───────── PROVENTOS (tela refeita em 25/12/2026, estilo painel de investidor) ─────────
+// Livro único (proventos_carteira.js): R$ por ação/cota do anúncio oficial × quantidade que ele TINHA NA DATA-COM
+// (premissas.json → movimentos, conferido com o extrato da B3) − IR do JCP. O app só lê e mostra; nada é estimado pela média.
+const PC = (typeof window !== 'undefined' && window.ProvCarteira) || null;
+const provFil = { cl: 'todos', per: '12m', hist: 12 };
+function livroProv() {
+  if (!PC || !S.dados || !S.dados.movimentos || !S.dados.movimentos.length) return null;
+  return PC.montar({ eventos: PEst === 'ok' ? eventosPE() : [], movimentos: S.dados.movimentos, creditos: S.dados.proventosB3 || [], ativos: S.dados.posOficial || [], hoje: PR ? PR.hojeBR() : today() });
+}
+function chavesMinhas() { const LV = livroProv(); return LV ? new Set(LV.linhas.filter(l => l.chave).map(l => l.chave)) : null; }
+const MES3 = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const mesRot = m => MES3[+m.slice(5, 7) - 1] + (m.slice(5, 7) === '01' ? '/' + m.slice(2, 4) : '');
+const pagRot = l => !l.pagamento ? 'data não divulgada' : (l.pagamentoTipo === 'ate' ? 'até ' : l.pagamentoTipo === 'previsao' ? 'previsão ' : '') + dBR(l.pagamento);
+const unRot = l => l.classe === 'fiis' ? 'cota' : 'ação';
+function provBarras(X, t) {
+  const ms = []; const ini = addMonths(t.slice(0, 8) + '01', provFil.per === 'ano' ? -(+t.slice(5, 7) - 1) : provFil.per === 'tudo' ? -24 : -11).slice(0, 7);
+  const futuros = Object.keys(X.porMes).filter(m => m > t.slice(0, 7) && X.porMes[m].aReceber > 0).sort();
+  const ate = futuros.length ? futuros[Math.min(futuros.length - 1, 5)] : t.slice(0, 7);
+  const ate2 = ate < addMonths(t.slice(0, 8) + '01', 2).slice(0, 7) ? addMonths(t.slice(0, 8) + '01', 2).slice(0, 7) : ate;
+  for (let m = ini; m <= ate2; m = addMonths(m + '-01', 1).slice(0, 7)) ms.push(m);
+  const primeiro = ms.findIndex(m => (X.porMes[m] || {}).recebido > 0 || (X.porMes[m] || {}).aReceber > 0);
+  const vis = primeiro > 0 ? ms.slice(primeiro) : ms; // começa no 1º mês com provento (carteira nova não mostra meses vazios)
+  const mx = Math.max(0.01, ...vis.map(m => { const x = X.porMes[m] || {}; return (x.recebido || 0) + (x.aReceber || 0); }));
+  return `<div class="pbars">${vis.map(m => { const x = X.porMes[m] || { recebido: 0, aReceber: 0 }, tot = x.recebido + x.aReceber, hoje = m === t.slice(0, 7);
+    return `<div class="pb${hoje ? ' hoje' : ''}" title="${mesRot(m)}: recebido ${brl(x.recebido)}${x.aReceber ? ' · a receber ' + brl(x.aReceber) : ''}"><small class="pv">${tot ? nf(tot, tot < 100 ? 2 : 0) : ''}</small><div class="pcol"><i class="ar" style="height:${x.aReceber / mx * 100}%"></i><i class="rc" style="height:${x.recebido / mx * 100}%"></i></div><small class="pm">${mesRot(m)}</small></div>`; }).join('')}</div>
+    <div class="pleg"><span><i class="rc"></i>Recebido</span><span><i class="ar"></i>A receber</span><span class="mut">valores líquidos em R$</span></div>`;
+}
+function provLinha(l, aRec) {
+  const qtd = l.qtd != null ? fin(l.qtd, l.qtd % 1 ? 2 : 0) + ' × R$ ' + valPorUn(l.porUnidade) : '';
+  const ir = l.tipo === 'JCP' && l.aliquota ? ` · IR ${nf(l.aliquota * 100, 1)}%` : '';
+  return `<div class="ativo"${l.chave ? ` data-evk="${esc(l.chave)}"` : ''}><div class="at-l"><div class="at-t"><b>${esc(l.papel)}</b><span class="at-p">${esc(nomeTipo(l.tipo))}</span>${l.conferidoB3 ? '<span class="chip ok" title="Crédito conferido no extrato da B3">B3 ✓</span>' : ''}${l.parcelas > 1 ? `<span class="at-p">parcela ${l.parcela}/${l.parcelas}</span>` : ''}</div>
+    <div class="at-s">${aRec ? 'Pagamento ' + pagRot(l) : 'Pago em ' + dBR(l.pagamento)}${l.dataCom ? ' · data-com ' + dBR(l.dataCom) : ''}</div><div class="at-s">${qtd}${ir}</div></div>
+    <div class="at-r"><b${aRec ? ' style="color:var(--gold)"' : ''}>${brl(l.liquido)}</b><span class="sm mut">${l.tipo === 'JCP' ? 'líquido' : 'isento'}</span></div></div>`;
+}
 function rProv() {
-  const P = provCalc(), t = PR ? PR.hojeBR() : today();
-  const ms = []; for (let i = 11; i >= 0; i--) ms.push(addMonths(t.slice(0, 8) + '01', -i).slice(0, 7));
-  const rv = Object.fromEntries(ms.map(m => [m, 0])); P.rec.forEach(p => { const m = p.data.slice(0, 7); if (m in rv) rv[m] += p.total; });
-  const mx = Math.max(1, ...ms.map(m => rv[m]));
-  const bars = ms.map(m => { const h = rv[m] / mx * 100; return `<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%"><div style="width:72%;height:${h}%;background:linear-gradient(180deg,var(--ok),var(--em-d));border-radius:5px 5px 2px 2px;min-height:${rv[m] ? 3 : 0}px;transition:height .6s var(--ease)"></div><small style="font-size:9.5px;color:var(--mut);margin-top:4px">${m.slice(5)}</small></div>`; }).join('');
-  const sem = S.ativos.some(a => a.qtd > 0 && a.divs && a.divs.length);
-  const ag = P.fonte === 'pe'
-    ? P.agenda.map(ev => `<div class="buy pev" data-evk="${esc(ev.chave)}"><div><b>${esc(ev.ticker)}</b> <span class="chip info">${esc(nomeTipo(ev.tipo))}</span><div class="sm mut">${esc(PR.textoPagamento(ev, t).join(' '))}${ev.dataCom ? ' · Data-com ' + esc(PR.dataBR(ev.dataCom)) : ''}</div></div><div style="text-align:right"><b>R$ ${valPorUn(ev.valor)}</b><div class="sm mut">por ${unidadeEv(ev)}${ev.valorBase === 'liquido' ? ' (líquido)' : ' (bruto)'}</div></div></div>`).join('')
-    : P.agenda.map(i => `<div class="buy"><div><b>${esc(i.ticker)}</b> <span class="chip mut">${esc(nomeTipo(i.tipo))}</span><div class="sm mut">${i.pag ? `Pagamento: ${dBR(i.pag)} (data informada pela Brapi; pode ser prazo máximo)` : 'Data de pagamento não informada pela Brapi'}${i.com ? ' · Data-com ' + dBR(i.com) : ''}</div></div><div style="text-align:right"><b>R$ ${valPorUn(i.v)}</b><div class="sm mut">por ${i.a.classe === 'fiis' ? 'cota' : 'ação'}</div></div></div>`).join('');
-  const agVazio = P.fonte === 'pe' ? 'Nenhum pagamento futuro anunciado para os ativos em carteira.' : sem ? 'Nenhum pagamento futuro na Brapi.' : 'Sem dados: o monitoramento ainda não foi publicado e a Brapi não está configurada (⚙).';
-  const cf = P.conf.map(i => `<div class="buy"><div><b>${esc(i.ticker)}</b> <span class="mut sm">pgto ${dBR(i.pag)} · ${esc(nomeTipo(i.tipo))} · R$ ${valPorUn(i.v)} por ${i.ev ? unidadeEv(i.ev) : 'ação/cota'}</span></div><div style="text-align:right"><button class="btn sm" data-cf="${esc(i.ticker)}|${i.pag}|${esc(tipoN(i.tipo))}">Registrar valor</button></div></div>`).join('');
-  $('#t2').innerHTML = `<div class="card" id="pcCard"></div>
-  <div class="card"><h2>Proventos</h2><div class="kpi"><div><small>Recebido no mês</small><b style="color:var(--ok)">${brl(P.recMes)}</b></div><div><small>Pagamentos anunciados em aberto</small><b style="color:var(--info)">${P.abertos}</b></div><div><small>Renda média mensal (${P.meses}m de registros)</small><b>${brl(P.media)}</b></div><div><small>Yield on Cost 12m</small><b>${P.yoc != null ? pc(P.yoc) : '—'}</b></div></div>
-    <p class="sm mut">${P.yoc == null ? 'YoC precisa do preço médio (Carteira → Atualizar após compra → classe) e de proventos registrados. ' : ''}YoC 12m = proventos registrados nos últimos 12 meses ÷ custo atual (preço médio × quantidade), sem anualizar.</p></div>
-  <div class="card"><h2>Agenda de pagamentos</h2>${ag || `<p class="mut sm">${agVazio}</p>`}
-    <p class="sm mut">${P.fonte === 'pe' ? 'Fonte: robô de proventos (B3/CVM/Fundos.NET). Valores por ação ou cota; “até” é prazo máximo, não data confirmada.' : 'Fonte secundária (Brapi): a data pode ser prazo máximo. Valores por ação ou cota.'} O app não estima o total a receber.</p></div>
-  ${S.dados && S.dados.aReceber && S.dados.aReceber.length ? `<div class="card"><h2>Valores em trânsito (BTG)</h2>${S.dados.aReceber.map(r => `<div class="row sp sm" style="padding:3px 0"><span>${esc(r.mes.split('-').reverse().join('/'))}</span><b>${brl(r.valor)}</b></div>`).join('')}<p class="sm mut">Proventos já provisionados pelo BTG, ainda não creditados.</p></div>` : ''}
-  ${cf ? `<div class="card"><h2>Conferir no extrato (já deveriam ter caído)</h2>${cf}<p class="sm mut">Informe o valor líquido que caiu no BTG: o app não presume quanto você recebeu.</p></div>` : ''}
-  <div class="card" id="pmCard">${monitorHTML()}</div>
-  <div class="card"><h2>Histórico recebido (12 meses)</h2><div style="display:flex;gap:3px;height:120px;align-items:flex-end;padding-top:6px;border-bottom:1px solid var(--line)">${bars}</div><p class="sm mut">Verde = recebido (registros até hoje).</p>
-    <h3>Registrar provento recebido (BTG)</h3><div class="g2"><label>Ativo<select id="vT">${S.ativos.map(a => `<option>${esc(a.ticker)}</option>`).join('')}</select></label><label>Data<input type="date" id="vD" value="${t}"></label></div>
-    <div class="g2" style="margin-top:6px"><label>Valor líquido total (R$)<input id="vV" inputmode="decimal"></label><label>Tipo<select id="vK"><option>DIVIDENDO</option><option>JCP</option><option>RENDIMENTO</option></select></label></div>
-    <button class="btn block" id="vS" style="margin-top:8px">Registrar</button>
-    <h3>Últimos registros</h3>${P.rec.slice(0, 12).map(p => `<div class="row sp sm" style="padding:3px 0"><span>${dBR(p.data)} · <b>${esc(p.ticker)}</b> <span class="mut">${esc(p.tipo || '')}</span></span><span>${brl(p.total)} <button class="x" style="background:none;border:0;color:var(--mut);cursor:pointer;padding:4px 6px" data-pd="${p.id}" aria-label="Apagar registro">✕</button></span></div>`).join('') || '<p class="mut sm">Nenhum registro. O Maestri também pode enviar (aba Alertas).</p>'}</div>`;
-  const reg = (a, data, total, tipo, fonte) => { if (!S.proventos.some(p => p.ticker === a && p.data === data && p.tipo === tipo)) S.proventos.push({ id: 'v' + Date.now() + Math.random().toString(36).slice(2, 6), ticker: a, data, total, tipo, fonte }); };
-  // "Registrar valor": só preenche o formulário (ativo, data, tipo); o valor é o que o dono lê no extrato
-  $$('[data-cf]').forEach(b => b.onclick = () => {
-    const [tk, d, tp] = b.dataset.cf.split('|');
-    if ($('#vT') && [...$('#vT').options].some(o => o.value === tk)) $('#vT').value = tk;
-    $('#vD').value = d; $('#vK').value = tp === 'JCP' ? 'JCP' : tp === 'RENDIMENTO' || tp === 'AMORTIZACAO' ? 'RENDIMENTO' : 'DIVIDENDO';
-    $('#vV').value = ''; $('#vV').scrollIntoView({ block: 'center' }); $('#vV').focus();
-  });
+  const t = PR ? PR.hojeBR() : today(), LV = livroProv();
+  if (!LV) {
+    $('#t2').innerHTML = `<div class="card"><h2>Proventos</h2><p class="sm mut">${!PC ? 'O cálculo de proventos (proventos_carteira.js) não carregou. Recarregue o app com internet.' : 'Carregando a base oficial (histórico de posição da B3)…'}</p></div><div class="card" id="pcCard"></div><div class="card" id="pmCard">${monitorHTML()}</div>`;
+    renderCentral(); return;
+  }
+  const temFii = LV.linhas.some(l => l.classe === 'fiis'), temAc = LV.linhas.some(l => l.classe === 'acoes');
+  const X = PC.resumir(LV, { hoje: t, classe: provFil.cl, periodo: provFil.per, ativos: S.dados.posOficial });
+  const desde = LV.inicio ? MES3[+LV.inicio.slice(5, 7) - 1] + '/' + LV.inicio.slice(0, 4) : '';
+  const perRot = { '12m': 'nos últimos 12 meses', ano: 'em ' + t.slice(0, 4), tudo: desde ? 'desde ' + desde : 'no total' }[provFil.per];
+  const chips = (k, ops) => `<div class="fil">${ops.map(([v, r]) => `<button data-pf="${k}:${v}" class="${provFil[k] === v ? 'on' : ''}">${r}</button>`).join('')}</div>`;
+  const totPA = X.porAtivo.reduce((s, a) => s + a.recebido, 0) || 1;
+  const porAtivo = X.porAtivo.map(a => `<div class="ativo"><div class="at-l"><div class="at-t"><b>${esc(a.papel)}</b><span class="at-p">${pc(a.recebido / totPA * 100)}</span>${a.yoc != null ? `<span class="at-p">YoC ${nf(a.yoc, 2)}%</span>` : ''}</div>
+    <div class="ptrack"><i style="width:${clamp(a.recebido / totPA * 100, 0, 100)}%"></i></div><div class="at-s">${a.pagamentos} pagamento(s)${a.aReceber ? ' · a receber ' + brl(a.aReceber) : ''}</div></div>
+    <div class="at-r"><b>${brl(a.recebido)}</b><span class="sm mut">${a.classe === 'fiis' ? 'FII' : 'ação'}</span></div></div>`).join('');
+  const hist = X.recebidos.slice().sort((a, b) => b.pagamento.localeCompare(a.pagamento));
+  let hh = '', ult = null;
+  for (const l of hist.slice(0, provFil.hist)) { const m = l.pagamento.slice(0, 7); if (m !== ult) { ult = m; const v = hist.filter(k => k.pagamento.slice(0, 7) === m).reduce((s, k) => s + k.liquido, 0); hh += `<div class="grp"><span>${MES3[+m.slice(5, 7) - 1]}/${m.slice(0, 4)}</span><span>${brl(v)}</span></div>`; } hh += provLinha(l, false); }
+  const fora = LV.naoConfirmados.length ? `<div class="alert warn"><div><b>Quantidade na data-com não confirmada: ${esc(LV.naoConfirmados.join(', '))}</b><span>O histórico de compras desses ativos não fecha com a posição atual; os proventos deles ficam fora dos totais até o Comitê conferir.</span></div></div>` : '';
+  $('#t2').innerHTML = `${fora}
+  <div class="card hero2">
+    <div class="row sp"><span class="lbl">Proventos recebidos ${perRot}</span><button class="ibtn" id="pcRe2" aria-label="Atualizar">${svgI('refresh')}</button></div>
+    <div class="big">${brl(X.recebidoPeriodo).replace(/,(\d+)$/, '<span class="cents">,$1</span>')}</div>
+    <div class="kpis">
+      <div><span>A receber</span><b style="color:var(--gold)">${brl(X.aReceber)}</b><small>${X.aReceberLista.length} pagamento(s)</small></div>
+      <div><span>Média mensal</span><b>${brl(X.mediaMensal)}</b><small>${X.meses} ${X.meses > 1 ? 'meses' : 'mês'} com carteira</small></div>
+      <div><span>Yield on Cost</span><b>${X.yoc != null ? nf(X.yoc, 2) + '%' : '—'}</b><small>12 meses</small></div>
+    </div>
+    <p class="upd">Valores líquidos (JCP já sem IR) · ${X.conferidosB3} pagamento(s) conferido(s) no extrato da B3</p>
+  </div>
+  <div class="card"><h2>Evolução mensal</h2>
+    ${chips('per', [['12m', '12 meses'], ['ano', t.slice(0, 4)], ['tudo', 'Tudo']])}
+    ${temFii && temAc ? chips('cl', [['todos', 'Todos'], ['acoes', 'Ações'], ['fiis', 'FIIs']]) : ''}
+    ${provBarras(X, t)}</div>
+  <div class="card"><div class="row sp"><h2 style="margin:0">A receber</h2><b style="color:var(--gold)">${brl(X.aReceber)}</b></div>
+    <div class="ativos">${X.aReceberLista.map(l => provLinha(l, true)).join('') || '<p class="mut sm">Nenhum provento a receber agora.</p>'}</div>
+    <p class="sm mut">Só entram proventos com data-com em que você já tinha o ativo. "Até" = prazo máximo da empresa, não data certa.</p></div>
+  <div class="card"><h2>Por ativo</h2><div class="ativos">${porAtivo || '<p class="mut sm">Nada recebido neste período.</p>'}</div></div>
+  <div class="card"><div class="row sp"><h2 style="margin:0">Histórico</h2><span class="mut sm">${hist.length} pagamento(s)</span></div>
+    <div class="ativos">${hh || '<p class="mut sm">Nada recebido neste período.</p>'}</div>
+    ${hist.length > provFil.hist ? `<button class="btn ghost block sm" id="pHist" style="margin-top:8px">Ver mais (${hist.length - provFil.hist})</button>` : ''}</div>
+  <details class="card more-card"><summary><h2 style="margin:0">Avisos e monitoramento</h2><span class="mut sm">anúncios, robô e fontes</span></summary>
+    <div class="card" id="pcCard"></div><div class="card" id="pmCard">${monitorHTML()}</div>
+    <p class="sm mut">Como o app calcula: valor por ação/cota do anúncio oficial (B3, CVM ou Fundos.NET) × quantidade que você tinha na data-com (histórico de compras conferido com o extrato da B3), menos o IR na fonte do JCP (17,5% desde 2026). Dividendos e rendimentos de FII são isentos.</p>
+  </details>`;
+  $$('[data-pf]').forEach(b => b.onclick = () => { const [k, v] = b.dataset.pf.split(':'); provFil[k] = v; provFil.hist = 12; rProv(); });
+  const ph = $('#pHist'); if (ph) ph.onclick = () => { provFil.hist += 24; rProv(); };
+  $('#pcRe2').onclick = () => carregarProventos(true);
   renderCentral();
-  $$('#t2 .buy[data-evk]').forEach(d => d.onclick = () => abrirEvento(d.dataset.evk));
-  $('#vS').onclick = () => { const v = num($('#vV').value), d = $('#vD').value; if (!(v > 0) || !d) return toast('Informe data e valor'); reg($('#vT').value, d, v, $('#vK').value, 'manual'); changed(); toast('Provento registrado'); };
-  $$('[data-pd]').forEach(b => b.onclick = () => { S.proventos = S.proventos.filter(p => p.id !== b.dataset.pd); changed(); });
+  $$('#t2 .ativo[data-evk]').forEach(d => d.onclick = () => abrirEvento(d.dataset.evk));
 }
 
 // ───────────────────────── RESULTADOS (resultados.json, robô de 30 em 30 min) ─────────────────────────
@@ -1308,7 +1357,8 @@ function aplicarDados(j) {
   for (const e of arr(j.eventos)) { const d = iso(e.data), tk = String(e.ticker || '').toUpperCase(); if (!d || !tk || S.eventos.some(x => x.ticker === tk && x.data === d && x.titulo === (e.titulo || 'Balanço'))) continue; S.eventos.push({ id: 'e' + Date.now() + Math.random().toString(36).slice(2, 5), ticker: tk, data: d, titulo: e.titulo || 'Balanço', webcast: e.webcast || '' }); }
   if (j.boletim && j.boletim.itens) j.boletim.itens = arr(j.boletim.itens);
   j.aReceber = arr(j.aReceber);
-  S.dados = { versao: j.versao, dataBase: j.dataBase, aviso: j.aviso, politicaRF: j.politicaRF, aReceber: j.aReceber, boletim: j.boletim, resumo: j.resumo, contas: j.contas };
+  S.dados = { versao: j.versao, dataBase: j.dataBase, aviso: j.aviso, politicaRF: j.politicaRF, aReceber: j.aReceber, boletim: j.boletim, resumo: j.resumo, contas: j.contas,
+    movimentos: arr(j.movimentos), proventosB3: arr(j.proventosB3), posOficial: arr(j.ativos).map(a => ({ ticker: a.ticker, classe: a.classe, qtd: +a.qtd || 0, pm: +a.pm || 0 })) };
   S.dadosV = j.versao;
   changed();
 }

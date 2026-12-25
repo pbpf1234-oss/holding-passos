@@ -348,3 +348,20 @@ details.more-card > .card { background: transparent; box-shadow: none; border-co
 details.res-it { border-top: 1px solid var(--line, rgba(255,255,255,.08)); padding: 8px 0; }
 details.res-it > summary { cursor: pointer; list-style: none; }
 details.res-it a { color: var(--em); }
+
+/* Proventos v3 (tela refeita 25/12/2026) */
+.pbars { display: flex; gap: 4px; height: 150px; align-items: stretch; padding-top: 4px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.pb { flex: 1 0 22px; display: flex; flex-direction: column; align-items: center; min-width: 22px; }
+.pb .pv { font-size: 9px; color: var(--mut); height: 13px; white-space: nowrap; }
+.pb .pm { font-size: 9.5px; color: var(--mut); margin-top: 4px; white-space: nowrap; }
+.pb.hoje .pm { color: var(--tx); font-weight: 600; }
+.pcol { flex: 1; width: 70%; display: flex; flex-direction: column; justify-content: flex-end; }
+.pcol i { display: block; width: 100%; }
+.pcol i.rc { background: linear-gradient(180deg, var(--em), var(--em-d)); border-radius: 0 0 2px 2px; }
+.pcol i.ar { background: repeating-linear-gradient(135deg, rgb(var(--gold-rgb) / .85) 0 4px, rgb(var(--gold-rgb) / .45) 4px 8px); border-radius: 5px 5px 0 0; }
+.pcol i.rc:last-child { border-radius: 5px 5px 2px 2px; }
+.pleg { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11.5px; margin-top: 8px; color: var(--tx); }
+.pleg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.pleg i.rc { background: var(--em); } .pleg i.ar { background: var(--gold); }
+.ptrack { height: 4px; background: var(--track); border-radius: 3px; margin: 5px 0 3px; overflow: hidden; }
+.ptrack i { display: block; height: 100%; background: var(--em); border-radius: 3px; }

@@ -238,6 +238,13 @@ function aplicarNoTexto(texto, ops, { tesouro } = {}) {
     texto = texto.slice(0, f[0]) + tr + texto.slice(f[1]);
     resumo.push({ ticker: t, qtdAntes: antes.qtd, qtdDepois: b.qtd, pmAntes: antes.pm == null ? null : rnd(antes.pm, 4), pmDepois: b.pm, ops: porTicker[t].length });
   }
+  // historico de posicao (base dos proventos: quantidade na data-com). Chave "papel", nunca "ticker" (faixaAtivo busca o 1o "ticker")
+  if (novos.length) {
+    const mov = Array.isArray(P.movimentos) ? P.movimentos.slice() : [];
+    for (const o of novos) if (o.tipo === 'compra' || o.tipo === 'venda')
+      mov.push({ data: o.data, papel: String(o.ticker).toUpperCase(), qtd: rnd((o.tipo === 'venda' ? -1 : 1) * +o.qtd, 8), tipo: o.tipo, fonte: 'app (canal de lancamentos)', ref: String(o.id) });
+    texto = gravarRaiz(texto, 'movimentos', mov);
+  }
   if (ids.length) {
     const todos = [...ja, ...ids];
     const lista = '[' + todos.map(x => JSON.stringify(x)).join(', ') + ']';

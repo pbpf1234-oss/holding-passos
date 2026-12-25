@@ -270,6 +270,8 @@ $dados = [ordered]@{
   lancamentosCancelados = @(if ($P.lancamentosCancelados) { $P.lancamentosCancelados | ForEach-Object { [string]$_ } })
   lancamentosConciliar = @(if ($P.lancamentosConciliar) { $P.lancamentosConciliar | ForEach-Object { [string]$_ } })
   lancamentosManuais = @(if ($P.lancamentosManuais) { $P.lancamentosManuais })
+  movimentos = @(if ($P.movimentos) { $P.movimentos })
+  proventosB3 = @(if ($P.proventosB3) { $P.proventosB3 })
   caixaRev = $cxRev; caixaValor = $cxVal; caixaDecididos = $(if ($P.caixaDecididos) { $P.caixaDecididos } else { @{} })
   resumo = [ordered]@{ total = (Rnd $tot); totalUSD = $P.contas.offshore.totalUSD; classes = $cls; setores = $sets; fiis = $fiisSplit }
   ativos = $ativos

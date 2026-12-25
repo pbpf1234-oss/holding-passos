@@ -1,6 +1,6 @@
 'use strict';
-const V = 'hpp-v27';
-const SHELL = ['./', 'index.html', 'styles.css', 'proventos_regras.js', 'lanc_canal.js', 'app.js', 'motor_aporte.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/logo.svg', 'fonts/inter-latin-wght-normal.woff2'];
+const V = 'hpp-v28';
+const SHELL = ['./', 'index.html', 'styles.css', 'proventos_regras.js', 'proventos_carteira.js', 'lanc_canal.js', 'app.js', 'motor_aporte.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/logo.svg', 'fonts/inter-latin-wght-normal.woff2'];
 // Dados dos robôs: rede primeiro (sempre a versão mais nova), cópia em cache só para uso offline
 const DADOS = { 'cotacoes.json': '/__cotacoes', 'carteira_dados.json': '/__carteira', 'proventos_eventos.json': '/__proveventos', 'resultados.json': '/__resultados' };
 const ICON = 'icons/icon-192.png';
