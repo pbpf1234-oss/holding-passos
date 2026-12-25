@@ -190,6 +190,53 @@
     }
     function compras_classe(id) { return Object.values(compras).filter(c => c.a.classe === id).reduce((s, c) => s + c.valor, 0); }
 
+    // ---------- ULTIMA GOTA (regra do dono, 25/12/2026): a sobra vira mais cotas DENTRO dos limites ----------
+    // limites que nunca se furam: teto por ativo (calibrado; MUND11 livre), teto por setor, Papel <= 40% dos FIIs, banda MAXIMA da classe,
+    // Nivel 0, semAporte (SPHQ/VOO) e, no modo estrito, so Nivel 1 em acoes/FIIs. Ordem: classe mais abaixo da meta, depois qualidade.
+    const ultima = { cotas: 0, valor: 0 };
+    {
+      const maxCl = id => (byId[id] ? byId[id].max : 100) / 100 * Tn;
+      const cabe = (a, v) => {
+        if (vAt(a) + (ctx.bv[a.id] || 0) + v > capAx(a) + 1e-9) return false;
+        for (const s of keysDe(a)) if ((setAtual[s] || 0) + (ctx.secAdd[s] || 0) + v > (s === 'G:Papel' ? capPapel : capS) + 1e-9) return false;
+        return (clsVal[a.classe] || 0) + compras_classe(a.classe) + v <= maxCl(a.classe) + 1e-9;
+      };
+      const temFixo = ativos.some(x => x.classe === 'etfs' && fixo(x));
+      const eleg = ativos.filter(a => {
+        if (!byId[a.classe] || a.classe === 'caixa' || !(pB(a) > 0) || !classificar(a).ok) return false;
+        if (inp.estrito && (a.classe === 'acoes' || a.classe === 'fiis') && !abaixoTeto(a)) return false;
+        return !(a.classe === 'etfs' && temFixo && !fixo(a));
+      });
+      const desvio = id => ((clsVal[id] || 0) + compras_classe(id)) / Tn * 100 - byId[id].meta;   // negativo = abaixo da meta
+      const prio = a => fixo(a) ? -((ctx.bv[a.id] || 0) / (+V(a).pesoFixo || 1)) : qOf(a) * fRisco(a);
+      let resto = investivel - Object.values(compras).reduce((s, c) => s + c.valor, 0);
+      for (let g = 0; g < 2000 && resto > 0.005; g++) {
+        let best = null;
+        for (const a of eleg) {
+          if (!emCotas(a)) continue;
+          const p = pB(a); if (p > resto + 1e-9 || !cabe(a, p)) continue;
+          if (fixo(a)) { // divisao fixa do dono (GPUS11/GOLD11/MUND11): cota extra so se a fatia continuar a no maximo meia cota
+            const fx = eleg.filter(fixo), sw = fx.reduce((q, k) => q + (+V(k).pesoFixo || 0), 0), tot = fx.reduce((q, k) => q + (ctx.bv[k.id] || 0), 0) + p;
+            if ((ctx.bv[a.id] || 0) + p - (+V(a).pesoFixo || 0) / sw * tot > p / 2 + 1e-9) continue;
+          }
+          const k = [desvio(a.classe), -prio(a)];
+          if (!best || k[0] < best.k[0] - 1e-9 || (Math.abs(k[0] - best.k[0]) <= 1e-9 && k[1] < best.k[1])) best = { a, p, k };
+        }
+        if (!best) break;
+        reg(best.a, 1, best.p, nivelDe(best.a)); resto -= best.p; ultima.cotas++; ultima.valor += best.p;
+      }
+      // troco: completa uma ordem fracionavel (Tesouro/Bitcoin) que JA esta no plano, sem furar limite
+      if (resto > 0.01) {
+        const fr = eleg.filter(a => !emCotas(a) && compras[a.id]).sort((p, q) => desvio(p.classe) - desvio(q.classe));
+        for (const a of fr) {
+          if (resto <= 0.01) break;
+          let v = R2(resto); while (v > 0.01 && !cabe(a, v)) v = R2(v / 2);
+          if (v <= 0.01) continue;
+          const un = +(v / pB(a)).toFixed(FRAC[a.classe] || 4); reg(a, un, v, nivelDe(a)); resto -= v; ultima.valor += v;
+        }
+      }
+    }
+
     // ---------- saida ----------
     const lista = Object.values(compras).map(c => ({ ...c, classe: (byId[c.a.classe] || {}).nome || c.a.classe, frac: !emCotas(c.a), nivel: nivelDe(c.a) })).filter(c => c.valor > 0.004);
     const gasto = lista.reduce((s, c) => s + c.valor, 0);
@@ -226,7 +273,9 @@
       etfsComNotaEPreco: etfsN.filter(a => !V(a).semAporte && (V(a).pesoFixo > 0 || a.score != null || V(a).pesoAnticiclico != null) && px(a) > 0).length + '/' + etfsN.filter(a => !V(a).semAporte).length,
       classesPosAporte: cl.map(x => ({ id: x.c.id, meta: x.c.meta, posPct: R2(x.posPct) }))
     };
-    if (sobraFinal > 1) notas.push('Sobra nao alocada: R$ ' + R2(sobraFinal).toFixed(2) + ' (todos os elegiveis no teto ou sem lote que caiba).');
+    if (ultima.valor > 0.01) notas.push('Ultima gota: R$ ' + R2(ultima.valor).toFixed(2) + ' da sobra entraram no plano' + (ultima.cotas ? ' (' + ultima.cotas + ' cota(s) a mais)' : '') + ', dentro do teto por ativo/setor e da banda da classe.');
+    if (sobraFinal > 1) notas.push('Sobra nao alocada: R$ ' + R2(sobraFinal).toFixed(2) + ' (nenhuma cota elegivel cabe nesse valor sem furar teto por ativo, teto por setor ou banda da classe).');
+    auditoria.ultimaGota = { cotas: ultima.cotas, valor: R2(ultima.valor) };
     const sem = ['acoes', 'fiis', 'etfs'].filter(id => rank[id] && !rank[id].some(x => x.ok)); sem.forEach(id => notas.push((byId[id] || {}).nome + ': nenhum ativo elegivel.'));
     auditoria.modo = inp.estrito ? 'estrito' : 'cascata';
     return { A, T, Tn, caixa, investivel, cl, compras: lista, rank, notas, sobra: sobraFinal, gasto, auditoria };

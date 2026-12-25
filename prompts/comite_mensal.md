@@ -32,21 +32,22 @@ Consulte as taxas atuais do Tesouro IPCA+ 2032, 2035 e 2045 (site do Tesouro Dir
 ## 3. Rodar o motor
 `powershell -NoProfile -ExecutionPolicy Bypass -File valuation.ps1` → confira a saída (DCF, Bazin, Graham, teto, nota, veredito).
 
-## 4. Plano de aporte
-Aporte do mês = R$ 900,00 + caixa disponível (`contas.brasil.caixa` + proventos creditados), valor informado pelo dono em 12/2026. A distribuição oficial é a do `motor_aporte.js` (rode `simular_dia25.ps1 -Aporte 900` e use `saida/simulacao_dia25.md`; não refaça a conta na mão). Atenção: as compras de dezembro já foram feitas em 21/12 (KLBN4, GPUS11, GOLD11, MUND11, registradas em `lancamentosManuais`); este plano vale para o próximo aporte. Calcule:
-1. Situação de cada classe vs. banda (use `carteira_dados.json → resumo`).
-2. Distribuição do aporte pela regra do `01_POLICY.md` (abaixo do mínimo primeiro; nenhuma classe acima do máximo; sem vender).
-3. Dentro de Ações/FIIs: só ativos com veredito COMPRAR e setor < 15%; se nenhum, o valor da classe vai para a próxima prioridade ou fica em caixa.
-4. Renda Fixa: título e vértice indicados pela regra anticíclica. Tesouro: mínimo ~R$ 30.
-5. ETFs: só GPUS11 20% / GOLD11 12% / MUND11 68% (fixo, decisão do dono; SPHQ e VOO sem novos aportes). **MUND11 é isento do teto de 10% por ativo** (decisão do dono, 21/12/2026): não contestar nem calibrar para baixo. Bitcoin: pela banda.
+## 4. Sem plano de aporte (decisão do dono, 25/12/2026)
+O Comitê **não monta mais ordens de compra nem simula aporte**. O dono digita no app (aba Aporte) o **caixa** e o **aporte novo**, e o `motor_aporte.js` monta as compras na hora, com a regra da **última gota**: a sobra vira mais cotas dentro dos limites (teto por ativo e por setor, Papel ≤ 40% dos FIIs, banda máxima da classe), sem deixar sobra relevante no caixa.
+O trabalho do Comitê é deixar o motor certo para quando o dono digitar:
+1. Situação de cada classe vs. banda (use `carteira_dados.json → resumo`) e o que o motor vai priorizar (classes abaixo da meta).
+2. Ações/FIIs: veredito, nota, preço-teto, consenso de peso (`consenso.tetoExposicaoPct`) e Quarentena só quando "o bicho pegou".
+3. Renda Fixa: título e vértice da regra anticíclica e a **taxa mínima a exigir** (`politicaRF`).
+4. ETFs: só GPUS11 20% / GOLD11 12% / MUND11 68% (fixo, decisão do dono; SPHQ e VOO sem novos aportes). **MUND11 é isento do teto de 10% por ativo** (decisão do dono, 21/12/2026): não contestar nem calibrar para baixo. Bitcoin: pela banda.
 
 ## 5. Saídas
 - `relatorio_aporte_mensal.md` (substitua o anterior), com: resumo executivo (5 linhas), tabela de bandas, decisão de RF com as taxas,
-  **ordens de compra** (ativo, quantidade, valor), tabela de valuation de todos os 26 ativos (preço, DCF, máx. compra, Bazin, Graham,
-  nota, veredito), mudanças de nota/status vs. mês anterior, riscos do mês, e próximos eventos.
-- Em `carteira_dados.json` (depois do valuation): `boletim` = `{ "tipo": "mensal", "data": "{{DATA_ISO}}", "texto": "...", "itens": ["ordem 1", ...] }`
-  e um alerta `{ "id": "comite-{{DATA_ISO}}", "nivel": "info", "titulo": "Comitê Mensal: plano de aporte pronto", "texto": "...", "data": "{{DATA_ISO}}" }`.
-- `saida/resumo_ntfy.txt` (até 900 caracteres): manchete, distribuição do aporte por classe, top 3 ordens, decisão de RF.
+  **prioridades para o próximo aporte** (classes e ativos que o motor vai privilegiar e por quê; sem quantidades nem valores de ordens),
+  tabela de valuation de todos os ativos (preço, DCF, máx. compra, Bazin, Graham, nota, veredito), mudanças de nota/status vs. mês anterior,
+  riscos do mês e próximos eventos.
+- Em `carteira_dados.json` (depois do valuation): `boletim` = `{ "tipo": "mensal", "data": "{{DATA_ISO}}", "texto": "...", "itens": ["..."] }`
+  e um alerta `{ "id": "comite-{{DATA_ISO}}", "nivel": "info", "titulo": "Comitê Mensal: análises prontas", "texto": "... As compras saem no app (aba Aporte) com o valor que você digitar.", "data": "{{DATA_ISO}}" }`.
+- `saida/resumo_ntfy.txt` (até 900 caracteres): manchete, classes que o próximo aporte vai priorizar, decisão de RF e mudanças de veredito.
 
 ## 6. Regras
 - Não faça `git commit`/`git push` nem envie notificações — o script faz isso.
