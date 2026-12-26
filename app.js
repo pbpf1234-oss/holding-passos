@@ -734,9 +734,14 @@ let subC = (() => { try { return localStorage.getItem('hpp_subc') || 'resumo'; }
 if (!SUBC.some(s => s[0] === subC && s[2] == null)) subC = 'resumo';
 // Voltar do celular: cada tela "aberta por cima" (classe na rosca, tabela da classe) empilha um passo no histórico
 const voltarPilha = [];
-function navPush(fn) { try { history.pushState({ hpp: voltarPilha.length + 1 }, ''); } catch (e) { /* sem histórico */ } voltarPilha.push(fn); }
-function navBack() { if (history.state && history.state.hpp && voltarPilha.length) history.back(); else { const f = voltarPilha.pop(); if (f) f(); } }
-window.addEventListener('popstate', () => { const f = voltarPilha.pop(); if (f) f(); });
+// valido (opcional): entrada que ficou para trás (troca de vista, grupo que sumiu) é pulada e o voltar segue para a anterior
+function navPush(fn, valido) { if (valido) fn.valido = valido; try { history.pushState({ hpp: voltarPilha.length + 1 }, ''); } catch (e) { /* sem histórico */ } voltarPilha.push(fn); }
+const navVale = f => !f.valido || f.valido();
+function navBack() {
+  if (history.state && history.state.hpp && voltarPilha.length) history.back();
+  else { let f = voltarPilha.pop(); while (f && !navVale(f)) f = voltarPilha.pop(); if (f) f(); }
+}
+window.addEventListener('popstate', () => { const f = voltarPilha.pop(); if (!f) return; if (navVale(f)) return f(); if (voltarPilha.length && history.state && history.state.hpp) history.back(); });
 
 function subNavHTML() {
   return `<div class="stw"><div class="stabs" role="tablist">${SUBC.map(([k, n, g]) => `<button role="tab" data-sc="${k}"${g != null ? ` data-go2="${g}"` : ''} class="${k === subC ? 'on' : ''}" aria-selected="${k === subC}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC2[k]}"/></svg><span>${n}</span></button>`).join('')}</div><button class="st-plus" aria-label="Lançar compra ou venda">${svgI('plus', '')}</button></div>`;
@@ -1089,8 +1094,9 @@ function rfInfo(a) {
   const m = info.match(/vencimento\s+(\d{2})\/(\d{2})\/(\d{4})/i), venc = m ? m[3] + '-' + m[2] + '-' + m[1] : null;
   const tx = info.match(/((?:IPCA|Selic)\s*\+\s*)?(\d+,\d+)\s*%\s*a\.a\./i);
   let faixa = SEMCL;
-  if (venc) { const anos = (Date.parse(venc + 'T12:00:00') - Date.now()) / (365.25 * 864e5); faixa = anos <= 2 ? 'Até 2 anos' : anos <= 5 ? '2 a 5 anos' : anos <= 10 ? '5 a 10 anos' : 'Mais de 10 anos'; }
-  return { idx: idx || SEMCL, venc, faixa, taxa: tx ? (tx[1] ? tx[1].replace(/\s+/g, ' ').trim() + ' ' : '') + tx[2] + '% a.a.' : null };
+  const dv = venc ? new Date(venc + 'T12:00:00') : null, real = dv && Number.isFinite(+dv) && dv.getFullYear() === +venc.slice(0, 4) && dv.getMonth() + 1 === +venc.slice(5, 7) && dv.getDate() === +venc.slice(8, 10);
+  if (real) { const anos = (dv - Date.now()) / (365.25 * 864e5); faixa = anos <= 0 ? 'Vencido' : anos <= 2 ? 'Até 2 anos' : anos <= 5 ? '2 a 5 anos' : anos <= 10 ? '5 a 10 anos' : 'Mais de 10 anos'; }
+  return { idx: idx || SEMCL, venc: real ? venc : null, faixa, taxa: tx ? (tx[1] ? tx[1].replace(/\s+/g, ' ').trim() + ' ' : '') + tx[2] + '% a.a.' : null };
 }
 // lista de grupos -> itens da rosca (cores fixas na ordem); "sem classificação" sempre cinza e por último
 function grpItens(ats, chave, ic) {
@@ -1102,13 +1108,14 @@ function dnAbrir(box, id, itens, fn) {   // mesmo toque da rosca do Exterior: fa
   const dn = $('#' + id + ' [data-donut]', box); if (dn) dn.onclick = e => { const k = alocFatia(e, dn, itens); if (k) fn(k); };
 }
 function grpIr(nav, sel, rv) {
-  const ant = nav.sel; navPush(() => { nav.sel = ant; if (tab === 0 && subC === 'patr' && patrV === rv) rSub(); });
+  const ant = nav.sel, v0 = nav.v; navPush(() => { nav.sel = ant; if (tab === 0 && subC === 'patr' && patrV === rv) rSub(); }, () => tab === 0 && subC === 'patr' && patrV === rv && nav.v === v0 && nav.sel === sel);
   nav.sel = sel; rSub(); window.scrollTo(0, 0);
 }
-function segHTML(ops, atual, attr) { return `<div class="seg3">${ops.map(([k, n]) => `<button ${attr}="${k}" class="${k === atual ? 'on' : ''}">${n}</button>`).join('')}</div>`; }
+function segHTML(ops, atual, attr) { return `<div class="seg3" style="grid-template-columns:repeat(${ops.length},1fr)">${ops.map(([k, n]) => `<button ${attr}="${k}" class="${k === atual ? 'on' : ''}">${n}</button>`).join('')}</div>`; }
 function pFiis(box) {
   const ats = S.ativos.filter(a => a.classe === 'fiis' && vAt(a) > 0).sort((a, b) => vAt(b) - vAt(a)), T = ats.reduce((s, a) => s + vAt(a), 0);
-  if (!ats.length) { box.innerHTML = '<div class="card"><h2>Fundos imobiliários</h2><p class="sm mut">Nenhum fundo imobiliário com saldo na carteira.</p></div>'; return; }
+  if (!ats.length && fiiNav.v !== 'ix') { box.innerHTML = '<div class="card"><h2>Fundos imobiliários</h2><p class="sm mut">Nenhum fundo imobiliário com saldo na carteira.</p></div>'; return; }
+  if (fiiNav.v === 'ix') return pFiisIx(box, ats, T);
   const chave = fiiNav.v === 'tp' ? fiiTP : fiiTipo, faltam = ats.filter(a => chave(a) === SEMCL);
   if (fiiNav.sel != null) {
     const L = ats.filter(a => chave(a) === fiiNav.sel); if (!L.length) { fiiNav.sel = null; return pFiis(box); }
@@ -1120,7 +1127,7 @@ function pFiis(box) {
   }
   const itens = fiiNav.v === 'fundo' ? ats.map((a, i) => ({ k: a.id, nome: a.ticker, val: vAt(a), cor: PAL_AT[i % PAL_AT.length], logo: a.ticker })) : grpItens(ats, chave, 'fiis');
   const pap = ats.filter(a => fiiTP(a) === 'Papel').reduce((s, a) => s + vAt(a), 0);
-  box.innerHTML = `<div class="card"><h2>Fundos imobiliários</h2>${segHTML([['tipo', 'Por tipo'], ['fundo', 'Por fundo'], ['tp', 'Tijolo × Papel']], fiiNav.v, 'data-fv')}
+  box.innerHTML = `<div class="card"><h2>Fundos imobiliários</h2>${segHTML([['tipo', 'Por tipo'], ['fundo', 'Por fundo'], ['tp', 'Tijolo × Papel'], ['ix', 'Indexador']], fiiNav.v, 'data-fv')}
     ${fiiNav.v !== 'fundo' ? '<p class="sm mut" style="margin:-4px 0 4px">Toque num grupo para abrir os fundos dele.</p>' : ''}<div id="dnFii"></div>
     ${fiiNav.v === 'tp' ? `<p class="sm mut">Referência da política: Tijolo 60–70% e Papel 30–40% do bloco de FIIs (Papel com P/VP acima de 1,00 não recebe aporte). Hoje: Papel ${pc(T ? pap / T * 100 : 0)}.</p>` : ''}
     ${faltam.length ? `<p class="sm mut">Sem classificação no cadastro: ${faltam.map(a => esc(a.ticker)).join(', ')} (falta dado; não estimado).</p>` : ''}</div>`;
@@ -1128,17 +1135,68 @@ function pFiis(box) {
   if (fiiNav.v !== 'fundo') dnAbrir(box, 'dnFii', itens, k => grpIr(fiiNav, k, 'fiis'));
   $$('[data-fv]', box).forEach(b => b.onclick = () => { fiiNav.v = b.dataset.fv; fiiNav.sel = null; pFiis(box); });
 }
+// ── Fundos de papel por indexador (pedido do dono 26/12/2026): composição do relatório gerencial de cada fundo
+// (fii_indexadores.json, levantada pelo especialista Lastro com fonte e data), somada pelo valor que o dono tem.
+// Fundo sem composição publicada = "Sem dado" (o rótulo do cadastro aparece só como texto, nunca vira %).
+let FIX = null, FIX_EST = 'nao';
+async function carregarFix() {
+  if (FIX_EST === 'carregando' || FIX_EST === 'ok') return; FIX_EST = 'carregando';
+  try { const j = await getJSON('fii_indexadores.json?t=' + Date.now(), 15000); if (!j || !j.fundos || typeof j.fundos !== 'object' || Array.isArray(j.fundos)) throw new Error('formato'); FIX = j.fundos; FIX_EST = 'ok'; }
+  catch (e) { FIX_EST = 'falhou'; }
+  if (tab === 0 && subC === 'patr' && patrV === 'fiis' && fiiNav.v === 'ix') rSub();
+}
+const IX_COR = { IPCA: '#3b6fd8', 'CDI/Selic': '#14a38b', Prefixado: '#e08a1e', 'IGP-M': '#7c5cd6', Outros: '#94a3b8', 'Sem dado': '#cbd2dc' };
+const IX_ORD = ['IPCA', 'CDI/Selic', 'Prefixado', 'IGP-M', 'Outros', 'Sem dado'];
+// partes de um fundo de papel por indexador, em % (soma 100: o que o documento não cobre vai para "Sem dado")
+function fixPartes(a) {
+  const f = FIX && FIX[a.ticker], c = f && f.composicao && typeof f.composicao === 'object' ? f.composicao : null;
+  if (!c) return { partes: { 'Sem dado': 100 }, f };
+  const p = {}; let s = 0;
+  for (const [k, v] of Object.entries(c)) { const n = +v; if (!(n > 0)) continue; const kk = /^cdi|selic/i.test(k) ? 'CDI/Selic' : /^ipca/i.test(k) ? 'IPCA' : /^pr[eé]/i.test(k) ? 'Prefixado' : /^igp/i.test(k) ? 'IGP-M' : 'Outros'; p[kk] = (p[kk] || 0) + n; s += n; }
+  if (s > 100.5) { for (const k of Object.keys(p)) p[k] = p[k] / s * 100; s = 100; }   // documento com base acima de 100% (ex.: alavancagem): proporção do que ele publica
+  if (s < 99.5) p['Sem dado'] = 100 - s;
+  return { partes: p, f };
+}
+function ixItens(soma) { return IX_ORD.filter(k => soma[k] > 0.004).map(k => ({ k, nome: k, val: soma[k], cor: IX_COR[k], ic: k === 'Sem dado' ? 'caixa' : 'tesouro' })); }
+function ixBarra(partes) { return `<div class="ext-bar">${IX_ORD.filter(k => partes[k] > 0).map(k => `<i style="width:${partes[k].toFixed(2)}%;background:${IX_COR[k]}" title="${esc(k)}"></i>`).join('')}</div>`; }
+function ixFonte(f) {
+  if (!f) return 'composição ainda não levantada';
+  const u = String(f.fonte || ''), link = /^https?:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(f.documento || 'documento')}</a>` : esc(f.documento || 'sem fonte');
+  return `${link}${/^\d{4}-\d{2}-\d{2}/.test(String(f.data || '')) ? ' · ' + esc(dBR(String(f.data).slice(0, 10))) : ''}${f.base ? ' · base: ' + esc(f.base) : ''}${f.naoConfirmado ? ' · não confirmado: ' + esc(f.naoConfirmado) : ''}`;
+}
+function pFiisIx(box, ats, T) {
+  if (FIX_EST === 'nao' || FIX_EST === 'falhou') carregarFix();
+  const meus = ats.filter(a => fiiTP(a) === 'Papel');
+  const radar = S.ativos.filter(a => a.classe === 'fiis' && fiiTP(a) === 'Papel' && !(vAt(a) > 0)).sort((a, b) => a.ticker.localeCompare(b.ticker));
+  const somaP = {}; for (const a of meus) { const { partes } = fixPartes(a), v = vAt(a); for (const [k, w] of Object.entries(partes)) somaP[k] = (somaP[k] || 0) + v * w / 100; }
+  const vP = meus.reduce((s, a) => s + vAt(a), 0);
+  const rfs = S.ativos.filter(a => a.classe === 'tesouro' && vAt(a) > 0), somaC = { ...somaP };
+  for (const a of rfs) { const ix = rfInfo(a).idx, k = ix === 'IPCA+' ? 'IPCA' : ix === 'Selic' ? 'CDI/Selic' : ix === 'Prefixado' ? 'Prefixado' : 'Sem dado'; somaC[k] = (somaC[k] || 0) + vAt(a); }
+  const vC = Object.values(somaC).reduce((s, v) => s + v, 0);
+  const carregando = FIX_EST === 'carregando' ? '<p class="sm mut">Carregando a composição dos fundos…</p>' : FIX_EST === 'falhou' ? '<p class="sm mut">Não consegui carregar a composição por indexador agora; os fundos aparecem como "Sem dado".</p>' : '';
+  const linhaRadar = a => { const { partes, f } = fixPartes(a), cad = grpOk(a.val && a.val.indexador); return `<div class="ext-e"><div class="row sp"><span>${logoHTML(a.ticker, 'sm')} <b>${esc(a.ticker)}</b> <span class="sm mut">${esc(fiiTipo(a))}</span></span><span class="ptag ar">radar · você não tem</span></div>${ixBarra(partes)}
+    <p class="sm mut" style="margin:4px 0 0">${IX_ORD.filter(k => partes[k] > 0).map(k => esc(k) + ' ' + pc(partes[k])).join(' · ')}${cad ? ' · cadastro: ' + esc(cad) : ''}</p><p class="sm mut" style="margin:2px 0 0">${ixFonte(f)}</p></div>`; };
+  box.innerHTML = `<div class="card"><h2>Fundos imobiliários</h2>${segHTML([['tipo', 'Por tipo'], ['fundo', 'Por fundo'], ['tp', 'Tijolo × Papel'], ['ix', 'Indexador']], fiiNav.v, 'data-fv')}
+      ${meus.length ? `<p class="sm mut" style="margin:-4px 0 4px">Seus fundos de papel por indexador, pela composição publicada de cada fundo (${brl(vP)}).</p><div id="dnIx"></div>${meus.map(a => { const { partes, f } = fixPartes(a); return `<div class="ext-e"><div class="row sp"><span>${logoHTML(a.ticker, 'sm')} <b>${esc(a.ticker)}</b></span><b class="sm">${brl(vAt(a))}</b></div>${ixBarra(partes)}<p class="sm mut" style="margin:4px 0 0">${ixFonte(f)}</p></div>`; }).join('')}`
+        : '<p class="sm mut">Você não tem fundo de papel hoje (a carteira de FIIs está 100% em Tijolo). Abaixo: sua exposição por indexador somando a Renda Fixa, e o indexador dos fundos de papel do radar.</p>'}${carregando}</div>
+    <div class="card"><h2>Papel + Renda Fixa por indexador</h2><p class="sm mut" style="margin:-4px 0 4px">Soma dos seus fundos de papel com os títulos de renda fixa (${brl(vC)}).</p><div id="dnIxC"></div>
+      <div class="pleg">${IX_ORD.map(k => `<span><i style="background:${IX_COR[k]}"></i>${esc(k)}</span>`).join('')}</div></div>
+    ${radar.length ? `<div class="card"><h2>Fundos de papel do radar</h2><p class="sm mut" style="margin:-4px 0 6px">Você não tem estes fundos; só para comparar indexadores. Papel com P/VP acima de 1,00 não recebe aporte.</p>${radar.map(linhaRadar).join('')}</div>` : ''}`;
+  if (meus.length) dnMontar('dnIx', ixItens(somaP), { titulo: 'Papel', total: vP });
+  if (vC > 0) dnMontar('dnIxC', ixItens(somaC), { titulo: 'Papel + RF', total: vC }); else $('#dnIxC', box).innerHTML = '<p class="sm mut">Sem fundos de papel nem renda fixa com saldo.</p>';
+  $$('[data-fv]', box).forEach(b => b.onclick = () => { fiiNav.v = b.dataset.fv; fiiNav.sel = null; pFiis(box); });
+}
 function pRf(box) {
   const ats = S.ativos.filter(a => a.classe === 'tesouro' && vAt(a) > 0).sort((a, b) => vAt(b) - vAt(a)), T = ats.reduce((s, a) => s + vAt(a), 0);
   if (!ats.length) { box.innerHTML = '<div class="card"><h2>Renda fixa</h2><p class="sm mut">Nenhum título de renda fixa com saldo na carteira.</p></div>'; return; }
   const I = new Map(ats.map(a => [a.id, rfInfo(a)])), chave = rfNav.v === 'idx' ? (a => I.get(a.id).idx) : rfNav.v === 'venc' ? (a => I.get(a.id).faixa) : null;
-  const linhas = L => `<div class="ativos" style="margin-top:8px">${L.map(a => { const r = I.get(a.id); return `<div class="ativo" data-rfa="${esc(a.id)}" role="button" tabindex="0">${clIco('tesouro', 'cp-ic')}<div class="at-l"><div class="at-t"><b>${esc(a.ticker)}</b><span class="at-p">${esc(r.idx)}</span></div><div class="at-s">${r.taxa ? 'taxa ' + esc(r.taxa) : 'taxa: sem dado'} · ${r.venc ? 'vence ' + esc(dBR(r.venc)) : 'vencimento: sem dado'}</div></div><div class="at-r"><b>${brl(vAt(a))}</b><span class="sm mut">${pc(T ? vAt(a) / T * 100 : 0)}</span></div></div>`; }).join('')}</div>`;
+  const linhas = (L, den = T, rot = 'da renda fixa') => `<div class="ativos" style="margin-top:8px">${L.map(a => { const r = I.get(a.id); return `<div class="ativo" data-rfa="${esc(a.id)}" role="button" tabindex="0">${clIco('tesouro', 'cp-ic')}<div class="at-l"><div class="at-t"><b>${esc(a.ticker)}</b><span class="at-p">${esc(r.idx)}</span></div><div class="at-s">${r.taxa ? 'taxa ' + esc(r.taxa) : 'taxa: sem dado'} · ${r.venc ? 'vence ' + esc(dBR(r.venc)) : 'vencimento: sem dado'}</div></div><div class="at-r"><b>${brl(vAt(a))}</b><span class="sm mut">${pc(den ? vAt(a) / den * 100 : 0)} ${rot}</span></div></div>`; }).join('')}</div>`;
   const bindAt = () => $$('[data-rfa]', box).forEach(r => r.onclick = () => { const a = S.ativos.find(k => k.id === r.dataset.rfa); if (a) abrirAtivo(a.id); });
   if (rfNav.sel != null && chave) {
     const L = ats.filter(a => chave(a) === rfNav.sel); if (!L.length) { rfNav.sel = null; return pRf(box); }
     const v = L.reduce((s, a) => s + vAt(a), 0);
     box.innerHTML = `<div class="al-h"><button class="al-back" data-grpb aria-label="Voltar">‹ Renda fixa</button><span class="sm mut">${brl(v)} · ${pc(v / T * 100)} da renda fixa</span></div>
-      <div class="card"><h2>${esc(rfNav.sel)}</h2>${rfNav.sel === SEMCL ? '<p class="sm mut">Sem indexador ou vencimento no cadastro: o app não estima.</p>' : ''}<div id="dnRfG"></div>${linhas(L)}</div>`;
+      <div class="card"><h2>${esc(rfNav.sel)}</h2>${rfNav.sel === SEMCL ? '<p class="sm mut">Sem indexador ou vencimento no cadastro: o app não estima.</p>' : ''}<div id="dnRfG"></div>${linhas(L, v, 'do grupo')}</div>`;
     dnMontar('dnRfG', L.map((a, i) => ({ k: a.id, nome: a.ticker, val: vAt(a), cor: PAL_AT[i % PAL_AT.length], ic: 'tesouro' })), { titulo: rfNav.sel, total: v });
     $('[data-grpb]', box).onclick = navBack; bindAt(); return;
   }
@@ -1215,7 +1273,7 @@ function extEmpresasHTML(X, filtro, titulo) {
   const top = L.slice(0, 50), vis = L.slice(0, extNav.n30 === titulo ? 50 : 10), cob = top.reduce((s, m) => s + m.v, 0);
   if (!L.length) return `<div class="card"><h2>${titulo}</h2><p class="sm mut">sem dado: a composição publicada não traz empresas para este grupo.</p></div>`;
   return `<div class="card"><div class="row sp"><h2 style="margin:0">${titulo}</h2><span class="sm mut">${L.length >= 50 ? '50 maiores' : L.length + ' empresa' + (L.length > 1 ? 's' : '')}</span></div>
-    <div class="ativos" style="margin-top:8px">${vis.map((m, i) => `<div class="ativo" data-emp="${esc(m.k)}" role="button" tabindex="0"><span class="ext-n">${i + 1}</span>${extLogo(m)}<div class="at-l"><div class="at-t"><b>${esc(m.tk || m.nome)}</b><span class="at-p">${esc(((EXT.paises || {})[m.pais] || {}).nome || m.pais || '')}</span></div><div class="at-s">${esc(m.nome)}${m.etfs.length > 1 ? ' · em ' + m.etfs.join(', ') : ''}</div></div>
+    <div class="ativos" style="margin-top:8px">${vis.map((m, i) => `<div class="ativo" data-emp="${esc(m.k)}" role="button" tabindex="0"><span class="ext-n">${i + 1}</span>${extLogo(m)}<div class="at-l"><div class="at-t"><b>${esc(m.tk || m.nome)}</b><span class="at-p">${esc(((EXT.paises || {})[m.pais] || {}).nome || m.pais || '')}</span></div><div class="at-s">${esc(m.nome)}${m.etfs.length > 1 ? ' · em ' + m.etfs.map(esc).join(', ') : ''}</div></div>
       <div class="at-r"><b>${pc(X.total ? m.v / X.total * 100 : 0)}</b><span class="sm mut">${brl(m.v)}</span></div></div>`).join('')}</div>
     ${L.length > 10 ? `<button class="btn ghost block sm" data-n30="${esc(titulo)}" style="margin-top:8px">${extNav.n30 === titulo ? 'Ver só as 10 maiores' : 'Ver as ' + Math.min(50, L.length) + ' maiores'}</button>` : ''}
     <p class="sm mut">% = peso no seu exterior inteiro. ${L.length < 50 ? `A composição publicada traz só ${L.length} empresa${L.length > 1 ? 's' : ''} deste grupo; elas` : 'As 50 maiores'} cobrem ${pc(base ? cob / base * 100 : 0)} deste grupo${cob < base * 0.995 ? ' (o resto são empresas menores fora da lista publicada, ou caixa)' : ''}.</p></div>`;
@@ -1228,14 +1286,15 @@ function extConsolidadoHTML(X) {
   const PS = Object.values(X.pais).filter(p => EXT_REG.includes(p.g) && p.v > 0).sort((a, b) => b.v - a.v), psVis = extNav.pAll ? PS : PS.slice(0, 10);
   const fora = ['Ouro', 'Outros', 'Sem composição'].filter(k => X.g[k] > 0).map(k => esc(EXT_GN[k]) + ' ' + brl(X.g[k])).join(' · ');
   const E = Object.values(X.emp).sort((a, b) => b.v - a.v), eVis = E.slice(0, extNav.nAll), cobE = E.reduce((s, m) => s + m.v, 0);
-  const porEtf = X.etfs.filter(e => e.C && e.C.tipo !== 'ouro' && e.C.nEmpresas).map(e => `${esc(e.tk)} ${e.C.empresas.length} de ${e.C.nEmpresas} empresas (${pc(e.C.cobertura || 0)} do fundo)`).join(' · ');
+  const inteiro = x => Number.isInteger(+x) && +x >= 0 ? String(+x) : 'sem dado';
+  const porEtf = X.etfs.filter(e => e.C && e.C.tipo !== 'ouro' && e.C.nEmpresas).map(e => `${esc(e.tk)} ${inteiro((e.C.empresas || []).length)} de ${inteiro(e.C.nEmpresas)} empresas (${Number.isFinite(+e.C.cobertura) ? pc(+e.C.cobertura) : 'sem dado'} do fundo)`).join(' · ');
   return `<div class="card"><h2>Ações no exterior por região</h2><p class="sm mut" style="margin:-4px 0 6px">${brl(acoesV)} · ${pc(acoesV / T * 100)} do exterior. Toque numa região para abrir.</p><div class="legs">${reg}</div></div>
     <div class="card"><div class="row sp"><h2 style="margin:0">Países</h2><span class="sm mut">${PS.length} país${PS.length === 1 ? '' : 'es'}</span></div>
-      <div class="ativos" style="margin-top:8px">${psVis.map((p, i) => `<div class="ativo" data-extpais="${esc(p.g)}|${esc(p.c)}" role="button" tabindex="0"><span class="ext-n">${i + 1}</span><div class="at-l"><div class="at-t"><b>${esc(p.nome)}</b><span class="at-p">${esc(EXT_GN[p.g])}</span></div><div class="at-s">via ${Object.keys(p.porEtf).join(', ')}</div></div><div class="at-r"><b>${pc(p.v / T * 100)}</b><span class="sm mut">${brl(p.v)}</span></div></div>`).join('')}</div>
+      <div class="ativos" style="margin-top:8px">${psVis.map((p, i) => `<div class="ativo" data-extpais="${esc(p.g)}|${esc(p.c)}" role="button" tabindex="0"><span class="ext-n">${i + 1}</span><div class="at-l"><div class="at-t"><b>${esc(p.nome)}</b><span class="at-p">${esc(EXT_GN[p.g])}</span></div><div class="at-s">via ${Object.keys(p.porEtf).map(esc).join(', ')}</div></div><div class="at-r"><b>${pc(p.v / T * 100)}</b><span class="sm mut">${brl(p.v)}</span></div></div>`).join('')}</div>
       ${PS.length > 10 ? `<button class="btn ghost block sm" data-extpall style="margin-top:8px">${extNav.pAll ? 'Ver só os 10 maiores' : 'Ver todos os ' + PS.length + ' países'}</button>` : ''}
       <p class="sm mut">% = peso no seu exterior inteiro.${fora ? ' Fora da lista de países (não têm país): ' + fora + '.' : ''}</p></div>
     <div class="card"><div class="row sp"><h2 style="margin:0">Empresas</h2><span class="sm mut">${E.length} empresas</span></div>
-      <div class="ativos" style="margin-top:8px">${eVis.map((m, i) => `<div class="ativo" data-emp="${esc(m.k)}" role="button" tabindex="0"><span class="ext-n">${i + 1}</span>${extLogo(m)}<div class="at-l"><div class="at-t"><b>${esc(m.tk || m.nome)}</b><span class="at-p">${esc(((EXT.paises || {})[m.pais] || {}).nome || m.pais || '')}</span></div><div class="at-s">${esc(m.nome)}${m.etfs.length > 1 ? ' · em ' + m.etfs.join(', ') : ''}</div></div><div class="at-r"><b>${pc(m.v / T * 100)}</b><span class="sm mut">${brl(m.v)}</span></div></div>`).join('')}</div>
+      <div class="ativos" style="margin-top:8px">${eVis.map((m, i) => `<div class="ativo" data-emp="${esc(m.k)}" role="button" tabindex="0"><span class="ext-n">${i + 1}</span>${extLogo(m)}<div class="at-l"><div class="at-t"><b>${esc(m.tk || m.nome)}</b><span class="at-p">${esc(((EXT.paises || {})[m.pais] || {}).nome || m.pais || '')}</span></div><div class="at-s">${esc(m.nome)}${m.etfs.length > 1 ? ' · em ' + m.etfs.map(esc).join(', ') : ''}</div></div><div class="at-r"><b>${pc(m.v / T * 100)}</b><span class="sm mut">${brl(m.v)}</span></div></div>`).join('')}</div>
       <div class="row" style="gap:8px;margin-top:8px">${E.length > eVis.length ? `<button class="btn ghost sm" data-extmais style="flex:1">Ver mais ${Math.min(50, E.length - eVis.length)}</button>` : ''}${extNav.nAll > 10 ? '<button class="btn ghost sm" data-extmenos style="flex:1">Ver só as 10 maiores</button>' : ''}</div>
       <p class="sm mut">Mesma empresa em mais de um ETF aparece uma vez, somada. A composição publicada pelas gestoras lista empresas que somam ${pc(acoesV ? cobE / acoesV * 100 : 0)} das suas ações no exterior (${brl(cobE)} de ${brl(acoesV)}); o resto são empresas menores fora da lista publicada. ${porEtf ? 'Por ETF: ' + porEtf + '.' : ''}</p></div>`;
 }
@@ -1245,7 +1304,8 @@ function pExt(box) {
   if (!EXT) { box.innerHTML = `<div class="card"><h2>Exterior por dentro dos ETFs</h2><p class="sm mut">${EXT_EST === 'ausente' ? 'sem dado: a composição dos ETFs (exterior_composicao.json) ainda não foi publicada.' : 'Carregando a composição dos ETFs…'}</p></div>`; return; }
   const X = extAgregar(), T = X.total || 1, acoesV = EXT_REG.reduce((s, g) => s + (X.g[g] || 0), 0);
   const fontes = X.etfs.map(e => e.C ? `${esc(e.tk)}: ${esc(e.C.gestora || '')}${e.C.subjacente ? ' → ' + esc(e.C.subjacente) : ''}, composição de ${e.C.data ? dBR(e.C.data) : 'data não informada'}` : `${esc(e.tk)}: sem composição`).join(' · ');
-  const g = extNav.g, voltar = (rot, v) => `<div class="al-h"><button class="al-back" data-extb aria-label="Voltar">‹ ${esc(rot)}</button><span class="sm mut">${brl(v)} · ${pc(v / T * 100)} do exterior</span></div>`;
+  const ultT = (extNav.trilha || []).slice(-1)[0], rotDe = ultT ? (!ultT.g ? 'Exterior' : ultT.g === 'ACOES' ? 'Ações no exterior' : ultT.p ? 'Exterior' : (EXT_GN[ultT.g] || 'Exterior')) : null;
+  const g = extNav.g, voltar = (rot, v) => `<div class="al-h"><button class="al-back" data-extb aria-label="Voltar">‹ ${esc(rotDe || rot)}</button><span class="sm mut">${brl(v)} · ${pc(v / T * 100)} do exterior</span></div>`;
   const bindDn = (id, itens, fn) => { $$('#' + id + ' [data-dk]', box).forEach(b => { const k = b.dataset.dk; b.onclick = () => fn(k); }); const dn = $('#' + id + ' [data-donut]', box); if (dn) dn.onclick = e => { const k = alocFatia(e, dn, itens); if (k) fn(k); }; };
   if (!g) {
     const itens = [{ k: 'ACOES', nome: 'Ações no exterior', val: acoesV, cor: '#2f5bd3', ic: 'etfs' }, { k: 'Ouro', nome: 'Ouro', val: X.g.Ouro || 0, cor: EXT_GC.Ouro, ic: 'cripto' }, { k: 'Outros', nome: 'Caixa e outros', val: X.g.Outros || 0, cor: EXT_GC.Outros, ic: 'caixa' }, { k: 'Sem composição', nome: EXT_GN['Sem composição'], val: X.g['Sem composição'] || 0, cor: EXT_GC['Sem composição'], ic: 'caixa' }].filter(x => x.val > 0.004);
@@ -1292,7 +1352,8 @@ function extOrigemHTML(por, tot) {
 }
 function extIr(g, p) {
   const ant = { g: extNav.g, p: extNav.p };
-  navPush(() => { extNav.g = ant.g; extNav.p = ant.p; extNav.n30 = false; if (tab === 0 && subC === 'patr' && patrV === 'ext') rSub(); });
+  extNav.trilha = [...(extNav.trilha || []), ant];   // de onde veio: rótulo do voltar
+  navPush(() => { extNav.g = ant.g; extNav.p = ant.p; extNav.n30 = false; extNav.trilha = (extNav.trilha || []).slice(0, -1); if (tab === 0 && subC === 'patr' && patrV === 'ext') rSub(); }, () => tab === 0 && subC === 'patr' && patrV === 'ext' && extNav.g === g && extNav.p === p);
   extNav.g = g; extNav.p = p; extNav.n30 = false; rSub(); window.scrollTo(0, 0);
 }
 
