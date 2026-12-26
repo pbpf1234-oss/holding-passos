@@ -102,11 +102,22 @@ test('[RT-08] dados reais: investido dos papeis incluidos = soma de qtd x PM, se
   const h = ler('historico.json'), d = ler('carteira_dados.json');
   const r = R.calcular({ historico: h, movimentos: d.movimentos, ativos: d.ativos });
   assert.ok(r.incluidos.length > 0);
-  const custo = r.incluidos.reduce((s, p) => { const a = d.ativos.find(x => x.ticker === p); return s + (a && a.qtd > 0 ? a.qtd * a.pm : 0); }, 0);
+  // ativo em dolar: custo = qtd x PM (US$) x dolar do dia da compra (historico.json -> USDBRL)
+  const fxDia = data => { let i = h.dias.findIndex(x => x >= data); if (i < 0) i = h.dias.length - 1; for (let k = i; k >= 0; k--) if (h.precos.USDBRL[k] > 0) return h.precos.USDBRL[k]; return null; };
+  const custo = r.incluidos.reduce((s, p) => { const a = d.ativos.find(x => x.ticker === p); if (!(a && a.qtd > 0)) return s; if (a.moeda !== 'USD') return s + a.qtd * a.pm; const cs = d.movimentos.filter(m => m.papel === p && m.qtd > 0), qc = cs.reduce((x, m) => x + m.qtd, 0); return s + a.pm * cs.reduce((x, m) => x + m.qtd * fxDia(m.data), 0) * (a.qtd / qc); }, 0);
   perto(r.investido[r.investido.length - 1], Math.round(custo * 100) / 100, 0.011);
   const nums = JSON.stringify(r);
   assert.ok(!/NaN|Infinity/.test(nums));
   for (const k of ['valor', 'investido', 'ganho', 'cota']) assert.ok(r[k].every(v => Number.isFinite(v)), k);
   assert.ok(!r.incluidos.some(p => d.ativos.some(a => a.ticker === p && a.classe === 'caixa')));
-  assert.equal(r.porAtivo.reduce((s, x) => s + x.investido, 0).toFixed(2), r.investido[r.investido.length - 1].toFixed(2));
+  perto(r.porAtivo.reduce((s, x) => s + x.investido, 0), r.investido[r.investido.length - 1], 0.005 * r.porAtivo.length + 0.01); // soma de valores ja arredondados por ativo
+});
+
+test('[RT-09] ativo em dolar: preco x dolar do dia; custo = qtd x PM convertido no dia da compra; alta do dolar vira ganho', () => {
+  const h = { dias: ['2026-10-01', '2026-10-02', '2026-10-05'], precos: { VOO: [100, 100, 100], USDBRL: [5, 5, 5.5], IBOV: [1, 1, 1] }, cdi: {}, ipca: {} };
+  const r = R.calcular({ historico: h, movimentos: [{ data: '2026-10-02', papel: 'VOO', qtd: 1, tipo: 'compra' }], ativos: [{ ticker: 'VOO', classe: 'etfs', moeda: 'USD', qtd: 1, pm: 100 }] });
+  assert.deepEqual(r.incluidos, ['VOO']);
+  perto(r.investido[r.investido.length - 1], 500, 0.01);
+  perto(r.valor[r.valor.length - 1], 550, 0.01);
+  perto(r.total.carteira, 10, 0.01);
 });

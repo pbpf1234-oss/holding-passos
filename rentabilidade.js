@@ -69,7 +69,8 @@
     // 1) quem entra
     const papeis = new Set(movs.map(m => m.papel));
     for (const a of ativos || []) if (a && a.ticker && a.classe !== 'caixa' && Number(a.qtd) > 0) papeis.add(a.ticker);
-    const fora = [], ok = new Set(), px = {};
+    const fora = [], ok = new Set(), px = {}, usd = new Set();
+    const fxUSD = ffill((H.precos || {}).USDBRL, n);   // ativo cotado em dolar: fechamento em US$ x dolar do mesmo dia
     for (const p of [...papeis].sort()) {
       const a = ativoDe[p];
       if (a && a.classe === 'caixa') continue;
@@ -77,9 +78,12 @@
       const soma = Math.round(ms.reduce((s, m) => s + m.q, 0) * 1e8) / 1e8;
       if (!ms.length) { fora.push({ papel: p, motivo: 'sem histórico de compras com data' + (a && a.classe === 'tesouro' ? ' (título do Tesouro)' : a && a.moeda === 'USD' ? ' (ativo no exterior)' : a && a.classe === 'cripto' ? ' (Bitcoin)' : '') }); continue; }
       if (Math.abs(soma - atual) > 1e-6) { fora.push({ papel: p, motivo: `compras registradas (${soma}) não fecham com a posição atual (${atual})` }); continue; }
-      if (a && a.moeda && a.moeda !== 'BRL') { fora.push({ papel: p, motivo: 'cotado em dólar (fora do cálculo por enquanto)' }); continue; }
-      const s = ffill((H.precos || {})[p], n);
+      const ehUSD = !!(a && a.moeda === 'USD');
+      if (a && a.moeda && a.moeda !== 'BRL' && !ehUSD) { fora.push({ papel: p, motivo: 'moeda ' + a.moeda + ' sem câmbio no histórico' }); continue; }
+      if (ehUSD && !fxUSD) { fora.push({ papel: p, motivo: 'cotado em dólar e sem dólar histórico' }); continue; }
+      let s = ffill((H.precos || {})[p], n);
       if (!s) { fora.push({ papel: p, motivo: 'sem cotação histórica' }); continue; }
+      if (ehUSD) { s = s.map((v, i) => v * fxUSD[i]); usd.add(p); }
       px[p] = s; ok.add(p);
     }
     // grupos de incorporacao (papeis com movimento "incorporacao" na mesma data): entram juntos ou saem juntos
@@ -108,8 +112,14 @@
       const vendas = movIdx.filter(m => gs.includes(m.papel) && m.tipo !== 'incorporacao' && m.q < 0);
       const B = compras.reduce((s, m) => s + m.q * px[m.papel][m.i], 0);
       let T = 0, semPm = false;
-      for (const p of gs) { const a = ativoDe[p], q = a ? Number(a.qtd) || 0 : 0; if (q > 0) { if (a.pm > 0) T += q * a.pm; else semPm = true; } }
-      for (const m of vendas) { const a = ativoDe[m.papel]; T += -m.q * (a && a.pm > 0 ? a.pm : px[m.papel][m.i]); }
+      for (const p of gs) {
+        const a = ativoDe[p], q = a ? Number(a.qtd) || 0 : 0; if (!(q > 0)) continue; if (!(a.pm > 0)) { semPm = true; continue; }
+        if (usd.has(p)) { // custo em US$ (qtd x PM) convertido pelo dolar do dia de cada compra
+          const cs = compras.filter(m => m.papel === p), qc = cs.reduce((x, m) => x + m.q, 0);
+          T += qc > 0 ? a.pm * cs.reduce((x, m) => x + m.q * fxUSD[m.i], 0) * (q / qc) : q * a.pm * fxUSD[n - 1];
+        } else T += q * a.pm;
+      }
+      for (const m of vendas) { const a = ativoDe[m.papel]; T += -m.q * (a && a.pm > 0 ? a.pm * (usd.has(m.papel) ? fxUSD[m.i] : 1) : px[m.papel][m.i]); }
       const k = !semPm && B > 0 && T > 0 ? T / B : 1;
       if (semPm) avisos.push(`${gs.join(', ')}: sem preço médio; compras avaliadas pelo fechamento do dia.`);
       for (const m of compras) fluxoMov.set(m, m.q * px[m.papel][m.i] * k);
