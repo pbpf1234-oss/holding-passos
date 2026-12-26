@@ -774,13 +774,16 @@
     }
   ],
   "naoConfirmado": [
-    "Fonte de pagamento dos ~R$ 462 mi de parcelas de compra em 2027 e tratamento contábil do IPCA + 8% (o relatório de nov/26 não menciona o IPCA + 8%; a fonte é o fato relevante FNET 1397977).",
-    "Guidance do 1S27 e termos, data e quórum da assembleia de consolidação (PVBI, RBRP, RBRK, TOPP, BLMO, PATC).",
-    "Número de cotas atual: o relatório usa 11.817.767; o informe mensal mostra 14.413.638; 11.817.767 + 2.939.082 da 10ª emissão dá 14.756.849. A diferença de 343.211 cotas não foi conciliada.",
-    "Inquilino de cada imóvel e seu peso (o relatório só traz os 6 maiores do fundo e o setor por imóvel vem do informe CVM de set/26, anterior às compras).",
-    "Endereço de JMA, IPO (número), Spot Leblon, Módulo Rebouças, Pátio São Paulo, One Eleven e Alegria: o fundo não informa nos documentos lidos.",
-    "Aluguel em reais por inquilino e inadimplência: o relatório não informa.",
-    "Documentos protocolados depois de 10/12/2026 (exceto os fatos relevantes de 15 e 21/12 já lidos)."
+    "RESOLVIDO (endereço e inquilino por imóvel das compras de nov/dez): lidos nos fatos relevantes e slides oficiais, JMA (Rua Henrique Monteiro, 22, Pinheiros; Playtech 28% da área, Paladium 18%, Open Finance 9% etc.), IPO (Rua Joaquim Floriano, 430, Itaim; vago), Pátio São Paulo (Av. Rebouças, 2.410; dação dos 7º e 8º andares), One Eleven (Rua Pequetita, 111; 100% WeWork até 29/06/2038), Spot Leblon (Rua Almirante Guilhem, 378; 7 inquilinos, só setores), Módulo Rebouças (100% Nu Pagamentos, renovado até 2030) e Rochaverá Torre D (Av. das Nações Unidas, 14.171; 6 inquilinos nomeados). FNET 1397977, 1390198, 1393468, 1399096, 1418106.",
+    "RESOLVIDO (número de cotas): o informe mensal de 11/2026 mostra 14.413.638 cotas (FNET 1413218). O gerencial usa 11.817.767 cotas porque as cotas da 10ª emissão ainda eram recibos (298.536 recibos na tabela da p. 12). A diferença de 343.211 cotas entre 11.817.767 + 2.939.082 e 14.413.638 continua sem explicação em qualquer documento: o fundo não informa isso (procurado em: gerencial nov/26, informe mensal nov/26, anúncio de encerramento da 10ª emissão).",
+    "Fonte de pagamento das parcelas de compra de 2027 (R$ 363 mi no balanço de nov/26, mais Torre D e Módulo adicional): o fundo não informa isso (procurado em: gerencial nov/26, fatos relevantes de 23/11 a 21/12, apresentação do gestor de 11/12, ata da AGE de jul/26). O que os documentos mostram: a 10ª emissão levantou R$ 431,2 mi (FNET 1413984) e a Parcela Final de JMA/IPO/Pátio vence em 31/08/2027 (FNET 1397977).",
+    "Tratamento contábil do IPCA + 8% a.a. da Parcela Final (se passa pelo resultado ou pelo valor do imóvel): o fundo não informa isso (procurado em: gerencial nov/26, fato relevante 30/11, esclarecimentos de set/26). Cálculo de R$ 0,18 por cota ao mês segue como conta do Mirante.",
+    "Guidance de 1S27: o fundo não informa isso (procurado em: gerencial nov/26, apresentação de 11/12). Só há o guidance de 2S26 (R$ 0,85 por cota).",
+    "Consolidação 2027 (PVBI11, RBRP11, RBRK11, PATC11, BLMO11, TOPP11): ACHADO em fonte oficial, apresentação do gestor de 11/12/2026 (FNET 1409267), status 'Visão 2027', depende de aprovação em assembleia, e gerencial nov/26 p. 9 (AGE em estudo). Termos de troca, data e quórum: o fundo não informa isso (procurado em: gerencial, apresentação, comunicados de 04/12 e 11/12). Fusão também publicada pela imprensa (fonte não oficial) com o mesmo conteúdo.",
+    "Aluguel em reais por inquilino e inadimplência: o fundo não informa isso (procurado em: gerencial nov/26 e anteriores, informe mensal e trimestral, fatos relevantes de aquisição).",
+    "Resultado da compra do BMLC11 (portfólio de R$ 107,483 mi, ofício CVM 219/2026): o fundo não informa isso (procurado em: gerencial nov/26, lista de documentos do Fundos.NET até 26/12, apresentação de 11/12). A resposta de 23/09/2026 diz que a avaliação independente ainda estava pendente.",
+    "Demonstrações financeiras 2025 do HGRE11 (FNET 1144637): não conseguiu ler. O PDF é criptografado (AES) e este ambiente não abre; o dono precisa salvar uma cópia sem senha. O auditor consta como Ernst & Young pelo informe anual 2025 (FNET 1150656).",
+    "Documentos protocolados depois de 21/12/2026: não conferidos."
   ],
   "fontesNaoOficiais": [
     {
@@ -799,5 +802,164 @@
       "oQueFaltaNoOficial": "Série de preço e CDI vêm da Economatica, não de documento do fundo."
     }
   ],
-  "recomendacaoNaoDependeDeFonteNaoOficial": "A recomendação (AGUARDAR, teto 3%) se apoia em documentos oficiais: balanço do relatório gerencial (parcelas a pagar R$ 363 mi), fato relevante FNET 1397977 (IPCA + 8% em 31/08/2027), 10ª emissão FNET 1413984, vacância e IPO vago. Com o preço oficial de 30/11 (R$ 116,00) o P/VP é 0,77 e a conclusão não muda. IFIX Office, retorno e CDI são só contexto."
+  "recomendacaoNaoDependeDeFonteNaoOficial": "A recomendação (AGUARDAR, teto 3%) se apoia em documentos oficiais: balanço do relatório gerencial (parcelas a pagar R$ 363 mi), fato relevante FNET 1397977 (IPCA + 8% em 31/08/2027), 10ª emissão FNET 1413984, vacância e IPO vago. Com o preço oficial de 30/11 (R$ 116,00) o P/VP é 0,77 e a conclusão não muda. IFIX Office, retorno e CDI são só contexto.",
+  "dossie": {
+    "data": "2026-12-26",
+    "aviso": "Só informação pública de documento oficial. Sinal não é acusação: é ponto para o conselho acompanhar. Nada de vida particular.",
+    "quemManda": {
+      "gestora": "Patria Investimentos Ltda. Diretora de contato com a CVM nos ofícios: Amanda Gonçalves Stangalin. CEO de Real Estate Brasil: Rodrigo Abbud (apresentação FNET 1409267, 11/12/2026). Nome do gestor responsável pelo fundo: o fundo não informa nos documentos lidos (procurado em: informe anual 2025, gerencial, apresentação).",
+      "administradora": "Banco Genial S.A. até 30/09/2026. Desde 01/10/2026: Genial Investimentos Corretora de Valores Mobiliários S.A. (CNPJ 27.652.684/0001-62). Motivo publicado: reorganização societária do Grupo Genial; o processo CVM 19957.007007/2025-48 dispensou assembleia; mesma equipe e mesmo diretor responsável (Rodrigo de Godoy). Fontes: FNET 1338094 e 1354516.",
+      "taxaAdministracao": "1,0% a.a. sobre o valor de mercado (regulamento vigente, FNET 1337907); segregação da taxa passou à plataforma ANBIMA de Transparência de Taxas (comunicado de 22/05/2026).",
+      "mudancasRecentes": "Troca da administradora em 01/10/2026 (acima). Novo regulamento em 01/10/2026 (FNET 1338214). Sem troca de gestora nos documentos lidos."
+    },
+    "negociacoes": "O fundo não informa isso (procurado em: informe mensal e anual, lista de documentos do Fundos.NET, atas). FII não tem o formulário de valores mobiliários negociados por administradores que a CVM exige das companhias abertas. Compras de cotas do HGRE11 pela gestora ou partes ligadas: não publicadas. Pessoas vinculadas na 10ª emissão: nenhuma (FNET 1413984).",
+    "atas": [
+      {
+        "data": "2026-05-25",
+        "tipo": "AGO",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1272477",
+        "decisao": "Aprovou as demonstrações financeiras de 2025. Quórum de 1,21% das cotas; 0,79% aprovar, 0,02% reprovar, 0,39% abstenção. Mesa: Rodrigo de Godoy e Cintia Sant'ana de Oliveira.",
+        "oQueMuda": "Nada na gestão; baixa participação dos cotistas."
+      },
+      {
+        "data": "2026-07-31",
+        "tipo": "AGE por consulta formal (15 a 30/07)",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1272423",
+        "decisao": "Aprovou a 10ª emissão por 85,33% dos votos computáveis (quórum 5,50% das cotas: 4,48% aprovar, 0,77% reprovar, 0,25% abster). Até R$ 700 mi, investidores profissionais, custo de distribuição até 2,90%, recibos a 77,5% do CDI.",
+        "oQueMuda": "Entraram R$ 431,2 mi (2.939.082 cotas a R$ 146,64), menos que o teto: o mercado absorveu 62% do pedido."
+      }
+    ],
+    "partesRelacionadas": "Coordenador líder da 10ª emissão: Itaú BBA; comissão de R$ 1,83 por cota paga pela gestora, não pelo fundo (FNET 1413984). Cotas de outros fundos da própria Patria em carteira em 31/12/2025 (informe anual 1150656): JSRE11 R$ 9,83 mi (fundo de outra gestora), BTLG11 R$ 7,33 mi, RBRP11 R$ 5,33 mi (RBRP11 está na lista de fusão de 2027), RCRB11 R$ 4,34 mi, KORE11, AIEC11, SARE11 e 2 CRIs. Jatobá: três fundos da casa têm unidades no mesmo prédio (CBOP11, HGRE11 e SPTW11; Forbes, fonte não oficial).",
+    "auditor": "Ernst & Young Auditores Independentes (informe anual 2025, FNET 1150656). Troca de auditor: não identificada. Parecer 2025: não conseguiu ler (PDF criptografado, FNET 1144637).",
+    "processos": [
+      {
+        "tipo": "CVM",
+        "resumo": "Ofício 219/2026/CVM/SSE/GSEC-1 (18/09/2026, processo 19957.015110/2026-42): a CVM intimou a gestora e a administradora sobre a proposta de compra de toda a carteira de imóveis do BMLC11 por R$ 107.483.000 (até 40% em cotas da 10ª emissão, 30% à vista, 30% em até 6 meses com IPCA). A proposta de 04/08/2026 foi comunicada antes ao mercado à Capitânia, gestora do fundo que tinha 278.432 cotas do BMLC11 (~25% do PL). Cinco perguntas: laudo/assembleia para pagamento em bens, motivo do contato direto, pedido de voto ou apoio, participações cruzadas e conflito, método de preço. Multa por descumprimento: R$ 5.000 por dia.",
+        "respostaDoFundo": "Resposta de 23/09/2026: não há integralização em bens (é compra e venda); contato só informativo; nenhum voto ou apoio pedido ou recebido; sem relação societária, contratual ou de conflito com a Capitânia; Capitânia não tinha cotas do HGRE11 em 30/06/2026; preço pelo valor patrimonial do informe de março/2026; avaliação independente ainda pendente; alienação fiduciária e ajuste de preço de até 2%.",
+        "situacao": "Desfecho da CVM e da compra: o fundo não informa isso (procurado em: gerencial nov/26, lista Fundos.NET).",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1328749"
+      },
+      {
+        "tipo": "Judicial",
+        "resumo": "Torre Martiniano: mandado de segurança e agravo sobre irregularidade no CEDI (documento municipal), processos 1098860-20.2024.8.26.0053 e 2391873-37.2024.8.26.0000, risco \"possível\", R$ 10 mil. Ação de obrigação de não fazer (muro do estacionamento vizinho). Três ações trabalhistas de empregados da Incorbase (R$ 88 mil, R$ 54 mil, R$ 237 mil), \"possível\".",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1150656"
+      },
+      {
+        "tipo": "Credor",
+        "resumo": "O fundo é credor em recuperação judicial da Incorbase (R$ 33,3 mi, ~1,3% do PL) e de ATMA/LIG Corp (R$ 1,40 bi no total do processo).",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1150656"
+      }
+    ],
+    "politica": "Não se aplica (FII, sem controle estatal).",
+    "entrevistas": [
+      {
+        "veiculo": "Meet the Managers Real Estate (Patria, transmissão aberta pela primeira vez)",
+        "data": "2026-12-11",
+        "quem": "Rodrigo Abbud, sócio e CEO de Real Estate Brasil",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1409267",
+        "pontos": [
+          "12 movimentações de portfólio em 2026: R$ 1 bi em 7 aquisições e R$ 270 mi em 5 vendas; ganho de capital de R$ 85 mi (R$ 9,56 por cota) segundo a apresentação oficial.",
+          "Escritórios da casa somam R$ 8,0 bi em 12 FIIs; tripé localização, qualidade e controle.",
+          "Frase em coletiva, relatada pela Forbes (fonte não oficial): \"Só a qualidade vai funcionar como uma defesa da oscilação e da ciclicidade do mercado.\""
+        ],
+        "promessas": [
+          "PROMESSA (apresentação oficial, \"Visão 2027\"): consolidar PVBI11, RBRP11, RBRK11, PATC11, BLMO11 e TOPP11 no HGRE11 e trocar o nome, sujeito à aprovação em assembleia. Imprensa diz que o plano de longo prazo é um único fundo com os 12 de escritórios (fonte não oficial)."
+        ],
+        "confere": "Os números de movimentações e ganho vêm do material oficial; a consolidação ainda não tem proposta registrada nem relação de troca."
+      }
+    ],
+    "sinais": [
+      {
+        "sinal": "Ofício da CVM sobre a tentativa de compra do BMLC11: contato com a Capitânia antes da divulgação ao mercado. A resposta do fundo nega conflito e pedido de voto; desfecho desconhecido.",
+        "gravidade": "media",
+        "fonte": "FNET 1328749",
+        "data": "2026-09-23"
+      },
+      {
+        "sinal": "Rochaverá Torre D: Drinstats (apostas esportivas) comunicou saída antecipada em nov/26; o fundo recebe em jan/27 o equivalente a 12,7 meses de aluguel como multa e ressarcimento, e a ocupação física cai a 59% depois da saída (nota dos slides).",
+        "gravidade": "media",
+        "fonte": "FNET 1418106",
+        "data": "2026-12-21"
+      },
+      {
+        "sinal": "Parcela Final de ~R$ 257,8 mi (valor de face) vence em 31/08/2027, corrigida por IPCA e IPCA + 8% a.a. desde jan/27; fonte de pagamento não informada. O saldo contábil de JMA, IPO e Pátio no balanço de nov/26 é R$ 245,9 mi.",
+        "gravidade": "media",
+        "fonte": "FNET 1397977",
+        "data": "2026-11-30"
+      },
+      {
+        "sinal": "10ª emissão saiu 38% menor que o pedido (R$ 431,2 mi contra R$ 700 mi), com cotas a R$ 146,64, ~32% acima do preço de 23/12/2026; 99,9% das cotas foram para fundos de investimento.",
+        "gravidade": "media",
+        "fonte": "FNET 1413984",
+        "data": "2026-12-15"
+      },
+      {
+        "sinal": "Plano de consolidar 6 fundos da própria Patria no HGRE11 com troca pelo valor patrimonial, enquanto o HGRE11 negocia a 0,74 do VP e o IFIX Office a 0,75: o cotista do HGRE11 pode ser diluído se a troca for por VP. Conflito de interesse estrutural, sem proposta ainda.",
+        "gravidade": "media",
+        "fonte": "FNET 1409267",
+        "data": "2026-12-11"
+      },
+      {
+        "sinal": "Litígio sobre o CEDI da Torre Martiniano (risco \"possível\", R$ 10 mil) e ações trabalhistas da Incorbase.",
+        "gravidade": "baixa",
+        "fonte": "FNET 1150656",
+        "data": "2026-03-31"
+      },
+      {
+        "sinal": "Oscilação atípica de −4,52% em 26/08/2026 questionada pela B3; a administradora disse não ter conhecimento de outros fatos. Sem desdobramento.",
+        "gravidade": "baixa",
+        "fonte": "FNET 1302623",
+        "data": "2026-08-27"
+      },
+      {
+        "sinal": "Troca da administradora em 01/10/2026 por reorganização do grupo, com mesma equipe e dispensa de assembleia pela CVM.",
+        "gravidade": "baixa",
+        "fonte": "FNET 1338094",
+        "data": "2026-10-01"
+      },
+      {
+        "sinal": "Cotas de fundos que a Patria pretende absorver (RBRP11) estão na carteira do HGRE11, pequeno em relação ao PL.",
+        "gravidade": "baixa",
+        "fonte": "FNET 1150656",
+        "data": "2025-12-31"
+      }
+    ],
+    "fontes": [
+      {
+        "nome": "Ofício CVM 219/2026 e resposta (54 p.)",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1328749",
+        "data": "2026-09-23"
+      },
+      {
+        "nome": "Atas AGO 25/05 e AGE jul/26",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1272477",
+        "data": "2026-07-31"
+      },
+      {
+        "nome": "Anúncio de encerramento da 10ª emissão",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1413984",
+        "data": "2026-12-15"
+      },
+      {
+        "nome": "Apresentação Meet the Managers Real Estate",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1409267",
+        "data": "2026-12-11"
+      },
+      {
+        "nome": "Informe anual 2025",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1150656",
+        "data": "2026-03-31"
+      },
+      {
+        "nome": "Fatos relevantes de aquisição (JMA/IPO/Pátio, One Eleven, Spot, Módulo, Torre D)",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1397977",
+        "data": "2026-12-21"
+      },
+      {
+        "nome": "Forbes Real Estate, coletiva de Abbud (fonte não oficial)",
+        "url": "https://forbes.com.br/forbes-money/forbes-real-estate/2026/12/patria-consolida-fiis-escritorios-hgre11/",
+        "data": "2026-12-11"
+      }
+    ]
+  }
 }
