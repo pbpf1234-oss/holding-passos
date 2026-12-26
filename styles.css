@@ -794,3 +794,9 @@ summary.pa-h2 { cursor: pointer; margin-top: var(--s2); }
 .pa-msg.pa-dest { border-left: 3px solid var(--gold); font-weight: 600; }
 .pa-msg.pa-bom { border-left: 3px solid var(--ok); }
 .pa-msg.pa-preoc { border-left: 3px solid var(--warn); }
+.pa-docs { list-style: none; padding: 0; margin: 0; }
+.pa-doc { display: flex; align-items: center; gap: var(--s2); padding: 10px 0; border-bottom: 1px solid var(--line); }
+.pa-doc > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pa-doc small { color: var(--mut); font-size: var(--t-xs); }
+.pa-doc b { font-size: var(--t-sm); font-weight: 600; overflow-wrap: anywhere; }
+.pa-doc .btn { flex: none; }

@@ -1,0 +1,165 @@
+{
+  "ticker": "ALUP4",
+  "data": "2026-12-26",
+  "autor": "Faisca (especialista de Energia Elétrica)",
+  "conversa": {
+    "oQueFaz": "A Alupar é uma empresa privada brasileira de energia. O negócio principal é a transmissão: ela é dona de linhas de alta tensão que levam a energia das usinas até as cidades, e o governo paga um valor fixo por ano pelo uso delas. Também tem usinas de geração (hidrelétricas, eólicas e solares) e projetos de transmissão no Chile e no Peru. A ação ALUP4 é a preferencial (PN). A empresa também tem a unit ALUP11, que junta ações ON e PN.",
+    "comoGanhaDinheiro": "Na transmissão, a empresa recebe todo ano um valor chamado RAP (Receita Anual Permitida), definido pela ANEEL e corrigido pela inflação. Ela recebe esse valor mesmo que a energia transportada seja grande ou pequena, por isso a receita é previsível e sem risco de demanda. Na geração, o resultado depende do preço da energia e do clima (as eólicas e solares sofrem com o corte de energia, o curtailment). O resultado regulatório é a conta que a empresa usa para mostrar o lucro como se o contrato fosse pago ano a ano. O resultado societário, o do balanço oficial, tem ganhos e perdas contábeis de um ano para o outro e oscila mais.",
+    "ultimoResultado": "O 3T26 (julho a setembro de 2026) foi estável no resultado regulatório: receita de R$ 980,3 milhões (+9,2%), Ebitda de R$ 773,2 milhões (+4,0%), lucro de R$ 214,2 milhões (-2,6%) e margem de 78,9% (era 82,8%). Pelo resultado societário (o do balanço), o lucro foi de R$ 133,5 milhões, 72,7% menor que no 3T25, porque o trimestre de comparação tinha um ganho não recorrente. A dívida líquida é de R$ 9.701,2 milhões, 3,2 vezes o Ebitda, e o caixa é de R$ 5,5 bilhões. A empresa aprovou R$ 69,2 milhões em dividendos, o equivalente a R$ 0,07 por ação. Resumo: o negócio é estável, mas a dívida é alta e o dividendo é pequeno.",
+    "oQueEstaBom": [
+      "A receita da transmissão vem do governo e é corrigida pela inflação. Não depende do consumo de energia.",
+      "O resultado regulatório cresce: receita +9,2% e Ebitda +4,0% no 3T26.",
+      "O lucro dos controladores fechou 2025 em R$ 1.216 milhões, o maior da série de 10 anos da CVM, e o ROE médio dos últimos 5 anos ficou em cerca de 13,2% (cálculo do especialista a partir da CVM), de forma estável.",
+      "A empresa tem R$ 5,5 bilhões em caixa, o que cobre os vencimentos de curto prazo com folga.",
+      "A empresa disputou o leilão de transmissão 04/2026 e não levou lotes quando o deságio médio foi de cerca de 50%. Isso mostra disciplina: a Alupar não pagou preço baixo demais por RAP nova.",
+      "O preço está perto do valor contábil: P/VP de 1,07 e P/L de 10,1."
+    ],
+    "oQuePreocupa": [
+      "O dividendo é muito baixo. São R$ 0,22 por ação em 12 meses (R$ 0,01 em abril e R$ 0,07 em cada um dos 3 trimestres seguintes). Sobre o preço de R$ 10,51, o rendimento é de cerca de 2,1%. A Taesa, uma transmissora comparável, paga quase todo o lucro regulatório (cerca de 8% ao ano, segundo fonte secundária).",
+      "A base antiga mostrava R$ 0,33 por ação. Os R$ 0,11 a mais foram um dividendo adicional aprovado em 18/12/2025 ligado a uma arbitragem da TNE, que não se repete. Por isso o Comitê usa R$ 0,22.",
+      "A dívida líquida é de R$ 9,7 bilhões, ou 3,2 vezes o Ebitda, e a empresa segue construindo: o projeto TPC entra em operação em 2030 e o do Chile em 2031. Até lá, o investimento não gera receita e o dividendo fica baixo.",
+      "O lucro por ação recorrente não está confirmado. A faixa vai de R$ 0,70 (resultado regulatório anualizado) a R$ 1,19 (societário). O número de R$ 1,04 usado pela base é o lucro contábil de 12 meses da CVM (R$ 1,03 bilhão ÷ 988,9 milhões de ações), que inclui ganhos pontuais.",
+      "Parte do lucro vai para os sócios minoritários das subsidiárias: nos 12 meses até setembro de 2026, R$ 662 milhões dos R$ 1,69 bilhão de lucro consolidado, ou 39%. O que sobra para o acionista da Alupar é menos do que o lucro total sugere.",
+      "A ação PN tem pouca liquidez, ou seja, poucos negócios por dia. Isso dificulta comprar ou vender grandes quantidades sem mexer no preço. A unit ALUP11 é mais líquida, mas o papel da carteira é a ALUP4.",
+      "A margem regulatória caiu de 82,8% para 78,9%. A queda indica que os custos subiram mais que a receita.",
+      "O ROE de 10,6% em 12 meses é menor que os 14% de retorno que a casa exige."
+    ],
+    "indicadores": [
+      {
+        "nome": "Preço",
+        "valor": "R$ 10,51",
+        "fonte": "Base do Comitê, fechamento de 23/12/2026 (carteira_dados.json); Status Invest mostrava R$ 10,66 em 26/12/2026; série mensal em cotacoes_longas.json",
+        "frase": "É o último preço de fechamento da base. A ação oscila pouco: fica entre R$ 10 e R$ 11,40 desde outubro de 2025."
+      },
+      {
+        "nome": "Lucro por ação (LPA) 12 meses",
+        "valor": "R$ 1,04 (não confirmado como recorrente)",
+        "fonte": "CVM, ITR 3T26 (fundamentos/ALUP4.json): lucro dos controladores R$ 1,03 bi ÷ 988,9 mi de ações. Faixa possível de R$ 0,70 a R$ 1,19, conforme BTG Radar de Resultados 3T26",
+        "frase": "É o lucro contábil dividido pelas ações. Não sabemos quanto desse valor se repete, por isso o Comitê exibe esse número como não confirmado."
+      },
+      {
+        "nome": "P/L (preço ÷ lucro por ação)",
+        "valor": "10,1x",
+        "fonte": "Cálculo da base: R$ 10,51 ÷ R$ 1,04 (carteira_dados.json, val.pl)",
+        "frase": "O P/L diz em quantos anos o lucro paga o preço da ação. Aqui são cerca de 10 anos. Como o lucro por ação não está confirmado, esse número pode mudar."
+      },
+      {
+        "nome": "P/VP (preço ÷ patrimônio por ação)",
+        "valor": "1,07x",
+        "fonte": "Cálculo da base: R$ 10,51 ÷ R$ 9,78. Patrimônio dos controladores R$ 9,669 bi em 30/09/2026 (CVM, ITR 3T26) ÷ 988,9 mi de ações",
+        "frase": "Você paga R$ 1,07 para cada R$ 1,00 de patrimônio do acionista. Está perto do valor contábil, mas o patrimônio rende só 10,6% ao ano."
+      },
+      {
+        "nome": "Dividendos recorrentes nos últimos 12 meses (DPA)",
+        "valor": "R$ 0,22 por ação (cerca de 2,1%)",
+        "fonte": "RI Alupar, Dividendos: R$ 0,01 (16/04/2026) + 3 × R$ 0,07. Com o adicional de R$ 0,11 de dez/2025, seriam R$ 0,33 (não recorrente)",
+        "frase": "É o que a empresa pagou de forma regular. O rendimento de 2,1% é baixo para uma transmissora. O adicional de R$ 0,11 não se repete."
+      },
+      {
+        "nome": "ROE (retorno sobre o patrimônio) 12 meses",
+        "valor": "10,6%",
+        "fonte": "Cálculo da base: R$ 1,04 ÷ R$ 9,78; confere com o ROE de 10,66% da CVM (ITR 3T26)",
+        "frase": "O ROE mostra quanto a empresa ganha para cada R$ 100 do patrimônio. Aqui são R$ 10,60, abaixo dos 14% que a casa exige. Como o LPA não está confirmado, esse número também não está."
+      },
+      {
+        "nome": "ROE médio de 5 anos (2021 a 2025)",
+        "valor": "13,2%",
+        "fonte": "Cálculo do especialista a partir de fundamentos/ALUP4.json (CVM): 17,0%, 13,2%, 9,4%, 13,2% e 13,3%. A base usa 13,2%",
+        "frase": "A média confere com a da base. O retorno ficou abaixo de 14% (o custo de capital da casa) em todos os anos desde 2022."
+      },
+      {
+        "nome": "Dívida líquida ÷ Ebitda",
+        "valor": "3,2x (regulatório)",
+        "fonte": "BTG Radar de Resultados 3T26 (sobre o release da Alupar): dívida líquida R$ 9.701,2 mi. A CVM calcula 3,06x (R$ 9,72 bi ÷ Ebitda de 12 meses R$ 3,18 bi)",
+        "frase": "Dívida líquida é o que a empresa deve menos o caixa. A conta diz que ela levaria cerca de 3,2 anos de Ebitda para quitar. Para transmissão regulada é aceitável, mas deixa pouco espaço para pagar mais dividendo."
+      },
+      {
+        "nome": "Payout (fatia do lucro paga como dividendo)",
+        "valor": "29% em 2025",
+        "fonte": "CVM, DFP 2025 (fundamentos/ALUP4.json): proventos declarados R$ 356,0 mi ÷ lucro dos controladores R$ 1.215,6 mi",
+        "frase": "Em 2025 a Alupar declarou 29 centavos de cada R$ 1,00 de lucro como dividendo. A empresa retém a maior parte para construir novas linhas. É por isso que o rendimento é baixo."
+      }
+    ],
+    "oQueFazer": "AGUARDAR ALUP4. O Comitê de hoje mantém a Alupar com teto de 2,5% da carteira, sem pedir venda e sem nova ordem de compra. O motivo: a transmissão é um negócio regulado de boa qualidade, mas o acionista de PN recebe pouco (rendimento de cerca de 2,1%), a dívida está em 3,2 vezes o Ebitda, o lucro regulatório está em -2,6% e a liquidez da PN é baixa. O lucro por ação recorrente não está confirmado (faixa de R$ 0,70 a R$ 1,19) e deve aparecer assim na tela. O preço máximo do motor é R$ 5,46 (DCF de R$ 6,82 menos 20% de margem), e o teto de Bazin é R$ 3,67. Pela régua do especialista, o preço máximo é R$ 7,00. O preço atual (R$ 10,51) está acima de todos. O que muda a leitura: preço de R$ 7,00 ou menos, um payout maior ao fim do ciclo de obras, ou a dívida chegando a 2,8 vezes o Ebitda. Não é caso de vender: a empresa não corre risco de quebra e a posição é pequena."
+  },
+  "dcfSimples": {
+    "frases": [
+      "O DCF (fluxo de caixa descontado) pergunta: quanto dinheiro essa empresa deve gerar para o acionista nos próximos 10 anos, trazido a valor de hoje? O motor da casa faz essa conta com os números de carteira_dados.json.",
+      "O ponto de partida é o lucro de R$ 1,04 por ação. Esse número não está confirmado como recorrente (faixa de R$ 0,70 a R$ 1,19), então o resultado do DCF herda essa incerteza. A conta supõe que a empresa reinvista parte do lucro (crescimento g de 3,5% ao ano dividido pelo ROE de 10,63%) e distribua o resto. Sai um fluxo para o acionista de R$ 0,68 por ação no primeiro ano, chegando a R$ 1,02 no décimo.",
+      "Cada fluxo é descontado à taxa de 14% ao ano (o Ke, o retorno que a casa exige). Os 10 anos valem R$ 4,11 por ação hoje. Depois do décimo ano, a conta assume que a empresa continua gerando para sempre, crescendo 3,5% ao ano, o que soma R$ 2,71 (40% do total).",
+      "O resultado é um DCF de R$ 6,82 por ação. O preço de hoje é R$ 10,51, ou seja, 54% acima do valor da conta.",
+      "A casa exige margem de segurança de 20% para esta ação. O preço máximo de compra pelo motor é então R$ 6,82 × 0,80 = R$ 5,46. O preço está 1,9 vez esse máximo.",
+      "Outras réguas da casa: o Bazin (dividendo recorrente de R$ 0,22 dividido por 6% de rendimento mínimo) dá R$ 3,67, e o Graham (conta que cruza lucro e patrimônio) dá R$ 15,13. A regra é usar o menor entre o Bazin e o DCF com margem, por isso o teto fica em R$ 3,67. O Bazin pesa muito aqui porque a empresa paga pouco dividendo, e não porque o negócio seja ruim.",
+      "O ROE de 10,63% fica abaixo do Ke de 14%. Por isso o valor justo pelo patrimônio fica abaixo do patrimônio: cerca de R$ 7,40 (patrimônio de R$ 9,78 × 10,6% ÷ 14%). Com o ROE médio de 5 anos (13,2%, que não é o de hoje) subiria para cerca de R$ 9,20.",
+      "O que faria o valor subir: a empresa pagar mais dividendo depois das obras, a dívida cair, o ROE voltar acima de 14% ou o LPA recorrente ser confirmado na parte de cima da faixa. O que faria o valor cair: o LPA recorrente ficar perto de R$ 0,70, atraso nas obras ou a margem regulatória continuar caindo.",
+      "O motor marcou esse DCF como válido (dcfValido = verdadeiro). A incerteza vem do LPA, não da conta em si."
+    ],
+    "numeros": {
+      "precoMercado": 10.51,
+      "dataPreco": "2026-12-23",
+      "lpa12mSocietario": 1.04,
+      "lpaObservacao": "não confirmado como recorrente; faixa de 0,70 a 1,19",
+      "vpa": 9.78,
+      "dpa12mRecorrente": 0.22,
+      "ke": 0.14,
+      "g": 0.035,
+      "gInicial": 0.04,
+      "roe12m": 0.1063,
+      "dcfDoMotorPorAcao": 6.82,
+      "pvFluxos10a": 4.11,
+      "pvTerminal": 2.71,
+      "margemExigidaPct": 20,
+      "precoMaxCompraMotor": 5.46,
+      "bazin": 3.67,
+      "graham": 15.13,
+      "dcfValido": true,
+      "precoMaximoEspecialista": 7.0,
+      "precoMaximoBase": "valor justo pelo patrimônio (VPA x ROE ÷ ke) entre R$ 7,4 e R$ 9,2 com margem, cálculo do especialista; não é a régua oficial do motor"
+    }
+  },
+  "receitaPorNegocio": [],
+  "receitaPorPais": [],
+  "lucroXCotacao": "O lucro dos controladores foi de R$ 0,94 bilhão em 2020, caiu para R$ 0,69 bilhão em 2023, voltou a R$ 1,22 bilhão em 2025 (o maior da série de 10 anos) e ficou em R$ 1,03 bilhão nos 12 meses até setembro de 2026 (CVM). O preço no fim de dezembro de 2020 era R$ 7,91 e hoje é R$ 10,51 (+33%); com os dividendos reinvestidos, a série ajustada do Yahoo multiplicou por cerca de 1,7. A ação subiu de forma lenta e constante, e o lucro oscilou mais que o preço, o que combina com receita regulada (cotacoes_longas.json e fundamentos/ALUP4.json).",
+  "fontes": [
+    {
+      "nome": "Alupar RI, Dividendos e JCP (valor por ação, datas de 2025 e 2026)",
+      "url": "https://ri.alupar.com.br/pt/dividendos",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "ADVFN, Alupar tem queda de 72,7% no lucro do 3T26 e aprova R$ 69,2 milhões em dividendos (resumo do release societário)",
+      "url": "https://br.advfn.com/jornal/2026/11/alupar-tem-queda-de-72-7-no-lucro-do-3t26-e-aprova-r-69-2-milhoes-em-dividendos",
+      "data": "2026-11"
+    },
+    {
+      "nome": "BTG Pactual Content, Alupar: Radar de Resultados 3T26 (resultado regulatório; resumo do release)",
+      "url": "https://content.btgpactual.com/research/home/ultimos-relatorios/relatorio/6af7529e28a6fc3e8dad8941/Alupar-Radar-de-Resultados-3T26",
+      "data": "2026-11"
+    },
+    {
+      "nome": "CVM, dados abertos (DFP 2016-2025 e ITR 2026, consolidado), via fundamentos/ALUP4.json",
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "Status Invest, ALUP4 (preço de 26/12/2026 e número de ações; só referência, não é fonte oficial)",
+      "url": "https://statusinvest.com.br/acoes/alup4",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "Yahoo Finance, ALUP4.SA (série mensal em cotacoes_longas.json)",
+      "url": "https://finance.yahoo.com/quote/ALUP4.SA/",
+      "data": "2026-12-26"
+    }
+  ],
+  "naoConfirmado": [
+    "O lucro por ação recorrente (faixa de R$ 0,70 regulatório anualizado a R$ 1,19 societário); o R$ 1,04 é o lucro contábil de 12 meses da CVM, com ganhos pontuais não separados",
+    "O release original do 3T26 da Alupar: os números regulatórios (receita, Ebitda, margem, dívida líquida de R$ 9.701,2 mi e 3,2x) vêm do resumo do BTG; o lucro societário de R$ 133,5 mi vem do RI e do ADVFN",
+    "A receita anual permitida (RAP) consolidada e o prazo médio das concessões de transmissão",
+    "A receita por negócio e por país: o release original não foi aberto, por isso receitaPorNegocio e receitaPorPais estão vazios (a empresa opera no Brasil, Chile e Peru, mas sem percentuais em fonte primária)",
+    "Se a Taesa paga de fato quase todo o lucro regulatório (DY de cerca de 8%): vem de fonte secundária, usada só como comparação",
+    "A liquidez diária da PN (o critério de liquidez do Cerrado está marcado como não atendido na base, mas o volume diário não foi conferido)",
+    "O fechamento oficial de 24/12/2026 (o preço de R$ 10,51 é o da base de 23/12/2026; o Status Invest mostrava R$ 10,66 em 26/12/2026)",
+    "O prazo de entrada em operação dos projetos TPC (2030) e Chile (2031): vêm do resumo do BTG, não do release"
+  ]
+}

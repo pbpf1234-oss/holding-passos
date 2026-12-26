@@ -146,7 +146,7 @@ test('FUN-08 KLBN4 gerada: bate com o release (12m ate 3T26) e esclarece os nume
 test('FUN-09 arquivos gerados: identidades contabeis e fonte em cada numero', () => {
   const dir = path.join(R, 'fundamentos'); if (!fs.existsSync(dir)) return;
   for (const f of fs.readdirSync(dir).filter(x => /^[A-Z0-9]+\.json$/.test(x))) {
-    const o = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    const o = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); if (o.tipo === 'FII') continue;   // FIIs: FII-03
     for (const p of [...o.anos, o.ttm, ...o.trimestres].filter(Boolean)) {
       if (p.ebitda && p.ebit && p.da) assert.strictEqual(p.ebitda.v, p.ebit.v + p.da.v, f);
       for (const [k, m] of Object.entries(p)) if (m && typeof m === 'object' && 'v' in m && k !== 'acoes') assert.ok(typeof m.f === 'string' && m.f.length > 5, `${f} ${p.ano || p.trimestre || 'ttm'} ${k}`);
@@ -162,4 +162,81 @@ test('FUN-10 cotacoes_longas.json: 15 acoes, IBOV, CDI e IPCA mensais; 10 anos s
   assert.deepStrictEqual(ms, cont);
   assert.ok(Object.keys(c.ibov).length >= 100 && Object.keys(c.cdi).length >= 100 && Object.keys(c.ipca).length >= 100);
   assert.ok(c.cdi['2020-06'] > 0 && c.cdi['2020-06'] < 1);   // CDI de jun/2020: ~0,21% a.m.
+});
+
+// ───────────────────────── FIIs (fundamentos_fii.js) ─────────────────────────
+const FII = require('../fundamentos_fii.js');
+const C0 = '11.839.593/0001-09';
+const L = (extra) => Object.assign({ CNPJ_Fundo_Classe: C0, Versao: '1', __zip: 'inf_x_2026.zip', __arq: 'inf_x.csv' }, extra);
+function fiiSintetico() {
+  return {
+    mensal: {
+      geral: [L({ Data_Referencia: '2026-01-01', Versao: '2', Data_Entrega: '2026-02-10', Segmento_Atuacao: 'Logistica', Nome_Administrador: 'ADM' })],
+      complemento: [L({ Data_Referencia: '2026-01-01', Valor_Patrimonial_Cotas: '100', Patrimonio_Liquido: '1000', Cotas_Emitidas: '10', Total_Numero_Cotistas: '55', Percentual_Dividend_Yield_Mes: '0.008' }),
+        L({ Data_Referencia: '2026-01-01', Versao: '2', Valor_Patrimonial_Cotas: '101', Patrimonio_Liquido: '1010', Cotas_Emitidas: '10', Total_Numero_Cotistas: '56', Percentual_Dividend_Yield_Mes: '0.009' })],
+      ativo_passivo: []
+    },
+    tri: {
+      geral: [L({ Data_Referencia: '2026-03-31', Data_Entrega: '2026-05-10', Quantidade_Cotas_Emitidas: '10' })],
+      resultado_contabil_financeiro: [L({ Data_Referencia: '2026-03-31', Rendimentos_Declarados: '25', Resultado_Liquido_Total_Financeiro: '30' })],
+      imovel: [L({ Data_Referencia: '2026-03-31', Nome_Imovel: 'A', Endereco: 'Rua A', Area: '100', Percentual_Vacancia: '0.1', Percentual_Receitas_FII: '0.6', Classe: 'Imoveis para renda acabados' }),
+        L({ Data_Referencia: '2026-03-31', Nome_Imovel: 'B', Endereco: 'Rua B', Area: '300', Percentual_Vacancia: '0', Percentual_Receitas_FII: '0.4' })],
+      imovel_renda_acabado_inquilino: [L({ Data_Referencia: '2026-03-31', Nome_Imovel: 'A', Setor_Atuacao: 'Varejo', Percentual_Receita_Imovel: '1', Percentual_Receitas_FII: '0.6' })],
+      imovel_renda_acabado_contrato: [], complemento: []
+    }
+  };
+}
+test('FII-01 usa a ultima versao do informe, cada numero com fonte, vacancia ponderada por area e ocupacao = 1 - vacancia', () => {
+  const o = FII.montarFii('BTLG11', FII.FIIS.BTLG11, fiiSintetico());
+  assert.strictEqual(o.meses.length, 1); const m = o.meses[0];
+  assert.strictEqual(m.mes, '2026-01'); assert.strictEqual(m.vpCota.v, 101); assert.strictEqual(m.cotistas.v, 56); assert.strictEqual(m.dyMes.v, 0.009);
+  assert.match(m.vpCota.f, /versao 2/); assert.match(m.vpCota.f, /entregue em 2026-02-10/);
+  const t = o.trimestres[0]; assert.ok(Math.abs(t.vacanciaFisicaPonderada.v - 0.025) < 1e-9);   // (100x0,1 + 300x0)/400
+  assert.strictEqual(t.rendimentoCotaTrimestre.v, 2.5); assert.match(t.rendimentoCotaTrimestre.f, /calculado/);
+  assert.strictEqual(o.imoveis.length, 2); assert.strictEqual(o.imoveis[0].nome, 'A');   // ordenado por peso na receita
+  assert.ok(Math.abs(o.imoveis[0].ocupacao.v - 0.9) < 1e-9); assert.match(o.imoveis[0].endereco.f, /Data_Referencia 2026-03-31/);
+  assert.strictEqual(o.imoveis[0].inquilinos[0].setor, 'Varejo');
+  assert.ok(!('rendimentoCota' in m), 'rendimento mensal em R$ nao existe nos dados abertos: nao se inventa');
+  assert.ok(o.naoConfirmado.some(x => /rendimentoCota/.test(x)));
+});
+test('FII-02 sem area ou sem vacancia: nao calcula a vacancia ponderada (nunca estima); FI-Infra sem informe vai para naoConfirmado', () => {
+  const d = fiiSintetico(); d.tri.imovel[1].Area = '';
+  const o = FII.montarFii('BTLG11', FII.FIIS.BTLG11, d);
+  assert.ok(!o.trimestres[0].vacanciaFisicaPonderada); assert.ok(o.avisos.some(a => /vacancia ponderada nao calculada/.test(a)));
+  const j = FII.montarFii('JURO11', FII.FIIS.JURO11, fiiSintetico());
+  assert.strictEqual(j.meses.length, 0); assert.ok(j.naoConfirmado.length >= 1);
+});
+test('FII-03 os 20 FIIs da carteira ideal estao cadastrados (CNPJ ou motivo) e os arquivos gerados tem fonte em cada numero', () => {
+  const dados = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'carteira_dados.json'), 'utf8').replace(/^﻿/, ''));
+  const tick = dados.ativos.filter(a => a.classe === 'fiis').map(a => a.ticker);
+  for (const t of tick) assert.ok(FII.FIIS[t], t + ' sem cadastro em fundamentos_fii.js');
+  let n = 0;
+  for (const t of tick) {
+    const arq = path.join(__dirname, '..', 'fundamentos', t + '.json'); if (!fs.existsSync(arq)) continue;
+    const o = JSON.parse(fs.readFileSync(arq, 'utf8')); n++;
+    assert.strictEqual(o.ticker, t);
+    if (!FII.FIIS[t].cnpj) { assert.strictEqual(o.meses.length, 0); assert.ok(o.naoConfirmado.length); continue; }
+    assert.ok(o.meses.length > 12, t + ' poucos meses');
+    const meses = o.meses.map(m => m.mes); assert.deepStrictEqual(meses, [...new Set(meses)].sort(), t + ' meses repetidos ou fora de ordem');
+    for (const m of o.meses) for (const [k, x] of Object.entries(m)) if (k !== 'mes') { assert.ok(x && x.f && x.v != null, `${t} ${m.mes} ${k} sem fonte`); assert.match(x.f, /inf_mensal_fii_/); }
+    for (const tr of o.trimestres) for (const [k, x] of Object.entries(tr)) if (k !== 'dtRef') assert.ok(x && x.f, `${t} ${tr.dtRef} ${k} sem fonte`);
+    for (const im of o.imoveis) { assert.ok(im.endereco.f); if (im.vacancia) assert.ok(Math.abs(im.ocupacao.v + im.vacancia.v - 1) < 1e-6); }
+    const ult = o.trimestres.filter(x => x.vacanciaFisicaPonderada).pop(); if (ult) assert.ok(ult.vacanciaFisicaPonderada.v >= 0 && ult.vacanciaFisicaPonderada.v <= 1);
+  }
+  assert.ok(n === 0 || n >= 17, 'arquivos de FII incompletos: ' + n);
+});
+test('FII-04 BTLG11 gerado bate com o informe da CVM (VP da cota, cotas, cotistas, area dos imoveis)', () => {
+  const arq = path.join(__dirname, '..', 'fundamentos', 'BTLG11.json'); if (!fs.existsSync(arq)) return;
+  const o = JSON.parse(fs.readFileSync(arq, 'utf8')), m = o.meses.find(x => x.mes === '2026-10');
+  assert.ok(Math.abs(m.vpCota.v - 106.142381) < 1e-6); assert.strictEqual(m.cotasEmitidas.v, 70951195); assert.strictEqual(m.cotistas.v, 547067);
+  assert.strictEqual(o.imoveis.length, 33); assert.ok(Math.abs(o.imoveis.reduce((s, i) => s + i.areaM2.v, 0) - 1575284.35) < 0.01);
+  assert.strictEqual(o.cnpj, '11.839.593/0001-09');
+});
+test('FII-05 cotacoes_longas.json: bloco fiis{} no formato das acoes; IFIX sem serie confiavel fica registrado em falhas', () => {
+  const c = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'cotacoes_longas.json'), 'utf8'));
+  if (!c.fiis) return;
+  assert.ok(Object.keys(c.fiis).length >= 17); const b = c.fiis.BTLG11; const ks = Object.keys(b);
+  assert.ok(ks.length >= 100); for (const k of ks) { assert.match(k, /^\d{4}-\d{2}$/); assert.ok(b[k].c > 0 && b[k].a > 0); }
+  assert.ok(c.ifix || c.falhas.some(f => /^IFIX/.test(f)));
+  assert.ok(c.acoes.KLBN4 && c.ibov && c.cdi && c.ipca, 'o bloco de acoes nao pode ser perdido');
 });

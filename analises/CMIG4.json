@@ -1,0 +1,191 @@
+{
+  "ticker": "CMIG4",
+  "data": "2026-12-26",
+  "autor": "Faisca (especialista de Energia Elétrica)",
+  "conversa": {
+    "oQueFaz": "A Cemig é a companhia de energia de Minas Gerais. Ela tem três negócios principais: distribui energia para a maior parte do estado (fios, postes e medidores até a casa do cliente), gera energia em usinas hidrelétricas, eólicas e solares e leva energia em linhas de transmissão. Também é dona da Gasmig, que distribui gás. O governo de Minas Gerais é o sócio que controla a empresa.",
+    "comoGanhaDinheiro": "A maior parte do resultado vem da distribuição. No 3T26, 59% do Ebitda ajustado (o lucro operacional antes de juros, impostos e desgaste de máquinas) veio dela. A distribuição não vende energia livremente: o governo federal (ANEEL) define quanto a empresa pode cobrar e corrige o valor a cada poucos anos, o que dá renda previsível. A geração responde por 20% do Ebitda, a Gasmig por 10% e a transmissão por 7%. Na geração, parte da energia é vendida a preço de mercado, por isso o resultado sobe e desce com o preço da energia e com a chuva.",
+    "ultimoResultado": "O 3T26 (julho a setembro de 2026) foi bom. O Ebitda ajustado foi de R$ 1.992,8 milhões (+31,1% sobre o 3T25) e o lucro recorrente (sem itens pontuais) foi de R$ 922,8 milhões (+18%). As perdas de energia ficaram em 11,36%, abaixo do limite regulatório de 11,47%, e os custos de 9 meses ficaram R$ 622 milhões abaixo do que a regulação reconhece. O lucro contábil do trimestre foi de R$ 1.717 milhões, mas R$ 774,6 milhões vieram da devolução de uma provisão (INSS sobre PLR), um ganho que não se repete. Por isso o Comitê usa o lucro recorrente. A dívida líquida está em R$ 19,7 bilhões, 2,43 vezes o Ebitda pelo critério da empresa, e subiu 17,2% desde dezembro de 2025. Resumo: o negócio está rendendo bem, mas a dívida cresce porque a empresa investe muito.",
+    "oQueEstaBom": [
+      "A empresa ganha bem: o lucro recorrente do 3T26 subiu 18% e o Ebitda ajustado subiu 31%.",
+      "O preço está perto do valor contábil: P/VP de 1,01, ou seja, você paga R$ 1,01 para cada R$ 1,00 de patrimônio do acionista. O P/L é 7,7, o que quer dizer que o lucro de 12 meses paga o preço da ação em cerca de 7,7 anos.",
+      "Os dividendos declarados nos últimos 12 meses somam R$ 0,98 por ação, o que dá um rendimento bruto de cerca de 9% sobre o preço de R$ 10,87.",
+      "As usinas de Emborcação e Nova Ponte foram prorrogadas por 30 anos (até 2057). A Cemig não perde essas usinas.",
+      "Tem 3 negócios regulados (distribuição, transmissão e gás) que dão renda previsível, e a geração dá ganho extra quando o preço da energia sobe.",
+      "O lucro médio dos 5 anos fechados (2021 a 2025) foi bom: o retorno sobre o patrimônio ficou em cerca de 20,9% ao ano (cálculo do especialista a partir das demonstrações da CVM)."
+    ],
+    "oQuePreocupa": [
+      "A dívida sobe rápido: +17,2% no ano, para R$ 19,7 bilhões. O investimento de 9 meses foi de R$ 5,1 bilhões, sendo R$ 4,44 bilhões só em distribuição. Parte do dividendo está sendo pago com dívida, não só com caixa da operação.",
+      "A empresa declarou cerca de R$ 2,8 bilhões em proventos em 2026 (cálculo do especialista: valor por ação vezes 2.861,8 milhões de ações). Quase tudo só é pago em 2027, então o caixa sai depois.",
+      "As usinas de Emborcação e Nova Ponte passam para o regime de cotas. Nesse regime a empresa deixa de vender a energia a preço de mercado e passa a receber uma receita regulada, de valor definido pelo governo. Isso dá menos risco, mas também menos chance de ganho. O valor dessa troca em reais não foi divulgado.",
+      "O 4T26 leva R$ 329,5 milhões de um acordo de mediação com o estado de Minas Gerais. Ainda não está confirmado se esse valor vira despesa ou se sai do caixa.",
+      "O controlador é o governo de Minas. Isso traz risco político: mudança de governo ou interferência em dividendos, em investimentos ou em uma eventual venda de controle.",
+      "O limite de alavancagem que a dívida precisa respeitar (covenant) foi citado como 2,14 vezes, enquanto a alavancagem pelo critério da empresa está em 2,43 vezes. Esse limite não foi confirmado em fonte oficial, por isso o ponto precisa ser conferido."
+    ],
+    "indicadores": [
+      {
+        "nome": "Preço",
+        "valor": "R$ 10,87",
+        "fonte": "BTG Content (CMIG4), fechamento de 23/12/2026; série mensal em cotacoes_longas.json (dez/2026)",
+        "frase": "É o último preço de fechamento que a base tem. A ação passou de R$ 12,61 em março para R$ 10,87 agora."
+      },
+      {
+        "nome": "Lucro por ação (LPA) 12 meses, recorrente",
+        "valor": "R$ 1,41",
+        "fonte": "Releases da Cemig 4T25, 2T26 e 3T26 (RI Cemig); 1T26 por imprensa. Cálculo do especialista: lucro recorrente de 12 meses R$ 4.041 mi ÷ 2.861,8 mi de ações",
+        "frase": "É o lucro de 12 meses sem os ganhos pontuais, dividido pelo número de ações. O lucro contábil da CVM no mesmo período é maior (R$ 1,93 por ação, R$ 5,52 bilhões) porque inclui ganhos que não se repetem, como a devolução de R$ 774,6 milhões da provisão de INSS no 3T26."
+      },
+      {
+        "nome": "P/L (preço ÷ lucro por ação)",
+        "valor": "7,7x",
+        "fonte": "Cálculo da base: R$ 10,87 ÷ R$ 1,41 (carteira_dados.json, val.pl)",
+        "frase": "O P/L diz em quantos anos o lucro paga o preço da ação. Aqui são cerca de 7,7 anos. É baixo, o que combina com uma empresa estatal de energia."
+      },
+      {
+        "nome": "P/VP (preço ÷ patrimônio por ação)",
+        "valor": "1,01x",
+        "fonte": "Cálculo da base: R$ 10,87 ÷ R$ 10,73. Patrimônio dos controladores R$ 30,72 bi em 30/09/2026 (CVM, ITR 3T26) ÷ 2.861,8 mi de ações",
+        "frase": "Você paga o mesmo valor do patrimônio contábil. Por esse lado, a ação está barata. Mas patrimônio contábil não é o mesmo que o valor que a empresa gera."
+      },
+      {
+        "nome": "Dividendos declarados nos últimos 12 meses (DPA)",
+        "valor": "R$ 0,98 por ação (cerca de 9% bruto)",
+        "fonte": "RI Cemig, Dividendos (data-com de 27/12/2025 a 22/12/2026): 0,2300 + 0,2364 + 0,2204 + 0,0699 + 0,2272",
+        "frase": "É o que a empresa anunciou para quem tinha a ação nesse período. É valor bruto (antes do imposto sobre o JCP, 17,5% desde 2026). Boa parte só cai na conta em 2027."
+      },
+      {
+        "nome": "ROE (retorno sobre o patrimônio) 12 meses",
+        "valor": "13,1% (recorrente)",
+        "fonte": "Cálculo da base: R$ 1,41 ÷ R$ 10,73. O ROE contábil da CVM em 12 meses é 18% (lucro com itens pontuais)",
+        "frase": "O ROE mostra quanto a empresa ganha para cada R$ 100 do patrimônio. Aqui são R$ 13,10 de lucro recorrente. O custo de capital que a casa exige é 14%, então o retorno está um pouco abaixo dele."
+      },
+      {
+        "nome": "ROE médio de 5 anos (2021 a 2025)",
+        "valor": "20,9%",
+        "fonte": "Cálculo do especialista a partir de fundamentos/CMIG4.json (CVM): 19,3%, 18,8%, 23,4%, 26,0% e 17,1%. A base usa 22%",
+        "frase": "É a média simples de 5 anos de lucro dos controladores dividido pelo patrimônio de fim de ano. Está acima de 15%, o que é bom, mas o ano de 2025 foi o mais fraco do período."
+      },
+      {
+        "nome": "Dívida líquida ÷ Ebitda",
+        "valor": "2,43x",
+        "fonte": "Release 3T26 da Cemig (RI Cemig, 30/09/2026): dívida líquida R$ 19.706,3 mi. A CVM calcula 2,02x por outro critério (R$ 19,62 bi ÷ Ebitda de 12 meses R$ 9,72 bi)",
+        "frase": "Dívida líquida é o que a empresa deve menos o caixa. A conta diz que ela levaria cerca de 2,4 anos de Ebitda para quitar. Para uma elétrica regulada isso é aceitável, mas a dívida cresceu 17,2% em 9 meses."
+      },
+      {
+        "nome": "Payout (fatia do lucro paga como dividendo)",
+        "valor": "72% em 2025",
+        "fonte": "CVM, DFP 2025 (fundamentos/CMIG4.json): proventos declarados R$ 3,51 bi ÷ lucro dos controladores R$ 4,90 bi",
+        "frase": "Em 2025 a Cemig declarou 72 centavos de cada R$ 1,00 de lucro como dividendo. Foi mais do que a política mínima de 50%, e isso ajuda a explicar a dívida maior."
+      }
+    ],
+    "oQueFazer": "AGUARDAR CMIG4. O Comitê de hoje mantém a Cemig com teto de 3,5% da carteira, sem pedir venda e sem nova ordem de compra. O motivo: a empresa é boa e está barata em relação ao patrimônio (P/VP 1,01, rendimento bruto de cerca de 9%), mas o dividendo está em parte sendo pago com dívida em alta (+17% no ano), as usinas prorrogadas passam para o regime de cotas (mais seguro, não mais lucrativo), o 4T26 leva R$ 329,5 milhões do acordo com Minas Gerais e o controlador é político. O preço máximo do motor da casa é R$ 8,15 (DCF de R$ 10,19 menos 20% de margem). Pela régua do especialista (dividendos recorrentes descontados a 14%) é R$ 7,35. O teto volta a 4% quando o limite do covenant e a natureza dos R$ 329,5 milhões forem confirmados. O risco sobe se a dívida passar de 2,6 vezes o Ebitda ou se o governo mexer no dividendo."
+  },
+  "dcfSimples": {
+    "frases": [
+      "O DCF (fluxo de caixa descontado) pergunta: quanto dinheiro essa empresa deve gerar para o acionista nos próximos 10 anos, trazido a valor de hoje? O motor da casa faz essa conta com os números de carteira_dados.json.",
+      "O ponto de partida é o lucro recorrente de R$ 1,41 por ação. A conta supõe que a empresa fique com a parte do lucro que reinveste (g ÷ ROE, com ROE de 13,14% e crescimento g de 3% ao ano) e distribua o resto. Sai um fluxo para o acionista de R$ 1,12 por ação no primeiro ano, crescendo até R$ 1,46 no décimo.",
+      "Cada fluxo é descontado à taxa de 14% ao ano (o retorno que a casa exige, chamado de Ke). Os 10 anos valem R$ 6,50 por ação hoje. Depois do décimo ano, a conta assume que a empresa continua gerando para sempre, crescendo 3% ao ano, o que vale mais R$ 3,69 (36% do total).",
+      "O resultado é um DCF de R$ 10,19 por ação. O preço de hoje é R$ 10,87, ou seja, 6,7% acima do valor da conta. A ação não está barata por essa régua.",
+      "A casa exige margem de segurança de 20% para esta ação. O preço máximo de compra pelo motor é então R$ 10,19 × 0,80 = R$ 8,15 por ação. Hoje o preço está 33% acima desse máximo.",
+      "Outras réguas da casa: o Bazin (dividendo de R$ 0,98 dividido por 6% de rendimento mínimo) dá R$ 16,33, e o Graham (conta que cruza lucro e patrimônio) dá R$ 18,45. Ambas ficam acima do preço, mas a regra é usar o menor entre o Bazin e o DCF com margem, que é o R$ 8,15. As duas réguas mais altas assumem que o dividendo de R$ 0,98 se repete, e parte dele vem de dívida.",
+      "O que faria o valor subir: dívida baixando, covenant confirmado com folga, e o regime de cotas das usinas se mostrando neutro ou melhor que o preço de mercado. O que faria o valor cair: a dívida continuar subindo mais rápido que o Ebitda, o lucro recorrente voltar ao nível de 2025 (R$ 4,9 bilhões em vez de R$ 5,5 bilhões nos 12 meses), ou o governo de Minas mexer na política de dividendos.",
+      "O motor marcou esse DCF como válido (dcfValido = verdadeiro). Os números do LPA e do VPA vêm de fonte primária, mas o lucro de 1 trimestre (1T26) veio da imprensa, e a base marca isso como não confirmado."
+    ],
+    "numeros": {
+      "precoMercado": 10.87,
+      "dataPreco": "2026-12-23",
+      "lpa12mRecorrente": 1.41,
+      "vpa": 10.73,
+      "dpa12m": 0.98,
+      "ke": 0.14,
+      "g": 0.03,
+      "roe12m": 0.1314,
+      "dcfDoMotorPorAcao": 10.19,
+      "pvFluxos10a": 6.5,
+      "pvTerminal": 3.69,
+      "margemExigidaPct": 20,
+      "precoMaxCompraMotor": 8.15,
+      "bazin": 16.33,
+      "graham": 18.45,
+      "dcfValido": true,
+      "precoMaximoEspecialista": 7.35,
+      "precoMaximoBase": "dividendos recorrentes descontados a 14%, crescimento de 3% e margem (cálculo do especialista, não é a régua oficial do motor)"
+    }
+  },
+  "receitaPorNegocio": [
+    {
+      "nome": "Distribuição de energia (fatia do Ebitda ajustado, não da receita)",
+      "pct": 59,
+      "fonte": "Release de Resultados 3T26 da Cemig (RI Cemig), Ebitda ajustado de R$ 1.167 mi do segmento, trimestre de julho a setembro de 2026"
+    },
+    {
+      "nome": "Geração de energia (fatia do Ebitda ajustado, não da receita)",
+      "pct": 20,
+      "fonte": "Release de Resultados 3T26 da Cemig (RI Cemig), mesmo quadro"
+    },
+    {
+      "nome": "Gás (Gasmig) (fatia do Ebitda ajustado, não da receita)",
+      "pct": 10,
+      "fonte": "Release de Resultados 3T26 da Cemig (RI Cemig), mesmo quadro"
+    },
+    {
+      "nome": "Transmissão (fatia do Ebitda ajustado, não da receita)",
+      "pct": 7,
+      "fonte": "Release de Resultados 3T26 da Cemig (RI Cemig), mesmo quadro. Os 4% restantes (holding e outros) não foram abertos"
+    }
+  ],
+  "receitaPorPais": [],
+  "lucroXCotacao": "O lucro dos controladores subiu de R$ 2,86 bilhões em 2020 para o pico de R$ 7,12 bilhões em 2024 e caiu para R$ 4,90 bilhões em 2025; nos 12 meses até setembro de 2026 foi de R$ 5,52 bilhões (contábil, com itens pontuais) (CVM). O preço no fim de dezembro de 2020 era R$ 7,73 e hoje é R$ 10,87 (+41%); somando os dividendos reinvestidos, a série ajustada do Yahoo multiplicou por cerca de 3. Desde dezembro de 2024 o preço ficou praticamente parado (R$ 11,11 para R$ 10,87), enquanto o lucro caiu em 2025 e voltou a subir em 2026. Sem os dividendos, o ganho dos últimos 2 anos foi quase zero (cotacoes_longas.json e fundamentos/CMIG4.json).",
+  "fontes": [
+    {
+      "nome": "Cemig, Release de Resultados 3T26 (Press release Cemig 30/09/2026)",
+      "url": "https://ri.cemig.com.br/docs/Press-release-Cemig-2026-09-30-PzCTndtw.pdf",
+      "data": "2026-11-12"
+    },
+    {
+      "nome": "Cemig, Release de Resultados 4T25",
+      "url": "https://ri.cemig.com.br/docs/Press-release-Cemig-2025-12-31-8Bthcc9r.pdf",
+      "data": "2026-03-19"
+    },
+    {
+      "nome": "Cemig RI, Dividendos e JCP",
+      "url": "https://ri.cemig.com.br/informacoes-financeiras/dividendos",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "CVM, dados abertos (DFP 2016-2025 e ITR 2026, consolidado), via fundamentos/CMIG4.json",
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "BTG Pactual Content, CMIG4 (preço, alvo de R$ 15,30 neutro, acordo com Minas Gerais)",
+      "url": "https://content.btgpactual.com/research/ativo/CMIG4",
+      "data": "2026-12-23"
+    },
+    {
+      "nome": "Istoé Dinheiro, concessões de Emborcação e Nova Ponte até 2057",
+      "url": "https://istoedinheiro.com.br/cemig-concessoes-emborcacao-nova-ponte-2057",
+      "data": "2026-12-22"
+    },
+    {
+      "nome": "MegaWhat, maiores hidrelétricas da Cemig com concessões renovadas até 2057",
+      "url": "https://megawhat.uol.com.br/destaques-do-diario/maiores-hidreletricas-da-cemig-tem-concessoes-renovadas-ate-2057/",
+      "data": "2026-12-22"
+    },
+    {
+      "nome": "Yahoo Finance, CMIG4.SA (série mensal em cotacoes_longas.json)",
+      "url": "https://finance.yahoo.com/quote/CMIG4.SA/",
+      "data": "2026-12-26"
+    }
+  ],
+  "naoConfirmado": [
+    "O texto do fato relevante sobre as usinas de Emborcação e Nova Ponte no RAD da CVM (só imprensa e BTG), e o valor em reais da troca para o regime de cotas",
+    "A natureza contábil dos R$ 329,5 milhões do acordo de mediação com Minas Gerais (despesa, provisão ou caixa) e quando sai da conta",
+    "O limite do covenant (2,14x citado contra 2,43x medido pela empresa)",
+    "O lucro do 1T26 (R$ 979 mi) veio da imprensa; os outros três trimestres do cálculo do LPA recorrente vêm dos releases",
+    "A percentagem do capital votante em mãos do Estado de Minas Gerais",
+    "A receita por negócio e por país: o release traz a fatia do Ebitda por segmento, não da receita; a Cemig opera no Brasil, mas não achei um percentual de receita por país em fonte primária",
+    "O fechamento oficial de 24/12/2026 (o preço de R$ 10,87 é o da BTG Content de 23/12/2026)",
+    "O ROE médio de 5 anos da base (22%) não bate exatamente com o meu cálculo da CVM (20,9%): os dois métodos usam dados diferentes (recorrente versus contábil)"
+  ]
+}

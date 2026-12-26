@@ -7,7 +7,7 @@
 (function () {
   // app.js roda dentro de uma função fechada: as ferramentas dele chegam por parâmetro em abrir(a, H)
   let getJSON, nf, brl, esc, F, KV, KP, S, sheet, pgAbrir, logoHTML, perfilHTML, perfisCarregar, donutSVG, $, $$, navPush;
-  const ABAS = [['geral', 'Visão geral'], ['ind', 'Indicadores'], ['check', 'Checklist'], ['prov', 'Proventos'], ['res', 'Resultados'], ['rec', 'Receitas'], ['comp', 'Comparadores'], ['lxc', 'Lucro × Cotação'], ['sobre', 'Sobre'], ['conversa', 'Conversa do analista']];
+  const ABAS = [['geral', 'Visão geral'], ['ind', 'Indicadores'], ['check', 'Checklist'], ['prov', 'Proventos'], ['res', 'Resultados'], ['rec', 'Receitas'], ['comp', 'Comparadores'], ['lxc', 'Lucro × Cotação'], ['sobre', 'Sobre'], ['com', 'Comunicados'], ['conversa', 'Conversa do analista']];
   const cache = {};
   async function carregar(u) {
     if (cache[u] !== undefined) return cache[u];
@@ -274,11 +274,27 @@
 
   function abaSobre(ctx) {
     let h = perfilHTML ? `<div class="card">${perfilHTML(ctx.a.ticker)}</div>` : '';
-    if (!ctx.rs || !Array.isArray(ctx.rs.itens)) return h + `<div class="card"><div class="pa-h2">Comunicados e resultados</div><p class="sm mut">Sem dado: não foi possível ler a lista de documentos agora. Abra de novo mais tarde.</p></div>`;
-    const docs = ctx.rs && Array.isArray(ctx.rs.itens) ? ctx.rs.itens.filter(x => x && (x.ticker === ctx.a.ticker || x.papel === ctx.a.ticker)) : [];
-    h += docs.length ? `<div class="card"><div class="pa-h2">Comunicados e resultados</div><ul class="pa-ul">${docs.slice(0, 8).map(d => `<li><b>${esc(d.titulo || d.tipo || 'Documento')}</b> <small>${esc(d.data || '')}</small>${urlOk(d.url || d.link) ? ' ' + link(d.url || d.link, 'Abrir documento') : ''}</li>`).join('')}</ul>${fonteHTML('CVM/RAD (robô de resultados)')}</div>`
-      : `<div class="card"><div class="pa-h2">Comunicados e resultados</div><p class="sm mut">Nenhum documento novo desde a primeira varredura do robô de resultados (25/12/2026).</p></div>`;
     return h;
+  }
+
+  // Comunicados oficiais (comunicados.js: CVM IPE para ações, Fundos.NET para FIIs), mais novos primeiro, com "Ver PDF"
+  const GRUPOS = [['todos', 'Todos', () => true], ['fato', 'Fatos relevantes', d => /fato relevante/i.test(d.categoria + ' ' + d.tipo)],
+    ['res', 'Resultados', d => /econ[oô]mico-financeiros|relat[oó]rio gerencial|informe (mensal|trimestral|anual)|demonstra/i.test(d.categoria + ' ' + d.tipo)],
+    ['prov', 'Proventos', d => /aviso aos acionistas|proventos|rendimento|amortiza/i.test(d.categoria + ' ' + d.tipo + ' ' + d.assunto)],
+    ['com', 'Comunicados', d => /comunicado/i.test(d.categoria)], ['ass', 'Assembleias', d => /assembl/i.test(d.categoria + ' ' + d.tipo)]];
+  const RUIDO = d => /valores mobili[aá]rios negociados|instr\. cvm n[ºo] 358/i.test(d.categoria);
+  function abaCom(ctx) {
+    const c = ctx.co, L = c && Array.isArray(c.documentos) ? c.documentos.filter(d => d && d.data) : null;
+    if (!L) return semDadoCard('Comunicados', 'Não foi possível ler a lista oficial de documentos agora. Abra de novo mais tarde.');
+    if (!L.length) return semDadoCard('Comunicados', 'Nenhum documento oficial encontrado nos últimos 24 meses.');
+    const g = GRUPOS.find(x => x[0] === ctx.comGrupo) || GRUPOS[0], base = g[0] === 'todos' ? L.filter(d => !RUIDO(d)) : L.filter(g[2]);
+    const lim = ctx.comLim || 20, hoje = Date.now(), dt = s => new Date(s + 'T12:00').toLocaleDateString('pt-BR');
+    const item = d => { const novo = hoje - Date.parse(d.data + 'T12:00') < 3 * 864e5, u = urlOk(d.url);
+      return `<li class="pa-doc"><div><small>${dt(d.data)}${d.hora ? ' · ' + esc(d.hora) : ''} · ${esc(d.categoria || '')}${novo ? ' <em class="chip ok">novo</em>' : ''}</small><b>${esc(d.assunto || d.tipo || d.especie || 'Documento')}</b>${d.assunto && d.tipo && !/^outros/i.test(d.tipo) ? `<small>${esc(d.tipo)}</small>` : ''}</div>${u ? `<a class="btn sm ghost" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Ver PDF</a>` : '<small class="mut">sem link</small>'}</li>`; };
+    return `<div class="card"><div class="pa-h2">Comunicados oficiais</div><div class="pa-seg pa-rola">${GRUPOS.map(x => `<button class="${x === g ? 'on' : ''}" data-pacg="${x[0]}">${esc(x[1])}</button>`).join('')}</div>
+      ${base.length ? `<ul class="pa-docs">${base.slice(0, lim).map(item).join('')}</ul>${base.length > lim ? `<button class="btn ghost block" data-pacmais>Ver mais (${base.length - lim})</button>` : ''}` : '<p class="sm mut">Nenhum documento deste tipo nos últimos 24 meses.</p>'}
+      <p class="sm mut">${g[0] === 'todos' ? 'Em "Todos" ficam de fora os avisos de compra e venda de ações por diretores (rotina da CVM). ' : ''}O PDF abre no site oficial${c.tipo === 'fii' || /fnet|fundos/i.test(String(c.fonte)) ? ' (Fundos.NET da B3)' : ' (CVM)'}.</p>
+      ${fonteHTML((typeof c.fonte === 'string' ? c.fonte : 'CVM / Fundos.NET') + (c.geradoEm ? ', lido em ' + new Date(c.geradoEm).toLocaleDateString('pt-BR') : ''))}</div>`;
   }
 
   function abaConversa(ctx) {
@@ -303,7 +319,7 @@
     if (Array.isArray(an.fontes) && an.fontes.length) h += `<div class="card"><div class="pa-h2">Fontes da análise</div><ul class="pa-ul">${an.fontes.map(fz => `<li>${link(fz.url, fz.nome || fz.url || '')} <small>${esc(fz.data || '')}</small></li>`).join('')}</ul></div>`;
     return h;
   }
-  const RENDER = { geral: abaGeral, ind: abaInd, check: abaCheck, prov: abaProv, res: abaRes, rec: abaRec, comp: abaComp, lxc: abaLxc, sobre: abaSobre, conversa: abaConversa };
+  const RENDER = { geral: abaGeral, ind: abaInd, check: abaCheck, prov: abaProv, res: abaRes, rec: abaRec, comp: abaComp, lxc: abaLxc, sobre: abaSobre, com: abaCom, conversa: abaConversa };
 
   async function abrir(a, H, abaIni) {
     ({ getJSON, nf, brl, esc, F, KV, KP, S, sheet, pgAbrir, logoHTML, perfilHTML, perfisCarregar, donutSVG, $, $$, navPush } = H);
@@ -311,10 +327,10 @@
       box.innerHTML = `<div class="pa-top">${logoHTML(a.ticker, 'lg')}<div><b>${esc(a.ticker)}</b><small>${esc(a.nome || '')}${a.setor && a.setor !== '—' ? ' · ' + esc(a.setor) : ''}</small></div><div class="pa-px"><b>${num(a.precoVivo) && a.precoVivo > 0 ? brl(a.precoVivo) : num(a.preco) && a.preco > 0 ? brl(a.preco) : sd()}</b>${a.pesos && num(a.pesos.carteiraAtual) ? `<small>você tem ${nf(a.pesos.carteiraAtual, 1)}% da carteira</small>` : ''}</div></div>
         <nav class="pa-abas" role="tablist">${ABAS.map(([k, n]) => `<button role="tab" data-paaba="${k}">${esc(n)}</button>`).join('')}</nav><div class="pa-corpo"><p class="sm mut">Carregando…</p></div>`;
       const T = a.ticker;
-      const [f, cl, an, ex, ev, rs] = await Promise.all([carregar('fundamentos/' + T + '.json'), carregar('cotacoes_longas.json'), carregar('analises/' + T + '.json'), carregar('explicacoes.json'), carregar('proventos_eventos.json'), carregar('resultados.json')]);
+      const [f, cl, an, ex, ev, co] = await Promise.all([carregar('fundamentos/' + T + '.json'), carregar('cotacoes_longas.json'), carregar('analises/' + T + '.json'), carregar('explicacoes.json'), carregar('proventos_eventos.json'), carregar('comunicados/' + T + '.json')]);
       if (perfisCarregar) { try { perfisCarregar(); } catch (e) { } }
       const seguro = (fn, x) => { try { return fn(x); } catch (e) { return null; } };
-      const ctx = { a, f: seguro(norm, f), cl: seguro(normCot, cl), an, ex, ev, rs, aba: abaIni || 'geral', perCot: 1, perComp: 5, indSel: 'lucro' };
+      const ctx = { a, f: seguro(norm, f), cl: seguro(normCot, cl), an, ex, ev, co, aba: abaIni || 'geral', perCot: 1, perComp: 5, indSel: 'lucro' };
       const corpo = $('.pa-corpo', box), nav = $('.pa-abas', box), topo = box.closest('.addpg') && $('.add-top', box.closest('.addpg'));
       if (topo) nav.style.top = topo.offsetHeight + 'px';   // abas grudam logo abaixo do cabeçalho (não cobrem o Voltar)
       const pintar = () => {
@@ -323,12 +339,14 @@
         corpo.innerHTML = h;
       };
       box.onclick = e => {
-        const t = e.target.closest('[data-paaba],[data-per],[data-pacomp],[data-paind],[data-pai]'); if (!t) return;
+        const t = e.target.closest('[data-paaba],[data-per],[data-pacomp],[data-paind],[data-pai],[data-pacg],[data-pacmais]'); if (!t) return;
         if (t.getAttribute('aria-disabled') === 'true') return;
         if (t.dataset.paaba) { ctx.aba = t.dataset.paaba; pintar(); box.parentElement && (box.parentElement.scrollTop = 0); return; }
         if (t.dataset.per) { ctx.perCot = +t.dataset.per; pintar(); return; }
         if (t.dataset.pacomp) { ctx.perComp = +t.dataset.pacomp; pintar(); return; }
         if (t.dataset.paind) { ctx.indSel = t.dataset.paind; pintar(); return; }
+        if (t.dataset.pacg) { ctx.comGrupo = t.dataset.pacg; ctx.comLim = 20; pintar(); return; }
+        if ('pacmais' in t.dataset) { ctx.comLim = (ctx.comLim || 20) + 20; pintar(); return; }
         if (t.dataset.pai) { const x = ctx.ex && ctx.ex[t.dataset.pai]; const el = sheet(x ? x.titulo || t.dataset.pai : 'Explicação', x ? `<p><b>O que é:</b> ${esc(x.oQueE || '')}</p><p><b>Como ler:</b> ${esc(x.comoLer || '')}</p>${x.porQueImporta ? `<p><b>Por que importa para a carteira:</b> ${esc(x.porQueImporta)}</p>` : ''}${x.formula ? `<p class="sm mut">Conta: ${esc(x.formula)}</p>` : ''}` : '<p class="sm mut">Explicação ainda não escrita.</p>', null);
           const tk = sheet.tok, aberta = () => !el.hidden && sheet.tok === tk;   // voltar do celular fecha só a explicação
           if (navPush) navPush(() => { if (aberta()) { const b = el.querySelector('[data-x]'); if (b) b.click(); } }, aberta); }
