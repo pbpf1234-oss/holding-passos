@@ -1941,10 +1941,11 @@
     }
   ],
   "naoConfirmado": [
-    "LTV médio ponderado do fundo e lista de observação (watchlist): o relatório não publica; só a afirmação do gestor de que não há eventos negativos de crédito.",
-    "Setor por CRI: o relatório agrupa por seções de descrição, que nem sempre coincidem com a linha da tabela; não foi atribuído setor linha a linha.",
-    "Vencimento, LTV e garantias de linhas que não casam com um único bloco de descrição ficaram em branco.",
-    "Informe mensal da CVM de nov/26 não conferido."
+    "LTV médio ponderado e watchlist: o fundo não informa (procurado em: relatório gerencial nov/26, informe mensal e trimestral, DF 06/2026, prospecto de maio/2026, anúncio e prospecto da 13ª emissão). Só vale a declaração do gestor de ausência de eventos negativos de crédito.",
+    "Setor por CRI: atribuição linha a linha continua em branco; o relatório agrupa por descrição.",
+    "Vencimento, LTV e garantias de linhas que não casam com um bloco único de descrição ficam em branco.",
+    "RESOLVIDO: informe mensal CVM de nov/26 (id 1410966, 15/12/2026): PL R$ 12.685,6 mi, VP R$ 102,3974, 123.886.397 cotas, DY do mês 0,979%.",
+    "Resultado da AGO de 18/12/2026 (id 1416438) e de 11/11/2026: baixadas, ordem do dia de rotina; apuração não lida em detalhe. Não confirmado."
   ],
   "pdfsLidos": [
     {
@@ -1956,6 +1957,106 @@
         "Páginas lidas só em texto, sem ver a imagem de gráficos (sem fotos no documento).",
         "Links clicáveis não abertos."
       ]
+    },
+    {
+      "documento": "Dossiê de gestão: informes mensais, anuais e trimestrais, DFs, atas, ofertas e regulamentos de 2025-2026 (Fundos.NET)",
+      "data": "2026-12-26",
+      "paginasLidas": "texto integral dos documentos citados em dossie.fontes",
+      "naoConseguiLer": [
+        "Vídeos de gestão e podcasts não vistos; só material escrito"
+      ]
     }
-  ]
+  ],
+  "dossie": {
+    "quemManda": {
+      "gestora": "Kinea Investimentos Ltda. (CNPJ 08.604.187/0001-44), do grupo Itaú Unibanco; Flávio Cagno (sócio e gestor) aparece em matéria do InfoMoney (fonte não oficial).",
+      "administradora": "Intrag Distribuidora de Títulos e Valores Mobiliários Ltda. (CNPJ 62.418.140/0001-31). Diretora responsável: Roberta Anchieta Silva, 48 anos, no cargo desde 17/02/2021, 0 cota (Informe Anual 06/2026, id 1335821).",
+      "trocas": "Nenhuma troca de gestora ou administradora nos documentos lidos.",
+      "conselho": "Sem conselho; decisões por assembleia de cotistas."
+    },
+    "negociacoes": {
+      "resumo": "Informe Anual: diretora responsável com 0 cota. Cotas da gestora ou de partes ligadas: o fundo não informa (procurado em: Informe Anual, informes mensais, DF nota Partes relacionadas, relatórios gerenciais, prospecto)."
+    },
+    "atas": [
+      {
+        "data": "2026-09-24",
+        "documento": "Termo de apuração da AGE (id 1327961)",
+        "decidiu": "Aprovou a 13ª emissão (oferta pelo rito automático, coordenador Itaú BBA, até 25% de lote adicional, taxa de distribuição de até 2,00%). Quórum de 1,57% das cotas: 1,27% a favor, 0,14% contra, 0,16% abstenção.",
+        "oQueMuda": "Cotas de 107,1 milhões para 123,9 milhões (nov/26); PL de R$ 10,98 bi (set) para R$ 12,69 bi (nov). Alocação do dinheiro novo leva semanas e dilui o CDI+ da carteira no curto prazo."
+      },
+      {
+        "data": "2026-10-28",
+        "documento": "Comunicados de resultado da oferta (ids 1361010 e 1361011)",
+        "decidiu": "Alocação final da 1ª série da 13ª emissão: cerca de R$ 1,66 bi em cotas a R$ 102,63 (sem taxa de distribuição).",
+        "oQueMuda": "Tamanho do fundo +15%."
+      },
+      {
+        "data": "2026-12-18",
+        "documento": "AGO (id 1416438)",
+        "decidiu": "Documento baixado; ordem do dia de rotina (resultado da apuração não lido nesta rodada).",
+        "oQueMuda": "não confirmado"
+      }
+    ],
+    "partesRelacionadas": {
+      "informeAnual": "Sem operações com partes relacionadas (0 transação no Informe Anual FY jun/26).",
+      "dfNota": "Instituição liquidante e custodiante é o Itaú Unibanco S.A.; serviços de administração, gestão, controladoria e escrituração são prestados por empresas da Administradora e/ou da Gestora (nota de partes relacionadas da DF de 30/06/2026).",
+      "taxa": "1,00% a.a. (0,055% administração e 0,945% gestão), sem taxa de performance (prospecto de maio/2026)."
+    },
+    "auditor": {
+      "nome": "PricewaterhouseCoopers (PwC)",
+      "opiniao": "DF de 30/06/2026 (id 1329253) sem ressalva; sem ênfase nem incerteza de continuidade nas partes lidas.",
+      "independencia": "Nota 18 da DF: auditor só prestou serviço de auditoria ao fundo (Instrução CVM 162)."
+    },
+    "processos": {
+      "situacao": "Nenhum processo, multa ou acordo publicado nos documentos lidos. Informes mensais sem provisão de contingências."
+    },
+    "politica": "não se aplica",
+    "entrevistas": [
+      {
+        "data": "2026-05",
+        "evento": "Carta do gestor / Prospecto mensal (kinea.com.br, vídeo mensal da gestão não visto)",
+        "pontos": "CRI em CDI era 77,8% do PL a CDI + 2,08% a.a. (MTM) e prazo médio de 3,9 anos; desembolsos futuros de R$ 1,8 bi em 4 a 10 semanas.",
+        "promessa": "O prazo de desembolso é expectativa do gestor, não compromisso.",
+        "fonte": "https://www.kinea.com.br/wp-content/uploads/2026/06/KNCR_Carta-do-Gestor_05-2026.pdf"
+      },
+      {
+        "data": "sem data confirmada",
+        "evento": "Matéria do InfoMoney com Flávio Cagno: manter o mandato pós-fixado de baixo risco",
+        "pontos": "defesa do mandato do fundo",
+        "promessa": "opinião do gestor",
+        "fonte": "(fonte não oficial) infomoney.com.br"
+      }
+    ],
+    "sinais": [
+      {
+        "sinal": "Oferta de R$ 1,66 bi em outubro: PL +15% e diluição temporária do CDI+ até a alocação completa",
+        "gravidade": "media",
+        "fonte": "Comunicado https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1361010",
+        "data": "2026-10-28"
+      },
+      {
+        "sinal": "Rendimento mensal (DY do mês) caiu de 1,22% em jul/26 para 0,98% em nov/26 com a Selic em queda",
+        "gravidade": "baixa",
+        "fonte": "Rendimentos https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1397542",
+        "data": "2026-11-30"
+      },
+      {
+        "sinal": "Tamanho extremo: R$ 12,7 bi de PL; liquidez da carteira é mais exigida em estresse",
+        "gravidade": "baixa",
+        "fonte": "Informe mensal https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1410966",
+        "data": "2026-12-15"
+      }
+    ],
+    "fontes": [
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1410966",
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1335821",
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1329253",
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1327961",
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1361010",
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1361011",
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1397542"
+    ],
+    "data": "2026-12-26",
+    "autor": "Lastro (Claude Code)"
+  }
 }

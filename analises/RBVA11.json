@@ -21,7 +21,9 @@
    "Concentração: Cogna 27,3% e Caixa 18,5% da receita; 33,9% da receita vence em 2029.",
    "Vacância física de 9,7% (14 imóveis vagos) e despesa de vacância de R$ 0,64 milhão por mês.",
    "Rentabilidade de 2026 de −11,97% contra IFIX −2,23% e CDI +10,91% (relatório, p. 13).",
-   "A venda de R$ 88,7 milhões ainda não foi concluída (diligência, previsão dez/2026) e o relatório não diz qual é o imóvel."
+   "A venda de R$ 88,7 milhões ainda não foi concluída (diligência, previsão dez/2026) e o relatório não diz qual é o imóvel.",
+   "O auditor (RSM) pôs ênfase no parecer de 2025: há imóveis da carteira ainda sem a escritura registrada em nome do fundo (demonstrações 2025, nota 10).",
+   "A venda de R$ 88,7 milhões continua sem nome de imóvel nem de comprador em qualquer documento oficial publicado até 26/12/2026."
   ],
   "indicadores": [
    {
@@ -2268,6 +2270,48 @@
    "imovel": "Haddock Lobo R$ 5,03 mi (1S27); cotas Iguatemi R$ 1,50 mi; São Gonçalo Alcântara R$ 1,65 mi",
    "valor": "R$ 8,18 mi no total",
    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 10)"
+  },
+  {
+   "data": "2026-12-21",
+   "evento": "locação",
+   "imovel": "Recife (Rua Imperador Dom Pedro II, 255) para a Secretaria de Administração Penitenciária de PE",
+   "valor": "típico 60 meses, INPC; vacância de 9,7% para 9,0%; +R$ 0,0004 por cota",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416818"
+  },
+  {
+   "data": "2026-12-10",
+   "evento": "rescisão e novas locações",
+   "imovel": "Liberdade (SP): Santander térreo, Daiso 1º andar, Regus/Spaces 2º ao 4º",
+   "valor": "60, 60 e 120 meses; retrofit; +~10% real na receita após estabilização",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1406802"
+  },
+  {
+   "data": "2026-05-29",
+   "evento": "6ª emissão encerrada",
+   "imovel": "9.125.093 cotas a R$ 10,58",
+   "valor": "R$ 96,54 mi",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1208477"
+  },
+  {
+   "data": "2026-05-18",
+   "evento": "compra definitiva",
+   "imovel": "Portobello (Alameda Gabriel Monteiro da Silva)",
+   "valor": "R$ 81 mi, cap rate 8% a.a.",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1197976"
+  },
+  {
+   "data": "2026-05-04",
+   "evento": "escrituras de compra",
+   "imovel": "Estácio (RJ), PBKids (SP) e Pátio Maria Antônia (SP)",
+   "valor": "R$ 111,62 mi, cap rate 11,0% a.a.",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1178773"
+  },
+  {
+   "data": "2025-12-08",
+   "evento": "distrato com a Caixa",
+   "imovel": "Agências Guaianases, Pirituba e Planalto Paulista",
+   "valor": "R$ 31,7 mi, lucro R$ 17,68 mi (R$ 0,113 por cota), TIR 16,9% a.a.",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1055835"
   }
  ],
  "porEstado": [
@@ -2430,6 +2474,26 @@
    "descricao": "carteira_dados.json (consenso do Comitê e valuation da casa)",
    "url": "carteira_dados.json",
    "data": "2026-12-26"
+  },
+  {
+   "descricao": "Demonstrações financeiras 2025 com relatório do auditor RSM (55 páginas)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1150890",
+   "data": "2026-03-31"
+  },
+  {
+   "descricao": "Informe anual 2025 (diretor responsável, auditor, cotistas, transações com ligadas)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1166886",
+   "data": "2026-03-31"
+  },
+  {
+   "descricao": "Sumário da consulta formal nº 01/2026 (30/04/2026)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1177448",
+   "data": "2026-04-30"
+  },
+  {
+   "descricao": "Anúncio de encerramento da 6ª emissão",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1208477",
+   "data": "2026-05-29"
   }
  ],
  "gordonFrases": [
@@ -2439,12 +2503,14 @@
   "Leitura humana: o Gordon com Ke de 14% é um piso conservador, não um preço-alvo. Quando o valor justo fica abaixo do preço (margem negativa), a cota pode até estar barata contra o patrimônio (P/VP < 1), mas o modelo diz que o mercado já paga o recorrente com folga pequena. O consenso do Comitê calibra o peso (teto de exposição) em vez de travar."
  ],
  "naoConfirmado": [
-  "LTV e garantias de cada CRI e o devedor de cada série: o relatório só traz taxa, vencimento e saldo.",
-  "Qual é o imóvel da venda de R$ 88,7 milhões.",
-  "Divisão típico × atípico por receita, revisionais por ano e multa rescisória: o relatório não informa.",
-  "Aluguel por imóvel: o relatório não informa.",
-  "Cronograma de reajuste por mês (gráfico ambíguo na p. 18): não transcrito.",
-  "Rendimento do 1S27 (guidance): ainda não divulgado."
+  "Imóvel da venda de R$ 88,7 milhões: o fundo não informa isso (procurado em: relatório gerencial 11/2026, 50 documentos do Fundos.NET de 06/2025 a 12/2026 (fatos relevantes, comunicados, atas, ofertas), demonstrações financeiras 2025 e informe anual 2025). Aparece só no relatório gerencial, como \"em diligência, previsão dez/2026\", sem nome do imóvel nem do comprador. Quando sair o fato relevante, vira informação.",
+  "LTV de cada CRI: o fundo não informa isso (procurado em: notas 12 e 13 das demonstrações 2025, relatório gerencial, informe anual). Taxa, saldo, garantia e devedor estão em \"resolvidos\".",
+  "Divisão típico × atípico por receita e multa rescisória em geral: o fundo não informa isso (procurado em: relatório gerencial 11/2026, 50 documentos do Fundos.NET de 06/2025 a 12/2026 (fatos relevantes, comunicados, atas, ofertas), demonstrações financeiras 2025 e informe anual 2025). Só há multa/aviso em contratos isolados (Panvel: aviso de 180 dias).",
+  "Aluguel por imóvel: o fundo não informa isso (procurado em: relatório, demonstrações, informe anual; o informe trimestral traz só o peso por imóvel).",
+  "Área do imóvel M3 Storage Santos: o fato relevante de 29/06/2026 (doc. 1231782) diz 4.505 m² e o anexo do relatório diz 2.439 m². Os dois documentos são do próprio fundo e divergem; a diferença não é explicada em nenhum deles (não resolvido).",
+  "Rendimento do 1S27 (guidance): previsão, ainda não divulgada; fica como estimativa.",
+  "Ata da assembleia de 30/04/2026 com texto integral: o documento 1186100 não tem texto extraível (imagem). O sumário das decisões (doc. 1177448) traz o resultado; o dono pode salvar o PDF 1186100 se quiser a ata completa.",
+  "Instrumento de alteração do regulamento (doc. 934615) e emissão: PDF criptografado (AES) que a ferramenta atual não abre sem o pacote \"cryptography\"; não lido. O regulamento vigente (doc. 934617) não foi relido nesta rodada."
  ],
  "pdfsLidos": [
   {
@@ -2453,6 +2519,163 @@
    "data": "2026-12-17",
    "paginasLidas": "1 a 27 (todas, texto e imagem de cada página)",
    "naoConseguiLer": []
+  },
+  {
+   "documento": "Demonstrações financeiras 2025 (RSM)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1150890",
+   "data": "2026-03-31",
+   "paginasLidas": "texto integral extraído do PDF e lido por busca dirigida nos trechos citados: relatório do auditor, notas 10, 12, 13, 22, 38 e demandas judiciais",
+   "naoConseguiLer": []
+  },
+  {
+   "documento": "Informe anual 2025 (XML)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1166886",
+   "data": "2026-03-31",
+   "paginasLidas": "XML inteiro lido (governança, cotistas, transações, auditor)",
+   "naoConseguiLer": []
+  },
+  {
+   "documento": "Fato relevante Liberdade",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1406802",
+   "data": "2026-12-10",
+   "paginasLidas": "todas as páginas (texto)",
+   "naoConseguiLer": []
+  },
+  {
+   "documento": "Comunicado locação Recife",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416818",
+   "data": "2026-12-21",
+   "paginasLidas": "todas as páginas (texto)",
+   "naoConseguiLer": []
+  },
+  {
+   "documento": "Sumário da consulta formal 01/2026",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1177448",
+   "data": "2026-04-30",
+   "paginasLidas": "todas as páginas (texto)",
+   "naoConseguiLer": []
+  },
+  {
+   "documento": "Anúncio de encerramento da 6ª emissão",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1208477",
+   "data": "2026-05-29",
+   "paginasLidas": "todas as páginas (texto)",
+   "naoConseguiLer": []
+  },
+  {
+   "documento": "Fatos relevantes e comunicados de 06/2025 a 12/2026 (18 documentos)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416818",
+   "data": "2026-12-21",
+   "paginasLidas": "texto integral extraído do PDF e lido por busca dirigida nos trechos citados: abertura, resumo e dados de cada operação",
+   "naoConseguiLer": []
   }
- ]
+ ],
+ "resolvidos": [
+  {
+   "item": "LTV, garantias e devedor de cada CRI",
+   "resposta": "Quatro séries securitizadas pela True Securitizadora, todas por cessão dos aluguéis do próprio fundo (o fundo é o cedente): CRI 345ª (R$ 82,59 mi, IPCA + 5,3%, aluguéis do Grupo GPA em Campinas, São Paulo, São Bernardo, Guarujá, Recife, Brasília e Guarulhos), CRI 346ª (R$ 98,16 mi, IPCA + 5,6%, GPA Rebouças, Tatuapé e São José dos Campos), CRI 372ª (R$ 19,64 mi, IPCA + 6%, Santo André, Kroton) e CRI 81ª (R$ 33,16 mi, IPCA + 4,48%, São Bernardo do Campo, Kroton). Saldo de repasse de aluguel em 31/12/2025: R$ 190,18 mi (curto prazo R$ 36,38 mi). Garantia: alienação fiduciária da nua-propriedade dos imóveis. O devedor econômico é a locatária que paga o aluguel cedido (GPA e Kroton/Cogna). O LTV (dívida sobre valor do imóvel) o fundo não divulga.",
+   "documento": "Demonstrações financeiras 2025 (nota explicativa 13 e nota 12)",
+   "data": "2026-03-31",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1150890",
+   "onde": "nota 13, \"Obrigações por repasses de aluguel\""
+  },
+  {
+   "item": "Auditor, parecer e partes relacionadas",
+   "resposta": "Auditor: RSM Brasil Auditores Independentes Ltda. (CRC 2SP-030.002/O-7), parecer de 31/03/2026 sem ressalva, com um parágrafo de ênfase sobre imóveis que ainda não têm a transferência registrada em cartório em nome do fundo (nota 10); principal assunto de auditoria: valor justo das propriedades para investimento. Partes relacionadas (nota 38): em 2025 o fundo comprou e vendeu cotas de fundos geridos pela mesma casa (R$ 11,36 mi; R$ 15,92 mi em 2024); pagou à Rio Bravo R$ 1,275 mi de escrituração, R$ 4,698 mi de gestão e R$ 2,719 mi de taxa de administração líquida.",
+   "documento": "Demonstrações financeiras 2025",
+   "data": "2026-03-31",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1150890",
+   "onde": "relatório do auditor (p. 2-5) e nota 38"
+  },
+  {
+   "item": "Valor total e preço da 6ª emissão",
+   "resposta": "9.125.093 novas cotas a R$ 10,58, total de R$ 96.543.483,94, mais taxa de distribuição de R$ 0,10 por cota (0,945%); oferta encerrada em 29/05/2026 pelo rito automático (registro CVM/SRE/AUT/FII/PRI/2026/005 de 06/01/2026), colocação em melhores esforços.",
+   "documento": "Anúncio de Encerramento da 6ª emissão",
+   "data": "2026-05-29",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1208477",
+   "onde": "texto do anúncio (p. 1-2)"
+  },
+  {
+   "item": "Aquisições de 2026 com preço e cap rate",
+   "resposta": "Escrituras de Estácio (RJ) e PBKids (SP) e do Pátio Maria Antônia (Higienópolis, SP): R$ 111,62 mi no total (R$ 86,38 mi em Estácio e PBKids, R$ 25,24 mi no Maria Antônia), cap rate consolidado de 11,0% a.a. Compra definitiva da loja Portobello (Alameda Gabriel Monteiro da Silva) por R$ 81 mi, cap rate estabilizado de 8% a.a., à vista, em 18/05/2026.",
+   "documento": "Fatos relevantes de 04/05/2026 e 18/05/2026",
+   "data": "2026-05-18",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1178773",
+   "onde": "resumo de cada fato relevante"
+  },
+  {
+   "item": "Reciclagem de portfólio nos últimos 12 meses",
+   "resposta": "Vendas informadas em fato relevante: Barra Funda e Nilo Peçanha (R$ 13,5 mi, 08/10/2025), São Gonçalo Centro (R$ 8,1 mi, 21/10/2025), Iguatemi Faria Lima (R$ 6,0 mi, 22/10/2025), distrato com a Caixa de 3 agências (R$ 31,7 mi, lucro de R$ 17,68 mi, 08/12/2025), São Gonçalo (R$ 7,0 mi, 20/02/2026), Via Anchieta (R$ 7,3 mi, 17/03/2026) e Senador Queiroz (R$ 10,5 mi, 13/04/2026). Volume acumulado de vendas desde 2019: mais de R$ 309 mi.",
+   "documento": "Fatos relevantes de 2025-2026",
+   "data": "2026-04-13",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1159530",
+   "onde": "fatos 1017695, 1018289, 1008444, 1055835, 1118359, 1139253, 1159530"
+  },
+  {
+   "item": "Sinal de aluguel das novas locações do reposicionamento de agências",
+   "resposta": "Santander e Daiso no Liberdade (retrofit, mais contratos de 60 e 120 meses; +10% real na receita após estabilização; 10/12/2026); Recife para a Secretaria de Administração Penitenciária de Pernambuco (típico, 60 meses, obras de cerca de R$ 950/m² pagas pelo fundo, aluguel só após ~6 meses; 21/12/2026; é a 18ª nova locação do reposicionamento); Ultra Paulista e Duque de Caxias (20 anos, parcela fixa + variável; 28/05/2026); M3 Storage Santos e Bom Retiro (típico 5 anos; 29/06/2026); Panvel em Curitiba (típico 10 anos, aviso de 180 dias na rescisão; 03/03/2026); Geo Cosméticos em Jundiaí (10 anos; 14/07/2026).",
+   "documento": "Fatos relevantes e comunicados de 2026",
+   "data": "2026-12-21",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416818",
+   "onde": "cada documento citado"
+  }
+ ],
+ "dossie": {
+  "quemManda": "Administradora: Rio Bravo Investimentos Distribuidora de Títulos e Valores Mobiliários Ltda. (CNPJ 72.600.026/0001-81). Gestora: Rio Bravo Investimentos Ltda. (CNPJ 03.864.607/0001-08), mesma casa e mesmo endereço (Av. Chedid Jafet, 222, São Paulo). Diretor responsável perante a CVM: Paulo André Porto Bilyk, na função desde 01/07/1994, CIO da Rio Bravo desde 2015 e CEO desde 2019 (informe anual 2025, doc. 1166886). Custodiante: Banco Itaú. Formador de mercado: XP Investimentos no informe anual 2025 e, em comunicado de 16/09/2026, Suno Desenvolvimento Ltda. (troca de formador). A Moody's Local atribuiu ao fundo o rating REF-2.br (segundo nível de cinco) em 14/09/2026. Mudança de administradora, gestora ou diretor responsável nos documentos de 06/2025 a 12/2026: não encontrada. Taxa: 0,651% a.a. sobre o valor de mercado (relatório 11/2026).",
+  "negociacoes": "O diretor responsável declara 0 cota detida, 0 comprada e 0 vendida (informe anual 2025). O informe lista dois fatos com a própria administradora como contraparte em 31/12/2025: venda de cotas de RBED11 (R$ 4,57 mi) e SHPH11 (R$ 1,10 mi) à Rio Bravo DTVM, autorizadas em assembleia de 14/04/2020. Um cotista pessoa jurídica detém 6% das cotas (16.278.790); o nome não é publicado. Compras de cotas pela gestora ou por ligadas nos últimos 12 meses: o fundo não informa (procurado em: informe anual, demonstrações, fatos relevantes e comunicados).",
+  "atas": "Consulta formal nº 01/2026 (convocada em 31/03/2026, encerrada em 30/04/2026): demonstrações de 2025 aprovadas por cotistas que representam só 0,91% das cotas; Comitê Consultivo eleito com Flavia Venturoli Pettena, Valdir da Silva Milani e Adailton Cesar da Costa Martins (indicados pelos cotistas, 0,77% a 0,81% das cotas) e Anita Scal e Alexandre Rodrigues de Oliveira (indicados pela administradora). O comitê é consultivo, não deliberativo. A administradora abriu candidaturas em 16/03/2026. Doc. 1177448, 1152023 e 1139032.",
+  "partesRelacionadas": "Nota 38 das demonstrações 2025: negociou cotas de fundos geridos pela mesma casa (Rio Bravo Renda Corporativa R$ 1,48 mi, Pateo Higienópolis R$ 1,56 mi, Fundo de Fundos R$ 5,14 mi, Tellus Renda Logística R$ 3,18 mi; total R$ 11,36 mi contra R$ 15,92 mi em 2024) e pagou taxas à Rio Bravo (gestão R$ 4,70 mi, administração líquida R$ 2,72 mi, escrituração R$ 1,28 mi). Saldo a pagar à Rio Bravo em 31/12/2025: R$ 835 mil. Parte das compras de 2026 foi paga com cotas do fundo (Estácio e PBKids), o que torna vendedores cotistas.",
+  "auditor": "RSM Brasil Auditores Independentes Ltda. (CRC 2SP-030.002/O-7); contador responsável Raphael Teixeira Maciel (CRC 1SP-302.257/O-5). Opinião sem ressalva em 31/03/2026, com ênfase sobre registro de imóveis em cartório e principal assunto de auditoria sobre o valor justo das propriedades. Troca de auditor: não encontrada nos documentos do período.",
+  "processos": "Demonstrações 2025 (nota de demandas judiciais): processos cíveis contra o fundo com perda possível de R$ 3,83 mi (R$ 4,12 mi em 2024) e nenhum com perda provável (R$ 18 mil em 2024). Processo administrativo ou multa da CVM contra o fundo ou o diretor responsável: o informe anual 2025 traz o campo de condenações em branco; nenhum aparece nos comunicados.",
+  "politica": "Não se aplica (fundo privado). Risco indireto: locação à Secretaria de Administração Penitenciária de Pernambuco (ente estadual, contrato típico de 60 meses) e agências da Caixa (empresa pública federal).",
+  "entrevistas": "Webcast com a equipe de gestão em 15/07/2025, 17h, com perguntas dos cotistas e replay no YouTube (comunicado de 08/07/2025, doc. 942320). O conteúdo do vídeo não foi assistido nesta rodada: nenhum número dito foi usado. Entrevistas externas do gestor: não encontradas em fonte oficial.",
+  "sinais": [
+   {
+    "sinal": "Resultado recorrente abaixo do rendimento pago: R$ 0,065 de resultado contra R$ 0,09 distribuídos em novembro, com resultado do semestre negativo (−R$ 0,028 por cota); a diferença sai de ganho de venda e multa rescisória.",
+    "gravidade": "alta",
+    "fonte": "Relatório gerencial 11/2026, doc. 1414814",
+    "data": "2026-12-17"
+   },
+   {
+    "sinal": "Ênfase do auditor: imóveis da carteira sem a transferência de propriedade registrada em cartório em nome do fundo (regularização em andamento, sem efeito relevante nas demonstrações).",
+    "gravidade": "media",
+    "fonte": "Demonstrações financeiras 2025, relatório do auditor e nota 10, doc. 1150890",
+    "data": "2026-03-31"
+   },
+   {
+    "sinal": "Concentração de vencimentos: 33,9% da receita vence em 2029; Cogna 27,3% e Caixa 18,5% da receita.",
+    "gravidade": "media",
+    "fonte": "Relatório gerencial 11/2026, doc. 1414814",
+    "data": "2026-12-17"
+   },
+   {
+    "sinal": "Quórum baixo nas decisões: DFs de 2025 e eleição do comitê com 0,8% a 0,9% das cotas votando.",
+    "gravidade": "baixa",
+    "fonte": "Sumário das decisões, doc. 1177448",
+    "data": "2026-04-30"
+   },
+   {
+    "sinal": "Fundo vendeu cotas de FIIs da própria casa à administradora (R$ 5,67 mi em 31/12/2025), com autorização de assembleia de 2020; sem indício de preço fora do mercado nos documentos, mas é negócio com parte ligada.",
+    "gravidade": "baixa",
+    "fonte": "Informe anual 2025, doc. 1166886",
+    "data": "2026-03-31"
+   },
+   {
+    "sinal": "Divergência entre documentos do próprio fundo sobre a área do M3 Storage Santos (4.505 m² contra 2.439 m²).",
+    "gravidade": "baixa",
+    "fonte": "Fato relevante 29/06/2026 (doc. 1231782) e relatório 11/2026 (doc. 1414814)",
+    "data": "2026-06-29"
+   }
+  ],
+  "fontes": [
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1150890",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1166886",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1177448",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1208477",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416818",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1406802"
+  ],
+  "data": "2026-12-26"
+ }
 }

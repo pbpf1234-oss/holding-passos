@@ -6,8 +6,8 @@
 // "se tivesse investido R$ 100" e rentabilidade a partir das séries gravadas. Sem dado = "sem dado", nunca estimado.
 (function () {
   // app.js roda dentro de uma função fechada: as ferramentas dele chegam por parâmetro em abrir(a, H)
-  let getJSON, nf, brl, esc, F, KV, KP, S, sheet, pgAbrir, logoHTML, perfilHTML, perfisCarregar, donutSVG, $, $$, navPush;
-  const ABAS = [['geral', 'Visão geral'], ['ind', 'Indicadores'], ['check', 'Checklist'], ['prov', 'Proventos'], ['res', 'Resultados'], ['rec', 'Receitas'], ['comp', 'Comparadores'], ['lxc', 'Lucro × Cotação'], ['sobre', 'Sobre'], ['com', 'Comunicados'], ['conversa', 'Conversa do analista']];
+  let getJSON, nf, brl, esc, F, KV, KP, S, sheet, pgAbrir, logoHTML, perfilHTML, perfisCarregar, donutSVG, $, $$, navPush, comiteHTML;
+  const ABAS = [['geral', 'Visão geral'], ['ind', 'Indicadores'], ['check', 'Checklist'], ['prov', 'Proventos'], ['res', 'Resultados'], ['rec', 'Receitas'], ['comp', 'Comparadores'], ['lxc', 'Lucro × Cotação'], ['sobre', 'Sobre'], ['com', 'Comunicados'], ['comite', 'Comitê'], ['conversa', 'Conversa do analista']];
   const cache = {};
   async function carregar(u) {
     if (cache[u] !== undefined) return cache[u];
@@ -272,9 +272,28 @@
   function abaLxc(ctx) {
     const anos = anual(ctx.f).filter(r => num(campo(r, 'lpa'))), fa = ctx.cl && ctx.cl.fechamentoAnual && ctx.cl.fechamentoAnual[ctx.a.ticker];
     if (anos.length < 2) return semDadoCard('Lucro × Cotação', 'Faltam o lucro por ação de cada ano (CVM) e as cotações de fim de ano.');
-    const it = anos.slice(-10).map(r => ({ lab: String(r.ano).slice(2), v: campo(r, 'lpa'), v2: fa && num(fa[r.ano]) ? fa[r.ano] : null }));
-    return `<div class="card"><div class="pa-h2">Lucro por ação × cotação no fim do ano</div><div class="pa-leg"><i class="pa-b1"></i>Lucro por ação <i class="pa-b2"></i>Cotação em 31/12</div>${barrasSVG(it, x => 'R$ ' + nf(x, 2), 'Lucro por ação e cotação') || ''}
-      ${tabelaNums(['Ano', 'LPA', 'Cotação'], it.map(i => ['20' + i.lab, num(i.v) ? 'R$ ' + nf(i.v, 2) : '—', num(i.v2) ? 'R$ ' + nf(i.v2, 2) : '—']))}
+    const it = anos.slice(-10).map(r => ({ ano: r.ano, v: campo(r, 'lpa'), v2: fa && num(fa[r.ano]) ? fa[r.ano] : null }));
+    // Linhas na mesma base (100 no 1º ano com lucro positivo e cotação): mostra quando andam juntas e quando abre a "boca de jacaré" (pedido do dono, 26/12/2026)
+    const b = it.find(x => num(x.v) && x.v > 0 && num(x.v2) && x.v2 > 0);
+    let graf = '', frase = '';
+    if (b) {
+      const ts = a => Date.UTC(a, 0, 1);   // ponto no rótulo do ano (valor = fim daquele ano)
+      const L = it.filter(x => x.ano >= b.ano && num(x.v)).map(x => [ts(x.ano), x.v / b.v * 100]);
+      const C = it.filter(x => x.ano >= b.ano && num(x.v2)).map(x => [ts(x.ano), x.v2 / b.v2 * 100]);
+      if (L.length >= 2 && C.length >= 2) {
+        graf = `<div class="pa-leg"><span><i class="pa-l1"></i>Cotação em 31/12</span><span><i class="pa-l2"></i>Lucro por ação do ano</span></div>${linhaSVG([{ pts: C, cls: 'pa-l1' }, { pts: L, cls: 'pa-l2' }], y => nf(y, 0), 'Lucro por ação e cotação, base 100') || ''}`;
+        const u = it.filter(x => num(x.v) && num(x.v2)).slice(-1)[0];
+        if (u && u.ano > b.ano) {
+          const il = u.v / b.v * 100, ic = u.v2 / b.v2 * 100, gap = ic - il;
+          frase = Math.abs(gap) < 20 ? `De ${b.ano} a ${u.ano} as duas linhas andaram juntas (cotação ${nf(ic, 0)}, lucro ${nf(il, 0)}, base 100 em ${b.ano}): o preço acompanhou o lucro.`
+            : gap > 0 ? `Boca de jacaré aberta para cima: de ${b.ano} a ${u.ano} a cotação foi a ${nf(ic, 0)} e o lucro a ${nf(il, 0)} (base 100 em ${b.ano}). O preço subiu mais que o lucro, a ação ficou mais cara em relação ao que ganha.`
+            : `Boca de jacaré aberta para baixo: de ${b.ano} a ${u.ano} o lucro foi a ${nf(il, 0)} e a cotação a ${nf(ic, 0)} (base 100 em ${b.ano}). O lucro subiu mais que o preço, a ação ficou mais barata em relação ao que ganha. Vale conferir na conversa do analista se esse lucro se sustenta.`;
+        }
+      }
+    }
+    return `<div class="card"><div class="pa-h2">Lucro por ação × cotação no fim do ano</div>${graf || '<p class="sm mut">Sem ano com lucro positivo e cotação para pôr as duas linhas na mesma base.</p>'}
+      ${frase ? `<p class="sm"><b>${esc(frase)}</b></p>` : ''}<p class="sm mut">As duas linhas começam em 100 no primeiro ano com lucro positivo, para dar para comparar o caminho de cada uma. Leitura de gráfico, não é ordem de compra.</p>
+      ${tabelaNums(['Ano', 'LPA', 'Cotação'], it.map(i => [String(i.ano), num(i.v) ? 'R$ ' + nf(i.v, 2) : '—', num(i.v2) ? 'R$ ' + nf(i.v2, 2) : '—']))}
       ${ctx.an && ctx.an.lucroXCotacao ? `<p class="sm">${esc(ctx.an.lucroXCotacao)}</p>` : ''}${fonteHTML(((ctx.f && ctx.f.fonte) || 'CVM') + ' · ' + ((ctx.cl && ctx.cl.fonteTxt) || 'cotações'))}</div>`;
   }
 
@@ -289,6 +308,17 @@
     ['prov', 'Proventos', d => /aviso aos acionistas|proventos|rendimento|amortiza/i.test(d.categoria + ' ' + d.tipo + ' ' + d.assunto)],
     ['com', 'Comunicados', d => /comunicado/i.test(d.categoria)], ['ass', 'Assembleias e conselho', d => /assembl|conselho de administra|conselho fiscal/i.test(d.categoria + ' ' + d.tipo + ' ' + d.assunto)],
     ['neg', 'Quem comprou e vendeu', d => /valores mobili[aá]rios negociados|aquisi[cç][aã]o ou aliena[cç][aã]o de participa/i.test(d.categoria + ' ' + d.tipo + ' ' + d.assunto)]];
+  // Link do documento oficial que abre no celular (dono, 26/12/2026: "dá um monte de letra e número embolado"):
+  // o frmDownloadDocumento da CVM entrega o arquivo sem nome .pdf (o Android mostra o conteúdo cru e não abre o baixado),
+  // então as ações abrem na página de visualização da própria CVM pelo protocolo. Fundos.NET: PDF com nome .pdf (download);
+  // informe estruturado é XML, abre no visualizador e o botão não diz "PDF".
+  function linkDoc(d) {
+    const url = String(d.url || ''), m = /rad\.cvm\.gov\.br\/ENET\/frmDownloadDocumento\.aspx\?[^#]*numProtocolo=(\d+)/i.exec(url);
+    if (m) return { u: 'https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=' + m[1], rot: 'Ver documento' };
+    const xml = /estruturado|informe (mensal|trimestral|anual)/i.test(String(d.tipo || '') + ' ' + String(d.categoria || ''));
+    if (/^https:\/\/fnet\.bmfbovespa\.com\.br\//.test(String(d.urlDownload || '')) && !xml) return { u: d.urlDownload, rot: 'Ver PDF' };
+    return /^https:\/\//.test(url) ? { u: url, rot: xml ? 'Ver documento' : 'Ver PDF' } : null;
+  }
   const RUIDO = () => false;   // dono, 26/12/2026: quem comprou e vendeu também aparece
   function abaCom(ctx) {
     const c = ctx.co, L = c && Array.isArray(c.documentos) ? c.documentos.filter(d => d && d.data) : null;
@@ -296,8 +326,8 @@
     if (!L.length) return semDadoCard('Comunicados', 'Nenhum documento oficial encontrado nos últimos 24 meses.');
     const g = GRUPOS.find(x => x[0] === ctx.comGrupo) || GRUPOS[0], base = g[0] === 'todos' ? L.filter(d => !RUIDO(d)) : L.filter(g[2]);
     const lim = ctx.comLim || 20, hoje = Date.now(), dt = s => new Date(s + 'T12:00').toLocaleDateString('pt-BR');
-    const item = d => { const novo = hoje - Date.parse(d.data + 'T12:00') < 3 * 864e5, u = urlOk(d.url);
-      return `<li class="pa-doc"><div><small>${dt(d.data)}${d.hora ? ' · ' + esc(d.hora) : ''} · ${esc(d.categoria || '')}${novo ? ' <em class="chip ok">novo</em>' : ''}</small><b>${esc(d.assunto || d.tipo || d.especie || 'Documento')}</b>${d.assunto && d.tipo && !/^outros/i.test(d.tipo) ? `<small>${esc(d.tipo)}</small>` : ''}</div>${u ? `<a class="btn sm ghost" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Ver PDF</a>` : '<small class="mut">sem link</small>'}</li>`; };
+    const item = d => { const novo = hoje - Date.parse(d.data + 'T12:00') < 3 * 864e5, ld = linkDoc(d), u = ld && urlOk(ld.u);
+      return `<li class="pa-doc"><div><small>${dt(d.data)}${d.hora ? ' · ' + esc(d.hora) : ''} · ${esc(d.categoria || '')}${novo ? ' <em class="chip ok">novo</em>' : ''}</small><b>${esc(d.assunto || d.tipo || d.especie || 'Documento')}</b>${d.assunto && d.tipo && !/^outros/i.test(d.tipo) ? `<small>${esc(d.tipo)}</small>` : ''}</div>${u ? `<a class="btn sm ghost" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${ld.rot}</a>` : '<small class="mut">sem link</small>'}</li>`; };
     return `<div class="card"><div class="pa-h2">Comunicados oficiais</div><div class="pa-seg pa-rola">${GRUPOS.map(x => `<button class="${x === g ? 'on' : ''}" data-pacg="${x[0]}">${esc(x[1])}</button>`).join('')}</div>
       ${base.length ? `<ul class="pa-docs">${base.slice(0, lim).map(item).join('')}</ul>${base.length > lim ? `<button class="btn ghost block" data-pacmais>Ver mais (${base.length - lim})</button>` : ''}` : '<p class="sm mut">Nenhum documento deste tipo nos últimos 24 meses.</p>'}
       <p class="sm mut">${g[0] === 'todos' ? 'Em "Todos" ficam de fora os avisos de compra e venda de ações por diretores (rotina da CVM). ' : ''}O PDF abre no site oficial${c.tipo === 'fii' || /fnet|fundos/i.test(String(c.fonte)) ? ' (Fundos.NET da B3)' : ' (CVM)'}.</p>
@@ -327,7 +357,7 @@
     return h;
   }
   // ───────────── Página do FII (desenho da Paleta: pareceres/design_pagina_fii_2026-12-26.md) ─────────────
-  const ABAS_FII = [['geral', 'Visão geral'], ['ind', 'Indicadores'], ['prov', 'Proventos'], ['comp', 'Comparadores'], ['port', 'Portfólio'], ['hist', 'Histórico'], ['com', 'Sobre e comunicados'], ['check', 'Checklist'], ['conversa', 'Conversa do analista']];
+  const ABAS_FII = [['geral', 'Visão geral'], ['ind', 'Indicadores'], ['prov', 'Proventos'], ['comp', 'Comparadores'], ['port', 'Portfólio'], ['hist', 'Histórico'], ['com', 'Sobre e comunicados'], ['check', 'Checklist'], ['comite', 'Comitê'], ['conversa', 'Conversa do analista']];
   const itensPort = an => an ? (Array.isArray(an.imoveis) && an.imoveis.length ? an.imoveis : Array.isArray(an.cris) ? an.cris : []).filter(Boolean) : [];
   const ehPapel = (a, an) => /papel|infra|cri/i.test(String(a.tipoF || '') + ' ' + String(a.setor || '')) || itensPort(an).some(i => i.codigo || i.devedor);
   const ultMes = f => f && Array.isArray(f.meses) && f.meses.length ? f.meses[f.meses.length - 1] : null;
@@ -523,12 +553,13 @@
     if (Array.isArray(an.fontes) && an.fontes.length) h += `<div class="card"><div class="pa-h2">Fontes da análise</div><ul class="pa-ul">${an.fontes.map(fz => `<li>${link(fz.url, fz.nome || fz.url || '')} <small>${esc(txt(fz.data))}</small></li>`).join('')}</ul></div>`;
     return h;
   }
-  const RENDER_FII = { geral: abaGeralFii, ind: abaIndFii, prov: abaProvFii, comp: abaCompFii, port: abaPort, hist: abaHist, com: abaSobreCom, check: abaCheckFii, conversa: abaConversaFii };
+  const abaComite = ctx => comiteHTML ? `<div class="card"><div class="pa-h2">Comitê</div><p class="sm mut">O mesmo painel que ficava na aba do Comitê: pesos, valuation, checklist de Buffett, Diagrama do Cerrado e nota final, com os números do Comitê de ${esc(dataBaseBR())}.</p>${comiteHTML(ctx.a)}</div>` : semDadoCard('Comitê', 'Painel do Comitê indisponível.');
+  const RENDER_FII = { geral: abaGeralFii, ind: abaIndFii, prov: abaProvFii, comp: abaCompFii, port: abaPort, hist: abaHist, com: abaSobreCom, check: abaCheckFii, comite: abaComite, conversa: abaConversaFii };
 
-  const RENDER = { geral: abaGeral, ind: abaInd, check: abaCheck, prov: abaProv, res: abaRes, rec: abaRec, comp: abaComp, lxc: abaLxc, sobre: abaSobre, com: abaCom, conversa: abaConversa };
+  const RENDER = { geral: abaGeral, ind: abaInd, check: abaCheck, prov: abaProv, res: abaRes, rec: abaRec, comp: abaComp, lxc: abaLxc, sobre: abaSobre, com: abaCom, comite: abaComite, conversa: abaConversa };
 
   async function abrir(a, H, abaIni) {
-    ({ getJSON, nf, brl, esc, F, KV, KP, S, sheet, pgAbrir, logoHTML, perfilHTML, perfisCarregar, donutSVG, $, $$, navPush } = H);
+    ({ getJSON, nf, brl, esc, F, KV, KP, S, sheet, pgAbrir, logoHTML, perfilHTML, perfisCarregar, donutSVG, $, $$, navPush, comiteHTML } = H);
     const fii = a.classe === 'fiis', ABS = fii ? ABAS_FII : ABAS, REND = fii ? RENDER_FII : RENDER;
     pgAbrir(a.ticker + ' · página completa', async box => {
       box.innerHTML = `<div class="pa-top">${logoHTML(a.ticker, 'lg')}<div><b>${esc(a.ticker)}</b><small>${esc(a.nome || '')}${a.setor && a.setor !== '—' ? ' · ' + esc(a.setor) : ''}</small></div><div class="pa-px"><b>${num(a.precoVivo) && a.precoVivo > 0 ? brl(a.precoVivo) : num(a.preco) && a.preco > 0 ? brl(a.preco) : sd()}</b>${a.pesos && num(a.pesos.carteiraAtual) ? `<small>você tem ${nf(a.pesos.carteiraAtual, 1)}% da carteira</small>` : ''}</div></div>
@@ -565,5 +596,5 @@
       pintar();
     });
   }
-  window.PaginaAcao = { abrir, _t: { ABAS_FII, RENDER_FII, enderecoOficial, imovelCVM, ehPapel, itensPort, linhaSVG, barrasSVG, retornoPeriodo, indiceAcum, serie, mi, norm, normCot, anual, mesAdd, fimComum, retPreco, retIndice, curvaPreco, curvaIndice, urlOk, ini: H => ({ getJSON, nf, brl, esc, F, KV, KP, S, sheet, pgAbrir, logoHTML, perfilHTML, perfisCarregar, donutSVG, $, $$ } = H) } };
+  window.PaginaAcao = { abrir, _t: { linkDoc, ABAS_FII, RENDER_FII, enderecoOficial, imovelCVM, ehPapel, itensPort, linhaSVG, barrasSVG, retornoPeriodo, indiceAcum, serie, mi, norm, normCot, anual, mesAdd, fimComum, retPreco, retIndice, curvaPreco, curvaIndice, urlOk, ini: H => ({ getJSON, nf, brl, esc, F, KV, KP, S, sheet, pgAbrir, logoHTML, perfilHTML, perfisCarregar, donutSVG, $, $$ } = H) } };
 })();

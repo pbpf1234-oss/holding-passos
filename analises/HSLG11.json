@@ -191,9 +191,9 @@
         "jun": 7.6
       }
     },
-    "reajustePorMesObs": "Valores lidos do gráfico da página 9 do relatório; a soma fecha em 91,9% (IPCA) e 8,1% (IGP-M), mas a cor de cada barra em março e dezembro vem do desenho (conferir).",
+    "reajustePorMesObs": "Valores lidos do gráfico da p. 9. A soma fecha em 91,9% (IPCA) e 8,1% (IGP-M) como nas roscas da p. 8 e só fecha com março e dezembro em IPCA (IGP-M = abril 0,5% + junho 7,6%). Conferido por conta em 26/12/2026; a cor da barra de dezembro no desenho é pouco legível.",
     "waultAnos": null,
-    "waultObs": "O relatório de nov/26 não informa o WAULT. Não estimado. Contrato de Contagem vence em jun/2028; contrato antigo de São José dos Pinhais ia a jun/2030 e foi rescindido (desocupação em 31/01/2027).",
+    "waultObs": "O fundo não informa WAULT/WALE (procurado em 7 relatórios gerenciais de 2025-2026, regulamento, FRs, informes CVM e site da gestora). Não estimado: faltam vencimentos de Manaus, Dutra e Castelo. Publicados: 0% da receita vence em 2026, 6,4% em 2027, 93,6% de 2028 em diante; Contagem jun/2028; Meli 24/07/2035; SJP (jun/2030) rescindido, saída em 31/01/2027.",
     "alugueisMedioRsM2": {
       "HSI Log. Meli": 37.2,
       "HSI Log. Contagem": 31.3,
@@ -208,13 +208,13 @@
       "set/26": 16.4,
       "out/26": 0.0,
       "nov/26": 0.0,
-      "obs": "Leitura do gráfico 'Inadimplência (% Receita)' da página 9; picos de ago e set coincidem com os aluguéis da Casas Bahia pagos com atraso (FR de 09/10, 15/10 e 29/10/2026). Vacância física: 0,0% em todos os meses de dez/25 a nov/26."
+      "obs": "Leitura do gráfico 'Inadimplência (% Receita)' da página 9; picos de ago e set coincidem com os aluguéis da Casas Bahia pagos com atraso (FR de 09/10, 15/10 e 29/10/2026). Vacância física: 0,0% em todos os meses de dez/25 a nov/26. O fundo não explica a base de cálculo dos dois meses (conferido em 26/12/2026)."
     },
     "tresCenariosConcentracaoCasasBahia": {
       "antesDoDistrato_setembro26": 30.8,
       "comDSVeAreaRestanteVaga": 22.0,
       "comImovelTodoAlugado": 19.6,
-      "obs": "Gráficos 1, 2 e 3 do Fato Relevante de 07/12/2026 (base competência set/26); o relatório de nov/26 resume em 30,5% (hoje), 22,0% e 20,0%. O gráfico 3 usa um aluguel estimado pela gestora para a área a alugar.",
+      "obs": "Gráficos 1, 2 e 3 do Fato Relevante de 07/12/2026 (base competência set/26); o relatório de nov/26 resume em 30,5% (hoje), 22,0% e 20,0%. O gráfico 3 usa um aluguel estimado pela gestora para a área a alugar. 30,5% x 30,8%: estimativa do Rota (26/12/2026) = reajuste de +4,58% em Manaus e Castelo em nov/26 diluindo a Casas Bahia de 30,8% para ~30,5%; a gestora não explica.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403698 (p. 2 e 3)"
     },
     "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403746 (páginas 8 e 9: Carteira de Locatários e Indicadores; Reajustes; Vencimento e Revisional dos Contratos); https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403698; https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=877874",
@@ -270,7 +270,7 @@
     {
       "nome": "DSV Contract Logistics",
       "pctReceita": 3.9,
-      "observacao": "participação futura, no cenário do FR de 07/12/2026 (contrato assinado em 04/12/2026; base competência set/26); hoje já ocupa parte do imóvel como sublocatária",
+      "observacao": "participação futura, no cenário do FR de 07/12/2026 (contrato assinado em 04/12/2026; base competência set/26); hoje já ocupa parte do imóvel como sublocatária; aluguel não divulgado pela gestora ('por razões de estratégia comercial', FR p. 2)",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403698 (p. 2)"
     }
   ],
@@ -316,7 +316,8 @@
       "reajusteAluguelMedioRsM2": 25.8,
       "pedeDeMercadoRsM2Abr2025": "preço pedido único de R$ 27,50 (CBRE, 4º tri/2024), contra R$ 22,80 pagos no imóvel em abr/2025",
       "fonteReajuste": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403746 (p. 8); https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=877874 (p. 3)",
-      "caracteristica": "Pé-direito 11 m; capacidade de piso 5 ton/m² (CVM)"
+      "caracteristica": "Pé-direito 11 m; capacidade de piso 5 ton/m² (CVM)",
+      "setorInquilinosCvm3T25": "Varejo 74,9% da receita do imóvel (CVM, 3T25); demais sem setor informado"
     },
     {
       "nome": "HSI Log. Contagem",
@@ -361,7 +362,8 @@
       "vencimentoContrato": "junho de 2028 (aditivo de abr/2025, Comunicado ao Mercado de 10/04/2025); aluguel reduzido de R$ 35,98 para R$ 30,00 por m² a partir de abr/2025",
       "fonteVencimento": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=877874 (p. 2)",
       "situacaoJudicial": "Casas Bahia em recuperação judicial desde 16/08/2026; contrato vigente; aluguéis pagos (nov/26 em dia); ação de despejo por falta de pagamento (ajuizada em 08/10/2026) segue em curso (FR de 07/12/2026).",
-      "caracteristica": "Pé-direito 12 m; capacidade de piso 6 ton/m² (CVM)"
+      "caracteristica": "Pé-direito 12 m; capacidade de piso 6 ton/m² (CVM)",
+      "setorInquilinosCvm3T25": "Varejo 100% da receita do imóvel (CVM, 3T25)"
     },
     {
       "nome": "HSI Log. Castelo",
@@ -412,7 +414,8 @@
       "aluguelMedioRsM2": 27.5,
       "fonteAluguel": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403746 (p. 8)",
       "reajusteNov26": "Parte da ABL (cerca de 14,0 mil m²) teve reajuste de +4,58% pelo IPCA em nov/26 (relatório, p. 4).",
-      "caracteristica": "Pé-direito 12 m; capacidade de piso 6 ton/m² (CVM)"
+      "caracteristica": "Pé-direito 12 m; capacidade de piso 6 ton/m² (CVM)",
+      "setorInquilinosCvm3T25": "Logística 34,9%, embalagens 32,5%, farmacêutico 14,0% da receita do imóvel (CVM, 3T25); 18,6% sem setor informado"
     },
     {
       "nome": "HSI Log. Manaus (Bemol)",
@@ -453,7 +456,9 @@
       "fonteAluguel": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403746 (p. 4 e 8)",
       "reajusteNov26": "Contrato reajustado em nov/26 pelo IPCA de 12 meses (+4,58%): de cerca de R$ 27,50 para R$ 28,80 por m² (relatório, p. 4).",
       "enderecoNaoGravado": "Endereço não gravado: o relatório diz 'Av. Torquato Tapajós, 8251' e o informe trimestral da CVM diz 'Avenida Torquato Tapajós, 5709 - Novo Israel, Manaus - AM' (área 66.200 m² contra 65.312 m² do relatório, 1,4% de diferença). Nome, cidade e área batem, mas o número da rua é diferente entre as duas fontes oficiais.",
-      "caracteristica": "Pé-direito 12 m; capacidade de piso 6 ton/m² (CVM)"
+      "caracteristica": "Pé-direito 12 m; capacidade de piso 6 ton/m² (CVM)",
+      "enderecoObs": "Endereço NÃO gravado: relatório diz Av. Torquato Tapajós, 8251 (fev/25 a nov/26) e a CVM diz Av. Torquato Tapajós, 5709 - Novo Israel (todos os trimestres de 2024 a 3T26). Nenhum documento oficial resolve; o fundo não informa o correto. Área: 66.200 m2 nos relatórios até fev/25 e na CVM; 65.312 m2 desde jul/25.",
+      "setorInquilinosCvm3T25": "Varejo 100% da receita do imóvel (CVM, 3T25)"
     },
     {
       "nome": "HSI Log. São José dos Pinhais",
@@ -505,7 +510,8 @@
       "novasLocacoes": "Gestora diz estar em negociação avançada para cerca de 20% da área (início previsto para a saída da Casas Bahia) e espera alugar nos próximos meses os cerca de 53% restantes; estima receita total do imóvel cerca de 50% maior que a do contrato antigo. Estimativa da gestão, sem promessa ou garantia. Valor do aluguel da DSV: não divulgado (estratégia comercial).",
       "contratoAnterior": "R$ 18,50 por m² desde abr/2025 (antes R$ 13,00), com vencimento original em junho de 2030 (Comunicado ao Mercado de 10/04/2025, p. 1 e 2), agora rescindido.",
       "fonteContratoAnterior": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=877874",
-      "caracteristica": "Pé-direito 12 m; capacidade de piso 5 ton/m² (CVM)"
+      "caracteristica": "Pé-direito 12 m; capacidade de piso 5 ton/m² (CVM)",
+      "setorInquilinosCvm3T25": "Varejo 100% da receita do imóvel (CVM, 3T25)"
     },
     {
       "nome": "HSI Log. Meli (BTS Mercado Livre)",
@@ -548,10 +554,11 @@
       "aluguelMedioRsM2": 37.2,
       "fonteAluguel": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403746 (p. 8)",
       "expansao": "Obra de expansão iniciada em nov/26: cerca de +11 mil m² de ABL (total do ativo cerca de 103,6 mil m²), conclusão prevista para junho de 2027; avanço físico de 5,4% ao fim de nov/26; principais pacotes já contratados (relatório, p. 4).",
-      "caracteristica": "Pé-direito 12 m; capacidade de piso 6 ton/m² (CVM)"
+      "caracteristica": "Pé-direito 12 m; capacidade de piso 6 ton/m² (CVM)",
+      "enderecoObs": "Bairro: CVM diz Boqueirão (Rodovia PR-423, 3301) e relatório diz Fazenda Velha; o fundo não informa o correto. Contrato BTS atípico até 24/07/2035 com IPCA e sem revisional real; multa de rescisão = todos os aluguéis vincendos (FR de 29/07/2025, p. 1)."
     }
   ],
-  "naoConfirmadoImovel": "O relatório gerencial nomeia só os 'principais locatários' e a quantidade de locatários por imóvel; o informe trimestral da CVM (30/09/2026) veio sem inquilinos por setor para os seis imóveis. Por isso 'inquilinosPorSetor' está vazio e a lista de locatários de cada galpão é parcial (Dutra: 5 locatários, só Assaí nomeado; Contagem: 2, só Casas Bahia; Castelo: 6, três nomeados; Manaus: 1; São José dos Pinhais: 1 mais a DSV; Meli: 1). O fundo não informa o aluguel em reais por inquilino nem a vacância física por inquilino. Endereço: gravado para cinco imóveis (Dutra, Contagem, Castelo, São José dos Pinhais e Meli); NÃO gravado para HSI Log. Manaus, porque o relatório diz 'Av. Torquato Tapajós, 8251' e o informe da CVM diz 'Avenida Torquato Tapajós, 5709 - Novo Israel, Manaus - AM'. Fotos: seis imóveis com foto no relatório (todas as seis ligadas); existe ainda uma segunda imagem embutida na página 11 (índice 2, foto de doca com caminhão Bemol) escondida sob a foto de Manaus, que não aparece na página e por isso não foi ligada.",
+  "naoConfirmadoImovel": "O relatório gerencial nomeia só os 'principais locatários' e a quantidade de locatários por imóvel; o informe trimestral da CVM só trouxe o setor dos inquilinos por imóvel até o 3T25 (último: Dutra varejo 74,9%; Castelo logística 34,9%, embalagens 32,5%, farmacêutico 14,0%; Contagem, SJP e Manaus varejo 100%) e veio sem essa tabela em 2026. O fundo não informa o aluguel em reais por inquilino nem a vacância física por inquilino (procurado em: relatórios gerenciais, informes CVM 2024-2026, FRs, regulamento). Endereço: gravado para cinco imóveis (Dutra, Contagem, Castelo, São José dos Pinhais e Meli); NÃO gravado para HSI Log. Manaus (relatório 8251 x CVM 5709 - Novo Israel, divergência permanente desde 2024; o fundo não informa o correto). Fotos: seis imóveis com foto no relatório (todas ligadas, nome novo do arquivo); a imagem escondida na p. 11 (doca com caminhão Bemol, p11_Image154.jpg) não aparece na página nem tem legenda e por isso não foi ligada.",
   "historicoImoveis": [
     {
       "data": "2025-04-10",
@@ -733,7 +740,7 @@
       "2036": 16.6,
       "2037": 15.0,
       "liquidezCaixa30out26": 72.9,
-      "obs": "Leitura do gráfico da página 9. A soma das barras (R$ 374,5 milhões) é menor que o saldo de R$ 431,0 milhões da tabela; o relatório não explica a diferença (carteira do fundo de 30/10/2026 contra informe mensal de out/26)."
+      "obs": "Leitura do gráfico da página 9. A soma das barras (R$ 374,5 milhões) é menor que o saldo de R$ 431,0 milhões da tabela; o relatório não explica a diferença (carteira do fundo de 30/10/2026 contra informe mensal de out/26). O fundo não explica a diferença. Estimativa do Rota (26/12/2026): R$ 229,4 mi dos CRIs são IPCA+ e o saldo inclui correção monetária que o gráfico de principal não teria (ordem de R$ 56,5 mi)."
     },
     "despesaFinanceiraNov26": "R$ 3.738.529 (27% do aluguel do mês)",
     "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403746 (p. 6 e 9)"
@@ -741,12 +748,12 @@
   "dadosFundo": {
     "nome": "HSI Logística Fundo de Investimento Imobiliário Responsabilidade Limitada (HSLG11)",
     "cnpj": "32.903.621/0001-71",
-    "mandato": "Renda e ganho de capital, com investimento em imóveis prontos do segmento logístico (objetivo do relatório); classificação Anbima: FII de Renda Gestão Ativa. O campo 'mandato' do informe CVM não foi confirmado aqui.",
+    "mandato": "Renda (informe anual CVM 2024); regulamento: FII Tijolo Renda Gestão Ativa, objetivo de renda e ganho de capital, mínimo de 2/3 em imóveis logísticos prontos (Regulamento de 16/11/2026, FNET 1388771, p. 28-29).",
     "segmento": "Logística (informe CVM); logística last mile (relatório)",
     "gestao": "Ativa",
-    "gestora": "HSI Gestora de Fundos Imobiliários Ltda. (CNPJ 03.539.353/0001-52)",
-    "administrador": "Apex Group Distribuidora de Títulos e Valores Mobiliários S.A. (CNPJ 13.486.793/0001-42), nova denominação de BRL Trust DTVM (FR de 18/08/2026); o relatório de nov/26 ainda cita 'BRL Trust DTVM S.A.'",
-    "taxaAdm": "0,87% a.a. sobre o valor de mercado do fundo, incluindo a escrituração; taxa de performance de 20% do excedente ao benchmark IPCA + 6,5% a.a.",
+    "gestora": "HSI Gestora de Fundos Imobiliários Ltda. (CNPJ 03.539.353/0001-52), Av. Pres. Juscelino Kubitschek, 1.400, 13º andar (FR de 18/08/2026); Felipe Gaiad é o diretor que a gestora apresenta como responsável pelos FIIs de ativos reais (site hsinvest.com).",
+    "administrador": "Apex Group Distribuidora de Títulos e Valores Mobiliários S.A. (CNPJ 13.486.793/0001-42), MESMA pessoa jurídica da BRL Trust DTVM, só mudou de nome (FR de 18/08/2026: 'nova denominação de BRL Trust'; regulamento de 20/08/2026 item 5, aprovado em AGE+AGO da administradora de 01/06/2026). O relatório de nov/26 ainda cita 'BRL Trust DTVM S.A.'.",
+    "taxaAdm": "Relatório: 0,87% a.a. sobre o valor de mercado, incluindo escrituração, mais performance de 20% do que exceder IPCA + 6,5% a.a. (semestral). Regulamento (Anexo, Art. 16-17, p. 33-35): remuneração total até 0,85% a.a. sobre o valor de mercado (administrador 0,12% a 0,08% por faixa, mínimo R$ 45 mil/mês corrigido pelo IPCA; gestor = 0,85% menos a do administrador; escrituração até 0,05% já inclusa) e performance de 20% sobre o excedente de IPCA + 6,5%. O relatório (0,87%) e o regulamento (0,85%) diferem em 0,02 ponto; o fundo não explica.",
     "cotistas": 36647,
     "cotistasData": "2026-11-30",
     "cotasEmitidas": 12660067,
@@ -756,12 +763,13 @@
     "valorDeMercado": "R$ 974.825.159 (R$ 77,00 por cota) em 30/11/2026 (relatório)",
     "vacanciaFisica": "0% em nov/26 (todos os seis imóveis, relatório e informe trimestral 30/09/2026); 10,7% da área própria passa a ficar vaga em 31/01/2027 (cálculo do Rota, sem novas locações além da DSV)",
     "vacanciaFinanceira": "0,0% da receita em nov/26 (gráfico 'Vacância Física (% Receita)', relatório p. 9)",
-    "wault": "não informado no relatório de nov/26 (não confirmado)",
+    "wault": "o fundo não informa (procurado em 7 relatórios gerenciais, regulamento, FRs, informes CVM e site da gestora)",
     "abl": "507.951 m² de ABL própria (548.542 m² de ABL total; participação média de 92,6%)",
     "alavancagem": "20,5% líquida; CRIs de R$ 431,0 milhões",
-    "inicioDoFundo": "16/12/2020 (relatório); o cadastro da CVM mostra início de funcionamento em 09/12/2019 (diferença não explicada)",
+    "inicioDoFundo": "16/12/2020 (relatório); o cadastro da CVM mostra início de funcionamento em 09/12/2019 (diferença que o fundo não explica)",
     "dataBase": "2026-11-30 (informe mensal CVM e relatório); patrimônio do relatório em 30/10/2026",
-    "fonte": "https://dados.cvm.gov.br/dados/FII/DOC/INF_MENSAL/DADOS/inf_mensal_fii_2026.zip (informe mensal 11/2026, entregue em 15/12/2026) · https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/inf_trimestral_fii_2026.zip (informe trimestral 30/09/2026) · https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403746"
+    "fonte": "https://dados.cvm.gov.br/dados/FII/DOC/INF_MENSAL/DADOS/inf_mensal_fii_2026.zip (informe mensal 11/2026, entregue em 15/12/2026) · https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/inf_trimestral_fii_2026.zip (informe trimestral 30/09/2026) · https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403746",
+    "gestaoDestituicao": "Regulamento p. 16 e 35: destituição ou substituição do gestor SEM justa causa obriga a classe a pagar ao gestor afastado a remuneração do gestor e a performance dos 24 meses seguintes. Quórum para destituir o gestor: maioria simples e no mínimo 25% das cotas emitidas (p. 21)."
   },
   "fontes": [
     {
@@ -817,7 +825,67 @@
     {
       "nome": "Site de RI da gestora",
       "url": "https://www.hslg.hsifii.com",
-      "data": "citado na capa do relatório de 07/12/2026 (não consultado)"
+      "data": "capa do relatório de 07/12/2026; consultado em 26/12/2026: hsinvest.com e hsinvest.com/fundos-listados/hsi-logistica (sem WAULT, sem vídeos); hslg.hsifii.com não consultado"
+    },
+    {
+      "nome": "Regulamento consolidado de 16/11/2026 (Apex), Fundos.NET",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1388771",
+      "data": "2026-11-18"
+    },
+    {
+      "nome": "Instrumento de alteração do regulamento (endereço da administradora), Fundos.NET",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1388770",
+      "data": "2026-11-18"
+    },
+    {
+      "nome": "Instrumento de alteração do regulamento (erros formais, ônus reais, nova denominação da administradora), Fundos.NET",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1298565",
+      "data": "2026-08-21"
+    },
+    {
+      "nome": "Termo de apuração da AGO por consulta formal (DFs de 30/06/2026), Fundos.NET",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1367716",
+      "data": "2026-11-03"
+    },
+    {
+      "nome": "Termo de apuração da AGO por consulta formal (DFs de 30/06/2025), Fundos.NET",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1031299",
+      "data": "2025-11-07"
+    },
+    {
+      "nome": "Fato Relevante: CRI de R$ 75 mi, expansão do Meli e guidance 1S26",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1051766",
+      "data": "2025-12-01"
+    },
+    {
+      "nome": "Fato Relevante: entrega do BTS Meli (contrato de 10 anos até 24/07/2035)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=955509",
+      "data": "2025-07-29"
+    },
+    {
+      "nome": "Fato Relevante: reavaliação dos imóveis (Cushman & Wakefield, +6,56%)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=949160",
+      "data": "2025-07-17"
+    },
+    {
+      "nome": "Comunicado: Mercado Livre exerce direito de expansão do Meli",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=982015",
+      "data": "2025-09-01"
+    },
+    {
+      "nome": "Informe Anual de FII 2024-2026 (prestadores, auditor, diretor responsável, distribuição de cotistas), CVM Dados Abertos",
+      "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_ANUAL/DADOS/inf_anual_fii_2026.zip",
+      "data": "2026-09-28 (referência 06/2026)"
+    },
+    {
+      "nome": "Informe Trimestral de FII 2024 e 2025 (setor dos inquilinos por imóvel, endereços), CVM Dados Abertos",
+      "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/inf_trimestral_fii_2025.zip",
+      "data": "2025-12-31"
+    },
+    {
+      "nome": "Página do fundo no site da gestora HSI (sem WAULT; equipe)",
+      "url": "https://www.hsinvest.com/fundos-listados/hsi-logistica/",
+      "data": "2026-12-26"
     }
   ],
   "pdfsLidos": [
@@ -883,24 +951,72 @@
       "data": "2026-11-13 e 2026-12-15",
       "paginasLidas": "não são PDF; lidos os campos de imóveis (endereço, área, vacância, inadimplência, % da receita) e do mês 11/2026",
       "naoConseguiLer": "o informe trimestral de 30/09/2026 não traz lista de inquilinos por imóvel; o informe anual e as demonstrações financeiras não foram lidos nesta rodada"
+    },
+    {
+      "documento": "Regulamento consolidado de 16/11/2026 (40 páginas)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1388771",
+      "data": "2026-11-18",
+      "paginasLidas": "1 a 10 pelo PDF (texto e imagem); 11 a 40 por texto extraído (objetivo, taxas, assembleia, destituição, representante de cotistas)",
+      "naoConseguiLer": "nada"
+    },
+    {
+      "documento": "Alteração do regulamento de 16/11/2026 e de 20/08/2026",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1388770",
+      "data": "2026-11-18",
+      "paginasLidas": "1 a 10 (16/11) e 1 a 4 (20/08)",
+      "naoConseguiLer": "nada"
+    },
+    {
+      "documento": "Termos de apuração das AGOs de 07/11/2025 e 03/11/2026",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1367716",
+      "data": "2026-11-03",
+      "paginasLidas": "1 (cada)",
+      "naoConseguiLer": "nada"
+    },
+    {
+      "documento": "FRs de 17/07/2025, 29/07/2025, 01/12/2025 e comunicado de 01/09/2025",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1051766",
+      "data": "2025-12-01",
+      "paginasLidas": "todas",
+      "naoConseguiLer": "nada"
+    },
+    {
+      "documento": "Relatórios gerenciais de fev/25, jul/25, nov/25, dez/25, set/26 e out/26 (busca de WAULT e endereço de Manaus, por texto extraído)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1373191",
+      "data": "2026-11-09",
+      "paginasLidas": "texto de todas as páginas",
+      "naoConseguiLer": "nada"
+    },
+    {
+      "documento": "Demonstrações financeiras do exercício 30/06/2026",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1331558",
+      "data": "2026-09-28",
+      "paginasLidas": "nenhuma",
+      "naoConseguiLer": "PDF com criptografia AES; falta a biblioteca 'cryptography' (não instalamos). O dono precisa salvar cópia sem proteção."
+    },
+    {
+      "documento": "Informes anuais 2024, 2025 e 2026 e trimestrais 2024-2026 da CVM (dados abertos, .zip)",
+      "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_ANUAL/DADOS/inf_anual_fii_2026.zip",
+      "data": "2026-12-26",
+      "paginasLidas": "tabelas geral, complemento, diretor_responsavel, distribuição de cotistas, processo, representante, imóvel e inquilino",
+      "naoConseguiLer": "nada"
     }
   ],
   "naoConfirmado": [
-    "WAULT (prazo médio dos contratos): o relatório de nov/26 não informa; o campo não foi estimado.",
-    "Valor do aluguel da DSV em São José dos Pinhais: a gestora não divulgou (estratégia comercial); só se sabe que é maior que o da Casas Bahia.",
-    "Inquilinos, aluguel em reais e vacância por inquilino de cada galpão: o relatório nomeia só os principais locatários (Dutra: só Assaí de 5; Contagem: só Casas Bahia de 2; Castelo: três de 6); o informe trimestral da CVM não trouxe inquilinos por setor.",
-    "Endereço de HSI Log. Manaus: relatório (Av. Torquato Tapajós, 8251) e informe da CVM (Av. Torquato Tapajós, 5709 - Novo Israel) divergem no número; não gravado.",
-    "Endereço de HSI Log. Meli: a CVM diz Rodovia PR-423, 3301, Bairro Boqueirão e o relatório diz Bairro Fazenda Velha; gravado o da CVM porque a área do terreno (327.120 m²) é idêntica nas duas fontes, mas o casamento por bairro não fecha.",
-    "Plano de recuperação judicial da Casas Bahia (protocolado em 21/12/2026 segundo o Comitê, assembleia sem data) e destino do contrato de Contagem: informação de imprensa, sem documento oficial do fundo; não usada em número nenhum.",
-    "Resultado e rendimento de dez/26 e jan/27: ainda não publicados (a DRE vai até nov/26).",
-    "Preço-base R$ 79,99 do Comitê: data exata do pregão e fonte (Yahoo) herdadas do carteira_dados.json; o relatório mostra R$ 77,00 em 30/11/2026.",
-    "Diferença entre as duas leituras da Casas Bahia: 30,5% no relatório de nov/26 e 30,8% no Fato Relevante de 07/12/2026 (base set/26): possível diferença de data-base; conferir.",
-    "Reajuste por mês: a cor das barras de março e dezembro (IPCA ou IGP-M) foi inferida porque a soma fecha em 91,9% / 8,1%.",
-    "Inadimplência de ago/26 (30,7%) e set/26 (16,4%): lida do gráfico do relatório; o fundo não explica a base de cálculo dos dois meses.",
-    "Cronograma de amortização do relatório (soma de R$ 374,5 milhões) não bate com o saldo de CRIs de R$ 431,0 milhões; o relatório não explica.",
-    "Data de início do fundo: relatório diz 16/12/2020 e o cadastro da CVM diz 09/12/2019.",
-    "Mandato do fundo no informe CVM não confirmado; usado o objetivo do relatório.",
-    "Custo de reposição em R$/m² de galpão AAA: nenhuma fonte primária (pendência do estudo do segmento)."
+    "WAULT: o fundo não informa (procurado em: relatorios gerenciais de fev/25, jul/25, nov/25, dez/25, set/26, out/26 e nov/26 (FNET 833614, 941417, 1031285, 1055586, 1312430, 1373191, 1403746), regulamento de 16/11/2026 (FNET 1388771), fatos relevantes e comunicados de 2025-2026, informes anual (2024-2026), trimestral (2024-2026) e mensal da CVM, site da gestora (hsinvest.com/fundos-listados/hsi-logistica)). Não estimado porque faltam vencimentos de Manaus, Dutra e Castelo.",
+    "Aluguel da DSV em São José dos Pinhais: o fundo não informa (FR de 07/12/2026, p. 2: 'não sendo divulgado, nesse momento, por razões de estratégia comercial').",
+    "Inquilinos completos, aluguel em reais e vacância por inquilino: o fundo não informa (procurado em: relatórios, informes CVM 2024-2026, FRs, regulamento). Setor dos inquilinos por imóvel só até o 3T25 (CVM).",
+    "Endereço de HSI Log. Manaus: relatório (8251) e CVM (5709 - Novo Israel) divergem e nenhum documento oficial resolve; o fundo não informa (procurado em: relatórios gerenciais 2025-2026, informes CVM 2024-2026, FRs). Não gravado.",
+    "Bairro de HSI Log. Meli: relatório (Fazenda Velha) e CVM (Boqueirão) divergem; o fundo não informa o correto. Gravado o da CVM.",
+    "Plano de recuperação judicial da Casas Bahia (21/12/2026) e destino do contrato de Contagem: o fundo ainda não publicou; o FR da Casas Bahia não foi lido (RI com bloqueio 403). Notícia = (fonte não oficial). O dono precisa salvar o PDF do Fato Relevante de 21/12/2026 do RI do Grupo Casas Bahia.",
+    "Resultado e rendimento de dez/26 e jan/27: ainda não publicados em 26/12/2026 (falta o documento).",
+    "Demonstrações financeiras do exercício 30/06/2026 (FNET 1331558): o PDF está protegido com criptografia AES e a ferramenta local não abre sem a biblioteca 'cryptography'; parecer do auditor e notas explicativas NÃO lidos. O dono precisa salvar uma cópia sem proteção desse PDF (ou autorizar a instalação da biblioteca).",
+    "Preço-base R$ 79,99 do Comitê: cotação de mercado (B3 via Yahoo), não é dado do fundo; o relatório mostra R$ 77,00 em 30/11/2026.",
+    "Diferença 30,5% x 30,8% da Casas Bahia: gestora não explica; estimativa do Rota (reajuste de nov/26 em Manaus e Castelo) leva a ~30,5%.",
+    "Inadimplência de ago/26 (30,7%) e set/26 (16,4%): o fundo não informa a base de cálculo.",
+    "Cronograma de amortização (R$ 374,5 mi) x saldo de CRIs (R$ 431,0 mi): o fundo não explica; estimativa do Rota = correção monetária dos CRIs em IPCA.",
+    "Início do fundo (16/12/2020 no relatório x 09/12/2019 na CVM): o fundo não explica.",
+    "Custo de reposição em R$/m2 de galpão AAA: o fundo não informa (procurado em: relatórios, FRs do Meli, regulamento)."
   ],
   "fotosOficiais": {
     "resultado": "Seis fotos extraídas do PDF oficial e ligadas a cada imóvel com a legenda do próprio relatório (campo foto em cada imóvel). Nenhuma imagem foi copiada para o repositório; só a referência (relatório, página, índice). Endereço de imagem oficial em site da gestora: não pesquisado nesta rodada.",
@@ -936,6 +1052,463 @@
         "indice": 1
       }
     ],
-    "outras": "A capa (página 1, índice 1) mostra o galpão do Meli (Araucária) e foi lida junto com a página 12; não usada como foto do imóvel para não duplicar."
+    "outras": "A capa (página 1, índice 1) mostra o galpão do Meli (Araucária) e foi lida junto com a página 12; não usada como foto do imóvel para não duplicar. Imagem escondida p11_Image154.jpg (doca com caminhão Bemol, 746x410) conferida em 26/12/2026: não aparece na p. 11, sem legenda; não ligada."
+  },
+  "naoConfirmadoResolvido": {
+    "data": "2026-12-26",
+    "itens": [
+      {
+        "item": "Mandato do fundo no informe CVM",
+        "resultado": "Achado. Informe Anual 2024 (CVM): Mandato = 'Renda', segmento Logística, gestão Ativa, prazo indeterminado, exercício encerra em 30/06. O regulamento (Art. 5 do Anexo) define objetivo de renda e ganho de capital, mínimo de 2/3 do patrimônio em imóveis logísticos prontos (galpões, inclusive atípicos built to suit e sale and leaseback), diretamente ou por SPEs/FIIs/FIPs, e classifica o fundo como 'FII Tijolo Renda Gestão Ativa' (Anbima). Os informes anuais de 2025 e 2026 não trazem a coluna de mandato.",
+        "documento": "Regulamento de 16/11/2026 (FNET 1388771), p. 28-29; Informe Anual CVM 2024 (inf_anual_fii_geral_2024.csv)",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1388771",
+        "pagina": "28-29"
+      },
+      {
+        "item": "Endereço de HSI Log. Manaus (relatório 8251 x CVM 5709)",
+        "resultado": "Não resolvido por documento oficial: o relatório gerencial repete 'Av. Torquato Tapajós, 8251' em todos os relatórios lidos (fev/25 a nov/26) e o informe trimestral da CVM repete 'Avenida Torquato Tapajós, 5709 - Novo Israel' em todos os trimestres de 2024 a 3T26. Nenhum fato relevante, regulamento ou informe anual traz endereço de imóvel. O fundo não informa qual é o correto (procurado em: relatorios gerenciais de fev/25, jul/25, nov/25, dez/25, set/26, out/26 e nov/26 (FNET 833614, 941417, 1031285, 1055586, 1312430, 1373191, 1403746), regulamento de 16/11/2026 (FNET 1388771), fatos relevantes e comunicados de 2025-2026, informes anual (2024-2026), trimestral (2024-2026) e mensal da CVM, site da gestora (hsinvest.com/fundos-listados/hsi-logistica)). Escritura/matrícula do imóvel não é publicada. Endereço segue NÃO gravado.",
+        "documento": "Relatório gerencial nov/26 p. 10 e 11; informe trimestral CVM 2024-2026",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403746",
+        "pagina": "10-11",
+        "viraNaoInforma": true
+      },
+      {
+        "item": "Bairro do Meli (Fazenda Velha x Boqueirão)",
+        "resultado": "Duas fontes oficiais seguem em desacordo: relatório diz 'Bairro Fazenda Velha, Araucária' (todos os relatórios) e o informe trimestral da CVM diz 'Rodovia PR-423, 3301, Bairro Boqueirão' (4T25 a 3T26). Fato relevante de 29/07/2025 (entrega) só informa 'Araucária, região metropolitana de Curitiba', área de terreno 327.120 m² e ABL de 92.630 m². O fundo não informa qual bairro é o correto; mantido o endereço da CVM (área do terreno bate) com a ressalva.",
+        "documento": "FR de 29/07/2025 (FNET 955509) p. 1-2; relatório nov/26 p. 10 e 12",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=955509",
+        "pagina": "1-2",
+        "viraNaoInforma": true
+      },
+      {
+        "item": "Inicio do fundo (16/12/2020 no relatório x 09/12/2019 na CVM)",
+        "resultado": "Não explicado por documento. O cadastro da CVM (informes anual e trimestral 2024-2026) traz 'Data_Funcionamento' 09/12/2019; o relatório traz 'Início do Fundo 16/12/2020'. O regulamento não traz data de constituição; a fórmula da taxa de performance cita a 4ª emissão como base. O fundo não informa a razão da diferença (procurado em: regulamento, relatórios, informes CVM, comunicados 2025-2026).",
+        "documento": "Relatório nov/26 p. 2; Informe Anual CVM 2026 (geral)",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403746",
+        "pagina": "2",
+        "viraNaoInforma": true
+      },
+      {
+        "item": "Divergência Casas Bahia 30,5% (relatório) x 30,8% (FR de 07/12)",
+        "resultado": "Os dois são documentos oficiais da gestora e ambos dizem usar a receita contratada de setembro/2026. O FR mostra 30,8% (gráfico 1) e o relatório 30,5%. Estimativa do Rota (não é dado do fundo): em nov/26 foram reajustados em +4,58% os contratos de Manaus e Castelo (cerca de 16% da ABL), o que eleva a receita dos demais em torno de 0,8% e leva 30,8% a cerca de 30,5%. Ou seja, 30,5% parece ser a mesma conta com o reajuste de novembro. A gestora não explica.",
+        "documento": "FR de 07/12/2026 (FNET 1403698) p. 2; relatório nov/26 p. 4 e 8",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403698",
+        "pagina": "2",
+        "estimativa": true
+      },
+      {
+        "item": "Aluguel da DSV em São José dos Pinhais",
+        "resultado": "A gestora declara que NÃO divulga: 'O valor de locação nominal com a DSV é superior ao praticado no contrato com a Locatária, não sendo divulgado, nesse momento, por razões de estratégia comercial' (FR de 07/12/2026, p. 2). Referência pública: o aditivo de abril/2025 fixou o aluguel da Casas Bahia em SJP em R$ 18,50/m² (FNET 877874) e o relatório de nov/26 mostra R$ 19,3/m² para o imóvel. DSV: 20.041 m², 5 anos, caixa a partir de dez/26, 3,9% da receita contratada (FR p. 2). O fundo não informa o valor.",
+        "documento": "FR de 07/12/2026 (FNET 1403698) p. 2",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403698",
+        "pagina": "2",
+        "viraNaoInforma": true
+      },
+      {
+        "item": "WALE / WAULT",
+        "resultado": "O fundo não informa WAULT/WALE: procurado em 7 relatórios gerenciais (fev/25, jul/25, nov/25, dez/25, set/26, out/26, nov/26), regulamento, fatos relevantes de 2025-2026, informes CVM e página do fundo no site da HSI (que diz só tipicidade e vacância); nenhum traz prazo médio. Vencimentos publicados: 0% da receita em 2026, 6,4% em 2027, 93,6% de 2028 em diante (relatório nov/26 p. 9); Contagem jun/2028; Meli 24/07/2035 (FR de 29/07/2025); SJP jun/2030 foi rescindido (saída em 31/01/2027). Manaus, Dutra e Castelo não têm vencimento publicado, por isso o WAULT NÃO é calculável nem como estimativa honesta.",
+        "documento": "Relatório nov/26 p. 9; FR de 29/07/2025 (FNET 955509) p. 1",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403746",
+        "pagina": "9",
+        "viraNaoInforma": true
+      },
+      {
+        "item": "Inquilinos completos e aluguel em reais por imóvel",
+        "resultado": "Parcialmente achado. Relatório nov/26 p. 8: receita por locatário (Casas Bahia 30,5%, Mercado Livre 13,7%, Bemol 13,3%, Assaí 11,6%, Comercial Esperança 7,6%, Ibratec 4,8%, Ativa 3,8%, OCQ 3,2%, Outros 11,5%) e aluguel médio por m² por imóvel (p. 8). CVM, informe trimestral 3T25 (último com setor de inquilino por imóvel; o informe de 2026 veio sem essa tabela): Dutra: varejo 74,9% da receita do imóvel; Castelo: logística 34,9%, embalagens 32,5%, farmacêutico 14,0% (os 18,6% restantes sem setor); Contagem, SJP e Manaus: varejo 100%. Aluguel em reais por inquilino e vacância por inquilino: o fundo não informa (procurado em: relatórios, informes CVM, FRs, regulamento).",
+        "documento": "Relatório nov/26 p. 8, 10-12; informe trimestral CVM 2025 (imovel_renda_acabado_inquilino)",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403746",
+        "pagina": "8",
+        "viraNaoInforma": true
+      },
+      {
+        "item": "Plano de recuperação judicial da Casas Bahia (21/12/2026)",
+        "resultado": "O FUNDO não publicou nada sobre o plano até 26/12/2026: a lista oficial do Fundos.NET (comunicados/HSLG11.json) termina em 15/12 (informe mensal) e o último fato relevante é o de 07/12. O fato relevante da própria Casas Bahia (Grupo Casas Bahia S.A., 21/12/2026) é citado por vários veículos (plano conjunto, cerca de R$ 17,3 bilhões, protocolado na 2ª Vara de Falências e Recuperações Judiciais de SP, projeções até 2043, depende de credores e homologação), mas o PDF do RI da empresa deu bloqueio de robô (HTTP 403) e NÃO foi lido. (fonte não oficial: Suno, Status Invest, CNN Brasil, Metrópoles). Efeito sobre o contrato de Contagem: não confirmado em documento. O dono precisa salvar o PDF do Fato Relevante de 21/12/2026 do RI do Grupo Casas Bahia (ou do RAD da CVM).",
+        "documento": "FR de 18/08/2026 (FNET 1296258) p. 1-2 sobre o pedido de RJ; plano de 21/12: sem PDF lido",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1296258",
+        "pagina": "1-2",
+        "bloqueio": true
+      },
+      {
+        "item": "Resultado e rendimento de dez/26 e jan/27",
+        "resultado": "Ainda não publicados em 26/12/2026: o último relatório é o de nov/26 (07/12) e o aviso de rendimento de dez/26 sai até 30/12 (padrão: 30/12/2025, FNET 1072520). O relatório de dez/26 deve sair na primeira semana de janeiro (padrão dos meses anteriores: 8/1/2026). Falta o documento; nada estimado.",
+        "documento": "comunicados/HSLG11.json (lista Fundos.NET até 26/12/2026)",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/abrirGerenciadorDocumentosCVM?cnpjFundo=32903621000171",
+        "pagina": "-"
+      },
+      {
+        "item": "Preço-base R$ 79,99 do Comitê x R$ 77,00 do relatório",
+        "resultado": "Não é dado do fundo: o relatório mostra R$ 77,00 em 30/11/2026 (p. 3) e o Comitê usa cotação de mercado (B3 via Yahoo). O fundo não publica a cotação diária fora do relatório; cota patrimonial diária só no Ofício 252 (ago/26: R$ 109,85 em 18/08). A data do pregão de R$ 79,99 é do carteira_dados.json.",
+        "documento": "Relatório nov/26 p. 3; Resposta ao Ofício 252/2026-SLE (FNET 1297045) p. 2",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1297045",
+        "pagina": "2",
+        "viraNaoInforma": true
+      },
+      {
+        "item": "Cor das barras de março e dezembro no gráfico de reajuste",
+        "resultado": "Confirmado por conta, não pela cor: IPCA = 91,9% e IGP-M = 8,1% (rosca, p. 8); IGP-M = junho 7,6% + abril 0,5% = 8,1%; a única combinação das barras que fecha as duas roscas põe março (0,8%) e dezembro (0,8%) em IPCA. No desenho da p. 9 a barra de dezembro tem cor pouco legível.",
+        "documento": "Relatório nov/26 p. 8 e 9",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403746",
+        "pagina": "8-9"
+      },
+      {
+        "item": "Inadimplência de ago/26 (30,7%) e set/26 (16,4%): base de cálculo",
+        "resultado": "O fundo não explica a base. Contexto oficial: aluguel de agosto da Casas Bahia não pago (FR de 18/08, p. 1) e aluguel de setembro pago só após ações de despejo, com multa, em 14/10 (Contagem, R$ 2.931.835,36) e 28/10 (SJP, R$ 1.572.528,93) (FRs 1352450 e 1362959). Out e nov: 0,0%.",
+        "documento": "FR de 18/08/2026 p. 1; FRs de 15/10 e 29/10/2026",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1296258",
+        "pagina": "1",
+        "viraNaoInforma": true
+      },
+      {
+        "item": "Cronograma de amortização (soma R$ 374,5 mi) x saldo de CRIs R$ 431,0 mi",
+        "resultado": "O relatório não explica (carteira de 30/10 para o gráfico; informe mensal de out/26 para o saldo, nota da p. 9). Estimativa do Rota, não é dado do fundo: R$ 229,4 mi dos CRIs são IPCA+ (Manaus 164,6 + Meli 64,8) e o saldo devedor inclui correção monetária acumulada, enquanto o gráfico parece mostrar o principal; a diferença de R$ 56,5 mi seria da ordem dessa correção. O fundo não informa.",
+        "documento": "Relatório nov/26 p. 9",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403746",
+        "pagina": "9",
+        "estimativa": true
+      },
+      {
+        "item": "Custo de reposição em R$/m2 de galpão AAA",
+        "resultado": "O fundo não informa custo de reposição (procurado em: relatórios, FRs de entrega e expansão do Meli, regulamento). Referências oficiais do próprio fundo: valor do portfólio pelo laudo R$ 3.437/m2 e pelo mercado R$ 2.610/m2 (relatório nov/26 p. 10); investimento total do Meli ~R$ 192,8 mi para o fundo (FR de 29/07/2025, p. 1-2) e R$ 216 mi com a expansão (FR de 01/12/2025, p. 2). Valor por m2 de construção nova: o fundo não informa.",
+        "documento": "Relatório nov/26 p. 10; FR de 01/12/2025 (FNET 1051766) p. 2",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1051766",
+        "pagina": "2",
+        "viraNaoInforma": true
+      },
+      {
+        "item": "Foto de Manaus: segunda imagem escondida na p. 11 (doca com caminhão Bemol)",
+        "resultado": "Imagem p11_Image154.jpg (746x410) conferida a olho: doca com caminhões da Bemol. Não aparece na página (fica sob a foto de Manaus, provável miniatura do vídeo) e o relatório não imprime legenda para ela; por isso NÃO foi ligada ao imóvel. Nenhuma imagem foi copiada ao repositório. As seis fotos já ligadas usam o nome novo (pNN_Imagem).",
+        "documento": "Relatório nov/26 p. 11 (índice relatorio_2026-11_indice.json)",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403746",
+        "pagina": "11"
+      }
+    ],
+    "obs": "Rodada de 26/12/2026 (ordem do dono: nada fica 'não confirmado' sem procura). Itens com viraNaoInforma = o fundo não publica; estimativa = cálculo do Rota marcado como estimativa; bloqueio = precisa de PDF salvo pelo dono."
+  },
+  "dossie": {
+    "data": "2026-12-26",
+    "quemManda": {
+      "gestora": "HSI Gestora de Fundos Imobiliários Ltda. (CNPJ 03.539.353/0001-52), do grupo HSI (Hemisfério Sul Investimentos; consultora especializada: HSI Gestora de Real Estate Private Equity Ltda., informe anual CVM 2026). Sede: Av. Pres. Juscelino Kubitschek, 1.400, 13º andar (FR de 18/08/2026); até set/2025 era Av. Brig. Faria Lima, 3.729 (regulamento alterado em 17/09/2025 'tendo em vista a mudança de endereço da Gestora', FNET 1298565, p. 1).",
+      "gestorResponsavel": "Felipe Gaiad, managing director da HSI, apresentado pelo site da gestora como responsável pelos fundos de ativos reais (gestor do HSLG11 conforme o próprio relatório de mídia: 'Entrevista com Felipe Gaiad, gestor dos fundos HSLG11 e HSML11', relatório nov/26 p. 12). Equipe publicada no site: Maximo Lima (CEO), David Ariaz (CFO e COO). Fonte: hsinvest.com/fundos-listados/hsi-logistica (26/12/2026).",
+      "administradora": "Apex Group Distribuidora de Títulos e Valores Mobiliários S.A. (CNPJ 13.486.793/0001-42). Diretor responsável pelo fundo perante a CVM: José Walter Lucas desde 19/01/2026; antes Marcelo Vieira Francisco (desde 02/09/2024). Distribuidor de cotas: S3 Caceis Brasil DTVM no informe anual 2026 (antes a própria BRL Trust). Auditor: PricewaterhouseCoopers (informes anuais 2024, 2025, 2026). Fonte: Informe Anual CVM (referência 06/2026, entregue em 28/09/2026).",
+      "trocaAdministradora": {
+        "resumo": "NÃO houve troca de administradora: o CNPJ é o mesmo (13.486.793/0001-42). O FR de 18/08/2026 diz 'APEX GROUP DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS S.A., nova denominação de BRL TRUST DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS S.A.' (p. 1). A mudança de nome foi aprovada em assembleia da própria administradora de 01/06/2026 (alteração do regulamento de 20/08/2026, item 5, FNET 1298565, p. 2-3). Em 08/09/2026 a administradora aprovou mudança de sede para Av. Dra. Ruth Cardoso, 8.501, Pinheiros (registrada na JUCESP em 22/09/2026; regulamento de 16/11/2026, FNET 1388770, p. 1).",
+        "motivo": "O motivo comercial da troca de nome (integração do grupo Apex) NÃO consta nos documentos do fundo; o rodapé dos documentos de 2026 diz 'BRL Trust DTVM, BRL Trust Investimentos, Modal Asset Management e MAF DTVM são empresas pertencentes ao grupo econômico Apex Group' (FNET 1298565).",
+        "oQueMuda": "Para o cotista, nada na tese: mesma pessoa jurídica, mesmo fundo e mesma gestora. Mudam site, e-mail e endereço de contato da administradora; o relatório gerencial de nov/26 ainda traz o nome antigo."
+      },
+      "outrasTrocas": [
+        "Diretor responsável pelo fundo na administradora: José Walter Lucas desde 19/01/2026 (antes Marcelo Vieira Francisco). Motivo: não publicado.",
+        "Distribuidor de cotas no informe anual: BRL Trust (2024-2025) para S3 Caceis Brasil DTVM (2026). Motivo: não publicado.",
+        "Gestora: nenhuma troca nos documentos lidos (HSI Gestora de Fundos Imobiliários desde pelo menos 2024)."
+      ],
+      "fontes": [
+        "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1296258",
+        "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1298565",
+        "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1388770",
+        "https://dados.cvm.gov.br/dados/FII/DOC/INF_ANUAL/DADOS/inf_anual_fii_2026.zip"
+      ]
+    },
+    "negociacoes": {
+      "janela": "ultimos 12 meses (jan/2026 a dez/2026) e histórico do informe anual 2024-2026",
+      "controlador": "Um único cotista, pessoa jurídica, detém 7.667.018 cotas = 60,56% (faixa 'acima de 50%' do informe anual CVM, referência 06/2024, 06/2025 e 06/2026: a posição não mudou em dois anos) e o relatório de nov/26 mostra 'investidor controlador' com 60,6% das cotas em 30/11/2026 (p. 7). Quem é esse cotista não é divulgado nos documentos lidos. Sem venda nem compra detectada pelos dois documentos oficiais.",
+      "diretoriaAdministradora": "O diretor responsável pelo fundo na administradora declara 0 cotas detidas e 0 vendidas (informe anual 2026).",
+      "gestoraEPartesLigadas": "O fundo não informa cotas detidas pela gestora (HSI) ou por partes ligadas, nem compra/venda delas (procurado em: informes anual, trimestral e mensal da CVM, relatórios gerenciais, regulamento, FRs). O formulário mensal 'Valores Mobiliários negociados e detidos' é de companhia aberta e não se aplica a FII.",
+      "tesouraria": "Não se aplica a FII (cotas não são recompradas pelo fundo; Resolução CVM 175).",
+      "movimentoDeMercado": "Giro de 3,5% das cotas em nov/26 e 6,9% em 2026 (relatório p. 7); número de cotistas caiu de 39.558 (out) para 36.647 (nov) e de 42.010 (jul) (relatório p. 7). O Ofício 252/2026-SLE da B3 pediu, em 18/08, explicação para a oscilação (-8,52% em 18/08 com 89.119 cotas negociadas, contra ~5 a 10 mil por dia na semana anterior) e a administradora respondeu em 19/08 que 'desconhece qualquer fato ou evento que justifique' (FNET 1297045, p. 2); o FR da Casas Bahia saiu no mesmo dia 18/08.",
+      "fontes": [
+        "https://dados.cvm.gov.br/dados/FII/DOC/INF_ANUAL/DADOS/inf_anual_fii_2026.zip",
+        "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403746",
+        "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1297045"
+      ]
+    },
+    "atas": [
+      {
+        "data": "2026-11-03",
+        "o_que": "AGO por consulta formal (convocada em 01/10/2026): aprovou as demonstrações financeiras do exercício encerrado em 30/06/2026 sem ressalva ou restrição (aprovo 1,4988%, reprovo 0,0357%, abstenção 0,5954%, conflitado 0,0067% das cotas emitidas). Quórum de apenas 2,1365% das cotas.",
+        "oQueMuda": "Nada na operação. Observação factual: em 2025 o quórum foi 61,54% (61,4% aprovo); em 2026 o cotista de 60,6% não aparece entre os votantes (2,14% no total); o documento não explica.",
+        "documento": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1367716",
+        "pagina": 1
+      },
+      {
+        "data": "2025-11-07",
+        "o_que": "AGO por consulta formal: DFs de 30/06/2025 aprovadas sem ressalva (61,4% aprovo, 0,01% não aprovo, 0,35% abstenção); quórum de 61,54%.",
+        "oQueMuda": "Nada.",
+        "documento": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1031299",
+        "pagina": 1
+      },
+      {
+        "data": "2026-06-01",
+        "o_que": "Assembleia GERAL EXTRAORDINÁRIA e ORDINÁRIA da ADMINISTRADORA (não do fundo) aprovou a mudança de denominação para Apex Group DTVM (citada no instrumento de 20/08/2026). A ata em si não está na lista do fundo.",
+        "oQueMuda": "Só o nome do prestador.",
+        "documento": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1298565",
+        "pagina": 3
+      },
+      {
+        "data": "2026-08-20",
+        "o_que": "Instrumento do administrador corrigiu 'erros formais' do regulamento: (i) voltou a constar a possibilidade de constituir ônus reais sobre imóveis para garantir obrigações da classe (aprovado em AGE de 19/08/2024, perdido na alteração de 17/09/2025); (ii) ajuste do Art. 2º e do Art. 12 do Anexo; (iii) nova denominação da administradora.",
+        "oQueMuda": "Confirma que o fundo pode dar imóvel em garantia real das próprias dívidas (hoje os CRIs são lastreados nos recebíveis dos contratos).",
+        "documento": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1298565",
+        "pagina": "1-3"
+      },
+      {
+        "data": "2026-11-16",
+        "o_que": "Alteração de dados cadastrais (nova sede da administradora). Sem mudança de regra.",
+        "oQueMuda": "Nada.",
+        "documento": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1388770",
+        "pagina": 1
+      },
+      {
+        "data": "2026-12-07",
+        "o_que": "FR: distrato com a Casas Bahia em São José dos Pinhais (desocupação até 31/01/2027; último aluguel devido: outubro/2026, pago em novembro), contrato com a DSV (20.041 m², 5 anos), concentração da Casas Bahia de 30,8% para 22,0% (20,0% com o imóvel cheio) e guidance de R$ 0,60-0,65 para R$ 0,65-0,70 por cota; Contagem mantido, ação de despejo em curso.",
+        "oQueMuda": "Reduz a concentração, mas abre 10,7% da ABL própria vaga em fev/27 (cálculo do Rota: 54.159 m²) e depende da locação de ~53% do galpão.",
+        "documento": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403698",
+        "pagina": "1-4"
+      },
+      {
+        "data": "2026-10-29",
+        "o_que": "FR: Casas Bahia pagou o aluguel de setembro de SJP (R$ 1.572.528,93, com multa) em 28/10; gestora reduz a estimativa de rendimento de R$ 0,74-0,76 para R$ 0,60-0,65 por cota.",
+        "oQueMuda": "Distribuição caiu de 0,75 (set) para 0,65 (out e nov).",
+        "documento": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1362959",
+        "pagina": "1-2"
+      },
+      {
+        "data": "2026-10-15",
+        "o_que": "FR: Casas Bahia pagou o aluguel de setembro de Contagem (R$ 2.931.835,36 com multa) em 14/10; a ação de despejo continua.",
+        "oQueMuda": "Pagamento tardio, não encerra a ação.",
+        "documento": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1352450",
+        "pagina": "1-2"
+      },
+      {
+        "data": "2026-10-09",
+        "o_que": "FR: ações de despejo por falta de pagamento do aluguel de setembro (R$ 4.303.920,14 no total).",
+        "oQueMuda": "Início do conflito judicial com a maior locatária.",
+        "documento": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1345828",
+        "pagina": 1
+      },
+      {
+        "data": "2026-08-18",
+        "o_que": "FR: Casas Bahia pediu recuperação judicial em 16/08/2026; aluguéis de julho pagos, agosto não pago; locações listadas como contratos essenciais; gestora mantém R$ 0,75 por cota usando reserva.",
+        "oQueMuda": "Risco de crédito da maior locatária passa a ser fato.",
+        "documento": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1296258",
+        "pagina": "1-2"
+      },
+      {
+        "data": "2026-08-18/19",
+        "o_que": "Ofício 252/2026-SLE da B3 (com cópia à CVM) perguntou se a administradora conhece fato que explique a oscilação das cotas e o aumento de negócios (queda de 8,52% em 18/08). Resposta de 19/08: a administradora desconhece qualquer fato; lembrou que os cotistas negociam sem anuência dela e que a cota patrimonial quase não variou (R$ 110,01 a R$ 109,85 entre 05 e 18/08).",
+        "oQueMuda": "Nada: o ofício é de rotina e a queda coincidiu com o FR da RJ da Casas Bahia no mesmo dia.",
+        "documento": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1297045",
+        "pagina": "1-2"
+      },
+      {
+        "data": "2025-12-01",
+        "o_que": "FR: CRI de R$ 75 mi (CDI + 1,90% e CDI + 1,85%, bullet) para financiar a expansão do Meli (+11 mil m², investimento de ~R$ 216 mi, yield on cost ~11,8% projetado); alavancagem líquida de 19,5% para ~20,4%; guidance 1S26 de R$ 0,72-0,76.",
+        "oQueMuda": "Mais dívida em CDI; hoje alavancagem líquida 20,5%.",
+        "documento": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1051766",
+        "pagina": "1-3"
+      }
+    ],
+    "assembleiasPendentes": "Nenhuma assembleia convocada em aberto na lista do Fundos.NET até 26/12/2026 (a próxima AGO por consulta formal costuma ser convocada em outubro).",
+    "partesRelacionadas": "Nos documentos lidos: (i) a consultora especializada do fundo é a HSI Gestora de Real Estate Private Equity Ltda., do mesmo grupo da gestora (informe anual CVM 2026); (ii) a gestora também tem equipe de engenharia interna que coordena as obras do Meli (FR de 29/07/2025 e 01/12/2025): 'área de engenharia dedicada aos ativos' (relatório p. 3); (iii) o regulamento exige assembleia (quórum qualificado) para atos de conflito de interesses (Art. 27 XI e Art. 31). Valor pago à consultora e à engenharia interna: o fundo não informa (procurado em: relatórios, informes, regulamento, DRE do relatório: a DRE traz só 'Taxa de Gestão' e 'Outras Despesas'). Despesa com 'consultoria' de R$ 85,7 mil em nov/26 (nota 1 da DRE, p. 6) sem identificar o prestador.",
+    "auditor": {
+      "nome": "PricewaterhouseCoopers Auditores Independentes (CNPJ 61.562.112/0009-88)",
+      "troca": "Sem troca nos informes anuais 2024, 2025 e 2026.",
+      "ressalva": "O parecer do auditor sobre as DFs de 30/06/2026 NÃO foi lido (PDF protegido com criptografia AES; ver naoConfirmado). As DFs foram aprovadas em AGO sem ressalva dos cotistas (FNET 1367716). Resposta oficial sobre ressalva: o PDF precisa ser salvo pelo dono.",
+      "fonte": "https://dados.cvm.gov.br/dados/FII/DOC/INF_ANUAL/DADOS/inf_anual_fii_2026.zip"
+    },
+    "processos": {
+      "cvm": "Informe anual CVM 2024, 2025 e 2026: nenhuma linha de processo (judicial, administrativo ou arbitral) registrada para o fundo nas tabelas 'processo' e 'processo_semelhante'. Busca web de 26/12/2026 por processo sancionador ou multa da CVM contra a HSI Gestora ou o HSLG11 não achou nada (portal de processos sancionadores da CVM não consultado diretamente).",
+      "multas": "Nenhuma multa ao fundo nos documentos lidos. Multas CONTRATUAIS recebidas do locatário: R$ 57.486,97 (Contagem) e R$ 142.957,18 (SJP) sobre aluguel de setembro pago em atraso (FRs de 15/10 e 29/10/2026).",
+      "casasBahia": "Aditivos de 10/04/2025 (SJP R$ 13,00 para R$ 18,50/m²; Contagem R$ 35,98 para R$ 30,00/m²; possibilidade de sublocação até 32.753 m² e 35.000 m²; FNET 877874); pedido de RJ em 16/08/2026 (FNET 1296258); ações de despejo de 08/10/2026 (FNET 1345828), mantida a de Contagem (FR 07/12); acordo (termo de distrato) de SJP assinado em 04/12/2026 com saída até 31/01/2027 e pagamento de aluguéis até outubro (FNET 1403698). Plano de RJ da Casas Bahia (21/12/2026): só notícia (fonte não oficial); PDF do RI com bloqueio 403.",
+      "fontes": [
+        "https://dados.cvm.gov.br/dados/FII/DOC/INF_ANUAL/DADOS/inf_anual_fii_2026.zip",
+        "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1296258",
+        "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403698"
+      ]
+    },
+    "politica": null,
+    "entrevistas": {
+      "procura": "Procurado em: relatório gerencial nov/26 (seção 'HSLG nas mídias', p. 12), site da gestora (hsinvest.com e página do fundo, sem seção de vídeos ou podcasts), InfoMoney. Teleconferência de resultados: o fundo não publica (nenhuma convocação nos documentos). Estadão (einvestidor) bloqueou a leitura; vídeos (YouTube e Vimeo) e podcasts NÃO foram assistidos.",
+      "lista": [
+        {
+          "data": "2026-02-02",
+          "veiculo": "InfoMoney",
+          "titulo": "FIIs engatam seis meses seguidos de alta; há espaço para mais ganhos?",
+          "link": "https://www.infomoney.com.br/onde-investir/fiis-engatam-seis-meses-seguidos-de-alta-ha-espaco-para-mais-ganhos/",
+          "pontos": "Felipe Gaiad (HSI): Selic entre 12% e 12,5% ao fim de 2026; expectativa de valorização média de cerca de 10% nas cotas dos FIIs no ano e retorno total próximo de 20%; preferência por shoppings. A matéria não cita o HSLG11. (fonte não oficial; indicado pela gestora no relatório)",
+          "promessa": true,
+          "conferenciaComOficial": "Marcada como PROMESSA/projeção do gestor: o relatório de nov/26 mostra Selic de 13,75% ao fim de 2026 (HSI) e o HSLG11 com -8,5% em 2026 e -7,0% em 12 meses (cota ajustada, p. 7). A projeção de Selic e de valorização não se confirmou."
+        },
+        {
+          "data": "2025-11-04",
+          "veiculo": "Estadão (Investimentos)",
+          "titulo": "O fundo imobiliário que o mercado subestima, mas já rendeu 26% no ano",
+          "link": "https://einvestidor.estadao.com.br/investimentos/hsi-logistica-hslg11-por-que-mercado-subestima-fundo-imobiliario/",
+          "pontos": "Não lido (bloqueio de leitura). (fonte não oficial)",
+          "promessa": false
+        },
+        {
+          "data": "2025-10-17",
+          "veiculo": "Clube FII (vídeo)",
+          "titulo": "Análise do HSLG11: tese de um fundo com portfólio AAA e desconto no mercado",
+          "link": "https://www.clubefii.com.br/fiis/hslg11",
+          "pontos": "Vídeo não assistido (o link do relatório aponta para a página do fundo no Clube FII; o vínculo exato com o vídeo vem da ordem dos links). (fonte não oficial)",
+          "promessa": false
+        },
+        {
+          "data": "2024-09-09",
+          "veiculo": "Live HSI (Vimeo)",
+          "titulo": "Papel da Política Global e doméstica na dinâmica econômica (Christopher Garman e Máximo Lima)",
+          "link": "https://vimeo.com/1008184958",
+          "pontos": "Evento macro da gestora; não assistido; sem conteúdo sobre o fundo.",
+          "promessa": false
+        },
+        {
+          "data": "2023-10-04",
+          "veiculo": "Oriz Talks (YouTube)",
+          "titulo": "Conversa com a HSI Corporate sobre mercado imobiliário e varejo",
+          "link": "https://www.youtube.com/watch?v=53rOlrTLkc4",
+          "pontos": "Não assistido; anterior à crise da Casas Bahia.",
+          "promessa": false
+        },
+        {
+          "data": "2023-01-26",
+          "veiculo": "Conexão FIIs (YouTube)",
+          "titulo": "Entrevista com Felipe Gaiad, gestor dos fundos HSLG11 e HSML11",
+          "link": "https://www.youtube.com/watch?v=FzPiXReF6-0&t=359s",
+          "pontos": "Não assistido; anterior ao ciclo atual.",
+          "promessa": false
+        }
+      ],
+      "promessasAbertas": [
+        {
+          "promessa": "Guidance de distribuição de R$ 0,65 a R$ 0,70 por cota a partir da próxima distribuição (supõe Contagem pagando nas condições atuais); a gestora diz que 'não constitui promessa ou garantia' (relatório nov/26 p. 5; FR 07/12/2026).",
+          "marcada": "2026-12-07",
+          "cobrar": "Rendimento de dezembro (aviso até 30/12/2026) e de janeiro/27 contra 0,65 a 0,70."
+        },
+        {
+          "promessa": "Receita de locação de SJP cerca de 50% acima do contrato anterior quando 100% locado; locar o restante (~53%) 'nos próximos meses' (relatório p. 4).",
+          "marcada": "2026-12-07",
+          "cobrar": "Assinatura dos ~20% em negociação avançada até 31/01/2027 e do restante."
+        },
+        {
+          "promessa": "Expansão do Meli de +11 mil m² com conclusão em junho/2027 (5,4% de avanço em nov/26) e yield on cost projetado de ~11,8% (FR 01/12/2025).",
+          "marcada": "2026-12-01",
+          "cobrar": "Avanço físico mensal no relatório e o laudo novo após a entrega."
+        }
+      ]
+    },
+    "sinais": [
+      {
+        "sinal": "Concentração na Casas Bahia: 30,5% da receita contratada (27,3% direta + 3,2% subloc.) em locatária em recuperação judicial desde 16/08/2026, com ação de despejo em curso em Contagem; cai para 22,0% após DSV e 20,0% com SJP cheio.",
+        "gravidade": "alta",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403698",
+        "data": "2026-12-07"
+      },
+      {
+        "sinal": "Risco de crédito do locatário: aluguéis de agosto e setembro foram pagos em atraso (inadimplência de 30,7% e 16,4% da receita nos gráficos de ago e set); Contagem (92 mil m², 18% da ABL) vence em jun/2028 e o plano de RJ de 21/12 ainda não tem documento do fundo.",
+        "gravidade": "alta",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403746",
+        "data": "2026-12-07"
+      },
+      {
+        "sinal": "Vacância futura: em 31/01/2027 saem 54.159 m² (10,7% da ABL própria, cálculo do Rota); só ~27% do galpão de SJP está contratado (DSV) e ~20% em negociação.",
+        "gravidade": "media",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403698",
+        "data": "2026-12-07"
+      },
+      {
+        "sinal": "Alavancagem: CRIs de R$ 431,0 mi, 47% em CDI + 2,06% (Selic em 13,75%); despesa financeira de R$ 3,74 mi em nov/26 = 27% do aluguel; liquidez de R$ 72,9 mi contra amortizações de R$ 78,8 mi em 2028 e R$ 99,5 mi em 2030; alavancagem líquida 20,5%.",
+        "gravidade": "media",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403746",
+        "data": "2026-12-07"
+      },
+      {
+        "sinal": "Governança: um cotista pessoa jurídica detém 60,56% das cotas (inalterado desde 2024); o quórum para destituir o gestor é de maioria simples com no mínimo 25% das cotas e a destituição sem justa causa custa 24 meses de taxa de gestão e de performance à classe. O minoritário tem pouco poder de decisão.",
+        "gravidade": "media",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1388771",
+        "data": "2026-11-18"
+      },
+      {
+        "sinal": "Participação baixa na AGO de 2026: quórum de 2,14% (61,54% em 2025). Sem irregularidade apontada nos documentos.",
+        "gravidade": "baixa",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1367716",
+        "data": "2026-11-03"
+      },
+      {
+        "sinal": "Taxa efetiva: pela DRE de nov/26 (administração + gestão + escrituração = R$ 765.517) o custo anualizado equivale a ~0,94% do valor de mercado de 30/11 (R$ 974,8 mi), acima dos 0,87% do relatório e do teto de 0,85% do regulamento; a base de cálculo usada (média, data) não é informada, por isso pode ser só diferença de base. Conferir.",
+        "gravidade": "baixa",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403746",
+        "data": "2026-12-07"
+      },
+      {
+        "sinal": "Guidance revisto duas vezes em dois meses (R$ 0,75 mantido em 18/08 com reserva; 0,74-0,76 para 0,60-0,65 em 29/10; para 0,65-0,70 em 07/12), com distribuição de 0,65 apoiada por reserva de R$ 0,96 por cota.",
+        "gravidade": "baixa",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403698",
+        "data": "2026-12-07"
+      },
+      {
+        "sinal": "Cota a P/VP 0,70 (R$ 77,00 contra VP de R$ 110,16) e queda de 8,52% em 18/08/2026 com a B3 pedindo explicação (Ofício 252/2026-SLE; administradora respondeu desconhecer fato).",
+        "gravidade": "baixa",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1297045",
+        "data": "2026-08-19"
+      },
+      {
+        "sinal": "Demonstrações financeiras de 30/06/2026 e parecer do auditor não lidos (PDF criptografado); sem confirmação de ausência de ressalva do auditor.",
+        "gravidade": "baixa",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1331558",
+        "data": "2026-09-28"
+      }
+    ],
+    "fontes": [
+      {
+        "nome": "Relatório Gerencial nov/26",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403746",
+        "data": "2026-12-07"
+      },
+      {
+        "nome": "FR de 07/12/2026",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403698",
+        "data": "2026-12-07"
+      },
+      {
+        "nome": "Regulamento consolidado",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1388771",
+        "data": "2026-11-18"
+      },
+      {
+        "nome": "Alteração do regulamento (20/08/2026)",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1298565",
+        "data": "2026-08-21"
+      },
+      {
+        "nome": "Termo da AGO 2026",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1367716",
+        "data": "2026-11-03"
+      },
+      {
+        "nome": "Termo da AGO 2025",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1031299",
+        "data": "2025-11-07"
+      },
+      {
+        "nome": "FR de 18/08/2026 e Resposta ao Ofício 252",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1296258",
+        "data": "2026-08-18"
+      },
+      {
+        "nome": "Informe Anual de FII (CVM), 2024-2026",
+        "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_ANUAL/DADOS/inf_anual_fii_2026.zip",
+        "data": "2026-09-28"
+      },
+      {
+        "nome": "Site da gestora (equipe)",
+        "url": "https://www.hsinvest.com/fundos-listados/hsi-logistica/",
+        "data": "2026-12-26"
+      },
+      {
+        "nome": "InfoMoney 02/02/2026 (fonte não oficial)",
+        "url": "https://www.infomoney.com.br/onde-investir/fiis-engatam-seis-meses-seguidos-de-alta-ha-espaco-para-mais-ganhos/",
+        "data": "2026-02-02"
+      }
+    ]
   }
 }

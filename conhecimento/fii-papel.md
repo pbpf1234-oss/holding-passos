@@ -158,3 +158,14 @@ Fontes primárias lidas hoje: relatórios gerenciais e informes mensais no Fundo
 - AFHI11: fotos dos cartões ligadas por conteúdo a 44 linhas de CRI (cris[].foto, nome estável do pdf_oficial.py); fotos de banco de imagens e as de ligação incerta ficaram de fora. O índice k antigo não segue a ordem dos cartões: sempre conferir olhando a imagem.
 - Kinea (KNCR11/KNSC11): a tabela não traz vencimento, LTV nem garantias; só liguei os da seção de descrições quando o nome da linha é igual ao cabeçalho do bloco. KNSC11 não publica LTV médio nem watchlist; KNCR11 só diz que não há eventos negativos de crédito.
 - Erro corrigido no caminho: a primeira ligação por semelhança de nome trazia vencimento/LTV de outro shopping (Uberaba/Araraquara); troquei por igualdade exata.
+
+### 26/12/2026 · Dossiê de gestão e "não confirmado" zerado com procura no oficial (Lastro)
+- Ordem do dono: especialista não pode dizer "não confirmado" sem procurar em todo o oficial. Li informes mensais (jun–nov/26), anuais, trimestrais, DFs, AGO/AGE, ofertas e regulamentos dos 4 fundos (Fundos.NET). Campo `dossie` gravado em `analises/<T>.json`.
+- Resolvido: VP oficial de nov/26. HGCR11 R$ 98,7374 (id 1413833); AFHI11 R$ 96,4909 (id 1409047; P/VP 0,969 a R$ 93,49); KNCR11 R$ 102,3974; KNSC11 R$ 8,8727. Relatório gerencial de nov do AFHI11 ainda não saiu.
+- Auditores: HGCR11 KPMG, AFHI11 PwC, KNCR11 PwC, KNSC11 EY; todos sem ressalva nas DFs lidas.
+- HGCR11: administrador passou de Banco Genial para Genial CCTVM em 01/10/2026 (reorganização do grupo, mesmo diretor Rodrigo de Godoy). Parte relacionada: cotas de PCIP11/RBRR11 (cerca de 1,2% do PL) e voto na AGE do VBI (gestor ligado à Pátria), aprovada.
+- AFHI11: 7ª e 8ª emissões a preço próximo do VP; R$ 457 mi de giro em fundo do administrador (caixa). KNCR11: 13ª emissão de cerca de R$ 1,66 bi a R$ 102,63; PL R$ 12,7 bi. KNSC11: 6ª emissão a R$ 8,95 (taxa de distribuição 2,87%); PL R$ 2,16 bi.
+- "O fundo não informa" (procurado em tudo acima): LTV médio e watchlist do KNCR11/KNSC11, LTV por CRI do AFHI11, conteúdo das matérias de assembleia de CRI (Mega Moda), inadimplência além da declaração do gestor.
+- Correção de rota: cuidado ao citar Selic (14,00% em ago/26 no Informe Anual do KNCR11; 13,75% a partir de set/26, nos relatórios de nov). Comunicado HGCR11 de 04/12 era só o convite do "Meet the Managers" (imagem, sem texto). Vídeos e podcasts não foram vistos; busca na imprensa só como pista (fonte não oficial).
+- Recomendações NÃO mudam: HGCR11 e AFHI11 seguem AGUARDAR/teto baixo pela trava de P/VP e prêmio; KNCR11/KNSC11 conforme parecer do dia. Sinal novo mais relevante: diluição temporária do CDI+ do KNCR11 pela oferta de R$ 1,66 bi.
+

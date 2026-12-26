@@ -283,13 +283,14 @@
     "Dividendo extra com a dívida expandida acima de US$ 15 bilhões: não está no release do 3T26; a base e a imprensa tratam esse nível como linha, mas não achei documento da empresa que diga isso.",
     "Cotação de 24 a 26/12/2026 (último fechamento visto: 23/12).",
     "ROE médio de 5 anos da base (32,7%): não refeito; deve cair com 2021 e 2022 saindo da janela.",
-    "Política formal de dividendos da Vale (percentual do EBITDA ou do caixa livre).",
+    "Política formal de dividendos da Vale (percentual do EBITDA ou do caixa livre): a Vale publicou o documento 'Política de Dividendos' (CVM/IPE, 04/09/2025, protocolo 1420353), mas não consegui ler: Bloqueio do RAD da CVM (página de verificação a robô, que não se contorna): o dono precisa salvar o PDF.",
     "Lucro recorrente por ação de R$ 7,29: estimativa de conversão (dólar de 30/09), não número de balanço.",
     "Quantidade de ações: usei 4.256 mi (6-K e Yahoo); a CVM bate com 4.253 mi pelo patrimônio. O Fundamentus mostra 4.439 mi.",
     "Custos de BHP e Fortescue vêm do caderno de 25/12/2026 (resultados anuais de 2026 dessas empresas); não refeitos hoje.",
-    "Data do resultado e da produção do 4T26 (esperados em janeiro e fevereiro de 2027).",
-    "Detalhes da joint venture com a Glencore (a Vale disse só que serão anunciados em breve).",
-    "O release não traz o número de ações, nem a política de dividendos, nem o lucro por ação em reais; os números por ação em R$ são contas do Hematita ou do motor."
+    "Data do resultado e da produção do 4T26: a Vale publica o 'Calendário de Eventos Corporativos' na CVM (5 documentos na lista), que não consegui ler: Bloqueio do RAD da CVM (página de verificação a robô, que não se contorna): o dono precisa salvar o PDF. Até lá, a data esperada (janeiro e fevereiro de 2027) é estimativa.",
+    "Detalhes da joint venture com a Glencore: procurei nos 559 títulos de comunicados da CVM/IPE (comunicados/VALE3.json) e não achei fato relevante sobre a joint venture; a Vale não informa detalhes por documento oficial (só a fala do Vale Day, página oficial). Fica como não informado.",
+    "O release não traz o número de ações, nem a política de dividendos, nem o lucro por ação em reais; os números por ação em R$ são contas do Hematita ou do motor.",
+    "Quantidade de ações em circulação em 12/2026: os formulários mensais da CVM de 11/2026 mostram 14.481.728 ações em tesouraria (sem movimento no mês), mas não o total emitido; o total vem do 6-K (4.255,8 mi) e a CVM bate com 4.253 mi."
   ],
   "pdfsLidos": [
     {
@@ -298,6 +299,19 @@
       "data": "2026-10-29",
       "paginasLidas": "1 a 42 (todas), texto e imagem de cada página, em 5 partes (p01-10, p11-20, p21-30, p31-40, p41-42)",
       "naoConseguiLer": []
+    },
+    {
+      "documento": "CVM/IPE: Fato relevante 11/06/2026 (Previ), Fato relevante 22/07/2026 (destituição de conselheiro), Extrato da ata do Conselho 22/07/2026, Formulários mensais 12/2026 (Conselho, Diretoria, Conselho Fiscal e companhia)",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1533887",
+      "data": "2026-12-26",
+      "paginasLidas": "inteiros (2 + 2 + 2 + 3 + 3 páginas)",
+      "naoConseguiLer": [
+        "Fato relevante 06/07/2026 (renúncia do presidente do Conselho)",
+        "Comunicado 07/12/2026 e ata 08/12/2026",
+        "Fato relevante 30/07/2026 (remuneração/recompra)",
+        "Fatos relevantes de bloqueio de recursos de fevereiro/2026",
+        "4 de 32 formulários mensais (verificação do RAD)"
+      ]
     }
   ],
   "fontesNaoOficiais": [
@@ -309,7 +323,7 @@
     {
       "trecho": "Dividendo de R$ 2,03 por ação em 12 meses (R$ 1,5687 de JCP + R$ 0,4620 de dividendo) e DY de 3,7%",
       "fonte": "B3/Yahoo (data-com 12/08/2026); meusdividendos.com no caderno",
-      "oQueFaltaNoOficial": "Fato relevante de 30/07/2026 (distribuição de remuneração aos acionistas), listado em comunicados/VALE3.json mas não lido (o RAD da CVM bloqueia robô; falta o PDF no site de RI da Vale)."
+      "oQueFaltaNoOficial": "Fato relevante de 30/07/2026 (distribuição de remuneração aos acionistas, protocolo 1549981) listado na CVM e não lido: o RAD bloqueou o download automático. Bloqueio do RAD da CVM (página de verificação a robô, que não se contorna): o dono precisa salvar o PDF."
     },
     {
       "trecho": "Minério a US$ 88,81/t em 25/12/2026, −17% em 12 meses",
@@ -351,5 +365,216 @@
       "fonte": "Yahoo Finance",
       "oQueFaltaNoOficial": "Composição de capital da CVM (a CVM bate com 4.253 mi pelo patrimônio) e EBITDA de 12 meses do release; o EV/EBITDA do Yahoo usa dados do próprio Yahoo."
     }
-  ]
+  ],
+  "dossie": {
+    "data": "2026-12-26",
+    "leituraFeita": "Li inteiros 5 documentos oficiais da CVM/IPE (fato relevante de 11/06/2026, fato relevante de 22/07/2026, extrato da ata do Conselho de 22/07/2026 e 2 formulários mensais de 12/2026, páginas 1 a 3) e, em texto extraído, 28 dos 32 formulários mensais 'Valores Mobiliários negociados e detidos' de 12/2025 a 12/2026. Os demais títulos da lista de comunicados foram lidos só pelo título e estão marcados assim.",
+    "quemManda": {
+      "resumo": "O Conselho de Administração teve 2026 agitado. Pelos documentos lidos: em junho a acionista Previ (fundo de pensão do Banco do Brasil) pediu assembleia para destituir o conselheiro Daniel André Stieler, indicar José Mauricio Pereira Coelho e, se aprovada a destituição, eleger como presidente do Conselho o conselheiro Manuel Lino Silva de Sousa Oliveira (Ollie). Em julho a ata do Conselho (22/07/2026) mostra Wilfred Theodoor Bruijn como presidente, com 11 conselheiros presentes e o conselheiro Marcelo Gasparino da Silva ausente com justificativa. A Vale não tem controlador no formulário de negociação lido (o grupo 'Controlador' aparece sem posição).",
+      "executivos": "Marcelo Feriozzi Bacci assina como Vice-Presidente Executivo de Finanças e Relações com Investidores (fatos relevantes de 11/06 e 22/07/2026). Nome do presidente-executivo (CEO): não aparece nos documentos que li; seria preciso o Formulário de Referência ou o último release com a assinatura, que não li.",
+      "trocasRecentes": [
+        {
+          "data": "2026-06-11",
+          "o_que": "Previ pede AGE: destituir Daniel André Stieler, indicar José Mauricio Pereira Coelho e eleger presidente do Conselho, apoiando Manuel Lino Silva de Sousa Oliveira (Ollie). Motivo declarado pela Previ: fortalecer a governança, a gestão estratégica e o alinhamento com os acionistas.",
+          "fonte": "Fato relevante de 11/06/2026 (lido inteiro)",
+          "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1533887"
+        },
+        {
+          "data": "2026-07-06",
+          "o_que": "Renúncia do presidente do Conselho de Administração (fato relevante; só o título lido).",
+          "fonte": "Fato relevante de 06/07/2026 (só o título; não consegui ler: Bloqueio do RAD da CVM (página de verificação a robô, que não se contorna): o dono precisa salvar o PDF.)",
+          "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1542192"
+        },
+        {
+          "data": "2026-07-22",
+          "o_que": "O Conselho aprovou, com a abstenção de um conselheiro (André Viana Madeira), a sanção de destituição do conselheiro Marcelo Gasparino da Silva por vazamento de informação confidencial sobre a reunião de 19/06/2026, apurado por escritório externo independente, e o afastou dos comitês de Indicação e Governança e de Pessoas e Remuneração. A destituição depende de assembleia de acionistas.",
+          "fonte": "Fato relevante e extrato da ata de 22/07/2026 (lidos inteiros)",
+          "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1547168"
+        },
+        {
+          "data": "2026-07-27",
+          "o_que": "Renúncia do vice-presidente do Conselho e, em 30/07, eleição de novo vice-presidente (só os títulos lidos).",
+          "fonte": "Comunicados ao mercado de 27/07 e 30/07/2026 (só os títulos)",
+          "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1548095"
+        },
+        {
+          "data": "2026-12-07",
+          "o_que": "Renúncia de um membro do Conselho (comunicado de 07/12) e nomeação de Vice-presidente Executivo de Relações Institucionais e Governamentais (08/12). Só os títulos lidos; motivo não lido.",
+          "fonte": "Comunicado de 07/12/2026 e reunião do Conselho de 08/12/2026 (só os títulos; Bloqueio do RAD da CVM (página de verificação a robô, que não se contorna): o dono precisa salvar o PDF.)",
+          "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1598202"
+        }
+      ]
+    },
+    "negociacoes": {
+      "resumo": "Formulário mensal da CVM (grupos: Conselho de Administração, Diretoria, Conselho Fiscal; o grupo Controlador não tem posição). Em 11/2026 não houve movimento em nenhum grupo e a própria Vale manteve 14.481.728 ações em tesouraria. Nos 12 meses de 12/2025 a 12/2026 as movimentações que li são pequenas, exceto uma compra da Diretoria em abril. Quatro formulários não baixaram (fev, out e dez/2026 e um de nov): mês sem leitura entra como lacuna, não como zero.",
+      "movimentos": [
+        {
+          "mes": "04/2026",
+          "grupo": "Diretoria",
+          "direcao": "compra",
+          "quantidade": 12990,
+          "preco": "R$ 83,00",
+          "volume": "R$ 1.078.170",
+          "nota": "Saldo foi de 857.647 para 870.637 ações; a ação hoje está em R$ 55,10 (fonte não oficial)."
+        },
+        {
+          "mes": "12/2025",
+          "grupo": "Diretoria",
+          "direcao": "compra",
+          "quantidade": 1400,
+          "preco": "R$ 68,42",
+          "volume": "R$ 95.788"
+        },
+        {
+          "mes": "09/2025",
+          "grupo": "Diretoria",
+          "direcao": "compra",
+          "quantidade": 2000,
+          "preco": "R$ 57,14",
+          "volume": "R$ 114.280"
+        },
+        {
+          "mes": "01/2026",
+          "grupo": "Conselho Fiscal",
+          "direcao": "venda",
+          "quantidade": 3600,
+          "preco": "R$ 84,08",
+          "volume": "R$ 302.688"
+        },
+        {
+          "mes": "02/2026",
+          "grupo": "Conselho de Administração",
+          "direcao": "venda",
+          "quantidade": 32000,
+          "preco": "R$ 83,62 (ADR)",
+          "volume": "R$ 2.675.889",
+          "nota": "Junto com a venda de 25.000 opções de venda (R$ 317.577); em 03/2026 houve compra de 25.000 opções de venda (R$ 321.148): parece operação de proteção, mas o formulário não diz o motivo."
+        },
+        {
+          "mes": "12/2025",
+          "grupo": "Conselho de Administração",
+          "direcao": "venda e compra pequenas",
+          "quantidade": 3100,
+          "preco": "R$ 70,50",
+          "volume": "R$ 218.550",
+          "nota": "Venda de 3.100 ações e compra de 97 no mesmo mês."
+        },
+        {
+          "mes": "06 a 08/2026",
+          "grupo": "Conselho de Administração",
+          "direcao": "compras pequenas",
+          "quantidade": null,
+          "preco": "R$ 74 a R$ 82",
+          "volume": "abaixo de R$ 30 mil por operação",
+          "nota": "Compra de 338 ações a R$ 81,67 (R$ 27.604) e vendas de 249 ações em 06/2026 e compras de 1 a 5 ações em julho e agosto; em 07/2026 houve 'desligamento' de 5.758 ações e em 08/2026 de 337 ações e 25.000 ADR (saída de conselheiro do grupo: o formulário registra saída, não venda)."
+        }
+      ],
+      "leitura": "Os diretores compraram mais do que venderam em 12 meses (compra de R$ 1,3 milhão contra nenhuma venda lida), mas a compra de abril foi a R$ 83, bem acima do preço atual. Os conselheiros venderam. Os valores são pequenos perto do porte da Vale, então não é sinal forte em nenhuma direção.",
+      "tesouraria": "Em 11/2026 a Vale mantinha 14.481.728 ações em tesouraria, sem compras no mês (formulário individual de 10/12/2026). O fato relevante de 30/07/2026 'Aquisição de ações de emissão da própria companhia' está na lista e não consegui lê-lo: Bloqueio do RAD da CVM (página de verificação a robô, que não se contorna): o dono precisa salvar o PDF.",
+      "fonte": "Formulários mensais 'Valores Mobiliários negociados e detidos' (CVM/IPE), 12/2025 a 12/2026; lidos 28 de 32.",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1599592"
+    },
+    "atas": [
+      {
+        "data": "2026-07-22",
+        "decisao": "Conselho aprova sanção de destituição ao conselheiro Marcelo Gasparino da Silva (vazamento) e o afasta dos comitês; a destituição vai à assembleia. O que muda: o Conselho fica com 11 membros atuantes até a AGE; mostra disputa interna e a Previ ativa.",
+        "fonte": "Extrato da ata (lido inteiro)",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1548530"
+      },
+      {
+        "data": "2026-03-12",
+        "decisao": "Conselho: cancelamento de ações em tesouraria, convocação da AGOE e proposta de remuneração global; Conselho Fiscal: parecer sobre o cancelamento de ações (só os títulos).",
+        "fonte": "Atas de 12/03/2026 (só os títulos)",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1489933"
+      },
+      {
+        "data": "2026-02-26",
+        "decisao": "Conselho: aumento de capital, incorporações de empresas e alteração de membros do Conselho; Conselho Fiscal: pareceres (só os títulos).",
+        "fonte": "Atas de 26/02/2026 (só os títulos)",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1482804"
+      }
+    ],
+    "partesRelacionadas": [
+      {
+        "data": "2026-07-08",
+        "o_que": "Comunicação sobre transação com a MRS Logística S.A. (só o título).",
+        "fonte": "CVM/IPE, 08/07/2026",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1543284"
+      },
+      {
+        "data": "2026-04-08",
+        "o_que": "Comunicação sobre transação entre a Vale Japan e a Mitsui (só o título).",
+        "fonte": "CVM/IPE, 08/04/2026",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1502541"
+      }
+    ],
+    "auditor": "A Vale tem 'Parecer do Comitê de Auditoria' sobre as demonstrações financeiras nas atas de 12/02 e 12/03/2026 (títulos). Nome do auditor, troca e ressalva: não confirmado (procurado nos títulos de comunicados da CVM e no release 3T26, que não cita ressalva; o Formulário de Referência e o parecer da DFP não li).",
+    "processos": [
+      {
+        "data": "2026-02-01",
+        "o_que": "Pedidos de bloqueio de recursos da Vale por autoridades (Fato Relevante de 05/02 e atualização de 09/02/2026; comunicado de 01/02/2026). Só os títulos lidos; valor, órgão e situação não lidos.",
+        "gravidade": "média (a confirmar)",
+        "fonte": "CVM/IPE, 01/02, 05/02 e 09/02/2026 (só os títulos)",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1474036"
+      }
+    ],
+    "politica": "Não se aplica diretamente (a Vale é privada, sem controlador). A Previ, fundo de pensão ligado ao Banco do Brasil, é acionista e pediu mudanças no Conselho (fato relevante de 11/06/2026, lido); o peso dela na assembleia: não confirmado (mapa de votação de 22/07 listado, não lido).",
+    "entrevistas": [
+      {
+        "data": "2026-12-01",
+        "quem": "Vale (Vale Day 2026)",
+        "resumo": "Guidance 2027 (minério 325 a 340 Mt, cobre 385 a 405 kt, US$ 1 bi de produtividade). Promessa a cobrar: 385 a 405 mil toneladas de cobre em 2027 e US$ 1 bilhão de economia.",
+        "fonte": "Página oficial do Vale Day (guidance); a leitura de que a perspectiva de longo prazo do minério foi cortada vem de Mining.com/Northern Miner (fonte não oficial)"
+      }
+    ],
+    "sinais": [
+      {
+        "sinal": "Disputa no Conselho: pedido da Previ para destituir conselheiro e eleger novo presidente; renúncia do presidente do Conselho em 06/07; troca de vice-presidente em julho; nova renúncia de conselheiro em 07/12.",
+        "gravidade": "média",
+        "fonte": "Fatos relevantes de 11/06 e 06/07, comunicados de 27/07, 30/07 e 07/12/2026",
+        "data": "2026-12-07"
+      },
+      {
+        "sinal": "Vazamento de informação confidencial do Conselho apurado por escritório externo; conselheiro sancionado com pedido de destituição. É apuração da própria empresa; o conselheiro não tem a resposta registrada nos documentos que li.",
+        "gravidade": "média",
+        "fonte": "Fato relevante e ata de 22/07/2026 (lidos inteiros)",
+        "data": "2026-07-22"
+      },
+      {
+        "sinal": "Pedidos de bloqueio de recursos da Vale por autoridades (títulos de fevereiro de 2026); conteúdo não lido.",
+        "gravidade": "média (a confirmar)",
+        "fonte": "Fatos relevantes de 05/02 e 09/02/2026 (só os títulos)",
+        "data": "2026-02-09"
+      },
+      {
+        "sinal": "Diretoria comprou ações da Vale em abril a R$ 83 (R$ 1,08 milhão), sem vendas lidas em 12 meses; o conselho vendeu 32.000 ADR em fevereiro.",
+        "gravidade": "baixa",
+        "fonte": "Formulários mensais da CVM, 12/2025 a 12/2026",
+        "data": "2026-04-08"
+      }
+    ],
+    "fontes": [
+      {
+        "nome": "Fato relevante, Previ, 11/06/2026",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1533887",
+        "data": "2026-06-11"
+      },
+      {
+        "nome": "Fato relevante, destituição de conselheiro, 22/07/2026",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1547168",
+        "data": "2026-07-22"
+      },
+      {
+        "nome": "Extrato da ata do Conselho, 22/07/2026",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1548530",
+        "data": "2026-07-22"
+      },
+      {
+        "nome": "Formulários mensais de negociação de administradores e da companhia, 12/2026 (e série 12/2025 a 11/2026)",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1599592",
+        "data": "2026-12-10"
+      }
+    ],
+    "bloqueios": "Download automático do RAD da CVM falhou de forma intermitente (página de verificação). Não contornei. O dono precisa salvar, do site do RAD ou do RI da Vale, os PDFs: fato relevante de 06/07/2026 (renúncia do presidente do Conselho), comunicado de 07/12/2026 (renúncia de conselheiro), ata de 08/12/2026 (nomeação), fato relevante de 30/07/2026 (remuneração aos acionistas e recompra), fatos relevantes de 05 e 09/02/2026 (bloqueio de recursos), Política de Dividendos (04/09/2025) e os 4 formulários mensais que faltam (fev, out, nov e dez/2026)."
+  }
 }

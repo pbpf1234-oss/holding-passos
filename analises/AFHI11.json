@@ -1596,10 +1596,10 @@
     }
   ],
   "naoConfirmado": [
-    "Relatório gerencial de nov/26 (ainda não publicado em 26/12/2026): VP e resultado de nov não confirmados.",
-    "LTV e vencimento detalhado por CRI: o relatório gerencial só traz vencimento, não LTV por ativo; garantias aparecem resumidas nos cartões (páginas 23 a 38) com a nota \"Visualizar operação\" apontando para link externo, que não foi aberto.",
-    "Classificação High Grade/High Yield por CRI: está nos cartões, mas não foi transcrita nesta rodada.",
-    "Fotos não ligadas (ver fotosOficiais.naoLigadas)."
+    "RESOLVIDO: VP de nov/26 pelo informe mensal da CVM (id 1409047, 11/12/2026): R$ 96,4909 (PL R$ 510.322.302,06; 5.288.811 cotas). Com a cota de R$ 93,49 (23/12), P/VP = 0,969. Rendimento de nov: R$ 0,97 pago em 24/11; dez: R$ 0,97 declarado em 14/12 (id 1409581). Relatório gerencial de nov/26 ainda não publicado (o de out saiu em 26/11/2026).",
+    "LTV por CRI: o fundo não informa (procurado em: relatório gerencial out/26 páginas 23 a 38, informe mensal e trimestral, DF 06/2026). O relatório publica garantias resumidas; o detalhe fica no link \"Visualizar operação\", que é externo e não foi aberto.",
+    "High Grade/High Yield por CRI: está nos cartões do relatório gerencial (páginas 23 a 38); transcrição por CRI fica para a próxima rodada de leitura de imagem.",
+    "Fotos não ligadas: ver fotosOficiais.naoLigadas."
   ],
   "pdfsLidos": [
     {
@@ -1611,6 +1611,106 @@
         "Páginas 1 a 20 e 39 lidas só em texto.",
         "Os links \"Visualizar operação\" do PDF não foram abertos."
       ]
+    },
+    {
+      "documento": "Dossiê de gestão: informes mensais, anuais e trimestrais, DFs, atas, ofertas e regulamentos de 2025-2026 (Fundos.NET)",
+      "data": "2026-12-26",
+      "paginasLidas": "texto integral dos documentos citados em dossie.fontes",
+      "naoConseguiLer": [
+        "Vídeos de gestão e podcasts não vistos; só material escrito"
+      ]
     }
-  ]
+  ],
+  "dossie": {
+    "quemManda": {
+      "gestora": "AF Invest Real Estate Administração de Recursos Ltda. Sócios que aparecem nos documentos do fundo: Lucas Araújo (gestor) e Rafael Giaretta (Sócio e Diretor de Risco do AFHI11), em relatórios em vídeo de 2026.",
+      "administradora": "BTG Pactual Serviços Financeiros S.A. DTVM (CNPJ 59.281.253/0001-23). Diretor responsável: Gustavo Cotta Piersanti, 42 anos, no cargo desde 31/01/2023, 0 cota (Informe Anual 09/2026, id 1330509).",
+      "trocas": "Nenhuma troca de gestor ou administrador nos 12 meses documentados.",
+      "conselho": "Sem conselho; assembleia por consulta formal."
+    },
+    "negociacoes": {
+      "resumo": "Informe Anual: diretor responsável com 0 cota. Cotas da gestora/partes ligadas: o fundo não informa (procurado em: Informe Anual, informes mensais, relatórios gerenciais, ofertas).",
+      "ofertas": "7ª emissão (encerrada 24/12/2025): 233.572 cotas, R$ 21.981.460,92 (cerca de R$ 94,1/cota). 8ª emissão (restrita a cotistas, encerrada 23/06/2026): 499.621 cotas, R$ 47.703.813,08 (R$ 95,48 a R$ 95,99). Preços próximos do valor patrimonial; a gestora comunicou ao mercado a política de não emitir abaixo do VP e de retirar a taxa de performance (InfoMoney, fonte não oficial; o regulamento é a fonte oficial)."
+    },
+    "atas": [
+      {
+        "data": "2026-11-10",
+        "documento": "Ata da AGO por consulta formal (id 1373877)",
+        "decidiu": "DFs do exercício até 30/06/2026 aprovadas (convocação 30/09, votos até 30/10).",
+        "oQueMuda": "Nada de rotina."
+      },
+      {
+        "data": "2025-12-15",
+        "documento": "Termo de apuração (id 1063730)",
+        "decidiu": "DFs até 30/06/2025 aprovadas: 78,93% aprovar, 0,405% reprovar, 20,665% abster, com respostas de cerca de 5,99% das cotas.",
+        "oQueMuda": "Abstenção alta (20,7%), sem consequência."
+      },
+      {
+        "data": "2026-05-13",
+        "documento": "Fato Relevante da 8ª emissão",
+        "decidiu": "Oferta restrita só a cotistas, com direito de preferência.",
+        "oQueMuda": "Capital novo de R$ 47,7 mi em cotas próximas do VP; PL foi de R$ 456,6 mi (mai/26) a R$ 510,3 mi (nov/26)."
+      }
+    ],
+    "partesRelacionadas": {
+      "informeAnual": "376 operações em cotas do BTG Pactual Tesouro Selic FIRF Referenciado DI com o BTG Pactual Serviços Financeiros DTVM entre 30/06/2025 e 30/06/2026: aquisições R$ 457,36 mi e alienações R$ 315,31 mi. É o caixa do fundo aplicado em fundo do administrador (volume alto pelo giro).",
+      "taxa": "Administração 0,15% a.a. mais gestão; relatório gerencial cita 1,00% a.a. no total."
+    },
+    "auditor": {
+      "nome": "PricewaterhouseCoopers (PwC)",
+      "opiniao": "DF de 30/06/2026 (id 1331601) sem ressalva e sem ênfase.",
+      "troca": "não consta troca"
+    },
+    "processos": {
+      "situacao": "Nenhum processo, multa ou acordo da CVM publicado nos documentos lidos. A reserva de contingência do regulamento é de caixa, não de ação judicial."
+    },
+    "politica": "não se aplica",
+    "entrevistas": [
+      {
+        "data": "2026-09",
+        "evento": "Relatórios de gestão em vídeo (jul/ago/26: Lucas Araújo e Igor Silveira; mar/abr/26: Rafael Giaretta). Os vídeos não foram vistos; só o relatório escrito.",
+        "pontos": "não vistos",
+        "promessa": "não há promessa numérica lida",
+        "fonte": "relatórios do fundo"
+      },
+      {
+        "data": "sem data confirmada",
+        "evento": "Entrevista de Lucas Araújo ao InfoMoney (Liga de FIIs) sobre gestão pró-cotista",
+        "pontos": "filosofia pró-cotista: sem emissão abaixo do VP e fim da taxa de performance",
+        "promessa": "compromisso do gestor, a conferir no regulamento",
+        "fonte": "(fonte não oficial) https://www.infomoney.com.br/onde-investir/gestao-pro-cotista-o-que-e-e-como-pode-gerar-mais-valor-para-o-investidor-de-fiis/"
+      }
+    ],
+    "sinais": [
+      {
+        "sinal": "Abstenção de 20,7% na AGO de dez/2025 e quórum de cerca de 6% das cotas",
+        "gravidade": "baixa",
+        "fonte": "Termo de apuração https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1063730",
+        "data": "2025-12-15"
+      },
+      {
+        "sinal": "Duas emissões em 12 meses (7ª e 8ª): crescimento por capital novo; PL +12% em seis meses",
+        "gravidade": "baixa",
+        "fonte": "Fatos Relevantes",
+        "data": "2026-05-13"
+      },
+      {
+        "sinal": "Giro de R$ 457 mi em fundo do administrador em 12 meses (caixa do fundo, parte relacionada)",
+        "gravidade": "baixa",
+        "fonte": "Informe Anual https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1330509",
+        "data": "2026-09-28"
+      }
+    ],
+    "fontes": [
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1409047",
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1330509",
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1331601",
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1373877",
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1063730",
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1069241",
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1409581"
+    ],
+    "data": "2026-12-26",
+    "autor": "Lastro (Claude Code)"
+  }
 }

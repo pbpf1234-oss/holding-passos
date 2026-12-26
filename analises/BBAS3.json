@@ -5,11 +5,11 @@
   "conversa": {
     "oQueFaz": "O Banco do Brasil é um banco controlado pela União (o governo federal). Ele empresta dinheiro a pessoas e a empresas, atende o governo e financia a agricultura. O crédito ao agronegócio é a parte que mais pesa no risco hoje. A carteira de crédito é dividida em pessoa física, empresas e agro, e é nessas três frentes que o banco mede a inadimplência. Esta descrição é do especialista; o banco não foi medido por receita por produto (veja \"não confirmado\").",
     "comoGanhaDinheiro": "Como todo banco, ele ganha na diferença entre o que cobra de quem toma emprestado e o que paga a quem deposita ou empresta a ele. Isso se chama margem financeira. Soma a isso tarifas e seguros. Do ganho, ele desconta o que reserva para calotes (o custo do crédito) e as despesas. Quando muita gente deixa de pagar, a reserva sobe e o lucro encolhe. É o que está acontecendo, principalmente no agro.",
-    "ultimoResultado": "No 3T26 (julho a setembro de 2026) o lucro que ficou com os acionistas foi de R$ 981,7 milhões (CVM). Foi o menor dos últimos 11 trimestres. Um ano antes, no 3T25, tinha sido de R$ 2.237 milhões. Nos 12 meses até setembro, o lucro dos acionistas foi de R$ 11,02 bilhões, contra R$ 29,86 bilhões em 2023. Segundo a análise da Genial sobre o relatório do banco (11/11/2026), esse lucro só apareceu por causa de um crédito de imposto de R$ 3,1 bilhões, e o lucro antes do imposto teria sido negativo em R$ 832 milhões. A DRE da CVM mostra um número diferente nessa linha (mais de R$ 1,7 bilhão positivo), e eu não consegui conciliar as duas versões. O banco também cortou a previsão de lucro de 2026 para R$ 9 a 11 bilhões. A inadimplência acima de 90 dias foi de 6,08% da carteira.",
+    "ultimoResultado": "No 3T26 (julho a setembro de 2026) o lucro que ficou com os acionistas foi de R$ 981,7 milhões (CVM). Foi o menor dos últimos 11 trimestres. Um ano antes, no 3T25, tinha sido de R$ 2.237 milhões. Nos 12 meses até setembro, o lucro dos acionistas foi de R$ 11,02 bilhões, contra R$ 29,86 bilhões em 2023. O release oficial do banco (11/11/2026) mostra lucro líquido ajustado de R$ 1,27 bilhão e lucro contábil de R$ 1,216 bilhão no trimestre, quedas de 66,5% e 59,9% sobre o 3T25; a diferença para os R$ 981,7 milhões da CVM é conta derivada dos acumulados, que não conciliei. A DRE consolidada dos nove meses (demonstrações contábeis do 3T26, pág. 143 do PDF da Análise do Desempenho) mostra lucro antes do imposto de R$ 3,37 bilhões e imposto de renda positivo (a favor do banco) de R$ 7,60 bilhões, contra R$ 4,90 bilhões nos nove meses de 2025: o lucro depende desse efeito fiscal (JCP e participações isentas). Uma análise externa (Genial, fonte não oficial) falava em lucro antes do imposto negativo no trimestre isolado; não consegui checar o trimestre sozinho porque falta o 1S26 na mesma base. O banco também cortou a previsão de lucro de 2026 para R$ 9 a 11 bilhões. A inadimplência acima de 90 dias foi de 6,08% da carteira.",
     "oQueEstaBom": [
       "O banco ainda dá lucro, mesmo fraco: R$ 11,02 bilhões em 12 meses até setembro de 2026 (CVM). Não é prejuízo.",
-      "O capital está acima do mínimo. O capital principal (CET1, o dinheiro 'de verdade' que protege o banco de perdas) é de 10,80% e o índice de Basileia é de 13,45% (Genial, 11/11/2026, sobre o relatório do banco). O próprio banco mira 10,5%, com piso de 10%.",
-      "A reserva para calotes cobre 137,8% do que está atrasado há mais de 90 dias. Quer dizer: há mais dinheiro separado do que o atraso medido (Genial, 11/11/2026).",
+      "O capital está acima do mínimo. O capital principal (CET1, o dinheiro 'de verdade' que protege o banco de perdas) é de 10,80% e o índice de Basileia é de 13,45% (Sumário do Resultado 3T26 do BB, pág. 3, 11/11/2026). A meta de capital do banco fica acima do mínimo regulatório, mas o número exato não consta no documento que li (uma fonte não oficial citava meta de 10,5% e piso de 10%).",
+      "A reserva para calotes cobre 137,8% do que está atrasado há mais de 90 dias. Quer dizer: há mais dinheiro separado do que o atraso medido (Sumário do Resultado 3T26, pág. 3). Um ano antes a cobertura era de 174,27%.",
       "A ação está barata em relação ao patrimônio: custa 0,46 vez o valor patrimonial (P/VP). O mercado paga R$ 0,46 por cada R$ 1,00 do patrimônio do acionista. Isso só é bom se o lucro voltar.",
       "O dinheiro que o banco devolve ao acionista continua sendo pago, embora pouco: R$ 0,5727 por ação nos últimos 12 meses (Status Invest, 26/12/2026)."
     ],
@@ -130,22 +130,174 @@
   "receitaPorPais": [],
   "lucroXCotacao": "O lucro que ficou com os acionistas caiu de R$ 29,9 bilhões em 2023 para R$ 11,0 bilhões nos 12 meses até setembro de 2026 (queda de 63%, CVM). A cotação (fechamento de dezembro, Yahoo) acompanhou com atraso: foi de R$ 27,70 em dezembro de 2023 para R$ 21,92 em dezembro de 2025 e R$ 14,44 em dezembro de 2026. O mercado demorou para reagir, e a maior parte da queda veio de outubro de 2026 em diante, quando a ação foi de R$ 23,07 (setembro) para R$ 16,47 (outubro). O lucro do 3T26 foi o menor dos últimos 11 trimestres.",
   "fontes": [
-    { "nome": "CVM, dados abertos (DFP e ITR, demonstrações consolidadas): fundamentos/BBAS3.json", "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/", "data": "2026-12-26" },
-    { "nome": "Genial Analisa, BBAS3 Resultado 3T26 (sobre a Análise do Desempenho do Banco do Brasil)", "url": "https://analisa.genialinvestimentos.com.br/acoes/BBAS3/Banco-do-Brasil-BBAS3--Resultado-3T26-Lucro-Antes-do-Imposto-Negativo-e-Corte-Relevante-no-Guidance/", "data": "2026-11-11" },
-    { "nome": "Status Invest, BBAS3 (preço, dividendos 12 meses)", "url": "https://statusinvest.com.br/acoes/bbas3", "data": "2026-12-26" },
-    { "nome": "Yahoo Finance, fechamentos mensais (cotacoes_longas.json)", "url": "https://finance.yahoo.com/quote/BBAS3.SA/", "data": "2026-12-26" },
-    { "nome": "Banco do Brasil, Relações com Investidores (central de resultados)", "url": "https://ri.bb.com.br/", "data": "2026-12-26" },
-    { "nome": "Holding Paulo Passos, carteira_dados.json (valuation do motor e consenso do Comitê)", "url": "carteira_dados.json", "data": "2026-12-26" }
+    {
+      "nome": "CVM, dados abertos (DFP e ITR, demonstrações consolidadas): fundamentos/BBAS3.json",
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "Genial Analisa, BBAS3 Resultado 3T26 (sobre a Análise do Desempenho do Banco do Brasil)",
+      "url": "https://analisa.genialinvestimentos.com.br/acoes/BBAS3/Banco-do-Brasil-BBAS3--Resultado-3T26-Lucro-Antes-do-Imposto-Negativo-e-Corte-Relevante-no-Guidance/",
+      "data": "2026-11-11"
+    },
+    {
+      "nome": "Status Invest, BBAS3 (preço, dividendos 12 meses)",
+      "url": "https://statusinvest.com.br/acoes/bbas3",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "Yahoo Finance, fechamentos mensais (cotacoes_longas.json)",
+      "url": "https://finance.yahoo.com/quote/BBAS3.SA/",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "Banco do Brasil, Relações com Investidores (central de resultados)",
+      "url": "https://ri.bb.com.br/",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "Holding Paulo Passos, carteira_dados.json (valuation do motor e consenso do Comitê)",
+      "url": "carteira_dados.json",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "BB RI, Sumário do Resultado 3T26 (documento oficial; substitui a Genial nos números de capital, inadimplência e lucro)",
+      "url": "https://filemanager-cdn.mziq.com/published/5760dff3-15e1-4962-9e81-322a0b3d0bbd/0e3bf08c-f87e-4e9a-b013-191b564d84cf",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "BB RI, Análise do Desempenho 3T26 (documento oficial)",
+      "url": "https://filemanager-cdn.mziq.com/published/5760dff3-15e1-4962-9e81-322a0b3d0bbd/b93e763e-674c-4ec2-8bbc-324ef8f0fe51",
+      "data": "2026-12-26"
+    }
   ],
   "naoConfirmado": [
-    "O release original do RI do Banco do Brasil em PDF não foi aberto. CET1, Basileia, inadimplência, cobertura e payout vêm do relatório da Genial, que cita o release do banco",
-    "A diferença entre as duas versões do resultado do 3T26: a Genial mostra lucro antes do imposto de −R$ 832 milhões e a DRE da CVM mostra mais de +R$ 1,7 bilhão nessa linha. Também o lucro do trimestre: R$ 981,7 milhões (CVM, dos controladores) contra R$ 1,27 bilhão citado na análise (provavelmente inclui participação de sócios minoritários)",
-    "O lucro do 4T25: a CVM mostra R$ 5,24 bilhões para os controladores; eu tinha lido R$ 5,7 bilhões num gráfico, que não bate",
-    "O LPA de 12 meses: R$ 1,93 pela CVM, cerca de R$ 2,47 a R$ 2,50 pelo Status Invest, R$ 1,57 na base (piso da previsão de 2026). Não consegui explicar a diferença",
-    "O patrimônio dos controladores por ação (VPA): R$ 31,63 na base, R$ 32,61 pela CVM em 30/09/2026 e R$ 33,18 em outra fonte",
-    "O ROE médio de 5 anos da base (18,3%) é idêntico ao da ITSA4 e não foi confirmado",
-    "O mínimo de CET1 que o regulador exige do banco, e se há plano de capitalização pelo Tesouro",
-    "A causa da queda de dezembro de 2026 (fontes sociais citam incerteza fiscal e troca de presidente do banco; nenhuma fonte oficial confirmou)",
-    "A receita por negócio e por país: não foi aberta a nota de segmentos do release ou do ITR; por isso as listas ficam vazias. Para banco, o ideal seria margem financeira, tarifas e seguros por segmento, e a carteira por pessoa física, empresas e agro"
-  ]
+    "Mínimo de capital principal que o regulador exige do BB e a meta interna: o documento oficial (Análise do Desempenho 3T26, notas de gestão de capital, págs. 279 a 284 do PDF) diz que existem \"limites mínimos prudenciais\" e uma \"meta de capital principal\" acima do mínimo regulatório, mas não traz o número. O BB não informa o valor nesse documento (procurado em: Sumário, Análise do Desempenho inteira, notas de capital). Falta ler o Relatório de Gerenciamento de Riscos (Pilar 3) em ri.bb.com.br > Informações Financeiras > Gerenciamento de Riscos.",
+    "Se haverá capitalização pelo Tesouro: o documento oficial só traz a frase padrão de que o Plano de Capital avalia \"eventual necessidade de aporte de capital\" (pág. 279 do PDF); não há anúncio. O Fato Relevante de 11/11/2026 \"Remuneração aos acionistas 2026 e 2027\" pode ter mais detalhe, mas o RAD da CVM bloqueou o robô (verificação). O dono precisa salvar esse PDF.",
+    "Lucro do 4T25 isolado (CVM R$ 5,24 bi para os controladores contra um gráfico que li de R$ 5,7 bi): o release do 3T26 não traz o 4T25 isolado. O BB não informa nesse documento; o release do 4T25 (ri.bb.com.br > Central de Resultados > 4T25) não foi lido.",
+    "Causa da queda da ação em dezembro de 2026: nenhum documento oficial a explica. Os Ofícios 309, 311, 319, 328 e 347/2026 da CVM/B3 (\"notícia divulgada na mídia\", 24/11 a 10/12/2026) e as respostas do banco existem na lista oficial, mas o RAD da CVM bloqueou o robô. O dono precisa salvar o Comunicado ao Mercado de 10/12/2026 (Ofício 347/2026) e os de 24/11 e 26/11.",
+    "ROE médio de 5 anos (18,3% na base, igual ao da ITSA4): o BB não publica ROE médio de 5 anos. É entrada do Comitê, a recalcular com as DFPs de 2021 a 2025 da CVM (não feito nesta rodada). ROE publicado: 6,2% em 9M26, 2,8% no 3T26, 11,2% em 9M25.",
+    "Receita por negócio e por país: a nota de segmentos existe nas demonstrações contábeis do 3T26 (págs. 174 e 175 do PDF da Análise do Desempenho, \"Resultado antes dos tributos e participações\" por segmento), mas os cabeçalhos das colunas não foram conferidos e por isso não foram transpostos. O BB não abre receita por país, só o Banco Patagonia (Argentina) em separado."
+  ],
+  "confirmadoNoOficial": [
+    "Capital Principal 10,80% (11,27% em jun/26; 11,16% em set/25), Nível I 12,81%, Basileia 13,45%, inadimplência acima de 90 dias 6,08% (5,61% em jun/26; 4,51% em set/25), cobertura 137,76% (174,27% em set/25). Fonte: Sumário do Resultado 3T26 do BB, págs. 2 e 3 (PDF oficial do RI, lido inteiro em 26/12/2026). Antes vinham da Genial.",
+    "Lucro do 3T26: ajustado R$ 1.270 mi, contábil R$ 1.216 mi; 9M26 ajustado R$ 8.608 mi e contábil R$ 7.480 mi; LPA 3T26 R$ 0,21 e 9M26 R$ 1,30; RSPL 2,8% no trimestre e 6,2% nos nove meses. Mesma fonte, pág. 3.",
+    "Patrimônio líquido R$ 190.121 mi e valor patrimonial por ação R$ 31,63 em 30/09/2026 (pág. 3). A base usa R$ 31,63: está correta. Os R$ 32,61 da CVM e os R$ 33,18 de outra fonte são conceitos diferentes e não substituem o oficial.",
+    "Preço R$ 23,07 em 30/09/2026 e P/L de 12 meses de 10,39 (pág. 3). O LPA de 12 meses implícito nesse P/L é cerca de R$ 2,22 (conta: 23,07 ÷ 10,39). O LPA de R$ 1,57 da base é o piso do guidance de 2026 (lucro ajustado de R$ 9 a 11 bilhões, pág. 4), não o LPA de 12 meses.",
+    "Guidance revisado em 11/11/2026 (pág. 4): carteira de crédito de −2,0% a 0,0%, margem financeira bruta +2,5% a +4,5%, custo do crédito R$ 80 a 83 bilhões (antes R$ 65 bi) e lucro líquido ajustado R$ 9 a 11 bilhões (antes R$ 18 a 22 bi). Realizado em 9M26: R$ 8,6 bi de lucro e R$ 58,6 bi de custo do crédito.",
+    "JCP/dividendos: R$ 1.989 mi em 9M26 (R$ 0,35 por ação; R$ 197 mi no 3T26), contra R$ 3.687 mi em 9M25 (pág. 3). Payout em %: o documento não traz; a conta do especialista (1.989 ÷ 7.480 do lucro contábil) dá cerca de 27%.",
+    "Agro: carteira R$ 403,6 bi (−4,3% no trimestre); inadimplência agro 90 dias cresceu e o New NPL agro do 3T26 foi R$ 14,72 bi, 3,49% da carteira (Análise do Desempenho, figura 45). Custo do crédito subiu por inadimplência no agro e reforços em empresas do atacado (Sumário, pág. 1)."
+  ],
+  "dossie": {
+    "data": "2026-12-26",
+    "quemManda": [
+      "Controlador: a União (Tesouro Nacional), com 50% das ações ordinárias (Formulário de Referência 2026, posição de 29/04/2026).",
+      "Presidente-executiva: Tarciana Medeiros (diretora-presidente e também conselheira; 1º mandato em 19/01/2023; mandato atual 2025/2027). Presidente do Conselho de Administração: Anelize Lenzi Ruas de Almeida; vice: Elisa Vieira Leonel. Independentes: Fernando Florêncio Campos e Valmir Pedro Rossi (enquadramento ratificado pelo CA em 22/07/2026). Presidente do Conselho Fiscal: José Pedro Bastos Neves (eleito em 29/04/2026).",
+      "Trocas recentes: a diretoria foi renovada em maio/2026 (vários diretores novos, incluindo as diretorias de finanças, crédito e operações); em 23/07/2026 o Conselho Consultivo apreciou indicações para diretorias e comitês; em 28/10/2026 saiu o Comunicado \"Renúncia e indicação de administrador\" (conteúdo não lido: RAD bloqueado). O motivo publicado das trocas: o BB não informa nos documentos que li.",
+      "Troca de comando da presidência: não há ato oficial. A imprensa (fonte não oficial: O Globo e Valor, 02/12/2026) diz que o governo avalia substituir a presidente; o BB teria negado ter recebido indicação da Presidência. Tratar como especulação até haver fato relevante."
+    ],
+    "negociacoes": [
+      "Fonte: formulário mensal \"Valores Mobiliários negociados e detidos\" (dados abertos da CVM, últimos 12 meses até ref. 01/11/2026). O formulário não traz preço nem volume em R$; só quantidades.",
+      "Diretoria ou vinculado: vendeu 9.000 ações (7.000 em 05/08/2026 e 2.000 em 01/09/2026). Conselho Fiscal: comprou 1.200 ações (6 operações). Órgão estatutário: comprou 375. Muitas movimentações de \"plano de remuneração\" (diretores: 171.529 ações) e de saída de diretores (71.864), que são pagamento em ações e desligamento, não compra nem venda a mercado.",
+      "Controlada BB Seguridade: Conselho Fiscal comprou 100 ações; órgão estatutário comprou e vendeu 1.022. O recorte que li não mostra movimentação do controlador nem de tesouraria. Leitura: volumes pequenos, sem sinal de compra ou venda em massa por quem manda."
+    ],
+    "atas": [
+      "CA 10/11/2026 (extrato da ata, publicado em 17/11): reunião ordinária; o conteúdo do extrato não foi lido (RAD bloqueado).",
+      "CA 09/10/2026 (ata publicada em 21/10); 06/10/2026: perspectivas para a construção da estratégia ECBB 2027/2031; 02/10/2026: avaliação de desempenho individual da Diretoria Executiva e do Auditor Geral do 1S26.",
+      "CA 10/09/2026: reuniões ordinária e extraordinária (extratos de 21/09). CA 20/08/2026: demonstrações contábeis do 1S26, parecer dos auditores independentes e eleição de membro do Comitê de Riscos e de Capital.",
+      "Conselho Consultivo 23/07/2026: indicações de membros da Diretoria Executiva e de comitês; CA 22/07/2026: ratificação dos conselheiros independentes; CA 09/07/2026: revisão do Plano Diretor e reprogramação orçamentária.",
+      "Fatos Relevantes de 11/11/2026: \"Remuneração aos acionistas para 2026 e 2027\" e \"Projeções 2026 revisadas\" (os números das projeções estão no Sumário do Resultado, pág. 4; a política de remuneração não foi lida).",
+      "Não achei assembleia geral dos últimos meses na lista oficial; o Conselho Fiscal foi eleito em 29/04/2026 (Formulário de Referência)."
+    ],
+    "partesRelacionadas": [
+      "O Formulário de Referência 2026 lista 28 transações relevantes com partes relacionadas, quase todas com a União e fundos públicos: FCO, FGO, FGTS, FDNE, FDA, FMM; equalização do Plano Safra (montante de R$ 58 bi, saldo de R$ 29,5 bi); BNDES (R$ 23,5 bi); coligadas Brasilprev, Brasilcap, BB Seguros e Banco Votorantim.",
+      "JCP pago à União: R$ 994 mi no 9M26 (demonstração do valor adicionado, pág. 148 do PDF). O BB é executor de política pública por lei; isso é parte do negócio, mas limita a escolha do que fazer com crédito e dividendos."
+    ],
+    "auditor": [
+      "KPMG, contratada em 11/03/2024; honorários de 2025: R$ 14.006.524,66 (Formulário de Referência). Não vi ressalva: a ata do CA de 20/08/2026 cita o parecer dos auditores sobre o 1S26, mas o texto do parecer não foi lido."
+    ],
+    "processos": [
+      "Processos administrativos da CVM e multas: o Formulário de Referência completo (seção 4, processos) não está nos dados abertos que li; o BB não informa isso no Sumário nem na Análise do Desempenho. Não achei sanção. Os Ofícios 309, 311, 319, 328 e 347/2026 são pedidos de esclarecimento sobre notícia na mídia, não punição (conteúdo não lido). Fonte a salvar: Formulário de Referência 2026 em ri.bb.com.br > Publicações e Comunicados > Formulários de Referência.",
+      "Carteira de crédito: cobertura da inadimplência caiu de 174,27% para 137,76% em um ano (release); o Comitê já tem gatilho de cobertura."
+    ],
+    "politica": [
+      "Empresa estatal: a presidência e o conselho respondem ao governo federal. Pedidos de renegociação (MP do agro), equalização do Plano Safra e carteira \"Governo\" crescendo (carteira PJ +1,8% no trimestre com destaque para Governo, Sumário pág. 2) mostram a ligação com políticas públicas.",
+      "A presidente disse em entrevista (Folha C-Level, 05/12/2026, fonte não oficial) que renegociou R$ 13,3 bi pela MP do agro (esperava cerca de R$ 30 bi). Número falado, não confirmado em documento oficial."
+    ],
+    "entrevistas": [
+      "Folha C-Level, gravada em 03/12/2026 e publicada em 05/12/2026 (fonte não oficial; texto do jornal): Tarciana Medeiros chamou a troca de comando de \"especulação\"; PROMESSA: \"entrar em 2027 com todas as condições necessárias para normalizar a situação e, em 2028, retomar crescimento\", com melhora de resultado até o 1º trimestre de 2027; pontualização do agro em 55% no 3T (histórico de 95%, média de 85% em 2026). São números falados, não conferidos em documento oficial.",
+      "Videoconferência oficial do 3T26 (YouTube e transcrição em PDF no RI do BB, Central de Resultados): não ouvi nem li a transcrição inteira nesta rodada."
+    ],
+    "sinais": [
+      {
+        "sinal": "Lucro ajustado do 3T26 caiu 66,5% (R$ 1,27 bi) e o BB cortou o guidance de 2026 para lucro de R$ 9 a 11 bi (era R$ 18 a 22 bi) e subiu o custo do crédito para R$ 80 a 83 bi (era R$ 65 bi).",
+        "gravidade": "alta",
+        "fonte": "Sumário do Resultado 3T26, págs. 1 e 4 (RI do BB)",
+        "data": "2026-11-11"
+      },
+      {
+        "sinal": "Inadimplência acima de 90 dias subiu para 6,08% e a cobertura caiu para 137,76% (174,27% um ano antes); agro responde pela maior parte do aumento.",
+        "gravidade": "alta",
+        "fonte": "Sumário do Resultado 3T26, págs. 2 e 3; Análise do Desempenho, figura 45",
+        "data": "2026-11-11"
+      },
+      {
+        "sinal": "O lucro dos nove meses de 2026 (R$ 7,48 bi contábil) tem imposto de renda positivo de R$ 7,60 bi sobre um lucro antes do imposto de R$ 3,37 bi: a qualidade do lucro depende de efeito fiscal.",
+        "gravidade": "alta",
+        "fonte": "Demonstrações contábeis 3T26 (DRE consolidada, pág. 143 do PDF da Análise do Desempenho)",
+        "data": "2026-11-11"
+      },
+      {
+        "sinal": "Capital Principal em 10,80%, 0,47 ponto abaixo de junho; o documento fala em avaliar \"eventual necessidade de aporte de capital\" (texto padrão do Plano de Capital, não é anúncio).",
+        "gravidade": "media",
+        "fonte": "Sumário do Resultado 3T26, pág. 3; Análise do Desempenho, nota de gestão de capital",
+        "data": "2026-11-11"
+      },
+      {
+        "sinal": "Cinco Ofícios da CVM/B3 sobre notícia na mídia entre 24/11 e 10/12/2026 (conteúdo não lido); possível troca da presidência segundo imprensa, sem ato oficial.",
+        "gravidade": "media",
+        "fonte": "Lista oficial de comunicados (comunicados/BBAS3.json) e imprensa (fonte não oficial)",
+        "data": "2026-12-10"
+      },
+      {
+        "sinal": "Cortes de JCP/dividendos: R$ 1,99 bi no 9M26 contra R$ 3,69 bi no 9M25; remuneração de 2026 e 2027 foi redefinida em 11/11/2026 (documento não lido).",
+        "gravidade": "media",
+        "fonte": "Sumário do Resultado 3T26, pág. 3; Fato Relevante de 11/11/2026 (RAD bloqueado)",
+        "data": "2026-11-11"
+      },
+      {
+        "sinal": "Diretor ou vinculado vendeu 9.000 ações em agosto e setembro de 2026 (quantia pequena).",
+        "gravidade": "baixa",
+        "fonte": "Formulário mensal de valores mobiliários (dados abertos da CVM)",
+        "data": "2026-09-01"
+      }
+    ],
+    "fontes": [
+      {
+        "nome": "BB RI, Sumário do Resultado 3T26 (PDF lido inteiro)",
+        "url": "https://filemanager-cdn.mziq.com/published/5760dff3-15e1-4962-9e81-322a0b3d0bbd/0e3bf08c-f87e-4e9a-b013-191b564d84cf",
+        "data": "2026-12-26"
+      },
+      {
+        "nome": "BB RI, Análise do Desempenho 3T26 (PDF de 300 páginas, lido por busca nas partes de capital, crédito, DRE e partes relacionadas)",
+        "url": "https://filemanager-cdn.mziq.com/published/5760dff3-15e1-4962-9e81-322a0b3d0bbd/b93e763e-674c-4ec2-8bbc-324ef8f0fe51",
+        "data": "2026-12-26"
+      },
+      {
+        "nome": "CVM dados abertos: formulários VLMO (negociações) e FRE 2026 (administradores, auditor, partes relacionadas)",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/",
+        "data": "2026-12-26"
+      },
+      {
+        "nome": "Lista oficial de comunicados (CVM IPE): comunicados/BBAS3.json",
+        "url": "comunicados/BBAS3.json",
+        "data": "2026-12-26"
+      },
+      {
+        "nome": "Folha C-Level, entrevista com Tarciana Medeiros (fonte não oficial)",
+        "url": "https://www1.folha.uol.com.br/",
+        "data": "2026-12-05"
+      }
+    ]
+  }
 }

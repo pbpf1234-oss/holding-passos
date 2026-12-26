@@ -1617,11 +1617,11 @@
     }
   ],
   "naoConfirmado": [
-    "LTV médio ponderado do fundo e lista de observação: o relatório não publica.",
-    "Estado de adimplência por CRI: o relatório não traz; campo risco ficou em branco (null).",
-    "Setor por CRI não atribuído linha a linha.",
-    "Vencimento, LTV e garantias onde a descrição não casa com um único CRI ficaram em branco.",
-    "Cobertura em 12 meses (98,2%) é cálculo do Comitê; não conferida com o informe da CVM."
+    "LTV médio ponderado e lista de observação: o fundo não informa (procurado em: relatório gerencial nov/26, informe mensal e trimestral, DF 06/2026, anúncio e prospecto da 6ª emissão, Informe Anual).",
+    "Adimplência por CRI: o fundo não informa por CRI; informes mensais mostram provisão zero (procurado em: informe mensal nov/26, DF).",
+    "Setor por CRI: o relatório gerencial agrupa por descrição; a atribuição linha a linha continua em branco por rigor.",
+    "Vencimento, LTV e garantias de linhas que não casam com um bloco único de descrição ficam em branco; fonte é o próprio relatório.",
+    "Cobertura de 98,2% em 12 meses: cálculo do Comitê, não é número do fundo. O informe mensal de nov/26 (id 1410951): PL R$ 2.160,1 mi, VP R$ 8,8727, 243.456.726 cotas, DY do mês 0,914%."
   ],
   "pdfsLidos": [
     {
@@ -1633,6 +1633,98 @@
         "Só texto; sem ver a imagem das páginas (sem fotos no documento).",
         "Links clicáveis não abertos."
       ]
+    },
+    {
+      "documento": "Dossiê de gestão: informes mensais, anuais e trimestrais, DFs, atas, ofertas e regulamentos de 2025-2026 (Fundos.NET)",
+      "data": "2026-12-26",
+      "paginasLidas": "texto integral dos documentos citados em dossie.fontes",
+      "naoConseguiLer": [
+        "Vídeos de gestão e podcasts não vistos; só material escrito"
+      ]
     }
-  ]
+  ],
+  "dossie": {
+    "quemManda": {
+      "gestora": "Kinea Investimentos Ltda. (CNPJ 08.604.187/0001-44), do grupo Itaú Unibanco; Flávio Cagno (sócio e gestor) aparece em matéria do InfoMoney (fonte não oficial).",
+      "administradora": "Intrag Distribuidora de Títulos e Valores Mobiliários Ltda. (CNPJ 62.418.140/0001-31). Diretora responsável: Roberta Anchieta Silva, 48 anos, no cargo desde 17/02/2021, 0 cota (Informe Anual 06/2026, id 1335868).",
+      "trocas": "Nenhuma troca de gestora ou administradora nos documentos lidos.",
+      "conselho": "Sem conselho; decisões por assembleia de cotistas."
+    },
+    "negociacoes": {
+      "resumo": "Informe Anual: diretora responsável com 0 cota. Cotas da gestora ou de partes ligadas: o fundo não informa (procurado em: Informe Anual, informes mensais, DF nota Partes relacionadas, relatórios gerenciais, prospecto)."
+    },
+    "atas": [
+      {
+        "data": "2026-07-24",
+        "documento": "Anúncio de início e documentos da 6ª emissão (ids 1263874, 1263877)",
+        "decidiu": "Oferta pelo rito automático, preço de subscrição de R$ 8,95 por cota (taxa de distribuição de 2,87%, ou seja, R$ 8,70 de emissão), lote adicional de até 25%.",
+        "oQueMuda": "Cotas de 202,2 milhões (jun) para 243,5 milhões (out/nov); PL de R$ 1,77 bi (jun) para R$ 2,16 bi (nov)."
+      },
+      {
+        "data": "2026-10-09",
+        "documento": "Comunicados de encerramento e retratação (ids 1344089, 1345800)",
+        "decidiu": "Oferta encerrada; retratação das cotas subscritas conforme regras da Resolução CVM 160.",
+        "oQueMuda": "Oferta concluída; PL R$ 2,16 bi em nov/26."
+      },
+      {
+        "data": "2026-12-22",
+        "documento": "AGO (id 1418463)",
+        "decidiu": "Documento baixado; ordem do dia de rotina (apuração não lida nesta rodada).",
+        "oQueMuda": "não confirmado"
+      }
+    ],
+    "partesRelacionadas": {
+      "informeAnual": "Sem operações com partes relacionadas (0 transação no Informe Anual FY jun/26).",
+      "dfNota": "Em 30/06/2026 o fundo tinha R$ 53 mil em conta corrente no Itaú Unibanco S.A. (custodiante); serviços de administração, gestão e custódia de R$ 22.861 mil no exercício, prestados por empresas ligadas. Títulos de empresas ligadas seriam destacados no balanço; não há.",
+      "taxa": "1,20% a.a. (0,055% administração e 1,145% gestão), sem performance."
+    },
+    "auditor": {
+      "nome": "Ernst & Young Auditores Independentes (EY)",
+      "opiniao": "DF de 30/06/2026 (id 1329256) sem ressalva; sem ênfase nem incerteza de continuidade nas partes lidas.",
+      "independencia": "a conferir na nota de independência"
+    },
+    "processos": {
+      "situacao": "Nenhum processo, multa ou acordo publicado nos documentos lidos. Informes mensais sem provisão de contingências."
+    },
+    "politica": "não se aplica",
+    "entrevistas": [
+      {
+        "data": "2025-12",
+        "evento": "Carta do gestor KNSC (dez/2025), kinea.com.br",
+        "pontos": "não lida nesta rodada",
+        "promessa": "não há",
+        "fonte": "https://www.kinea.com.br/wp-content/uploads/2026/01/KNSC_Carta-do-Gestor_12-2025.pdf"
+      }
+    ],
+    "sinais": [
+      {
+        "sinal": "6ª emissão em jul–out/2026 elevou o PL em 22%; taxa de distribuição de 2,87% paga por quem entra",
+        "gravidade": "baixa",
+        "fonte": "Anúncio de início https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1263874",
+        "data": "2026-07-24"
+      },
+      {
+        "sinal": "DY do mês caiu de 1,26% (jul/26) para 0,91% (nov/26), acompanhando o CDI e a diluição da 6ª emissão",
+        "gravidade": "baixa",
+        "fonte": "Rendimentos https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1397427",
+        "data": "2026-11-30"
+      },
+      {
+        "sinal": "Taxa de 1,20% a.a. maior que a do KNCR11 (1,00%) para risco de crédito maior",
+        "gravidade": "baixa",
+        "fonte": "Informe Anual https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1335868",
+        "data": "2026-09-30"
+      }
+    ],
+    "fontes": [
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1410951",
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1335868",
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1329256",
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1263874",
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1344089",
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1397427"
+    ],
+    "data": "2026-12-26",
+    "autor": "Lastro (Claude Code)"
+  }
 }

@@ -10,7 +10,7 @@
       "O lucro cresceu de forma firme: R$ 26,15 bilhões em 12 meses, quase o dobro dos R$ 14,25 bilhões de 2023 (CVM).",
       "O banco está mais eficiente: eficiência de 47,2%, melhor que os cerca de 51% de um ano antes (release gerencial 3T26).",
       "A seguradora rende cerca de 22% ao ano sobre o patrimônio dela, o que puxa o resultado do grupo para cima.",
-      "Capital recomposto: o capital principal está em 12,10% e o índice de Basileia em 16,00% depois do aumento de R$ 10 bilhões (Genial, sobre o release).",
+      "Capital recomposto: o capital principal está em 12,1% e o índice de Basileia em 16,0% depois do aumento de R$ 10 bilhões (Relatório de Análise Econômica e Financeira 3T26 do Bradesco, pág. 138 do PDF, 30/09/2026). A margem acima do exigido (mínimo mais adicionais de 3,5%) é de 4,1 pontos.",
       "A reserva para calotes cobre 142,6% da inadimplência acima de 90 dias (release gerencial 3T26).",
       "A ação paga bem: R$ 1,449 de dividendos e juros sobre capital próprio (JCP) por ação nos últimos 12 meses, cerca de 11% ao preço de hoje, antes do imposto (Status Invest e aviso do banco, dezembro de 2026). O banco paga todo mês um JCP pequeno, de R$ 0,01725 por ação.",
       "A ação está barata: custa 0,74 vez o patrimônio por ação (já contando o aumento de capital) e 5,3 vezes o lucro por ação."
@@ -18,10 +18,10 @@
     "oQuePreocupa": [
       "A inadimplência acima de 90 dias ainda sobe: 4,6% no 3T26. Se passar de 5,0% ou se a cobertura cair abaixo de 135% no 4T26, o Comitê suspende a compra.",
       "O barato pode ser em parte contábil. O BTG estimou o patrimônio tangível (sem ágio e ativos que não viram dinheiro) em cerca de R$ 28 bilhões antes do aumento de capital. O P/VP de 0,74 usa o patrimônio contábil, que é maior.",
-      "O aumento de capital diluiu o acionista: entraram 604,9 milhões de ações novas. A conta do especialista dá cerca de R$ 16,5 por ação nessa captação (R$ 10 bi ÷ 604,9 mi), e a ação hoje está abaixo disso, a R$ 13,07.",
+      "O aumento de capital diluiu o acionista: entraram 604,9 milhões de ações novas. O preço de emissão foi de R$ 15,43 por ação ordinária e R$ 17,64 por ação preferencial (relatório oficial, pág. 122 do PDF: R$ 5,4 bi subscritos pelos controladores e R$ 4,6 bi pelos minoritários); a ação ordinária hoje, a R$ 13,07, está abaixo do preço da captação.",
       "A ação caiu 19% de setembro a dezembro de 2026 (de R$ 16,22 para R$ 13,07, Yahoo, fechamento mensal). A causa da queda desde outubro não foi confirmada.",
       "O retorno do banco, 15,6% (ou 13,4% pela conta da CVM), ainda não chega ao patamar do Itaú (23,6%) nem do BTG (26,4%). O banco precisa continuar melhorando para justificar um preço maior.",
-      "Os números de patrimônio divergem: o release mostra R$ 188,5 bilhões e a CVM mostra R$ 195,0 bilhões em 30/09/2026. Não consegui explicar a diferença."
+      "Os números de patrimônio divergem: o cartão-resumo do release mostra R$ 183,9 bilhões (pág. 53 do PDF) e o valor patrimonial de R$ 16,86 por ação (pág. 38), a CVM mostra R$ 195,0 bilhões em 30/09/2026 e uma leitura anterior citava R$ 188,5 bilhões. Não consegui conciliar os conceitos."
     ],
     "indicadores": [
       {
@@ -45,7 +45,7 @@
       {
         "nome": "P/VP (preço ÷ patrimônio por ação)",
         "valor": "0,74x",
-        "fonte": "Motor: carteira_dados.json (R$ 13,07 ÷ VPA pró-forma R$ 17,76). Release 3T26: VPA R$ 16,86 antes do aumento de capital",
+        "fonte": "Motor: carteira_dados.json (R$ 13,07 ÷ VPA pró-forma R$ 17,76). Release 3T26 (págs. 38 e 41 do PDF): VPA R$ 16,86 em set/26, que já inclui o aumento de capital (o release mostra o ROAE também \"desconsiderando o aumento de capital\"). O pró-forma R$ 17,76 do motor soma os R$ 10 bi de novo; com R$ 16,86 o P/VP seria 0,78x. A conferir pelo CEO",
         "frase": "O mercado paga R$ 0,74 para cada R$ 1,00 do patrimônio contábil por ação, já contando os R$ 10 bilhões do aumento de capital. O patrimônio tangível é menor do que o contábil, então a ação não é tão barata quanto parece."
       },
       {
@@ -69,8 +69,8 @@
       {
         "nome": "Capital principal e Basileia",
         "valor": "12,10% e 16,00%",
-        "fonte": "Genial Analisa, Bradesco 3T26, sobre o release do banco",
-        "frase": "É o colchão do banco para absorver perdas. Subiu com o aumento de capital de R$ 10 bilhões. Os números vieram da Genial, e a confirmação no RI do banco está pendente."
+        "fonte": "Bradesco RI, Relatório de Análise Econômica e Financeira 3T26, pág. 138 do PDF (nota de gerenciamento de capital, 30/09/2026)",
+        "frase": "É o colchão do banco para absorver perdas. Subiu com o aumento de capital de R$ 10 bilhões. Os números foram conferidos no relatório oficial do banco."
       },
       {
         "nome": "Eficiência",
@@ -99,7 +99,7 @@
       "O ponto de partida é R$ 2,46 por ação (lucro recorrente dos últimos 12 meses). O motor supõe que o lucro cresce 6% ao ano no começo e depois 3,5% ao ano para sempre, com ROE de 13,85%. Para crescer 6%, o banco precisa guardar cerca de 43% do lucro, e sobram R$ 1,48 por ação no primeiro ano, subindo para R$ 3,07 no décimo ano.",
       "A taxa de desconto é de 14% ao ano. É o retorno que a casa exige de um banco. A soma dos 10 anos de fluxos vale R$ 10,12 por ação hoje, e o valor depois do 10º ano vale mais R$ 8,15. O total, o DCF do motor, é de R$ 18,27 por ação. O valor depois do 10º ano é 45% do total, o que é normal para uma conta de longo prazo.",
       "O Comitê exige uma margem de segurança de 20%: só compra se o preço estiver 20% abaixo do DCF. Isso dá R$ 14,62. O preço de hoje, R$ 13,07, está 28% abaixo do DCF e 11% abaixo do preço máximo. Pelo DCF, o BBDC3 está dentro da faixa de compra.",
-      "Cuidados com a conta: ela usa o patrimônio pró-forma de R$ 17,76 por ação, que já conta o aumento de capital de R$ 10 bilhões. Se o patrimônio tangível for muito menor que o contábil, parte do ROE de 13,85% pode ser mais difícil de manter. O LPA de R$ 2,46 também é recorrente, ou seja, sem itens que só acontecem uma vez; se o lucro cair por causa de calotes maiores, o DCF cai junto.",
+      "Cuidados com a conta: ela usa o patrimônio pró-forma de R$ 17,76 por ação, que soma os R$ 10 bilhões do aumento de capital; só que o release já mostra o aumento dentro do patrimônio de set/26 (R$ 16,86 por ação), então o ROE da conta pode estar subestimado (cerca de 14,6% com R$ 16,86 em vez de 13,85%) e o CEO precisa conferir. Se o patrimônio tangível for muito menor que o contábil, parte do ROE de 13,85% pode ser mais difícil de manter. O LPA de R$ 2,46 também é recorrente, ou seja, sem itens que só acontecem uma vez; se o lucro cair por causa de calotes maiores, o DCF cai junto.",
       "O que faria a conta subir: inadimplência parando de subir, eficiência abaixo de 47%, seguradora mantendo ROAE perto de 22% e ROE do banco passando de 16%.",
       "O que faria a conta cair: inadimplência passando de 5,0%, cobertura abaixo de 135%, novo aumento de capital e ROE voltando para perto de 10%."
     ],
@@ -130,23 +130,162 @@
   "receitaPorPais": [],
   "lucroXCotacao": "O lucro dos acionistas caiu de R$ 23,2 bilhões em 2021 para R$ 14,3 bilhões em 2023 e voltou a R$ 26,15 bilhões nos 12 meses até setembro de 2026 (CVM). A cotação (fechamento de dezembro, Yahoo, ajustada só por desdobramento) foi de R$ 14,72 em 2021 para R$ 15,28 em 2023, R$ 10,64 em 2024, R$ 15,60 em 2025 e R$ 13,07 em 2026. Ou seja, o lucro quase dobrou desde 2023 e a ação está 14% mais barata que em dezembro de 2023. Com os dividendos reinvestidos (série ajustada por proventos), a ação subiu 30% de dezembro de 2021 a dezembro de 2026. O mercado ainda não pagou pela virada do lucro, e parte disso é o aumento de capital e a inadimplência que ainda sobe.",
   "fontes": [
-    { "nome": "CVM, dados abertos (DFP e ITR, demonstrações consolidadas): fundamentos/BBDC3.json", "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/", "data": "2026-12-26" },
-    { "nome": "Bradesco, Relações com Investidores: release de resultados e análise gerencial do 3T26", "url": "https://www.bradescori.com.br/", "data": "2026-12-26" },
-    { "nome": "Genial Analisa, Bradesco 3T26 (capital principal e Basileia)", "url": "https://analisa.genialinvestimentos.com.br/acoes/BBDC4/Bradesco-BBDC4--Resultado-3T26-Decimo-Primeiro-Trimestre-Agora-Sem-Muita-Folga", "data": "2026-11" },
-    { "nome": "Status Invest, BBDC3 (preço e proventos)", "url": "https://statusinvest.com.br/acoes/bbdc3", "data": "2026-12-26" },
-    { "nome": "Safra, aviso do complemento de juros sobre capital próprio do Bradesco", "url": "https://www.safra.com.br/", "data": "2026-12-16" },
-    { "nome": "Yahoo Finance, fechamentos mensais (cotacoes_longas.json)", "url": "https://finance.yahoo.com/quote/BBDC3.SA/", "data": "2026-12-26" },
-    { "nome": "Holding Paulo Passos, carteira_dados.json (valuation do motor e consenso do Comitê)", "url": "carteira_dados.json", "data": "2026-12-26" }
+    {
+      "nome": "CVM, dados abertos (DFP e ITR, demonstrações consolidadas): fundamentos/BBDC3.json",
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "Bradesco, Relações com Investidores: release de resultados e análise gerencial do 3T26",
+      "url": "https://www.bradescori.com.br/",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "Genial Analisa, Bradesco 3T26 (capital principal e Basileia)",
+      "url": "https://analisa.genialinvestimentos.com.br/acoes/BBDC4/Bradesco-BBDC4--Resultado-3T26-Decimo-Primeiro-Trimestre-Agora-Sem-Muita-Folga",
+      "data": "2026-11"
+    },
+    {
+      "nome": "Status Invest, BBDC3 (preço e proventos)",
+      "url": "https://statusinvest.com.br/acoes/bbdc3",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "Safra, aviso do complemento de juros sobre capital próprio do Bradesco",
+      "url": "https://www.safra.com.br/",
+      "data": "2026-12-16"
+    },
+    {
+      "nome": "Yahoo Finance, fechamentos mensais (cotacoes_longas.json)",
+      "url": "https://finance.yahoo.com/quote/BBDC3.SA/",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "Holding Paulo Passos, carteira_dados.json (valuation do motor e consenso do Comitê)",
+      "url": "carteira_dados.json",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "Bradesco RI, Relatório de Análise Econômica e Financeira 3T26 (documento oficial; substitui a Genial em capital principal e Basileia)",
+      "url": "https://filemanager-cdn.mziq.com/published/80f2e993-0a30-421a-9470-a4d5c8ad5e9f/2fc2aa4b-bbd1-4cdb-8289-25e73efb11c8",
+      "data": "2026-12-26"
+    }
   ],
   "naoConfirmado": [
-    "O complemento de R$ 0,3327 por ação (data-com 28/12/2026) no RI do banco: veio de Status Invest e do aviso via Safra, e ainda não ocorreu",
-    "Capital principal (12,10%) e Basileia (16,00%) no RI do banco: vieram da Genial, que cita o release",
-    "A causa da queda da ação desde outubro de 2026 (de R$ 16,22 em setembro para R$ 13,07)",
-    "O patrimônio líquido: o release mostra R$ 188,5 bilhões e a CVM mostra R$ 195,0 bilhões em 30/09/2026; o VPA pró-forma de R$ 17,76 é conta do Comitê (patrimônio mais R$ 10 bi do aumento ÷ 11.175,6 milhões de ações)",
-    "O preço médio do aumento de capital: R$ 16,5 por ação é conta do especialista (R$ 10 bi ÷ 604,9 mi de ações), sem confirmação no comunicado do banco",
-    "O patrimônio tangível de cerca de R$ 28 bilhões é estimativa do BTG, não do banco",
-    "O ROE médio de 5 anos da base (13,5%), a margem de eficiência de 51% de um ano antes (aproximação) e o ROAE de 22% da seguradora (consta do release, não conferi a tabela por segmento)",
-    "A receita por negócio e por país: não foi aberta a nota de segmentos do release ou do ITR; por isso as listas ficam vazias. Para o Bradesco, o ideal seria banco x seguros x previdência x saúde",
-    "A série de preços (Yahoo) é ajustada por desdobramento e grupamento; se houve bonificação (ações grátis) nos anos citados, o preço antigo pode estar diferente do que se negociava naquele dia"
-  ]
+    "O complemento de R$ 0,3327 por ação com data-com em 28/12/2026: a lista oficial tem o Fato Relevante de 16/12/2026 \"Pagamento de juros sobre o capital próprio complementares\" (protocolo 1601458) e o Aviso aos Acionistas da mesma data, mas o RAD da CVM bloqueou o robô (verificação). O valor vem de Status Invest e do aviso via Safra (fonte não oficial). O dono precisa salvar o PDF do Fato Relevante de 16/12/2026. Ainda não ocorreu.",
+    "Causa da queda da ação desde outubro de 2026 (de R$ 16,22 em setembro para R$ 13,07): nenhum documento oficial a explica. Existem o Fato Relevante de 26/11 (indicação do presidente do conselho para ministro), o de 18/12 (alterações no conselho) e o Comunicado de 04/12 (esclarecimento sobre notícia), todos no RAD, bloqueado. O dono precisa salvar esses três PDFs.",
+    "Patrimônio líquido: o cartão-resumo do release mostra R$ 183,9 bi (pág. 53; a nota \"(2)\" do cartão não foi conferida) e o VPA de R$ 16,86 (pág. 38); a CVM mostra R$ 195,0 bi; uma leitura anterior citava R$ 188,5 bi. O Bradesco não explica a diferença no documento lido. O VPA pró-forma de R$ 17,76 parece contar o aumento duas vezes (ver sinais); precisa de conferência do CEO.",
+    "Patrimônio tangível de cerca de R$ 28 bilhões: é estimativa do BTG (fonte não oficial); o Bradesco não informa o tangível. O release traz ágio de R$ 4,37 bi (nota 17, pág. 107 do PDF) e outros intangíveis, mas não fechei a conta.",
+    "ROE médio de 5 anos da base (13,5%): o Bradesco não publica ROE médio de 5 anos; é entrada do Comitê, a recalcular com as DFPs 2021 a 2025 da CVM (não feito). Margem/índice de eficiência de um ano antes (51%): o release 3T26 traz eficiência do trimestre (47,2% no cartão de indicadores); a de um ano antes não foi conferida.",
+    "Receita por negócio e por país: o release traz o resultado por segmento (banco, seguros, previdência, capitalização), mas não transpus; o Bradesco não abre receita por país (atuação internacional em páginas 32 a 35).",
+    "Série de preços (Yahoo) ajustada por desdobramento e grupamento: se houve bonificação nos anos citados, o preço antigo pode diferir do negociado. Não é verificável em documento oficial desta rodada."
+  ],
+  "confirmadoNoOficial": [
+    "Capital Principal 12,1%, Nível I 13,7%, Basileia 16,0% em 30/09/2026 (11,2%, 13,2% e 15,8% em 31/12/2025); adicionais de 3,5% (conservação 2,5% e sistêmico 1,0%); margem excedente de capital principal 4,1 pontos; razão de alavancagem 7,2%. Fonte: Relatório de Análise Econômica e Financeira 3T26, pág. 138 do PDF (nota de gerenciamento de capital). Antes vinham da Genial.",
+    "Aumento de capital de R$ 10 bi concluído: 604.852.753 novas ações (302.876.396 ON e 301.976.357 PN), preço de emissão R$ 15,43 (ON) e R$ 17,64 (PN); leilão das sobras a R$ 15,50 (ON) e R$ 17,86 (PN) (pág. 122 do PDF); homologado pelo Banco Central (Fato Relevante de 08/10/2026). Substitui a conta do especialista de R$ 16,5.",
+    "Lucro líquido recorrente 3T26 R$ 7.109 mi (+0,8% no trimestre e +14,6% em 12 meses); lucro contábil igual (R$ 7.109 mi); LPA recorrente de 12 meses R$ 2,46 e valor patrimonial por ação R$ 16,86 (pág. 41). O LPA de R$ 2,46 da base está confirmado.",
+    "Inadimplência acima de 90 dias 4,6% (+0,3 ponto no trimestre, +0,5 em 12 meses), puxada por capital de giro de MPME com garantia do governo e carteira rural; estágios 1+2 em 92,6% (pág. 13).",
+    "Seguradora: ROAE de 22,0% e lucro recorrente de R$ 2,9 bi no 3T26 (pág. 6); patrimônio das empresas reguladas R$ 25,5 bi (pág. 19). Confirmado o ROAE de 22%.",
+    "JCP/dividendos: R$ 12,08 bi brutos em 9M26, payout bruto de 66% (pág. 38); R$ 1,069 por ação ON e R$ 1,176 por ação PN acumulados em 30/09/2026 (nota de patrimônio, pág. 124). Destinados R$ 4,1 bi de JCP no 3T26 (pág. 6)."
+  ],
+  "dossie": {
+    "data": "2026-12-26",
+    "quemManda": [
+      "Controle: bloco formado por Cidade de Deus Companhia Comercial de Participações, Fundação Bradesco, NCF Participações e BBD Participações (Formulário de Referência 2026, partes relacionadas). Maior minoritário relevante: BlackRock, 6,52% das ações em circulação (posição de 12/10/2026).",
+      "Presidente-executivo: Marcelo de Araújo Noronha (diretor-presidente; 1º mandato em 23/11/2023). Presidente do Conselho de Administração: Luiz Carlos Trabuco Cappi (eleito em 10/03/2026, posse em 11/05/2026, mandato até a AGO de 2028); vice: Alexandre da Silva Glüher. Conselheiro independente eleito em 10/03/2026: Paulo Rogério Caffarelli. Presidente do Conselho Fiscal: José Maria Soares Nunes.",
+      "Fato Relevante de 26/11/2026 (título oficial): \"Indicação para o cargo de Ministro de Estado da Fazenda\"; Fato Relevante de 18/12/2026: \"Alterações na composição do Conselho de Administração do Bradesco\". O texto dos dois não foi lido (RAD bloqueado). Segundo a imprensa (fonte não oficial: Estadão 04/12 e Poder360), o presidente do conselho formalizou a renúncia à presidência do conselho em 18/12 e, pelo estatuto, o vice assume. O motivo de cada saída só vale quando o documento oficial for lido.",
+      "Diretoria: sete renúncias de diretores na lista oficial entre 26/06 e 03/12/2026 (26/06, 22/07, 12/08, 21/08, 28/09, 09/11 e 03/12) e eleições de diretores em 27/07, 29/07, 11/09, 03/12, 04/12 e 07/12/2026. Os motivos não constam nos títulos; o Bradesco não informa nos documentos que li."
+    ],
+    "negociacoes": [
+      "Fonte: formulário mensal \"Valores Mobiliários negociados e detidos\" (dados abertos da CVM, últimos 12 meses; sem preço nem volume em R$; ações ON e PN misturadas, maioria PN).",
+      "Diretoria e vinculados: compraram 4.178.055 ações (183 operações) e venderam 1.074.771 (221 operações); picos de compra em mar/2026 (cerca de 1,51 milhão) e set/2026 (cerca de 2,54 milhões); vendas pequenas e contínuas de 40 a 190 mil por mês. Saldo: compra líquida de cerca de 3,1 milhões.",
+      "Conselho de Administração: comprou 311.550 (5 operações), vendeu 478.109 (10 operações; ex.: 146.338 em 28/05, 71.539 em 30/06 e 85.000 em 26/11/2026) e subscreveu 235.982 no aumento. Conselho Fiscal: vendeu 10.502 PN.",
+      "Controlador: subscreveu o aumento de capital em 13/10/2026, cerca de 261,5 milhões de ON e 78,7 milhões de PN (cerca de 340 milhões de ações), coerente com os R$ 5,4 bi dos controladores informados no relatório. Leitura: diretoria comprou mais do que vendeu e o controlador aportou; o conselho foi vendedor líquido."
+    ],
+    "atas": [
+      "CA 03/12/2026: distribuição de JCP e eleição de diretores; 04/12 e 07/12/2026: eleição de diretores. Diretoria 03/12 e 09/11/2026: renúncias.",
+      "CA 13/10/2026: homologação do aumento de capital; 06/10/2026: distribuição de JCP; 21/09/2026: antecipação de JCP e aumento de capital de até R$ 10 bi. Fato Relevante 08/10/2026: Banco Central homologou o aumento.",
+      "Conselho Fiscal 30/10/2026: parecer sobre as demonstrações financeiras; 05/08/2026: parecer sobre as demonstrações e sobre o aumento de capital.",
+      "CA 29/07/2026: designação do ouvidor, eleição de diretores, eleição do presidente e do vice-presidente do conselho e comitês. AGO/AGE 30/06/2026: conselho de 11 membros, capitalização de reservas, destinação do resultado e eleição dos conselhos. AGE 10/07/2026: reorganização societária (laudo de avaliação; detalhe não lido).",
+      "O que muda: aumento de capital concluído (capital principal de 11,2% para 12,1%), antecipação de JCP em set/2026 e JCP complementar de dezembro; mudança no comando do conselho em dezembro."
+    ],
+    "partesRelacionadas": [
+      "O Formulário de Referência 2026 lista 121 transações; as maiores com Cielo (R$ 12,75 bi) e com os controladores (Fundação Bradesco, NCF, BBD Participações, Cidade de Deus), na forma de Letras Financeiras e CDBs de R$ 1 a 5 bi cada. São operações do próprio negócio bancário (captação), com partes que também são acionistas."
+    ],
+    "auditor": [
+      "KPMG desde 21/03/2011 (campo de contratação do Formulário de Referência); honorários de 2025: R$ 80.515 mil (R$ 77.510 mil de auditoria e R$ 3.005 mil de outros serviços, cerca de 3,7%). Não vi ressalva; o parecer não foi lido por inteiro."
+    ],
+    "processos": [
+      "Processos administrativos da CVM e multas: o Formulário de Referência completo (seção 4) não está nos dados abertos que li; o Bradesco não informa isso no relatório 3T26 (procurado em: relatório inteiro, notas de provisões fiscais e cíveis). O Comunicado de 25/08/2026 e o de 04/12/2026 respondem a questionamentos da CVM/B3 sobre notícia (conteúdo não lido). Fonte a salvar: Formulário de Referência 2026 no RI do Bradesco.",
+      "Nos \"efeitos extraordinários\" do 1T26, houve pagamento de débito de IR/CS de 2014 e 2015 com benefícios da Lei 14.689/2023 e adesão ao PTI (programa de transação tributária), efeito de R$ 1,78 bi no lucro contábil de 1T26 (pág. 7 do PDF)."
+    ],
+    "politica": [
+      "Banco privado e regulado (Banco Central e Susep). A ligação política relevante é oficial: o Fato Relevante de 26/11/2026 trata da indicação do presidente do conselho para o cargo de Ministro da Fazenda. Os cuidados de governança (saída do cargo, substituição) estão no Fato Relevante de 18/12/2026, a ser lido.",
+      "Inadimplência: parte da alta vem de capital de giro para MPME com garantia de recursos do Governo Federal (pág. 13), ou seja, depende de política pública."
+    ],
+    "entrevistas": [
+      "Mensagem da administração no relatório do 3T26 (texto oficial, pág. 6): promete \"cautela e apetite ao risco moderado\" e continuar o plano de transformação; afirma que \"a deterioração do cenário macro prossegue\" e que o comprometimento de renda das famílias está alto. É promessa e visão da administração, não resultado.",
+      "Videoconferência oficial do 3T26 (YouTube e transcrição PDF no RI): não vi nem li nesta rodada. Nenhuma entrevista de imprensa do CEO foi lida; o que saiu na imprensa sobre a saída do presidente do conselho é fonte não oficial."
+    ],
+    "sinais": [
+      {
+        "sinal": "Presidente do conselho indicado a cargo de Ministro da Fazenda e renúncia à presidência do conselho: transição de comando do conselho em plena recomposição de capital; vice assume pelo estatuto (imprensa).",
+        "gravidade": "media",
+        "fonte": "Fatos Relevantes de 26/11/2026 e 18/12/2026 (títulos oficiais; texto no RAD, não lido) e imprensa (fonte não oficial)",
+        "data": "2026-12-18"
+      },
+      {
+        "sinal": "Sete renúncias de diretores em seis meses (26/06 a 03/12/2026), com eleições de substitutos; motivo não informado nos documentos lidos.",
+        "gravidade": "media",
+        "fonte": "Lista oficial de comunicados (comunicados/BBDC3.json), atas da Diretoria e do CA",
+        "data": "2026-12-07"
+      },
+      {
+        "sinal": "Inadimplência acima de 90 dias subiu para 4,6% (+0,3 ponto no trimestre); puxada por MPME com garantia do governo e carteira rural.",
+        "gravidade": "media",
+        "fonte": "Relatório de Análise Econômica e Financeira 3T26, pág. 13",
+        "data": "2026-11"
+      },
+      {
+        "sinal": "Aumento de capital de R$ 10 bi emitiu 604,9 milhões de ações (diluição de cerca de 5,7% sobre 11.175,6 mi ações, conta do especialista) a R$ 15,43 (ON) e R$ 17,64 (PN); a ação negocia abaixo desse preço.",
+        "gravidade": "media",
+        "fonte": "Relatório 3T26, pág. 122 do PDF; cotação em carteira_dados",
+        "data": "2026-10-13"
+      },
+      {
+        "sinal": "O valor patrimonial pró-forma de R$ 17,76 do motor parece contar o aumento de capital duas vezes (o VPA oficial de R$ 16,86 de set/26 já o inclui). Erro do nosso cálculo, não da empresa.",
+        "gravidade": "media",
+        "fonte": "Relatório 3T26, págs. 6, 38, 41 e 138; conferência do Basalto",
+        "data": "2026-12-26"
+      },
+      {
+        "sinal": "Diretoria e vinculados compraram cerca de 3,1 milhões de ações a mais do que venderam em 12 meses, e o controlador subscreveu o aumento (leitura positiva); conselheiros venderam mais do que compraram.",
+        "gravidade": "baixa",
+        "fonte": "Formulários mensais de valores mobiliários (dados abertos da CVM)",
+        "data": "2026-11-01"
+      }
+    ],
+    "fontes": [
+      {
+        "nome": "Bradesco RI, Relatório de Análise Econômica e Financeira 3T26 (PDF de 167 páginas, lido por busca)",
+        "url": "https://filemanager-cdn.mziq.com/published/80f2e993-0a30-421a-9470-a4d5c8ad5e9f/2fc2aa4b-bbd1-4cdb-8289-25e73efb11c8",
+        "data": "2026-12-26"
+      },
+      {
+        "nome": "CVM dados abertos: formulários VLMO e FRE 2026",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/",
+        "data": "2026-12-26"
+      },
+      {
+        "nome": "Lista oficial de comunicados (CVM IPE): comunicados/BBDC3.json",
+        "url": "comunicados/BBDC3.json",
+        "data": "2026-12-26"
+      },
+      {
+        "nome": "Estadão e Poder360 sobre a saída do presidente do conselho (fonte não oficial)",
+        "url": "https://www.estadao.com.br/",
+        "data": "2026-12-04"
+      }
+    ]
+  }
 }

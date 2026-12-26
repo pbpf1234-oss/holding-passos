@@ -213,12 +213,10 @@
     }
   ],
   "naoConfirmado": [
-    "Lucro recorrente do 4T25 (por isso o recorrente de 12 meses exato).",
-    "Dividendos e JCP dos últimos 12 meses somados: a base usa R$ 3,00; só confirmei o JCP de R$ 0,5308 (dez/2026) e um de cerca de R$ 0,54 (mar/2026).",
-    "ROE médio de 5 anos: a CVM dá 17,2% (contábil) e a base tem 18,1%.",
-    "Comunicado da troca de diretoria executiva de 16/12/2026 (não li).",
-    "A divisão do lucro por negócio usa a soma dos quatro negócios (R$ 749,4 mi), maior que o lucro recorrente do grupo (R$ 712,7 mi); a diferença é holding e eliminações, não detalhada.",
-    "Dividendo por ação do 3T26: o release não traz. O ITR confirma JCP bruto de R$ 1.009,4 mi em 2026 até setembro (R$ 347,3 mi em 25/03, R$ 328,7 mi em 30/06, R$ 333,4 mi em 18/09; R$ 1,55 por ação; nota de patrimônio líquido, PDF pág. 96); o JCP de dezembro (R$ 0,5308) segue só em fonte não oficial."
+    "Lucro recorrente do 4T25 e o recorrente exato dos 12 meses: não baixei o release 4T25 (a Central de Resultados lista 2025, mas esta rodada leu só 3T26 e o ITR). Fica sem número até a leitura desse documento; o recorrente de 3T26 (R$ 712,7 mi, ROAE 17,6%) está confirmado no RI.",
+    "Dividendos e JCP dos últimos 12 meses somados: confirmei o JCP do 4T26 (R$ 339.946.000,00 bruto = R$ 0,5308 por ação, data-com 16/12/2026; aviso de 11/12/2026 e ata do CA da mesma data) e o JCP de 2026 até setembro (R$ 1.009,4 mi, R$ 1,55 por ação, ITR pág. 96). Somando, 2026 chega a cerca de R$ 1.349,4 mi bruto, ou aproximadamente R$ 2,08 por ação (conta minha: R$ 1,55 + R$ 0,5308). A base usa R$ 3,00 para 12 meses; os 12 meses móveis até dez/26 incluem JCP de 2025 que não reli nesta rodada.",
+    "ROE médio de 5 anos: o ITR mostra 17,2% contábil; a base tem 18,1%; a diferença é método (a empresa publica ROAE recorrente de 17,6% no 3T26). Sem série de 5 anos oficial reconciliada nesta rodada.",
+    "A divisão do lucro por negócio soma R$ 749,4 mi, acima do recorrente do grupo (R$ 712,7 mi); a diferença é holding e eliminações, que o release não detalha (procurado em: release 3T26, ITR nota de segmentos)."
   ],
   "pdfsLidos": [
     {
@@ -248,6 +246,24 @@
       "data": "2026-12-14 (CVM) / RI da Porto",
       "paginasLidas": "1 e 2 (inteiro)",
       "naoConseguiLer": null
+    },
+    {
+      "documento": "Fatos Relevantes e comunicados 2026 (IFC/Porto Saúde 30/11 e 16/12, cancelamento de registro da Porto Serviço 02/10 e 17/11, projeções 05/11, Oncoclínicas 13/03 a 14/04, CVM/B3 17/03, mudança de diretoria 16/12, partes relacionadas)",
+      "url": "https://ri.portoseguro.com.br/informacoes-aos-acionistas/atas-assembleias-e-comunicados/",
+      "paginas": "inteiros (1 a 3 páginas cada)",
+      "lido": "2026-12-26"
+    },
+    {
+      "documento": "Aviso aos Acionistas JCP 11/12/2026 e atas do Conselho de Administração de 07/10, 04/11, 27/11, 04/12 e 11/12/2026",
+      "url": "https://ri.portoseguro.com.br/informacoes-aos-acionistas/atas-assembleias-e-comunicados/",
+      "paginas": "inteiras",
+      "lido": "2026-12-26"
+    },
+    {
+      "documento": "Ata da AGOE (38 páginas, baixada; resumo de pauta lido, leitura integral pendente)",
+      "url": "https://ri.portoseguro.com.br/informacoes-aos-acionistas/atas-assembleias-e-comunicados/",
+      "paginas": "baixada, não lida inteira",
+      "lido": "2026-12-26"
     }
   ],
   "fontesNaoOficiais": [
@@ -286,5 +302,109 @@
       "fonte": "—",
       "oQueFaltaNoOficial": "AGUARDAR em PSSA3 vem do preço acima do preço máximo do motor, da queda do lucro recorrente (release 3T26) e da piora de Saúde e Bank (release 3T26), todos oficiais. JCP, IFC e diretoria são complementos."
     }
-  ]
+  ],
+  "resolvidoNaoConfirmado": [
+    {
+      "item": "Comunicado da troca de diretoria executiva de 16/12/2026",
+      "resolucao": "Lido. Marcos Roberto Loução manifestou a decisão de deixar o cargo de Diretor Vice-Presidente – Negócios Financeiros (CEO da Vertical Porto Bank) ao final de janeiro de 2027 'para se dedicar a novos projetos'; seguirá como Presidente do Conselho de Administração da ConectCar; sucessor 'será oportunamente divulgado'; 18 anos na companhia.",
+      "fonte": "Comunicado ao Mercado 16/12/2026 (RI Porto)",
+      "data": "2026-12-26"
+    },
+    {
+      "item": "JCP R$ 0,5308 (era fonte não oficial)",
+      "resolucao": "Oficial: Aviso aos Acionistas de 11/12/2026 e ata do CA de 11/12/2026: JCP do 4T26 bruto R$ 339.946.000,00, R$ 0,53083206340 por ação bruto e R$ 0,43836816247 líquido (IR 17,5%), imputado ao dividendo mínimo de 2026; direito a quem estava na posição de 16/12/2026; ex-JCP em 17/12/2026; valor por ação estimado e pode variar com a recompra.",
+      "fonte": "Aviso aos Acionistas 11/12/2026",
+      "data": "2026-12-26"
+    },
+    {
+      "item": "Investimento do IFC na Porto Saúde (era fonte não oficial)",
+      "resolucao": "Oficial: Fato Relevante de 16/12/2026 conclui o aporte de USD 80 mi = R$ 462.944.000,00; IFC fica com 59.724.228 ações ordinárias = 3,656% da Porto Saúde; valuation post-money R$ 12,66 bi (pre-money R$ 12,2 bi); AGE da Porto Saúde de 15/12/2026; acordo de acionistas dá ao IFC uma cadeira no conselho da Porto Saúde. A Porto Saúde é a empresa que cuida dos planos de saúde do grupo.",
+      "fonte": "Fatos Relevantes 30/11 e 16/12/2026",
+      "data": "2026-12-26"
+    }
+  ],
+  "dossie": {
+    "data": "2026-12-26",
+    "autor": "Ancora (Especialista de Seguros e Previdência)",
+    "quemManda": {
+      "controlador": "Porto Seguro Itaú Unibanco Participações S.A. (PSIU) detém 70,816% do capital (FRE 2026 dados abertos): Pares Empreendimentos e Participações (família Garfinkel) 41,068% da PSIU, Itauseg Participações 23,066%, Rosag Empreendimentos 15,799%, Itaú Unibanco 19,066% e Itaú Seguros 0,801%. O controle é compartilhado entre o grupo Garfinkel e o Itaú. Bruno Campos Garfinkel preside o Conselho de Administração.",
+      "diretoria": "Diretor-Presidente Paulo Sérgio Kakinoff; Diretor de Relações com Investidores Domingos de Toledo Piza Falavina (FRE 2026, responsáveis).",
+      "trocasRecentes": "Marcos Roberto Loução, Diretor VP – Negócios Financeiros (CEO do Porto Bank), anunciou em 16/12/2026 que deixa o cargo ao final de janeiro/2027 'para se dedicar a novos projetos', seguirá como presidente do conselho da ConectCar; sucessor a divulgar. Motivo publicado só esse; não há outro dado público. Nas negociações de insiders aparece 'desligamento' de diretor(es) em 02/01/2026 (359.773 + 6.900 ações baixadas), sem nome nem motivo no formulário.",
+      "fonte": "FRE 2026 (dados abertos CVM, posição acionária e responsáveis); Comunicado ao Mercado 16/12/2026"
+    },
+    "negociacoes": {
+      "janela": "dez/2025 a out/2026 (VLMO dados abertos)",
+      "resumo": "Insiders aparecem só como vendedores líquidos, sem compra: conselho 121.700 ações (≈ R$ 6,17 mi), órgão estatutário 64.403 (≈ R$ 3,36 mi), diretoria 876.619 (≈ R$ 46,66 mi); total ≈ 1,06 mi ações ≈ R$ 56,2 mi em 11 meses. Maiores blocos: fev/2026 diretoria 332.620 ações (≈ R$ 17,6 mi a ~R$ 52,83); abr/2026 164.748 (≈ R$ 9,0 mi); jul/2026 185.512 (≈ R$ 10,2 mi); set/2026 114.890 (≈ R$ 5,8 mi a ~R$ 50,25); out/2026 conselho 37.300 (≈ R$ 2,0 mi) e diretoria 36.022 (≈ R$ 1,9 mi) a ~R$ 53. Há também entradas de 'ações de plano de remuneração' (abr/2026). Saldos início de nov/2026: controlador/vinculados 457.884.986; conselho 605.443; diretoria 3.729.249; órgão estatutário 164.503. Recompra pela própria empresa: autorizada por Fato Relevante e ampliada a outras corretoras (comunicado 2026).",
+      "leitura": "Sinal médio: venda recorrente por diretoria e conselho a preços acima da cotação atual (R$ 40,41), sem nenhuma compra. O formulário não diz se é diversificação, imposto sobre plano de remuneração ou plano de venda programada; não há informação pública sobre o motivo. Não é acusação.",
+      "fonte": "CVM dados abertos VLMO 2025/2026 (CNPJ 02.149.205/0001-69)"
+    },
+    "atas": [
+      "CA 11/12/2026: aprovou por unanimidade o JCP do 4T26 (R$ 339,9 mi bruto, R$ 0,5308 por ação), ad referendum da AGO 2027.",
+      "CA 27/11/2026: aprovou o investimento do IFC na Porto Saúde (USD 80 mi, post-money R$ 12,66 bi) e a ratificação de um contrato de opção de compra de imóveis entre Porto Seguro, Porto Saúde e Porto Saúde Seguradora.",
+      "CA 07/10/2026: atualizou a Política de Ética e Conduta; tomou conhecimento de captação de até R$ 200 mi da Porto Consórcio; apresentação sobre a avaliação do conselho e dos comitês.",
+      "Porto Serviço: Fato Relevante 02/10/2026 (pedido de cancelamento de registro como companhia aberta) e 17/11/2026 (CVM deferiu pelo Ofício 317/2026/CVM/SEP/GEA-1); ITR nota 36 registra redução de capital de R$ 533 mi.",
+      "Oncoclínicas: 13/03 term sheet não vinculante (potencial aporte de R$ 1 bi, notícia do Brazil Journal); 17/03 Fato Relevante; 22/03 Fleury entra como co-investidor; 13/04 Porto encerra as negociações (FR 14/04/2026).",
+      "Fato Relevante 05/11/2026: Porto atualizou as projeções de 2026 (ata do CA de 04/11/2026 baixada, não lida)."
+    ],
+    "partesRelacionadas": "Comunicado ao Mercado de 2026: contrato de call center da Porto Atendimento (controlada) com a Itaú Corretora de Seguros (controlada pelo Itaú Unibanco, coligada da Porto) para venda de seguros imobiliários e de automóveis e pós-venda; valor acima de R$ 50 mi. Mais uma transação de partes relacionadas listada no mesmo período (segunda não detalhada nesta leitura). A relação com o Itaú é estrutural (acionista de referência e parceiro de distribuição).",
+    "auditor": "Ernst & Young Auditores Independentes S/S Ltda, contratada em 22/12/2021; honorários R$ 11.199.966,06 (FRE 2026, v3); 'N/A' para justificativa de substituição, ou seja, sem troca. Parecer das DFs não lido nesta rodada.",
+    "processos": "Comunicado ao Mercado de 17/03/2026 responde ao Ofício 106/2026/CVM/SEP/GEA-1: a CVM questionou a forma de divulgação (Comunicado ao Mercado em 13/03 em vez de Fato Relevante) da notícia sobre o aporte na Oncoclínicas; a Porto respondeu que o documento era preliminar e não vinculante, e depois divulgou Fatos Relevantes (17/03, 23/03 e 14/04). Não há sanção publicada nos documentos lidos. Processos judiciais do FRE da Porto (item 4) não lidos: o FRE completo da Porto não foi baixado.",
+    "politica": "Não estatal. Sem dependência de política pública; setor regulado pela Susep e ANS (saúde).",
+    "entrevistas": [
+      {
+        "evento": "Teleconferência de resultados 3T26 (transcrição e apresentação no RI)",
+        "data": "2026-11-05",
+        "pontos": "Não li a transcrição nesta rodada (arquivos listados no RI: transcrição ebbce0dc… e apresentação 26fd05cb…). Só os documentos oficiais do dia entram na análise.",
+        "fonte": "RI Porto Seguro"
+      },
+      {
+        "evento": "Guidance 2026 atualizado (Fato Relevante 05/11/2026 e anterior 04/02/2026)",
+        "pontos": "Promessa/projeção da empresa; a própria empresa escreve que não é promessa de desempenho. Números por unidade estão na apresentação anexa.",
+        "fonte": "Fato Relevante 05/11/2026"
+      }
+    ],
+    "sinais": [
+      {
+        "sinal": "Venda líquida de ≈ 1,06 mi ações por diretoria e conselho em 11 meses (≈ R$ 56,2 mi), sem compras, a preços acima da cotação atual.",
+        "gravidade": "media",
+        "fonte": "VLMO dados abertos CVM",
+        "data": "2026-12-26"
+      },
+      {
+        "sinal": "Saída do CEO do Porto Bank (Marcos Loução) ao final de jan/2027; sucessor não anunciado; Porto Bank é o negócio de crescimento.",
+        "gravidade": "media",
+        "fonte": "Comunicado ao Mercado 16/12/2026",
+        "data": "2026-12-16"
+      },
+      {
+        "sinal": "A CVM questionou a forma de divulgação (comunicado em vez de fato relevante) da notícia da Oncoclínicas; a empresa respondeu em 17/03/2026. Sem sanção publicada.",
+        "gravidade": "baixa",
+        "fonte": "Comunicado ao Mercado 17/03/2026 (Ofício 106/2026/CVM/SEP/GEA-1)",
+        "data": "2026-03-17"
+      },
+      {
+        "sinal": "Negociação da Oncoclínicas (term sheet não vinculante de até R$ 1 bi, com Fleury como co-investidor) encerrada em 13/04/2026: tempo e atenção da gestão gastos sem aporte.",
+        "gravidade": "baixa",
+        "fonte": "Fatos Relevantes 17/03 a 14/04/2026",
+        "data": "2026-04-14"
+      },
+      {
+        "sinal": "Controle compartilhado Garfinkel + Itaú, com contratos relevantes entre a Porto e o Itaú (acima de R$ 50 mi).",
+        "gravidade": "baixa",
+        "fonte": "FRE 2026; Comunicado de partes relacionadas",
+        "data": "2026-12-26"
+      },
+      {
+        "sinal": "Imposto efetivo baixo e piora relativa em Saúde e Bank (leitura já registrada em oQuePreocupa).",
+        "gravidade": "media",
+        "fonte": "Release 3T26; ITR",
+        "data": "2026-12-26"
+      }
+    ],
+    "fontes": [
+      "FRE 2026 (CVM dados abertos)",
+      "RI Porto Seguro: Fatos Relevantes, comunicados, avisos e atas do CA de 2026",
+      "CVM dados abertos VLMO"
+    ]
+  }
 }

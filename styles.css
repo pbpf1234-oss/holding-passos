@@ -817,3 +817,10 @@ summary.pa-h2 { cursor: pointer; margin-top: var(--s2); }
 .pa-tl .pa-tl-ano::before { background: var(--mut2); }
 .pa-tab tr.pa-eu th, .pa-tab tr.pa-eu td { background: var(--card2); font-weight: 700; }
 .pa-nota { margin: 0 var(--s3) var(--s3); }
+.an-linha { padding: 0; }
+.an-row { display: flex; align-items: center; gap: var(--s3); width: 100%; padding: 10px 12px; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.an-m { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.an-m small { color: var(--mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.an-v { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex: none; }
+.an-v small { color: var(--mut); font-size: var(--t-xs, 11px); }
+.an-seta { color: var(--mut2); font-size: 20px; flex: none; }

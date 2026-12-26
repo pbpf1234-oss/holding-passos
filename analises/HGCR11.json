@@ -993,11 +993,11 @@
     }
   ],
   "naoConfirmado": [
-    "Conteúdo das 9 matérias da assembleia de 17/11 (Mega Moda): o relatório só diz que foram aprovadas.",
-    "Efeito exato da Lei 15.588 sobre a renda futura do fundo: depende de quanto dos CRIs novos é emitido a partir de 2027.",
-    "Gráfico de LTV por faixa: percentuais lidos somam mais de 100%; usar o LTV médio de 46% e a tabela por ativo.",
-    "Informe mensal de nov/26 na CVM (VP oficial) não conferido: usado o VP do relatório gerencial.",
-    "Inadimplência dos ativos além do que o gestor declara (watchlist vazia): não há documento independente."
+    "Matérias da assembleia de 17/11 (Mega Moda): o fundo não informa (procurado em: relatório gerencial nov/26, informe mensal, comunicados e fatos relevantes de 2026 no Fundos.NET, DF 2025). A assembleia é do CRI, e a ata fica com a securitizadora, fora do Fundos.NET do HGCR11.",
+    "Efeito da Lei 15.588/2026: fica como ESTIMATIVA (5% de IRRF para pessoa física em CRI emitido ou integralizado a partir de 01/01/2027; papel emitido até 31/12/2026 mantém a regra antiga). O fundo não informa quanto do estoque é anterior; não há número oficial.",
+    "LTV por faixa: o fundo publica o LTV médio de 46% e a tabela por ativo; a soma das faixas do gráfico passa de 100% no próprio relatório (inconsistência do documento). Usar média e tabela.",
+    "RESOLVIDO: informe mensal CVM de nov/26 (id 1413833, 15/12/2026): VP R$ 98,7374, PL R$ 1.522.343.279,70, 15.418.106 cotas, 103.804 cotistas; bate com o relatório gerencial.",
+    "Inadimplência: o informe mensal de nov/26 mostra provisão de contingências zero e o informe trimestral não traz inadimplência; o fundo não informa mais que a declaração do gestor de watchlist vazia (procurado em: informe mensal, informe trimestral id 1381945, DF 2025)."
   ],
   "pdfsLidos": [
     {
@@ -1009,6 +1009,123 @@
         "Páginas 11 a 19 lidas só em texto (tabelas), sem ver a imagem.",
         "Os links clicáveis do PDF não foram abertos."
       ]
+    },
+    {
+      "documento": "Dossiê de gestão: informes mensais, anuais e trimestrais, DFs, atas, ofertas e regulamentos de 2025-2026 (Fundos.NET)",
+      "data": "2026-12-26",
+      "paginasLidas": "texto integral dos documentos citados em dossie.fontes",
+      "naoConseguiLer": [
+        "Vídeos de gestão e podcasts não vistos; só material escrito"
+      ]
     }
-  ]
+  ],
+  "dossie": {
+    "quemManda": {
+      "gestora": "Pátria Investimentos Ltda. (CNPJ 12.461.756/0001-17). Plataforma de real estate da Pátria: R$ 38 bi sob gestão e R$ 9,7 bi em FIIs de crédito; Rodrigo Abbud é Sócio, CEO e Head de Real Estate Brasil (apresentação de 11/12/2026).",
+      "administradora": "Banco Genial S.A. até 30/09/2026; desde 01/10/2026 a Genial Investimentos Corretora de Valores Mobiliários S.A. (CNPJ 27.652.684/0001-62). Motivo publicado: reorganização societária do Grupo Genial, concentrando a administração fiduciária; a CVM dispensou assembleia (Processo 19957.007007/2025-48). O comunicado diz que não muda equipe, sistemas, diretor responsável, gestor, política nem taxas.",
+      "diretorResponsavel": "Rodrigo de Godoy, no cargo desde 23/01/2019 (Informe Anual 2025). Segue como presidente das assembleias (AGO 25/05/2026).",
+      "trocas": "Única troca recente: administrador (01/10/2026), com o mesmo diretor responsável.",
+      "conselho": "FII não tem conselho de administração; o regulamento prevê assembleia de cotistas (não há comitê/representante de cotistas no Informe Anual)."
+    },
+    "negociacoes": {
+      "resumo": "O Informe Anual 2025 mostra o diretor responsável com 0 cota detida, comprada ou vendida. Cotas detidas pela gestora ou por partes ligadas: o fundo não informa em nenhum documento oficial (procurado em: Informe Anual 2025, informes mensais jun–nov/26, trimestral, relatório gerencial).",
+      "cotasEmFundosDaGestora": "O próprio HGCR11 detém cotas de fundos da Pátria (PCIP11 e RBRR11, cerca de 0,6% do PL cada, relatório gerencial nov/26); é parte relacionada."
+    },
+    "atas": [
+      {
+        "data": "2026-05-25",
+        "documento": "Ata da AGO (id 1272490, arquivada em 31/07/2026)",
+        "decidiu": "Demonstrações financeiras de 2025 aprovadas. Presença de 6,34% das cotas; 5,87% aprovar, 0,02% reprovar, 0,45% abster.",
+        "oQueMuda": "Nada de rotina. Participação baixa de cotistas (normal em FII)."
+      },
+      {
+        "data": "2025-06",
+        "documento": "AGE (ids 923747, 923748, 936549)",
+        "decidiu": "Voto do fundo, como cotista, na AGE do VBI Rendimentos Imobiliários I FII (dissolução e venda de ativos ao CVBI). Aprovada.",
+        "oQueMuda": "O gestor desse fundo é pessoa ligada à Pátria: conflito de interesse potencial, declarado e aprovado em assembleia."
+      },
+      {
+        "data": "2026-10-01",
+        "documento": "Fato Relevante (id 1338099) e comunicado de 19/10 (id 1354514)",
+        "decidiu": "Troca do administrador dentro do Grupo Genial e novo regulamento em vigor desde 01/10/2026 (id 1337920).",
+        "oQueMuda": "Só a razão social do administrador e a escrituração."
+      },
+      {
+        "data": "2026-05-22",
+        "documento": "Regulamento (id 1204285)",
+        "decidiu": "Incluiu a Plataforma de Transparência de Taxas (ANBIMA), por ofício-circular da CVM.",
+        "oQueMuda": "Nada econômico."
+      }
+    ],
+    "partesRelacionadas": {
+      "informeAnual2025": "9 aquisições entre 31/08/2022 e 10/12/2024, aprovadas na assembleia de 27/05/2024: cotas do BARI11 (R$ 15,01 mi, contraparte XP) e CRIs BR12 via RB Capital DTVM e XP (cerca de R$ 13,41 mi, 9,22 mi, 8,03 mi, 3,64 mi e 0,70 mi).",
+      "df2025Nota16": "Compra e venda de CRI com o administrador ou instituições ligadas: R$ 72.001 e R$ 20.717 de compras e R$ 54.836 e R$ 72.580 de vendas, em condições de mercado (valores pequenos).",
+      "taxa": "0,80% a.a. sobre o valor de mercado (administração e gestão); pago em 2025: R$ 11.461.545,90, equivalente a 0,76% do PL. Sem taxa de performance."
+    },
+    "auditor": {
+      "nome": "KPMG Auditores Independentes Ltda.",
+      "opiniao": "Sem ressalva e sem parágrafo de ênfase na DF de 31/12/2025 (id 1151566).",
+      "troca": "não consta troca nos documentos lidos",
+      "independencia": "Nota 19: a administradora não contratou outros serviços da KPMG para os fundos que administra."
+    },
+    "processos": {
+      "situacao": "Informe mensal nov/26: sem provisão de contingências. Esclarecimento à B3 em 11/02/2025 (id 836105): o administrador disse não conhecer fato que justificasse a oscilação das cotas. Nenhum processo da CVM ou multa publicado nos documentos lidos."
+    },
+    "politica": "não se aplica (FII privado, sem estatal)",
+    "entrevistas": [
+      {
+        "data": "2026-12-11",
+        "evento": "Apresentação \"Visão do Gestor para os fundos de Real Estate do Patria\" (Fundos.NET id 1409268), por Rodrigo Abbud; o convite \"Meet the Managers Real Estate\" era aberto ao público (YouTube, 11/12 das 9h às 12h15; comunicado id 1402624).",
+        "pontos": "Recebíveis negociam a 0,91x do valor patrimonial (IFIX 0,83x, tijolo 0,79x). IFIX −2,2% em 2026 até nov (CRIs +0,8%, tijolo −2,8%). Crédito exige maior seletividade, rigor na originação, garantias robustas e monitoramento. Selic 13,75% e queda gradual. HGCR11 classificado como \"High Grade Misto (Inflação e CDI+)\" com R$ 1,5 bi. Para 2027, foco em reduzir a percepção de risco e carteiras alinhadas à tese.",
+        "promessa": "Guidance de R$ 1,00/cota no 4T26 e foco em \"proteção de capital e previsibilidade de renda\" são PROMESSA do gestor (a apresentação diz que não há garantia de resultado). Não vi a gravação em vídeo, só o material.",
+        "fonte": "documento oficial do fundo"
+      }
+    ],
+    "sinais": [
+      {
+        "sinal": "Troca de administrador dentro do Grupo Genial em 01/10/2026, sem assembleia (dispensa da CVM)",
+        "gravidade": "baixa",
+        "fonte": "Fato Relevante https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1338099",
+        "data": "2026-10-01"
+      },
+      {
+        "sinal": "Fundo investe em fundos e em parte do caixa da própria gestora (PCIP11, RBRR11): conflito potencial, valores pequenos (cerca de 1,2% do PL)",
+        "gravidade": "baixa",
+        "fonte": "Relatório gerencial nov/26 https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407802",
+        "data": "2026-12-02"
+      },
+      {
+        "sinal": "Voto em assembleia de fundo cujo gestor é pessoa ligada à Pátria (VBI/CVBI), aprovado com quórum baixo (3,72%)",
+        "gravidade": "media",
+        "fonte": "AGE jun/2025 https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=923747",
+        "data": "2025-06"
+      },
+      {
+        "sinal": "Pátria diz que a consolidação IPCA+ está concluída e que reestruturou \"operações estressadas\": há ativos problemáticos na plataforma, não necessariamente no HGCR11",
+        "gravidade": "media",
+        "fonte": "Apresentação https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1409268",
+        "data": "2026-12-11"
+      },
+      {
+        "sinal": "Mega Moda (ativo do fundo) em assembleia de CRI em 17/11/2026; o conteúdo das 9 matérias não é publicado pelo fundo",
+        "gravidade": "media",
+        "fonte": "Relatório gerencial nov/26",
+        "data": "2026-12-02"
+      }
+    ],
+    "fontes": [
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1413833",
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1151566",
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1150560",
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1272490",
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1338099",
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1354514",
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1409268",
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1402624",
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=836105",
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1204285"
+    ],
+    "data": "2026-12-26",
+    "autor": "Lastro (Claude Code)"
+  }
 }

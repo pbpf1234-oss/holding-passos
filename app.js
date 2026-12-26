@@ -710,7 +710,7 @@ function detBind(el, a) {
 let paCarga = null;
 function abrirPaginaAcao(a) {
   const sx = $('#sheet'); if (sx && !sx.hidden) { const x = $('[data-x]', sx); if (x) x.click(); }   // fecha o detalhe: a página abre no lugar dele
-  const H = { getJSON, nf, brl, esc, F, KV, KP, S, sheet, pgAbrir, logoHTML, perfilHTML, perfisCarregar: carregarPerfis, donutSVG, $, $$, navPush };
+  const H = { getJSON, nf, brl, esc, F, KV, KP, S, sheet, pgAbrir, logoHTML, perfilHTML, perfisCarregar: carregarPerfis, donutSVG, $, $$, navPush, comiteHTML: x => `<div style="margin:0 0 6px">${badgeHTML(x)}</div>${pesosHTML(x)}${valHTML(x)}` };
   if (window.PaginaAcao) return PaginaAcao.abrir(a, H);
   if (!paCarga) paCarga = new Promise((ok, erro) => { const s = document.createElement('script'); s.src = 'pagina_acao.js'; s.onload = ok; s.onerror = () => { paCarga = null; erro(new Error('falha ao carregar')); }; document.head.appendChild(s); });
   const passo = voltarPilha.length, tk = abrirPaginaAcao.tk = (abrirPaginaAcao.tk || 0) + 1;   // voltar ou outro toque durante a carga cancela esta abertura
@@ -727,7 +727,6 @@ function abrirAtivo(id) {
     val = `<h3>Valuation do Comitê</h3><div class="dkp">${k('Nota', f.nota)}${k('Preço-teto', f.teto, 'preço-base ' + f.preco)}${isAcao(a) ? k('DCF (justo)', f.dcf, 'máx. compra ' + f.max) + k('P/L · P/VP', f.pl + ' · ' + f.pvp) + k('Bazin', f.bazin, 'DY 12m ' + f.dy) + k('Graham', f.graham, 'ROE 12m ' + f.roe12) : k('P/VP real', f.pvp, 'VP/cota ' + f.vp) + k('Valor justo', f.dcf, 'máx. compra ' + f.max) + k('Yield recorrente', f.dyRec, 'pago ' + f.dyPago) + k('Cobertura', f.cob, 'vacância ' + f.vac)}</div>`;
   }
   const body = `<div class="dh">${logoHTML(a.ticker, 'lg')}<div><b>${esc(a.ticker)}</b><small>${esc(nomeCl)}${a.setor && a.setor !== '—' ? ' · ' + esc(a.setor) : ''}</small></div><div style="margin-left:auto">${badgeHTML(a)}</div></div>
-    ${isAcao(a) ? `<button class="btn pa-abrir" data-pagacao>Página completa da ação · gráficos e análise ›</button>` : a.classe === 'fiis' ? `<button class="btn pa-abrir" data-pagacao>Página completa do fundo · imóveis, contratos e análise ›</button>` : ''}
     ${perfilHTML(a.ticker)}
     ${detPosicaoHTML(a, T)}
     ${pesosHTML(a)}${val}${valHTML(a)}`;
@@ -946,9 +945,9 @@ function rTabela(el) {
 }
 function menuAtivo(id) {
   const a = S.ativos.find(k => k.id === id); if (!a) return;
-  sheet(a.ticker, `<div class="mnl"><button data-m="det">${svgI('info')} Ver detalhe completo</button><button data-m="lanc">${svgI('plus')} Lançar compra/venda de ${esc(a.ticker)}</button>${isAcao(a) || isFII(a) ? `<button data-m="pag">${svgI('ok')} Página completa · gráficos e análise</button>` : ''}</div>`, null);
+  sheet(a.ticker, `<div class="mnl"><button data-m="det">${svgI('info')} Ver detalhe completo</button><button data-m="lanc">${svgI('plus')} Lançar compra/venda de ${esc(a.ticker)}</button>${isAcao(a) || isFII(a) ? `<button data-m="cer">${svgI('ok')} Ver a análise completa (aba Análise)</button>` : ''}</div>`, null);
   const sh = $('#sheet'), fecha = () => { const x = $('[data-x]', sh); if (x) x.click(); };
-  $$('[data-m]', sh).forEach(b => b.onclick = () => { const m = b.dataset.m; fecha(); setTimeout(() => m === 'det' ? abrirAtivo(id) : m === 'lanc' ? lancSheet(a.ticker) : m === 'pag' ? abrirPaginaAcao(a) : go(3), 230); });
+  $$('[data-m]', sh).forEach(b => b.onclick = () => { const m = b.dataset.m; fecha(); setTimeout(() => m === 'det' ? abrirAtivo(id) : m === 'lanc' ? lancSheet(a.ticker) : (go(3), setTimeout(() => abrirPaginaAcao(a), 120)), 230); });
 }
 function tbInfo() {
   const R = resumo(), x = R.byId[posCl], ats = S.ativos.filter(a => a.classe === posCl && a.qtd > 0), c = ats.reduce((s, a) => s + custoAt(a), 0), v = ats.reduce((s, a) => s + vAt(a), 0), RT = rentRes();
@@ -2331,10 +2330,12 @@ function lista() {
       body = a.radar ? `<div class="sm mut">Radar anticíclico — sem saldo. ${a.val && a.val.info ? esc(a.val.info) : ''}</div>` : `<div class="g2">${I(a, 'preco', 'Preço atual (' + sym + ')', 4)}${stSel(a)}</div>`;
     }
     const ver = a.val && a.val.veredito ? `<span class="chip ${verCls(a.val.veredito)}">${esc(String(a.val.veredito).split(/[ (—-]/)[0])}</span>` : a.badge ? badgeHTML(a) : '';
+    if (isAcao(a) || isFII(a)) { const v = a.val || {}, nt = v.notaFinal != null ? nf(v.notaFinal, 1) : null;
+      return `<div class="acard an-linha ${stCls(a.status)}" data-id="${esc(a.id)}"><button class="an-row" data-pg>${logoHTML(a.ticker)}<span class="an-m"><b>${esc(a.ticker)}</b><small>${a.setor && a.setor !== '—' ? esc(a.setor) : esc(cn(a.classe))}${a.qtd ? ' · você tem' : ' · radar'}</small></span><span class="an-v">${ver}${nt ? `<small>nota ${nt}</small>` : ''}</span><span class="an-seta" aria-hidden="true">›</span></button></div>`; }
     return `<div class="acard ${stCls(a.status)} ${over ? 'over' : ''}" data-id="${esc(a.id)}"><details${abertosCerr.has(a.id) ? ' open' : ''}><summary class="ac-s">${logoHTML(a.ticker)}<div class="ac-m"><b>${esc(a.ticker)}</b><small>${a.setor !== '—' ? esc(a.setor) : esc(cn(a.classe))}${a.qtd ? ' · ' + brl(vAt(a)) : ' · radar'}</small></div><div class="ac-r"><b>${a.nota != null ? 'Nota ' + nf(a.nota, 1) : ''}</b>${ver}</div></summary>
     <div class="ac-b"><div style="margin:0 0 6px">${badgeHTML(a)}</div>${pesosHTML(a)}${body}${info ? `<div class="sm mut" style="margin:6px 0">${info}</div>` : ''}${over ? '<div class="sm" style="color:var(--warn);margin:2px 0 6px"><i class="dot warn"></i>Preço acima do teto: aguardar</div>' : ''}${valHTML(a)}</div></details></div>`;
   }).join('') || '<p class="mut">Nada encontrado.</p>';
-  $$('#list .acard > details > summary').forEach(s => s.onclick = e => { const a = S.ativos.find(k => k.id === s.closest('.acard').dataset.id); if (a && (isAcao(a) || isFII(a))) { e.preventDefault(); abrirPaginaAcao(a); } });
+  $$('#list [data-pg]').forEach(b => b.onclick = () => { const a = S.ativos.find(k => k.id === b.closest('.acard').dataset.id); if (a) abrirPaginaAcao(a); });
   $$('#list .acard > details').forEach(d => d.ontoggle = () => { const id = d.parentElement.dataset.id; if (d.open) abertosCerr.add(id); else abertosCerr.delete(id); });
   $$('#list [data-f]').forEach(inp => inp.onchange = () => {
     const a = S.ativos.find(k => k.id === inp.closest('.acard').dataset.id), f = inp.dataset.f;
@@ -2726,6 +2727,17 @@ async function carregarComunicados() {
   L.sort((x, y) => (y.data + (y.hora || '')).localeCompare(x.data + (x.hora || '')));
   return (comCache = { ts: Date.now(), L, falhas });
 }
+// Link do documento oficial que abre no celular (dono, 26/12/2026: "dá um monte de letra e número embolado"):
+// o frmDownloadDocumento da CVM entrega o arquivo sem nome .pdf (o Android mostra o conteúdo cru e não abre o baixado),
+// então as ações abrem na página de visualização da própria CVM pelo protocolo. Fundos.NET: PDF com nome .pdf (download);
+// informe estruturado é XML, abre no visualizador e o botão não diz "PDF".
+function linkDoc(d) {
+  const url = String(d.url || ''), m = /rad\.cvm\.gov\.br\/ENET\/frmDownloadDocumento\.aspx\?[^#]*numProtocolo=(\d+)/i.exec(url);
+  if (m) return { u: 'https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=' + m[1], rot: 'Ver documento' };
+  const xml = /estruturado|informe (mensal|trimestral|anual)/i.test(String(d.tipo || '') + ' ' + String(d.categoria || ''));
+  if (/^https:\/\/fnet\.bmfbovespa\.com\.br\//.test(String(d.urlDownload || '')) && !xml) return { u: d.urlDownload, rot: 'Ver PDF' };
+  return /^https:\/\//.test(url) ? { u: url, rot: xml ? 'Ver documento' : 'Ver PDF' } : null;
+}
 function analiseDoDoc(d) {
   if (!RS || !d.protocolo) return null;
   const p = String(d.protocolo);
@@ -2740,8 +2752,8 @@ function pComunicados(box) {
     if (!c) { box.innerHTML = '<div class="card"><p class="sm mut">Sem conexão para ler os comunicados agora. Tente de novo.</p></div>'; return; }
     const f = COM_GR.find(g => g[0] === st.g)[2], L = c.L.filter(d => (!st.minha || d.minha) && f(d));
     const dt = d => d.data.split('-').reverse().join('/') + (d.hora ? ' ' + d.hora : '');
-    const linha = d => { const an = analiseDoDoc(d), v = an ? String(an.veredito || '').toUpperCase() : '', u = d.urlDownload || d.url;
-      return `<li class="pa-doc">${logoHTML(d.ticker)}<div><small>${esc(d.ticker)} · ${esc(dt(d))}</small><b>${esc(d.assunto || d.tipo || d.categoria || 'Documento')}</b><small>${esc([d.categoria !== (d.assunto || d.tipo) ? d.categoria : '', d.tipo !== d.assunto && d.tipo !== d.categoria ? d.tipo : ''].filter(Boolean).join(' · '))}</small>${an ? `<p class="sm" style="margin:6px 0 0"><span class="chip ${VER_CHIP[v] || 'info'}">${esc(v || 'analisado')}</span> ${esc(an.manchete || '')}</p>${an.texto ? `<details class="more"><summary>Análise do especialista</summary><div class="sm" style="white-space:pre-wrap">${esc(String(an.texto).replace(/\*\*/g, ''))}</div></details>` : ''}` : ''}</div>${u ? `<a class="btn sm ghost" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Ver PDF</a>` : ''}</li>`; };
+    const linha = d => { const an = analiseDoDoc(d), v = an ? String(an.veredito || '').toUpperCase() : '', ld = linkDoc(d), u = ld && ld.u;
+      return `<li class="pa-doc">${logoHTML(d.ticker)}<div><small>${esc(d.ticker)} · ${esc(dt(d))}</small><b>${esc(d.assunto || d.tipo || d.categoria || 'Documento')}</b><small>${esc([d.categoria !== (d.assunto || d.tipo) ? d.categoria : '', d.tipo !== d.assunto && d.tipo !== d.categoria ? d.tipo : ''].filter(Boolean).join(' · '))}</small>${an ? `<p class="sm" style="margin:6px 0 0"><span class="chip ${VER_CHIP[v] || 'info'}">${esc(v || 'analisado')}</span> ${esc(an.manchete || '')}</p>${an.texto ? `<details class="more"><summary>Análise do especialista</summary><div class="sm" style="white-space:pre-wrap">${esc(String(an.texto).replace(/\*\*/g, ''))}</div></details>` : ''}` : ''}</div>${u ? `<a class="btn sm ghost" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${ld.rot}</a>` : ''}</li>`; };
     box.innerHTML = `<div class="card"><p class="sm mut" style="margin:0 0 8px">Documentos oficiais publicados na CVM e no Fundos.NET, do mais novo para o mais antigo. O aviso no celular sai quando o robô encontra um documento novo; a análise do especialista aparece aqui quando fica pronta.</p>
       <div class="pa-chips">${COM_GR.map(([k, n]) => `<button class="chip${st.g === k ? ' on' : ''}" data-cg="${k}">${n}</button>`).join('')}</div>
       <label class="sm" style="display:flex;gap:8px;align-items:center;margin:10px 0"><input type="checkbox" data-cmin ${st.minha ? 'checked' : ''}> Só os ativos que eu tenho</label>

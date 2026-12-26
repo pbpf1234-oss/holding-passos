@@ -9,7 +9,7 @@
     "oQueEstaBom": [
       "É um negócio que precisa de pouco capital. O lucro dos 12 meses (R$ 9,19 bilhões) rende 68% sobre o patrimônio (R$ 13,48 bilhões). Fonte: CVM, 30/09/2026.",
       "O lucro cresceu de R$ 4,05 bilhões em 2017 para R$ 9,02 bilhões em 2025, mais que o dobro (CVM).",
-      "Em 18/12/2026 o conselho aprovou distribuir 100% do lucro de 2026 em dividendos (fonte não oficial). Nos últimos dois semestres pagos, o dividendo somou R$ 4,53 por ação (RI).",
+      "Em 18/12/2026 o conselho aprovou distribuir 100% do lucro de 2026 em dividendos (Fato Relevante de 18/12/2026, fonte oficial). Nos últimos dois semestres pagos, o dividendo somou R$ 4,53 por ação (RI).",
       "O combinado da Brasilseg (65,1%) mostra que o seguro em si dá muito lucro quando vende.",
       "A holding tem R$ 2,37 bilhões em caixa e passivo de apenas R$ 19,7 milhões, sem dívida financeira (balanço da controladora, 30/09/2026, PDF das DFs). No consolidado o caixa é de R$ 4,57 bilhões, mas inclui o caixa da BB Corretora (R$ 4,87 bi no MD&A, conceito gerencial).",
       "A Brasilseg tem solvência de 126,1% do capital mínimo exigido em setembro de 2026 (MD&A 3T26).",
@@ -201,13 +201,11 @@
     }
   ],
   "naoConfirmado": [
-    "Lucro recorrente exato dos 12 meses (falta o 4T25 recorrente); o LPA de R$ 4,73 usa o lucro contábil da CVM.",
-    "Valor por ação do dividendo do 2S26: só sai no resultado de 15/02/2027.",
-    "Quem são os acionistas e o que o controlador (Banco do Brasil) planeja para o dividendo de 2027: sem fonte.",
-    "Ações da Caixa Seguridade (CXSE3), comparação: P/L e número de ações não confirmados (fonte não oficial).",
-    "Receita por país: o MD&A inteiro (70 páginas) e a apresentação (12 páginas) não trazem abertura geográfica; a operação é toda no Brasil. A seção fica vazia por falta de número, não por esquecimento.",
-    "Dívida bruta: o balanço da holding (set/26) mostra passivo total de só R$ 19,7 milhões, sem dívida financeira. No consolidado, o passivo é de R$ 7,29 bilhões, quase todo comissões a apropriar e tributos, não empréstimo.",
-    "DFs/ITR do 3T26 (PDF de 69 páginas): li o balanço, DRE, fluxo de caixa e a nota 1; não li as demais notas explicativas, pois o MD&A já traz os números usados aqui."
+    "Valor por ação do dividendo do 2S26: a empresa ainda não informa. O Fato Relevante de 18/12/2026 diz que o valor por ação e as datas saem em aviso na publicação dos resultados, prevista para 15/02/2027 (procurado em: FR 18/12/2026, MD&A 3T26, Política de Remuneração aos Acionistas de 30/05/2025, Formulário de Referência 2026 V6 item 2.7).",
+    "O que o controlador (Banco do Brasil) planeja para o dividendo de 2027: a empresa não informa. A Política de Remuneração (30/05/2025) só fixa pagamento semestral, mínimo de 25% do lucro ajustado (estatuto, art. 43) e a regra de que o valor sai depois dos ritos de governança; não há meta de payout publicada (procurado em: política, FRE item 2.7, FRs de 2026, MD&A 3T26).",
+    "Ações da Caixa Seguridade (CXSE3), comparação: P/L e número de ações não confirmados. O RI da Caixa Seguridade traz o release 3T26 só em planilha/vídeo na Central de Resultados; não li o documento, então a comparação fica marcada como pista (fonte não oficial) e não sustenta recomendação.",
+    "Receita por país: a empresa não informa. O MD&A de 70 páginas e a apresentação de 12 páginas não trazem abertura geográfica; a operação é toda no Brasil (procurado em: MD&A 3T26, apresentação, FRE 2026 V6).",
+    "Notas explicativas 13 a 69 do ITR 3T26 (PDF de 69 páginas): li balanço, DRE, fluxo de caixa e a nota 1; as demais ficam sem leitura porque o MD&A e o Formulário de Referência já trazem os números usados aqui e o RAD da CVM bloqueou novas cargas (página de verificação, não contornada). O dono pode salvar o PDF das DFs no navegador se quiser a leitura das notas."
   ],
   "pdfsLidos": [
     {
@@ -251,13 +249,37 @@
       "data": "2026-11-09",
       "paginasLidas": "1 a 3 (inteiro)",
       "naoConseguiLer": null
+    },
+    {
+      "documento": "Formulário de Referência 2026 V6 (exercício 2025)",
+      "url": "https://www.bbseguridaderi.com.br/docs/bb-seguridade-2026-12-22-tc9Qg7Q6.pdf",
+      "paginas": "itens 2.7, 4.4–4.7, 9 (pág. 42–44, 84–87, 218) lidos como texto; demais itens por busca",
+      "lido": "2026-12-26"
+    },
+    {
+      "documento": "Política de Remuneração aos Acionistas (30/05/2025)",
+      "url": "https://www.bbseguridaderi.com.br/docs/bb-seguridade-2025-05-30-qNdMfCBb.pdf",
+      "paginas": "1-4",
+      "lido": "2026-12-26"
+    },
+    {
+      "documento": "MD&A 4T25 (09/02/2026)",
+      "url": "https://www.bbseguridaderi.com.br/docs/bb-seguridade-2026-02-09-jFLFN6dc.pdf",
+      "paginas": "4 (tabela 1)",
+      "lido": "2026-12-26"
+    },
+    {
+      "documento": "Fatos Relevantes e comunicados 2026 (dividendos 24/06 e 18/12, projeções 03/11, cancelamento de ações 27/03, renúncia de conselheira 23/10, diretoria 27/03 e 30/04, partes relacionadas), atas e VLMO (dados abertos CVM)",
+      "url": "https://www.bbseguridaderi.com.br/",
+      "paginas": "inteiros",
+      "lido": "2026-12-26"
     }
   ],
   "fontesNaoOficiais": [
     {
       "trecho": "Em 18/12/2026 o conselho aprovou distribuir 100% do lucro de 2026 em dividendos",
       "fonte": "InfoMoney, reportagem sobre o Fato Relevante de 18/12/2026",
-      "oQueFaltaNoOficial": "Ler o PDF do Fato Relevante de 18/12/2026 (RI/CVM) inteiro, com o texto exato e a data de pagamento; só o RI diz se é 100% do lucro societário ou do recorrente."
+      "oQueFaltaNoOficial": "Resolvido em 26/12/2026: o Fato Relevante de 18/12/2026 (RI da BB Seguridade) confirma a decisão de distribuir 100% do lucro de 2026; o valor por ação segue sem divulgação (sai em 15/02/2027). Esta linha deixa de ser pista e passa a ser documento oficial."
     },
     {
       "trecho": "Cotação e histórico de preço (R$ 36,26; ação perto do nível de dez/2025)",
@@ -279,5 +301,106 @@
       "fonte": "—",
       "oQueFaltaNoOficial": "AGUARDAR em BBSE3 vem do preço acima do preço máximo do motor (valuation de premissas CVM e MD&A oficiais) e da queda de prêmios da Brasilseg (MD&A 3T26 e informativo Susep de out/26, ambos oficiais). O preço é dado de mercado, não de imprensa."
     }
-  ]
+  ],
+  "resolvidoNaoConfirmado": [
+    {
+      "item": "Lucro recorrente dos 12 meses",
+      "resolucao": "4T25 recorrente gerencial = R$ 2.285.803 mil (MD&A 4T25, pág. 4, tabela 1, coluna 4T25); 2025 inteiro = R$ 9.083.813 mil (+11,4%). 12 meses até set/26 = 4T25 (R$ 2.285,8 mi) + 9M26 recorrente gerencial (R$ 6.803,7 mi) = R$ 9.089,5 mi. É conta minha com números do documento oficial (estimativa de soma, não número publicado); 9M26 conforme MD&A 3T26.",
+      "fonte": "MD&A 4T25 (bbseguridaderi.com.br, 09/02/2026) pág. 4 + MD&A 3T26",
+      "data": "2026-12-26"
+    },
+    {
+      "item": "Quem são os acionistas",
+      "resolucao": "Banco do Brasil controla com 1.325.000.000 ações ON = 68,25%; free float 616.248.544 ações = 31,742%; tesouraria 151.456 ações; capital 1.941.400.000 ações após cancelamento de 58.600.000 ações em tesouraria (FR 27/03/2026). A STN/Fazenda controla o BB.",
+      "fonte": "Formulário de Referência 2026 V6 / dados abertos CVM FRE",
+      "data": "2026-12-26"
+    },
+    {
+      "item": "100% do lucro de 2026 a dividendos",
+      "resolucao": "Confirmado em documento oficial: Fato Relevante de 18/12/2026 (CA aprovou destinar 100% do lucro líquido de 2026 a dividendos, deduzidos os intercalares do 1S26 e acrescidos dividendos prescritos; pagamento até 60 dias após os resultados).",
+      "fonte": "Fato Relevante 18/12/2026",
+      "data": "2026-12-26"
+    }
+  ],
+  "dossie": {
+    "data": "2026-12-26",
+    "autor": "Ancora (Especialista de Seguros e Previdência)",
+    "quemManda": {
+      "controlador": "Banco do Brasil S.A.: 1.325.000.000 ações ON = 68,25% do capital (FRE 2026 V6, ref. 31/12/2026 dados abertos). O BB é controlado pela União (STN/Ministério da Fazenda, 50% do BB segundo o FRE). Free float 31,742%.",
+      "diretoria": "Diretor-Presidente Delano Valentim de Andrade (eleito em 12/08/2025; também conselheiro desde 20/08/2025); Diretor de Finanças e RI Rafael Augusto Sperendio; Diretor Comercial Allan Trancoso Ferraz Silva; Diretor de Tecnologia, Portfólio e IA: Thiago Affonso Borsari (funcionário do BB há 23 anos, ex-Diretor de Estratégia e Organização do BB) completando o mandato 2025-2027.",
+      "trocasRecentes": "Bruno Alves do Nascimento (Diretor de Tecnologia, Portfólio e IA) foi indicado pelo BB para Diretor de Operações do próprio BB (comunicado 27/03/2026), saiu com efeito em 04/05/2026 e foi substituído por Borsari (comunicado 30/04/2026). Motivo publicado: promoção dentro do controlador, não saída por conflito. Conselheira Maria Carolina Ferreira Lacerda (indicada pelos minoritários) renunciou em 23/10/2026 ao Conselho e ao Comitê de Transações com Partes Relacionadas 'por motivos de natureza pessoal e profissional' (texto do Fato Relevante); a vaga foi preenchida por Fernanda Helena Carvalho Gonçalves da Silva, independente indicada por minoritários, eleita na AGE de 16/12/2026. Também houve renúncia de Antônio Martiningo Filho ao Comitê de Auditoria em 18/11/2026 (comunicado; motivo não lido).",
+      "conselho": "7 membros (RI, Administração e Comitês): Kamillo Tononi Oliveira Silva (presidente, desde 24/11/2023; diretor do BB), João Vagnes de Moura Silva (VP, desde 31/10/2025; Diretor de Finanças do BB), Delano Valentim de Andrade, João Paulo de Resende (desde 17/12/2025; Assessor Especial do Ministro da Fazenda), Rogério da Veiga (desde 30/04/2026; Secretário da Casa Civil), Gilberto Lourenço da Aparecida (independente), Fernanda Helena Carvalho Gonçalves da Silva (independente, minoritários). Conselho Fiscal (eleição de 30/04/2026): Marcelo Henrique Gomes da Silva, Fernando Dal-Ri Múrcia (independente) e Clayton Luiz Montes (Secretário de Orçamento Federal).",
+      "fonte": "Formulário de Referência 2026 V6; RI 'Administração e Comitês'; comunicados de 27/03, 30/04 e 23/10/2026; Fato Relevante de renúncia"
+    },
+    "negociacoes": {
+      "janela": "dez/2025 a out/2026 (formulário mensal CVM 'Valores Mobiliários Negociados e Detidos', dados abertos VLMO)",
+      "resumo": "Sem compra nem venda do controlador; sem movimento de tesouraria nas linhas do formulário (o cancelamento de 58,6 mi de ações em tesouraria veio por Fato Relevante de 27/03/2026). Diretoria vendeu 4.500 ações no total (R$ 155,5 mil: 500 em 03/12/2025 a R$ 34,97 e 4.000 em 20/03/2026 a R$ 34,50), sem nenhuma compra. Saldos no início de nov/2026: controlador 1.325.000.000; conselho 1.405; diretoria 21.524 ações. Ações do BB (controladora): diretoria comprou 600 ações (R$ 13,7 mil, mar/abr 2026) e membros do conselho do BB venderam 7.000 ações (R$ 147,5 mil, 05/08/2026) e 2.000 em 03/09/2026. Valores pequenos; várias linhas são 'ações de plano de remuneração'.",
+      "leitura": "Sem sinal. Os valores são irrisórios perto do capital e do preço da ação.",
+      "fonte": "CVM dados abertos, vlmo_cia_aberta_2025 e 2026 (CNPJ 17.344.597/0001-94 e BB)"
+    },
+    "atas": [
+      "Fato Relevante 18/12/2026: CA aprovou destinar 100% do lucro líquido de 2026 a dividendos (menos intercalares do 1S26, mais prescritos); valor por ação e datas só em aviso depois dos resultados de 15/02/2027.",
+      "Fato Relevante 24/06/2026: dividendos intercalares de R$ 3,85 bi do 1S26 (pagos em 03/09/2026).",
+      "Fato Relevante 27/03/2026: cancelamento de 58.600.000 ações em tesouraria (2,93% do total).",
+      "Fato Relevante 03/11/2026 (guidance): resultado operacional ex-juros e ex-holding acima do intervalo; prêmios da Brasilseg revisados de -3% a +2% para -15% a -11% (9M26: -9,2%); reservas PGBL/VGBL +8% a +11% mantido (realizado +12,6%).",
+      "Ata CA 07/10/2026: revisão anual da Política de Transações com Partes Relacionadas.",
+      "AGE de 30/04/2026 (reforma estatutária) e atas de abril/2026: baixadas, não lidas nesta rodada; o dividendo mínimo de 25% segue no estatuto vigente conforme o FRE 2026 V6 (item 2.7)."
+    ],
+    "partesRelacionadas": "Comunicados CVM 80 Anexo F em 2026 (26/02, 30/06, 06/07, 14/08): contratos de distribuição e remuneração por % do prêmio/contribuição entre BB Corretora, BB (controlador) e as coligadas Brasilseg/Brasilprev, com exclusividade pelo Acordo de Parceria; aprovados pela Diretoria e pelo Comitê de Transações com Partes Relacionadas, sem participação da contraparte na decisão. É o centro do negócio (bancassurance), não desvio.",
+    "auditor": "KPMG Auditores Independentes, contratada em 11/03/2024 (serviço desde 01/01/2024); honorários de R$ 1.129.686,36 em 2025; 'não houve substituição' e 'não houve discordância'; sem contratação da KPMG para outros serviços (FRE 9.1-9.3, pág. 218). Parecer de auditoria das DFs não lido nesta rodada.",
+    "processos": "FRE 2026 V6, itens 4.4-4.7: dois mandados de segurança tributários antigos (desde 1999) sobre PIS/COFINS, um da Brasilseg (valor da causa R$ 889,8 mi, provisionado R$ 744,6 mi, depositado R$ 776,7 mi; perda 'provável' na COFINS sobre receita operacional, 'possível' sobre receita financeira) e um da Brasilcap (provisionado e depositado R$ 819,8 mi; perda 'possível'; suspenso até o STF julgar o Tema 1.309). Provisão total dos processos relevantes: R$ 1,56 bi (item 4.5). A empresa diz que não tem outras contingências relevantes (4.6 e 4.7). Multas ou processos sancionadores da CVM: nenhum encontrado no FRE nem nos comunicados lidos (não consultei o RAD, bloqueado por verificação).",
+    "politica": "Estatal indireta (BB, controlado pela União). Dois conselheiros vêm do Ministério da Fazenda/Casa Civil e um conselheiro fiscal da Secretaria de Orçamento Federal. Risco real mas publicado: a política de dividendos pode acompanhar a necessidade de caixa do controlador. A Política de Remuneração prevê pagamento semestral, mínimo 25% e atualização pela Selic.",
+    "entrevistas": [
+      {
+        "evento": "Webcast de resultados 3T26 (RI, central de resultados)",
+        "link": "https://www.youtube.com/watch?v=OP031GGV-eA",
+        "data": "2026-11",
+        "pontos": "Não assisti ao vídeo; só os documentos do mesmo dia (MD&A e apresentação) entram na análise.",
+        "fonte": "RI BB Seguridade"
+      },
+      {
+        "evento": "Guidance 2026 (FR 03/11/2026)",
+        "pontos": "Promessa da empresa: reservas PGBL/VGBL +8% a +11% e prêmios Brasilseg -15% a -11%; resultado operacional ex-juros ex-holding -7% a -3% (mantido). São projeções, não resultado.",
+        "fonte": "Fato Relevante 03/11/2026"
+      }
+    ],
+    "sinais": [
+      {
+        "sinal": "Cadeira dos minoritários no conselho ficou vaga entre 23/10 e 16/12/2026 (renúncia por motivos 'pessoais e profissionais', substituída em AGE).",
+        "gravidade": "baixa",
+        "fonte": "Fato Relevante 23/10/2026; AGE 16/12/2026",
+        "data": "2026-12-16"
+      },
+      {
+        "sinal": "Conselho e Conselho Fiscal têm maioria ligada ao controlador e ao governo (política de dividendos sujeita a interesse estatal).",
+        "gravidade": "media",
+        "fonte": "RI Administração e Comitês; FRE 2026 V6",
+        "data": "2026-12-26"
+      },
+      {
+        "sinal": "Guidance dos prêmios Brasilseg cortado de -3%/+2% para -15%/-11% (9M26: -9,2%).",
+        "gravidade": "media",
+        "fonte": "Fato Relevante 03/11/2026",
+        "data": "2026-11-03"
+      },
+      {
+        "sinal": "Contingências PIS/COFINS de R$ 1,56 bi provisionados e depositados em juízo; STF ainda não julgou o Tema 1.309.",
+        "gravidade": "baixa",
+        "fonte": "FRE 2026 V6 itens 4.4-4.5",
+        "data": "2026-12-26"
+      },
+      {
+        "sinal": "Vendas da diretoria muito pequenas (4.500 ações) e sem compra.",
+        "gravidade": "baixa",
+        "fonte": "VLMO dados abertos CVM",
+        "data": "2026-12-26"
+      }
+    ],
+    "fontes": [
+      "Formulário de Referência 2026 V6 (bbseguridaderi.com.br, 22/12/2026)",
+      "Política de Remuneração aos Acionistas (30/05/2025)",
+      "Fatos Relevantes e comunicados 2026 (RI)",
+      "CVM dados abertos: FRE e VLMO"
+    ]
+  }
 }

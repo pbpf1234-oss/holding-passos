@@ -93,6 +93,6 @@ test('página do FII: endereço só oficial (com número), papel reconhecido, to
     const an = json('analises/' + tk + '.json'), f = fs.existsSync(R('fundamentos/' + tk + '.json')) ? json('fundamentos/' + tk + '.json') : null;
     assert.strictEqual(T.ehPapel(a, an), a.tipoF === 'Papel', tk + ' tijolo x papel');
     assert.ok(T.itensPort(an).length > 0, tk + ' tem portfólio');
-    assert.strictEqual(JSON.stringify(T.ABAS_FII.map(x => x[0])), JSON.stringify(['geral', 'ind', 'prov', 'comp', 'port', 'hist', 'com', 'check', 'conversa']));
+    assert.strictEqual(JSON.stringify(T.ABAS_FII.map(x => x[0])), JSON.stringify(['geral', 'ind', 'prov', 'comp', 'port', 'hist', 'com', 'check', 'comite', 'conversa']));
   }
 });

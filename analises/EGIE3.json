@@ -170,7 +170,7 @@
   ],
   "naoConfirmado": [
     "Os dividendos de dezembro/2026 e fevereiro/2027 (R$ 0,5442 e R$ 0,0724) no RAD da CVM e a data-com do intercalar: a fonte é BTG e Investidor10",
-    "O lucro do 4T25 (R$ 727 mi) veio da imprensa; os outros três trimestres do LPA ajustado vêm dos releases",
+    "O lucro do 4T25 (R$ 727 mi) veio da imprensa; os outros três trimestres do LPA ajustado vêm dos releases. Procurado: não achei o 4T25 em documento oficial lido; falta o release do 4T25 ou a DFP 2025 menos o ITR 9M25",
     "O que explica a diferença entre o lucro contábil de 12 meses (R$ 3,94 bi, CVM) e o ajustado (R$ 2,93 bi): não abri os itens pontuais um a um",
     "O patrimônio por ação sem minoritários em fonte da empresa: o R$ 15,05 vem da CVM (controladores R$ 21,32 bi); o release traz o patrimônio total de R$ 22.455 mi (R$ 15,85 por ação, com minoritários)",
     "O ROE médio de 5 anos (base 30,2%; meu cálculo da CVM 29,6%) é um número alto que depende do patrimônio pequeno de 2022 a 2024; o ROE oficial do release era 24,8% no 3T25",
@@ -187,6 +187,32 @@
       "paginasLidas": "nenhuma página do PDF em partes (download bloqueado); só o quadro-resumo (Fact Sheet) conferido por trecho de busca",
       "naoConseguiLer": [
         "O download do PDF falhou duas vezes com HTTP 403 (Forbidden). O mesmo release também está no RAD da CVM, que tem verificação contra robô, e não foi tentado. Precisa do PDF salvo à mão pelo dono ou de outro link oficial para a leitura inteira."
+      ]
+    },
+    {
+      "documento": "Fato relevante 10/06/2026, oferta pública de ações e contribuição de Jirau (Engie Brasil Energia)",
+      "url": "RAD da CVM, 10/06/2026",
+      "data": "2026-06-10",
+      "paginasLidas": "8 de 8",
+      "naoConseguiLer": []
+    },
+    {
+      "documento": "Ata da 111ª reunião do Conselho Fiscal (30/04 e 07/05/2026)",
+      "url": "RAD da CVM, publicada em 14/05/2026",
+      "data": "2026-05-14",
+      "paginasLidas": "2 de 2",
+      "naoConseguiLer": []
+    },
+    {
+      "documento": "Documentos que o RAD da CVM não entregou ao leitor automático (página vazia; sem contornar)",
+      "url": "",
+      "data": "2026-12-26",
+      "paginasLidas": "nenhuma",
+      "naoConseguiLer": [
+        "Mudança de auditor (25/02/2026) e renúncia de membro do Conselho (30/06/2026)",
+        "Apresentação 'Transferência de Jirau' (16/06), precificação da oferta (14/07), fato relevante do leilão de baterias (02/12), UBP (16/04), ata de 15/12 e aviso de JCP (11/12)",
+        "Formulários mensais de valores mobiliários (09/03 a 04/12/2026)",
+        "Release 3T26 no site da Engie continua 403 (HTTP 403)"
       ]
     }
   ],
@@ -221,5 +247,52 @@
       "fonte": "Yahoo Finance (cotacoes_longas.json) e BTG Content",
       "oQueFaltaNoOficial": "Série de cotações da B3. Contexto apenas"
     }
-  ]
+  ],
+  "dossie": {
+    "data": "2026-12-26",
+    "autor": "Faisca",
+    "fontes": [
+      "RAD da CVM (fato relevante 10/06/2026 e ata do Conselho Fiscal 14/05/2026)",
+      "comunicados/EGIE3.json (lista oficial, só títulos dos não lidos)"
+    ],
+    "quemManda": {
+      "controlador": "ENGIE Brasil Participações Ltda. (EBP), 'controladora da Companhia' (fato relevante 10/06/2026); percentual não escrito no documento.",
+      "diretoria": "Eduardo Antonio Gori Sattamini (Diretor-Presidente) e Pierre Auguste Gratien Leblanc (Diretor Financeiro e de RI), signatários do fato relevante de 10/06/2026. Troca recente de diretoria: não encontrada nos títulos da lista oficial de 2026.",
+      "conselhoFiscal": "Carla Carvalho de Carvalho (presidente, eleita por aclamação em 07/05/2026), Marcelo Cardoso Malta e Anderson Paiva Martins; suplentes Paulo de Resende Salgado, Manoel Eduardo Bouzan de Almeida e Alexandre Holanda Barbosa (ata 111ª).",
+      "conselhoAdministracao": "Composição não lida. A lista oficial traz 'Renúncia de membro titular do Conselho de Administração' em 30/06/2026 e 'Nova composição do Comitê de Auditoria Estatutário' em 30/04/2026; os textos não foram lidos."
+    },
+    "negociacoes": "Não lido. Há 13 formulários mensais 'Valores Mobiliários negociados e detidos' na lista oficial de 2026, mas o RAD devolveu página vazia ao leitor automático. Sem eles não dá para dizer se controladora, Conselho ou Diretoria compraram ou venderam. A controladora pôde subscrever a oferta de julho entregando ações de Jirau (ver partesRelacionadas).",
+    "atas": [
+      {
+        "data": "2026-05-07",
+        "documento": "Conselho Fiscal, 111ª reunião",
+        "decisao": "Concluiu o exame do 1T26 depois de receber o relatório da KPMG em 07/05/2026; 'não identificado qualquer fato de aspectos relevantes'. Foram apresentados: vitória no leilão de capacidade (UHE Jaguara, 195,78 MW por 15 anos a partir de ago/2030, receita fixa de R$ 270,4 mi por ano, capex cerca de R$ 1,2 bi), vitória no leilão de transmissão 001/2026 (Lote 2 e sublotes 3, RAP de R$ 122,8 mi), adesão ao mecanismo de repactuação do UBP para Cana Brava e Ponte de Pedra (Lei 15.235/2025), rating Fitch AAA(bra) e dividendos de 2025 de R$ 557,8 mi aprovados em 24/04/2026. O novo marco regulatório (Lei 15.269/2025) foi apresentado com pontos positivos e negativos, sem detalhe na ata."
+      }
+    ],
+    "partesRelacionadas": "Jirau: a controladora EBP pode pagar suas ações da oferta entregando 40% de Jirau (3.750 MW, rio Madeira). Laudo da Apsis (base 31/12/2025): valor justo entre R$ 5,394 bi e R$ 5,933 bi, ponto médio R$ 5,656 bi; valor de referência R$ 5,373 bi (ponto médio com desconto de 5%, abaixo do piso do intervalo); valor usado na integralização R$ 5,744 bi, atualizado pelo CDI até 30/06/2026 (locked box). Esse valor fica 6,9% acima do valor de referência e 1,6% acima do ponto médio. Proteções escritas: Comitê Especial Independente para Transações com Partes Relacionadas analisou, a EBP se abstém na votação do laudo e os demais acionistas têm direito de prioridade para manter a participação. A administração diz que Jirau amplia a capacidade 'sem financiamento ou endividamento adicional' (fato relevante 10/06/2026).",
+    "auditor": "KPMG (relatório do 1T26 citado na ata do Conselho Fiscal). A lista oficial traz uma 'Mudança de Auditor' em 25/02/2026 que não consegui abrir: não sei se foi para KPMG ou saindo dela. Ressalva: não verificada.",
+    "processos": "Não procurados no site da CVM nesta rodada.",
+    "politica": "Não é estatal; é regulada pela Aneel. O novo marco regulatório (Lei 15.269/2025) foi tema do Conselho Fiscal, sem detalhe na ata.",
+    "entrevistas": "Nenhuma lida. Existem na lista oficial a apresentação do Engie Day (17/09/2026) e a apresentação do 3T26, não lidas.",
+    "sinais": [
+      {
+        "sinal": "A empresa parou de divulgar projeções financeiras (guidance) em 10/06/2026, ao lançar a oferta, e diz que qualquer projeção anterior deve ser desconsiderada",
+        "gravidade": "media",
+        "fonte": "Fato relevante 10/06/2026",
+        "data": "2026-06-10"
+      },
+      {
+        "sinal": "Transação com a controladora: Jirau a R$ 5,744 bi, acima do valor de referência do laudo (R$ 5,373 bi) e dentro do intervalo; com comitê independente e abstenção da EBP",
+        "gravidade": "media",
+        "fonte": "Fato relevante 10/06/2026",
+        "data": "2026-06-10"
+      },
+      {
+        "sinal": "Mudança de auditor comunicada em 25/02/2026 e renúncia de conselheiro em 30/06/2026: só os títulos na lista oficial, textos não lidos",
+        "gravidade": "baixa",
+        "fonte": "comunicados/EGIE3.json",
+        "data": "2026-06-30"
+      }
+    ]
+  }
 }

@@ -197,13 +197,13 @@
   "naoConfirmado": [
     "O lucro por ação recorrente (faixa de R$ 0,70 regulatório anualizado a R$ 1,19 societário); o R$ 1,04 é o lucro contábil de 12 meses da CVM, com ganhos pontuais não separados",
     "Os números do release que o resumo do BTG já mostrava foram conferidos no release oficial (receita, Ebitda, margem, lucro regulatório e societário, dívida líquida de R$ 9.701,2 mi e 3,2x); a conferência não achou diferença",
-    "A parte da Alupar na RAP: o release (p. 50) soma 100% de cada empresa, sem separar a participação da Alupar; o prazo médio das concessões também não aparece",
-    "A receita contábil por país: o release não traz esse corte; o percentual por país é só da RAP operacional de transmissão (Brasil 96% e Colômbia 4%), sem as usinas de La Virgen (Peru) e Morro Azul (Colômbia)",
+    "A parte da Alupar na RAP: a Alupar não informa no release 3T26 (procurado nas 51 páginas, incluindo a p. 50) a RAP proporcional à participação, só 100% de cada empresa; o prazo médio das concessões também não está no release",
+    "A receita contábil por país: a Alupar não informa esse corte no release 3T26 (procurado nas 51 páginas); só a RAP operacional de transmissão por país (Brasil 96% e Colômbia 4%, p. 50)",
     "Se a Taesa paga de fato quase todo o lucro regulatório (DY de cerca de 8%): vem de fonte secundária, usada só como comparação",
     "A liquidez diária da PN (o critério de liquidez do Cerrado está marcado como não atendido na base, mas o volume diário não foi conferido)",
     "O fechamento oficial de 24/12/2026 (o preço de R$ 10,51 é o da base de 23/12/2026; o Status Invest mostrava R$ 10,66 em 26/12/2026)",
     "O dia exato de entrada em operação dos projetos: o release (p. 20) dá o ano pelo regulador (TAP e TPC 2029, TESP 2031, Pelarco – El Trueno 2031) e outro pela gestão (TAP 2027, TPC 2028); o texto anterior (TPC 2030) estava errado e foi corrigido",
-    "O leilão da ANEEL de 2026: o texto anterior dizia que a Alupar não levou lotes no leilão 04/2026, o que o release não sustenta. O release lista o projeto TESP (1 subestação e 17,4 km, RAP de R$ 96,7 mi, 2031), sem dizer de qual leilão veio. A lista de comunicados tem um fato relevante de 04/12/2026 ('Vitória de projeto no Leilão Aneel 06/2026') e outro de 27/11/2026 ('Descruzamento de ativos TNE e STN'), que não foram lidos",
+    "O fato relevante de 04/12/2026 ('Vitória de projeto no Leilão Aneel 06/2026') não foi aberto: o RAD devolveu página vazia. O de 27/11/2026 (descruzamento TNE e STN) foi lido e está no dossiê. O texto anterior dizia que a Alupar não levou lotes no leilão 04/2026, o que o release não sustenta; o release lista o projeto TESP (RAP de R$ 96,7 mi, 2031) sem dizer o leilão de origem",
     "O dividendo de 12 meses, o payout e o lucro por ação recorrente: o release não os traz (só o declarado de R$ 0,07 por ação do 3T26); os R$ 0,22 e o 29% de payout continuam das fontes citadas"
   ],
   "pdfsLidos": [
@@ -216,6 +216,32 @@
         "O release está só em inglês; a versão em português não foi baixada.",
         "Os gráficos de balanço de energia (p. 5) e a estrutura societária (p. 49) foram lidos só como imagem, com números pequenos.",
         "A apresentação de resultados, as informações trimestrais (ITR) e as notas explicativas não foram abertas."
+      ]
+    },
+    {
+      "documento": "Fato relevante 27/11/2026, descruzamento de ativos TNE e STN",
+      "url": "RAD da CVM (Alupar), 27/11/2026",
+      "data": "2026-11-27",
+      "paginasLidas": "1 de 1",
+      "naoConseguiLer": []
+    },
+    {
+      "documento": "Comunicado ao Mercado 13/10/2026, participação relevante da BlackRock (art. 12)",
+      "url": "RAD da CVM (Alupar), 13/10/2026",
+      "data": "2026-10-13",
+      "paginasLidas": "2 de 2",
+      "naoConseguiLer": []
+    },
+    {
+      "documento": "Documentos que o RAD da CVM não entregou ao leitor automático (página vazia; sem contornar)",
+      "url": "",
+      "data": "2026-12-26",
+      "paginasLidas": "nenhuma",
+      "naoConseguiLer": [
+        "Fato relevante de 04/12/2026 (leilão Aneel 06/2026)",
+        "Comunicados do art. 12 de 15/07, 19/10, 30/10 e 12/11/2026",
+        "Formulários mensais de valores mobiliários (08/01 a 10/12/2026)",
+        "Comunicado de rating de 15/12/2026; Formulário de Referência não aberto"
       ]
     }
   ],
@@ -245,5 +271,46 @@
       "fonte": "Yahoo Finance (cotacoes_longas.json)",
       "oQueFaltaNoOficial": "Série de cotações da B3. Contexto apenas. ADVFN e BTG, antes usados para o lucro societário e o resultado regulatório, foram superados pelo release oficial lido inteiro"
     }
-  ]
+  ],
+  "dossie": {
+    "data": "2026-12-26",
+    "autor": "Faisca",
+    "fontes": [
+      "RAD da CVM (fato relevante 27/11/2026 e comunicado 13/10/2026)",
+      "release 3T26 da Alupar (51 páginas, já lido)",
+      "comunicados/ALUP4.json (lista oficial, só títulos dos não lidos)"
+    ],
+    "quemManda": {
+      "controlador": "Não confirmado: o release 3T26 (51 páginas) e os dois documentos do dossiê não nomeiam o controlador nem o percentual. Procurado em: release inteiro, fato relevante 27/11 e comunicado 13/10. Formulário de Referência (item 15) não aberto.",
+      "ri": "Luiz Eduardo Muniz Coimbra, Diretor de Relações com Investidores (assina o fato relevante 27/11/2026 e o comunicado de 13/10/2026).",
+      "conselhoEDiretoria": "Composição e trocas recentes: não lidas. Nenhum fato relevante de troca de administradores aparece nos títulos da lista oficial de 2026; a lista traz a ata de 14/12/2026 sobre Política de GRC, não lida."
+    },
+    "negociacoes": "Insiders: não lido (formulários mensais de 08/01 a 10/12/2026 existem na lista oficial; o RAD devolveu página vazia). Acionista relevante: a BlackRock comunicou em 12/10/2026 (art. 12) que em 08/10 chegou a 16.488.242 ações PN, cerca de 5,195% das PN, mais 52.768 derivativos (0,017%), com objetivo 'estritamente de investimento'. Outros 6 comunicados do art. 12 de 2026 (02/02, 18/05, 15/07, 19/10, 30/10 e 12/11) não foram lidos.",
+    "atas": [
+      {
+        "data": "2026-11-27",
+        "documento": "Reunião do Conselho de 27/11/2026 (descruzamento TNE e STN), só o título na lista oficial",
+        "decisao": "O fato relevante do mesmo dia descreve a operação: a Alupar compra 49% da STN (passa a 100%, ativo já consolidado; concessão até fev/2034; RAP 2026/27 de R$ 170 mi; Ebitda 12m de R$ 127 mi; dívida líquida de -R$ 286 mi, isto é, caixa líquido) e vende 35,39% da TNE (concessão até set/2051; RAP de R$ 588 mi; Ebitda 12m de R$ 401 mi; dívida líquida de R$ 2.202 mi), com contratos assinados em 26/11/2026 com a AXIA Energia e duas afiliadas. A Alupar recebe R$ 367,1 mi de torna, sujeito a ajuste de preço e a condições suspensivas usuais. O efeito no lucro e na dívida não foi publicado no fato relevante."
+      }
+    ],
+    "partesRelacionadas": "A AXIA Energia é a contraparte do descruzamento; o fato relevante não a classifica como parte relacionada da Alupar. Outras transações com partes relacionadas: não lidas (notas do ITR/DFP e Formulário de Referência).",
+    "auditor": "O release não traz o auditor. Troca ou ressalva: não verificado.",
+    "processos": "Não procurados no site da CVM nesta rodada.",
+    "politica": "Companhia privada com ativos regulados pela Aneel; nenhum peso político aparece nos documentos lidos.",
+    "entrevistas": "Nenhuma lida. A apresentação de resultados 3T26 (06/11/2026) existe na lista oficial; o release de 51 páginas já foi lido.",
+    "sinais": [
+      {
+        "sinal": "Descruzamento TNE/STN: sai de 35,39% de um ativo novo e alavancado (TNE, concessão a 2051) e fica com 100% de um ativo antigo e sem dívida (STN, concessão a 2034), com R$ 367,1 mi de torna; efeito em lucro e dívida não publicado",
+        "gravidade": "media",
+        "fonte": "Fato relevante 27/11/2026",
+        "data": "2026-11-27"
+      },
+      {
+        "sinal": "BlackRock passou de 5% das ações PN (informativo, sem intenção de controle)",
+        "gravidade": "baixa",
+        "fonte": "Comunicado ao Mercado 13/10/2026",
+        "data": "2026-10-13"
+      }
+    ]
+  }
 }

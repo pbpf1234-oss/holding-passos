@@ -167,9 +167,22 @@
         }
       ],
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "Lista da data da aquisição (nov/2025); não é a posição de nov/26. O fundo não publica atualização imóvel a imóvel (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes).",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 17, Carteira de Ativos 4/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "locatarios": [
+        {
+          "nome": "Tecfil",
+          "pctReceitaContratada": 24
+        },
+        {
+          "nome": "Renda mínima garantida dos vendedores (parte ainda não locada, 25% locado na data)",
+          "pctReceitaContratada": 76
+        }
+      ],
+      "locatariosFonte": "Tese de Investimento Portfólio II, p. 4, Fato Relevante 27/11/2025 https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1049033 (peso na receita contratada na data da aquisição, nov/2025; pode ter mudado)",
+      "tipicidade": "Típico 100%",
+      "aluguelRsM2": 35.41
     },
     {
       "nome": "DCB",
@@ -203,7 +216,7 @@
         }
       ],
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "foto": {
         "relatorio": "relatorio_2026-11",
         "pagina": 17,
@@ -240,7 +253,7 @@
         }
       ],
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 17, Carteira de Ativos 4/6)",
       "data": "2026-11"
     },
@@ -281,7 +294,7 @@
         }
       ],
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 17, Carteira de Ativos 4/6)",
       "data": "2026-11"
     },
@@ -289,7 +302,7 @@
       "nome": "HGLG Simões Filho G100",
       "cidade": "Simões Filho",
       "uf": "BA",
-      "cidadeUfFonte": "nome do ativo no relatório",
+      "cidadeUfFonte": "endereço da escritura/Fato Relevante do fundo (ver enderecoFonte)",
       "abl": 86336,
       "classe": "AAA",
       "tipo": "Galpão logístico, classe AAA (classificação do próprio relatório)",
@@ -298,7 +311,7 @@
       "wale": 10.6,
       "vpPctImoveis": 4.91,
       "pctReceitaContratada": 5.2,
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "foto": {
         "relatorio": "relatorio_2026-11",
         "pagina": 17,
@@ -306,7 +319,9 @@
         "legenda": "SIMÕES FILHO G100"
       },
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 17, Carteira de Ativos 4/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "endereco": "Rodovia BA-093, Simões Filho/BA (matrículas 2.522, 2.523 e 2.195 do 1º Ofício de Simões Filho)",
+      "enderecoFonte": "Fato Relevante 07/05/2026 (compra dos 10% restantes de G100 e G200 por R$ 79.221.455,32) https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1182193 e Fato Relevante 07/11/2025 (fração de 11,8% do G100) https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1028981"
     },
     {
       "nome": "DCR",
@@ -340,7 +355,7 @@
         }
       ],
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 17, Carteira de Ativos 4/6)",
       "data": "2026-11"
     },
@@ -371,7 +386,7 @@
         }
       ],
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 17, Carteira de Ativos 4/6)",
       "data": "2026-11"
     },
@@ -426,9 +441,38 @@
           "fonte": "relatório gerencial nov/2026, páginas 4 e 20"
         }
       ],
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "Lista da data da aquisição (nov/2025); não é a posição de nov/26. O fundo não publica atualização imóvel a imóvel (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes).",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 17, Carteira de Ativos 4/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "locatarios": [
+        {
+          "nome": "Unilog",
+          "pctReceitaContratada": 40.6
+        },
+        {
+          "nome": "O Boticário",
+          "pctReceitaContratada": 30.9
+        },
+        {
+          "nome": "Nortel",
+          "pctReceitaContratada": 11.1
+        },
+        {
+          "nome": "Dimensional",
+          "pctReceitaContratada": 7.9
+        },
+        {
+          "nome": "Uno LOG",
+          "pctReceitaContratada": 5.5
+        },
+        {
+          "nome": "Fast Shop",
+          "pctReceitaContratada": 4.0
+        }
+      ],
+      "locatariosFonte": "Tese de Investimento Portfólio I (Porto Canoa LOG, Av. Civit I), https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1047408 (peso na receita contratada na data da aquisição, nov/2025; pode ter mudado)",
+      "tipicidade": "Típico",
+      "aluguelRsM2": 24.66
     },
     {
       "nome": "HGLG Itupeva G200",
@@ -462,7 +506,7 @@
         }
       ],
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "foto": {
         "relatorio": "relatorio_2026-11",
         "pagina": 17,
@@ -514,7 +558,7 @@
         }
       ],
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 17, Carteira de Ativos 4/6)",
       "data": "2026-11"
     },
@@ -563,7 +607,7 @@
           "fonte": "relatório gerencial nov/2026, páginas 4 e 20"
         }
       ],
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "foto": {
         "relatorio": "relatorio_2026-11",
         "pagina": 17,
@@ -622,7 +666,7 @@
           "fonte": "relatório gerencial nov/2026, páginas 4 e 20"
         }
       ],
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 17, Carteira de Ativos 4/6)",
       "data": "2026-11"
     },
@@ -652,7 +696,7 @@
         }
       ],
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 17, Carteira de Ativos 4/6)",
       "data": "2026-11"
     },
@@ -687,7 +731,7 @@
         }
       ],
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 17, Carteira de Ativos 4/6)",
       "data": "2026-11"
     },
@@ -735,7 +779,7 @@
           "fonte": "relatório gerencial nov/2026, páginas 4 e 20"
         }
       ],
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 18, Carteira de Ativos 5/6)",
       "data": "2026-11"
     },
@@ -778,7 +822,7 @@
           "fonte": "relatório gerencial nov/2026, páginas 4 e 20"
         }
       ],
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 18, Carteira de Ativos 5/6)",
       "data": "2026-11"
     },
@@ -808,7 +852,7 @@
         }
       ],
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "foto": {
         "relatorio": "relatorio_2026-11",
         "pagina": 18,
@@ -825,12 +869,37 @@
       "tipo": "Galpão logístico, classe AAA (classificação do próprio relatório)",
       "situacao": "fração: o fundo detém 50% do ativo (ABL e % do fundo, relatório)",
       "vacanciaPct": 0.0,
-      "wale": 4.3,
+      "wale": 7.0,
       "vpPctImoveis": 2.54,
       "areaCvm": 48964.1,
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "Lista da data da aquisição (nov/2025); não é a posição de nov/26. O fundo não publica atualização imóvel a imóvel (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes).",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 18, Carteira de Ativos 5/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "cidade": "Cariacica",
+      "uf": "ES",
+      "endereco": "Condomínio Logístico CLCRLog, Rodovia Governador Mário Covas (BR-101 Norte), Contorno de Vitória, km 280, bairro Padre Mathias, Cariacica/ES",
+      "enderecoFonte": "Fato Relevante 04/11/2025 (compra de 50% de 2 galpões + expansão) https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1027847. Área: o fundo compra 50% de 83.780 m² performados (o aditamento 994372/997152 diz 83.478) mais 29.580 m² de expansão; ABL total 113.058 m². 50% = cerca de 56,5 a 56,7 mil m², o que explica os 57.075 m² do relatório contra 48.964 m² do informe CVM (inferência do Rota, não dito pelo fundo).",
+      "cidadeUfFonte": "endereço da escritura/Fato Relevante do fundo (ver enderecoFonte)",
+      "locatarios": [
+        {
+          "nome": "Arezzo (build-to-suit, atípico)",
+          "pctReceitaContratada": 58.4
+        },
+        {
+          "nome": "Whirlpool",
+          "pctReceitaContratada": 19.6
+        },
+        {
+          "nome": "Suzano",
+          "pctReceitaContratada": 8.0
+        },
+        {
+          "nome": "Renda mínima garantida (RMG)",
+          "pctReceitaContratada": 14.0
+        }
+      ],
+      "locatariosFonte": "Tese de Investimento CLCR, p. 11 a 14, https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1027847 (peso na receita contratada na data da aquisição, nov/2025; pode ter mudado)",
+      "waleNota": "WALE de 7,0 anos informado no material de aquisição do CLCR (nov/2025)"
     },
     {
       "nome": "HGLG Betim I",
@@ -863,7 +932,7 @@
         }
       ],
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 18, Carteira de Ativos 5/6)",
       "data": "2026-11"
     },
@@ -901,7 +970,7 @@
           "fonte": "relatório gerencial nov/2026, páginas 4 e 20"
         }
       ],
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 18, Carteira de Ativos 5/6)",
       "data": "2026-11"
     },
@@ -941,7 +1010,7 @@
         }
       ],
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "foto": {
         "relatorio": "relatorio_2026-11",
         "pagina": 18,
@@ -977,7 +1046,7 @@
         }
       ],
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "foto": {
         "relatorio": "relatorio_2026-11",
         "pagina": 18,
@@ -989,9 +1058,9 @@
     },
     {
       "nome": "HGLG Embu",
-      "cidade": "Embu",
+      "cidade": "Embu das Artes",
       "uf": "SP",
-      "cidadeUfFonte": "nome do ativo no relatório (o informe CVM não diz se é Embu das Artes ou Embu-Guaçu)",
+      "cidadeUfFonte": "Fato Relevante 27/11/2025 (cidade confirmada: Embu das Artes)",
       "abl": 39475,
       "classe": "AAA",
       "tipo": "Galpão logístico, classe AAA (classificação do próprio relatório)",
@@ -1000,8 +1069,8 @@
       "wale": 2.6,
       "vpPctImoveis": 2.02,
       "areaCvm": 39475,
-      "endereco": "Estrada Santa Clara, nº 150, Bairro Maria Imaculada",
-      "enderecoFonte": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026): inf_trimestral_fii_2026.zip > inf_trimestral_fii_imovel_2026.csv · imóvel 'HGLG Embu' no informe; casado por nome, cidade e área (diferença de 0.0%)",
+      "endereco": "Estrada Santa Clara, nº 150, Maria Imaculada, Embu das Artes/SP, CEP 06843-000",
+      "enderecoFonte": "Fato Relevante 27/11/2025, p. 1 https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1049033 (\"Estrada Santa Clara, nº 150, Embu das Artes, estado de São Paulo\")",
       "vacanciaCvmPct": 0,
       "inadimplenciaCvmPct": 0,
       "pctReceitasFiiCvm": 1.32,
@@ -1013,9 +1082,30 @@
         }
       ],
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "Lista da data da aquisição (nov/2025). A ordem dos pesos segue as barras do slide (p. 7).",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 18, Carteira de Ativos 5/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "locatarios": [
+        {
+          "nome": "Total Química",
+          "pctReceitaContratada": 39.9
+        },
+        {
+          "nome": "Inoar",
+          "pctReceitaContratada": 11.8
+        },
+        {
+          "nome": "Cubbo",
+          "pctReceitaContratada": 12.3
+        },
+        {
+          "nome": "Kingstar",
+          "pctReceitaContratada": 36.0
+        }
+      ],
+      "locatariosFonte": "Tese de Investimento Portfólio II, p. 7, https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1049033 (peso na receita contratada na data da aquisição, nov/2025; pode ter mudado)",
+      "tipicidade": "Típico 100%",
+      "aluguelRsM2": 31.94
     },
     {
       "nome": "HGLG Blumenau",
@@ -1043,7 +1133,7 @@
         }
       ],
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 18, Carteira de Ativos 5/6)",
       "data": "2026-11"
     },
@@ -1051,7 +1141,7 @@
       "nome": "HGLG Ribeirão das Neves",
       "cidade": "Ribeirão das Neves",
       "uf": "MG",
-      "cidadeUfFonte": "nome do ativo no relatório",
+      "cidadeUfFonte": "endereço da escritura/Fato Relevante do fundo (ver enderecoFonte)",
       "abl": 26614,
       "classe": "A",
       "tipo": "Galpão logístico, classe A (classificação do próprio relatório)",
@@ -1067,15 +1157,17 @@
           "fonte": "relatório gerencial nov/2026, páginas 4 e 20"
         }
       ],
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 18, Carteira de Ativos 5/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "endereco": "Avenida José Carlos Costa, nº 688, Vereda, Ribeirão das Neves/MG (matrícula 24.293)",
+      "enderecoFonte": "Fato Relevante 04/05/2026 (conclusão da compra dos ativos do PATL11), p. 1 https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1179548; Proposta do Administrador 01/12/2025, p. 10 https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1051965"
     },
     {
       "nome": "HGLG Itatiaia",
       "cidade": "Itatiaia",
       "uf": "RJ",
-      "cidadeUfFonte": "nome do ativo no relatório",
+      "cidadeUfFonte": "endereço da escritura/Fato Relevante do fundo (ver enderecoFonte)",
       "abl": 103486,
       "classe": "A",
       "tipo": "Galpão logístico, classe A (classificação do próprio relatório)",
@@ -1091,7 +1183,7 @@
           "fonte": "relatório gerencial nov/2026, páginas 4 e 20"
         }
       ],
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "foto": {
         "relatorio": "relatorio_2026-11",
         "pagina": 18,
@@ -1099,7 +1191,9 @@
         "legenda": "ITATIAIA"
       },
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 18, Carteira de Ativos 5/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "endereco": "Avenida Industrial Alda Bernardes Faria e Silva, nº 1.881, Itatiaia/RJ (45.579 m² de galpão + 60.000 m² de pátio; matrículas 4.988 a 4.998 e 5.016)",
+      "enderecoFonte": "Fato Relevante 04/05/2026 https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1179548. A Proposta do Administrador (1051965) grafa \"Alda Mendes Bernardes\" e \"Município do Rio de Janeiro\": divergência de grafia; vale a escritura do Fato Relevante."
     },
     {
       "nome": "HGLG Extrema I",
@@ -1127,7 +1221,7 @@
         }
       ],
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 18, Carteira de Ativos 5/6)",
       "data": "2026-11"
     },
@@ -1162,9 +1256,25 @@
         }
       ],
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "Lista da data da aquisição (nov/2025); não é a posição de nov/26. O fundo não publica atualização imóvel a imóvel (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes).",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 18, Carteira de Ativos 5/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "locatarios": [
+        {
+          "nome": "Ypê",
+          "pctReceitaContratada": 66.3
+        },
+        {
+          "nome": "Mastercargas",
+          "pctReceitaContratada": 22.9
+        },
+        {
+          "nome": "Corelog",
+          "pctReceitaContratada": 10.8
+        }
+      ],
+      "locatariosFonte": "Tese de Investimento Portfólio I, https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1047408 (peso na receita contratada na data da aquisição, nov/2025; pode ter mudado)",
+      "aluguelRsM2": 19.97
     },
     {
       "nome": "HGLG Parque Novo Mundo",
@@ -1176,8 +1286,8 @@
       "wale": 5.0,
       "vpPctImoveis": 1.32,
       "areaCvm": 34297,
-      "endereco": "R Sargento Rodoval Cabral Trindade, S/N.",
-      "enderecoFonte": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026): inf_trimestral_fii_2026.zip > inf_trimestral_fii_imovel_2026.csv · imóvel 'HGLG Parque Novo Mundo' no informe; casado por nome, cidade e área (diferença de 0.0%)",
+      "endereco": "Rua Soldado Hamilton Silva Costa, 58, Parque Novo Mundo, São Paulo/SP, CEP 02190-010 (24.377 m²) + pátio na Rua Sargento Rodoval Cabral Trindade, S/N (9.960 m²) = 34.337 m²",
+      "enderecoFonte": "Fato Relevante 27/11/2025, p. 1 https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1049033 (o relatório e a CVM trazem 34.297 m²: diferença de 40 m² não explicada pelo fundo)",
       "vacanciaCvmPct": 0,
       "inadimplenciaCvmPct": 0,
       "pctReceitasFiiCvm": 0.74,
@@ -1189,7 +1299,7 @@
         }
       ],
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "Lista da data da aquisição (nov/2025); não é a posição de nov/26. O fundo não publica atualização imóvel a imóvel (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes).",
       "foto": {
         "relatorio": "relatorio_2026-11",
         "pagina": 19,
@@ -1197,7 +1307,18 @@
         "legenda": "PARQUE NOVO MUNDO"
       },
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 19, Carteira de Ativos 6/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "cidadeUfFonte": "endereço da escritura/Fato Relevante do fundo (ver enderecoFonte)",
+      "locatarios": [
+        {
+          "nome": "Mira Transportes",
+          "pctReceitaContratada": 100.0
+        }
+      ],
+      "locatariosFonte": "Tese de Investimento Portfólio II, p. 2, https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1049033 (peso na receita contratada na data da aquisição, nov/2025; pode ter mudado)",
+      "tipicidade": "Atípico, vencimento em dezembro de 2031 (slide p. 2; o texto do slide de detalhe diz \"típico\": divergência no próprio material)"
     },
     {
       "nome": "HGLG Extrema III",
@@ -1225,7 +1346,7 @@
         }
       ],
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "Lista da data da aquisição (nov/2025); não é a posição de nov/26. O fundo não publica atualização imóvel a imóvel (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes).",
       "foto": {
         "relatorio": "relatorio_2026-11",
         "pagina": 19,
@@ -1233,7 +1354,16 @@
         "legenda": "EXTREMA III"
       },
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 19, Carteira de Ativos 6/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "locatarios": [
+        {
+          "nome": "Privalia",
+          "pctReceitaContratada": 100.0
+        }
+      ],
+      "locatariosFonte": "Tese de Investimento Portfólio I, https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1047408 (peso na receita contratada na data da aquisição, nov/2025; pode ter mudado)",
+      "tipicidade": "Atípico",
+      "aluguelRsM2": 29.17
     },
     {
       "nome": "HGLG Osasco",
@@ -1279,7 +1409,7 @@
           "fonte": "relatório gerencial nov/2026, páginas 4 e 20"
         }
       ],
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 19, Carteira de Ativos 6/6)",
       "data": "2026-11"
     },
@@ -1309,7 +1439,7 @@
         }
       ],
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 19, Carteira de Ativos 6/6)",
       "data": "2026-11"
     },
@@ -1362,7 +1492,7 @@
           "fonte": "relatório gerencial nov/2026, páginas 4 e 20"
         }
       ],
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 19, Carteira de Ativos 6/6)",
       "data": "2026-11"
     },
@@ -1392,7 +1522,7 @@
         }
       ],
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 19, Carteira de Ativos 6/6)",
       "data": "2026-11"
     },
@@ -1422,7 +1552,7 @@
         }
       ],
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 19, Carteira de Ativos 6/6)",
       "data": "2026-11"
     },
@@ -1457,7 +1587,7 @@
         }
       ],
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 19, Carteira de Ativos 6/6)",
       "data": "2026-11"
     },
@@ -1505,7 +1635,7 @@
           "fonte": "relatório gerencial nov/2026, páginas 4 e 20"
         }
       ],
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "foto": {
         "relatorio": "relatorio_2026-11",
         "pagina": 19,
@@ -1551,7 +1681,7 @@
         }
       ],
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 19, Carteira de Ativos 6/6)",
       "data": "2026-11"
     },
@@ -1559,7 +1689,7 @@
       "nome": "HGLG Jundiaí I",
       "cidade": "Jundiaí",
       "uf": "SP",
-      "cidadeUfFonte": "nome do ativo no relatório",
+      "cidadeUfFonte": "endereço da escritura/Fato Relevante do fundo (ver enderecoFonte)",
       "abl": 9177,
       "classe": "A",
       "tipo": "Galpão logístico, classe A (classificação do próprio relatório)",
@@ -1567,7 +1697,7 @@
       "vacanciaPct": 0.0,
       "wale": 3.8,
       "vpPctImoveis": 0.35,
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "foto": {
         "relatorio": "relatorio_2026-11",
         "pagina": 19,
@@ -1575,7 +1705,9 @@
         "legenda": "JUNDIAÍ I e II"
       },
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 19, Carteira de Ativos 6/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "endereco": "Gleba 2A, Bairro Capivari/Rio Acima, e Avenida Nossa Senhora Auxiliadora, nº 901, Jundiaí/SP (matrículas 130.150 e 147.592)",
+      "enderecoFonte": "Fato Relevante 04/05/2026 https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1179548 e Proposta 1051965: \"Jundiaí 2\" = 9.177 m². O relatório de nov/26 chama esta área de Jundiaí I; ligação feita pela ÁREA."
     },
     {
       "nome": "HGLG Rio Claro",
@@ -1603,7 +1735,7 @@
         }
       ],
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 19, Carteira de Ativos 6/6)",
       "data": "2026-11"
     },
@@ -1611,7 +1743,7 @@
       "nome": "HGLG Jundiaí II",
       "cidade": "Jundiaí",
       "uf": "SP",
-      "cidadeUfFonte": "nome do ativo no relatório",
+      "cidadeUfFonte": "endereço da escritura/Fato Relevante do fundo (ver enderecoFonte)",
       "abl": 9760,
       "classe": "A",
       "tipo": "Galpão logístico, classe A (classificação do próprio relatório)",
@@ -1619,7 +1751,7 @@
       "vacanciaPct": 0.0,
       "wale": 5.1,
       "vpPctImoveis": 0.32,
-      "locatarios_nota": "o relatório e o informe da CVM não abrem a lista de inquilinos por imóvel (o fundo tem 189 locatários no total); aqui só aparecem entradas e saídas citadas no relatório e o setor dos inquilinos do informe da CVM",
+      "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "foto": {
         "relatorio": "relatorio_2026-11",
         "pagina": 19,
@@ -1627,7 +1759,9 @@
         "legenda": "JUNDIAÍ I e II"
       },
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 19, Carteira de Ativos 6/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "endereco": "Avenida Nossa Senhora Auxiliadora, nº 831, Bairro dos Fernandes, Jundiaí/SP (matrícula 141.098)",
+      "enderecoFonte": "Fato Relevante 04/05/2026 https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1179548 e Proposta 1051965: \"Jundiaí 1\" = 9.760 m². O relatório de nov/26 numera ao contrário (Jundiaí I = 9.177 m², Jundiaí II = 9.760 m²); a ligação foi feita pela ÁREA."
     }
   ],
   "imoveisEmDesenvolvimento": [
@@ -1747,7 +1881,7 @@
       "data": "2026-12-14"
     }
   ],
-  "naoConfirmadoImovel": "O relatório e o informe da CVM não abrem os inquilinos por imóvel (o fundo tem 189 locatários); por isso locatarios[] não é gravado nos imóveis. Só entram entradas e saídas citadas no relatório (movimentacoesLocatarios) e o setor dos inquilinos do informe da CVM. Endereço só para os imóveis que casaram com o informe trimestral da CVM (3T26) por nome, cidade e área; os demais ficam sem endereço. HGLG Simões Filho G100: não aparece no informe trimestral 3T26 da CVM (ref. 30/09/2026); sem endereço oficial. CLCR: o nome 'Bralog - CLCR' do informe CVM existe, mas a área difere 14.2% (relatório 57075 m² x CVM 48964 m²); endereço NÃO gravado. HGLG Ribeirão das Neves: não aparece no informe trimestral 3T26 da CVM (ref. 30/09/2026); sem endereço oficial. HGLG Itatiaia: não aparece no informe trimestral 3T26 da CVM (ref. 30/09/2026); sem endereço oficial. HGLG Jundiaí I: não aparece no informe trimestral 3T26 da CVM (ref. 30/09/2026); sem endereço oficial. HGLG Jundiaí II: não aparece no informe trimestral 3T26 da CVM (ref. 30/09/2026); sem endereço oficial.",
+  "naoConfirmadoImovel": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e teses de aquisição): inquilinos por imóvel dos ativos antigos. Já resolvido em 26/12/2026: endereço de Simões Filho G100, Ribeirão das Neves, Itatiaia, Jundiaí I e II, CLCR, Parque Novo Mundo e Embu; locatários de 8 imóveis (Guarulhos, Embu, Parque Novo Mundo, Extrema III, Betim Business Park, Serra/Porto Canoa, CLCR). Dúvida remanescente: o Parque Logístico Osasco do Fato Relevante (Av. dos Autonomistas 4900, 23.705 m²) difere do HGLG Osasco do relatório/CVM (Av. Dr. Kenkiri Sakamoto 1.679, 24.022 m²) e por isso NÃO foi ligado; HGLG Extrema II talvez seja o Fernão Dias Business Park (km 891,5; 58.017 m²), não confirmado.",
   "locatariosFundo": [
     {
       "nome": "Mercado Livre",
@@ -2081,7 +2215,11 @@
     "inicioAtividades": "março de 2011 (relatório p. 2); a CVM registra início de funcionamento em 03/05/2010",
     "prazo": "Indeterminado",
     "dataBase": "2026-11-30 (relatório gerencial e informe mensal CVM); incorporação do LVBI11 em 2026-12-14",
-    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026) · https://dados.cvm.gov.br/dados/FII/DOC/INF_MENSAL/DADOS/inf_mensal_fii_2026.zip (informe mensal 11/2026, entrega 15/12/2026) · https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1411895 (Fato Relevante 14/12/2026)"
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026) · https://dados.cvm.gov.br/dados/FII/DOC/INF_MENSAL/DADOS/inf_mensal_fii_2026.zip (informe mensal 11/2026, entrega 15/12/2026) · https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1411895 (Fato Relevante 14/12/2026)",
+    "composicaoPosFusaoOficial": "Logística do Patria: R$ 10,4 bi de AuM, +2,9 mi m², +50 ativos em 10 estados, +230 inquilinos (apresentação do gestor, data-base out/26, FNET 1409240, 11/12/2026). Antes da fusão (Proposta do Administrador, 01/12/2025): 52 ativos, 2.840.099 m², 223 locatários, 9 estados, P/VP 0,98x, taxa 0,60%.",
+    "auditor": "Ernst & Young Auditores Independentes S/S Ltda. (parecer de 31/03/2026, sem ressalva; DFs 2024 auditadas por outro auditor, também sem ressalva)",
+    "administradora": "Genial Investimentos Corretora de Valores Mobiliários S.A. (CNPJ 27.652.684/0001-62) desde 01/10/2026; antes Banco Genial S.A. (CNPJ 45.246.410/0001-55)",
+    "inicioAtividadesCvm": "03/05/2010 (informe anual 12/2025, DataFuncionamento)"
   },
   "dividaCRIs": {
     "saldoTotalMi": 1153,
@@ -2226,26 +2364,51 @@
       "nome": "Preço-base e consenso do Comitê (carteira_dados.json, val)",
       "url": "carteira_dados.json",
       "data": "2026-12-26"
+    },
+    {
+      "nome": "Regulamento consolidado (10/12/2026), Fundos.NET",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407762",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "Apresentação do gestor Patria Real Estate (11/12/2026), Fundos.NET",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1409240",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "Fatos Relevantes de aquisição, Portfólio II (27/11/2025), Fundos.NET",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1049033",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "Informe Anual ref. 12/2025, Fundos.NET",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1151404",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "DFs 2025 com parecer da EY, Fundos.NET",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1238670",
+      "data": "2026-12-26"
     }
   ],
   "naoConfirmado": [
-    "Rendimento recorrente por cota depois da fusão: o R$ 1,04 usado pelo Comitê é estimativa do especialista (piso de R$ 0,84 sem o repasse de R$ 0,47 das SPEs); o fundo só divulga o resultado de R$ 1,31 de nov/26.",
-    "Guidance de rendimento do 1º semestre de 2027 e distribuição de dez/26: ainda não publicados.",
-    "Composição consolidada pós-fusão (imóveis do LVBI11, locatários, vacância, prazo médio): o relatório de nov/26 tem data-base de 30/11/2026, antes da incorporação de 14/12/2026; sai no relatório de dez/26.",
-    "Lista de inquilinos por imóvel (o fundo tem 189 locatários e o relatório só abre os 7 maiores grupos e as entradas e saídas do mês): o fundo não informa.",
-    "Multa rescisória dos contratos atípicos, inadimplência do fundo e aluguel por inquilino: o relatório não informa.",
-    "Endereço de 5 imóveis que não constam do informe trimestral da CVM (30/09/2026): HGLG Simões Filho G100, Ribeirão das Neves, Itatiaia, Jundiaí I e Jundiaí II.",
-    "CLCR: o informe da CVM ('Bralog - CLCR') tem endereço '-' e área de 48.964 m² contra 57.075 m² no relatório (diferença de 14%); sem endereço.",
-    "HGLG Parque Novo Mundo: o informe da CVM traz só rua ('R Sargento Rodoval Cabral Trindade, S/N.') sem cidade; cidade, UF e endereço completo ficam ausentes. Os porEstado excluem esse ativo (34.297 m², 1,5% da ABL).",
-    "HGLG Embu: o informe da CVM não diz se a cidade é Embu das Artes ou Embu-Guaçu; guardado como 'Embu/SP' e endereço da CVM sem cidade.",
-    "Cidade e UF dos ativos sem endereço oficial (Simões Filho/BA, Ribeirão das Neves/MG, Itatiaia/RJ, Jundiaí/SP, Goiânia/GO, Serra/ES etc.) foram lidos do nome do ativo no relatório; o relatório não escreve o estado.",
-    "Mapa de distribuição geográfica do relatório (p. 14): os percentuais por estado não trazem o nome do estado; o porEstado desta análise é cálculo do Rota (ABL por UF) e não bate exatamente com a receita por estado do mapa.",
-    "Percentuais da receita por imóvel: o relatório só traz o peso dos 10 maiores (p. 14) e o 'VP % dos imóveis' dos 41; o informe da CVM traz '% da receita do FII' por imóvel (30/09/2026) apenas para os 36 imóveis dele.",
-    "Fotos: o relatório traz fotos de 13 ativos da tabela (páginas 17 a 19) e 2 ativos em desenvolvimento (Itupeva G400, p. 6; Simões Filho G200, p. 22); os outros 28 imóveis do portfólio não têm foto no PDF. No Itupeva G400 a foto é miniatura da faixa inferior do slide da entrega (sem legenda individual). No G200, a foto da esquerda não pôde ser separada de outra sobreposta e ficou de fora.",
-    "Fotos Jundiaí I e II: o relatório mostra uma única foto com a legenda 'JUNDIAÍ I e II'; ela foi ligada aos dois imóveis.",
-    "Os links 'clique aqui' do relatório (planilha de fundamentos, glossário, regulamento, Anúncio de Encerramento da 12ª emissão, Fato Relevante de 09/11/2026) não foram abertos nesta leitura.",
-    "Início de atividades: março de 2011 no relatório e 03/05/2010 no cadastro da CVM; não reconciliado.",
-    "Cotistas: 631.025 na CVM (30/11/2026) e 629,8 mil no gráfico do relatório; o dado da CVM prevalece.",
+    "Rendimento recorrente por cota depois da fusão: o R$ 1,04 do Comitê é ESTIMATIVA do especialista (piso de R$ 0,84 sem o repasse de R$ 0,47 das SPEs). O fundo só divulga o resultado de R$ 1,31 de nov/26 (relatório 11/2026). O fundo não publica projeção de rendimento recorrente (procurado em: relatório gerencial nov/26, material de apoio da incorporação 15/12/2026, apresentação do gestor 11/12/2026).",
+    "Guidance do 1º semestre de 2027 e distribuição de dez/26: o fundo não informa (procurado em: relatório nov/26, Fatos Relevantes até 17/12/2026, apresentação do gestor 11/12/2026). A apresentação do gestor só traz planos para 2027 (consolidar o RBRL, desenvolver, reciclar), que são PROMESSA, sem número de rendimento.",
+    "Composição consolidada pós-fusão linha a linha (imóveis do LVBI11, locatários, vacância e prazo): ainda não publicada em relatório; sai no relatório de dez/26. Número oficial de out/26 (apresentação do gestor, 11/12/2026, FNET 1409240): logística R$ 10,4 bi de AuM, +2,9 mi m², +50 ativos em 10 estados e +230 inquilinos. Antes da fusão (Proposta do Administrador, nov/2025): 52 ativos, 2.840.099 m², 223 locatários, 9 estados, P/VP 0,98x e taxa 0,60%, que valem só como referência histórica.",
+    "Lista de inquilinos por imóvel dos ativos antigos: o fundo não informa isso (procurado em: relatório gerencial, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e teses de aquisição). Resolvido para 8 imóveis comprados em 2025 (Guarulhos, Embu, Parque Novo Mundo, Extrema III, Betim Business Park, Serra, CLCR), com data de nov/2025.",
+    "Multa rescisória: não há percentual único; o fundo não informa uma regra geral (procurado em: regulamento 10/12/2026, relatório, informe anual). Exemplo publicado: no contrato com a Americanas (Betim/MG, 06/03/2021) a cláusula 5.2 prevê 6 aluguéis e a locatária pede 3 (processo 1071805-84.2023.8.26.0100, R$ 7,9 mi, perda 'possível', informe anual 12/2025, FNET 1151404). Inadimplência: nas DFs 2025 não há provisão para aluguéis vencidos (R$ 0 contra R$ 2.427 mil em 2024) e a multa de R$ 9.716 mil do HGLG Betim está provisionada por inteiro porque a locatária está em recuperação judicial (nota 5.1, DFs 2025, FNET 1238670). Aluguel por inquilino: só nas aquisições de 2025 (R$/m² por imóvel).",
+    "Endereço dos 5 imóveis fora do informe CVM: RESOLVIDO (Simões Filho G100, Ribeirão das Neves, Itatiaia, Jundiaí I e II) pelos Fatos Relevantes de 07/11/2025 e 04/05/2026; ver imoveis[].endereco e enderecoFonte.",
+    "CLCR: RESOLVIDO. É o Condomínio Logístico CLCRLog, Cariacica/ES (Fato Relevante 04/11/2025, FNET 1027847). O fundo compra 50% de um condomínio de 113.058 m² de ABL total; 50% = cerca de 56,5 a 56,7 mil m², compatível com 57.075 m² do relatório (a CVM traz 48.964 m²; a causa é inferência do Rota).",
+    "HGLG Parque Novo Mundo: RESOLVIDO. São Paulo/SP, Rua Soldado Hamilton Silva Costa, 58, mais pátio na Rua Sargento Rodoval Cabral Trindade (Fato Relevante 27/11/2025, p. 1). Inclusão no porEstado: SP.",
+    "HGLG Embu: RESOLVIDO. Embu das Artes/SP (Estrada Santa Clara, nº 150; Fato Relevante 27/11/2025, p. 1).",
+    "Cidade e UF lidas do nome do ativo: confirmadas pelos Fatos Relevantes para Simões Filho/BA, Ribeirão das Neves/MG, Itatiaia/RJ, Jundiaí/SP, Cariacica/ES, São Paulo/SP e Embu das Artes/SP. O fundo não informa a UF em nenhuma tabela do relatório; Goiânia/GO e os demais seguem o endereço do informe CVM.",
+    "Mapa por estado do relatório (p. 14): o fundo não informa o nome do estado nos percentuais (procurado em: relatório p. 14, planilha de fundamentos não acessada). O porEstado é cálculo do Rota (ABL por UF) e não é a receita por estado.",
+    "Percentual da receita por imóvel: o fundo só publica o peso dos 10 maiores (relatório p. 14) e o 'VP % dos imóveis'; o informe CVM traz '% da receita do FII' para 36 imóveis (30/09/2026). O fundo não informa o dado dos demais (procurado em: relatório, informe trimestral, informe anual).",
+    "Fotos: nenhuma foto nova pôde ser ligada com certeza em 26/12/2026. Conferidas visualmente: p18_Image294 (galpão grande sem legenda), p22_Image330 e p22_Image331 (obra do G200, sem legenda individual), p06_Image123 (foto de inauguração do G400) e p06_Image130 (miniatura sem legenda). Os outros 28 imóveis não têm foto identificada no relatório; as teses de aquisição de nov/2025 (FNET 1047408, 1049033, 1027847) têm fotos por imóvel que o dono pode ver nos PDFs. Fotos não vão para o repositório.",
+    "Fotos Jundiaí I e II: o relatório mostra uma foto única com a legenda 'JUNDIAÍ I e II'; foi ligada aos dois imóveis (o fundo não separa).",
+    "Links 'clique aqui': regulamento (FNET 1407762, 10/12/2026), Anúncio de Encerramento da 12ª emissão (1407792), Fato Relevante de 09/11/2026 (1373549) e a apresentação do gestor (1409240) foram LIDOS em 26/12/2026. NÃO acessíveis: a Planilha de Fundamentos (DRE detalhada) no site de RI, que carrega por script (realestate.patria.com/tijolo/hglg11/documentos/), e o glossário. O dono precisa salvar a Planilha de Fundamentos do HGLG11 e entregar o arquivo.",
+    "Início de atividades: março de 2011 no relatório e 03/05/2010 no informe anual/cadastro da CVM (DataFuncionamento 2010-05-03); o fundo não explica a diferença (procurado em: relatório, regulamento, informe anual). Vale o dado da CVM.",
+    "Cotistas: 631.025 na CVM (30/11/2026) contra 629,8 mil no gráfico do relatório; prevalece o dado da CVM; o fundo não explica a diferença.",
     "A recomendação deste arquivo é leitura do especialista; não é ordem de compra nem de venda. Quem decide é o dono."
   ],
   "pdfsLidos": [
@@ -2254,7 +2417,7 @@
       "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904",
       "data": "2026-12-10",
       "paginasLidas": "1 a 27 (todas, texto e imagem de cada página; as páginas 14 a 19 foram conferidas contra as fotos extraídas)",
-      "naoConseguiLer": "links internos ('clique aqui') e a Planilha de Fundamentos com a DRE detalhada, que não vêm no PDF"
+      "naoConseguiLer": "links internos e a Planilha de Fundamentos (DRE detalhada), que carregam por script no site de RI; o dono precisa salvar a planilha"
     },
     {
       "documento": "Fato Relevante: incorporação do LVBI11 concluída (14/12/2026)",
@@ -2283,6 +2446,355 @@
       "data": "2026-12-17",
       "paginasLidas": "1 (todas)",
       "naoConseguiLer": ""
+    },
+    {
+      "documento": "Regulamento consolidado (10/12/2026)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407762",
+      "data": "2026-12-10",
+      "paginasLidas": "1 a 27 (todas)",
+      "naoConseguiLer": ""
+    },
+    {
+      "documento": "Ato conjunto dos prestadores essenciais, condições da incorporação (04/11/2026)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407759",
+      "data": "2026-12-10",
+      "paginasLidas": "todas",
+      "naoConseguiLer": ""
+    },
+    {
+      "documento": "Anúncio de Encerramento da 12ª emissão (10/12/2026)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407792",
+      "data": "2026-12-10",
+      "paginasLidas": "todas",
+      "naoConseguiLer": ""
+    },
+    {
+      "documento": "Fato Relevante: Dispensa de Reembolso (CVM 03/11/2026)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1373549",
+      "data": "2026-11-09",
+      "paginasLidas": "todas",
+      "naoConseguiLer": ""
+    },
+    {
+      "documento": "Fato Relevante: Itupeva G400, fração de 12,59% (26/11/2026)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1393423",
+      "data": "2026-11-26",
+      "paginasLidas": "todas",
+      "naoConseguiLer": ""
+    },
+    {
+      "documento": "Apresentação do gestor: Patria Real Estate, visão para os fundos (11/12/2026)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1409240",
+      "data": "2026-12-11",
+      "paginasLidas": "1 a 23 (todas)",
+      "naoConseguiLer": ""
+    },
+    {
+      "documento": "Fato Relevante: troca da administradora para Genial CVMC (01/10/2026)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1338095",
+      "data": "2026-10-01",
+      "paginasLidas": "todas",
+      "naoConseguiLer": ""
+    },
+    {
+      "documento": "Proposta do Administrador e material de apoio da AGE (01/12/2025)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1051965",
+      "data": "2025-12-01",
+      "paginasLidas": "1 a 61 (todas)",
+      "naoConseguiLer": ""
+    },
+    {
+      "documento": "Termo de Apuração da AGE por consulta formal (30/12/2025)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1077429",
+      "data": "2025-12-30",
+      "paginasLidas": "todas",
+      "naoConseguiLer": ""
+    },
+    {
+      "documento": "Fatos Relevantes de aquisição: Portfólio I (26/11/2025), Portfólio II (27/11/2025), CLCR (04/11/2025), Itupeva/Simões Filho (07/11/2025), PATL11 (04/05/2026), Itapevi I venda (30/07/2026)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1047408",
+      "data": "2025-11-26",
+      "paginasLidas": "todas (teses de aquisição inclusas; ids 1049033, 1027847, 1028981, 1179548, 1270671)",
+      "naoConseguiLer": ""
+    },
+    {
+      "documento": "Informe Anual estruturado, ref. 12/2025 (entrega 31/03/2026), XML",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1151404",
+      "data": "2026-03-31",
+      "paginasLidas": "todo (diretor responsável, auditor, processos)",
+      "naoConseguiLer": ""
+    },
+    {
+      "documento": "Demonstrações financeiras 2025 com parecer do auditor (EY), tradução em inglês, 57 páginas",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1238670",
+      "data": "2026-03-31",
+      "paginasLidas": "parecer completo e notas 5, 19 e 21 (partes relacionadas, contingências, aluguéis a receber)",
+      "naoConseguiLer": ""
+    },
+    {
+      "documento": "Ata da AGO de 25/05/2026 e edital",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1272479",
+      "data": "2026-05-25",
+      "paginasLidas": "todas",
+      "naoConseguiLer": ""
+    },
+    {
+      "documento": "Planilha de Fundamentos do HGLG11 (site de RI da Patria)",
+      "url": "https://realestate.patria.com/tijolo/hglg11/documentos/",
+      "data": "2026-12-26",
+      "paginasLidas": "nenhuma",
+      "naoConseguiLer": "a página carrega os documentos por script e a leitura automática não os lista; o dono precisa salvar a Planilha de Fundamentos"
     }
-  ]
+  ],
+  "dossie": {
+    "quemManda": {
+      "administradora": "Genial Investimentos Corretora de Valores Mobiliários S.A. (CNPJ 27.652.684/0001-62) desde 01/10/2026. Antes: Banco Genial S.A. (CNPJ 45.246.410/0001-55). Motivo publicado: reorganização societária e de negócios do Grupo Genial, concentrando a administração fiduciária em outra entidade do grupo. A CVM (processo 19957.007007/2025-48) dispensou a assembleia; mesma equipe, mesmo diretor responsável, mesmo gestor e mesmas taxas (Fato Relevante 01/10/2026, FNET 1338095; Comunicado 19/10/2026, 1354515; regulamento 1338215).",
+      "gestora": "Patria Investimentos Ltda. (CNPJ 12.461.756/0001-17), gestora desde a origem do fundo sob a marca Patria (renomeado de CSHG Logística, DFs 2025). Responsável pelo segmento: Rodrigo Abbud, sócio, CEO e head de Real Estate Brasil (apresentação do gestor, 11/12/2026, FNET 1409240).",
+      "diretorResponsavel": "Rodrigo de Godoy, do Banco Genial, na função desde 23/01/2019 (informe anual ref. 12/2025, FNET 1151404). O informe anual não nomeia gestor responsável pessoa física.",
+      "taxas": "Administração e gestão: 0,6% ao ano sobre o valor de mercado (regulamento art. 18, p. 17 e 18, FNET 1407762). Pago em 2025: R$ 31.412.805,72 = 0,44% do patrimônio contábil e 0,47% do valor de mercado (informe anual).",
+      "trocasRecentes": "Única troca recente publicada: administradora (01/10/2026). Nenhuma troca de gestora no período de 12 meses. Motivo de troca de pessoas: o fundo não informa (procurado em: informe anual, Fatos Relevantes, site de RI).",
+      "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1338095"
+    },
+    "negociacoes": {
+      "cotasDiretoresEGestora": "Informe anual 12/2025: o diretor responsável não detém, comprou nem vendeu cotas (todas zero). Não há formador de mercado, consultor nem representante de cotistas cadastrado.",
+      "cotasPartesLigadas": "Na 12ª emissão (encerrada em 10/12/2026), as linhas de pessoas ligadas, instituições ligadas e sócios-administradores do gestor aparecem zeradas (Anúncio de Encerramento, FNET 1407792). O fundo não publica a posição em cotas do gestor ou partes ligadas fora dessa emissão (procurado em: informe anual, informe mensal CVM, regulamento, site de RI).",
+      "vendedoresQueViraramCotistas": "Aquisições de 2025 e 2026 foram pagas em grande parte com cotas, o que transformou vendedores em cotistas: Portfólio I (R$ 603.346.605,72 via 3.719.309 cotas da 10ª emissão, FNET 1047408), Portfólio II (R$ 404.893.009,00 via 2.495.950 cotas, 1049033), CLCR (R$ 207.807.226,62 via 1.281.021 cotas, 1027847) e ativos do PATL11 (2.130.508 cotas da 11ª emissão a R$ 166,58, 1102278). O grupo vendedor dos pátios de Guarulhos é identificado nos Fatos Relevantes como Grupo Cy.Capital (aditamento 22/10/2026, 1357030). Isso é dado de operação, não indica conduta indevida.",
+      "fusaoLVBI11": {
+        "resumo": "LVBI11 incorporado ao HGLG11 no fechamento de 14/12/2026; cotas convertidas na abertura de 17/12/2026; relação de troca 0,73155207316 (cota patrimonial LVBI R$ 122,10201180 ÷ HGLG R$ 166,90816181, data-base 30/11/2026); frações leiloadas na B3 no início de 2027 (material de apoio 15/12/2026, FNET 1413691; Fato Relevante 1411895).",
+        "conflito": "A Proposta do Administrador (01/12/2025, FNET 1051965) diz que HGLG11 e PATL11 são geridos por entidades do Grupo Patria e que a operação é potencialmente conflitada; o LVBI11 também era gerido pelo grupo (Patria-VBI). Mitigadores publicados: quórum qualificado de 25% das cotas EXCLUINDO os conflitados, relação de troca por valor patrimonial na mesma data-base e laudos independentes (Colliers para o HGLG e Binswanger para o LVBI, nov/2025). A taxa do LVBI era 1,3% ao ano sobre o patrimônio contábil contra 0,6% sobre o valor de mercado no HGLG.",
+        "votacao": "AGE por consulta formal (edital 01/12/2025, apuração 30/12/2025, quórum de 32,76% das cotas): LVBI aprovado com 31,36% a favor, 0,98% contra, 0,42% abstenção; regulamento/reembolso 27,51% a favor, 4,45% contra; PATL11 31,12%/1,07%; Brookfield 30,91%/1,27%; ativos de partes relacionadas até 25% do PL 30,04%/1,85%; recompra 31,04%/0,86%; garantias 29,57%/2,21%; emissão por decisão do gestor 26,99%/5,02% (Termo de Apuração, FNET 1077429).",
+        "reembolso": "A CVM (colegiado de 03/11/2026, informado em 04/11/2026) concedeu a dispensa do direito de reembolso aos dissidentes (art. 119, §1º, II da Resolução CVM 175); precedente: processo 19957.001217/2025-22. Quem discordou não pôde sair pelo valor patrimonial (Fato Relevante 09/11/2026, FNET 1373549).",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1051965"
+      },
+      "emissao12": "12ª emissão (oferta restrita a investidores profissionais, preço R$ 166,43): previa até R$ 1,5 bi (9.012.799 cotas) e captou R$ 189.254.543,06 com 1.137.142 cotas, cerca de 12,6% do volume inicial, 1.251 investidores (Anúncio de Encerramento 10/12/2026, FNET 1407792; coordenador líder Itaú BBA).",
+      "vendaItapevi": "Itapevi I vendido em 30/07/2026 por R$ 119,81 mi (R$ 3.494,43/m²) contra R$ 75,3 mi de investimento total em 2023 (R$ 2.917,25/m²); R$ 101,7 mi recebidos na assinatura e o restante em 12 meses (FNET 1270671). É a reciclagem de portfólio citada pelo gestor.",
+      "tesouraria": "O regulamento prevê recompra de cotas no mercado (art. 6, §9º) e proíbe administradora e gestor de serem formadores de mercado (§2º). Recompra efetiva: o fundo não informa (procurado em: Fatos Relevantes dos últimos 12 meses, informe anual)."
+    },
+    "atas": [
+      {
+        "data": "2025-12-30",
+        "tipo": "AGE por consulta formal",
+        "decidiu": "Aprovou a incorporação do LVBI11, a reforma do regulamento (incluindo reembolso), a aquisição de ativos do PATL11 e de FIIs da Brookfield (BPG Logística I e AJU, ainda pendentes), ativos de partes relacionadas até 25% do PL, recompra, garantias e emissão por decisão do gestor.",
+        "oQueMuda": "Fundo maior, mais pulverizado e com mais poder de emissão pelo gestor; a incorporação do LVBI11 foi concluída em 14/12/2026.",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1077429"
+      },
+      {
+        "data": "2026-05-25",
+        "tipo": "AGO",
+        "decidiu": "Aprovou as demonstrações financeiras de 2025 com o parecer do auditor. Quórum de 1,67% das cotas (1,27% a favor, 0,06% contra, 0,34% abstenção).",
+        "oQueMuda": "Nada na gestão; baixa participação em assembleia anual.",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1272479"
+      },
+      {
+        "data": "2026-11-04",
+        "tipo": "Decisão da CVM (colegiado de 03/11/2026)",
+        "decidiu": "Dispensou o reembolso aos dissidentes na incorporação do LVBI11.",
+        "oQueMuda": "Liberou o fechamento da incorporação de 14/12/2026.",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1373549"
+      },
+      {
+        "data": "2026-12-10",
+        "tipo": "Regulamento consolidado",
+        "decidiu": "Novo regulamento em vigor (administradora Genial CVMC, regras da incorporação).",
+        "oQueMuda": "Taxa segue 0,6% ao ano sobre valor de mercado.",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407762"
+      },
+      {
+        "nota": "AGEs de 04/07/2025 e 23/07/2025 (10ª emissão) constam da lista de comunicados; foram lidas apenas pelos Fatos Relevantes ligados, não as atas completas."
+      }
+    ],
+    "partesRelacionadas": "DFs 2025 (nota 21, FNET 1238670): o fundo não fez transações com partes relacionadas além da taxa de administração. A nota 20 informa que escrituração, controladoria e custódia são do Banco Genial. Pelos Fatos Relevantes, as operações com o PATL11 e a incorporação do LVBI11 envolvem fundos geridos pelo mesmo grupo gestor e por isso foram tratadas como potencialmente conflitadas e votadas com exclusão dos conflitados (Proposta do Administrador, FNET 1051965).",
+    "auditor": {
+      "nome": "Ernst & Young Auditores Independentes S/S Ltda. (CNPJ 61.366.936/0001-25), parecer de 31/03/2026 assinado pelo sócio responsável (profissional, CRC SP-291892/O).",
+      "parecer": "Sem ressalva: as demonstrações apresentam adequadamente a posição de 31/12/2025. Principal assunto de auditoria: existência e mensuração das propriedades para investimento, R$ 6.739.293 mil, 95,41% do patrimônio líquido (nota 6, FNET 1238670).",
+      "troca": "As DFs de 2024 foram auditadas por outro auditor, que emitiu parecer sem modificação em 27/03/2025; o auditor mudou em 2025. O motivo da troca não está nos documentos lidos."
+    },
+    "processos": {
+      "cvm": "Nenhuma sanção, multa ou acordo da CVM contra o fundo ou o diretor responsável encontrado (informe anual: condenações criminal e administrativa da CVM do diretor = N/A; procurado também nos comunicados de 12 meses).",
+      "judiciais": [
+        {
+          "processo": "1071805-84.2023.8.26.0100",
+          "onde": "43ª Vara Cível de São Paulo",
+          "valor": "R$ 7.941.749,18",
+          "descricao": "Americanas contra o fundo sobre a multa rescisória do contrato de Betim/MG (6 aluguéis, a locatária pede 3) e devolução de descontos e carência de cerca de R$ 2,5 mi",
+          "chancePerda": "possível"
+        },
+        {
+          "processo": "0013662-94.2022.8.19.0021",
+          "onde": "TJRJ, 7ª Câmara",
+          "valor": "R$ 1.858.790,26",
+          "descricao": "mandado de segurança do Parque Torino contra o município de Duque de Caxias sobre a base do ITBI",
+          "chancePerda": "possível"
+        },
+        {
+          "processo": "5170034-71.2024.8.13.0024",
+          "onde": "28ª Vara de Belo Horizonte",
+          "valor": "R$ 333.268,48",
+          "descricao": "execução do fundo contra a Delog Logística e fiadores (Galpão 06, Betim)",
+          "chancePerda": "remota"
+        },
+        {
+          "processo": "0803087-20.2023.8.19.0001",
+          "onde": "Recuperação judicial da Americanas (RJ)",
+          "valor": "R$ 580.862,33",
+          "descricao": "fundo como credor quirografário",
+          "chancePerda": "remota"
+        },
+        {
+          "processo": "Sigma Technologies (São José dos Campos), 4 ações, e Cromax 0012132-46.2024",
+          "onde": "varas de SJC e outras",
+          "valor": "cerca de R$ 2,0 mi (Sigma)",
+          "descricao": "despejo, execução e desconsideração envolvendo locatários",
+          "chancePerda": "remota"
+        }
+      ],
+      "contingenciasDFs": "DFs 2025 (nota 19): contingências trabalhistas de R$ 553 mil e cíveis de R$ 2.971 mil, ambas de risco possível; em 31/12/2024 o total era R$ 21.754 mil.",
+      "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1151404"
+    },
+    "politica": null,
+    "entrevistas": {
+      "itens": [
+        {
+          "quem": "Patria Real Estate (Rodrigo Abbud, CEO e head de Real Estate Brasil)",
+          "data": "2026-12-11",
+          "tipo": "apresentação oficial \"Visão do Gestor\" (documento, não áudio)",
+          "link": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1409240",
+          "pontos": "Logística de R$ 10,4 bi de AuM (out/26); 2026: +50 mil m² desenvolvidos com YOC de 11,5% e reciclagem com lucro de R$ 59 mi; mercado de tijolo a 0,79x P/VP; plataforma de R$ 38 bi e maior gestora independente de FIIs.",
+          "promessa": "PROMESSA de 2027: consolidar o portfólio do RBRL para unificar a estratégia logística (nova possível incorporação), desenvolver e reciclar ativos não estratégicos. A própria apresentação diz que não há promessa ou garantia de resultado."
+        }
+      ],
+      "naoEncontrado": "Entrevista, podcast ou teleconferência específica do HGLG11 com o gestor: o fundo não informa (procurado em: realestate.patria.com, Fundos.NET, busca na web). O site lista canais gerais do Patria (YouTube @patriainvestments, podcast no Spotify e Apple) sem episódio datado do HGLG11."
+    },
+    "sinais": [
+      {
+        "sinal": "Fusão com gestor em conflito de interesse potencial (mesmo grupo gestor nos fundos envolvidos) e sem direito de reembolso aos dissidentes. Mitigadores: quórum sem os conflitados, laudos independentes e troca por valor patrimonial. Sem acusação: é o próprio fundo que classifica a operação como potencialmente conflitada.",
+        "gravidade": "media",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1051965",
+        "data": "2025-12-01"
+      },
+      {
+        "sinal": "12ª emissão captou só 12,6% do volume inicial (R$ 189 mi de até R$ 1,5 bi) a R$ 166,43: demanda fraca por novas cotas ao preço da oferta.",
+        "gravidade": "media",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407792",
+        "data": "2026-12-10"
+      },
+      {
+        "sinal": "Rendas mínimas garantidas dos vendedores (PATL11 R$ 3,17 mi/mês por 6 meses; Portfólio II R$ 5,58 mi por 24 meses; CLCR e Portfólio I) vão vencendo: o rendimento recorrente pode cair quando acabarem (relaciona com a estimativa de R$ 1,04 contra o piso de R$ 0,84).",
+        "gravidade": "media",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1049033",
+        "data": "2025-11-27"
+      },
+      {
+        "sinal": "Pagamentos futuros de aquisição: R$ 120 mi até 18/12/2026 e R$ 80 mi até 18/12/2027 (Portfólio I, correção de 8% ao ano) e parcelas de R$ 61,2 mi (12 meses) e R$ 121,2 mi (24 meses) do Portfólio II, corrigidas por IPCA, além de R$ 173 mi de dívidas das SPEs.",
+        "gravidade": "media",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1047408",
+        "data": "2025-11-26"
+      },
+      {
+        "sinal": "Gestor planeja nova consolidação (RBRL) em 2027: nova diluição e novo conflito potencial a acompanhar; é plano, não decisão.",
+        "gravidade": "media",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1409240",
+        "data": "2026-12-11"
+      },
+      {
+        "sinal": "Contingências: Americanas (R$ 7,9 mi) e ITBI de Duque de Caxias (R$ 1,9 mi) com perda possível; valor pequeno frente ao patrimônio de R$ 7,8 bi.",
+        "gravidade": "baixa",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1151404",
+        "data": "2026-03-31"
+      },
+      {
+        "sinal": "Troca da administradora para outra entidade do mesmo grupo (reorganização societária), com mesma equipe e taxas.",
+        "gravidade": "baixa",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1338095",
+        "data": "2026-10-01"
+      },
+      {
+        "sinal": "Incidente de contenção em obra no HGLG Simões Filho G100 (ago/2025), sem vítimas nem impacto ambiental, galpão não afetado; obra com preço máximo garantido e seguro.",
+        "gravidade": "baixa",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=977670",
+        "data": "2025-08-25"
+      },
+      {
+        "sinal": "Possível cobrança de ITBI sobre a incorporação do LVBI11 por municípios (risco citado na Proposta do Administrador).",
+        "gravidade": "baixa",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1051965",
+        "data": "2025-12-01"
+      },
+      {
+        "sinal": "Auditor trocado em 2025 (EY a partir das DFs 2025); parecer sem ressalva, motivo da troca não publicado.",
+        "gravidade": "baixa",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1238670",
+        "data": "2026-03-31"
+      }
+    ],
+    "fontes": [
+      {
+        "nome": "Fato Relevante: troca da administradora (01/10/2026)",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1338095",
+        "data": "2026-10-01"
+      },
+      {
+        "nome": "Informe Anual estruturado ref. 12/2025 (XML)",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1151404",
+        "data": "2026-03-31"
+      },
+      {
+        "nome": "DFs 2025 com parecer da EY (versão em inglês)",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1238670",
+        "data": "2026-03-31"
+      },
+      {
+        "nome": "Proposta do Administrador e material da AGE (fusão LVBI11)",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1051965",
+        "data": "2025-12-01"
+      },
+      {
+        "nome": "Termo de Apuração da AGE (30/12/2025)",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1077429",
+        "data": "2025-12-30"
+      },
+      {
+        "nome": "Fato Relevante: dispensa de reembolso (CVM)",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1373549",
+        "data": "2026-11-09"
+      },
+      {
+        "nome": "Anúncio de Encerramento da 12ª emissão",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407792",
+        "data": "2026-12-10"
+      },
+      {
+        "nome": "Apresentação do gestor Patria Real Estate (11/12/2026)",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1409240",
+        "data": "2026-12-11"
+      },
+      {
+        "nome": "Regulamento consolidado (10/12/2026)",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407762",
+        "data": "2026-12-10"
+      },
+      {
+        "nome": "Ata/resultado da AGO de 25/05/2026",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1272479",
+        "data": "2026-05-25"
+      },
+      {
+        "nome": "Fato Relevante Portfólio II (27/11/2025)",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1049033",
+        "data": "2025-11-27"
+      },
+      {
+        "nome": "Fato Relevante Portfólio I (26/11/2025)",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1047408",
+        "data": "2025-11-26"
+      },
+      {
+        "nome": "Lista oficial de comunicados",
+        "url": "comunicados/HGLG11.json",
+        "data": "2026-12-26"
+      }
+    ],
+    "data": "2026-12-26",
+    "limites": "Só informação pública de documentos oficiais; nada de vida particular de pessoas. Nomes de pessoas só por cargo e função publicada. Sinal não é acusação. Pendência: Planilha de Fundamentos do site de RI e DFs em português (o dono precisa salvar)."
+  }
 }

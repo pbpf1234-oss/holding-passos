@@ -5,12 +5,12 @@
   "conversa": {
     "oQueFaz": "A Itaúsa é uma holding, ou seja, uma empresa que não vende produto nenhum: ela é dona de pedaços de outras empresas. O principal pedaço é o Itaú Unibanco, o maior banco privado do Brasil. Além do Itaú, tem participações menores em outras empresas, como a Aegea (água e esgoto) e a NTS (gasodutos). Comprar ITSA4 é comprar, de forma indireta, uma parte do Itaú com um pequeno desconto.",
     "comoGanhaDinheiro": "A Itaúsa não cobra juros nem vende produtos. O dinheiro dela vem dos lucros das empresas que ela possui, que ela registra na proporção da participação (a chamada equivalência patrimonial), e dos dividendos e JCP (juros sobre capital próprio) que essas empresas pagam. Ela usa uma parte para pagar os acionistas dela e guarda o resto para investir. Como quase todo o lucro vem do Itaú, o resultado da Itaúsa acompanha o do banco. Descrição do especialista; a divisão exata por participação não foi aberta (veja \"não confirmado\").",
-    "ultimoResultado": "No 3T26 (julho a setembro de 2026) o lucro que ficou com os acionistas foi de R$ 4,955 bilhões, segundo a CVM. O lucro recorrente, sem itens que acontecem uma vez, foi de R$ 5,06 bilhões, dos quais R$ 182 milhões são efeito contábil da Aegea (sem eles, R$ 4,88 bilhões), e o ROE recorrente foi de 21,1% (Genial, 09/11/2026, sobre o relatório da administração). Nos 12 meses até setembro, o lucro foi de R$ 18,91 bilhões, contra R$ 13,47 bilhões em 2023 (CVM). A dívida líquida da holding é de R$ 901 milhões, só 0,5% do valor das participações (NAV).",
+    "ultimoResultado": "No 3T26 (julho a setembro de 2026) o lucro que ficou com os acionistas foi de R$ 4,955 bilhões, segundo a CVM. O lucro recorrente, sem itens que acontecem uma vez, foi de R$ 5,06 bilhões, dos quais R$ 182 milhões são efeito contábil da Aegea (sem eles, R$ 4,88 bilhões), e o ROE recorrente foi de 21,1% (Relatório da Administração 3T26 da Itaúsa, pág. 1, 09/11/2026). Nos 12 meses até setembro, o lucro foi de R$ 18,91 bilhões, contra R$ 13,47 bilhões em 2023 (CVM). A dívida líquida da holding é de R$ 901 milhões, só 0,5% do valor das participações (NAV).",
     "oQueEstaBom": [
       "O lucro cresce firme: R$ 18,91 bilhões em 12 meses, 40% acima dos R$ 13,47 bilhões de 2023 (CVM).",
       "O retorno é alto: ROE recorrente de 21,1% no 3T26 (Genial, sobre o relatório da administração) e 19,3% em 12 meses pela conta da CVM. Compare com o ROE do Itaú, de cerca de 23,6%.",
-      "Quase não tem dívida: R$ 901 milhões de dívida líquida na holding, ou 0,5% do NAV (Genial, 09/11/2026).",
-      "É um jeito mais barato de ter o Itaú. O desconto da Itaúsa sobre a soma do valor de mercado das empresas que ela possui (o chamado SOTP) era de 20% em 09/11/2026 e é de cerca de 19% hoje (conta do especialista com o ITUB4 a R$ 39,25, fonte sem data).",
+      "Quase não tem dívida: R$ 901 milhões de dívida líquida na holding, ou 0,5% do NAV (Relatório da Administração 3T26, pág. 1).",
+      "É um jeito mais barato de ter o Itaú. O desconto da Itaúsa sobre a soma do valor de mercado das empresas que ela possui (o chamado SOTP) foi de 17,9% em 30/09/2026 (Relatório da Administração 3T26, pág. 10; era 20,8% em junho) e a conta do especialista dá cerca de 19% hoje (com o ITUB4 a R$ 39,25, preço sem data).",
       "Uma ineficiência fiscal acaba em janeiro de 2027: o PIS/Cofins sobre o JCP que a Itaúsa recebe deixa de existir. Isso aumenta o dinheiro que sobra para a holding e pode fechar parte do desconto.",
       "O dividendo pequeno é escolha, não fraqueza: a holding retém dinheiro para investir. O pagamento dos últimos 12 meses foi de R$ 0,3510 por ação (bruto) pelo RI da Itaúsa."
     ],
@@ -121,27 +121,199 @@
       "bazinDoMotorObservacao": "R$ 5,85 nao mede holding que retem capital; o Comite nao usa como teto"
     }
   },
-  "receitaPorNegocio": [],
+  "receitaPorNegocio": [
+    {
+      "nome": "Itaú Unibanco (equivalência patrimonial recorrente)",
+      "pct": 88.8,
+      "fonte": "Relatório da Administração 3T26 da Itaúsa, pág. 3: R$ 4.693 mi de R$ 5.286 mi (resultado recorrente das investidas antes de \"outros resultados\" de −R$ 45 mi); 3T26"
+    },
+    {
+      "nome": "NTS (inclui dividendos R$ 168 mi e variação do valor justo R$ 45 mi)",
+      "pct": 4.0,
+      "fonte": "Relatório da Administração 3T26, pág. 3: R$ 213 mi; 3T26"
+    },
+    {
+      "nome": "Aegea Saneamento (inclui efeito positivo da capitalização)",
+      "pct": 3.0,
+      "fonte": "Relatório da Administração 3T26, pág. 3: R$ 158 mi; 3T26"
+    },
+    {
+      "nome": "Copa Energia",
+      "pct": 1.8,
+      "fonte": "Relatório da Administração 3T26, pág. 3: R$ 96 mi; 3T26"
+    },
+    {
+      "nome": "Motiva",
+      "pct": 1.5,
+      "fonte": "Relatório da Administração 3T26, pág. 3: R$ 78 mi; 3T26"
+    },
+    {
+      "nome": "Alpargatas",
+      "pct": 1.0,
+      "fonte": "Relatório da Administração 3T26, pág. 3: R$ 55 mi; 3T26"
+    },
+    {
+      "nome": "Dexco e outras empresas",
+      "pct": -0.1,
+      "fonte": "Relatório da Administração 3T26, pág. 3: Dexco −R$ 10 mi e outras +R$ 3 mi; 3T26"
+    }
+  ],
   "receitaPorPais": [],
   "lucroXCotacao": "O lucro dos acionistas subiu de R$ 12,2 bilhões em 2021 para R$ 16,5 bilhões em 2025 e R$ 18,9 bilhões nos 12 meses até setembro de 2026 (alta de 55% desde 2021, CVM). A cotação (fechamento de dezembro, Yahoo, ajustada só por desdobramento) foi de R$ 7,16 em 2021 para R$ 12,82 em 2026, alta de 79%. Contando os dividendos reinvestidos (série ajustada por proventos), a alta foi de 163%. A ação subiu mais que o lucro porque o mercado passou a pagar mais pelo retorno alto. Desde setembro de 2026 a ação recuou 12% (de R$ 14,60 para R$ 12,82), enquanto o lucro seguiu subindo.",
   "fontes": [
-    { "nome": "CVM, dados abertos (DFP e ITR, demonstrações consolidadas): fundamentos/ITSA4.json", "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/", "data": "2026-12-26" },
-    { "nome": "Itaúsa, RI: Remuneração aos Acionistas (JCP e dividendos por data-com)", "url": "https://ri.itausa.com.br/informacoes-financeiras/remuneracao-aos-acionistas/", "data": "2026-12-26" },
-    { "nome": "Itaúsa, RI: Central de Resultados (relatório da administração 3T26)", "url": "https://ri.itausa.com.br/informacoes-financeiras/central-de-resultados/", "data": "2026-12-26" },
-    { "nome": "Genial Analisa, Itaúsa 3T26 (lucro recorrente, ROE, dívida, desconto)", "url": "https://analisa.genialinvestimentos.com.br/acoes/ITSA4/", "data": "2026-11-09" },
-    { "nome": "Status Invest, ITSA4 (preço)", "url": "https://statusinvest.com.br/acoes/itsa4", "data": "2026-12-26" },
-    { "nome": "Yahoo Finance, fechamentos mensais (cotacoes_longas.json)", "url": "https://finance.yahoo.com/quote/ITSA4.SA/", "data": "2026-12-26" },
-    { "nome": "Holding Paulo Passos, carteira_dados.json (valuation do motor e consenso do Comitê)", "url": "carteira_dados.json", "data": "2026-12-26" }
+    {
+      "nome": "CVM, dados abertos (DFP e ITR, demonstrações consolidadas): fundamentos/ITSA4.json",
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "Itaúsa, RI: Remuneração aos Acionistas (JCP e dividendos por data-com)",
+      "url": "https://ri.itausa.com.br/informacoes-financeiras/remuneracao-aos-acionistas/",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "Itaúsa, RI: Central de Resultados (relatório da administração 3T26)",
+      "url": "https://ri.itausa.com.br/informacoes-financeiras/central-de-resultados/",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "Genial Analisa, Itaúsa 3T26 (lucro recorrente, ROE, dívida, desconto)",
+      "url": "https://analisa.genialinvestimentos.com.br/acoes/ITSA4/",
+      "data": "2026-11-09"
+    },
+    {
+      "nome": "Status Invest, ITSA4 (preço)",
+      "url": "https://statusinvest.com.br/acoes/itsa4",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "Yahoo Finance, fechamentos mensais (cotacoes_longas.json)",
+      "url": "https://finance.yahoo.com/quote/ITSA4.SA/",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "Holding Paulo Passos, carteira_dados.json (valuation do motor e consenso do Comitê)",
+      "url": "carteira_dados.json",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "Itaúsa RI, Relatório da Administração 3T26 (documento oficial; substitui a Genial em lucro recorrente, ROE, dívida e desconto)",
+      "url": "https://filemanager-cdn.mziq.com/published/afd9200b-9b01-4d1c-bdd9-9b2c1e9b3b4d/e6a7af1d-641a-4c75-9b72-d7f68c55d4ad",
+      "data": "2026-12-26"
+    }
   ],
   "naoConfirmado": [
-    "O relatório da administração da Itaúsa em PDF não foi aberto; lucro recorrente de R$ 5,06 bilhões, ROE de 21,1%, dívida de R$ 901 milhões e desconto de 20% vêm do relatório da Genial, que cita o documento",
-    "O preço do ITUB4 de R$ 39,25 usado no desconto de cerca de 19% não tem data; o desconto muda se o preço mudou",
-    "O lucro recorrente por ação de 12 meses (R$ 1,63) é conta do Comitê com dados de duas fontes; o lucro recorrente do 4T25 não foi lido direto do relatório",
-    "A diferença entre o lucro recorrente do 3T26 (R$ 5,06 bi) e o lucro dos controladores da CVM (R$ 4,955 bi) não foi conciliada",
-    "A dívida líquida: R$ 901 milhões na holding (Genial) contra R$ 3,57 bilhões no consolidado da CVM; a conta consolidada inclui empresas controladas",
-    "O motivo do dividendo extraordinário de R$ 0,775364 (data-com 09/12/2025)",
-    "O ROE médio de 5 anos da base (18,3%) é idêntico ao do BBAS3 e não foi confirmado",
-    "A causa da queda da ação desde setembro de 2026 (de R$ 14,60 para R$ 12,82)",
-    "A receita por negócio e por país: a Itaúsa não vende produtos, e o lucro por participação (Itaú, Aegea, NTS e outras) não foi aberto; as listas ficam vazias. Quando o relatório da administração for lido, o ideal é mostrar o lucro por empresa investida"
-  ]
+    "Preço do ITUB4 de R$ 39,25 usado no desconto de cerca de 19% de hoje: o relatório oficial usa os preços de 30/09/2026 sem listar o do ITUB4 (só o NAV total). A Itaúsa não informa o preço do Itaú no documento; a data do R$ 39,25 continua sem fonte.",
+    "Lucro recorrente do 4T25 (para fechar o LPA de 12 meses de R$ 1,63): o relatório 3T26 não traz o 4T25. A Itaúsa não informa nesse documento; está no Relatório da Administração do 4T25 (ri.itausa.com.br > Central de Resultados), não lido.",
+    "Motivo do dividendo extraordinário de R$ 0,775364 por ação (data-com 09/12/2025): o relatório 3T26 não explica (o extraordinário de 2026 vem da Itautec, outro evento). Fonte provável: Fato Relevante e Aviso aos Acionistas de dezembro/2025 no RAD da CVM, bloqueado por verificação. O dono precisa salvar esse PDF.",
+    "ROE médio de 5 anos (18,3% na base, igual ao do BBAS3): a Itaúsa não publica ROE médio de 5 anos; é entrada do Comitê, a recalcular com as DFPs de 2021 a 2025 da CVM (não feito).",
+    "Causa da queda da ação desde setembro de 2026 (de R$ 14,60 para R$ 12,82): nenhum documento oficial a explica. A mensagem da administração (pág. 2) fala em \"ajustes e maior atenção às perspectivas para 2027\". Os Fatos Relevantes de 28/07 e 05/08/2026 (capitalização na Aegea) e o de 03/06/2026 (processo de investimento na Copasa MG) estão no RAD, bloqueado; o dono precisa salvar o de 03/06/2026.",
+    "Receita por país: a Itaúsa não vende produtos; lucro por país não é divulgado (o Itaú tem operação na América Latina, mas a Itaúsa só mostra a equivalência patrimonial). O lucro por empresa investida foi preenchido acima."
+  ],
+  "confirmadoNoOficial": [
+    "Lucro líquido recorrente do 3T26 R$ 5.062 mi (+25%); lucro líquido (contábil) R$ 4.955 mi; a diferença é −R$ 107 mi de itens não recorrentes (provisões extraordinárias do Itaú −R$ 120 mi, baixa de PPA da Motiva −R$ 224 mi, ganho de capital na venda de aeroportos da Motiva +R$ 278 mi, fechamento de plantas da Dexco −R$ 52 mi). Isso fecha a diferença entre R$ 5,06 bi e os R$ 4,955 bi da CVM. Fonte: Relatório da Administração 3T26, págs. 1, 3 e 6.",
+    "ROE recorrente 21,1% (3T26) e 19,9% (9M26); lucro recorrente por ação R$ 0,45167 no 3T26 e R$ 1,23638 em 9M26 (pág. 1). O 4T25 não está no documento, então o LPA de 12 meses de R$ 1,63 segue sendo conta do Comitê.",
+    "Dívida líquida da holding R$ 901 mi (R$ 697 mi um ano antes); patrimônio líquido R$ 97.982 mi (pág. 1). A dívida consolidada de R$ 3,57 bi da CVM inclui controladas, é outro conceito.",
+    "Desconto de holding: 17,9% em 30/09/2026 (2,9 pontos a menos do que em junho); NAV R$ 199,2 bi contra valor de mercado da Itaúsa R$ 163,6 bi; preço da ITSA4 em 30/09/2026 R$ 14,60 (págs. 1 e 9 a 10). A Genial citava cerca de 20%; o oficial é 17,9%.",
+    "PIS/COFINS sobre o JCP que a Itaúsa recebe deixa de existir em janeiro de 2027 (reforma tributária de janeiro de 2025; pág. 10). Despesa tributária desse tipo: R$ 154 mi no 9M26.",
+    "Proventos: R$ 3.469 mi pagos e a pagar no 9M26 (+18%), dos quais R$ 844 mi vieram de dividendos da Itautec (êxito em processos judiciais; ganho de R$ 851 mi, não recorrente); a prática é repassar integralmente os proventos do Itaú Unibanco do exercício (pág. 9). Dividendos de 12 meses: R$ 1,1039 por ação, dividend yield de 7,7% sobre R$ 14,60 (pág. 9).",
+    "Aegea: capitalização de R$ 2,1 bi em agosto (R$ 732 mi da Itaúsa), participação de 13,3% para 14,0%, com acordo que protege o retorno do investimento por aumento de participação em certas condições; efeito positivo de R$ 275 mi na equivalência no 9M26 (págs. 1 e 3). Ratings AAA da Moody's (set/2026) e da Fitch (out/2026)."
+  ],
+  "dossie": {
+    "data": "2026-12-26",
+    "quemManda": [
+      "Controle: acordo de acionistas entre as famílias Setubal e Villela (Formulário de Referência 2026). Não há controlador único.",
+      "Diretoria (posse em 11/05/2026, mandato anual): Alfredo Egydio Setubal (diretor-presidente e de Relações com Investidores desde 2015), Alfredo Egydio Arruda Villela Filho, Ricardo Egydio Setubal e Rodolfo Villela Marino (vice-presidentes executivos), Frederico de Souza Queiroz Pascowitch (investimentos), Maria Fernanda Ribas Caramuru (jurídico, compliance e riscos) e Priscila Grecco Toledo (diretora financeira).",
+      "Conselho de Administração: presidente Raul Calfat (independente; também presidente do conselho da Embraer e conselheiro da Aegea); vices Ana Lúcia de Mattos Barretto Villela e Roberto Egydio Setubal; Alfredo Setubal, Rodolfo Villela Marino e independentes Edson Carlos De Marchi, Patrícia de Moraes e Vicente Furletti Assis. Conselho Fiscal: presidente Guilherme Tadeu Pereira Júnior; Michael Gordon Findlay (minoritários).",
+      "Trocas recentes de diretoria ou conselho: não achei nenhuma na lista oficial dos últimos seis meses; a Itaúsa não informa troca."
+    ],
+    "negociacoes": [
+      "Fonte: formulário mensal \"Valores Mobiliários negociados e detidos\" (dados abertos da CVM, últimos 12 meses; sem preço nem volume em R$).",
+      "\"Controlador ou vinculado\": vendeu 4.617.800 PN (47.000 em 12/02/2026; 350.000 em 23/02; 1.500.000 em 24/02; 1.897.000 em 25/02; 350.000 em 08/04; 350.000 em 17/04; 123.800 em 09/10) e comprou 277.000 PN (lotes de 32 a 54 mil, junho a outubro de 2026). Intermediária: Itaú Corretora. O formulário não diz qual pessoa ou empresa do grupo vendeu nem o motivo; a Itaúsa não informa o motivo.",
+      "Diretoria: comprou 101.333 e vendeu 402.131. Órgão estatutário: comprou 1.705.493 (47.152 ON e 1.658.341 PN). A Itaúsa não mostra negociação de tesouraria própria no recorte.",
+      "Leitura: a venda do grupo controlador concentrou-se em fevereiro e abril de 2026 (cerca de 4,5 milhões de PN, o que no preço de mercado da época seria pequeno perto do valor de mercado de R$ 163,6 bi; o formulário não traz preço, então não calculei o valor); é um sinal a acompanhar."
+    ],
+    "atas": [
+      "CA 09/11/2026: aprovou as demonstrações do 3T26 com o relatório da administração; Conselho Fiscal 09/11: parecer favorável sobre as demonstrações (conteúdo do parecer não lido); Diretoria 09/11: declaração sobre as demonstrações.",
+      "CA 10/08/2026: demonstrações do 2T26; Fato Relevante 10/08: pagamento de JCP; CA e Fato Relevante 15/06/2026: declaração de JCP.",
+      "Fatos Relevantes 28/07 e 05/08/2026: capitalização na Aegea (R$ 732 mi pela Itaúsa, relatório 3T26 pág. 1). Fato Relevante 03/06/2026: \"Processo de Investimento na Copasa MG\" (texto não lido: RAD bloqueado).",
+      "Não achei assembleia geral nos últimos seis meses na lista oficial."
+    ],
+    "partesRelacionadas": [
+      "O Formulário de Referência 2026 lista 30 transações: Fundo NTS (notas comerciais de R$ 731 mi), avais da Itaúsa à Dexco e fornecimentos à Dexco por empresas ligadas a membro do conselho de administração (ex.: Leão Madeiras, R$ 308 mi no recorte). São operações declaradas, com a Dexco como contratante; o formulário não aponta irregularidade."
+    ],
+    "auditor": [
+      "BDO RCS desde 28/04/2025; honorários de 2025: R$ 282 mil (Formulário de Referência). No campo de substituição do auditor consta \"Não houve\" justificativa; o nome do auditor anterior não está nos dados abertos que li. Não vi ressalva."
+    ],
+    "processos": [
+      "Êxito em processos judiciais e administrativos da Itautec rendeu ganho de R$ 851 mi no 9M26 e dividendos de R$ 844 mi à Itaúsa (relatório 3T26, págs. 6 e 9). Processos da CVM e multas: o Formulário de Referência completo (seção 4) não está nos dados abertos que li; a Itaúsa não informa isso no relatório 3T26. Não achei sanção. Fonte a salvar: Formulário de Referência 2026 em ri.itausa.com.br."
+    ],
+    "politica": [
+      "Holding privada, sem ligação política oficial. A exposição regulatória é indireta: o Itaú Unibanco (Banco Central), a Aegea (regulação de saneamento) e a Motiva (concessões de rodovias). O fim do PIS/COFINS sobre JCP em jan/2027 é a mudança legal mais relevante para a holding."
+    ],
+    "entrevistas": [
+      "Mensagem da administração no Relatório 3T26 (pág. 2, Alfredo Setubal, texto oficial): fala em \"solidez no portfólio\" e \"estrutura de capital robusta\", cenário de \"ajustes e maior atenção às perspectivas para 2027\", disciplina na alocação de capital. É visão da administração, não resultado.",
+      "Itaúsa Cast do 3T26 (comentários do CEO em vídeo, YouTube MQunJ_qupSc), Panorama Itaúsa em 06/10/2026 (evento online com mais de 470 mil pessoas) e teleconferência do 2T26 de 11/08/2026 (transcrição em PDF no RI): não assisti nem li a transcrição inteira nesta rodada."
+    ],
+    "sinais": [
+      {
+        "sinal": "O dividend yield oficial de 7,7% inclui o extraordinário de R$ 0,775364 por ação (data-com 09/12/2025): sem ele, o rendimento seria de cerca de 2,2% (conta do especialista: (1,1039 − 0,775364) ÷ 14,60). Os R$ 844 mi de dividendos da Itautec em 2026 também são pontuais.",
+        "gravidade": "media",
+        "fonte": "Relatório da Administração 3T26, págs. 9 e 6; proventos_eventos.json",
+        "data": "2026-11-09"
+      },
+      {
+        "sinal": "O lucro recorrente de R$ 5,06 bi contém efeitos que dificilmente se repetem: NTS com variação de valor justo (R$ 45 mi) e Aegea com efeito positivo de R$ 275 mi no 9M26 por conta da capitalização.",
+        "gravidade": "media",
+        "fonte": "Relatório da Administração 3T26, págs. 3 e 4",
+        "data": "2026-11-09"
+      },
+      {
+        "sinal": "Grupo controlador ou vinculado vendeu 4,6 milhões de PN em fevereiro, abril e outubro de 2026 e comprou 277 mil; motivo não informado.",
+        "gravidade": "baixa",
+        "fonte": "Formulários mensais de valores mobiliários (dados abertos da CVM)",
+        "data": "2026-10-09"
+      },
+      {
+        "sinal": "Aegea segue com despesas financeiras altas e a Itaúsa fez novo aporte de R$ 732 mi com acordo de ajuste de participação: exposição crescente a um ativo alavancado em juro alto.",
+        "gravidade": "media",
+        "fonte": "Relatório da Administração 3T26, págs. 1 e 2",
+        "data": "2026-08-05"
+      },
+      {
+        "sinal": "Dexco com resultado perto de zero (−R$ 10 mi no 3T26), pressionada por custo financeiro e fechamento de plantas.",
+        "gravidade": "baixa",
+        "fonte": "Relatório da Administração 3T26, págs. 2, 3 e 6",
+        "data": "2026-11-09"
+      },
+      {
+        "sinal": "Positivo: fim do PIS/COFINS sobre JCP em jan/2027 e rating AAA reafirmado pela Moody's e pela Fitch; dívida líquida de apenas R$ 901 mi.",
+        "gravidade": "baixa",
+        "fonte": "Relatório da Administração 3T26, págs. 1, 10",
+        "data": "2026-11-09"
+      }
+    ],
+    "fontes": [
+      {
+        "nome": "Itaúsa RI, Relatório da Administração 3T26 (PDF de 19 páginas, lido inteiro)",
+        "url": "https://filemanager-cdn.mziq.com/published/afd9200b-9b01-4d1c-bdd9-9b2c1e9b3b4d/e6a7af1d-641a-4c75-9b72-d7f68c55d4ad",
+        "data": "2026-12-26"
+      },
+      {
+        "nome": "CVM dados abertos: formulários VLMO e FRE 2026",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/",
+        "data": "2026-12-26"
+      },
+      {
+        "nome": "Lista oficial de comunicados (CVM IPE): comunicados/ITSA4.json",
+        "url": "comunicados/ITSA4.json",
+        "data": "2026-12-26"
+      },
+      {
+        "nome": "Itaúsa RI, Diretoria e Conselhos (página oficial)",
+        "url": "https://ri.itausa.com.br/",
+        "data": "2026-12-26"
+      }
+    ]
+  }
 }
