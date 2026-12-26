@@ -318,3 +318,18 @@ test('[LI-M2] o workflow roda TODOS os arquivos de teste antes do robo', () => {
   assert.ok(ln, 'nenhum "node --test" no workflow');
   assert.ok(/node --test "?testes\/(\*\.test\.js"?)?(\s|$)/.test(ln) || ['proventos_regras', 'proventos_coletor', 'proventos_pdf', 'app_proventos'].every(n => ln.includes(n)), 'testes obrigatorios incompletos:\n' + ln);
 });
+
+// ═════════════ conferencia 26/12/2026: aviso oficial cadastrado enquanto a B3 atrasa ═════════════
+test('[LI-AO] evento cadastrado de aviso oficial (origem aviso_oficial) nao vira "nao_localizado" so porque a B3 ainda nao o lista (sem a marca de origem, a regra normal continua valendo)', async t => {
+  const m = mundo(), dir = await baseFLRY(t, m);
+  const est = ler(dir), base = est.eventos.find(e => e.ticker === 'FLRY3' && !e.reserva);
+  const manual = { ...base, aprovadoEm: '2026-12-17', dataCom: '2026-12-30', dataEx: '2027-01-04', valor: 0.123456, pagamento: { tipo: 'ate', data: '2027-04-30' }, origem: 'aviso_oficial', parcela: 1, parcelas: 1, avisos: [], historico: [], rev: 1, situacao: 'aprovado' };
+  manual.idFonte = `${base.isin}|${base.tipoFonte}|2026-12-17|2026-12-30`; manual.chave = `id:${manual.idFonte}|1`; manual.revisao = manual.chave + '#r1';
+  est.eventos.push(manual); gravar(dir, ARQ, est);
+  await rodar(dir, m, '2026-12-20T09:00:00');
+  assert.equal(ler(dir).eventos.find(e => e.chave === manual.chave).situacao, 'aprovado', 'evento de aviso oficial foi marcado nao_localizado');
+  // controle: sem a marca de origem, o mesmo evento VIRA nao_localizado (a regra normal continua valendo)
+  const est2 = ler(dir); delete est2.eventos.find(e => e.chave === manual.chave).origem; gravar(dir, ARQ, est2);
+  await rodar(dir, m, '2026-12-20T09:30:00');
+  assert.equal(ler(dir).eventos.find(e => e.chave === manual.chave).situacao, 'nao_localizado');
+});

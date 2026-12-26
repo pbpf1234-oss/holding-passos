@@ -6,7 +6,7 @@ set -euo pipefail
 fase="${PROVENTOS_FASE:-estado}"
 git config user.name "proventos-bot"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-for f in proventos_eventos.json proventos_envios.json; do
+for f in proventos_eventos.json proventos_envios.json proventos_conferencia_estado.json; do
   if [ -f "$f" ]; then git add -- "$f"; fi
 done
 rc=0; git diff --cached --quiet || rc=$?

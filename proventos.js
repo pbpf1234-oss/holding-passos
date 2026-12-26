@@ -191,12 +191,14 @@ async function rodar(opt = {}) {
         Object.assign(ant, ev); // atualiza no lugar (mesmo objeto da lista)
         if (vivo && ant.classe !== 'historico' || vivo && mud.some(m => /cancelamento|confirmacao_pagamento|alteracao_pagamento|correcao/.test(m.tipo))) pend.push({ ev: ant, cls: { classe: ant.classe }, mud }); // C-03: registra o aviso no objeto guardado
       } else Object.assign(ant, ev);
+      if (ant.origem === 'aviso_oficial' && !ev.reserva) delete ant.origem; // a B3 ja publicou o ato: volta a valer a regra normal de desaparecimento
       porChave.set(ant.chave, ant); // (A6) mantem o indice certo se a chave migrou
     }
   }
   // evento de acao com pagamento futuro que sumiu da B3 (ticker lido com sucesso): possivel cancelamento ou correcao da data-com
   for (const e of est.eventos) {
     if (vistosAgora.has(e.chave) || e.reserva || e.classeAtivo !== 'acoes' || !okB3Acao.has(e.ticker)) continue;
+    if (e.origem === 'aviso_oficial') continue; // cadastrado de aviso oficial da empresa (proventos_cadastrar.js) enquanto a B3 atrasa: sumir da B3 nao e cancelamento
     if (e.situacao === 'aprovado' && e.pagamento && e.pagamento.data && e.pagamento.data >= hoje) {
       e.situacao = 'nao_localizado'; e.historico = (e.historico || []).concat([{ em: agora.toISOString(), mudancas: [{ campo: 'situacao', tipo: 'nao_localizado' }] }]);
     }

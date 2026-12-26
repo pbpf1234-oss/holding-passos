@@ -1,0 +1,90 @@
+{
+ "versao": 1,
+ "descricao": "Avisos OFICIAIS de provento que a B3 ainda nao publicou (a lista da B3 atrasa dias) ou que ainda nao trazem valor. Cada item foi lido do texto do proprio documento da empresa (RI), nunca de noticia. node proventos_cadastrar.js grava os 'avisos' em proventos_eventos.json (idempotente); proventos_conferencia.js usa 'pendentes' e 'semEventoEsperado' para nao alertar falta que ja foi explicada. Quando a B3 publicar o mesmo ato (mesma data-com), o robo atualiza o registro no lugar.",
+ "avisos": [
+  {
+   "ticker": "BBDC3",
+   "tipo": "JCP",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.332685438,
+   "aprovadoEm": "2026-12-16",
+   "dataCom": "2026-12-28",
+   "dataEx": "2026-12-29",
+   "pagamento": {
+    "tipo": "ate",
+    "data": "2027-07-30"
+   },
+   "aliquotaAviso": 0.175,
+   "relativoA": "JCP complementares de 2026",
+   "protocolo": "1601458",
+   "categoria": "Fato Relevante",
+   "entregueEm": "2026-12-16",
+   "linkOficial": "https://filemanager-cdn.mziq.com/published/80f2e993-0a30-421a-9470-a4d5c8ad5e9f/6a117e6c-4015-491b-b870-9ae8e410bfd9",
+   "fonteRI": "Bradesco RI (bradescori.com.br), Fato Relevante de 16/12/2026, PDF de 2 paginas lido em 26/12/2026",
+   "trecho": "R$0,332685438 por acao ordinaria e R$0,365953982 por acao preferencial; acionistas inscritos em 28.12.2026 (data-base de direito); ex a partir de 29.12.2026; pagamento ate 30.7.2027 pelo valor liquido de R$0,274465486 por acao ordinaria, ja deduzido o IR na fonte de 17,5%"
+  },
+  {
+   "ticker": "SAPR4",
+   "tipo": "JCP",
+   "tipoFonte": "JRS CAP PROPRIO",
+   "valor": 0.089142377,
+   "aprovadoEm": "2026-12-17",
+   "dataCom": "2026-12-30",
+   "dataEx": "2027-01-04",
+   "pagamento": {
+    "tipo": "indefinido"
+   },
+   "relativoA": "2o semestre de 2026",
+   "protocolo": "1602051",
+   "categoria": "Aviso aos Acionistas",
+   "entregueEm": "2026-12-17",
+   "linkOficial": "https://ri.sanepar.com.br/docs/Aviso-aos-Acionistas-Sanepar-2026-12-17-HpHDMnw6.pdf",
+   "fonteRI": "Sanepar RI (ri.sanepar.com.br), Aviso aos Acionistas de 17/12/2026, lido em 26/12/2026",
+   "obs": "Data de pagamento NAO definida: 'a ser definida em Assembleia Geral Ordinaria prevista para 29 de abril de 2027'. Aliquota do IR nao informada no aviso (sujeito a IR retido na fonte, exceto imunes/isentos).",
+   "trecho": "R$ 0,081038524 por acao ordinaria e R$ 0,089142377 por acao preferencial (unit R$ 0,437608032); posicao acionaria de 30 de dezembro de 2026; ex-juros a partir de 04 de janeiro de 2027; disponibilizacao financeira em data a ser definida em AGO prevista para 29 de abril de 2027"
+  }
+ ],
+ "pendentes": [
+  {
+   "ticker": "BBSE3",
+   "protocolo": "1602636",
+   "motivo": "Fato Relevante de 18/12/2026 destina 100% do lucro de 2026 a dividendos, mas NAO traz valor por acao, data-com nem data de pagamento: 'serao informados por aviso aos acionistas, a ser divulgado quando da publicacao dos resultados do exercicio, prevista para 15.02.2027' (pagamento em ate 60 dias depois).",
+   "revisarEm": "2027-02-15",
+   "fonte": "https://www.bbseguridaderi.com.br/docs/bb-seguridade-2026-12-18-rCTBHTRt.pdf"
+  },
+  {
+   "ticker": "BBAS3",
+   "protocolo": "1587981",
+   "motivo": "Fato Relevante de 11/11/2026 (CA de 10/11): payout 2026 cai de 30% para 25% (dividendo minimo obrigatorio); NAO haverá anuncios intermediarios em 11/11 e 19/11/2026; o complemento do dividendo minimo sera anunciado em 17/02/2027, com pagamento em 10/03/2027; em 2027 nao serao declarados dividendos intermediarios. Nao ha evento a cadastrar agora.",
+   "revisarEm": "2027-02-17",
+   "fonte": "texto do PDF da CVM (protocolo 1587981), lido em 26/12/2026"
+  }
+ ],
+ "semEventoEsperado": [
+  {
+   "ticker": "PSSA3",
+   "protocolo": "1591960",
+   "motivo": "Aviso de 19/11/2026: pagamento em 27/11/2026 de provento declarado em 31/03/2026 (data-com 31/03/2026), anterior a primeira compra (02/10/2026): nao e do dono. Amostra lida do PDF em saida/proventos_auditoria/amostras (PSSA_aviso_1591960)."
+  },
+  {
+   "ticker": "PSSA3",
+   "protocolo": "1592379",
+   "motivo": "Relatorio de Proventos de 23/11/2026 do mesmo ato de 31/03/2026 (data-com anterior a primeira compra)."
+  },
+  {
+   "ticker": "CMIG4",
+   "protocolo": "1600544",
+   "motivo": "Aviso de 14/12/2026 'Pagamento da 2a parcela dos proventos': corresponde aos pagamentos de 30/12/2026 de atos com data-com anterior a primeira compra (30/10/2026), ja registrados (JCP data-com 23/12/2025 e dividendo data-com 30/04/2026). Inferido pelas datas da B3; o PDF da CVM esta bloqueado por Cloudflare."
+  },
+  {
+   "ticker": "CMIG4",
+   "protocolo": "1600353",
+   "motivo": "Relatorio de Proventos de 14/12/2026 do mesmo aviso (2a parcela de 30/12/2026, atos anteriores a primeira compra)."
+  },
+  {
+   "ticker": "PETR4",
+   "protocolo": "1587545",
+   "motivo": "Fato Relevante de 10/11/2026 anuncia a remuneracao do 3T26; o ato formal esta nos eventos da B3 aprovados em 02/12/2026 (data-com 21/12/2026: JCP 0,59366387 + JCP 0,23172427 + dividendo 0,3619396 = R$ 1,18732774 por acao, o total do 3T26). Conferido contra a lista da B3; texto da CVM bloqueado por Cloudflare."
+  }
+ ]
+}

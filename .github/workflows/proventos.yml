@@ -45,6 +45,14 @@ jobs:
           PROVENTOS_SALVAR_CMD: bash proventos_salvar.sh
         run: node proventos.js
 
+      - name: Conferencia - todo aviso de provento (CVM/Fundos.NET) tem evento? (avisa no ntfy se faltar; nao derruba o robo)
+        if: ${{ always() && github.event.inputs.simulacao != '1' }}
+        continue-on-error: true
+        env:
+          PROVENTOS_CONF_ENVIAR: "1"
+          PROVENTOS_SALVAR_CMD: bash proventos_salvar.sh
+        run: node proventos_conferencia.js
+
       - name: Salvar estado (confere que o commit chegou ao remoto; roda tambem se o robo falhou depois de reservar)
         if: ${{ always() && github.event.inputs.simulacao != '1' }}
         env:
