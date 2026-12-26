@@ -4,21 +4,16 @@ Pasta de trabalho: {{PASTA}}. Trabalhe só nela.
 ## 0. Contexto obrigatório
 Leia `CLAUDE.md`, `01_POLICY.md`, `02_PHILOSOPHY.md`, `03_DIAGRAMA_CERRADO.md`, `premissas.json` e `carteira_dados.json`.
 
-## 0.3 TRIAGEM: só chama especialista quando saiu algo novo (ordem do dono, 26/12/2026)
-Antes de chamar qualquer `Agent`, você (CEO) faz só a triagem, sem analisar nada, com o que os robôs oficiais já juntaram:
-1. `node comunicados.js` (lista oficial CVM IPE / Fundos.NET) e veja em `comunicados/*.json` os documentos com `data` desde a rodada anterior (sexta → segunda conta o fim de semana): documento novo de um ativo da carteira ou do radar (fato relevante, comunicado, resultado, relatório gerencial, informe, aviso de rendimento, assembleia). Ignore "Valores Mobiliários negociados" (rotina de diretor).
-2. `resultados.json` → `itens` com `"status": "aguardando_analise"` ou `"reanalisar": true`.
-3. `proventos_eventos.json` → eventos com `detectadoEm` ou `atualizadoEm` desde a rodada anterior.
-4. `radar_estado.json` → alertas do radar de crise enviados desde a rodada anterior (vale para o ativo citado e, se for macro, para a área da mesa 05).
-5. Área da mesa 05 (renda fixa, ETFs, ouro, Bitcoin): só se houver item 4 macro, documento novo dos ETFs ou decisão do Copom/IPCA divulgada hoje (calendário oficial do BCB/IBGE).
-Resultado: a lista **ativo → o que saiu (fonte, data)**. Na Fase 1a chame **só** os especialistas cujos ativos estão na lista, com a tarefa limitada ao que saiu; nas mesas (0.5), só as da área com novidade; o card 06 só contesta o que foi produzido. Sexta-feira os olheiros continuam (busca semanal de ideias).
-**Nada novo em nenhum ativo:** não chame nenhum `Agent`. Grave em `carteira_dados.json` → `boletim` `{ "data": "{{DATA_ISO}}", "resumo": "Sem fato novo hoje nos ativos da carteira e do radar; nenhum especialista acionado.", "advogado": "Não acionado: sem fato novo para contestar (triagem do CEO, regra do dono de 26/12/2026).", "itens": [] }`, rode `valuation.ps1` e o validador e termine. Não invente novidade para justificar rodada.
+## 0.3 VARREDURA ÚNICA DE NOTÍCIAS: um só busca, os especialistas analisam (ordem do dono, 26/12/2026)
+Os especialistas NÃO procuram notícia cada um por si. Primeiro, chame **um único** `Agent`: o **Arauto** (briefing = texto INTEGRAL de `especialistas/noticias.md`). Ele faz a varredura completa (oficial primeiro: `comunicados.js`, `resultados.json`, `proventos_eventos.json`, `radar_estado.json`; depois a internet, só desde a última varredura, com a memória `conhecimento/noticias.md` para não repassar a mesma coisa) e grava `pareceres/especialistas/noticias_{{DATA_ISO}}.md` com o bloco json `novidades[]` (ativo, fato, fonte, data, especialista). Você não analisa nada.
+Na Fase 1a chame **só** os especialistas que aparecem em `novidades[]`, com a tarefa limitada àquelas novidades (fato + fonte que o Arauto achou); nas mesas (0.5), só as da área com novidade; o card 06 só contesta o que foi produzido. Sexta-feira os olheiros continuam (busca semanal de ideias que o dono não tem).
+**Nada novo em nenhum ativo (`novidades` vazio):** não chame mais nenhum `Agent`. Grave em `carteira_dados.json` → `boletim` `{ "data": "{{DATA_ISO}}", "resumo": "Sem fato novo hoje nos ativos da carteira e do radar (varredura do Arauto); nenhum especialista acionado.", "advogado": "Não acionado: sem fato novo para contestar (varredura única do Arauto, regra do dono de 26/12/2026).", "itens": [] }`, rode `valuation.ps1` e o validador e termine. Não invente novidade para justificar rodada.
 **Ler uma vez só:** documento (PDF) já lido não se relê. Antes de mandar ler, confira `analises/<TICKER>.json → pdfsLidos[].url`, `resultados.json` e `conhecimento/<id>.md`: se o documento já está lá, o especialista reaproveita o que foi extraído. A primeira leitura completa de cada ativo (dezembro de 2026) continua valendo até sair documento novo.
 
 ## 0.4 ESCRITÓRIO DE ESPECIALISTAS (ordem do dono, 26/12/2026) — Fase 1a, ANTES das mesas
 Leia `especialistas/README.md` (organograma e tabela de cobertura) e `especialistas/org.json`.
 1. **Fase 1a:** chame a ferramenta `Agent` uma vez por especialista, em lotes paralelos de até 8 por mensagem (contextos isolados). O briefing de cada um é o texto INTEGRAL de `especialistas/<id>.md` + a tarefa abaixo. Quem participa:
-   - **só os que a triagem da seção 0.3 apontou** (ativo com algo novo); se a triagem não apontou ninguém, a Fase 1a não acontece;
+   - **só os que o Arauto apontou na seção 0.3** (ativo com algo novo); sem novidade, a Fase 1a não acontece;
    - às sextas-feiras também os olheiros `olheiro-acoes` e `olheiro-fiis`;
    - `tributario-conferente` e `design-app` não rodam no robô (são do Maestri).
    Tarefa de cada especialista: o que saiu hoje (e ontem após 18h) sobre os ativos da cobertura e o setor no Brasil e no mundo, o que muda na tese, gatilhos, e ativo de fora que esteja melhor (dica para ficar de olho); ler antes e ATUALIZAR depois `conhecimento/<id>.md` (acrescentar com data e fonte, nunca apagar); gravar o parecer em `pareceres/especialistas/<id>_{{DATA_ISO}}.md` terminando com o bloco ```json e `## FIM DO PARECER`. Não editar nenhum outro arquivo.
@@ -28,7 +23,7 @@ Leia `especialistas/README.md` (organograma e tabela de cobertura) e `especialis
 
 ## 0.5 ARQUITETURA MULTI-AGENTES OBRIGATÓRIA (leia a seção "Arquitetura Multi-Agentes" do `CLAUDE.md`)
 Você, CEO, está **PROIBIDO de fazer a análise sozinho**. A pesquisa da seção 1 é feita por subagentes:
-1. **Fase 1** (só se a triagem da seção 0.3 apontou novidade; cada mesa só se a área dela tem novidade): na MESMA mensagem, chame a ferramenta `Agent` em paralelo (contextos isolados, espelhando os cards 02-05 do Maestri): (02) Qualitativo Buffett & Cerrado e (03) Valuation & Quant sobre as 15 ações (fatos do dia; sem refazer DCF); (04) Mesa FIIs Papel & Tijolo (19 FIIs da Carteira Ideal: recorrente × não recorrente, risco de CRI, trava P/VP > 1 nos de papel, fusão LVBI11 → HGLG11);
+1. **Fase 1** (só se o Arauto apontou novidade na seção 0.3; cada mesa só se a área dela tem novidade): na MESMA mensagem, chame a ferramenta `Agent` em paralelo (contextos isolados, espelhando os cards 02-05 do Maestri): (02) Qualitativo Buffett & Cerrado e (03) Valuation & Quant sobre as 15 ações (fatos do dia; sem refazer DCF); (04) Mesa FIIs Papel & Tijolo (19 FIIs da Carteira Ideal: recorrente × não recorrente, risco de CRI, trava P/VP > 1 nos de papel, fusão LVBI11 → HGLG11);
    (05) Mesa Macro & Exterior (ETFs da B3 GPUS11/GOLD11/MUND11, Bitcoin, taxas do Tesouro do dia, bandas). Cada um devolve fatos do dia com fonte e data.
 2. **Fase 2:** com os 4 pareceres, chame o 5º `Agent` (card 06): **Advogado do Diabo & Auditoria**, para contestar cada fato/alerta e cada ativo que você pretende marcar (Quarentena, alerta danger/warn), apontando dividend traps, governança/estatais e CRIs.
 3. **Fase 3:** só então atualize `premissas.json`, rode o motor e a auditoria numérica, e decida. Grave em `boletim` o campo `"advogado": "<parecer resumido do Advogado do Diabo e sua decisão>"` — sem ele o robô descarta tudo.
@@ -48,7 +43,7 @@ Para cada item com `"status": "aguardando_analise"` ou `"reanalisar": true` (do 
 5. **Não edite `resultados.json`** (é do robô: ele copia a análise para o app e manda o texto completo ao celular na rodada seguinte). Cite cada resultado analisado em `boletim.itens` e no resumo do celular.
 
 ## 1. O que fazer (cobertura diária — NÃO refaça o DCF) — executado pelos Especialistas (Fase 1)
-**Só para os ativos que a triagem (seção 0.3) apontou**, pesquise na web (WebSearch/WebFetch) o que saiu **hoje** (e ontem após 18h):
+**O Arauto já fez a busca (seção 0.3); o especialista de cada ativo apontado** aprofunda só o fato recebido (WebSearch/WebFetch) o que saiu **hoje** (e ontem após 18h):
 - Fatos relevantes e comunicados ao mercado (CVM/RI/B3), resultados trimestrais, guidance.
 - Dividendos/JCP/rendimentos anunciados: valor por cota/ação, data-com, data de pagamento.
 - Ações: rebaixamento/elevação de rating, mudança de gestão, interferência política, processos relevantes.

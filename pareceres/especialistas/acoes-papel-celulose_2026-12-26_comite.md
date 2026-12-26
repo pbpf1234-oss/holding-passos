@@ -45,7 +45,7 @@ O 4T25 vem do Release 4T25, Anexo 1: https://api.mziq.com/mzfilemanager/v2/d/1c4
 | Dívida líquida | **R$ 23.977 mi** (bruta 33.453; caixa 9.476). **3,3x** em US$. Prazo médio 82 meses. Custo: US$ + 5,2% e 11,7% em R$ | Release 3T26 |
 | Caixa livre ajustado 12m | **R$ 40 mi** (yield de 0,2%), contra R$ 3.051 mi um ano antes | Release 3T26, p. 25 |
 | ROIC 12m | **7,8%** (11,4% um ano antes). Abaixo do custo da dívida em R$ (11,7%) | Release 3T26 |
-| Minoritários | PL dos não controladores **R$ 6.620,8 mi** (67% do PL do controlador) + R$ 2.846,6 mi a pagar a investidores de SCP | Release 3T26, Anexo 2 |
+| Minoritários | PL dos não controladores **R$ 6.620,8 mi** (67% do PL do controlador) + R$ 41,9 mi a pagar a investidores de SCP (correção do Eucalipto em 26/12/2026 após ler o release inteiro: os R$ 2.846,6 mi citados antes são IR diferido, não SCP) | Release 3T26, Anexo 2, p. 40 |
 | Valuation de mercado | Valor de mercado R$ 17,5 bi; EV R$ 48,1 bi = **6,6x** EBITDA 12m | cálculo meu, 26/12/2026 |
 
 ### Riscos

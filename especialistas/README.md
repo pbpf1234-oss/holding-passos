@@ -51,6 +51,7 @@ fora da carteira e aprende de uma sessão para outra. Sem economia de tokens.
 | Bloco | Bitcoin | Claude | BTC (3%, banda 2–4%) | 05 + 06 |
 | Farol | Olheiro de ações | Claude | setores em que o dono não tem nada (agro: TTEN3, AGRO3...; varejo, tecnologia, transporte etc.) | 06 + dono decide |
 | Bussola | Olheiro de FIIs | Claude | segmentos que o dono não tem (hospitais, educacional, hotéis, Fiagro, desenvolvimento...) | 06 + dono decide |
+| Arauto | Varredor de notícias | Claude | um só busca notícias e documentos novos de TODOS os ativos, ETFs, Bitcoin, Tesouro e macro (ordem do dono, 26/12/2026) e repassa ao especialista do ativo; não analisa | especialista do ativo |
 | Leao | Tributário (IR e DARF) | Claude | `imposto_renda.js`, aba Imposto de Renda e DARFs | Fisco |
 | Fisco | Conferente tributário | Codex | confere o Leao com fonte oficial (somente leitura) | CEO |
 | Paleta | Designer do app | Claude | visual e usabilidade de todas as telas (especifica; o CEO integra) | Lince + Sentinela |

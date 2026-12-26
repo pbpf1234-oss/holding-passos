@@ -10,14 +10,21 @@ Leia as partes com a ferramenta Read SEM o parametro pages (assim ela ve texto e
   %LOCALAPPDATA%/HoldingPP/pdfs/<TICKER>/ -- FORA do repositorio (que e publico).
 - Corta em partes de ate 10 paginas (<rotulo>_pNN-MM.pdf): a ferramenta Read le
   cada parte inteira (texto + imagem da pagina), inclusive tabelas e graficos.
-- Extrai as fotos embutidas (JPEG > 15 KB) para <rotulo>_fotos/pNN_k.jpg e grava
+- Extrai as fotos embutidas (JPEG ou imagem RGB de ao menos 150x100 px; icones e logos ficam fora) para <rotulo>_fotos/pNN_<objeto>.jpg (campo indiceAntigo = o k do nome antigo pNN_k) e grava
   <rotulo>_indice.json (paginas, partes, fotos por pagina, origem, data).
 - Nao contorna bloqueio de robo: se o site pedir verificacao (ex.: RAD da CVM com
   desafio), sai com erro e o especialista usa o PDF do site de RI oficial.
 Nada aqui vai para o git. Fotos so entram no app com autorizacao do dono.
 """
 import sys, os, re, json, datetime, urllib.request
-import pypdf
+import pypdf, zlib, struct
+
+def png(w, h, canais, px):
+    # PNG sem biblioteca extra (so zlib): linhas com filtro 0
+    lin = w * canais
+    dados = b''.join(b'\x00' + px[y * lin:(y + 1) * lin] for y in range(h))
+    bloco = lambda tipo, d: struct.pack('>I', len(d)) + tipo + d + struct.pack('>I', zlib.crc32(tipo + d) & 0xffffffff)
+    return b'\x89PNG\r\n\x1a\n' + bloco(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2 if canais == 3 else 0, 0, 0, 0)) + bloco(b'IDAT', zlib.compress(dados, 9)) + bloco(b'IEND', b'')
 
 def pasta_base():
     raiz = os.environ.get('LOCALAPPDATA') or os.path.expanduser('~')
@@ -56,11 +63,18 @@ def main():
         if not dados.startswith(b'%PDF'): print('ERRO: arquivo nao e PDF.'); sys.exit(3)
         open(arq, 'wb').write(dados)
     r = pypdf.PdfReader(arq); n = len(r.pages)
-    partes = []
-    for ini in range(0, n, 10):
-        fim = min(ini + 10, n); w = pypdf.PdfWriter()
+    partes = []; falhas = []
+    def gravar(ini, fim):
+        w = pypdf.PdfWriter()
         for k in range(ini, fim): w.add_page(r.pages[k])
-        p = os.path.join(dest, f'{rot}_p{ini+1:02d}-{fim:02d}.pdf'); w.write(p); partes.append(p)
+        p = os.path.join(dest, f'{rot}_p{ini+1:02d}-{fim:02d}.pdf'); w.write(p); return p
+    for ini in range(0, n, 10):
+        fim = min(ini + 10, n)
+        try: partes.append(gravar(ini, fim))
+        except Exception as e:
+            for k in range(ini, fim):
+                try: partes.append(gravar(k, k + 1))
+                except Exception as e2: falhas.append({'pagina': k + 1, 'erro': str(e2)[:200]})
     fdir = os.path.join(dest, rot + '_fotos'); os.makedirs(fdir, exist_ok=True)
     fotos = []
     for i, pg in enumerate(r.pages):
@@ -69,21 +83,34 @@ def main():
             xo = xo.get_object() if xo else {}
         except Exception:
             continue
-        k = 0
+        k = 0; kAnt = 0
         for nome, v in xo.items():
             o = v.get_object()
             if o.get('/Subtype') != '/Image': continue
-            f = o.get('/Filter')
-            if f not in ('/DCTDecode', ['/DCTDecode']): continue
-            raw = o._data
-            if len(raw) < 15000: continue
-            k += 1; fn = os.path.join(fdir, f'p{i+1:02d}_{k}.jpg'); open(fn, 'wb').write(raw)
-            fotos.append({'pagina': i + 1, 'arquivo': fn, 'largura': int(o.get('/Width', 0)), 'altura': int(o.get('/Height', 0)), 'bytes': len(raw)})
+            f = o.get('/Filter'); w = int(o.get('/Width', 0)); h = int(o.get('/Height', 0))
+            if w < 150 or h < 100: continue            # icone, logo, faixa decorativa
+            if f in ('/DCTDecode', ['/DCTDecode']):
+                raw = o._data
+                ant = None
+                if len(raw) >= 15000: kAnt += 1; ant = kAnt      # numeracao usada ate 26/12/2026 (pNN_k)
+                if len(raw) < 3000: continue
+                k += 1; fn = os.path.join(fdir, f'p{i+1:02d}_{str(nome).lstrip("/")}.jpg'); open(fn, 'wb').write(raw)
+            elif f in ('/FlateDecode', ['/FlateDecode']) and o.get('/BitsPerComponent') == 8 and o.get('/ColorSpace') in ('/DeviceRGB', '/DeviceGray'):
+                try: px = o.get_data()
+                except Exception: continue
+                canais = 3 if o.get('/ColorSpace') == '/DeviceRGB' else 1
+                if len(px) != w * h * canais: continue
+                raw = png(w, h, canais, px)
+                ant = None
+                k += 1; fn = os.path.join(fdir, f'p{i+1:02d}_{str(nome).lstrip("/")}.png'); open(fn, 'wb').write(raw)
+            else:
+                continue
+            fotos.append({'pagina': i + 1, 'arquivo': fn, 'nome': os.path.basename(fn), 'indiceAntigo': ant, 'largura': w, 'altura': h, 'bytes': len(raw)})
     ind = {'ticker': t, 'rotulo': rot, 'origem': fonte, 'baixadoEm': datetime.datetime.now().isoformat(timespec='seconds'),
-           'pdf': arq, 'paginas': n, 'partes': partes, 'fotos': fotos,
+           'pdf': arq, 'paginas': n, 'partes': partes, 'paginasQueNaoCortaram': falhas, 'fotos': fotos,
            'aviso': 'Arquivos locais (fora do git). Leia cada parte com a ferramenta Read. Fotos so vao para o app com autorizacao do dono.'}
     json.dump(ind, open(os.path.join(dest, rot + '_indice.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print(f'OK {t} {rot}: {n} paginas, {len(partes)} partes, {len(fotos)} fotos')
+    print(f'OK {t} {rot}: {n} paginas, {len(partes)} partes, {len(fotos)} fotos' + (f', {len(falhas)} paginas nao cortaram (ver indice; leia o PDF inteiro pelo caminho em pdf)' if falhas else ''))
     for p in partes: print('  parte', p)
     print('  indice', os.path.join(dest, rot + '_indice.json'))
 
