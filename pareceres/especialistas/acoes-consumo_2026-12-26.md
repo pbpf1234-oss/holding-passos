@@ -137,41 +137,98 @@ Dados do Fundamentus com cotação de 23/12/2026.
 - **Para o 03:** conferir o FCFE real (caixa operacional − capex) contra o FCFE do motor para a Ambev.
 - **Para o 06:** o contraponto que importa em ABEV3 é a concorrência da Heineken com CEO novo e o GLP-1 genérico, mais do que o IS de 2027.
 
+## Atualização (2a passada, 26/12/2026)
+Pedido do dono: resolver com fonte primária (link e data) os itens "não confirmado" da primeira rodada. Detalhes e tabelas em `conhecimento/acoes-consumo.md` (seção "Segunda passada"). Contas marcadas "conta minha" são aritmética sobre números dos releases, não números da Ambev. Nenhuma ordem de compra ou venda.
+
+### O que mudou em relação ao 1º estudo
+1. **Fluxo de caixa livre real: confirmado, e é bem maior que o lucro.**
+   - Fonte: demonstração de fluxo de caixa do [release do 4T25, 12/02/2026](https://www.sec.gov/Archives/edgar/data/1565025/000129281426000333/abevpr4q25_6k.htm) e do [release do 3T26, 29/10/2026](https://www.sec.gov/Archives/edgar/data/1565025/000129281426005034/abevpr3q26_6k.htm) (6-K na SEC).
+   - **2025:** caixa das operações de R$ 24.450,3 mi, capex de R$ 4.590,5 mi, FCF de R$ 19.859,8 mi (124% do lucro reportado de R$ 15.988,4 mi).
+   - **12 meses até set/2026 (4T25 + 9M26, conta minha):** caixa das operações R$ 28.802,2 mi − capex R$ 4.110,0 mi = **FCF de R$ 24.692,2 mi**, cerca de R$ 1,60 por ação, 10,7% sobre os R$ 14,99. É 151% do lucro normalizado dos 12 meses (R$ 16.337,8 mi). Depois dos arrendamentos: R$ 23.559,3 mi (R$ 1,53 por ação, 10,2%).
+   - **Cautelas (por que não dá para capitalizar o número inteiro):**
+     - o capital de giro contribuiu com +R$ 831,6 mi no período (fornecedores +R$ 1.713,1 mi);
+     - os juros do caixa entram no número: R$ 884,8 mi líquidos;
+     - o capex caiu 16,2% nos 9M26 e o dos 12 meses é 62% da depreciação e amortização (R$ 6.641,6 mi); com arrendamentos, 79%: parte do FCF é investimento adiado.
+   - **Devolução ao acionista:** nos 12 meses, R$ 15.614,2 mi em caixa (dividendos e JCP R$ 12.251,5 mi + recompra R$ 3.362,7 mi), 63% do FCF. Em 2025 foram R$ 22.324,3 mi, 112% do FCF (por isso o caixa caiu de R$ 28,6 bi para R$ 18,6 bi).
+   - **Recado para a mesa 03:** com LPA de cerca de R$ 1,02 e reinvestimento de cerca de 20%, o FCFE da fórmula da casa fica perto de R$ 0,81 por ação (conta minha, o g exato do motor não li). O FCF real é cerca do dobro. **Não refiz o DCF**; cabe à mesa 03 decidir quanto do excesso é sustentável.
+2. **Imposto Seletivo: li o texto da lei e a conclusão se confirma.**
+   - Fonte: [MP 1.399, de 04/11/2026 (Planalto)](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1399.htm) e [Exposição de Motivos EXM 2323/2026/MF, 29/10/2026](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/exm/exm-mp-1399-26.pdf).
+   - **Anexo IV:** cerveja de malte (NCM 22.03) = alíquota inicial 3,9% × fator 1,07 = **4,2%**, sem parte específica. O 3,9% é o IPI da TIPI vigente (art. 3º, § 1º, III; TIPI do Decreto 11.158/2022, 2203.00.00 = 3,9%, [espelho Lefisc](https://www.lefisc.com.br/regulamentos/tipi/page.aspx?id=22)). Isso resolve o "IPI não confirmado" e o "motivo da diferença".
+   - **Por que 1,07:** o IPI é calculado sobre valor com ICMS, PIS e Cofins dentro; o IS é calculado sobre o valor líquido deles. Os fatores existem para "neutralizar essa diferença e preservar, em termos de médias nacionais, as atuais alíquotas efetivas" (EXM §§ 34–35). Ou seja, 2027 é neutro por desenho; a neutralidade é "em média nacional", e o efeito exato no mix da Ambev não está confirmado.
+   - **Vigência:** efeitos a partir de 02/02/2027, com o IPI indo a zero ao mesmo tempo (art. 19; EXM § 2). Projeto de lei com as alíquotas de 2028 em diante: **até 31/05/2027** (art. 15).
+   - **Achado novo, e é o risco de verdade:** a EXM § 11 diz que a LC 214/2025 prevê "fixação escalonada das alíquotas... entre 2029 e 2033" para incorporar o diferencial que hoje está no ICMS (fumígenos, bebidas alcoólicas e açucaradas). O tamanho dessa rampa para cerveja **não está confirmado** (depende do Anexo XVII da LC 214/2025, que não li, e do PL de 2027).
+   - Cerveja sem álcool (2202.91.00, IPI de 3,9%) não aparece no Anexo IV da MP; se fica fora do IS, é a confirmar no Anexo XVII da LC 214/2025.
+3. **Correção de um erro meu: o "+2,7%" da Nielsen.**
+   - O release do 3T26 diz: indústria de cerveja cresceu "aproximadamente 4%" no 3T26; **somando 2T26 e 3T26**, a indústria cresceu 1,3% e o volume da Ambev, +2,7%, "refletindo principalmente ganhos sequenciais de participação". No acumulado do ano (YTD26): volume +2,1% contra indústria "ainda levemente negativa", ganhos de participação de um dígito baixo.
+   - Ou seja, os +2,7% não são do 3T26 sozinho, como eu tinha lido. No trimestre isolado, +0,5% (faturado) contra cerca de +4% da indústria; o release ainda afirma ganho de participação "sequencialmente e contra o ano anterior". A conciliação (faturamento da Ambev contra venda ao consumidor medida pela Nielsen, estoque de distribuidor) **não está no release**.
+   - Todos esses números de participação são **da Ambev citando a Nielsen**; não li a base da Nielsen.
+   - Efeito na tese: o quadro de 2026 é de **ganho de participação no acumulado do ano**, mais favorável do que o "volume andando de lado" do 3T26 isolado. Isso enfraquece, mas não elimina, o ponto de "volume parado" do parecer original.
+4. **Custo e hedge.**
+   - Custo caixa/hl consolidado (sem marketplace) subiu **6,5%** no 3T26 ([6-K do 3T26](https://www.sec.gov/Archives/edgar/data/1565025/000129281426005034/abevpr3q26_6k.htm)); guidance de 2026 de Brasil Cerveja (+4,5% a +7,5%) mantido. A diretoria cita "alumínio e diesel" como ventos contrários e cerca de R$ 450 mi de ganhos de produtividade fora de commodities no acumulado (transcrição de terceiros, [TickerTrends](https://tickertrends.io/transcripts/ABEV3.SA/Q3-earnings-transcript-2026)).
+   - **Hedge de alumínio:** no [20-F de 2025](https://www.sec.gov/Archives/edgar/data/1565025/000129281426000640/abevform20f_2025.htm) (tabela de derivativos de commodities), em 31/12/2025 havia R$ 3.725,5 mi de nocional de alumínio, **todos vencendo em 2026**, e **zero para 2027**. O 6-K do 3T26 só afirma o hedge de **BRL/USD** de 2027 inteiro. Compra de hedge de alumínio para 2027 durante 2026: **não confirmada**.
+   - **Guidance de custo de 2027:** não divulgado. O de 2026 saiu junto do resultado do 4T25 (fevereiro de 2026), então o de 2027 deve sair com o 4T26 (inferência pelo padrão).
+5. **Calendário e controle.**
+   - Resultado do 4T26: **18/02/2027** ([calendário do RI da Ambev](https://ri.ambev.com.br/calendario-de-eventos/)).
+   - A AB InBev detém **62,3%** do capital total e votante da Ambev (indireto, sem tesouraria) e, com a Fundação Zerrenner, **72,6%**, em 18/02/2026 ([20-F 2025 da Ambev](https://www.sec.gov/Archives/edgar/data/1565025/000129281426000640/abevform20f_2025.htm), Item 7). Controle firme, sem sinal de disputa.
+
+### Recomendação (mantida)
+**AGUARDAR ABEV3 PORQUE** o preço (R$ 14,99) segue quase o dobro do preço máximo do motor (R$ 7,62) e acima do Bazin (R$ 8,83), e o motor é a régua da casa. O que muda é o tamanho do ponto de interrogação: o FCF real (R$ 1,60 por ação nos 12 meses) é cerca do dobro do FCFE da fórmula, parte dele por capital de giro, juros do caixa e capex adiado. Se a mesa 03 refizer o DCF com um fluxo sustentável e o resultado chegar perto do preço, a tese vira COMPRAR; hoje, não.
+- **Teto de exposição:** 5% e risco baixo, sem mudança.
+- **Gatilhos para COMPRAR** (acrescentados): (a) DCF refeito pela mesa 03 com FCF sustentável, **agora com o capex confirmado (R$ 4,6 bi em 2025)**; (b) o 4T26 (18/02/2027) com guidance de custo de 2027 benigno e ritmo da recompra (190 mi de ações).
+- **Gatilhos para REDUZIR o teto** (refinados): o PL do IS de 2028 até 31/05/2027 com alíquota de cerveja bem acima de 4,2%, **ou** a rampa de 2029–2033 da LC 214/2025 mostrando um salto grande para cerveja.
+
+### O que continua NÃO confirmado
+- Situação da Petrópolis em 2026 (só: plano homologado em 24/10/2023, [Valor](https://valor.globo.com/empresas/noticia/2023/10/24/justia-homologa-plano-de-recuperao-judicial-da-cervejaria-petrpolis.ghtml); financiamento de R$ 328 mi do Banco Original em jan/2025, [SuperVarejo](https://www.supervarejo.com.br/industria/grupo-petropolis-acerta-financiamento-de-r-328-milhoes-com-donos-da-jbs)).
+- Dívida líquida/EBITDA da AB InBev no 3T26 (o [6-K](https://www.sec.gov/Archives/edgar/data/0001668717/000119312526437051/d159047dex991.htm) não traz a razão).
+- Rampa do IS de 2029–2033 para cerveja; PL de 2028.
+- Compra de hedge de alumínio para 2027 e guidance de custo de 2027.
+- Impacto de GLP-1 em cerveja no Brasil; conciliação do +0,5% faturado com a Nielsen no 3T26 isolado; base da Nielsen.
+- O g exato do FCFE do motor (não li o motor).
+
 ```json
 {
   "especialista": "acoes-consumo",
   "codinome": "Lupulo",
   "data": "2026-12-26",
+  "rodada": "2a passada",
   "ativos": {
     "ABEV3": {
       "ticker": "ABEV3",
       "recomendacao": "AGUARDAR",
-      "porque": "AGUARDAR ABEV3 PORQUE o negocio e de primeira linha (caixa liquido R$ 19,2 bi, margem EBITDA 33,7%, ROIC 20,7%), mas o preco de R$ 14,99 esta cerca de 2x o preco maximo do motor (R$ 7,62) e acima do Bazin (R$ 8,83), o volume de Cerveja Brasil voltou a +0,5% no 3T26 e o payout de 2026 caiu para ~72% do lucro (Itau BBA). O Imposto Seletivo de 2027 (4,2%) apenas substitui o IPI; o risco tributario real e a lei de 2028.",
+      "porque": "AGUARDAR ABEV3 PORQUE o negocio e de primeira linha (caixa liquido R$ 19,2 bi, margem EBITDA 33,7%, ROIC 20,7%), mas o preco de R$ 14,99 esta cerca de 2x o preco maximo do motor (R$ 7,62) e acima do Bazin (R$ 8,83). O FCF real dos 12 meses ate set/2026 (R$ 24,7 bi, ~R$ 1,60/acao, 151% do lucro normalizado) e cerca do dobro do FCFE da formula da casa, mas inclui capital de giro (+R$ 0,8 bi), juros do caixa (+R$ 0,9 bi liquidos) e capex adiado (62% da D&A); cabe a mesa 03 refazer o DCF com fluxo sustentavel. Volume: +0,5% no 3T26 isolado, mas +2,7% em 2T+3T contra industria +1,3% e ganho de participacao no ano (Ambev citando Nielsen). O Imposto Seletivo de 2027 (3,9% x 1,07 = 4,2%) apenas substitui o IPI por desenho; o risco real e a lei de 2028 e a rampa 2029-2033 da LC 214.",
       "risco": "baixo",
       "tetoExposicaoPct": 5.0,
       "consenso": {
         "tetoExposicaoPct": 5.0,
         "risco": "baixo",
-        "racional": "Qualidade de nucleo (caixa liquido, moat de distribuicao, ROIC > 20%) segura o teto em 5%; nao sobe porque o preco nao da margem e o volume Brasil esta parado. Se o preco chegar perto de R$ 8 ou o 4T26 mostrar volume acima da industria com custo 2027 benigno, pode voltar a 6%."
+        "racional": "Qualidade de nucleo (caixa liquido, moat de distribuicao, ROIC > 20%, FCF de R$ 24,7 bi em 12 meses) segura o teto em 5%; nao sobe porque o preco nao da margem pelo motor e parte do FCF e giro, juros do caixa e capex adiado. Se a mesa 03 refizer o DCF com FCF sustentavel e o preco chegar perto, ou o 4T26 (18/02/2027) trouxer guidance de custo 2027 benigno, pode voltar a 6%."
       },
-      "gatilho": "Comprar perto de R$ 7,62-8,83 (preco maximo/Bazin), ou revisao do DCF pela mesa 03 com o FCFE real (CFO - capex) se o capex confirmado mostrar caixa livre bem acima do motor, ou 4T26 (fev/2027) com volume Cerveja Brasil acima da industria e guidance de custo 2027 benigno. Reduz teto: PL do IS 2028 com aliquota de cerveja bem acima de 4,2%, guerra de preco da Heineken, duas leituras seguidas de perda de share (Nielsen).",
+      "gatilho": "Comprar perto de R$ 7,62-8,83 (preco maximo/Bazin), ou DCF refeito pela mesa 03 com FCF sustentavel (capex 2025 confirmado em R$ 4,59 bi; FCF 12m R$ 24,7 bi), ou 4T26 (18/02/2027) com guidance de custo 2027 benigno e recompra de 190 mi de acoes em ritmo. Reduz teto: PL do IS 2028 (ate 31/05/2027) com aliquota de cerveja bem acima de 4,2%, rampa 2029-2033 da LC 214 com salto grande para cerveja, guerra de preco da Heineken, duas leituras seguidas de perda de share (Nielsen).",
       "statusSugerido": "Saudável",
+      "fcf12mReaisMi": 24692.2,
+      "fcf12mPorAcaoReais": 1.60,
+      "capex2025ReaisMi": 4590.5,
       "naoConfirmado": [
-        "capex 2025 / FCF real",
-        "hedge de aluminio e guidance de custo 2027",
-        "market share 2026 (Nielsen) e conciliacao +0,5% x +2,7% do release",
-        "IPI atual da cerveja em decreto oficial (3,9% so por fonte secundaria)",
-        "impacto de GLP-1 em cerveja no Brasil"
+        "situacao da Petropolis em 2026",
+        "divida liquida/EBITDA da AB InBev no 3T26",
+        "rampa do IS 2029-2033 para cerveja e PL de 2028",
+        "hedge de aluminio para 2027 (zero em 31/12/2025; BRL/USD 2027 travado) e guidance de custo 2027",
+        "impacto de GLP-1 em cerveja no Brasil",
+        "conciliacao do +0,5% faturado com a Nielsen no 3T26 isolado; base da Nielsen",
+        "g exato do FCFE do motor"
       ],
       "fontes": [
-        "https://www.sec.gov/Archives/edgar/data/0001565025/000129281426005034/abevpr3q26_6k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1565025/000129281426005034/abevpr3q26_6k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1565025/000129281426000333/abevpr4q25_6k.htm",
+        "https://www.sec.gov/Archives/edgar/data/1565025/000129281426000640/abevform20f_2025.htm",
+        "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1399.htm",
+        "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/exm/exm-mp-1399-26.pdf",
+        "https://www.lefisc.com.br/regulamentos/tipi/page.aspx?id=22",
+        "https://ri.ambev.com.br/calendario-de-eventos/",
         "https://www.fundamentus.com.br/detalhes.php?papel=ABEV3",
         "https://investidor10.com.br/noticias/ambev-abev3-libera-r-6-bi-em-dividendos-mas-frustra-mercado-e-acao-cai-124419/",
-        "https://fenacon.org.br/reforma-tributaria/medida-provisoria-regulamenta-o-imposto-seletivo-para-2027/",
-        "https://www.reformatributaria.com/impostoseletivo/urgente-governo-publica-mp-do-imposto-seletivo-saiba-as-aliquotas/",
         "https://www.sec.gov/Archives/edgar/data/0001668717/000119312526437051/d159047dex991.htm",
         "https://investnews.com.br/negocios/heineken-reverte-queda-brasil-cerveja/",
-        "https://investidor10.com.br/noticias/lucro-liquido-da-ambev-abev3-recua-quase-10-no-4t25-118588/",
         "https://www.meusdividendos.com/acao/ABEV3",
         "https://visnoinvest.com.br/stocks/ABEV3/dividends"
       ]
