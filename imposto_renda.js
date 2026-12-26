@@ -28,6 +28,10 @@
     tesouro: { grupo: '04', codigo: '02' }, cripto: { grupo: '08', codigo: '01' },
     fiInfra: { grupo: null, codigo: null, candidato: null }   // FI-Infra/Fiagro (cadastrados como fiis): sem confirmacao dupla ainda
   };
+  // Nomes oficiais (programa IRPF 2026 v1.5, lib/resources/tipoBens.xml, COL5 = grupo e COL2 = codigo; conferido em 26/12/2026).
+  // So para os codigos confirmados acima: codigo "a conferir" nao ganha nome, para nao parecer confirmado.
+  const NOME_GRUPO = { '01': 'Bens Imóveis', '02': 'Bens Móveis', '03': 'Participações Societárias', '04': 'Aplicações e Investimentos', '05': 'Créditos', '06': 'Depósito à Vista e Numerário', '07': 'Fundos', '08': 'Criptoativos', '99': 'Outros Bens e Direitos' };
+  const NOME_CODIGO = { '03/01': 'Ações (inclusive as listadas em bolsa)', '04/02': 'Títulos públicos e privados sujeitos à tributação (Tesouro Direto, CDB, RDB e Outros)', '07/03': 'Fundos de Investimento Imobiliário (FII) - Lei 8.668/1993', '08/01': 'Criptoativo Bitcoin - BTC' };
   const ehInfra = a => !!a && a.classe === 'fiis' && /infra|fiagro/i.test(String(a.setor || '') + ' ' + String(a.tipo || ''));
   const CODIGOS_RENDA = { dividendo: { codigo: '09' }, fii: { codigo: '99' }, jcp: { codigo: '10' } };
   const LIMITE_ISENCAO_MES = 20000;
@@ -111,7 +115,7 @@
       const nome = a.nome || a.ticker;
       const disc = `${qtdTxt(q31 != null ? q31 : q)} ${NOME_CLASSE[a.classe]} ${a.ticker} - ${nome}` + (cnpj ? `, CNPJ ${cnpj}` : '') +
         `. Custo de aquisicao em 31/12/${anoBase}: ${custo31 == null ? 'nao calculado' : brl(custo31)} (quantidade x preco medio, nunca valor de mercado).`;
-      bens.push({ grupo: cc.grupo || null, codigo: cc.codigo || null, candidato: cc.candidato || null, ticker: a.ticker, nome, classe: a.classe, moeda: a.moeda || 'BRL', cnpj, qtd: q31 != null ? q31 : q,
+      bens.push({ grupo: cc.grupo || null, codigo: cc.codigo || null, grupoNome: cc.grupo && cc.codigo ? NOME_GRUPO[cc.grupo] || null : null, codigoNome: cc.grupo && cc.codigo ? NOME_CODIGO[cc.grupo + '/' + cc.codigo] || null : null, candidato: cc.candidato || null, ticker: a.ticker, nome, classe: a.classe, moeda: a.moeda || 'BRL', cnpj, qtd: q31 != null ? q31 : q,
         custo31dezAnterior: custoAnt, custo31dez: custo31, discriminacao: disc });
     }
     if (ign.length) av(`Saldos em conta (${ign.join(', ')}) ficam fora de Bens e Direitos neste modulo: use o saldo de 31/12 do extrato (Grupo 06, Codigo 01 - fonte oficial acima).`);

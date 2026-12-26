@@ -602,7 +602,7 @@ details.res-it a { color: var(--em); }
 .pf .at-r { gap: 3px; }
 .tbar { position: sticky; bottom: calc(74px + var(--safe-b)); z-index: 5; }
 .ptag { display: inline-block; padding: 2px 9px; border-radius: var(--r-pill); font-size: var(--t-xs); font-weight: 700; }
-.ptag.pg { background: rgb(var(--ok-rgb) / .14); color: var(--ok); } .ptag.ar { background: rgb(var(--gold-rgb) / .16); color: var(--gold-d); }
+.ptag.pg { background: rgb(var(--ok-rgb) / .14); color: var(--ok); } .ptag.bad { background: rgb(var(--bad-rgb) / .12); color: var(--bad); } .ptag:not(.pg):not(.ar):not(.bad) { background: rgb(var(--fg-rgb) / .06); color: var(--mut); } .ptag.ar { background: rgb(var(--gold-rgb) / .16); color: var(--gold-d); }
 :root[data-theme=dark] .ptag.ar { color: var(--gold); }
 .fil.wrap { flex-wrap: wrap; overflow: visible; margin: 4px 0; padding: 0; }
 .pbt { grid-template-columns: repeat(3, 1fr); gap: 6px; } .pbt button { padding: 12px 4px 10px; font-size: var(--t-xs); }

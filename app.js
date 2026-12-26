@@ -1871,6 +1871,7 @@ const MAIS = [
   ['agenda', 'Agenda de dividendos', 'Data com e pagamento dos seus ativos', 'M5 5h14v15H5zM5 9h14M9 3v4M15 3v4'],
   ['notif', 'Notificações', 'Proventos recebidos, chegando e data com', 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20h4'],
   ['metas', 'Metas', 'Objetivos de proventos e patrimônio', 'M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 11a1 1 0 1 0 1 1M14 10l7-7'],
+  ['carteiras', 'Carteiras recomendadas', 'Montadas pelas mesas, contestadas pelo Advogado', 'M4 7h16v12H4zM9 7V5h6v2M4 12h16'],
   ['ideias', 'Ideias dos olheiros', 'O que você pode estar deixando passar', 'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z'],
   ['rank', 'Rankings', 'Altas e baixas da sua carteira', 'M5 20V10M12 20V4M19 20v-7'],
   ['calc', 'Calculadora', 'Juros compostos com aporte mensal', 'M6 3h12v18H6zM9 7h6M9 12h1M14 12h1M9 16h1M14 16h1'],
@@ -1879,17 +1880,49 @@ const MAIS = [
 function rMais(el) {
   const nN = notifItens().filter(x => !notifLidas().has(x.k)).length;
   el.innerHTML = `<div class="sub-in"><div class="mais-g">${MAIS.map(([k, t, s, d]) => `<button class="card mais-c" data-mais="${k}"><span class="mais-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${k === 'notif' && nN ? `<i>${nN}</i>` : ''}</span><b>${t}</b><small>${s}</small></button>`).join('')}</div>
-    <p class="sm mut" style="margin:4px 4px 12px">Sem fonte de dados no app (por isso ficaram de fora): notícias, carteiras recomendadas, rankings do mercado inteiro, buscar qualquer ativo da bolsa, integração direta com a B3 e compartilhar carteira.</p></div>`;
+    <p class="sm mut" style="margin:4px 4px 12px">Sem fonte de dados no app (por isso ficaram de fora): notícias, rankings do mercado inteiro, buscar qualquer ativo da bolsa, integração direta com a B3 e compartilhar carteira.</p></div>`;
   $$('[data-mais]', el).forEach(b => b.onclick = () => maisAbrir(b.dataset.mais));
 }
 function maisAbrir(k) {
   if (k === 'cfg') return configurar();
   const t = (MAIS.find(m => m[0] === k) || [])[1] || '';
-  pgAbrir(t, { ir: pIR, darf: pDarf, agenda: pAgenda, notif: pNotif, metas: pMetas, ideias: pIdeias, rank: pRank, calc: pCalc }[k]);
+  pgAbrir(t, { ir: pIR, darf: pDarf, agenda: pAgenda, notif: pNotif, metas: pMetas, carteiras: pCarteiras, ideias: pIdeias, rank: pRank, calc: pCalc }[k]);
 }
 
 // ── Ideias dos olheiros (Farol = ações, Bussola = FIIs): contestadas pelo Advogado do Diabo; só para ficar de olho ──
 // Preço desde a dica: só quando o ativo tem cotação no app (carteira/radar); senão "sem dado". Nunca entra sozinha no plano de aporte.
+// Carteiras recomendadas (pedido do dono, 26/12/2026): montadas pelas mesas 02-05 com a régua da casa e contestadas pelo 06.
+// Só leitura: não mudam metas, plano de aporte nem carteira. Sem arquivo = "ainda não montadas"; nada é estimado no app.
+let CR_SEL = null;
+async function pCarteiras(box) {
+  box.innerHTML = '<div class="card"><p class="sm mut">Carregando…</p></div>';
+  let J = null; try { J = await getJSON('carteiras_recomendadas.json', 15000); } catch (e) { J = null; }
+  const L = J && Array.isArray(J.carteiras) ? J.carteiras.filter(c => c && c.id && c.titulo) : null;
+  if (!L) { box.innerHTML = '<div class="card"><h2>Carteiras recomendadas</h2><p class="sm mut">Não deu para carregar as carteiras agora (sem internet ou ainda não publicadas).</p><button class="btn sm" data-crre>Tentar de novo</button></div>'; const b = $('[data-crre]', box); if (b) b.onclick = () => pCarteiras(box); return; }
+  if (!L.length) { box.innerHTML = '<div class="card"><h2>Carteiras recomendadas</h2><p class="sm mut">Ainda não montadas.</p></div>'; return; }
+  const tem = tk => S.ativos.some(a => a.ticker === tk && a.qtd > 0);
+  const dS = x => /^\d{4}-\d{2}-\d{2}/.test(String(x || '')) ? esc(dBR(String(x).slice(0, 10))) : 'sem data';
+  const nv = { baixo: 'pg', medio: 'ar', médio: 'ar', alto: 'bad' };
+  const pinta = () => {
+    if (!L.some(c => c.id === CR_SEL)) CR_SEL = L[0].id;
+    const c = L.find(x => x.id === CR_SEL), its = Array.isArray(c.itens) ? c.itens : [], adv = c.advogado || {}, at = Array.isArray(adv.ataques) ? adv.ataques : [];
+    const soma = its.reduce((s, x) => s + (+x.peso || 0), 0);
+    box.innerHTML = `<div class="cpills">${L.map(x => `<button data-crs="${esc(x.id)}" class="${x.id === CR_SEL ? 'on' : ''}">${esc(x.titulo)}</button>`).join('')}</div>
+      <div class="card"><h2>${esc(c.titulo)}</h2>${c.tema ? `<p class="sm">${esc(c.tema)}</p>` : ''}
+        <p class="sm mut">Régua: ${esc(c.regua || 'sem dado')}</p>
+        <p class="sm mut">Montada por ${esc(c.montadaPor || 'sem dado')} · contestada por ${esc(c.contestadaPor || 'ainda não contestada')} · ${dS(c.data)}</p>
+        ${!its.length ? `<p><b>Nenhum ativo passou na régua da casa.</b> ${esc(c.semNada || '')}</p>` : its.map(x => `<div class="ir-b"><div class="row sp"><span>${logoHTML(x.ticker, 'sm')} <b>${esc(x.ticker)}</b> <small class="mut">${esc(x.nome || '')}</small></span><b>${Number.isFinite(+x.peso) ? nf(+x.peso, 1) + '%' : 'sem dado'}</b></div>
+          <div class="row" style="gap:6px;margin:4px 0;flex-wrap:wrap">${tem(x.ticker) ? '<span class="ptag pg">você tem</span>' : '<span class="ptag">você não tem</span>'}${x.nivelRisco ? `<span class="ptag ${nv[String(x.nivelRisco).toLowerCase()] || ''}">risco ${esc(x.nivelRisco)}</span>` : ''}</div>
+          <p class="sm">${esc(x.motivo || 'sem dado')}</p><p class="sm"><b>Risco:</b> ${esc(x.risco || 'sem dado')}</p>
+          ${x.numeros ? `<p class="sm mut">${esc(x.numeros)}</p>` : ''}<p class="sm mut">Fonte: ${esc(x.fonte || 'sem fonte')} · dado de ${dS(x.dataDado)}</p></div>`).join('')}
+        ${its.length && Math.abs(soma - 100) > 0.5 ? `<p class="sm mut">Os pesos somam ${nf(soma, 1)}% (deveriam somar 100%).</p>` : ''}
+        ${Array.isArray(c.naoConfirmado) && c.naoConfirmado.filter(Boolean).length ? `<p class="sm mut"><b>Não confirmado:</b> ${c.naoConfirmado.filter(Boolean).map(s => esc(String(s))).join(' · ')}</p>` : ''}</div>
+      ${adv.resumo || at.length ? `<div class="card"><h2>Advogado do Diabo</h2>${adv.resumo ? `<p class="sm">${esc(adv.resumo)}</p>` : ''}${at.map(a => `<p class="sm"><b>${esc(a.ticker || '')}</b>: ${esc(a.ataque || '')}${a.decisao ? ` <span class="mut">— decisão: ${esc(a.decisao)}</span>` : ''}</p>`).join('')}</div>` : ''}
+      <p class="sm mut" style="margin:4px 4px 16px">Só para olhar: não muda suas metas, o plano de aporte nem a carteira, e não é ordem de compra. Análise das mesas da Holding com a régua da casa${J.geradoEm ? ' · publicada em ' + dS(J.geradoEm) : ''}.</p>`;
+    $$('[data-crs]', box).forEach(b => b.onclick = () => { CR_SEL = b.dataset.crs; pinta(); });
+  };
+  pinta();
+}
 function pIdeias(box) {
   const L = ((S.dados && S.dados.ideias) || []).slice();
   const pxDe = tk => { const a = S.ativos.find(k => k.ticker === tk); return a && a.precoVivo > 0 && a.precoVivoEm ? { p: +a.precoVivo, em: String(a.precoVivoEm) } : null; };   // só cotação ao vivo com data; preço-base do Comitê não é "hoje"
@@ -1941,7 +1974,7 @@ async function pIR(box) {
   const tot = arr => arr.reduce((s, x) => s + (x.valor || 0), 0);
   const nOp = (sec.operacoesComuns.meses || []).length, nFii = (sec.fii.meses || []).length;
   const resumoCards = [['bens', 'Bens e Direitos', sec.bens.length + ' item(ns) pelo custo'], ['isentos', 'Rendimentos Isentos e Não Tributáveis', brl(tot(sec.isentos)) + ' · dividendos e rendimentos de FII'], ['exclusiva', 'Tributação Exclusiva/Definitiva', brl(tot(sec.exclusiva)) + ' · JCP líquido'], ['operacoes', 'Operações Comuns / Day Trade', nOp ? nOp + ' mês(es) com venda' : 'nenhuma venda no ano'], ['fii', 'Operações em FII ou Fiagro', nFii ? nFii + ' mês(es) com venda' : 'nenhuma venda no ano'], ['exterior', 'Rendimentos e ganhos no exterior', sec.exterior.length ? sec.exterior.length + ' venda(s)' : 'nenhuma venda no ano']];
-  const cod = b => b.grupo && b.codigo ? `Grupo ${b.grupo} · Código ${b.codigo}` : 'Código a conferir no programa da Receita';
+  const cod = b => b.grupo && b.codigo ? `Grupo ${b.grupo}${b.grupoNome ? ' – ' + b.grupoNome : ''} · Código ${b.codigo}${b.codigoNome ? ' – ' + b.codigoNome : ''}` : 'Código a conferir no programa da Receita (ainda não confirmado)';
   const corpo = () => {
     if (irSec === 'resumo') return `<div class="card"><h2>Declaração ${ano + 1} <small class="mut">(ano-base ${ano})</small></h2>${resumoCards.map(([k, t, s]) => `<div class="ir-c"><div><b>${t}</b><small>${s}</small></div><label class="sw"><input type="checkbox" data-irf="${k}" ${irFeita(ano, k) ? 'checked' : ''}><span></span></label><button class="btn ghost sm" data-irv="${k}">Visualizar</button></div>`).join('')}<p class="sm mut">A chave “Preenchida” só marca neste aparelho o que você já passou para o programa da Receita.</p></div>
       <div class="card"><h2>Passo a passo</h2><ol class="ir-p">${R.passos.map(p => `<li>${esc(p.replace(/^\d\)\s*/, ''))}</li>`).join('')}</ol></div>
@@ -1976,7 +2009,7 @@ async function pIR(box) {
 }
 function irBaixar(R) {
   const L = [`IMPOSTO DE RENDA ${R.exercicio} (ano-base ${R.anoBase}) — Holding Paulo Passos`, `Fonte dos códigos: ${R.fonte.documento} ${R.fonte.url}`, '', 'BENS E DIREITOS'];
-  for (const b of R.secoes.bens) L.push(`${b.grupo || '??'}/${b.codigo || '??'}\t${b.ticker}\t${b.cnpj || (IR_CNPJ || {})[b.ticker] || 'CNPJ sem dado'}\t31/12/${R.anoBase - 1}: ${b.custo31dezAnterior != null ? nf(b.custo31dezAnterior, 2) : 'sem dado'}\t31/12/${R.anoBase}: ${b.custo31dez != null ? nf(b.custo31dez, 2) : 'sem dado'}\t${b.discriminacao || ''}`);
+  for (const b of R.secoes.bens) L.push(`${b.grupo && b.codigo ? `${b.grupo}/${b.codigo}${b.grupoNome ? ' ' + b.grupoNome : ''}${b.codigoNome ? ' - ' + b.codigoNome : ''}` : 'codigo a conferir' + (b.candidato ? ' (candidato ' + b.candidato + ')' : '')}\t${b.ticker}\t${b.cnpj || (IR_CNPJ || {})[b.ticker] || 'CNPJ sem dado'}\t31/12/${R.anoBase - 1}: ${b.custo31dezAnterior != null ? nf(b.custo31dezAnterior, 2) : 'sem dado'}\t31/12/${R.anoBase}: ${b.custo31dez != null ? nf(b.custo31dez, 2) : 'sem dado'}\t${b.discriminacao || ''}`);
   L.push('', 'RENDIMENTOS ISENTOS'); for (const x of R.secoes.isentos) L.push(`${x.codigo || '??'}\t${x.ticker}\t${x.descricao}\t${nf(x.valor, 2)}`);
   L.push('', 'TRIBUTAÇÃO EXCLUSIVA'); for (const x of R.secoes.exclusiva) L.push(`${x.codigo || '??'}\t${x.ticker}\t${x.descricao}\t${nf(x.valor, 2)}`);
   const mesL = (tit, M) => { L.push('', tit); if (!M.length) L.push('nenhuma venda no ano'); for (const m of M) L.push(`${m.mes}\tvendas ${m.vendas != null ? nf(m.vendas, 2) : 'sem dado'}\tlucro ${m.lucro != null ? nf(m.lucro, 2) : 'sem dado'}\t${m.isento20k ? 'isento (ate R$ 20 mil)' : ''}\tIR ${m.ir != null ? nf(m.ir, 2) : 'sem dado'}\t${m.status || ''}`); };

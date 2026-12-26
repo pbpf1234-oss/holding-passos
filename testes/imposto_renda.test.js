@@ -200,3 +200,16 @@ test('[L18-darf] venda isolada de BTC ou Tesouro: mes pendente SEM codigo 6015; 
     movimentos: [{ data: '2026-01-10', papel: 'X1', qtd: 1, tipo: 'compra', preco: 10 }, { data: '2026-04-10', papel: 'X1', qtd: -1, tipo: 'venda', preco: 12 }, { data: '2026-01-10', papel: 'AAAA3', qtd: 10, tipo: 'compra', preco: 10 }, { data: '2026-05-10', papel: 'AAAA3', qtd: -10, tipo: 'venda', preco: 11 }] }, anoBase: 2026 });
   assert.deepEqual(m.darf.meses.map(x => [x.mes, x.codigo]), [['2026-04', null], ['2026-05', '6015']]); assert.equal(m.darf.codigo, '6015');
 });
+
+test('[nomes] grupo e codigo com nome oficial so quando o codigo esta confirmado', () => {
+  const R = require('../imposto_renda.js').montar({ dados: { ativos: [
+    { ticker: 'BBAS3', nome: 'BB', classe: 'acoes', moeda: 'BRL', qtd: 1, pm: 20 },
+    { ticker: 'HGLG11', nome: 'HG', classe: 'fiis', moeda: 'BRL', qtd: 1, pm: 150, setor: 'Logística' },
+    { ticker: 'MUND11', nome: 'M', classe: 'etfs', moeda: 'BRL', qtd: 1, pm: 10 }],
+    movimentos: [{ data: '2026-01-10', papel: 'BBAS3', qtd: 1, tipo: 'compra', preco: 20 }, { data: '2026-01-10', papel: 'HGLG11', qtd: 1, tipo: 'compra', preco: 150 }, { data: '2026-01-10', papel: 'MUND11', qtd: 1, tipo: 'compra', preco: 10 }],
+    dataBase: '2026-12-31' }, livroProventos: { linhas: [] }, anoBase: 2026, cnpjs: {} });
+  const b = t => R.secoes.bens.find(x => x.ticker === t);
+  assert.equal(b('BBAS3').grupoNome, 'Participações Societárias'); assert.equal(b('BBAS3').codigoNome, 'Ações (inclusive as listadas em bolsa)');
+  assert.equal(b('HGLG11').grupoNome, 'Fundos');
+  assert.equal(b('MUND11').grupoNome, null); assert.equal(b('MUND11').codigoNome, null);
+});
