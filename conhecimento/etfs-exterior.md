@@ -81,7 +81,7 @@ GPUS11, MUND11 (aportes) e SPHQ, VOO (mantidos, sem aporte novo); referencia XLP
   - O imposto pago lá fora pode ser deduzido se houver tratado ou reciprocidade, limitado ao IR brasileiro daquele rendimento (art. 4º). Para os EUA o caminho é a reciprocidade (Ato Declaratório SRF 28/2000, **não reconferido nesta sessão**). Na prática, o dividendo do VOO perde 30% nos EUA e não paga mais nada no Brasil.
   - A Receita (Solução de Consulta Cosit 130/2026, publicada no DOU de 05/08/2026) confirmou que **não há isenção de pequeno valor** para ações/ETFs no exterior desde 2024 ([Capital Aberto](https://capitalaberto.com.br/insights/freitas-ferraz-advogados/2026/09/rfb-isencao-de-pequeno-valor-nao-vale-mais-no-exterior), 25/09/2026).
 - **IOF na remessa** (Decreto 12.499/2025, art. 15-B do Decreto 6.306, [texto](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12499.htm)): **1,10%** com finalidade de investimento (inciso XXI-A) e 3,5% para disponibilidade em conta própria sem essa finalidade (inciso XXI).
-  - Conta própria: 1,1% de IOF equivale a cerca de **4 anos** do custo total do MUND11 (0,26%). Mais um motivo para o aporte pequeno ficar na B3, como o dono decidiu.
+  - Conta própria: 1,1% de IOF equivale a cerca de **5 anos** do custo total do MUND11 (0,22%; 2ª passada, antes 4 anos com 0,26%). Mais um motivo para o aporte pequeno ficar na B3, como o dono decidiu.
 
 ## Nossos ativos x pares
 
@@ -119,14 +119,14 @@ GPUS11, MUND11 (aportes) e SPHQ, VOO (mantidos, sem aporte novo); referencia XLP
 **MUND11 × ETFs globais da B3** (comparador [etfsbrasil](https://www.etfsbrasil.com.br/comparador/mund11/wrld11/acwi11/vwra11), 26/12/2026):
 | ETF | Índice | Ativo de fora | Taxa total | PL | Cotistas | Liquidez/dia | 12 meses | Início |
 |---|---|---|---|---|---|---|---|---|
-| **MUND11** | FTSE Global All Cap | VALU (Irlanda, acumula) | **0,26%** (0,19% + 0,07%) | R$ 93,9 mi | 7.276 | R$ 2,70 mi | n/d (fundo novo) | 30/09/2026 |
+| **MUND11** | FTSE Global All Cap | VALU (Irlanda, acumula) | **0,22%** (0,15% + 0,07%; era 0,26% no 1º estudo, corrigido na 2ª passada) | R$ 93,9 mi | 7.276 | R$ 2,70 mi | n/d (fundo novo) | 30/09/2026 |
 | WRLD11 | FTSE Global All Cap | VT (EUA, 30%) | 0,36% (0,30% + 0,06%, [lâmina 30/09](https://api.mziq.com/mzfilemanager/v2/d/02c0bf8f-2988-419f-9a6f-4e116a4bf822/2dc5171d-fa54-32f1-33ce-c84db0d0b4fa?origin=2)) | R$ 1,54 bi | 81.609 | R$ 11,75 mi | 8,78% | 20/10/2021 |
 | VWRA11 | FTSE All-World (sem small caps) | VWRA (Irlanda) | 0,44% (0,30% + 0,14%, [Suno](https://www.suno.com.br/noticias/etfs-globais-investo-diferencas-gss/), 01/12/2026) | R$ 197,4 mi | 10.382 | R$ 1,31 mi | 9,20% | 30/09/2025 |
 | ACWI11 (XP) | Bloomberg World Large & Mid Cap | ACWI (EUA) | 0,62% | R$ 411,4 mi | 20.039 | R$ 7,06 mi | 8,75% | 29/01/2021 |
 
 - **O MUND11 é o mais barato e o de melhor estrutura** do grupo: índice mais amplo (inclui small caps), Irlanda (15%) e acumulação.
 - O WRLD11, irmão da mesma gestora e com o mesmo índice, custa 0,10 p.p. a mais e paga 30% nos dividendos americanos (via VT).
-- Contra o VT original (0,06%, US$ 83,18 bi, P/L 18,97, P/L projetado 15,17, 10.206 ações; [stockanalysis](https://stockanalysis.com/etf/vt/), 24/12/2026): o MUND11 custa 0,20 p.p. a mais, mas recupera parte disso no imposto de dividendo e dispensa remessa, IOF e Lei 14.754.
+- Contra o VT original (0,06%, US$ 83,18 bi, P/L 18,97, P/L projetado 15,17, 10.206 ações; [stockanalysis](https://stockanalysis.com/etf/vt/), 24/12/2026): o MUND11 custa 0,16 p.p. a mais (0,22% contra 0,06%, corrigido na 2ª passada), mas recupera parte disso no imposto de dividendo e dispensa remessa, IOF e Lei 14.754.
 - **Fatos do MUND11:**
   - Registro na CVM em 14/09/2026; negociação desde 30/09/2026 a R$ 100,00 por cota; CNPJ 69.122.962/0001-10; administrador BTG; formador de mercado BTG ([comunicado](https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1333523)).
   - A Investo é do grupo VanEck desde 2024 e tem mais de R$ 11 bi sob gestão (Funds Society, 30/09/2026).
@@ -149,6 +149,42 @@ GPUS11, MUND11 (aportes) e SPHQ, VOO (mantidos, sem aporte novo); referencia XLP
 | XLP (consumo básico EUA) | 0,08% | 24,11 / 20,81 | 2,77% | 18,23% | 34 ações; 63,5% nas 10 maiores (Walmart 10,96%, Costco 9,27%): caro para um defensivo |
 | IXC (energia global) | 0,37% | 12,02 / 9,91 | 3,11% | 38,82% | 53 ações; Exxon 17,55% e Chevron 11,07%; taxa alta |
 
+## Segunda passada — 26/12/2026 (itens "não confirmado" resolvidos com fonte primária)
+
+**1. Taxa global oficial do MUND11 = 0,15% + 0,07% do VALU = 0,22% (CORRIGE os 0,26% / 0,19% anteriores).**
+- Regulamento consolidado, Anexo I, item 10.1: "Taxa Global 0,15% ao ano, apropriada diariamente e paga mensalmente, sobre o PL"; mínimo mensal de R$ 10.000 (R$ 5.000 nos 12 primeiros meses, a contar da 1ª integralização); custódia máxima 0,03% fora da taxa global; sem performance, ingresso ou saída. Ato do Administrador (BTG) de 21/12/2026, vigência no fechamento de 21/12 ([ato](https://filemanager-cdn.mziq.com/published/02c0bf8f-2988-419f-9a6f-4e116a4bf822/2ad4841a-c244-4cba-b7bc-e0debdb4865a), [regulamento](https://filemanager-cdn.mziq.com/published/02c0bf8f-2988-419f-9a6f-4e116a4bf822/eda5d594-651c-4c31-b330-8ed684a21fa5)).
+- O Anexo diz que a Taxa Global **não inclui** a taxa do fundo investido (0,07%, VALU: [Vanguard](https://www.vanguardsouthamerica.com/en/product/etf/equity/E161/vanguard-ftse-global-all-cap-ucits-etf-usd-acc), JSON-LD "0.07%"). Lâmina oficial (consulta 01/12/2026, [PDF](https://arquivos-site.investoetf.com.br/documentos/mund11-lamina.pdf)): "Taxa de Adm. Brasil 0,15% · Exterior 0,07% · **Total 0,22%**". Portal Investo (24/12): Taxa Global 0,15%.
+- Os 0,19% vinham da imprensa de 30/09 (Funds Society) e o etfsbrasil ainda mostra 0,19% + 0,07% = 0,26% (defasado). **Quando caiu de 0,19% para 0,15% não confirmado**: a lâmina de 01/12 já mostra 0,15%; o ato de 21/12 formaliza no regulamento.
+- Ambiguidade no texto do regulamento: a "Taxa Máxima Global" diz que a taxa pode ser acrescida das taxas dos fundos investidos "atingindo no máximo 0,15%". Leio como teto da parte brasileira (a lâmina e o portal somam 0,15% + 0,07%). Dúvida para a Investo se quiser fechar.
+- Piso mensal: R$ 10.000 × 12 = R$ 120 mil/ano. A partir do 13º mês (out/2027) a taxa efetiva passa de 0,15% se o PL ficar abaixo de **R$ 80 mi** (hoje R$ 92,5 mi em 22/12). Nos 12 primeiros meses o ponto é R$ 40 mi.
+- Conta própria: IOF de 1,10% na remessa = 5,0 anos do custo total do MUND11 (era 4).
+- GPUS11: portal Investo mostra Taxa Global 0,18% + fundo investido 0,07% = 0,25% (confere). SPXI11: Itaú publica taxa total **0,2455%** em 23/12/2026 ([itnow](https://www.itnow.com.br/spxi11/)); etfsbrasil 0,17% + 0,07% = 0,24%. Fecha a divergência: nem 0,21% nem 0,24%, e sim 0,2455% (empate de custo com o GPUS11, 0,25%).
+
+**2. Ágio/deságio (fechamento B3 contra cota patrimonial).** Não achei série oficial pública (o gráfico do etfsbrasil carrega por script). Conta própria com NAV da Investo e fechamento do Yahoo:
+| Ativo | Dia | Fechamento | Cota patrimonial | Ágio |
+|---|---|---|---|---|
+| MUND11 | 30/11 | R$ 102,17 | R$ 102,07 (lâmina) | +0,10% |
+| MUND11 | 22/12 | R$ 103,18 | R$ 102,77 ([Investo](https://www.investoetf.com/etf/MUND11/)) | **+0,40%** |
+| GPUS11 | 30/11 | R$ 123,76 | R$ 123,58 (lâmina) | +0,15% |
+- Três pontos isolados, não uma série. O MUND11 em +0,40% está perto do gatilho de 0,5%. Fechamento do Yahoo é fonte secundária.
+- Referência do fundo de fora: VALU fecha com deságio de 0,23% em 23/12 (preço US$ 4,6975 contra NAV US$ 4,7084; [Vanguard](https://www.vanguardsouthamerica.com/en/product/etf/equity/E161/vanguard-ftse-global-all-cap-ucits-etf-usd-acc)).
+
+**3. Aderência ao índice.** Nenhuma gestora publica a diferença de retorno contra o índice. O MUND11 tem 3 meses; o VALU mostra retorno só um ano após o início (18/08/2026). Teste com PTAX do BCB não serve: o NAV do MUND11 contra VALU × PTAX variou −0,39% em um dia (18→21/12) só por horário de câmbio. Segue **não confirmado**; reavaliar em set/2027 (12 meses) com o retorno de 12 meses contra WRLD11/VWRA11 (etfsbrasil). GPUS11: +9,85% em 12 meses contra SPXI11 +10,02% e IVVB11 +9,55% (etfsbrasil, 23/12): −0,17 p.p. para o SPXI11 com custo praticamente igual (0,25% contra 0,2455%).
+
+**4. NTN-B e "Outros" negativo (nov/2026).** Motivo **não confirmado** em documento. O que se confirmou:
+- Padrão de mercado: o GPUS11 tem NTN-B 15/05/2033 1,39% e Outros −1,28%; o SPXI11 (Itaú) tem NTN-F 1,10%, LFT 0,15% e Outros −1,24% ([etfsbrasil](https://www.etfsbrasil.com.br/etfs/spxi11)). A soma sempre dá 100%: o título público é financiado por obrigação a pagar (MUND11: 99,06 + 8,18 − 7,24 = 100,00).
+- O regulamento do MUND11 permite até 5% do PL em títulos públicos, renda fixa bancária, compromissadas e derivativos "exclusivamente para administração de riscos" (Anexo I, Investimentos Permitidos). 8,18% passa de 5% se for posição bruta: pergunta objetiva para a Investo (contato@investoetf.com).
+- O portal da Investo em 22/12 mostra VALU 99,99% + caixa 0,01%: **a NTN-B não aparece mais**. Em nov. o PL saltou de R$ 5 mi para R$ 69 mi (lâmina), e as cotas se criam em lotes de 10.000 com liquidação D+2: **hipótese** (não confirmada) de caixa/garantia de passagem entre o aporte em reais e a compra do VALU.
+- O portal tem "BTC e Garantias" (detalhes por tela dinâmica, sem texto coletável).
+
+**5. Dados do VALU (fonte primária Vanguard, 30/11/2026).** Início 18/08/2026, Irish UCITS, réplica física por amostragem, 7.225 ações (índice 10.194), P/L 18,7, P/VP 3,1, ROE 18,2%. Cotas em circulação 1.220.088.153 × NAV US$ 4,71 = cerca de **US$ 5,7 bi** (conta própria; NAV de 23/12 com cotas de 30/11). Investo diz US$ 4,3 bi em 31/10 (compatível com crescimento); o EUR 6,49 bi do justETF não bate com nenhuma das duas, fica descartado. **EUA = 62,95%** (Vanguard, 30/11) e 62,86% (Investo, 31/10); o 58,69% do justETF é o ponto fora da curva. O `exterior_composicao.json` usa 62,3%: diferença de 0,65 p.p., pequena. Emergentes: 9,7% pelo FTSE (Taiwan EM, Coreia desenvolvida) contra 11,9% do arquivo pela classificação MSCI (Coreia EM); 9,73% + Coreia 2,05% = 11,8%, o que explica.
+
+**6. Outros itens fechados.**
+- *Estate tax:* **US$ 60.000** é o piso para o executor entregar o Form 706-NA de não residente; **não é indexado à inflação** ([IRS](https://www.irs.gov/businesses/small-businesses-self-employed/estate-tax-for-nonresidents-not-citizens-of-the-united-states)). Posição do dono em SPHQ + VOO: cerca de US$ 78; o risco só importa se crescer de ordem de grandeza.
+- *S&P 500 Quality (SPHQ):* nota de qualidade = ROE, razão de accruals (balanço) e alavancagem financeira; rebalanceamento semestral na terceira sexta de junho e dezembro (18/12/2026 foi o último) ([S&P DJI](https://www.spglobal.com/spdji/en/documents/methodologies/methodology-sp-quality-indices.pdf), [Invesco](https://www.invesco.com/us/en/financial-products/etfs/invesco-sp-500-quality-etf.html)).
+- *VWO 12 meses 0,10%:* confirmado em [stockanalysis](https://stockanalysis.com/etf/vwo/) (24/12). Preço US$ 52,53 contra máxima de 52 semanas de US$ 61,54 (−14,6%) e dividendo de US$ 1,06 em 18/12. O MSCI EM de +10,52% vai só até 30/11 e o índice do VWO é FTSE: **contradição explicada em parte** por queda de dezembro; magnitude exata não confirmada.
+- **Continuam não confirmados:** CAPE de Shiller primário; reciprocidade EUA–Brasil (AD SRF 28/2000); DXY; ETFs regionais da B3; tributação de BDR; P/L projetado dos emergentes (8,06).
+
 ## Fora da carteira que vale ficar de olho
 
 ### 26/12/2026
@@ -163,8 +199,8 @@ GPUS11, MUND11 (aportes) e SPHQ, VOO (mantidos, sem aporte novo); referencia XLP
 **Dos fundos (MUND11, GPUS11):**
 - PL do MUND11 abaixo de R$ 50 mi ou queda de cotistas: risco de encerramento ou incorporação. Fato relevante da Investo sobre MUND11/WRLD11 (incorporação, troca de ativo-alvo, mudança de taxa).
 - Diferença de 12 meses do GPUS11 contra SPXI11/IVVB11 pior que −0,3 p.p.: aderência piorando. O MUND11 entra na mesma conta quando tiver 12 meses (set/2027), contra WRLD11 e VWRA11.
-- Ágio ou deságio da cota sobre a cota patrimonial acima de 0,5% no dia da compra. Ainda **não há fonte** de ágio confirmada: o portal da Investo mostra a cota estimada só em tela dinâmica.
-- Composição: NTN-B/"Outros" do MUND11 fora do padrão. Taxa global na plataforma ANBIMA diferente de 0,26% (MUND11) ou 0,25% (GPUS11).
+- Ágio ou deságio da cota sobre a cota patrimonial acima de 0,5% no dia da compra. Série oficial não achada; a 2ª passada mediu +0,40% (MUND11, 22/12) e +0,15% (GPUS11, 30/11). Conferir a cota estimada do portal da Investo antes de comprar.
+- Composição: NTN-B/"Outros" do MUND11 voltando acima de 5% do PL (limite do regulamento). Taxa global do MUND11 diferente de 0,15% + 0,07% = 0,22% (ou PL abaixo de R$ 80 mi após out/2027, quando vale o piso de R$ 10 mil/mês) ou do GPUS11 diferente de 0,18% + 0,07% = 0,25%.
 
 **De mercado:**
 - **S&P 500:** P/L projetado (FactSet) acima de 22 (o nível de 31/12/2025) ou abaixo de 15. Margem líquida projetada caindo do recorde de 16,4%. Crescimento de 2027 sem NVIDIA/Micron abaixo de 5%.
@@ -186,3 +222,4 @@ GPUS11, MUND11 (aportes) e SPHQ, VOO (mantidos, sem aporte novo); referencia XLP
   - Medida a exposição do bloco (EUA 73,6% hoje contra 62,3% do fluxo novo) e comparados os pares da B3 (o GPUS11 bateu o IVVB11 em 0,30 p.p. em 12 meses pelo imposto de 15%).
   - **Correções de rodadas anteriores:** o "S&P ~16,9x (estimativa própria)" do parecer 05 de 15/12 agora tem fonte (FactSet, 18/12). A taxa de 0,19% do MUND11, que estava "a confirmar", fica confirmada pela gestora, e o custo total é 0,26%, não 0,19%. O CAPE de 36,8 do parecer 05 era estimativa: a fonte secundária dá 38,3 (11/12), e a primária não foi confirmada.
   - **Limitação:** o orçamento de buscas na web da sessão acabou no meio do estudo. Ficaram sem pesquisa: o limite do *estate tax* no IRS, a metodologia do S&P 500 Quality, o DXY, a reciprocidade EUA (AD SRF 28/2000), ETFs regionais da B3 (Europa, Ásia, emergentes) e a tributação de BDR.
+- 26/12/2026 · **Diário (2ª passada)** a pedido do dono, com a cota de busca renovada. Resolvido com fonte primária: (1) **taxa global oficial do MUND11 = 0,15% (regulamento, ato BTG de 21/12/2026) + 0,07% do VALU = 0,22%**, e não 0,26%; mínimo de R$ 10 mil/mês vale do 13º mês (PL de equilíbrio R$ 80 mi); (2) SPXI11 = 0,2455% (Itaú, 23/12); (3) ágio medido: MUND11 +0,40% (22/12), +0,10% (30/11); GPUS11 +0,15% (30/11); (4) NTN-B/"Outros" negativo: padrão também no GPUS11 e no SPXI11, soma 100%, sumiu da composição de 22/12; **motivo exato segue não confirmado** (hipótese: caixa/garantia entre aporte e compra do VALU; pergunta objetiva à Investo: 8,18% contra o limite de 5% do regulamento); (5) VALU: US$ ~5,7 bi, EUA 62,95%; (6) estate tax US$ 60 mil (IRS, não indexado) e metodologia do S&P 500 Quality. **Erro meu corrigido:** repeti 0,19% + 0,07% = 0,26% a partir da imprensa e do etfsbrasil sem abrir o regulamento. Aderência ao índice e CAPE primário seguem não confirmados.
