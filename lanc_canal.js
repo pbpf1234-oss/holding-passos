@@ -74,6 +74,29 @@
     }
   }
 
-  const api = { BASE, MAX_CLARO, IDENTIDADE, chaveLocal, identidadeConfere, b64u, deb64u, lerPareamento, cifrar, decifrar, partir, enviar };
+  // Envio pela API do GitHub (dono, 26/12/2026: "quero que seja automatico"; o ntfy.sh recusa POST do navegador).
+  // Dispara a Action lancamentos.yml (workflow_dispatch) com as mensagens JA CIFRADAS na entrada "msgs".
+  // Token: fine-grained do dono, so este repositorio, so "Actions: read and write"; fica no aparelho (cofre), nunca no codigo.
+  const GH_REPO = 'pbpf1234-oss/holding-passos', GH_WF = 'lancamentos.yml', GH_MAX_CLARO = 30000, GH_MAX_ENTRADA = 65000;
+  const tokenValido = t => /^github_pat_[A-Za-z0-9_]{40,255}$/.test(String(t || '').trim());
+  async function enviarGitHub(bloco, par, token, fetchFn) {
+    if (!tokenValido(token)) throw new Error('token invalido');
+    const f = fetchFn || raiz.fetch.bind(raiz);
+    const msgs = []; for (const parte of partir(bloco, GH_MAX_CLARO)) msgs.push(await cifrar(parte, par.chave));
+    const entrada = msgs.join('\n');
+    if (entrada.length > GH_MAX_ENTRADA) throw new Error('lote grande demais para um disparo');
+    const ac = typeof AbortController === 'function' ? new AbortController() : null;
+    const t = ac && setTimeout(() => ac.abort(), 20000);
+    try {
+      const r = await f('https://api.github.com/repos/' + GH_REPO + '/actions/workflows/' + GH_WF + '/dispatches', {
+        method: 'POST', signal: ac ? ac.signal : undefined,
+        headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + String(token).trim(), 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ref: 'main', inputs: { msgs: entrada } })
+      });
+      if (r.status !== 204 && !r.ok) { const e = new Error('GitHub HTTP ' + r.status); e.status = r.status; throw e; }
+    } finally { if (t) clearTimeout(t); }
+  }
+
+  const api = { BASE, MAX_CLARO, GH_REPO, GH_WF, GH_MAX_CLARO, tokenValido, enviarGitHub, IDENTIDADE, chaveLocal, identidadeConfere, b64u, deb64u, lerPareamento, cifrar, decifrar, partir, enviar };
   if (typeof module === 'object' && module.exports) module.exports = api; else raiz.LancCanal = api;
 })(typeof self !== 'undefined' ? self : globalThis);

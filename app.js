@@ -1619,6 +1619,8 @@ function lancBind() {
   const c = $('#lCopy'); if (c) c.onclick = e => { e.preventDefault(); lancCopiar(); };
   const p = $('#lPar'); if (p) p.onclick = e => { e.preventDefault(); envColarLink(); };
   const x = $('#lOff'); if (x) x.onclick = e => { e.preventDefault(); envDesconectar(); };
+  const g = $('#lGh'); if (g) g.onclick = e => { e.preventDefault(); envConfigGH(); };
+  const go = $('#lGhOff'); if (go) go.onclick = e => { e.preventDefault(); envDesligarGH(); };
 }
 async function lancCopiar() {
   const P = lancPend(), cx = envCaixaPend(), canc = envCancelados(); if (!P.length && !cx && !canc.length) return toast('Nada pendente');
@@ -3201,9 +3203,25 @@ async function envAtivar(p) {
   } catch (e) { envEnviar.suspenso = false; return toast('Não consegui ativar neste navegador. Use o botão Copiar.'); }
   envEnviar.suspenso = false; S.envio = null; save(); renderTab(tab); toast('Envio automático ao Comitê ativado'); envEnviar();
 }
+let envGHon = false;   // só para a tela; a chave em si fica no cofre
+async function envTokenGH() { let t = null; try { t = await cofre('readonly', st => st.get('gh')); } catch (e) {} const ok = LancCanal.tokenValido(t); if (ok !== envGHon) { envGHon = ok; setTimeout(envPintar, 0); } return ok ? t : null; }
+function envConfigGH() {
+  sheet('Envio pelo GitHub', `<p class="sm">Com a chave do GitHub, cada lançamento chega ao Comitê na hora: o app dispara o robô de lançamentos do próprio repositório, já com o lançamento cifrado.</p>
+    <label>Cole aqui a chave (começa com github_pat_)<input id="lGhTok" type="password" autocomplete="off" spellcheck="false"></label>
+    <p class="sm mut">A chave fica só neste aparelho. Nunca mande por mensagem a ninguém.</p>`, el => {
+    const v = String($('#lGhTok', el).value || '').trim();
+    if (!LancCanal.tokenValido(v)) return void toast('Chave inválida: precisa começar com github_pat_');
+    cofre('readwrite', st => st.put(v, 'gh')).then(() => { envGHon = true; S.envioGHerro = null; toast('Envio pelo GitHub ativado'); renderTab(tab); envEnviar(); }, () => toast('Não consegui gravar a chave neste navegador'));
+  });
+}
+async function envDesligarGH() {
+  if (!confirm('Tirar a chave do GitHub deste aparelho?')) return;
+  try { await cofre('readwrite', st => st.delete('gh')); } catch (e) {}
+  envGHon = false; toast('Chave do GitHub removida'); renderTab(tab);
+}
 async function envDesconectar() {
   if (!confirm('Desligar o envio automático neste aparelho?')) return;
-  try { localStorage.removeItem(PAR_KEY); await cofre('readwrite', st => st.delete('lanc')); } catch (e) {}
+  try { localStorage.removeItem(PAR_KEY); await cofre('readwrite', st => st.delete('lanc')); await cofre('readwrite', st => st.delete('gh')); } catch (e) {}
   S.envio = null; save(); renderTab(tab); toast('Envio automático desligado');
 }
 function envDoEndereco() {
@@ -3248,13 +3266,14 @@ async function envEnviar() {
     // marca "pode já ter sido enviada" gravada ANTES do POST; se não gravar, não envia
     P.forEach(o => { o.enviada = true; });
     localStorage.setItem(KEY, JSON.stringify(S));
-    await LancCanal.enviar({
+    const gh = await envTokenGH(), envia = gh ? (b, p) => LancCanal.enviarGitHub(b, p, gh).catch(e => { if (e && (e.status === 401 || e.status === 403 || e.status === 404)) S.envioGHerro = e.status; throw e; }) : LancCanal.enviar;
+    await envia({
       enviadoEm: agora, cancelados: canc, ...(cx ? { caixa: envCaixaDados(cx) } : {}),
       ops: P.map(o => ({ id: o.id, ticker: o.ticker, tipo: o.tipo, data: o.data, qtd: o.qtd, preco: o.preco, taxas: o.taxas || 0, criadoEm: o.criadoEm, ...(o.classe ? { classe: o.classe } : {}), ...(o.moeda ? { moeda: o.moeda } : {}), ...(o.substitui ? { substitui: o.substitui, ...(Array.isArray(o.cadeia) && o.cadeia.length && !o.origemDesconhecida ? { cadeia: o.cadeia } : {}) } : {}) }))
     }, { topico: par.topico, chave });
     const antes = (S.envio && S.envio.ids) || {}, ids = {};
     for (const o of P) ids[o.id] = antes[o.id] || agora;
-    S.envio = { em: agora, ids, cid: cx ? cx.cid : null, desde: (S.envio && S.envio.desde) || agora, erro: false };
+    S.envio = { em: agora, ids, cid: cx ? cx.cid : null, desde: (S.envio && S.envio.desde) || agora, erro: false, via: gh ? 'github' : 'ntfy' }; S.envioGHerro = null;
   } catch (e) { S.envio = { ...(S.envio || {}), erro: true }; } // sem alarde: tenta de novo ao abrir ou quando a conexão voltar
   envEnviar.run = false; save(); envPintar();
   if (envEnviar.denovo) { envEnviar.denovo = false; return envEnviar(); }
@@ -3268,9 +3287,10 @@ function envMarca(id) {
 function envStatus() {
   const P = lancPend().filter(o => !o.erro), cx = envCaixaPend(), canc = envCancelados(), e = S.envio;
   if (P.length || cx || canc.length) {
+    if (S.envioGHerro) return 'A chave do GitHub foi recusada (vencida ou sem permissão): troque a chave';
     if (e && e.erro) return 'Sem conexão — envio quando abrir de novo';
     if (!e || !e.em || !P.every(o => envFoi(o.id)) || (cx && e.cid !== cx.cid)) return 'Enviando ao Comitê…';
-    return `Enviado ao Comitê às ${envHora(e.em)} — aguardando ` + (canc.length ? 'confirmação' : 'aplicação') + (Date.now() - Date.parse(e.desde) > 3 * 3600e3 ? ' (passou do prazo normal: avise o Comitê)' : '');
+    return `Enviado ao Comitê às ${envHora(e.em)}${e.via === 'github' ? ' pelo GitHub' : ''} — aguardando ` + (canc.length ? 'confirmação' : 'aplicação') + (Date.now() - Date.parse(e.desde) > 3 * 3600e3 ? ' (passou do prazo normal: avise o Comitê)' : '');
   }
   if (e) delete e.desde;
   return e && e.em ? 'Confirmado pela base oficial' : 'Envio automático ao Comitê ativado';
@@ -3281,7 +3301,7 @@ function envAvisoCaixa() {
 }
 function envRodape() {
   const temPend = lancPend().length || envCaixaPend() || envCancelados().length;
-  if (envPar()) return envAvisoCaixa() + `<p class="sm" style="margin:8px 0 0"><b>${envStatus()}</b>${temPend ? ' <a href="#" id="lCopy" class="mut" style="font-size:12px">copiar (reserva)</a>' : ''} <a href="#" id="lOff" class="mut" style="font-size:12px">desconectar</a></p>`;
+  if (envPar()) return envAvisoCaixa() + `<p class="sm" style="margin:8px 0 0"><b>${envStatus()}</b>${temPend ? ' <a href="#" id="lCopy" class="mut" style="font-size:12px">copiar (reserva)</a>' : ''} <a href="#" id="lOff" class="mut" style="font-size:12px">desconectar</a></p><p class="sm" style="margin:4px 0 0">${envGHon ? '✓ Envio na hora pelo GitHub <a href="#" id="lGhOff" class="mut" style="font-size:12px">tirar a chave</a>' : '<a href="#" id="lGh">Ativar envio na hora (chave do GitHub)</a>'}</p>`;
   return envAvisoCaixa() + (temPend ? `<button class="btn ghost block" id="lCopy" style="margin-top:8px">${svgI('copy')} Copiar lançamentos para o Comitê</button>` : '') +
     '<p class="sm" style="margin:8px 0 0"><a href="#" id="lPar" class="mut">Tenho o link de pareamento (envio automático)</a></p>';
 }
@@ -3298,7 +3318,7 @@ function init() {
   S.ativos.forEach(a => { for (const [k, v] of Object.entries({ pm: null, prev: null, pvpAuto: null, bazin: null, graham: null, justo: null, dy: null })) if (a[k] === undefined) a[k] = v; if (!a.divs) a.divs = []; }); S.notified = S.notified || {}; S.lembretes = S.lembretes || [];
   migrarAvisosLegados(); save();
   envLimparLegado();
-  envDoEndereco();
+  envDoEndereco(); envTokenGH();
   window.addEventListener('hashchange', () => { envDoEndereco(); renderTab(tab); envEnviar(); });
   window.addEventListener('online', () => envEnviar());
   aplicarTema(); if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => aplicarTema());

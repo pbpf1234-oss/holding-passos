@@ -3,7 +3,12 @@ name: Lancamentos do app (canal cifrado -> premissas -> carteira)
 on:
   schedule:
     - cron: "7,37 * * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      msgs:
+        description: "Lancamentos cifrados enviados pelo app (HPP1...). Nunca texto claro."
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -35,6 +40,7 @@ jobs:
           LANC_TOPIC: ${{ secrets.LANC_TOPIC }}
           LANC_KEY: ${{ secrets.LANC_KEY }}
           LANC_MSG: ${{ runner.temp }}\lanc_msg.txt
+          LANC_DISPARO: ${{ inputs.msgs }}
         run: |
           [Threading.Thread]::CurrentThread.CurrentCulture = [Globalization.CultureInfo]'pt-BR'
           # o log deste repositorio e publico: so categorias e contagens

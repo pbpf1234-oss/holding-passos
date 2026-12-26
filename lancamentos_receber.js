@@ -75,12 +75,21 @@ function aplicar(texto, { ops, cancelados, caixas, recusados = 0 }, tesouro, rev
 }
 
 // Log e mensagem de commit sao publicos: so categorias e contagens.
+// Entrada "msgs" do disparo manual (workflow_dispatch) vinda do app: so linhas no formato do canal (HPP1.<iv>.<cifra>)
+const mensagensDoDisparo = texto => String(texto || '').split(/\s+/).filter(m => /^HPP1\.[A-Za-z0-9_-]{16}\.[A-Za-z0-9_-]{20,}$/.test(m)).slice(0, 200);
+
 async function main() {
   const { LANC_TOPIC: topico, LANC_KEY: chave } = process.env;
   if (!topico || !chave) { console.error('LANC_TOPIC/LANC_KEY ausentes nos secrets.'); return 1; }
   const alvo = path.resolve(process.argv[2] || path.join(__dirname, 'premissas.json'));
   let msgs;
-  try { msgs = await baixar(topico); } catch (e) { console.error('Nao foi possivel ler o canal (rede ou ntfy).'); return 1; }
+  const disparo = mensagensDoDisparo(process.env.LANC_DISPARO);
+  try { msgs = await baixar(topico); } catch (e) {
+    if (!disparo.length) { console.error('Nao foi possivel ler o canal (rede ou ntfy).'); return 1; }
+    console.log('Canal ntfy indisponivel; seguindo so com o disparo do app.'); msgs = [];
+  }
+  if (disparo.length) console.log(`Disparo do app: ${disparo.length} mensagem(ns).`);
+  msgs = msgs.concat(disparo);
   const j = await juntar(msgs, chave);
   const orig = fs.readFileSync(alvo, 'utf8').replace(/^\uFEFF/, '');
   const r = aplicar(orig, j, AL.lerTesouro(alvo), AL.lerRevCaixa(alvo));
@@ -99,4 +108,4 @@ async function main() {
   return 0;
 }
 if (require.main === module) main().then(c => { process.exitCode = c; }, () => { console.error('Falha inesperada ao processar lancamentos.'); process.exitCode = 1; });
-module.exports = { baixar, juntar, aplicar, main };
+module.exports = { baixar, juntar, aplicar, main, mensagensDoDisparo };
