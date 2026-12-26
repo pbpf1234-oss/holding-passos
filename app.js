@@ -799,7 +799,7 @@ function heroExtras() {
   return `<div class="card hero2 hc">${rentC}</div><div class="card hero2 hc">${provC}</div>`;
 }
 function provResumo12() {
-  try { const LV = livroProv(); if (!LV) return null; return PC.resumir(LV, { hoje: PR ? PR.hojeBR() : today(), classe: 'todos', periodo: '12m', ativos: S.dados.posOficial }); } catch (e) { return null; }
+  try { const LV = livroProv(); if (!LV) return null; return PC.resumir(LV, { hoje: PR ? PR.hojeBR() : today(), classe: 'todos', periodo: '12m', ativos: S.dados.posOficial, movimentos: S.dados.movimentos || [] }); } catch (e) { return null; }
 }
 
 // ── histórico de preços e índices (historico.json, robô diário) → Rentab.calcular ──
@@ -872,7 +872,7 @@ function provPorPapel() {
       if (l.qtdConfirmada === false) continue; const o = out[l.papel] || (out[l.papel] = { rec: 0, ult: null, ultData: '' });
       if (l.status === 'recebido') { o.rec += l.liquido || 0; if ((l.pagamento || '') > o.ultData) { o.ultData = l.pagamento; o.ult = l.porUnidade; } }
     }
-    const X = PC.resumir(LV, { hoje: PR ? PR.hojeBR() : today(), classe: 'todos', periodo: '12m', ativos: S.dados.posOficial });
+    const X = PC.resumir(LV, { hoje: PR ? PR.hojeBR() : today(), classe: 'todos', periodo: '12m', ativos: S.dados.posOficial, movimentos: S.dados.movimentos || [] });
     for (const a of X.porAtivo) (out[a.papel] || (out[a.papel] = { rec: 0, ult: null })).yoc = a.yoc;
   } catch (e) { /* livro indisponível */ }
   return out;
@@ -1995,6 +1995,7 @@ async function pIR(box) {
   const cod = b => b.grupo && b.codigo ? `Grupo ${b.grupo}${b.grupoNome ? ' – ' + b.grupoNome : ''} · Código ${b.codigo}${b.codigoNome ? ' – ' + b.codigoNome : ''}` : 'Código a conferir no programa da Receita (ainda não confirmado)';
   const corpo = () => {
     if (irSec === 'resumo') return `<div class="card"><h2>Declaração ${ano + 1} <small class="mut">(ano-base ${ano})</small></h2>${resumoCards.map(([k, t, s]) => `<div class="ir-c"><div><b>${t}</b><small>${s}</small></div><label class="sw"><input type="checkbox" data-irf="${k}" ${irFeita(ano, k) ? 'checked' : ''}><span></span></label><button class="btn ghost sm" data-irv="${k}">Visualizar</button></div>`).join('')}<p class="sm mut">A chave “Preenchida” só marca neste aparelho o que você já passou para o programa da Receita.</p></div>
+      <div class="card" style="border-left:3px solid var(--warn)"><p class="sm" style="margin:0"><b>Atenção:</b> o app só acompanha a carteira a partir de 02/10/2026. Operações e proventos de antes disso (ex.: units KLBN11 vendidas e o dividendo de R$ 2,27 recebido na XP) não entram aqui, mas podem fazer parte da declaração do ano em que aconteceram: confira no extrato da corretora.</p></div>
       <div class="card"><h2>Passo a passo</h2><ol class="ir-p">${R.passos.map(p => `<li>${esc(p.replace(/^\d\)\s*/, ''))}</li>`).join('')}</ol></div>
       ${R.avisos.length ? `<details class="card more"><summary><b>Avisos (${R.avisos.length})</b> <span class="mut sm">o que conferir antes de declarar</span></summary><ul class="ir-av">${R.avisos.map(a => `<li>${esc(a)}</li>`).join('')}</ul></details>` : ''}`;
     if (irSec === 'bens') {
@@ -2252,7 +2253,7 @@ function relatorio() {
   const sn = S.ativos.filter(a => (a.classe === 'acoes' || a.classe === 'fiis') && a.nota == null);
   if (sn.length) L.push('', '6) SEM NOTA DO CERRADO: ' + sn.map(a => a.ticker).join(', '));
   if (S.pareceres.length) { L.push('', '7) ÚLTIMOS PARECERES (Bull vs Bear)'); S.pareceres.slice(0, 3).forEach(p => L.push(`- ${p.ticker}: ${p.concl || ''}\n  Bull: ${(p.bull || '').slice(0, 220)}\n  Bear: ${(p.bear || '').slice(0, 220)}`)); }
-  { const LV = livroProv(); if (LV) { const X = PC.resumir(LV, { hoje: PR ? PR.hojeBR() : today(), ativos: S.dados.posOficial }); L.push('', 'PROVENTOS (líquidos, anúncio oficial × quantidade na data-com): recebido 12m ' + brl(X.recebido12m) + ' | a receber ' + brl(X.aReceber) + ' | média ' + brl(X.mediaMensal) + '/mês (' + X.meses + 'm)' + (X.yoc != null ? ' | YoC 12m ' + pc(X.yoc) : '')); } }
+  { const LV = livroProv(); if (LV) { const X = PC.resumir(LV, { hoje: PR ? PR.hojeBR() : today(), ativos: S.dados.posOficial, movimentos: S.dados.movimentos || [] }); L.push('', 'PROVENTOS (líquidos, anúncio oficial × quantidade na data-com): recebido 12m ' + brl(X.recebido12m) + ' | a receber ' + brl(X.aReceber) + ' | média ' + brl(X.mediaMensal) + '/mês (' + X.meses + 'm)' + (X.yoc != null ? ' | YoC 12m ' + pc(X.yoc) : '')); } }
   L.push('', 'PEDIDO AO MAESTRI: valide a distribuição, confirme os rankings do Cerrado, aponte riscos (setor/liquidez) e diga se algum ativo corre risco real de quebra/fraude (Quarentena) ou se o peso-alvo calibrado de algum ativo deve subir/descer.');
   return L.join('\n');
 }
@@ -2623,7 +2624,7 @@ function rProv() {
     renderCentral(); return;
   }
   const temFii = LV.linhas.some(l => l.classe === 'fiis'), temAc = LV.linhas.some(l => l.classe === 'acoes');
-  const X = PC.resumir(LV, { hoje: t, classe: provFil.cl, periodo: provFil.per, ativos: S.dados.posOficial });
+  const X = PC.resumir(LV, { hoje: t, classe: provFil.cl, periodo: provFil.per, ativos: S.dados.posOficial, movimentos: S.dados.movimentos || [] });
   const desde = LV.inicio ? MES3[+LV.inicio.slice(5, 7) - 1] + '/' + LV.inicio.slice(0, 4) : '';
   const perRot = { '12m': 'nos últimos 12 meses', ano: 'em ' + t.slice(0, 4), tudo: desde ? 'desde ' + desde : 'no total' }[provFil.per];
   const chips = (k, ops) => `<div class="fil">${ops.map(([v, r]) => `<button data-pf="${k}:${v}" class="${provFil[k] === v ? 'on' : ''}">${r}</button>`).join('')}</div>`;
@@ -2642,7 +2643,7 @@ function rProv() {
     <div class="kpis">
       <div><span>A receber</span><b style="color:var(--gold)">${brl(X.aReceber)}</b><small>${X.aReceberLista.length} pagamento(s)</small></div>
       <div><span>Média mensal</span><b>${brl(X.mediaMensal)}</b><small>${X.meses} ${X.meses > 1 ? 'meses' : 'mês'} com carteira</small></div>
-      <div><span>Yield on Cost</span><b>${X.yoc != null ? nf(X.yoc, 2) + '%' : '—'}</b><small>12 meses</small></div>
+      <div><span>Yield on Cost</span><b>${X.yoc != null ? nf(X.yoc, 2) + '%' : '—'}</b><small>${X.yocParcial ? 'parcial: ' + X.meses + (X.meses > 1 ? ' meses' : ' mês') + ' de carteira' : '12 meses'}</small></div>
     </div>
     <p class="upd">Valores líquidos (JCP já sem IR; outros apps costumam mostrar o bruto) · ${X.conferidosB3} pagamento(s) conferido(s) no extrato da B3</p>
   </div>
