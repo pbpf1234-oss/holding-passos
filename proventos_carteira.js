@@ -179,12 +179,35 @@
   // historico = proventos_historico.json (array ou {eventos, cobertura:{TICKER:{desde}}}); evento {ticker, tipo, valor (bruto por acao/cota), dataCom, pagamento (ISO ou {data}), extraordinario, fonte}.
   const NOME_MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   const brl2 = x => 'R$ ' + (Math.round(x * 100) / 100).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  function mapa(livro, { historico, hoje, janela = 'prox', ano, ativos = [], movimentos = [], aliquotaJcp = 0.175 } = {}) {
+  // DIVIDEND YIELD no mapa (pedido do dono, 26/12/2026; escolheu DY, nao yield on cost): opcoes `precos` (= historico.json: {dias, precos:{T:[...]}}) e `cotacoes` ({T: preco ao vivo}).
+  //   item.dy = bruto por acao / fechamento DIARIO da data-com (data-com sem fechamento no historico, inclusive futura = null; mensal de cotacoes_longas.json nao e usado); item.dyBase {preco, data, fonte}.
+  //   est.dyEst = bruto por acao estimado / cotacao de hoje (ao vivo, senao ultimo fechamento), est.dyEstimativa = true.
+  //   meses[ym].dyMes {recAnun, est} = total em R$ do mes (acoes + FIIs) / valor de hoje da carteira de acoes + FIIs (mesma base nos 12 meses). Nunca soma de percentuais.
+  //   linhas[].dy12m = soma bruta por acao dos ultimos 12 meses (historico oficial; so se a cobertura alcanca 12 meses) / cotacao de hoje; linhas[].yocDetalhe = yield on cost (so para o toque).
+  //   Sem cotacao ou sem historico = null (nunca estimar). Percentuais com 4 casas.
+  function mapa(livro, { historico, hoje, janela = 'prox', ano, ativos = [], movimentos = [], aliquotaJcp = 0.175, precos = null, cotacoes = {} } = {}) {
     const anoH = +hoje.slice(0, 4), mesH = +hoje.slice(5, 7);
     const ym = (y, m) => y + '-' + String(m).padStart(2, '0');
     const meses = []; for (let i = 0; i < 12; i++) { if (janela === 'ano') meses.push(ym(+ano || anoH, i + 1)); else { const k = mesH - 1 + i; meses.push(ym(anoH + Math.floor(k / 12), (k % 12) + 1)); } }
     const noMapa = new Set(meses), anoRef = janela === 'ano' ? (+ano || anoH) : anoH;
-    const classeDe = {}, qtdDe = {}; for (const a of ativos || []) if (a && a.ticker) { classeDe[a.ticker] = a.classe; qtdDe[a.ticker] = +a.qtd || 0; }
+    const classeDe = {}, qtdDe = {}, ativoDe = {}; for (const a of ativos || []) if (a && a.ticker) { classeDe[a.ticker] = a.classe; qtdDe[a.ticker] = +a.qtd || 0; ativoDe[a.ticker] = a; }
+    const pct4 = x => (x == null || !Number.isFinite(x) ? null : Math.round(x * 1e6) / 1e4);
+    const dias = precos && Array.isArray(precos.dias) ? precos.dias : [], serie = p => (precos && precos.precos && Array.isArray(precos.precos[p]) ? precos.precos[p] : null);
+    const FONTE_FECH = 'fechamento diário (historico.json)';
+    // fechamento do dia (ou do pregao anterior, ate 7 dias, se a data-com cair em dia sem pregao); data depois do ultimo dia do historico = null
+    const fechamentoEm = (p, data) => {
+      const sr = serie(p); if (!sr || !dias.length || !ehDia(data) || data > dias[dias.length - 1] || data < dias[0]) return null;
+      let i = dias.length - 1; while (i >= 0 && dias[i] > data) i--;
+      for (let k = i; k >= 0 && difDias(data, dias[k]) <= 7; k--) if (sr[k] > 0) return { preco: +sr[k], data: dias[k], fonte: FONTE_FECH };
+      return null;
+    };
+    const cotacaoHoje = p => {
+      if (cotacoes && cotacoes[p] > 0) return { preco: +cotacoes[p], data: hoje, fonte: 'cotação ao vivo', vivo: true };
+      const a = ativoDe[p]; if (a && a.precoVivo > 0) return { preco: +a.precoVivo, data: hoje, fonte: 'cotação ao vivo', vivo: true };
+      const sr = serie(p); if (!sr) return null;
+      for (let k = Math.min(sr.length, dias.length) - 1; k >= 0; k--) if (sr[k] > 0) return { preco: +sr[k], data: dias[k], fonte: 'último ' + FONTE_FECH, vivo: false };
+      return null;
+    };
     const qtdHoje = p => (p in qtdDe ? qtdDe[p] : qtdEm((movimentos || []).filter(m => m && ehDia(m.data)), p, hoje));
     // aceita: array de eventos; {eventos, cobertura:{T:{desde}}}; ou o formato do Rigel {anoInicial, ativos:{T:{eventos, desde?}}} (evento com fonte.oficial === false = so pista, fica fora)
     let evs = null, cobertura = {};
@@ -195,7 +218,9 @@
       for (const [t, a] of Object.entries(historico.ativos)) {
         const es = ((a && a.eventos) || []).filter(e => !(e && e.fonte && typeof e.fonte === 'object' && e.fonte.oficial === false));
         for (const e of es) evs.push({ ...e, ticker: e.ticker || t });
-        if (es.length) cobertura[t] = { desde: (a && ehDia(a.desde) ? a.desde : ini ? ini + '-01-01' : null) };
+        // ano so conta como OBSERVADO se tem dado OFICIAL (resumoPorAno[ano].oficial) e nao esta em anosSemDado: ano so com Yahoo ou sem dado nao e "ano sem pagamento"
+        const anosOk = a && a.resumoPorAno ? Object.keys(a.resumoPorAno).filter(y => a.resumoPorAno[y] && a.resumoPorAno[y].oficial === true && !((a.anosSemDado || []).map(String).includes(y))).map(Number) : null;
+        if (es.length || anosOk) cobertura[t] = { desde: (a && ehDia(a.desde) ? a.desde : ini ? ini + '-01-01' : null), anosOk };
       }
     }
     const dataPg = e => (typeof e.pagamento === 'string' ? e.pagamento : e.pagamento && e.pagamento.data) || null;
@@ -204,25 +229,31 @@
       if (!e || !e.ticker || !(+e.valor > 0)) continue;
       const tipo = tipoN(e.tipo); if (tipo === 'AMORTIZACAO' || FORA.has(e.situacao) || e.reserva) continue;
       const pg = dataPg(e); if (!ehDia(pg)) continue;
-      (hist[e.ticker] = hist[e.ticker] || []).push({ tipo, valor: +e.valor, ano: +pg.slice(0, 4), mes: pg.slice(5, 7), extra: !!e.extraordinario || tipo === 'EXTRAORDINARIO' });
+      (hist[e.ticker] = hist[e.ticker] || []).push({ tipo, valor: +e.valor, pg, ano: +pg.slice(0, 4), mes: pg.slice(5, 7), extra: !!e.extraordinario || tipo === 'EXTRAORDINARIO' });
     }
     // anos fechados observados do papel: ate 5, terminando no ano anterior ao de referencia
     const anosObs = p => {
       const h = hist[p]; if (!h || !h.length) return [];
+      if (cobertura[p] && Array.isArray(cobertura[p].anosOk)) return cobertura[p].anosOk.filter(y => y < anoRef).sort((x, y) => x - y).slice(-5);
       const cob = cobertura[p] && ehDia(cobertura[p].desde) ? +cobertura[p].desde.slice(0, 4) : Math.min(...h.map(x => x.ano));
       const out = []; for (let y = Math.max(cob, anoRef - 5); y < anoRef; y++) out.push(y); return out;
     };
     const costuma = (pagou, obs) => (obs >= 5 ? pagou >= 3 : obs >= 2 && pagou >= Math.max(2, Math.ceil(obs * 0.6 - 1e-9)));
     const estDe = (p, mm) => {
       const obs = anosObs(p); if (obs.length < 2) return null;
-      const porAno = {};
-      for (const x of hist[p]) if (!x.extra && x.mes === mm && obs.includes(x.ano)) porAno[x.ano] = (porAno[x.ano] || 0) + x.valor * (x.tipo === 'JCP' ? 1 - aliquotaJcp : 1);
+      const porAno = {}, porAnoB = {};
+      for (const x of hist[p]) if (!x.extra && x.mes === mm && obs.includes(x.ano)) { porAno[x.ano] = (porAno[x.ano] || 0) + x.valor * (x.tipo === 'JCP' ? 1 - aliquotaJcp : 1); porAnoB[x.ano] = (porAnoB[x.ano] || 0) + x.valor; }
       const lista = Object.keys(porAno).map(Number).sort(), q = qtdHoje(p);
       if (!costuma(lista.length, obs.length) || !(q > 0)) return null;
       const media = lista.reduce((s, y) => s + porAno[y], 0) / lista.length;
-      return { valor: r2(media * q), anos: lista.length, de: obs.length, lista, porAno: Object.fromEntries(lista.map(y => [y, Math.round(porAno[y] * 1e6) / 1e6])), base: `média dos ${lista.length} anos em que pagou (líquido por ação; JCP a ${aliquotaJcp * 100}%) × quantidade de hoje`, qtd: q, estimativa: true };
+      const brutoPorAcao = lista.reduce((s, y) => s + porAnoB[y], 0) / lista.length;
+      return { valor: r2(media * q), brutoPorAcao: Math.round(brutoPorAcao * 1e6) / 1e6, anos: lista.length, de: obs.length, lista, porAno: Object.fromEntries(lista.map(y => [y, Math.round(porAno[y] * 1e6) / 1e6])), base: `média dos ${lista.length} anos em que pagou (líquido por ação; JCP a ${aliquotaJcp * 100}%) × quantidade de hoje`, qtd: q, estimativa: true };
     };
-    const itemDe = l => ({ valor: l.liquido, bruto: l.bruto, tipo: l.tipo, dataCom: l.dataCom, pagamento: l.pagamento, b3: !!l.conferidoB3, status: l.status, qtd: l.qtd, qtdPrevisao: !!l.qtdPrevisao });
+    const itemDe = l => {
+      const porAcao = l.bruto != null && l.porUnidade > 0 ? l.porUnidade : null, f = porAcao != null && l.dataCom ? fechamentoEm(l.papel, l.dataCom) : null;
+      return { valor: l.liquido, bruto: l.bruto, tipo: l.tipo, dataCom: l.dataCom, pagamento: l.pagamento, b3: !!l.conferidoB3, status: l.status, qtd: l.qtd, qtdPrevisao: !!l.qtdPrevisao,
+        porAcao, dy: f ? pct4(porAcao / f.preco) : null, dyBase: f ? { preco: f.preco, data: f.data, fonte: f.fonte } : null };
+    };
     const linhasL = (livro && livro.linhas || []).filter(l => l && l.qtdConfirmada !== false && !l.amortizacao && l.liquido != null && ['recebido', 'a_receber', 'anunciado'].includes(l.status));
     const papeis = new Set(linhasL.filter(l => l.pagamento && noMapa.has(l.pagamento.slice(0, 7))).map(l => l.papel));
     for (const a of ativos || []) if (a && a.ticker && +a.qtd > 0 && ['acoes', 'fiis', 'etfs'].includes(a.classe)) papeis.add(a.ticker);
@@ -237,7 +268,11 @@
         const c = cell(l.pagamento.slice(0, 7));
         if (l.extraordinario) c.extra.push(itemDe(l)); else if (l.status === 'recebido') c.rec.push(itemDe(l)); else c.anun.push(itemDe(l));
       }
-      if (!semHist) for (const m of meses) { const e = estDe(p, m.slice(5, 7)); if (e) cell(m).est = e; }
+      const ch = cotacaoHoje(p);
+      if (!semHist) for (const m of meses) {
+        const e = estDe(p, m.slice(5, 7));
+        if (e) { e.dyEst = ch ? pct4(e.brutoPorAcao / ch.preco) : null; e.dyEstBase = ch ? { preco: ch.preco, data: ch.data, fonte: ch.fonte } : null; e.dyEstimativa = true; cell(m).est = e; }
+      }
       for (const m of Object.keys(cel)) {
         const c = cel[m], T = tot[m][g], soma = a => a.reduce((s, x) => s + x.valor, 0);
         T.rec += soma(c.rec); T.anun += soma(c.anun); T.extra += soma(c.extra);
@@ -245,13 +280,34 @@
         if (!c.rec.length && !c.anun.length && !c.extra.length && !c.est) delete cel[m];
       }
       const semData = linhasL.filter(x => x.papel === p && !x.pagamento && !x.extraordinario && x.status !== 'recebido').map(itemDe);
-      linhas.push({ papel: p, classe: cl, qtdHoje: qtdHoje(p), semHistorico: semHist, anosHistorico: obs.length, celulas: cel, semData });
+      // DY dos ultimos 12 meses (historico oficial, so se a cobertura alcanca 12 meses) e yield on cost (so para o toque)
+      const lim12 = somaDias(hoje, -365), hp = hist[p] || [];
+      const cobAno = hp.length ? (cobertura[p] && ehDia(cobertura[p].desde) ? +cobertura[p].desde.slice(0, 4) : Math.min(...hp.map(x => x.ano))) : null;
+      let dy12m = null, dy12mExtra = null, dy12mBase = null;
+      const anosOkP = cobertura[p] && Array.isArray(cobertura[p].anosOk) ? cobertura[p].anosOk : null;
+      let cobre = cobAno != null && cobAno + '-01-01' <= lim12;
+      if (anosOkP) { cobre = hp.length > 0; for (let y = +lim12.slice(0, 4); y <= +hoje.slice(0, 4); y++) if (!anosOkP.includes(y)) cobre = false; } // todo ano da janela precisa ter dado oficial
+      if (ch && cobre) {
+        const jan = hp.filter(x => x.pg > lim12 && x.pg <= hoje), so = jan.filter(x => !x.extra).reduce((s2, x) => s2 + x.valor, 0), ex = jan.filter(x => x.extra).reduce((s2, x) => s2 + x.valor, 0);
+        dy12m = pct4(so / ch.preco); dy12mExtra = ex > 0 ? pct4(ex / ch.preco) : null;
+        dy12mBase = { somaBrutaPorAcao: Math.round(so * 1e6) / 1e6, extraordinarioPorAcao: Math.round(ex * 1e6) / 1e6, eventos: jan.length, de: lim12, ate: hoje, preco: ch.preco, data: ch.data, fonte: ch.fonte };
+      }
+      const rec12 = linhasL.filter(x => x.papel === p && x.status === 'recebido' && x.pagamento && x.pagamento > lim12).reduce((s2, x) => s2 + x.liquido, 0);
+      const custoP = custoBRL(ativoDe[p], movimentos), primeiro = (movimentos || []).filter(m => m && m.papel === p && ehDia(m.data)).map(m => m.data).sort()[0] || null;
+      const yocDetalhe = custoP > 0 ? { yoc: pct4(rec12 / custoP), recebido12m: r2(rec12), custo: r2(custoP), parcial: !primeiro || primeiro > lim12, desde: primeiro } : null;
+      linhas.push({ papel: p, classe: cl, qtdHoje: qtdHoje(p), semHistorico: semHist, anosHistorico: obs.length, celulas: cel, semData, dy12m, dy12mExtra, dy12mBase, yocDetalhe });
     }
+    // base do DY do mes: valor de hoje da carteira de acoes + FIIs (a mesma nos 12 meses). Falta cotacao de algum ativo = base nula (nunca estimar).
+    const semPreco = []; let valorCarteira = 0;
+    for (const a of ativos || []) if (a && a.ticker && +a.qtd > 0 && (a.classe === 'acoes' || a.classe === 'fiis')) { const c = cotacaoHoje(a.ticker); if (c) valorCarteira += c.preco * a.qtd; else semPreco.push(a.ticker); }
+    const dyBase = { valorCarteira: semPreco.length ? null : r2(valorCarteira), data: hoje, semPreco, fonte: 'quantidade de hoje x cotação ao vivo ou último fechamento (ações + FIIs)' };
     // totais por mes (r2) e marcador de mes fraco
     const totMes = {}, mediaBase = [];
     for (const m of meses) {
       const o = {}; let marc = 0;
       for (const g of ['acoes', 'fiis', 'outros']) { const T = tot[m][g]; o[g] = { rec: r2(T.rec), anun: r2(T.anun), est: r2(T.est), extra: r2(T.extra) }; marc += T.rec + T.anun + T.est; }
+      const baseDy = dyBase.valorCarteira;   // total em R$ do mes (acoes + FIIs) / valor da carteira; realizado+anunciado e estimado ficam em campos separados
+      o.dyMes = { recAnun: baseDy > 0 ? pct4((tot[m].acoes.rec + tot[m].acoes.anun + tot[m].fiis.rec + tot[m].fiis.anun) / baseDy) : null, est: baseDy > 0 ? pct4((tot[m].acoes.est + tot[m].fiis.est) / baseDy) : null };
       o.fraco = false; o.frase = null; totMes[m] = o; mediaBase.push(marc); o._marc = marc;
     }
     const media = mediaBase.reduce((a, b) => a + b, 0) / 12;
@@ -265,7 +321,7 @@
     const porCom = {};
     for (const l of linhasL.filter(x => x.status === 'anunciado' && !x.extraordinario)) (porCom[l.dataCom || ''] = porCom[l.dataCom || ''] || []).push(l);
     const vemAi = Object.keys(porCom).sort().map(d => ({ dataCom: d || null, itens: porCom[d].map(l => ({ papel: l.papel, tipo: l.tipo, valorLiquido: l.liquido, pagamento: l.pagamento })), subtotal: r2(porCom[d].reduce((s, l) => s + l.liquido, 0)) }));
-    return { janela: { de: meses[0], ate: meses[11], meses }, meses: totMes, linhas, extras, vemAi, mediaMensal: r2(media),
+    return { janela: { de: meses[0], ate: meses[11], meses }, meses: totMes, linhas, extras, vemAi, mediaMensal: r2(media), dyBase,
       fonte: 'Anúncios oficiais (CVM/Fundos.NET/RI) e extrato B3 · quantidade na data-com pelo livro de proventos · histórico: proventos_historico.json',
       historicoDisponivel: !!(evs && evs.length), aviso: 'Recebido/anunciado e estimativa (costuma pagar) são campos separados e nunca são somados; o total do mês só serve ao marcador de mês fraco.' };
   }

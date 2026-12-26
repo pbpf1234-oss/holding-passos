@@ -923,3 +923,6 @@ summary.pa-h2 { cursor: pointer; margin-top: var(--s2); }
 .mp-tk > span:last-child { display: flex; flex-direction: column; line-height: 1.1; }
 .mp-shx { font-size: 9px; color: var(--mut2); font-weight: 500; }
 .mp-tk, .mp-mh { text-transform: none; letter-spacing: 0; }
+.mp-c .mp-dy { display: none; font-size: 9px; color: var(--mut); line-height: 1; margin-top: 1px; }
+.mp-t[data-modo=valores] .mp-c .mp-dy { display: block; }
+.mp.mv { --mp-h: 46px; }

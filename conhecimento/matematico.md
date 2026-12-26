@@ -44,6 +44,8 @@ Memória entre sessões. Cada entrada com data e fonte. Acrescentar, não apagar
 - **Mês fraco:** (rec + anun + est, est só onde não há rec/anun) < 50% da média mensal da janela. Marcador apenas, nunca exibido como total.
 - Histórico: `proventos_historico.json` (formatos: lista, `{eventos,cobertura}`, ou Rigel `{anoInicial, ativos}`); evento não oficial fora.
 
+- **Dividend yield no mapa (escolha do dono):** DY do provento = bruto por ação ÷ fechamento diário da data-com; `dyEst` = bruto estimado ÷ cotação de hoje; `dyMes` = total R$ do mês (ações + FIIs) ÷ valor de hoje da carteira de ações + FIIs (nunca soma de %); `dy12m` = soma bruta 12m por ação ÷ cotação de hoje, só com todos os anos da janela oficiais; sem cotação ou sem dado oficial = null. Ano só com Yahoo ou em `anosSemDado` não é observado.
+
 ### 4. Dólar (SPHQ, VOO)
 - Compra: custo R$ = (preço US$ × qtd + taxas) × PTAX de venda do dia da compra (campo `cambio`). Valor atual = qtd × cotação US$ × dólar do dia. O ganho em R$ mistura preço e câmbio, e a PTAX × dólar de mercado do dia gera uma pequena diferença no primeiro dia (real).
 - Dividendo do exterior: crédito informado pelo dono em R$ (`origem` ≠ B3); nunca vai a "Isentos" no IR (Lei 14.754).
@@ -65,6 +67,8 @@ Memória entre sessões. Cada entrada com data e fonte. Acrescentar, não apagar
 - 26/12/2026 (1ª rodada): custo por preço do movimento (antes: fechamento do dia escalado); BTC pelo `total`; bruto de fonte só-líquido = null; ETF da B3 conciliado; `ir` por linha; YoC em R$ para ativo em US$ e mesmo conjunto no numerador e denominador; `yocParcial`, `brutoPeriodo`, `irPeriodo`; testes `contas_matematico` e `fechamento_contas`. Parecer: `pareceres/especialistas/matematico_2026-12-26.md`.
 
 - 26/12/2026 (3ª rodada): `PC.mapa`/`mapaDividendos` (contrato do Paleta), regras do CEO de "costuma pagar" e "mês fraco"; testes `mapa_dividendos`. Parecer: adendo 2.
+
+- 26/12/2026 (4ª rodada): DY no mapa (adendo 3); ano sem dado oficial não conta como "sem pagamento".
 
 ## PENDÊNCIAS (aguardam o CEO / outras áreas)
 - `app.js`: passar `movimentos: S.dados.movimentos` em todas as chamadas de `PC.resumir` (sem isso VOO/SPHQ ficam fora do YoC); mostrar `yocParcial` ("12m parcial: N meses"); mostrar bruto/IR do período; centavos (Σ das linhas exibidas pode diferir 0,01 do total: usar maior resto ou mostrar a soma exibida).

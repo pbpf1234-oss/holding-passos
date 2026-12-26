@@ -76,7 +76,7 @@ test('[MD-06] totais por mes separados por classe; estimativa so conta onde nao 
   assert.deepStrictEqual(Object.keys(m['2026-03'].acoes), ['rec', 'anun', 'est', 'extra']);    // sem campo "total"
   assert.deepStrictEqual(m['2026-03'].acoes, { rec: 5, anun: 0, est: 0, extra: 0 });          // celula tem recebido: a estimativa 4,43 nao e contada
   assert.deepStrictEqual(m['2026-04'].acoes, { rec: 0, anun: 0, est: 0, extra: 4 });
-  assert.deepStrictEqual(m['2026-08'], { acoes: { rec: 0, anun: 3, est: 0, extra: 0 }, fiis: { rec: 0, anun: 0, est: 10, extra: 0 }, outros: { rec: 0, anun: 0, est: 0, extra: 0 }, fraco: false, frase: null });
+  assert.deepStrictEqual(m['2026-08'], { acoes: { rec: 0, anun: 3, est: 0, extra: 0 }, fiis: { rec: 0, anun: 0, est: 10, extra: 0 }, outros: { rec: 0, anun: 0, est: 0, extra: 0 }, dyMes: { recAnun: null, est: null }, fraco: false, frase: null }); // sem cotacao = DY null
   assert.deepStrictEqual(m['2026-10'].acoes, { rec: 0, anun: 0, est: 1, extra: 0 });
   assert.equal(m['2026-07'].fiis.anun, 10); assert.equal(m['2026-07'].fiis.est, 0);
 });
@@ -103,4 +103,81 @@ test('[MD-09] formato do Rigel ({anoInicial, ativos:{T:{eventos}}}): le os event
   const l = PC.mapa({ linhas: [] }, { hoje: HOJE, janela: 'ano', ano: 2026, ativos: at, historico: h }).linhas[0], e = l.celulas['2026-05'].est;
   assert.equal(l.anosHistorico, 4);                                  // 2022..2025
   assert.deepStrictEqual(e.lista, [2022, 2023, 2024]); assert.equal(e.valor, 2); // 2025 (Yahoo) nao conta; 3 de 4 anos = 75% >= 60%
+});
+
+// ───────── Dividend Yield no mapa (pedido do dono, 26/12/2026) ─────────
+// Precos: historico.json em miniatura. DD1 fecha 10,00 em 2026-05-12 e 11,00 em 2026-05-13; dias sem pregao = ultimo pregao.
+const PRECOS = { dias: ['2026-05-08', '2026-05-11', '2026-05-12', '2026-05-13', '2026-06-12'], precos: { DD1: [9, 9.5, 10, 11, 12.5], FD11: [100, 100, 100, 100, 100], ZZ3: [null, null, null, null, null] } };
+const atD = [{ ticker: 'DD1', classe: 'acoes', qtd: 10, pm: 8 }, { ticker: 'FD11', classe: 'fiis', qtd: 2, pm: 90 }];
+const lD = (papel, status, pagamento, liquido, bruto, porUnidade, x = {}) => ({ papel, classe: papel === 'FD11' ? 'fiis' : 'acoes', tipo: 'DIVIDENDO', dataCom: '2026-05-12', pagamento, liquido, bruto, porUnidade, status, qtd: papel === 'FD11' ? 2 : 10, qtdConfirmada: true, amortizacao: false, ...x });
+
+test('[DY-01] dy do provento = bruto por acao / fechamento DIARIO da data-com (com base); data-com sem fechamento (futura, antes do historico) = null', () => {
+  const lv = { linhas: [
+    lD('DD1', 'recebido', '2026-05-20', 5, 5, 0.5),                                                  // 0,50 / 10,00 = 5,00%
+    lD('DD1', 'recebido', '2026-06-01', 3, 3, 0.3, { dataCom: '2026-05-16' }),                       // sabado: pregao anterior 13/05 (11,00): 0,30 / 11,00 = 2,7273%
+    lD('DD1', 'anunciado', '2026-07-01', 2, 2, 0.2, { dataCom: '2026-06-30' }),                       // data-com futura: sem fechamento
+    lD('DD1', 'recebido', '2026-05-21', 1, 1, 0.1, { dataCom: '2026-01-10' }),                        // antes do historico
+    lD('DD1', 'recebido', '2026-06-02', 1, null, 0.1, { dataCom: '2026-05-12', soNoExtrato: true }),  // so o liquido (extrato): bruto desconhecido
+    lD('DD1', 'recebido', '2026-05-22', 4, 4, 0.4, { extraordinario: true })                          // extraordinario tambem tem dy
+  ] };
+  const m = PC.mapa(lv, { historico: null, hoje: HOJE, janela: 'ano', ano: 2026, ativos: atD, precos: PRECOS });
+  const it = m.linhas.find(l => l.papel === 'DD1').celulas;
+  assert.equal(it['2026-05'].rec[0].dy, 5); assert.deepStrictEqual(it['2026-05'].rec[0].dyBase, { preco: 10, data: '2026-05-12', fonte: 'fechamento diário (historico.json)' });
+  const sab = it['2026-06'].rec.find(x => x.dataCom === '2026-05-16'); assert.equal(sab.dy, 2.7273); assert.equal(sab.dyBase.data, '2026-05-13');
+  assert.equal(it['2026-07'].anun[0].dy, null); assert.equal(it['2026-07'].anun[0].dyBase, null);
+  assert.equal(it['2026-05'].rec.find(x => x.dataCom === '2026-01-10').dy, null);
+  assert.equal(it['2026-06'].rec.find(x => x.bruto === null).dy, null);
+  assert.equal(it['2026-05'].extra[0].dy, 4);                                                           // 0,40 / 10,00
+  // sem historico de precos: tudo null
+  const sem = PC.mapa(lv, { historico: null, hoje: HOJE, janela: 'ano', ano: 2026, ativos: atD });
+  assert.equal(sem.linhas[0].celulas['2026-05'].rec[0].dy, null); assert.equal(sem.meses['2026-05'].dyMes.recAnun, null);
+});
+
+test('[DY-02] dyMes = total em R$ do mes (acoes + FIIs) / valor de hoje da carteira de acoes + FIIs; realizado e estimado separados; nunca soma de percentuais', () => {
+  // carteira hoje (cotacoes ao vivo): DD1 10 x 12,00 = 120 + FD11 2 x 100 = 200 -> base R$ 320,00
+  const lv = { linhas: [lD('DD1', 'recebido', '2026-05-20', 8, 8, 0.8), lD('FD11', 'anunciado', '2026-05-25', 4, 4, 2, { dataCom: '2026-05-29' }), lD('FD11', 'recebido', '2026-06-12', 4, 4, 2)] };
+  const m = PC.mapa(lv, { historico: null, hoje: HOJE, janela: 'ano', ano: 2026, ativos: atD, precos: PRECOS, cotacoes: { DD1: 12 } });
+  assert.equal(m.dyBase.valorCarteira, 320); assert.deepStrictEqual(m.dyBase.semPreco, []);
+  assert.equal(m.meses['2026-05'].dyMes.recAnun, 3.75);        // (8 + 4) / 320
+  assert.equal(m.meses['2026-06'].dyMes.recAnun, 1.25);        // 4 / 320
+  assert.equal(m.meses['2026-05'].dyMes.est, 0);
+  // ativo sem nenhuma cotacao: base nula, dyMes nulo (nunca estimar)
+  const m2 = PC.mapa(lv, { historico: null, hoje: HOJE, janela: 'ano', ano: 2026, ativos: [...atD, { ticker: 'ZZ3', classe: 'acoes', qtd: 1, pm: 1 }], precos: PRECOS });
+  assert.deepStrictEqual(m2.dyBase.semPreco, ['ZZ3']); assert.equal(m2.dyBase.valorCarteira, null); assert.equal(m2.meses['2026-05'].dyMes.recAnun, null);
+});
+
+test('[DY-03] est.dyEst = bruto por acao estimado / cotacao de hoje (marcado estimativa); dy12m = soma bruta 12m por acao / cotacao de hoje so com cobertura de 12 meses; yocDetalhe so do toque', () => {
+  // DD1 pagou em maio de 2022..2025 (0,40 bruto em 2022-2024, 0,60 em 2025) -> 4 de 4 observados (desde 2022); media bruta 0,45; ultimo fechamento do historico = 12,50
+  const hist = { eventos: [2022, 2023, 2024].map(a => ev('DD1', 'DIVIDENDO', 0.4, `${a}-05-12`)).concat([ev('DD1', 'DIVIDENDO', 0.6, '2025-05-12'), ev('DD1', 'DIVIDENDO', 0.2, '2025-11-12'), ev('DD1', 'DIVIDENDO', 0.5, '2026-02-12'), ev('DD1', 'DIVIDENDO', 1, '2026-03-12', { extraordinario: true })]), cobertura: { DD1: { desde: '2022-01-01' } } };
+  const lv = { linhas: [lD('DD1', 'recebido', '2026-02-12', 5, 5, 0.5, { dataCom: '2026-02-10' })] };
+  const mv = [{ data: '2025-12-01', papel: 'DD1', qtd: 10, preco: 8, tipo: 'compra' }];
+  const m = PC.mapa(lv, { historico: hist, hoje: HOJE, janela: 'ano', ano: 2026, ativos: [atD[0]], movimentos: mv, precos: PRECOS });
+  const l = m.linhas[0], e = l.celulas['2026-05'].est;
+  assert.equal(e.brutoPorAcao, 0.45); assert.equal(e.dyEst, 3.6); assert.equal(e.dyEstimativa, true); assert.equal(e.dyEstBase.preco, 12.5); assert.equal(e.dyEstBase.data, '2026-06-12');
+  // 12 meses ate 15/06/2026: 12/11/2025 nao entra (0,2 em 12/11/2025 SIM: depois de 15/06/2025), 12/05/2025 NAO (antes do corte), 12/02/2026 sim -> 0,2 + 0,5 = 0,70 / 12,50 = 5,60% ; extraordinario 1,00 / 12,50 = 8% separado
+  assert.equal(l.dy12m, 5.6); assert.equal(l.dy12mExtra, 8); assert.equal(l.dy12mBase.somaBrutaPorAcao, 0.7); assert.equal(l.dy12mBase.eventos, 3);
+  // yield on cost: recebido nos 12 meses (R$ 5,00) / custo (10 x PM 8 = 80) = 6,25%; posicao com menos de 12 meses = parcial
+  assert.deepStrictEqual(l.yocDetalhe, { yoc: 6.25, recebido12m: 5, custo: 80, parcial: true, desde: '2025-12-01' });
+  // cobertura que nao alcanca 12 meses: dy12m = null (nunca parcial)
+  const curto = PC.mapa(lv, { historico: { eventos: hist.eventos, cobertura: { DD1: { desde: '2026-01-01' } } }, hoje: HOJE, janela: 'ano', ano: 2026, ativos: [atD[0]], precos: PRECOS });
+  assert.equal(curto.linhas[0].dy12m, null); assert.equal(curto.linhas[0].dy12mBase, null);
+  // sem cotacao nenhuma: dyEst e dy12m null
+  const semC = PC.mapa(lv, { historico: hist, hoje: HOJE, janela: 'ano', ano: 2026, ativos: [atD[0]] });
+  assert.equal(semC.linhas[0].celulas['2026-05'].est.dyEst, null); assert.equal(semC.linhas[0].dy12m, null);
+});
+
+test('[DY-04] formato do Rigel com resumoPorAno: ano so com Yahoo (oficial:false) ou em anosSemDado NAO e observado (nao vira "ano sem pagamento"); dy12m so com todos os anos da janela oficiais', () => {
+  const o = (valor, pagamento) => ({ ticker: 'W3', tipo: 'DIVIDENDO', valor, dataCom: pagamento, pagamento, extraordinario: false, fonte: { nome: 'x', oficial: true } });
+  const y = (t, oficial) => ({ eventos: 1, total: t, oficial });
+  const h = { anoInicial: 2021, ativos: { W3: { ticker: 'W3', anosSemDado: [2023], resumoPorAno: { 2021: y(1, false), 2022: y(1, true), 2023: y(1, true), 2024: y(1, true), 2025: y(1, true), 2026: y(1, true) },
+    eventos: [o(1, '2022-05-10'), o(1, '2024-05-10'), o(1, '2025-05-10'), o(0.5, '2025-12-30'), o(0.5, '2026-02-10')] } } };
+  const at = [{ ticker: 'W3', classe: 'acoes', qtd: 2, pm: 1 }];
+  const pr = { dias: ['2026-06-12'], precos: { W3: [10] } };
+  const l = PC.mapa({ linhas: [] }, { hoje: HOJE, janela: 'ano', ano: 2026, ativos: at, historico: h, precos: pr }).linhas[0];
+  assert.equal(l.anosHistorico, 3);                                   // 2022, 2024, 2025 (2021 so Yahoo e 2023 sem dado ficam de fora)
+  assert.deepStrictEqual(l.celulas['2026-05'].est.lista, [2022, 2024, 2025]); assert.equal(l.celulas['2026-05'].est.de, 3);   // 3 de 3
+  assert.equal(l.dy12m, 10);                                          // 12 meses ate 15/06/2026: 0,50 (30/12/2025) + 0,50 (10/02/2026) = R$ 1,00 por acao / R$ 10,00 = 10%; o de 10/05/2025 esta fora da janela
+  // janela com ano sem dado oficial (2025 so Yahoo): dy12m = null
+  h.ativos.W3.resumoPorAno[2025] = y(1, false);
+  assert.equal(PC.mapa({ linhas: [] }, { hoje: HOJE, janela: 'ano', ano: 2026, ativos: at, historico: h, precos: pr }).linhas[0].dy12m, null);
 });

@@ -150,4 +150,32 @@ Média mensal garantida+anunciada R$ 1,86; dez/2026: recebido R$ 11,68 (R$ 1,28 
 1. `app.js`: ler `PC.mapa(livro, {historico, hoje, janela, ativos, movimentos})`; mostrar `anun[].status` ("a receber" × "vem aí"); `linhas[].semData` e `extras` com `status`.
 2. Esquadro (Codex): refazer, sem meu código, a estimativa de 3 papéis e o marcador de mês fraco com os números do teste MD-03/MD-07 (AAA3 março = R$ 4,43; mês fraco = dezembro, média R$ 9,92).
 
+---
+
+# ADENDO 3 — Dividend Yield no mapa (escolha do dono: DY, não yield on cost)
+
+Código em `PC.mapa` (`proventos_carteira.js`); campos novos, nenhum existente mudou de nome ou significado. Testes: `testes/mapa_dividendos.test.js` DY-01 a DY-04 (feitos à mão). Suíte: 414 passam, 0 falham. Entradas novas: `precos` (= `historico.json`: fechamentos diários) e `cotacoes` (`{TICKER: preço ao vivo}`, opcional; o app passa o preço vivo).
+
+| Pedido | Campo | Conta |
+|---|---|---|
+| 1 | `rec/anun/extra[].dy`, `.dyBase {preco,data,fonte}`, `.porAcao` | bruto por ação ÷ fechamento **diário** da data-com × 100. Data-com em dia sem pregão = pregão anterior (até 7 dias; `dyBase.data` mostra qual). Data-com futura, anterior ao histórico (começa em 25/09/2026) ou bruto desconhecido (fonte só líquido, crédito só do extrato) = `null`. `cotacoes_longas.json` (mensal) não é usado. |
+| 2 | `est.dyEst`, `est.dyEstBase`, `est.dyEstimativa = true`, `est.brutoPorAcao` | média do bruto por ação dos anos com pagamento ÷ cotação de hoje (ao vivo; senão último fechamento, `dyEstBase.data` diz a data). |
+| 3 | `meses[ym].dyMes {recAnun, est}` e `dyBase {valorCarteira, data, semPreco, fonte}` | total em R$ do mês (ações + FIIs; líquido, o mesmo R$ que a célula mostra) ÷ valor de hoje da carteira de ações + FIIs (qtd × cotação; a mesma base nos 12 meses). Realizado+anunciado e estimado em campos separados; nunca soma de percentuais. Se algum ativo da base não tem cotação, `valorCarteira = null` e `dyMes = null`. |
+| 4 | `linhas[].dy12m`, `dy12mExtra`, `dy12mBase` | soma bruta por ação dos pagamentos dos últimos 12 meses (≤ hoje; extraordinário separado em `dy12mExtra`) ÷ cotação de hoje. Só calcula se **todo ano da janela tem dado oficial**; senão `null` (nunca parcial). |
+| 4 | `linhas[].yocDetalhe {yoc, recebido12m, custo, parcial, desde}` | yield on cost só para o toque: líquido recebido nos 12 meses (livro) ÷ custo em R$ (qtd × PM; US$ pela PTAX da compra). `parcial = true` se a posição tem menos de 12 meses (hoje todas). |
+
+Percentuais com 4 casas (a tela formata). DY do provento e DY de 12 meses usam o BRUTO por ação (convenção de mercado); `dyMes` usa o líquido em R$ porque você pediu "total em R$ do mês": são bases diferentes, e a tela deve dizer.
+
+## O que o arquivo do Rigel mostrou (e como o mapa se protege)
+`proventos_historico.json` agora tem 38 ativos e 1.344 eventos, mas **350 eventos sem data de pagamento** (Yahoo, `oficial:false`, só data-ex) e, para as ações, só 2026 oficial; FIIs têm 2021–2026 oficial. Corrigi duas coisas que dariam número errado:
+1. **Ano sem dado oficial não é "ano sem pagamento".** Um ano só conta como observado se `resumoPorAno[ano].oficial === true` e não está em `anosSemDado`. Antes, ABEV3 e WEGE3 pareciam não pagar nada em 2021–2025.
+2. **`dy12m` nunca sai 0 por falta de dado:** ABEV3 e WEGE3 saíam 0% (os pagamentos de 2026 estão em 30/12 e 10/03/2027, depois de hoje, e o resto é Yahoo). Agora = `null`.
+
+Resultado na base de hoje (26/12, janela `prox`): valor da carteira de ações + FIIs R$ 3.467,87 (última cotação do histórico, 23/12). `dyMes`: dez/2026 realizado 0,391%; jan/2027 0,013% (+ estimado 1,056%); fev 0,014%; mar 0,044%; abr 0,051%; jun 0,081% (CMIG4); jul 0,040%. DY 12 meses dos FIIs: KNRI11 8,49% (R$ 13,41 por cota em 12 pagamentos ÷ R$ 157,96, conferido à mão), RBVA11 13,90%, HGBS11 11,25%, HSLG11 10,80%, HGRE11 10,37%, ALZR11 10,24%, JSRE11 9,89%, BTLG11 9,88%, LVBI11 9,17%, HGLG11 9,11%, PMLL11 12,03%. **Todas as ações: `dy12m = null`** até o Rigel trazer 2025 oficial.
+
+## Pedidos
+1. `app.js`: passar `precos: HIST` e `cotacoes` (preço vivo) a `PC.mapa`; mostrar "DY n/d" quando `null`; rotular `dyMes` como "do patrimônio em ações + FIIs".
+2. Rigel: dados oficiais 2025 e 2026 completos das ações (RI/CVM) para liberar `dy12m` e a estimativa.
+3. Esquadro: conferir KNRI11 (8,4895%) e o `dyMes` de jan/2027 (R$ 0,45 ÷ R$ 3.467,87 = 0,013%) sem usar meu código.
+
 ## FIM DO PARECER
