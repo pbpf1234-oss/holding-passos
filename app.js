@@ -735,8 +735,8 @@ if (!SUBC.some(s => s[0] === subC && s[2] == null)) subC = 'resumo';
 // Voltar do celular: cada tela "aberta por cima" (classe na rosca, tabela da classe) empilha um passo no histórico
 const voltarPilha = [];
 // valido (opcional): entrada que ficou para trás (troca de vista, grupo que sumiu) é pulada e o voltar segue para a anterior
-function navPush(fn, valido) { if (valido) fn.valido = valido; try { history.pushState({ hpp: voltarPilha.length + 1 }, ''); } catch (e) { /* sem histórico */ } voltarPilha.push(fn); }
-const navVale = f => !f.valido || f.valido();
+function navPush(fn, valido, descartar) { if (valido) fn.valido = valido; if (descartar) fn.descartar = descartar; try { history.pushState({ hpp: voltarPilha.length + 1 }, ''); } catch (e) { /* sem histórico */ } voltarPilha.push(fn); }
+const navVale = f => { if (!f.valido || f.valido()) return true; try { if (f.descartar) f.descartar(); } catch (e) { /* nada */ } return false; };
 function navBack() {
   if (history.state && history.state.hpp && voltarPilha.length) history.back();
   else { let f = voltarPilha.pop(); while (f && !navVale(f)) f = voltarPilha.pop(); if (f) f(); }
@@ -1108,7 +1108,7 @@ function dnAbrir(box, id, itens, fn) {   // mesmo toque da rosca do Exterior: fa
   const dn = $('#' + id + ' [data-donut]', box); if (dn) dn.onclick = e => { const k = alocFatia(e, dn, itens); if (k) fn(k); };
 }
 function grpIr(nav, sel, rv) {
-  const ant = nav.sel, v0 = nav.v; navPush(() => { nav.sel = ant; if (tab === 0 && subC === 'patr' && patrV === rv) rSub(); }, () => tab === 0 && subC === 'patr' && patrV === rv && nav.v === v0 && nav.sel === sel);
+  const ant = nav.sel, v0 = nav.v; navPush(() => { nav.sel = ant; if (tab === 0 && subC === 'patr' && patrV === rv) rSub(); }, () => tab === 0 && subC === 'patr' && patrV === rv && nav.v === v0 && nav.sel === sel, () => { if (nav.sel === sel) nav.sel = ant; });
   nav.sel = sel; rSub(); window.scrollTo(0, 0);
 }
 function segHTML(ops, atual, attr) { return `<div class="seg3" style="grid-template-columns:repeat(${ops.length},1fr)">${ops.map(([k, n]) => `<button ${attr}="${k}" class="${k === atual ? 'on' : ''}">${n}</button>`).join('')}</div>`; }
@@ -1152,10 +1152,11 @@ function fixPartes(a) {
   const f = FIX && FIX[a.ticker], c = f && f.composicao && typeof f.composicao === 'object' ? f.composicao : null;
   if (!c) return { partes: { 'Sem dado': 100 }, f };
   const p = {}; let s = 0;
-  for (const [k, v] of Object.entries(c)) { const n = +v; if (!(n > 0)) continue; const kk = /^cdi|selic/i.test(k) ? 'CDI/Selic' : /^ipca/i.test(k) ? 'IPCA' : /^pr[eé]/i.test(k) ? 'Prefixado' : /^igp/i.test(k) ? 'IGP-M' : 'Outros'; p[kk] = (p[kk] || 0) + n; s += n; }
-  if (s > 100.5) { for (const k of Object.keys(p)) p[k] = p[k] / s * 100; s = 100; }   // documento com base acima de 100% (ex.: alavancagem): proporção do que ele publica
-  if (s < 99.5) p['Sem dado'] = 100 - s;
-  return { partes: p, f };
+  for (const [k, v] of Object.entries(c)) { const n = +v; if (!(n > 0)) continue; const kk = /sem\s*dado|n[aã]o\s*confirm/i.test(k) ? 'Sem dado' : /^cdi|selic/i.test(k) ? 'CDI/Selic' : /^ipca/i.test(k) ? 'IPCA' : /^pr[eé]/i.test(k) ? 'Prefixado' : /^igp/i.test(k) ? 'IGP-M' : 'Outros'; p[kk] = (p[kk] || 0) + n; s += n; }
+  let excesso = null;
+  if (s > 100) { excesso = s; for (const k of Object.keys(p)) p[k] = p[k] / s * 100; }   // documento soma acima de 100% (ex.: alavancagem): proporção do que ele publica, com aviso
+  else if (s < 100) p['Sem dado'] = (p['Sem dado'] || 0) + (100 - s);
+  return { partes: p, f, excesso };
 }
 function ixItens(soma) { return IX_ORD.filter(k => soma[k] > 0.004).map(k => ({ k, nome: k, val: soma[k], cor: IX_COR[k], ic: k === 'Sem dado' ? 'caixa' : 'tesouro' })); }
 function ixBarra(partes) { return `<div class="ext-bar">${IX_ORD.filter(k => partes[k] > 0).map(k => `<i style="width:${partes[k].toFixed(2)}%;background:${IX_COR[k]}" title="${esc(k)}"></i>`).join('')}</div>`; }
@@ -1165,26 +1166,27 @@ function ixFonte(f) {
   return `${link}${/^\d{4}-\d{2}-\d{2}/.test(String(f.data || '')) ? ' · ' + esc(dBR(String(f.data).slice(0, 10))) : ''}${f.base ? ' · base: ' + esc(f.base) : ''}${f.naoConfirmado ? ' · não confirmado: ' + esc(f.naoConfirmado) : ''}`;
 }
 function pFiisIx(box, ats, T) {
-  if (FIX_EST === 'nao' || FIX_EST === 'falhou') carregarFix();
+  if (FIX_EST === 'nao') carregarFix();
   const meus = ats.filter(a => fiiTP(a) === 'Papel');
   const radar = S.ativos.filter(a => a.classe === 'fiis' && fiiTP(a) === 'Papel' && !(vAt(a) > 0)).sort((a, b) => a.ticker.localeCompare(b.ticker));
   const somaP = {}; for (const a of meus) { const { partes } = fixPartes(a), v = vAt(a); for (const [k, w] of Object.entries(partes)) somaP[k] = (somaP[k] || 0) + v * w / 100; }
   const vP = meus.reduce((s, a) => s + vAt(a), 0);
   const rfs = S.ativos.filter(a => a.classe === 'tesouro' && vAt(a) > 0), somaC = { ...somaP };
   for (const a of rfs) { const ix = rfInfo(a).idx, k = ix === 'IPCA+' ? 'IPCA' : ix === 'Selic' ? 'CDI/Selic' : ix === 'Prefixado' ? 'Prefixado' : 'Sem dado'; somaC[k] = (somaC[k] || 0) + vAt(a); }
-  const vC = Object.values(somaC).reduce((s, v) => s + v, 0);
-  const carregando = FIX_EST === 'carregando' ? '<p class="sm mut">Carregando a composição dos fundos…</p>' : FIX_EST === 'falhou' ? '<p class="sm mut">Não consegui carregar a composição por indexador agora; os fundos aparecem como "Sem dado".</p>' : '';
-  const linhaRadar = a => { const { partes, f } = fixPartes(a), cad = grpOk(a.val && a.val.indexador); return `<div class="ext-e"><div class="row sp"><span>${logoHTML(a.ticker, 'sm')} <b>${esc(a.ticker)}</b> <span class="sm mut">${esc(fiiTipo(a))}</span></span><span class="ptag ar">radar · você não tem</span></div>${ixBarra(partes)}
-    <p class="sm mut" style="margin:4px 0 0">${IX_ORD.filter(k => partes[k] > 0).map(k => esc(k) + ' ' + pc(partes[k])).join(' · ')}${cad ? ' · cadastro: ' + esc(cad) : ''}</p><p class="sm mut" style="margin:2px 0 0">${ixFonte(f)}</p></div>`; };
+  const vC = vP + rfs.reduce((s, a) => s + vAt(a), 0);
+  const carregando = FIX_EST === 'carregando' ? '<p class="sm mut">Carregando a composição dos fundos…</p>' : FIX_EST === 'falhou' ? '<p class="sm mut">Não consegui carregar a composição por indexador agora; os fundos aparecem como "Sem dado". <button class="btn ghost sm" data-fixre>Tentar de novo</button></p>' : '';
+  const linhaRadar = a => { const { partes, f, excesso } = fixPartes(a), cad = grpOk(a.val && a.val.indexador); return `<div class="ext-e"><div class="row sp"><span>${logoHTML(a.ticker, 'sm')} <b>${esc(a.ticker)}</b> <span class="sm mut">${esc(fiiTipo(a))}</span></span><span class="ptag ar">radar · você não tem</span></div>${ixBarra(partes)}
+    <p class="sm mut" style="margin:4px 0 0">${IX_ORD.filter(k => partes[k] > 0).map(k => esc(k) + ' ' + pc(partes[k])).join(' · ')}${cad ? ' · cadastro: ' + esc(cad) : ''}</p><p class="sm mut" style="margin:2px 0 0">${ixFonte(f)}${excesso ? ' · o documento soma ' + pc(excesso) + ': mostrado na proporção' : ''}</p></div>`; };
   box.innerHTML = `<div class="card"><h2>Fundos imobiliários</h2>${segHTML([['tipo', 'Por tipo'], ['fundo', 'Por fundo'], ['tp', 'Tijolo × Papel'], ['ix', 'Indexador']], fiiNav.v, 'data-fv')}
-      ${meus.length ? `<p class="sm mut" style="margin:-4px 0 4px">Seus fundos de papel por indexador, pela composição publicada de cada fundo (${brl(vP)}).</p><div id="dnIx"></div>${meus.map(a => { const { partes, f } = fixPartes(a); return `<div class="ext-e"><div class="row sp"><span>${logoHTML(a.ticker, 'sm')} <b>${esc(a.ticker)}</b></span><b class="sm">${brl(vAt(a))}</b></div>${ixBarra(partes)}<p class="sm mut" style="margin:4px 0 0">${ixFonte(f)}</p></div>`; }).join('')}`
-        : '<p class="sm mut">Você não tem fundo de papel hoje (a carteira de FIIs está 100% em Tijolo). Abaixo: sua exposição por indexador somando a Renda Fixa, e o indexador dos fundos de papel do radar.</p>'}${carregando}</div>
+      ${meus.length ? `<p class="sm mut" style="margin:-4px 0 4px">Seus fundos de papel por indexador, pela composição publicada de cada fundo (${brl(vP)}).</p><div id="dnIx"></div>${meus.map(a => { const { partes, f, excesso } = fixPartes(a); return `<div class="ext-e"><div class="row sp"><span>${logoHTML(a.ticker, 'sm')} <b>${esc(a.ticker)}</b></span><b class="sm">${brl(vAt(a))}</b></div>${ixBarra(partes)}<p class="sm mut" style="margin:4px 0 0">${ixFonte(f)}${excesso ? ' · o documento soma ' + pc(excesso) + ': mostrado na proporção' : ''}</p></div>`; }).join('')}`
+        : '<p class="sm mut">Você não tem fundo de papel hoje' + (ats.length && ats.every(a => fiiTP(a) === 'Tijolo') ? ' (a carteira de FIIs está 100% em Tijolo)' : ats.some(a => fiiTP(a) === SEMCL) ? ' classificado (há fundo sem tipo Tijolo/Papel no cadastro: falta dado)' : '') + '. Abaixo: sua exposição por indexador somando a Renda Fixa, e o indexador dos fundos de papel do radar.</p>'}${carregando}</div>
     <div class="card"><h2>Papel + Renda Fixa por indexador</h2><p class="sm mut" style="margin:-4px 0 4px">Soma dos seus fundos de papel com os títulos de renda fixa (${brl(vC)}).</p><div id="dnIxC"></div>
       <div class="pleg">${IX_ORD.map(k => `<span><i style="background:${IX_COR[k]}"></i>${esc(k)}</span>`).join('')}</div></div>
     ${radar.length ? `<div class="card"><h2>Fundos de papel do radar</h2><p class="sm mut" style="margin:-4px 0 6px">Você não tem estes fundos; só para comparar indexadores. Papel com P/VP acima de 1,00 não recebe aporte.</p>${radar.map(linhaRadar).join('')}</div>` : ''}`;
   if (meus.length) dnMontar('dnIx', ixItens(somaP), { titulo: 'Papel', total: vP });
   if (vC > 0) dnMontar('dnIxC', ixItens(somaC), { titulo: 'Papel + RF', total: vC }); else $('#dnIxC', box).innerHTML = '<p class="sm mut">Sem fundos de papel nem renda fixa com saldo.</p>';
   $$('[data-fv]', box).forEach(b => b.onclick = () => { fiiNav.v = b.dataset.fv; fiiNav.sel = null; pFiis(box); });
+  { const r = $('[data-fixre]', box); if (r) r.onclick = () => { FIX_EST = 'nao'; carregarFix(); pFiisIx(box, ats, T); }; }
 }
 function pRf(box) {
   const ats = S.ativos.filter(a => a.classe === 'tesouro' && vAt(a) > 0).sort((a, b) => vAt(b) - vAt(a)), T = ats.reduce((s, a) => s + vAt(a), 0);
@@ -1353,7 +1355,7 @@ function extOrigemHTML(por, tot) {
 function extIr(g, p) {
   const ant = { g: extNav.g, p: extNav.p };
   extNav.trilha = [...(extNav.trilha || []), ant];   // de onde veio: rótulo do voltar
-  navPush(() => { extNav.g = ant.g; extNav.p = ant.p; extNav.n30 = false; extNav.trilha = (extNav.trilha || []).slice(0, -1); if (tab === 0 && subC === 'patr' && patrV === 'ext') rSub(); }, () => tab === 0 && subC === 'patr' && patrV === 'ext' && extNav.g === g && extNav.p === p);
+  navPush(() => { extNav.g = ant.g; extNav.p = ant.p; extNav.n30 = false; extNav.trilha = (extNav.trilha || []).slice(0, -1); if (tab === 0 && subC === 'patr' && patrV === 'ext') rSub(); }, () => tab === 0 && subC === 'patr' && patrV === 'ext' && extNav.g === g && extNav.p === p, () => { extNav.trilha = (extNav.trilha || []).slice(0, -1); if (extNav.g === g && extNav.p === p) { extNav.g = ant.g; extNav.p = ant.p; } });
   extNav.g = g; extNav.p = p; extNav.n30 = false; rSub(); window.scrollTo(0, 0);
 }
 
@@ -3183,6 +3185,7 @@ function init() {
   carregarDados(false).finally(() => { envEnviar(); alertasAoAbrir(); if (!S.ultCot || Date.now() - new Date(S.ultCot.ts) > 5 * 60 * 1000) setTimeout(() => atualizarPrecos(false), 1500); });
   carregarPerfis();
   window.addEventListener('online', carregarPerfis);
+  window.addEventListener('online', () => { if (FIX_EST === 'falhou') { FIX_EST = 'nao'; carregarFix(); } });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') carregarPerfis(); });
   // com o app aberto: a cada 5 min (o robô das cotações publica a cada 10 min no pregão; dólar e Bitcoin vêm direto da fonte)
   setInterval(() => { if (document.visibilityState === 'visible' && navigator.onLine !== false) atualizarPrecos(false); }, 5 * 60 * 1000);
