@@ -263,7 +263,8 @@ $cxRev = 1
 if ($old -and $old.caixaRev) { $cxRev = [int]$old.caixaRev; if ([math]::Abs([double]$old.caixaValor - $cxVal) -gt 0.005) { $cxRev++ } }
 
 $dados = [ordered]@{
-  versao = (Get-Date).ToString('yyyy-MM-ddTHH:mm:sszzz');   # com fuso: o app compara instantes (base x cotacao ao vivo) dataBase = $P.data; aviso = $P.aviso
+  # versao com fuso: o app compara instantes (base x cotacao ao vivo)
+  versao = (Get-Date).ToString('yyyy-MM-ddTHH:mm:sszzz'); dataBase = $P.data; aviso = $P.aviso
   fx = $fx; fonteFx = $P.fonteFx; classes = $P.classes; settings = $P.settings
   politicaRF = [ordered]@{ ipcaLongoAtual = $taxa; regraAtual = $regraRF; fonteTaxa = $P.politicaRF.fonteTaxa }
   contas = $P.contas; aReceber = $P.aReceber
