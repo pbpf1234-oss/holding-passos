@@ -16,7 +16,7 @@ const ARQ = 'resultados.json';
 const PASTA_TXT = 'resultados_textos';
 const APP = 'https://pbpf1234-oss.github.io/holding-passos/';
 const FNET = 'https://fnet.bmfbovespa.com.br/fnet/publico/';
-const MAX_ITENS = 80, MAX_TXT = 120000, MAX_NTFY = 3800;
+const MAX_ITENS = 200, MAX_TXT = 120000, MAX_NTFY = 3800;
 
 const lerJson = (dir, f, d) => { try { return JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8').replace(/^﻿/, '')); } catch (e) { if (d !== undefined) return d; throw e; } };
 const gravarJson = (dir, f, o) => { const p = path.join(dir, f); fs.writeFileSync(p + '.tmp', JSON.stringify(o, null, 1) + '\n', 'utf8'); fs.renameSync(p + '.tmp', p); };
@@ -74,6 +74,47 @@ function fnetTipo(d) {
   return null;
 }
 const NOME_TIPO = { operacional: 'Relatório operacional (mensal/trimestral)', release: 'Release de resultados', itr: 'ITR (balanço trimestral)', dfp: 'Demonstrações financeiras', relatorio: 'Relatório gerencial', informe_mensal: 'Informe mensal (CVM)', informe_trimestral: 'Informe trimestral (CVM)' };
+
+// ───────────── comunicados em geral (pedido do dono, 26/12/2026: "me avisar tudo que sai, de acordo com a relevancia") ─────────────
+// Relevancia: alta = aviso ntfy na hora (prioridade alta); media = aviso normal (um por ativo por rodada); rotina = so registro (vistos + comunicados/<T>.json).
+// Mesma classificacao para CVM (RAD: categoria/tipo/assunto) e Fundos.NET (categoria/tipo/especie). Resultados (release, ITR/DFP, relatorio gerencial, informes)
+// continuam no fluxo proprio (radTipo/fnetTipo) e nao passam por aqui.
+const RE_PROV = /dividend|juros sobre (o )?capital|\bjcp\b|provento|rendimento|amortiza|bonifica/;
+const RE_NEGOCIO = /aquisicao|alienacao|desinvestimento|(compra|venda|permuta) d[eoa]s? (um |uma )?(imove|ativo|participa|fazenda|terreno|galpa|shopping|laje|edific)|(compra|venda) (de|do) (imove|ativo)/;
+function comClasse(d) {
+  const n = x => semAcento(x).toLowerCase().replace(/\s+/g, ' ').trim();
+  const cat = n(d.categoria), tipo = n(d.tipo), esp = n(d.especie), ass = n(d.assunto), tt = `${tipo} ${esp} ${ass}`, todo = `${cat} ${tt}`;
+  const R = (slug, nome, relevancia) => ({ slug, nome, relevancia });
+  if (/ingles|english/.test(tt)) return R('ingles', 'Versão em inglês', 'rotina');
+  if (/^fato relevante/.test(cat)) return RE_PROV.test(tt) ? R('provento', 'Fato relevante (proventos)', 'media') : R('fato_relevante', 'Fato relevante', 'alta');
+  if (/^relatorio proventos|^aviso aos cotistas/.test(cat) || /rendimentos e amortizacoes/.test(tipo)) return R('provento', 'Aviso de proventos', 'media');
+  if (/laudo de avaliacao \(conclusao de negocio\)/.test(cat)) return R('compra_venda', 'Conclusão de negócio (compra/venda de ativo)', 'alta');
+  if (/aquisicao\/alienacao de participacao acionaria/.test(tt)) return R('participacao_acionaria', 'Aquisição/alienação de participação acionária (art. 12)', 'media');
+  if (/^(comunicado ao mercado|aviso aos acionistas|aviso ao mercado)/.test(cat)) {
+    if (/^comunicado ao mercado/.test(cat) && /apresenta[cç]oes? a analistas/.test(tipo)) return R('apresentacao', 'Apresentação a analistas', 'rotina');
+    if (RE_PROV.test(tt) && !/data prevista para a assembleia/.test(tt)) return R('provento', 'Aviso de proventos', 'media');
+    if (RE_NEGOCIO.test(tt)) return R('compra_venda', 'Compra/venda de ativo ou participação', 'alta');
+    if (/^aviso aos acionistas/.test(cat)) return R('aviso_acionistas', 'Aviso aos acionistas', 'media');
+    if (/esclarecimentos/.test(tipo)) return R('esclarecimento', 'Esclarecimento à B3/CVM', 'media');
+    return R('comunicado', 'Comunicado ao mercado', 'media');
+  }
+  if (/^reuniao da administracao/.test(cat)) return /conselho de administracao|conselho fiscal/.test(tipo) ? R('ata', `Ata: ${/fiscal/.test(tipo) ? 'Conselho Fiscal' : 'Conselho de Administração'}`, 'media') : R('ata_outros', 'Ata (comitê/diretoria)', 'rotina');
+  if (/^assembleia/.test(cat)) return R('assembleia', `Assembleia (${String(d.tipo || '').trim() || 'AGO/AGE'})`, 'media');
+  if (/^valores mobiliarios negociados e detidos/.test(cat)) return R('negociacao_administradores', 'Valores mobiliários negociados e detidos (administradores/controladores)', 'media');
+  if (/^comunicacao sobre transacao entre partes relacionadas/.test(cat)) return R('partes_relacionadas', 'Transação entre partes relacionadas', 'media');
+  if (/^(oferta publica de distribuicao|documentos de oferta de distribuicao)/.test(cat)) return /anuncio de inicio|aviso ao mercado|modificacao/.test(tt) ? R('oferta', 'Oferta pública de distribuição', 'media') : R('oferta_docs', 'Documento de oferta', 'rotina');
+  if (/^atos de deliberacao do administrador/.test(cat)) return /emissao de cotas|alteracao do regulamento/.test(tt) ? R('ato_administrador', 'Ato do administrador (emissão de cotas/regulamento)', 'media') : R('ato_outros', 'Ato do administrador', 'rotina');
+  if (/aumento de capital|mudanca de auditor/.test(todo)) return R('governanca', 'Aumento de capital / troca de auditor', 'media');
+  return R('rotina', 'Documento de rotina', 'rotina');
+}
+const KW_COM = /aquisi|aliena|venda|compra|im[oó]ve|propriedade|participa[cç]|valor|R\$|dividend|rendimento|amortiza|juros|data[- ]com|pagamento|emiss[aã]o|cotas|assembleia|delibera|aprov|acordo|contrato|rating|taxa|multa|processo|decis[aã]o|total/i;
+const NUNCA = /(?!)/;
+// primeira leitura LITERAL: frases do proprio texto (ou, se nenhuma servir, o inicio do documento); nada estimado
+function trechosCom(txt) {
+  const ds = destaques(txt, KW_COM, 4, NUNCA); if (ds.length) return ds;
+  const ini = String(txt || '').replace(/\s+/g, ' ').trim().slice(0, 400);
+  return ini.length >= 40 ? ['Início do documento: ' + ini + (String(txt).length > 400 ? '…' : '')] : [];
+}
 
 // ───────────── leitura automatica (so o que esta no documento) ─────────────
 const KW_ACAO = /receita|ebitda|lucro|preju[ií]zo|margem|roe\b|roic|d[ií]vida l[ií]quida|alavancagem|dividend|juros sobre|provent|guidance|carteira de cr[eé]dito|inadimpl|basileia|sinistralidade|produ[cç][aã]o|volume|capex|fluxo de caixa/i;
@@ -154,7 +195,7 @@ async function fnetListarTodos(ctx, cnpj, n = 12) {
   const u = `${FNET}pesquisarGerenciadorDocumentosDados?d=1&s=0&l=${n}&o%5B0%5D%5BdataEntrega%5D=desc&tipoFundo=1&idCategoriaDocumento=0&idTipoDocumento=0&idEspecieDocumento=0&cnpjFundo=${cnpj}`;
   const j = JSON.parse(await F.req(ctx, 'fundosnet', u, { headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' } }));
   if (!Array.isArray(j.data)) throw new Error('Fundos.NET: resposta sem data');
-  return j.data.map(d => ({ id: d.id, cat: d.categoriaDocumento || '', tipo: d.tipoDocumento || '', ref: d.dataReferencia || '', ent: d.dataEntrega || '', st: d.situacaoDocumento || 'A', versao: Number(d.versao) || 1 }));
+  return j.data.map(d => ({ id: d.id, cat: d.categoriaDocumento || '', tipo: d.tipoDocumento || '', ref: d.dataReferencia || '', esp: d.especieDocumento || '', ass: d.assuntos || '', ent: d.dataEntrega || '', st: d.situacaoDocumento || 'A', versao: Number(d.versao) || 1 }));
 }
 async function fnetBaixar(ctx, id) {
   const t0 = Date.now(), c = new AbortController(), to = setTimeout(() => c.abort(), 45000);
@@ -169,6 +210,13 @@ async function fnetBaixar(ctx, id) {
   } finally { clearTimeout(to); const tel = ctx.tel.fundosnet; if (tel) tel.ms += Date.now() - t0; }
 }
 const linkFnet = id => `${FNET}exibirDocumento?id=${id}&cvm=true`;
+const linkFnetPdf = id => `${FNET}downloadDocumento?id=${id}`;
+// Acoes: visualizador da CVM pelo protocolo (o frmDownloadDocumento entrega o arquivo sem nome .pdf e nao abre no Android) = mesma regra do linkDoc do app.js.
+const linkRadDoc = d => F.linkRad(d.protocolo);
+// forma de download da CVM: so para comunicados.js (o app converte para o visualizador pelo numProtocolo)
+const linkRadForm = d => d.seq && d.ver ? `https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=${d.protocolo}&numSequencia=${d.seq}&numVersao=${d.ver}` : null;
+// Fundos.NET: documento estruturado/informe e XML (nao e PDF) -> exibirDocumento; os demais vem como PDF com nome .pdf -> downloadDocumento.
+const fnetXml = d => /estruturado|informe (mensal|trimestral|anual)/i.test(`${d.tipo || ''} ${d.cat || ''}`);
 
 // ───────────── nucleo ─────────────
 async function rodar(opt = {}) {
@@ -187,7 +235,9 @@ async function rodar(opt = {}) {
   let est = demoDias ? null : lerJson(dir, ARQ, null);
   const semear = !est && !demoDias; // 1a rodada: marca tudo que ja existe como visto, sem avisar (nao inunda o celular)
   est = est || { versao: 1, criadoEm: agoraISO, vistos: {}, ultimoInforme: {}, itens: [] };
-  est.vistos = est.vistos || {}; est.ultimoInforme = est.ultimoInforme || {}; est.itens = est.itens || [];
+  est.vistos = est.vistos || {}; est.ultimoInforme = est.ultimoInforme || {}; est.itens = est.itens || []; est.comSemeado = est.comSemeado || {};
+  const semeadoCom = t => !demoDias && !est.comSemeado[t];     // comunicados: cada ativo e semeado uma vez (sem avisar o historico), inclusive ativo que entra na carteira depois
+  const MAX_PDF = 8; let lidos = 0, rotinas = 0; const comNovos = [];
   const corteDemo = demoDias ? somaDias(hoje, -demoDias) : null;
 
   const alvos = (dados.ativos || []).filter(a => a.qtd > 0 && (a.classe === 'acoes' || a.classe === 'fiis') && !/\s/.test(a.ticker));
@@ -209,6 +259,21 @@ async function rodar(opt = {}) {
     it.docs.push(doc); it.atualizadoEm = agoraISO;
     if (it.status === 'analisado' && !novo) it.reanalisar = true; // documento novo depois da analise: o robo das 18h30 revisa
     return { it, novo };
+  }
+
+  // comunicado novo (alta/media): item proprio em resultados.json (status aguardando_analise) + primeira leitura literal do PDF
+  async function registrarCom(a, cls, meta, doc, lerPdf) {
+    const id = `${a.ticker}-com-${doc.protocolo}`; if (porId.has(id)) return;
+    const dia = (doc.entregaEm || agoraISO).slice(0, 10);
+    const it = { id, ticker: a.ticker, classe: a.classe, tipo: cls.slug, nome: cls.nome, relevancia: cls.relevancia, categoria: meta.categoria, tipoDoc: meta.tipoDoc, assunto: doc.assunto, protocolo: String(doc.protocolo),
+      periodo: dia, rotulo: dBR(dia), detectadoEm: agoraISO, atualizadoEm: agoraISO, docs: [doc], leitura: [], sinais: [], status: 'aguardando_analise', analise: null };
+    porId.set(id, it); est.itens.unshift(it);
+    if (lerPdf && cls.slug !== 'negociacao_administradores' && lidos < MAX_PDF) {   // formularios de negociacao nao tem texto util; limite de PDFs por rodada
+      lidos++;
+      try { const txt = P.textoPdf(await lerPdf()); await pausa(); const rel = textoArq(`${id}__${doc.chave}`); gravarTexto(rel, txt); doc.texto = rel; it.leitura = trechosCom(txt); }
+      catch (e) { doc.erroTexto = e.message; }
+    }
+    comNovos.push(it);
   }
 
   for (const a of alvos) {
@@ -238,9 +303,26 @@ async function rodar(opt = {}) {
           }
           novosAvisos.push({ it, doc, novo });
         }
+        // demais documentos (comunicados em geral)
+        const semC = semeadoCom(a.ticker);
+        for (const d of docs) {
+          if (!d.protocolo || radTipo(d) || /inativo|cancelad/i.test(d.status || '')) continue;
+          const chave = `rad:${d.protocolo}v${d.versao}`;
+          if (est.vistos[chave]) continue;
+          const entregaEm = F.instBR(d.entrega);
+          if (corteDemo && entregaEm && entregaEm.slice(0, 10) < corteDemo) continue;
+          est.vistos[chave] = agoraISO.slice(0, 10);
+          if (semear || semC) continue;
+          const assunto = limpaAssunto(d.assunto), cls = comClasse({ categoria: d.categoria, tipo: d.tipo, assunto });
+          if (cls.relevancia === 'rotina') { rotinas++; continue; }
+          const doc = { chave, tipo: cls.slug, nome: cls.nome, assunto, entregaEm, fonte: 'CVM (RAD)', protocolo: String(d.protocolo), link: linkRadDoc(d), linkCvm: linkRadForm(d), rotuloLink: 'Documento' };
+          await registrarCom(a, cls, { categoria: d.categoria, tipoDoc: d.tipo }, doc, d.seq && d.ver ? () => F.radPdf(ctx, d) : null);
+        }
+        est.comSemeado[a.ticker] = est.comSemeado[a.ticker] || agoraISO;
       } else {
         if (!c.cnpj) throw new Error('sem CNPJ');
-        const docs = await fnetListarTodos(ctx, c.cnpj, semear || demoDias ? 30 : 12); await pausa();
+        const semC = semeadoCom(a.ticker);
+        const docs = await fnetListarTodos(ctx, c.cnpj, semear || demoDias || semC ? 60 : 30); await pausa();
         for (const d of docs.sort((x, y) => String(x.id).localeCompare(String(y.id), 'en', { numeric: true }))) {
           const tipo = fnetTipo(d); if (!tipo) continue;
           const chave = `fnet:${d.id}`;
@@ -280,6 +362,21 @@ async function rodar(opt = {}) {
           }
           novosAvisos.push({ it, doc, novo });
         }
+        // demais documentos do fundo (fato relevante, comunicado, aviso de rendimentos, assembleia, compra/venda de imovel...)
+        for (const d of docs) {
+          if (d.st !== 'A' || fnetTipo(d)) continue;
+          const chave = `fnet:${d.id}`;
+          if (est.vistos[chave]) continue;
+          const entregaEm = F.instBR(d.ent);
+          if (corteDemo && entregaEm && entregaEm.slice(0, 10) < corteDemo) continue;
+          est.vistos[chave] = agoraISO.slice(0, 10);
+          if (semear || semC) continue;
+          const assunto = String(d.ass || '').trim(), cls = comClasse({ categoria: d.cat, tipo: d.tipo, especie: d.esp, assunto });
+          if (cls.relevancia === 'rotina') { rotinas++; continue; }
+          const doc = { chave, tipo: cls.slug, nome: cls.nome, assunto: assunto || [d.cat, d.tipo].map(x => String(x).trim()).filter(Boolean).join(' - '), entregaEm, fonte: 'Fundos.NET (B3/CVM)', protocolo: String(d.id), link: fnetXml(d) ? linkFnet(d.id) : linkFnetPdf(d.id), rotuloLink: fnetXml(d) ? 'Documento' : 'PDF', visualizar: linkFnet(d.id) };
+          await registrarCom(a, cls, { categoria: String(d.cat).trim(), tipoDoc: String(d.tipo).trim() }, doc, async () => { const b = await fnetBaixar(ctx, d.id); if (b.slice(0, 5).toString() !== '%PDF-') throw new Error('nao e PDF'); return b; });
+        }
+        est.comSemeado[a.ticker] = est.comSemeado[a.ticker] || agoraISO;
       }
     } catch (e) { falhas.push(`${a.ticker}: ${e.message}`); }
   }
@@ -321,27 +418,44 @@ async function rodar(opt = {}) {
     msgs.push({ titulo, corpo: L.join('\n'), click: APP, it, tags: v === 'NEGATIVO' ? 'warning' : v === 'POSITIVO' ? 'white_check_mark' : 'memo', prioridade: v === 'NEGATIVO' ? 4 : 3 });
   }
 
+  // comunicados: alta = um aviso por documento (prioridade alta); media = um aviso por ativo na rodada
+  const dh = e => e ? `${dBR(e)} ${e.slice(11, 16)}` : '';
+  const linhaCom = it => { const d = it.docs[0]; return [`${it.nome} publicado em ${dh(d.entregaEm)} (${d.fonte})${d.assunto ? ': ' + d.assunto : ''}`]; };
+  for (const it of comNovos.filter(i => i.relevancia === 'alta')) {
+    const d = it.docs[0], L = [...linhaCom(it), `Relevância: ALTA`];
+    if (it.leitura.length) L.push('', 'Primeira leitura (trechos do documento oficial):', ...it.leitura.map(x => '• ' + x)); else L.push('', 'Não consegui extrair o texto do documento; abra o link e a análise completa lê direto da fonte.');
+    L.push('', `${d.rotuloLink || 'Documento'}: ` + d.link, '', 'Análise completa: robô das 18h30, também no app em Alertas.');
+    msgs.push({ titulo: `${it.nome}: ${it.ticker}`, corpo: L.join('\n'), click: d.link, it, tags: 'rotating_light', prioridade: 4 });
+  }
+  const porTicker = new Map();
+  for (const it of comNovos.filter(i => i.relevancia === 'media')) { const g = porTicker.get(it.ticker) || []; g.push(it); porTicker.set(it.ticker, g); }
+  for (const [tk, its] of porTicker) {
+    const L = [];
+    for (const it of its) { const d = it.docs[0]; L.push(`• ${it.nome} - ${dh(d.entregaEm)}${d.assunto ? ': ' + d.assunto : ''}`, ...it.leitura.slice(0, 1).map(x => '   ' + x), `   ${d.rotuloLink || 'Documento'}: ` + d.link); }
+    msgs.push({ titulo: `Comunicado${its.length > 1 ? 's' : ''}: ${tk}${its.length > 1 ? ' (' + its.length + ')' : ' - ' + its[0].nome}`, corpo: L.join('\n'), click: its[0].docs[0].link, it: its[0], its, tags: 'page_facing_up' });
+  }
+
   est.itens = est.itens.slice(0, MAX_ITENS);
   const corte = somaDias(hoje, -500);
   for (const k of Object.keys(est.vistos)) if (est.vistos[k] < corte) delete est.vistos[k];
   est.atualizadoEm = agoraISO; est.ultimaVarredura = { em: agoraISO, ativos: alvos.length, falhas, semeadura: semear || undefined };
 
-  const res = { semeadura: semear, avisos: msgs.length, documentosNovos: novosAvisos.length, analisesNovas: analisesNovas.length, falhas, est, msgs };
+  const res = { semeadura: semear, avisos: msgs.length, comunicadosNovos: comNovos.length, comunicadosRotina: rotinas, documentosNovos: novosAvisos.length, analisesNovas: analisesNovas.length, falhas, est, msgs };
   if (!enviarAtivo) { for (const m of msgs) log(`\n[SIMULACAO] ${m.titulo}\n${m.corpo}\n→ ${m.click}`); log(`\nSIMULACAO: ${msgs.length} aviso(s), ${falhas.length} falha(s)${falhas.length ? ': ' + falhas.join(' | ') : ''}`); return res; }
 
   // grava ANTES de avisar (se o push falhar, a proxima rodada nao repete; melhor faltar um aviso do que repetir)
   gravarJson(dir, ARQ, est);
   if (opt.salvar) await opt.salvar('reserva');
   for (const m of msgs) {
-    try { await enviar(m.titulo, m.corpo, { click: m.click, tags: m.tags, prioridade: m.prioridade }); m.it.avisadoEm = new Date().toISOString(); }
+    try { await enviar(m.titulo, m.corpo, { click: m.click, tags: m.tags, prioridade: m.prioridade }); for (const x of (m.its || [m.it])) x.avisadoEm = new Date().toISOString(); }
     catch (e) { falhas.push(`ntfy ${m.it.ticker}: ${e.message}`); }
   }
   gravarJson(dir, ARQ, est);
-  log(`resultados: ${semear ? 'SEMEADURA (nada avisado), ' : ''}${novosAvisos.length} documento(s) novo(s), ${analisesNovas.length} análise(s) nova(s), ${msgs.length} aviso(s), ${falhas.length} falha(s)${falhas.length ? ': ' + falhas.join(' | ') : ''}`);
+  log(`resultados: ${semear ? 'SEMEADURA (nada avisado), ' : ''}${novosAvisos.length} documento(s) novo(s), ${comNovos.length} comunicado(s) (${rotinas} de rotina so registrado), ${analisesNovas.length} análise(s) nova(s), ${msgs.length} aviso(s), ${falhas.length} falha(s)${falhas.length ? ': ' + falhas.join(' | ') : ''}`);
   return res;
 }
 
-module.exports = { rodar, radTipo, fnetTipo, periodoDe, rotuloTri, rotuloMes, destaques, lerInformeMensal, leituraInforme, sinaisInforme, KW_ACAO, KW_FII };
+module.exports = { rodar, comClasse, trechosCom, radTipo, fnetTipo, periodoDe, rotuloTri, rotuloMes, destaques, lerInformeMensal, leituraInforme, sinaisInforme, KW_ACAO, KW_FII };
 
 if (require.main === module) {
   const { execSync } = require('child_process');

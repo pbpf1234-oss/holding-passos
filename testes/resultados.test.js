@@ -130,3 +130,109 @@ test('[RES-07] destaques: frases com numero e palavra-chave; ignora linha de tab
   const d = R.destaques(t, R.KW_ACAO);
   assert.equal(d.length, 2); assert.match(d[0], /Receita Operacional/); assert.match(d[1], /lucro líquido cresceu/);
 });
+
+// ───────────── comunicados em geral (pedido do dono, 26/12/2026) ─────────────
+const AMOSTRA = path.join(__dirname, '..', 'saida', 'proventos_auditoria', 'amostras', 'pdf', 'WEGE_aviso_1568334.pdf');
+const fnetDocC = (id, cat, tipo, ent, esp = '', ass = null) => ({ id, categoriaDocumento: cat, tipoDocumento: tipo, especieDocumento: esp, assuntos: ass, dataReferencia: '26/12/2026', dataEntrega: ent, situacaoDocumento: 'A', versao: 1 });
+function redeC(estado, pdfs = {}) {
+  const base = rede(estado), avisos = [];
+  const fetch = async (url, opt = {}) => {
+    const m = /numProtocolo=(\d+)/.exec(url) || /downloadDocumento\?id=(\d+)/.exec(url);
+    if (m && pdfs[m[1]]) return { ok: true, status: 200, text: async () => '', arrayBuffer: async () => pdfs[m[1]], headers: { get: () => 'application/pdf' } };
+    return base.fetch(url, opt);
+  };
+  return { fetch, avisos };
+}
+const rodarC = (dir, net, agora = '2026-12-26T12:00:00Z') => R.rodar({ dir, fetch: net.fetch, enviarAtivo: true, enviar: async (t, c, x) => net.avisos.push({ titulo: t, corpo: c, ...x }), pausaMs: 0, agora: new Date(agora), log: () => {} });
+const lerEst = dir => JSON.parse(fs.readFileSync(path.join(dir, 'resultados.json'), 'utf8'));
+
+test('[COM-01] relevancia: fato relevante e compra/venda = alta; provento, comunicado, ata, assembleia, negociacao = media; cadastro/informe/apresentacao = rotina', () => {
+  const c = (categoria, tipo = '', assunto = '', especie = '') => R.comClasse({ categoria, tipo, assunto, especie });
+  assert.deepEqual([c('Fato Relevante').relevancia, c('Fato Relevante').slug], ['alta', 'fato_relevante']);
+  assert.equal(c('Aviso aos Cotistas - Estruturado', 'Rendimentos e Amortizações').relevancia, 'media');   // proventos: o proventos.js ja avisa
+  assert.deepEqual([c('Aviso aos Acionistas', 'Outros avisos', 'Dividendos/Juros sobre Capital Próprio').slug, c('Aviso aos Acionistas', 'Outros avisos', 'Dividendos/Juros sobre Capital Próprio').relevancia], ['provento', 'media']);
+  assert.equal(c('Relatório Proventos').relevancia, 'media');
+  assert.equal(c('Laudo de Avaliação (Conclusão de Negócio)').slug, 'compra_venda');
+  assert.equal(c('Comunicado ao Mercado', 'Outros Comunicados Não Considerados Fatos Relevantes', 'BTLG11 conclui aquisição de imóvel em Cajamar').slug, 'compra_venda');
+  assert.equal(c('Comunicado ao Mercado', 'Outros Comunicados Não Considerados Fatos Relevantes', 'Alienação de galpão logístico').relevancia, 'alta');
+  assert.equal(c('Comunicado ao Mercado', 'Outros Comunicados Não Considerados Fatos Relevantes', 'Alteração no calendário').relevancia, 'media');
+  assert.equal(c('Comunicado ao Mercado', 'Esclarecimentos sobre questionamentos da CVM/B3').slug, 'esclarecimento');
+  assert.equal(c('Comunicado ao Mercado', 'Aquisição/Alienação de Participação Acionária (art. 12 da Instr. CVM nº 358)').slug, 'participacao_acionaria');   // terceiro cruzou 5%: nao e compra da companhia
+  assert.equal(c('Reunião da Administração', 'Conselho de Administração').relevancia, 'media');
+  assert.equal(c('Reunião da Administração', 'Conselho Fiscal').slug, 'ata');
+  assert.equal(c('Reunião da Administração', 'Comitê de Auditoria').relevancia, 'rotina');
+  assert.equal(c('Assembleia', 'AGO/E').relevancia, 'media');
+  assert.equal(c('Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358)', 'Posição Consolidada').relevancia, 'media');
+  assert.equal(c('Oferta Pública de Distribuição de Cotas', 'Anúncio de Início').relevancia, 'media');
+  assert.equal(c('Oferta Pública de Distribuição de Cotas', 'Prospecto').relevancia, 'rotina');
+  for (const [cat, tipo] of [['Informes Periódicos', 'Informe Anual Estruturado'], ['Comunicado ao Mercado', 'Apresentações a analistas/agentes do mercado'], ['Estatuto Social', ''], ['Formulário Cadastral', ''], ['Regulamento', ''], ['Aviso aos Debenturistas', ''], ['Relatórios', 'Outros Relatórios']])
+    assert.equal(c(cat, tipo).relevancia, 'rotina', cat + ' ' + tipo);
+  assert.equal(c('Comunicado ao Mercado', 'Outros', 'Versão em inglês').relevancia, 'rotina');
+});
+
+test('[COM-02] trechos literais: frases do proprio texto; sem frase boa, o inicio do documento; vazio = nada', () => {
+  const t = 'O BTLG11 concluiu a aquisição de um galpão em Cajamar por R$ 120 milhões, com cap rate de 9,5%.\n\nTexto sem importancia.';
+  assert.deepEqual(R.trechosCom(t), ['O BTLG11 concluiu a aquisição de um galpão em Cajamar por R$ 120 milhões, com cap rate de 9,5%.']);
+  const sem = R.trechosCom('Comunicamos ao mercado que haverá reunião para tratar de temas administrativos gerais da companhia.'); assert.match(sem[0], /^Início do documento: Comunicamos/);
+  assert.deepEqual(R.trechosCom(''), []);
+});
+
+test('[COM-03] 1a rodada de comunicados so semeia; depois: alta = aviso prioridade 4 com PDF; media = UM aviso por ativo; rotina = so registro; nao repete', async () => {
+  const dir = pasta();
+  const estado = { rad: [{ cat: 'Comunicado ao Mercado', tipo: 'Outros Comunicados Não Considerados Fatos Relevantes', ass: 'Antigo', ent: '24/12/2026 10:00', prot: '1600001', seq: '11' }],
+    fnet: [fnetDocC(900001, 'Fato Relevante', '', '20/12/2026 10:00')], xml: {} };
+  const net = redeC(estado);
+  await rodarC(dir, net); assert.equal(net.avisos.length, 0, 'semeadura nao avisa o historico');
+  let est = lerEst(dir); assert.equal(est.itens.length, 0); assert.ok(est.vistos['rad:1600001v1'] && est.vistos['fnet:900001']);
+
+  estado.rad.unshift(
+    { cat: 'Fato Relevante', tipo: '', ass: 'Aquisição de participação na Subsidiária X', ent: '26/12/2026 09:30', prot: '1700001', seq: '21' },
+    { cat: 'Reunião da Administração', tipo: 'Conselho de Administração', ass: 'Ata da RCA', ent: '26/12/2026 09:40', prot: '1700002', seq: '22' },
+    { cat: 'Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358)', tipo: 'Posição Consolidada', ass: '', ent: '26/12/2026 09:41', prot: '1700003', seq: '23' },
+    { cat: 'Estatuto Social', tipo: '', ass: '', ent: '26/12/2026 09:50', prot: '1700004', seq: '24' });
+  estado.fnet.unshift(
+    fnetDocC(900002, 'Comunicado ao Mercado', 'Outros Comunicados Não Considerados Fatos Relevantes', '26/12/2026 10:10', '', 'BTLG11 conclui aquisição de imóvel'),
+    fnetDocC(900003, 'Informes Periódicos', 'Informe Anual Estruturado', '26/12/2026 10:11'));
+  const pdf = fs.existsSync(AMOSTRA) ? fs.readFileSync(AMOSTRA) : null;
+  net.fetch = redeC(estado, pdf ? { 1700001: pdf, 900002: pdf } : {}).fetch;
+  const r = await rodarC(dir, net);
+  assert.equal(r.comunicadosNovos, 4); assert.equal(r.comunicadosRotina, 2);
+  const alta = net.avisos.filter(a => a.prioridade === 4), media = net.avisos.filter(a => !a.prioridade);
+  assert.equal(alta.length, 2); assert.equal(media.length, 1); assert.equal(net.avisos.length, 3);
+  const aW = alta.find(a => /WEGE3/.test(a.titulo)), aH = alta.find(a => /HGLG11/.test(a.titulo));
+  assert.match(aW.titulo, /^Fato relevante: WEGE3/); assert.match(aW.corpo, /Aquisição de participação na Subsidiária X/);
+  assert.match(aW.corpo, /Documento: https:\/\/www\.rad\.cvm\.gov\.br\/ENET\/frmExibirArquivoIPEExterno\.aspx\?NumeroProtocoloEntrega=1700001\b/); assert.ok(!/frmDownloadDocumento/.test(aW.corpo)); assert.equal(aW.click, aW.corpo.match(/Documento: (\S+)/)[1]);
+  assert.match(aH.corpo, /PDF: https:\/\/fnet\.bmfbovespa\.com\.br\/fnet\/publico\/downloadDocumento\?id=900002/);
+  if (pdf) { assert.match(aW.corpo, /Primeira leitura \(trechos do documento oficial\)/); assert.match(aW.corpo, /• /); } else assert.match(aW.corpo, /N[aã]o consegui extrair/);
+  assert.match(media[0].titulo, /^Comunicados: WEGE3 \(2\)/); assert.match(media[0].corpo, /Ata: Conselho de Administração/); assert.match(media[0].corpo, /negociados e detidos/); assert.match(media[0].corpo, /Documento: https:\/\/www\.rad\.cvm\.gov\.br\/ENET\/frmExibirArquivoIPEExterno\.aspx\?NumeroProtocoloEntrega=1700002/);
+  est = lerEst(dir);
+  const it = est.itens.find(i => i.id === 'WEGE3-com-1700001');
+  assert.deepEqual([it.protocolo, it.tipo, it.relevancia, it.status, it.ticker], ['1700001', 'fato_relevante', 'alta', 'aguardando_analise', 'WEGE3']);
+  assert.equal(it.docs[0].protocolo, '1700001'); assert.equal(it.docs[0].link, 'https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1700001'); assert.ok(it.docs[0].nome);
+  assert.equal(est.itens.find(i => i.id === 'HGLG11-com-900002').docs[0].protocolo, '900002');
+  assert.ok(!est.itens.some(i => /1700004|900003/.test(i.id)), 'rotina nao vira item'); assert.ok(est.vistos['rad:1700004v1'] && est.vistos['fnet:900003'], 'rotina fica registrada como vista');
+  assert.ok(est.itens.every(i => i.avisadoEm || i.relevancia === 'rotina'));
+  await rodarC(dir, net, '2026-12-26T12:30:00Z'); assert.equal(net.avisos.length, 3, 'nao repete');
+});
+
+test('[COM-04] ativo que entra depois na carteira e semeado em silencio; falha de um ativo nao derruba os outros', async () => {
+  const dir = pasta();
+  const estado = { rad: [{ cat: 'Fato Relevante', tipo: '', ass: 'Fato antigo', ent: '25/12/2026 10:00', prot: '1800001', seq: '1' }], fnet: [], xml: {} }; const net = redeC(estado);
+  await rodarC(dir, net);
+  const cd = JSON.parse(fs.readFileSync(path.join(dir, 'carteira_dados.json'), 'utf8')); cd.ativos.push({ ticker: 'ITSA4', classe: 'acoes', qtd: 3, preco: 10 }); // ITSA4 passa a ter posicao
+  fs.writeFileSync(path.join(dir, 'carteira_dados.json'), JSON.stringify(cd));
+  await rodarC(dir, net, '2026-12-26T13:00:00Z'); assert.equal(net.avisos.length, 0, 'primeira vez do ativo: so semeia');
+  estado.rad.push({ cat: 'Fato Relevante', tipo: '', ass: 'Fato novo', ent: '26/12/2026 13:20', prot: '1800002', seq: '2' });
+  await rodarC(dir, net, '2026-12-26T13:30:00Z'); assert.ok(net.avisos.length >= 1); assert.ok(net.avisos.every(a => a.prioridade === 4));
+});
+
+test('[COM-05] FII: aviso/informe estruturado (XML) usa exibirDocumento e rotulo Documento; PDF usa downloadDocumento', async () => {
+  const dir = pasta(); const estado = { rad: [], fnet: [], xml: {} }; const net = redeC(estado);
+  await rodarC(dir, net);
+  estado.fnet.unshift(fnetDocC(910001, 'Aviso aos Cotistas - Estruturado', 'Rendimentos e Amortizações', '26/12/2026 11:00'), fnetDocC(910002, 'Fato Relevante', '', '26/12/2026 11:05'));
+  await rodarC(dir, net, '2026-12-26T14:20:00Z');
+  const est = lerEst(dir), x = est.itens.find(i => i.protocolo === '910001').docs[0], p = est.itens.find(i => i.protocolo === '910002').docs[0];
+  assert.match(x.link, /exibirDocumento\?id=910001/); assert.equal(x.rotuloLink, 'Documento');
+  assert.match(p.link, /downloadDocumento\?id=910002/); assert.equal(p.rotuloLink, 'PDF');
+  const corpos = net.avisos.map(a => a.corpo).join('\n'); assert.match(corpos, /Documento: https:\/\/fnet[^\s]*exibirDocumento\?id=910001/); assert.match(corpos, /PDF: https:\/\/fnet[^\s]*downloadDocumento\?id=910002/);
+});

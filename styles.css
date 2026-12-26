@@ -824,3 +824,11 @@ summary.pa-h2 { cursor: pointer; margin-top: var(--s2); }
 .an-v { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex: none; }
 .an-v small { color: var(--mut); font-size: var(--t-xs, 11px); }
 .an-seta { color: var(--mut2); font-size: 20px; flex: none; }
+.pa-dos { margin-top: 8px; }
+.pa-dos .sm, .pa-dsub { margin: 4px 0; overflow-wrap: anywhere; }
+.pa-dsub > b { display: block; font-size: var(--t-sm); margin-top: 6px; }
+.pa-dsub .pa-dsub { padding-left: 10px; border-left: 2px solid var(--line); }
+.pa-cmp { list-style: none; padding: 0; margin: 8px 0; }
+.pa-cmp > li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.pa-cmp > li > b { display: block; margin-bottom: 2px; }
+.pa-cmp > li > small { display: block; color: var(--mut); margin-top: 4px; }

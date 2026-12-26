@@ -40,10 +40,28 @@ function lerCsvIpe(buf, cnpjs) {            // cnpjs: Set de 14 digitos; devolve
   }
   return out;
 }
+// protocolo = numero do protocolo do RAD (numProtocolo do link): e o mesmo que o robo de resultados.js registra e que o app usa para casar a analise;
+// protocoloEntrega = codigo longo do IPE. Sem numProtocolo no link, cai no codigo longo.
+const numProtocolo = url => { const m = /[?&]numProtocolo=(\d+)/i.exec(String(url || '')); return m ? m[1] : null; };
 function docIpe(r) {
   const url = soHttps(r.Link_Download); if (!url) return null;
   return { data: String(r.Data_Entrega || '').slice(0, 10), dataReferencia: String(r.Data_Referencia || '').slice(0, 10), categoria: r.Categoria || '', tipo: r.Tipo || '', especie: r.Especie || '',
-    assunto: r.Assunto || '', protocolo: r.Protocolo_Entrega || '', versao: Number(r.Versao) || 1, url };
+    assunto: r.Assunto || '', protocolo: numProtocolo(url) || r.Protocolo_Entrega || '', protocoloEntrega: r.Protocolo_Entrega || '', versao: Number(r.Versao) || 1, url };
+}
+// itens de comunicado que o robo de resultados.js ja viu (CVM RAD em tempo real; o conjunto IPE so e atualizado de tempos em tempos)
+function docsDoRobo(raiz, ticker) {
+  let rs; try { rs = JSON.parse(fs.readFileSync(path.join(raiz, 'resultados.json'), 'utf8')); } catch (e) { return []; }
+  const out = [];
+  for (const it of (rs.itens || [])) {
+    if (it.ticker !== ticker || !it.categoria || !it.protocolo) continue;
+    for (const d of (it.docs || [])) {
+      const url = soHttps(d.linkCvm || d.link); const e = isoBR(d.entregaEm && /^\d{4}-/.test(d.entregaEm) ? d.entregaEm.slice(8, 10) + '/' + d.entregaEm.slice(5, 7) + '/' + d.entregaEm.slice(0, 4) + ' ' + d.entregaEm.slice(11, 16) : '');
+      if (!url || !e) continue;
+      const ver = /[?&]numVersao=(\d+)/i.exec(url);
+      out.push({ data: e.data, dataReferencia: e.data, categoria: it.categoria, tipo: it.tipoDoc || '', especie: '', assunto: d.assunto || it.assunto || '', protocolo: String(d.protocolo || it.protocolo), protocoloEntrega: '', versao: ver ? Number(ver[1]) : 1, url, origem: 'robo' });
+    }
+  }
+  return out;
 }
 
 // ───────────── Fundos.NET ─────────────
@@ -98,9 +116,11 @@ async function rodar(opt = {}) {
   const resumo = {};
   const gravar = (ticker, tipo, cnpj, fonte, docs, falhas, falhouTudo) => {
     let documentos = ordenar(docs.filter(d => d.data >= de));
-    if (falhouTudo) { const ant = anterior(saida, ticker); if (ant && Array.isArray(ant.documentos)) { documentos = ant.documentos; falhas.push('mantido o conteudo da geracao anterior (' + (ant.geradoEm || 'sem data') + ')'); } }
+    if (falhouTudo) { const ant = anterior(saida, ticker); if (ant && Array.isArray(ant.documentos)) { documentos = ant.documentos; falhas.push('mantido o conteudo da geracao anterior'); } }
     const o = { ticker, tipo, cnpj: cnpj ? fmtCnpj(cnpj) : null, fonte, geradoEm, periodo: { de, ate }, total: documentos.length, documentos, falhas };
-    if (!opt.seco) { fs.mkdirSync(saida, { recursive: true }); fs.writeFileSync(arquivo(saida, ticker) + '.tmp', JSON.stringify(o, null, 1) + '\n'); fs.renameSync(arquivo(saida, ticker) + '.tmp', arquivo(saida, ticker)); }
+    const ant = anterior(saida, ticker);   // sem mudanca (mesmos documentos e falhas) e gerado ha menos de 24 h: nao regrava (evita commit vazio a cada rodada)
+    const igual = ant && JSON.stringify(ant.documentos) === JSON.stringify(documentos) && JSON.stringify(ant.falhas) === JSON.stringify(falhas) && Date.parse(geradoEm) - Date.parse(ant.geradoEm) < 24 * 36e5;
+    if (!opt.seco && !igual) { fs.mkdirSync(saida, { recursive: true }); fs.writeFileSync(arquivo(saida, ticker) + '.tmp', JSON.stringify(o, null, 1) + '\n'); fs.renameSync(arquivo(saida, ticker) + '.tmp', arquivo(saida, ticker)); }
     resumo[ticker] = { total: documentos.length, falhas }; ctx.log(`${ticker}: ${documentos.length} documentos${falhas.length ? ' · falhas: ' + falhas.join(' | ') : ''}`);
   };
 
@@ -123,7 +143,7 @@ async function rodar(opt = {}) {
     for (const t of alvoA) {
       const id = ids[t], falhas = [...falhasGerais];
       if (!id) { gravar(t, 'acao', null, 'CVM dados abertos - IPE', [], [...falhas, 'sem CNPJ cadastrado'], true); continue; }
-      const docs = []; let descartados = 0;
+      const docs = docsDoRobo(ctx.raiz, t); let descartados = 0;
       for (const r of linhas) { if (dig(r.CNPJ_Companhia) !== id.cnpj) continue; const d = docIpe(r); if (d) docs.push(d); else descartados++; }
       if (descartados) falhas.push(`${descartados} documento(s) sem link https descartado(s)`);
       gravar(t, 'acao', id.cnpj, `CVM dados abertos - IPE (${anos.map(a => 'ipe_cia_aberta_' + a + '.zip').join(', ')}), casado pelo CNPJ`, docs, falhas, okAnos === 0);
@@ -150,7 +170,7 @@ async function rodar(opt = {}) {
   return resumo;
 }
 
-module.exports = { rodar, lerCsvIpe, docIpe, docFnet, ordenar, soHttps, refBR, isoBR, fmtCnpj, cnpjDe, listaAtivos };
+module.exports = { rodar, docsDoRobo, numProtocolo, lerCsvIpe, docIpe, docFnet, ordenar, soHttps, refBR, isoBR, fmtCnpj, cnpjDe, listaAtivos };
 
 if (require.main === module) {
   rodar({ tickers: process.argv.slice(2), seco: !!process.env.COM_SECO, meses: Number(process.env.COM_MESES) || 24, log: m => console.log(m) })

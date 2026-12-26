@@ -62,7 +62,7 @@ test('CO-ACAO: IPE casa pelo CNPJ, ordena (mais recente primeiro), sem duplicata
   assert.deepStrictEqual(o.documentos.map(d => d.protocolo), ['P3', 'P2b', 'P1']);       // P2 (http) fora, duplicata de P1 fora, outra empresa fora
   assert.strictEqual(o.total, 3); assert.strictEqual(o.documentos[0].assunto, 'Ação Ç');
   assert.ok(o.documentos.every(d => d.url.startsWith('https://')));
-  assert.strictEqual(o.cnpj, KLBN); assert.deepStrictEqual(Object.keys(o.documentos[0]), ['data', 'dataReferencia', 'categoria', 'tipo', 'especie', 'assunto', 'protocolo', 'versao', 'url']);
+  assert.strictEqual(o.cnpj, KLBN); assert.deepStrictEqual(Object.keys(o.documentos[0]), ['data', 'dataReferencia', 'categoria', 'tipo', 'especie', 'assunto', 'protocolo', 'protocoloEntrega', 'versao', 'url']);
   assert.ok(o.falhas.some(x => /sem link https/.test(x)), 'a descartada por http deve ser registrada');
   assert.strictEqual(o.geradoEm, AGORA.toISOString());
 });
@@ -108,6 +108,31 @@ test('CO-FALHA-MANTEM: falha total da fonte preserva o arquivo anterior e regist
   await run(raiz, redeFalsa({ ipeFalha: true }), { tickers: ['KLBN4'], agora: new Date('2026-12-27T12:00:00Z') });
   const o = ler(raiz, 'KLBN4'); assert.strictEqual(o.total, 3);
   assert.ok(o.falhas.some(x => /HTTP 503/.test(x)) && o.falhas.some(x => /mantido o conteudo/.test(x)));
+});
+
+test('CO-PROTOCOLO: acao usa o numProtocolo do link (o mesmo do robo e do app); sem ele, o codigo longo', () => {
+  const d = C.docIpe({ Data_Entrega: '2026-12-18', Protocolo_Entrega: '012653IPE18', Versao: '1', Link_Download: 'https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1602627&numSequencia=1127333&numVersao=1' });
+  assert.strictEqual(d.protocolo, '1602627'); assert.strictEqual(d.protocoloEntrega, '012653IPE18');
+  assert.strictEqual(C.docIpe({ Data_Entrega: '2026-01-01', Protocolo_Entrega: 'LONGO', Link_Download: 'https://x.com/a' }).protocolo, 'LONGO');
+});
+
+test('CO-ROBO: documentos que o robo de resultados ja viu entram na lista (tempo real), sem duplicar o IPE', async () => {
+  const raiz = raizFalsa();
+  fs.writeFileSync(path.join(raiz, 'resultados.json'), JSON.stringify({ itens: [
+    { ticker: 'KLBN4', categoria: 'Fato Relevante', protocolo: '1700001', docs: [{ link: 'https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1700001&numSequencia=5&numVersao=1', entregaEm: '2026-12-26T10:05:00-03:00', assunto: 'Novo fato', protocolo: '1700001' }] },
+    { ticker: 'KLBN4', docs: [{ link: 'https://x.com/r', entregaEm: '2026-12-26T10:05:00-03:00' }], protocolo: '9' },          // item de resultado (sem categoria): ignorado
+    { ticker: 'WEGE3', categoria: 'Fato Relevante', protocolo: '1', docs: [] }] }));
+  await run(raiz, redeFalsa(), { tickers: ['KLBN4'] });
+  const o = ler(raiz, 'KLBN4'); assert.strictEqual(o.documentos[0].protocolo, '1700001'); assert.strictEqual(o.documentos[0].data, '2026-12-26'); assert.strictEqual(o.total, 4);
+});
+
+test('CO-SEM-MUDANCA: rodada sem novidade nao regrava o arquivo (sem commit vazio); com novidade regrava', async () => {
+  const raiz = raizFalsa(); await run(raiz, redeFalsa(), { tickers: ['KLBN4'] });
+  const p = path.join(raiz, 'comunicados', 'KLBN4.json'), t0 = fs.statSync(p).mtimeMs; await new Promise(r => setTimeout(r, 30));
+  await run(raiz, redeFalsa(), { tickers: ['KLBN4'], agora: new Date('2026-12-26T14:00:00Z') });
+  assert.strictEqual(fs.statSync(p).mtimeMs, t0); assert.strictEqual(ler(raiz, 'KLBN4').geradoEm, AGORA.toISOString());
+  await run(raiz, redeFalsa(), { tickers: ['KLBN4'], agora: new Date('2026-12-28T14:00:00Z') });        // passou de 24 h: regrava
+  assert.strictEqual(ler(raiz, 'KLBN4').geradoEm, '2026-12-28T14:00:00.000Z');
 });
 
 test('CO-UTIL: so https, data e referencia', () => {

@@ -328,7 +328,20 @@
         "legenda": "EXTREMA"
       },
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407883 (relatório gerencial de nov/2026, página 15, Carteira de Ativos 4/4; avaliação na página 6; mapa na página 12)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "cidade": "Extrema",
+      "enderecoOficial": "Rodovia Fernão Dias (BR-381), km 947, bairro Pires, Extrema/MG. Terreno 395.000 m2; área construída 144.838,11 m2; área locável 122.459,92 m2.",
+      "enderecoFonte": {
+        "documento": "Demonstrações financeiras de 30/06/2026 auditadas pela KPMG (Fundos.NET protocolo 1378768), nota 8.1, página 17 do PDF",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1378768",
+        "data": "2026-06-30 (protocolo de 2026-10/11)"
+      },
+      "setorInformeCvm": {
+        "texto": "G07: eletrodoméstico 14,1%, beleza e estética 13,0%, alimentício 22,0%, e-commerce 34,3% (vacância 9,5%; 12,27% da receita); G20: bebidas 100% (5,21%); G20-A: bebidas 100% (4,15%); G20A: vazio (100% vago, 0% da receita)",
+        "fonte": "Informe trimestral da CVM de 30/09/2026 (versão 2, entregue em 13/11/2026), campo de setor por imóvel, via fundamentos/LVBI11.json",
+        "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/",
+        "data": "2026-09-30"
+      }
     },
     {
       "nome": "SBC",
@@ -349,7 +362,11 @@
         "legenda": "SBC"
       },
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407883 (relatório gerencial de nov/2026, página 15, Carteira de Ativos 4/4; texto do balanço na página 11)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "cidade": null,
+      "enderecoOficial": null,
+      "veiculo": "SBC Fundo de Investimento Imobiliário - RL (FII detido 100% pelo LVBI11, gerido pelo mesmo gestor). Valor de R$ 286,7 milhões em 30/06/2026 (demonstração financeira, páginas 14-15 do PDF).",
+      "enderecoNota": "o fundo não informa a cidade nem o endereço do SBC em nenhum documento oficial lido (procurado em: relatórios gerenciais set/26 e nov/26, informes CVM mensal/trimestral/anual, demonstrações financeiras de 30/06/2026, fatos relevantes). Pista de fonte NÃO OFICIAL (Mercado&Consumo / Estadão Conteúdo, 28/12/2023): galpão built-to-suit em São Bernardo do Campo/SP, inquilino Scania, contrato até 2036, área de 65 mil m2; o \"Scania 15% da receita\" do relatório (gráficos) bate com o SBC 15,0%, mas essa ligação de nomes é inferência do Rota, não documento do fundo."
     },
     {
       "nome": "Aratu",
@@ -382,7 +399,17 @@
         "legenda": "ARATU"
       },
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407883 (relatório gerencial de nov/2026, página 15, Carteira de Ativos 4/4; avaliação na página 6; dívida na página 11)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "cidade": "Simões Filho",
+      "uf": "BA",
+      "enderecoOficial": "Via Adutora, s/n, Simões Filho/BA (matricula 002 do 1o Ofício de Simões Filho). Imóvel detido pela SPE Aratulog Armazenagem S.A., da qual o LVBI11 tem 70% (ações preferenciais); valor de R$ 236.542 mil em 30/06/2026.",
+      "enderecoFonte": {
+        "documento": "Demonstrações financeiras de 30/06/2026 auditadas pela KPMG (Fundos.NET protocolo 1378768), nota 8.1, página 17 do PDF",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1378768",
+        "data": "2026-06-30 (protocolo de 2026-10/11)"
+      },
+      "ufNota": "UF pela demonstração financeira de 30/06/2026 (Simões Filho/BA). O relatório gerencial não nomeia o estado; o 4o estado do mapa (13% da receita) só é ligado a Bahia por inferência do Rota, porque Aratu é o único imóvel que sobra.",
+      "sociedade": "SPE Aratulog Armazenagem S.A. (LVBI11 com 70%)"
     },
     {
       "nome": "Jandira",
@@ -409,7 +436,21 @@
         "legenda": "JANDIRA"
       },
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407883 (relatório gerencial de nov/2026, página 15, Carteira de Ativos 4/4; avaliação na página 6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "cidade": "Jandira",
+      "enderecoOficial": "Estrada dos Alpes, 320, e Estrada da Pedreira, 280, bairro dos Altos / Jardim Belval, Jandira/SP. Terreno 191.249,01 m2; área locável 45.554,50 m2 (bate com o relatório).",
+      "enderecoFonte": {
+        "documento": "Demonstrações financeiras de 30/06/2026 auditadas pela KPMG (Fundos.NET protocolo 1378768), nota 8.1, página 17 do PDF",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1378768",
+        "data": "2026-06-30 (protocolo de 2026-10/11)"
+      },
+      "observacaoEndereco": "O informe trimestral da CVM escreve \"Jandira, Barueri/SP\"; a demonstração financeira auditada diz Jandira/SP e prevalece.",
+      "setorInformeCvm": {
+        "texto": "logística 100% (8,79% da receita)",
+        "fonte": "Informe trimestral da CVM de 30/09/2026 (versão 2, entregue em 13/11/2026), campo de setor por imóvel, via fundamentos/LVBI11.json",
+        "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/",
+        "data": "2026-09-30"
+      }
     },
     {
       "nome": "Betim",
@@ -429,7 +470,20 @@
         "variacaoVsOut26Pct": 0.6
       },
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407883 (relatório gerencial de nov/2026, página 15, Carteira de Ativos 4/4; avaliação na página 6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "enderecoOficial": "Avenida Marco Túlio Isaac, 7.001, Riacho de Areia, Betim/MG. Terreno 295.515,23 m2; área locável 53.562,75 m2 (bate com o relatório).",
+      "enderecoFonte": {
+        "documento": "Demonstrações financeiras de 30/06/2026 auditadas pela KPMG (Fundos.NET protocolo 1378768), nota 8.1, página 17 do PDF",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1378768",
+        "data": "2026-06-30 (protocolo de 2026-10/11)"
+      },
+      "setorInformeCvm": {
+        "texto": "e-commerce 100% (9,53% da receita do fundo)",
+        "fonte": "Informe trimestral da CVM de 30/09/2026 (versão 2, entregue em 13/11/2026), campo de setor por imóvel, via fundamentos/LVBI11.json",
+        "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/",
+        "data": "2026-09-30"
+      },
+      "fotoNota": "o fundo não pública foto deste imóvel (procurado em: relatórios gerenciais nov/25, set/26 e nov/26, que repetem as mesmas 5 imagens da página de carteira; carta e material de apoio da fusão de dez/2025 e dez/2026, só gráficos; material \"Patria Real Estate\" de 11/12/2026, fotos de galpões sem legenda de imóvel, não ligadas por falta de certeza)."
     },
     {
       "nome": "Araucária",
@@ -450,14 +504,30 @@
         "variacaoVsOut26Pct": 2.6
       },
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407883 (relatório gerencial de nov/2026, página 15, Carteira de Ativos 4/4; avaliação na página 6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "enderecoOficial": "Rua Pedro de Alcantara Meira, 1.001, Fazenda Velha, Araucária/PR. Terreno 224.820,05 m2; área locável 47.157,56 m2 (o relatório traz 48.488 m2).",
+      "enderecoFonte": {
+        "documento": "Demonstrações financeiras de 30/06/2026 auditadas pela KPMG (Fundos.NET protocolo 1378768), nota 8.1, página 17 do PDF",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1378768",
+        "data": "2026-06-30 (protocolo de 2026-10/11)"
+      },
+      "setorInformeCvm": {
+        "texto": "e-commerce 100% (8,07% da receita)",
+        "fonte": "Informe trimestral da CVM de 30/09/2026 (versão 2, entregue em 13/11/2026), campo de setor por imóvel, via fundamentos/LVBI11.json",
+        "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/",
+        "data": "2026-09-30"
+      },
+      "fotoNota": "o fundo não pública foto deste imóvel (procurado em: relatórios gerenciais nov/25, set/26 e nov/26, que repetem as mesmas 5 imagens da página de carteira; carta e material de apoio da fusão de dez/2025 e dez/2026, só gráficos; material \"Patria Real Estate\" de 11/12/2026, fotos de galpões sem legenda de imóvel, não ligadas por falta de certeza)."
     },
     {
       "nome": "Mauá",
       "cidade": "Mauá",
       "uf": "SP",
-      "endereco": "Avenida Papa Joao Xxiii, 3059, Sem Complemento, Loteamento Industrial Coral, Maua/SP, Brasil, 09370-800",
-      "enderecoFonte": "https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/inf_trimestral_fii_2026.zip (informe trimestral de 30/09/2026, versão 2, entregue em 13/11/2026), imóvel 'Galpao Maua'",
+      "enderecoFonte": {
+        "documento": "Demonstrações financeiras de 30/06/2026 auditadas pela KPMG (Fundos.NET protocolo 1378768), nota 8.1, página 17 do PDF",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1378768",
+        "data": "2026-06-30 (protocolo de 2026-10/11)"
+      },
       "casamentoEndereco": "nome e cidade iguais; área 29.718 m² no informe contra 29.769 m² no relatório (diferença de 0,2%)",
       "abl": 29769,
       "areaCvm": 29718,
@@ -483,7 +553,16 @@
         "motivo": "melhora na dinâmica comercial da região e potencial aumento nos preços de locação (relatório, página 6)"
       },
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407883 (relatório gerencial de nov/2026, página 15, Carteira de Ativos 4/4) e https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/inf_trimestral_fii_2026.zip (informe trimestral de 30/09/2026, versão 2, entregue em 13/11/2026)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "enderecoInformeCvm": "Avenida Papa João Xxiii, 3059, Sem Complemento, Loteamento Industrial Coral, Mauá/SP, Brasil, 09370-800",
+      "enderecoOficial": "Avenida Papa João XXIII, 3.059, Parque São Vicente, Mauá/SP. Área locável 29.717,90 m2.",
+      "setorInformeCvm": {
+        "texto": "alimentício 100% (5,14% da receita)",
+        "fonte": "Informe trimestral da CVM de 30/09/2026 (versão 2, entregue em 13/11/2026), campo de setor por imóvel, via fundamentos/LVBI11.json",
+        "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/",
+        "data": "2026-09-30"
+      },
+      "fotoNota": "o fundo não pública foto deste imóvel (procurado em: relatórios gerenciais nov/25, set/26 e nov/26, que repetem as mesmas 5 imagens da página de carteira; carta e material de apoio da fusão de dez/2025 e dez/2026, só gráficos; material \"Patria Real Estate\" de 11/12/2026, fotos de galpões sem legenda de imóvel, não ligadas por falta de certeza)."
     },
     {
       "nome": "Cajamar",
@@ -503,14 +582,30 @@
         "variacaoVsOut26Pct": 3.0
       },
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407883 (relatório gerencial de nov/2026, página 15, Carteira de Ativos 4/4; avaliação na página 6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "enderecoOficial": "Rodovia Anhanguera, km 43 (km 39 a 44), bairro Jordanésia, Cajamar/SP; condomínio BRPR Cajamar I, Galpão 300 (G300); área locável 35.689,92 m2 (o relatório traz 34.119 m2). Escritura: Rod. Anhanguera km 43+420, Fazenda dos Cristais, Gleba 03, matriculas 186.407 a 186.410.",
+      "enderecoFonte": {
+        "documento": "Demonstrações financeiras de 30/06/2026 auditadas pela KPMG (Fundos.NET protocolo 1378768), nota 8.1, página 17 do PDF",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1378768",
+        "data": "2026-06-30 (protocolo de 2026-10/11)"
+      },
+      "setorInformeCvm": {
+        "texto": "farmacêutica 44,66%, logística 26,57%, energia 28,77% (5,12% da receita)",
+        "fonte": "Informe trimestral da CVM de 30/09/2026 (versão 2, entregue em 13/11/2026), campo de setor por imóvel, via fundamentos/LVBI11.json",
+        "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/",
+        "data": "2026-09-30"
+      },
+      "fotoNota": "o fundo não pública foto deste imóvel (procurado em: relatórios gerenciais nov/25, set/26 e nov/26, que repetem as mesmas 5 imagens da página de carteira; carta e material de apoio da fusão de dez/2025 e dez/2026, só gráficos; material \"Patria Real Estate\" de 11/12/2026, fotos de galpões sem legenda de imóvel, não ligadas por falta de certeza)."
     },
     {
       "nome": "Pirituba",
       "cidade": "São Paulo (bairro de Pirituba)",
       "uf": "SP",
-      "endereco": "Avenida Mutinga 4935, 4935, Bairro Pirituba, Pirituba, Sao Paulo/SP, Brasil, 05110-903",
-      "enderecoFonte": "https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/inf_trimestral_fii_2026.zip (informe trimestral de 30/09/2026, versão 2, entregue em 13/11/2026), imóvel 'Galpao Pirituba'",
+      "enderecoFonte": {
+        "documento": "Demonstrações financeiras de 30/06/2026 auditadas pela KPMG (Fundos.NET protocolo 1378768), nota 8.1, página 17 do PDF",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1378768",
+        "data": "2026-06-30 (protocolo de 2026-10/11)"
+      },
       "casamentoEndereco": "nome igual; área 12.340 m² no informe e no relatório (igual)",
       "abl": 12340,
       "areaCvm": 12340,
@@ -535,10 +630,19 @@
         "variacaoVsOut26Pct": 1.7
       },
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407883 (relatório gerencial de nov/2026, página 15, Carteira de Ativos 4/4) e https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/inf_trimestral_fii_2026.zip (informe trimestral de 30/09/2026, versão 2, entregue em 13/11/2026)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "enderecoInformeCvm": "Avenida Mutinga 4935, 4935, Bairro Pirituba, Pirituba, São Paulo/SP, Brasil, 05110-903",
+      "enderecoOficial": "Avenida Mutinga, 4.935, São Paulo/SP. Terreno 25.852,60 m2; área 12.340 m2.",
+      "setorInformeCvm": {
+        "texto": "bens de capital 100% (3,33% da receita)",
+        "fonte": "Informe trimestral da CVM de 30/09/2026 (versão 2, entregue em 13/11/2026), campo de setor por imóvel, via fundamentos/LVBI11.json",
+        "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/",
+        "data": "2026-09-30"
+      },
+      "fotoNota": "o fundo não pública foto deste imóvel (procurado em: relatórios gerenciais nov/25, set/26 e nov/26, que repetem as mesmas 5 imagens da página de carteira; carta e material de apoio da fusão de dez/2025 e dez/2026, só gráficos; material \"Patria Real Estate\" de 11/12/2026, fotos de galpões sem legenda de imóvel, não ligadas por falta de certeza)."
     }
   ],
-  "naoConfirmadoImovel": "O relatório gerencial não abre os inquilinos por imóvel (só o total do fundo, página 13), então o campo locatarios[] foi omitido em todos os 9 imóveis: o fundo não informa. Em Extrema e Aratu há apenas nomes citados em movimentações (locatariosCitados), não a lista completa. O informe trimestral da CVM traz setor por imóvel, mas só casei com segurança Mauá (Alimentício 100%) e Pirituba (Bens de Capital 100%); o endereço só foi gravado nesses dois. Cidade e UF só aparecem onde o relatório, o mapa ou o informe permitem.",
+  "naoConfirmadoImovel": "O relatório gerencial não abre os inquilinos por imóvel (só o total do fundo, página 13); o campo locatarios[] segue omitido nos imóveis: o fundo não informa (procurado em: relatórios gerenciais, informes da CVM, demonstrações de 30/06/2026). Em Extrema e Aratu há só nomes citados em movimentações (locatariosCitados). Resolvido em 26/12/2026: cidade, UF e endereço de 8 dos 9 imóveis (demonstração financeira de 30/06/2026, KPMG, protocolo 1378768) e setor por imóvel (informe trimestral). SBC: o fundo não informa cidade/endereço.",
   "fusao": {
     "resumo": "O LVBI11 foi incorporado ao HGLG11 (Patria Log FII, CNPJ 11.728.688/0001-47) e extinto.",
     "datas": [
@@ -578,8 +682,8 @@
         "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1411893"
       },
       {
-        "data": "início de 2027 (data a divulgar)",
-        "fato": "Leilão das frações de cota do HGLG11 na B3; valores líquidos creditados aos titulares.",
+        "data": "data não informada (a gestora diz \"início de 2027\")",
+        "fato": "Leilão das frações de cota do HGLG11 na B3; valores líquidos creditados aos titulares. Até 26/12/2026 nenhum aviso com data ou valor foi publicado.",
         "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1413691 (material de apoio de 15/12/2026, página 3)"
       }
     ],
@@ -602,17 +706,56 @@
       "Cota de mercado em 30/11/2026: 0,73155207316 × R$ 147,10 (HGLG11) = R$ 107,61, contra R$ 104,69 do LVBI11 (+2,8%)."
     ],
     "impostoEFracoes": "A troca não gera imposto: o custo de aquisição das cotas de HGLG11 é o custo das cotas de LVBI11 dividido por 0,73155207316 (exemplo oficial: custo de R$ 110,00 vira R$ 150,37). O imposto (IRRF) incide só sobre o ganho de capital da fração leiloada (valor líquido recebido menos o custo atribuído à fração) ou numa venda futura com ganho.",
-    "fracoes": "Frações das cotas de HGLG11 serão leiloadas na B3 em data a ser informada (a gestora diz que, por questões operacionais, deve ficar para o início de 2027); os valores líquidos são creditados em dinheiro aos titulares.",
+    "fracoes": "O fundo não informa a data nem o valor do leilão das frações (procurado em: fatos relevantes de 14/12/2026 do LVBI11 e do HGLG11, ato dos prestadores de 10/12/2026 item 10 \"em data a ser informada\", material de apoio de 15/12/2026 página 3 \"início de 2027\", comunicados/HGLG11.json até 17/12/2026, página de documentos do HGLG11 em realestate.patria.com). Quem tem 1 cota de LVBI11 recebe 0,73155207316 cota de HGLG11: só a fração, que vai a leilão; cada cotista apura o imposto sobre o ganho da fração (custo atribuído = custo do LVBI11 / 0,73155207316).",
     "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407737 ; https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1411893 ; https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407780 ; https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1411895 ; https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1413691",
-    "data": "2026-12-15"
+    "data": "2026-12-15",
+    "fracoesNota": "Não confundir: o leilão de frações do PATL11 (05/10/2026, 18.902 cotas a R$ 146,36, fonte não oficial fiis.com.br) é outro leilão.",
+    "atoPrestadores": {
+      "documento": "Ato dos Prestadores de Serviços Essenciais de 10/12/2026, publicado em 14/12/2026 (Fundos.NET protocolo 1409556, 5 páginas)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1409556",
+      "data": "2026-12-10",
+      "pontos": "BTG Pactual Serviços Financeiros DTVM substituida pela Genial Investimentos CVM (CNPJ 27.652.684/0001-62) no fechamento de 11/12/2026; incorporação no fechamento de 14/12/2026; BTG mantém a responsabilidade pelos atos até 11/12 e indeniza o novo administrador por dolo ou culpa; balancete de transferência auditado em 90 dias; frações: leilão na B3 em data a informar (item 10, página 5). Correção: este é o ato dos prestadores, NÃO uma ata de AGE de 10/11/2026 como constava antes.",
+      "divergencia": "O ato cita a avaliação da Colliers Technical Services de 30/10/2026 (página 4, item 5); o relatório de nov/26 e a carta do gestor citam a Binswanger com data-base de 30/11/2026. O fundo não explica; anotar."
+    },
+    "aprovacaoAGE": {
+      "documento": "Termo de apuração da consulta formal (AGE) de 30/12/2025 (Fundos.NET protocolo 1073871); edital/carta-consulta de 03/12/2025 (1073868); proposta da administradora (1073869); fato relevante (1073870)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1073871",
+      "data": "2025-12-30",
+      "resultado": "Quórum de 27,41% das cotas. Matéria (i) incorporação: aprovar 25,86%, reprovar 0,59%, abster-se 0,70%, conflitado 0,36%. Matéria (ii) alteração do regulamento (dispensa de reembolso): 25,27% / 0,75% / 1,13% / 0,36%. Aprovação por maioria dos votantes com mínimo de 25% das cotas; eficácia condicionada a CVM. O administrador BTG optou por não apresentar recomendação formal (proposta, página 6); a Gestora (Patria) pediu a consulta a CVM e elaborou o Material de Apoio. Risco apontado de ITBI sobre os imóveis pela incorporação (proposta, página 4)."
+    },
+    "aprovacaoAGEHGLG": {
+      "documento": "Termo de apuração da AGE do HGLG11 de 30/12/2025 (Fundos.NET 1073644)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1073644",
+      "data": "2025-12-30",
+      "resultado": "Matéria I (incorporação do LVBI11) aprovada com 31,36% a favor, 0,98% contra, 0,42% abstenção. Também aprovadas, entre outras: dispensa de reembolso (27,51% / 4,45% / 0,80%), atos conflitados até 25% do PL (30,04% / 1,85% / 0,87%), recompra de cotas (31,04% / 0,86% / 0,86%), garantias sobre imóveis (29,57% / 2,21% / 0,98%) e emissão de cotas por decisão do gestor (26,99% / 5,02% / 0,75%)."
+    },
+    "material2025": {
+      "documento": "Material de Apoio da AGE de dez/2025 anexo a proposta do administrador do HGLG11 (Fundos.NET 1051965), slides 10, 18-21",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1051965",
+      "data": "2025-12-01",
+      "pontos": "Projeção oficial (não promessa): após a consolidação o HGLG11 projetava renda recorrente de R$ 1,17 por cota no ano 0, R$ 1,22 no ano 2 e R$ 1,27 no ano 3, com dividend yield de 8,5% a 9,2% (slide 10; ressalva \"rentabilidade passada não é garantia\"). Taxa de administração: HGLG11 0,6% ao ano sobre o valor de mercado contra 1,3% ao ano sobre o valor contábil do PL do LVBI11. LVBI11 (slide 19-21): 10 imóveis, 4 estados, 37 locatarios, PL de R$ 1,9 bi estimado (R$ 117,77 por cota), valor de mercado R$ 1,7 bi (R$ 105,98 por cota) em out/2025. Relação de troca por cota patrimonial com laudos de novembro (Colliers para o HGLG, Binswanger para o LVBI), a atualizar em até 3 meses antes da incorporação."
+    },
+    "decisaoCVM": {
+      "documento": "Decisão do Colegiado da CVM de 03/11/2026 (informativo de 04/11/2026), citada nos fatos relevantes de 06/11/2026 (LVBI11 1371797) e 09/11/2026 (HGLG11)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1371797",
+      "data": "2026-11-03",
+      "nota": "A decisão dispensa o reembolso de dissidentes (art. 119, par. 1, II, Resolução CVM 175) com salvaguardas: reserva de liquidez abaixo de 5% do PL, HGLG11 no IFIX, volume médio acima de R$ 2 mi por dia e ao menos 10 mil cotistas (fato relevante de 14/12/2026 confirma que estavam presentes). O fundo não divulgou o número do processo nem o inteiro teor da decisão (os próprios fatos relevantes dizem que ainda não tinham tido acesso)."
+    }
   },
   "historicoImoveis": [
     {
-      "data": "2026-10",
+      "data": "2019 a 2026 (exercícios jul-jun)",
+      "evento": "aquisições",
+      "imovel": "histórico de compras do fundo, valores investidos informados ao informe anual da CVM",
+      "valor": "FY2019: Galpão Guarulhos R$ 68.453.000 (não consta mais no relatório de nov/26; a venda ou saída não foi localizada) e Extrema R$ 219.400.501; FY2020: Extrema R047 R$ 69.376.461,83, Mauá R$ 103.400.828,48, Araucária R$ 112.287.415,17, Itapevi R$ 82.950.015,52, Pirituba R$ 68.639.349,84 e 2 CRIs de R$ 10 mi; FY2021: Jandira R$ 152.555.936,10 e Betim R$ 152.555.936,10 (valores idênticos, provável preenchimento conjunto), SPE Aratulog R$ 196.561.284,05; FY2022: Cajamar R$ 123.215.442,00 (R$ 3.452/m2; renda mínima garantida por 12 meses; 43% locado em dez/24) e cotas do GTIS Brazil Logistics FII R$ 10 mi; FY2024: SBC FII em 29/12/2023 (R$ 112.356.538,92 + R$ 168.589.644,96) e 15/04/2024 (R$ 2.002.001,50), total R$ 282.948.185,38, contraparte BTG DTVM; FY2026: cotas do Capitania Log FII R$ 44.985.043,53 em 30/10/2025 (R$ 42,5 mi em 06/2026). A data exata da escritura de cada galpão não consta (o fundo não informa); o informe anual da CVM só traz o exercício.",
+      "fonte": "Informes anuais da CVM de FII, arquivos inf_anual_fii_2019 a 2026, tabela de ativos adquiridos (https://dados.cvm.gov.br/dados/FII/DOC/INF_ANUAL/DADOS/); https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=810983 (fato relevante de 30/12/2024, Cajamar)"
+    },
+    {
+      "data": "2026-09-29",
       "evento": "venda",
       "imovel": "Itapevi",
-      "valor": "primeira parcela de R$ 0,26 por cota (receita extraordinária de R$ 4.233.584 em out/26); R$ 68,9 milhões a receber em até 12 meses (balanço de nov/26); preço total da venda não informado nos relatórios lidos",
-      "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1390222 (relatório gerencial de out/2026, páginas 4, 8 e 9) e https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407883 (página 11)"
+      "valor": "preço total R$ 103.700.000,00 (R$ 2.969/m2), terreno 60.268 m2, construído 35.779 m2, Av. Portugal 400, Itapevi/SP (matricula 3.584): sinal de R$ 34.066.666,67 recebido em 29/09/2026; 1a parcela de R$ 34.066.666,67 em até 6 meses (IPCA); 2a parcela de R$ 35.566.666,66 em até 12 meses (IPCA), com R$ 1,5 milhão retido em conta escrow por 12 meses; garantia: alienação fiduciária do imóvel. Lucro de caixa R$ 14.931.161,89 = R$ 0,93 por cota; preço 16,8% acima do valor investido e 0,7% acima do laudo de mar/2026; TIR de cerca de 10,3% ao ano, múltiplo 1,77x. A compradora não e nomeada (o fundo não informa). Nos relatórios: 1a parcela de R$ 0,26 por cota paga em out/26 (receita extraordinária de R$ 4.233.584) e R$ 68,9 milhões a receber em até 12 meses.",
+      "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1333584 (fato relevante de 29/09/2026, páginas 1 a 2 e tese anexa); https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1390222 (relatório de out/2026, páginas 4, 8 e 9); https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407883 (página 11)"
     },
     {
       "data": "2026-11-30",
@@ -674,7 +817,7 @@
     "segmento": "Logística (CVM); 'Tijolo Renda Gestão Ativa' (Anbima)",
     "gestora": "Patria VBI Asset Management Ltda. (CNPJ 38.300.262/0001-44)",
     "administrador": "BTG Pactual Serviços Financeiros S.A. DTVM (CNPJ 59.281.253/0001-23) até o fechamento de 11/12/2026; depois, Genial Investimentos Corretora de Valores Mobiliários S.A. (CNPJ 27.652.684/0001-62)",
-    "taxaAdm": "taxa efetiva de 0,8% do patrimônio líquido (competência, relatório de nov/26); o limite do regulamento não foi lido",
+    "taxaAdm": "Taxa Global de até 1,30% ao ano sobre o valor contábil do patrimonio líquido total (mínimo mensal de R$ 25.000 corrigido pelo IGP-M; a base passa a ser o valor de mercado se as cotas entrarem em índice de mercado); Taxa Máxima Global 1,30%; SEM taxa de performance, sem taxa de saída; taxa de ingresso só em emissões posteriores a primeira. Fonte: regulamento consolidado de 30/12/2025 (Fundos.NET 1073872), Anexo I, capítulo 10, item 10.1. Taxa efetiva de 0,8% do PL em nov/26 (relatório). Regulamento de 05/2026 (1200561) só move a divulgação da remuneração para a ferramenta Anbima, sem mudar valores. Comparacao: HGLG11 0,6% ao ano sobre o valor de mercado.",
     "cotistas": 123845,
     "cotistasData": "2026-11 (informe mensal)",
     "cotasEmitidas": 16118565,
@@ -689,7 +832,20 @@
     "inicioFuncionamento": "novembro de 2018 (relatório); informe CVM: 09/11/2018",
     "prazo": "Indeterminado",
     "dataBase": "2026-11-30 (relatório gerencial e informe mensal da CVM, que foi entregue em 11/12/2026); último documento antes da extinção",
-    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407883 (páginas 2, 4, 5) ; https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407737 ; https://dados.cvm.gov.br/dados/FII/DOC/INF_MENSAL/DADOS/inf_mensal_fii_2026.zip (informe mensal 11/2026) ; https://dados.cvm.gov.br/dados/FII/DOC/INF_ANUAL/DADOS/inf_anual_fii_2026.zip (cadastro)"
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407883 (páginas 2, 4, 5) ; https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407737 ; https://dados.cvm.gov.br/dados/FII/DOC/INF_MENSAL/DADOS/inf_mensal_fii_2026.zip (informe mensal 11/2026) ; https://dados.cvm.gov.br/dados/FII/DOC/INF_ANUAL/DADOS/inf_anual_fii_2026.zip (cadastro)",
+    "regulamento": {
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1073872",
+      "data": "2025-12-30",
+      "pagina": "rodapé BTG página 13 (Anexo I, cap. 10, item 10.1)"
+    },
+    "diretorResponsavel": {
+      "nome": "Gustavo Cotta Piersanti (BTG Pactual, Fund Services), desde 31/01/2023; antes, Allan Hadid (desde 29/09/2016)",
+      "fonte": "Informe anual da CVM 2019-2026, dados do diretor responsável pelo fundo",
+      "motivo": "o fundo não informa o motivo da troca"
+    },
+    "auditor": "PwC (informes de 2021 a 2025) e, no informe de 2026 e na demonstração de 30/06/2026, KPMG",
+    "mandatoNota": "O campo \"Mandato\" do informe anual da CVM está vazio para o LVBI11 (o fundo não informa nesse documento); vale o objetivo do relatório gerencial, página 2.",
+    "cotacaoFinal": "Oficial: R$ 104,69 em 30/11/2026, P/VP 0,86 (relatório de nov/26 e material de apoio de 15/12/2026, página 3); relatório de set/26: R$ 97,90, P/VP 0,81. A cotação do último pregão antes de 14/12/2026 não está em documento oficial (o fundo não informa). Fonte NÃO OFICIAL: série diária do Yahoo em histórico.json mostra R$ 100,40 em 11/12 e R$ 102,50 repetido de 14 a 16/12 (valor repetido, provável preenchimento, não pregão). O R$ 99,88 do cadastro do Comitê (08/12/2026) também não e documento do fundo."
   },
   "fontes": [
     {
@@ -764,20 +920,19 @@
     }
   ],
   "naoConfirmado": [
-    "Data e valor do leilão das frações de cota do HGLG11: a gestora diz só 'início de 2027', sem data.",
-    "Preço total da venda do galpão de Itapevi, data da venda e cronograma das parcelas: os relatórios de out e nov/26 trazem só a primeira parcela (R$ 0,26 por cota) e R$ 68,9 milhões a receber em até 12 meses.",
-    "Nome dos inquilinos de cada imóvel, valor do aluguel por inquilino, prazo de cada contrato e inadimplência: o relatório só abre o total do fundo; o fundo não informa por imóvel.",
-    "Cidade e estado de Aratu (o relatório não os diz; o mapa mostra 4 estados e o 4º não é nomeado); cidade de SBC e de Jandira (o informe da CVM, no caso de Jandira, cita o endereço no município de Barueri, o que não foi conferido com o relatório).",
-    "Endereços não gravados porque a área do informe trimestral da CVM não bate com a do relatório (tolerância de 5%): Betim (informe 33.502 m² contra 53.563 m², -37%), Jandira (188.561 m² contra 45.555 m²), Araucária (42.697 m² contra 48.488 m², -12%), Cajamar (45.245 m² contra 34.119 m², +33%). O nome e a cidade batem em todos; se o Comitê aceitar só nome e cidade, o endereço está em fundamentos/LVBI11.json.",
-    "Endereço de Extrema: o informe trimestral lista quatro linhas (G07, G20, 20-A e G20A, esta com vacância de 100% e 0% da receita, provável duplicata do 20-A) que somam 100.237 m² (115.390 m² com a duplicata), contra 122.384 m² do relatório. Não casa com segurança, então fica sem endereço.",
-    "Endereço de SBC e de Aratu: não existem no informe trimestral da CVM (SBC é detido por um FII; Aratu aparece só no relatório).",
-    "Percentuais dos gráficos (tipo de contrato, indexador, inquilinos, setores, vencimentos, revisionais, mês de reajuste, ativos) conferidos na imagem das páginas 12 a 15 do relatório de nov/26 pelo Rota em 26/12/2026; totais fecham 100% (101% nos setores por arredondamento).",
-    "Histórico de aquisições do LVBI11 (datas e preços de compra dos imóveis): não consta nos relatórios lidos.",
-    "Cotação e P/VP do LVBI11 depois da troca: o ticker não negocia mais. O preço R$ 99,88 do cadastro do Comitê (08/12/2026) não é fonte oficial do fundo; o oficial é R$ 104,69 de 30/11/2026.",
-    "Composição de inquilinos, vacância e rendimento do HGLG11 depois da fusão, e o guidance do 1S27: não confirmados (saem no relatório de dez/26 do HGLG11, ainda não publicado nas fontes consultadas).",
-    "Limite da taxa de administração no regulamento (só foi lida a taxa efetiva de 0,8% do patrimônio) e o conteúdo da ata da AGE de 10/11/2026 (FNET 1409556), que não foram lidos.",
-    "Fotos: só as 4 fotos da página 15 do relatório (Extrema, SBC, Aratu, Jandira) estão ligadas por legenda; Betim, Araucária, Mauá, Cajamar e Pirituba não têm foto no relatório. A página 15 tem ainda uma 5ª imagem extraída (pág. 15, índice 1, torre de escritórios, sem relação com os galpões) escondida atrás da foto de Jandira; foi descartada.",
-    "Mandato no informe da CVM: usei o objetivo do relatório; o campo da CVM não foi usado."
+    "Data e valor do leilão das frações de cota do HGLG11: o fundo não informa isso (procurado em: fatos relevantes de 14/12/2026 do LVBI11 e do HGLG11, ato dos prestadores de 10/12/2026, material de apoio de 15/12/2026, comunicados/HGLG11.json até 17/12/2026, página de documentos do HGLG11 em realestate.patria.com). Só \"início de 2027\". Se sair, vira fato relevante.",
+    "Nome da compradora de Itapevi: o fundo não informa isso (procurado em: fato relevante de 29/09/2026 e tese anexa, relatórios de out/26 e nov/26, informe da CVM).",
+    "Nome dos inquilinos de cada imóvel, aluguel por inquilino, prazo de cada contrato e inadimplência por imóvel: o fundo não informa isso (procurado em: relatórios gerenciais, informes mensal/trimestral/anual da CVM, demonstrações financeiras de 30/06/2026). Só há setor por imóvel (informe trimestral) e lista de maiores inquilinos do fundo. A ligação \"bebidas = Ambev 11%\" e \"Scania = SBC 15%\" é inferência do Rota, não documento.",
+    "Cidade e endereço do SBC: o fundo não informa isso em documento oficial (procurado em: relatórios gerenciais, informes CVM, demonstrações de 30/06/2026, fatos relevantes). Pista não oficial (Mercado&Consumo, 28/12/2023): São Bernardo do Campo/SP, Scania.",
+    "Estado do 4o grupo do mapa do relatório: o relatório não nomeia; Aratu fica na Bahia pela demonstração financeira (a ligação ao mapa é inferência).",
+    "Datas exatas de escritura dos galpões e saída do Galpão Guarulhos (R$ 68,5 mi em FY2019): o fundo não informa isso (procurado em: informes anuais 2019 a 2026, relatórios; o informe anual só traz o exercício).",
+    "Cotação oficial do último pregão antes da conversão: o fundo não informa isso (procurado em: relatório de nov/26, material de apoio de 15/12/2026, fatos relevantes de 14/12/2026); o preço do Comitê e a série do Yahoo são fontes não oficiais.",
+    "Número do processo e inteiro teor da decisão da CVM de 03/11/2026: o fundo não informa isso (procurado em: fatos relevantes de 06/11 e 09/11/2026, que dizem não ter tido acesso ao inteiro teor; busca em fontes não oficiais só repete a data).",
+    "Rendimento, vacância, inquilinos e guidance do HGLG11 depois da fusão (relatório de dez/26 e guidance de 1S27): ainda não publicados nas fontes consultadas (relatório de nov/26 do HGLG11, comunicados/HGLG11.json até 17/12/2026, realestate.patria.com). Previsão do gestor, não fato.",
+    "Foto de Betim, Araucária, Mauá, Cajamar e Pirituba: o fundo não pública foto desses imóveis (procurado em: relatórios gerenciais de nov/25, set/26 e nov/26, cartas e materiais de apoio da fusão, apresentação Patria Real Estate de 11/12/2026). Nenhuma foto nova ligada; fotos de Extrema, SBC, Aratu e Jandira seguem as da página 15 do relatório de nov/26.",
+    "Mandato no informe anual da CVM: o campo está vazio; vale o objetivo do relatório gerencial.",
+    "Divergência de avaliadora (Colliers em 30/10/2026 no ato de 10/12, Binswanger em 30/11/2026 no relatório): o fundo não explica; anotar.",
+    "Gravação ou link do YouTube do \"Meet the Managers\" de 11/12/2026 e podcast/entrevista do gestor sobre a fusão: não encontrado (procurado em: Fundos.NET, comunicados/HGLG11.json, realestate.patria.com, buscas na web)."
   ],
   "pdfsLidos": [
     {
@@ -854,15 +1009,463 @@
       "documento": "Outros relatórios LVBI11 de 07/12/2026 (protocolo 1403612)",
       "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403612",
       "data": "2026-12-07",
-      "paginasLidas": "0 de 1",
-      "naoConseguiLer": "O documento de 1 página não tem texto extraível (provável imagem); não foi usado."
+      "paginasLidas": "1 de 1 (imagem lida)",
+      "naoConseguiLer": "",
+      "conteudo": "Convite \"Meet the Managers Real Estate\" do Patria, 11/12/2026, 9h as 12h15, transmissão online no YouTube (1 página, só imagem)."
     },
     {
       "documento": "Dados do informe mensal 11/2026, trimestral 30/09/2026 e anual 2026 da CVM, via fundamentos/LVBI11.json (gerado em 26/12/2026)",
       "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_MENSAL/DADOS/inf_mensal_fii_2026.zip",
       "data": "2026-12-26",
       "paginasLidas": "campos de patrimônio, cotas, cotistas, imóveis, setores e vencimentos",
-      "naoConseguiLer": "O informe mensal de nov/26 traz rendimento do mês igual a zero (campo vazio no informe)."
+      "naoConseguiLer": "O informe mensal de nov/26 traz rendimento do mês igual a zero (campo vazio no informe); o rendimento oficial de R$ 1,00 (data-base 30/11/2026, pagamento 07/12/2026, isento de IR, referência \"Outubro-2026\") está no aviso aos cotistas 1397208 (XML, lido)."
+    },
+    {
+      "documento": "Fato relevante LVBI11 de 29/09/2026: venda de Itapevi (protocolo 1333584)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1333584",
+      "data": "2026-09-29",
+      "paginasLidas": "1 a 2 de 2 e tese anexa (a data \"29/10\" que constava antes era erro: é 29/09/2026)",
+      "naoConseguiLer": ""
+    },
+    {
+      "documento": "Demonstrações financeiras do LVBI11 de 30/06/2026, KPMG (protocolo 1378768)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1378768",
+      "data": "2026-11-05",
+      "paginasLidas": "integral (PDF com criptografia AES: lido com pdftotext; o pypdf do pdf_oficial.py não le por falta do módulo cryptography)",
+      "naoConseguiLer": ""
+    },
+    {
+      "documento": "Regulamento consolidado de 30/12/2025 (protocolo 1073872)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1073872",
+      "data": "2025-12-30",
+      "paginasLidas": "integral, em especial Anexo I cap. 10",
+      "naoConseguiLer": ""
+    },
+    {
+      "documento": "Termo de apuração da AGE de 30/12/2025 (LVBI11 1073871)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1073871",
+      "data": "2025-12-30",
+      "paginasLidas": "1 a 3",
+      "naoConseguiLer": ""
+    },
+    {
+      "documento": "Proposta da administradora e carta-consulta de 03/12/2025 (1073869 e 1073868)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1073869",
+      "data": "2025-12-03",
+      "paginasLidas": "integral",
+      "naoConseguiLer": ""
+    },
+    {
+      "documento": "Ato dos Prestadores de Serviços Essenciais de 10/12/2026 (1409556)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1409556",
+      "data": "2026-12-14",
+      "paginasLidas": "1 a 5 de 5 (era tratado como ata de AGE de 10/11/2026: corrigido)",
+      "naoConseguiLer": ""
+    },
+    {
+      "documento": "Ata/carta-consulta da AGO de 05/11/2026 (1343304 e 1380058)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1380058",
+      "data": "2026-11-12",
+      "paginasLidas": "integral",
+      "naoConseguiLer": ""
+    },
+    {
+      "documento": "Termo de apuração da AGE do HGLG11 de 30/12/2025 (1073644) e proposta/edital/material de apoio de dez/2025 (1051965, 1051964, 1051940)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1051965",
+      "data": "2025-12-01",
+      "paginasLidas": "lidos o texto de todas as páginas e as fotos da seção de logística",
+      "naoConseguiLer": ""
+    },
+    {
+      "documento": "Fato relevante do HGLG11 de 14/12/2026 e material de apoio de 15/12/2026 (1411895, 1413691)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1413691",
+      "data": "2026-12-15",
+      "paginasLidas": "1 a 4 e 1 a 2",
+      "naoConseguiLer": ""
+    },
+    {
+      "documento": "Apresentação \"Patria Real Estate: Visão do Gestor\" de 11/12/2026 (HGLG11, Outros Relatórios, protocolo 1409240)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1409240",
+      "data": "2026-12-11",
+      "paginasLidas": "23 páginas (texto; seção de logística na página 4 da parte 11-20)",
+      "naoConseguiLer": ""
+    },
+    {
+      "documento": "Relatórios gerenciais LVBI11 de nov/2025 (1069161) e set/2026 e relatório gerencial HGLG11 de nov/2026 (1407904)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904",
+      "data": "2026-12-10",
+      "paginasLidas": "fotos e carteira conferidas; HGLG11 páginas 2 a 10",
+      "naoConseguiLer": ""
+    },
+    {
+      "documento": "Fatos relevantes do HGLG11 de 22/10/2026 (1357030, Pátio GRU) e 26/11/2026 (Itupeva G400), informe anual da CVM 2019-2026 (ativos adquiridos, processos, auditor, operações, diretor)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1357030",
+      "data": "2026-10-22",
+      "paginasLidas": "integrais",
+      "naoConseguiLer": ""
+    },
+    {
+      "documento": "Aviso aos cotistas de rendimentos de 30/11/2026 (1397208)",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1397208",
+      "data": "2026-11-30",
+      "paginasLidas": "XML (não e PDF)",
+      "naoConseguiLer": ""
     }
-  ]
+  ],
+  "naoConfirmadoResolvido": [
+    {
+      "item": "Preço total, data e parcelas da venda de Itapevi",
+      "resposta": "R$ 103.700.000,00; sinal R$ 34.066.666,67 em 29/09/2026, 1a parcela R$ 34.066.666,67 em até 6 meses, 2a parcela R$ 35.566.666,66 em até 12 meses (R$ 1,5 mi em escrow); lucro de caixa R$ 0,93 por cota.",
+      "documento": "Fato relevante de 29/09/2026",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1333584",
+      "pagina": "1 a 2"
+    },
+    {
+      "item": "Cidade e estado de Aratu",
+      "resposta": "Simões Filho/BA (Via Adutora s/n; SPE Aratulog, 70%).",
+      "documento": "Demonstrações financeiras de 30/06/2026 (KPMG), nota 8.1",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1378768",
+      "pagina": "17 do PDF (SPE na 15)"
+    },
+    {
+      "item": "Cidade de Jandira",
+      "resposta": "Jandira/SP (Estrada dos Alpes 320, Altos / Jardim Belval); o \"Barueri\" do informe trimestral da CVM está com localidade errada ou imprecisa.",
+      "documento": "Demonstrações financeiras de 30/06/2026",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1378768",
+      "pagina": "17"
+    },
+    {
+      "item": "Endereços de Betim, Jandira, Araucária e Cajamar (que não fechavam pela área do informe trimestral)",
+      "resposta": "A demonstração auditada traz endereço, terreno e área locável de cada imóvel; Betim e Jandira batem com o relatório.",
+      "documento": "Demonstrações financeiras de 30/06/2026",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1378768",
+      "pagina": "17"
+    },
+    {
+      "item": "Endereço de Extrema",
+      "resposta": "Rodovia Fernão Dias (BR-381) km 947, bairro Pires, Extrema/MG; área locável 122.459,92 m2.",
+      "documento": "Demonstrações financeiras de 30/06/2026",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1378768",
+      "pagina": "17"
+    },
+    {
+      "item": "Endereço de Aratu",
+      "resposta": "Via Adutora s/n, Simões Filho/BA.",
+      "documento": "Demonstrações financeiras de 30/06/2026",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1378768",
+      "pagina": "15 e 17"
+    },
+    {
+      "item": "Limite da taxa de administração no regulamento",
+      "resposta": "Taxa Global até 1,30% ao ano sobre o valor contábil do PL; sem performance.",
+      "documento": "Regulamento consolidado de 30/12/2025",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1073872",
+      "pagina": "Anexo I, cap. 10, item 10.1 (rodapé página 13)"
+    },
+    {
+      "item": "Conteúdo da \"ata da AGE de 10/11/2026 (FNET 1409556)\"",
+      "resposta": "O documento é o Ato dos Prestadores de Serviços Essenciais de 10/12/2026 (Genial substitui BTG; incorporação em 14/12). A AGE da fusão é a consulta formal de 30/12/2025 (quórum 27,41%; 25,86% a favor).",
+      "documento": "Ato de 10/12/2026 e termo de apuração 1073871",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1409556",
+      "pagina": "1 a 5"
+    },
+    {
+      "item": "Histórico de aquisições (preços dos imóveis)",
+      "resposta": "Valores investidos por imóvel e exercício estão no informe anual da CVM (ver historicoImoveis); falta só a data da escritura de cada galpão.",
+      "documento": "Informe anual da CVM 2019 a 2026, ativos adquiridos",
+      "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_ANUAL/DADOS/",
+      "pagina": "tabela de ativos adquiridos"
+    },
+    {
+      "item": "Documento 1403612 (1 página sem texto)",
+      "resposta": "Convite do Patria \"Meet the Managers Real Estate\", 11/12/2026, 9h-12h15, transmissão online no YouTube.",
+      "documento": "Outros relatórios de 07/12/2026",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403612",
+      "pagina": "1"
+    },
+    {
+      "item": "Cotação e P/VP do LVBI11 depois da troca",
+      "resposta": "Oficial: R$ 104,69 e P/VP 0,86 em 30/11/2026; troca a R$ 107,61 equivalentes (+2,8%).",
+      "documento": "Material de apoio de 15/12/2026",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1413691",
+      "pagina": "3"
+    },
+    {
+      "item": "Setor do inquilino de cada imóvel",
+      "resposta": "Setor e percentual por imóvel no informe trimestral de 30/09/2026 (ver imóveis[].setorInformeCvm).",
+      "documento": "Informe trimestral da CVM",
+      "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/",
+      "pagina": "campo setor por imóvel"
+    },
+    {
+      "item": "Projeção de renda do HGLG11 após a fusão",
+      "resposta": "Material oficial de dez/2025 projetava R$ 1,17 (ano 0), R$ 1,22 (ano 2), R$ 1,27 (ano 3) por cota; o guidance de 2S26 do HGLG11 é de R$ 1,17 (relatório de nov/26).",
+      "documento": "Material de Apoio anexo a proposta do HGLG11 de 01/12/2025",
+      "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1051965",
+      "pagina": "slide 10"
+    }
+  ],
+  "pdfsLidosNota": "Em 26/12/2026 foram lidos também documentos de contexto da fusão e do HGLG11 (ver itens acima); nenhum bloqueio de robô ocorreu. A demonstração 1378768 usa criptografia AES e foi lida com pdftotext.",
+  "dossie": {
+    "quemManda": {
+      "administradora": "BTG Pactual Serviços Financeiros S.A. DTVM (CNPJ 59.281.253/0001-23) até o fechamento de 11/12/2026; desde então, Genial Investimentos Corretora de Valores Mobiliários S.A. (CNPJ 27.652.684/0001-62), administradora do HGLG11.",
+      "gestora": "Patria-VBI Asset Management Ltda. (CNPJ 38.300.262/0001-44), do grupo Patria; mesma gestora do HGLG11 (Patria Investimentos Ltda., CNPJ 12.461.756/0001-17). Histórico da gestora: VBI Real Estate Gestão de Carteiras (2019-2022), VBI Asset Management, Patria-VBI (informe anual da CVM).",
+      "diretorResponsavelAdministradora": "Gustavo Cotta Piersanti (BTG, desde 31/01/2023); antes Allan Hadid (desde 29/09/2016). O fundo não informa o motivo da troca.",
+      "gestorResponsavel": "Os documentos oficiais lidos não nomeiam gestor responsável nem a equipe do LVBI11/HGLG11 (procurado em: relatórios gerenciais, fatos relevantes, apresentação de 11/12/2026, informes da CVM). Quem aparece publicamente: Rodrigo Abbud, sócio, CEO e Head de Real Estate Brasil do Patria (apresentação oficial de 11/12/2026). Patria Real Estate: AuM de R$ 38 bi, mais de 30 FIIs, mais de 60 pessoas em real estate (mesma apresentação).",
+      "trocasRecentes": [
+        {
+          "quando": "2026-12-11",
+          "o_que": "administração do LVBI11 passa da BTG DTVM para a Genial no fechamento de 11/12/2026, antes da incorporação",
+          "motivo": "unificar a administração com a do HGLG11 para a incorporação (ato dos prestadores de 10/12/2026); o fundo não pública outro motivo",
+          "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1409556"
+        },
+        {
+          "quando": "2025-08",
+          "o_que": "Augusto Martins e Bruno Margato (ex-VBI) saem do dia a dia dos fundos para a área de Parcerias Estratégicas do Patria",
+          "motivo": "Patria cita \"institucionalização da plataforma\"; Abbud: a gestão é cada vez mais do Patria e menos associada a nomes (fonte NÃO OFICIAL: Suno 08/08/2025 e InfoMoney 14/08/2025; não há comunicado oficial lido)",
+          "fonte": "https://www.suno.com.br/noticias/?p=618758"
+        }
+      ]
+    },
+    "negociacoes": {
+      "resumo": "O informe anual da CVM (2019 a 2026) traz, para o diretor responsável do administrador, 0 cotas detidas, 0 compradas e 0 vendidas e nenhuma condenação criminal ou em processo da CVM. O fundo não pública cotas detidas por gestora, controladores ou partes ligadas (procurado em: informes anual/mensal/trimestral da CVM, demonstrações de 30/06/2026, relatórios). Distribuição de cotistas em 06/2026: 124.397 cotistas, 16.118.565 cotas, cerca de 82,2% pessoa física e 17,8% jurídica, nenhuma faixa acima de 5%.",
+      "operacoesComPartesLigadas": "Informe anual FY2026 (07/2025 a 06/2026): 316 operações com cotas do BTG Pactual Tesouro Selic FI RF Referenciado DI (caixa do fundo; 190 aquisições de cerca de R$ 436,3 mi e 126 alienações de cerca de R$ 212,4 mi, contraparte BTG DTVM); CDBs do Banco BTG Pactual a 97,5% a 101% do CDI nas demonstrações. Aquisição do SBC FII (gerido pelo mesmo gestor) em 29/12/2023 e 15/04/2024, aprovada por cotistas por conflito de interesse, e de cotas do Capitania Log FII em 30/10/2025.",
+      "fonte": "Informes anuais da CVM de FII 2019-2026 (https://dados.cvm.gov.br/dados/FII/DOC/INF_ANUAL/DADOS/)",
+      "data": "2026-12-26"
+    },
+    "atas": [
+      {
+        "data": "2025-12-30",
+        "o_que": "AGE por consulta formal aprova a incorporação ao HGLG11 (25,86% a favor, 0,59% contra, 0,70% abstenção, 0,36% conflitado, quórum 27,41%) e a dispensa de reembolso (25,27% / 0,75% / 1,13%); eficácia sujeita a CVM.",
+        "muda": "o fundo deixa de existir; cotista passa a ser do HGLG11",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1073871"
+      },
+      {
+        "data": "2026-11-05",
+        "o_que": "AGO por consulta formal aprova as demonstrações financeiras de 30/06/2026 (ata publicada em 12/11/2026; mesa: Carolina Cury, secretário Vinicius Rocha, BTG).",
+        "muda": "nada na estratégia",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1380058"
+      },
+      {
+        "data": "2026-12-10",
+        "o_que": "Ato dos Prestadores de Serviços Essenciais: Genial substitui BTG (11/12); incorporação no fechamento de 14/12; frações a leilão na B3 em data a informar.",
+        "muda": "administradora e leilão de frações",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1409556"
+      },
+      {
+        "data": "2025-12-23",
+        "o_que": "AGO anterior (DFs de 30/06/2025): aprovação de 90,97%, não 0,25%, abstenção 8,77%, quórum 8,41%.",
+        "muda": "nada",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1069132"
+      }
+    ],
+    "partesRelacionadas": [
+      "Gestora Patria nos dois lados da fusão (LVBI11 e HGLG11): fato documentado; 0,36% das cotas votaram como \"conflitadas\" e o administrador BTG não deu recomendação formal (proposta, página 6).",
+      "SBC FII, gerido pelo mesmo gestor, e 100% do LVBI11 (R$ 286,7 mi em 06/2026); conflito aprovado em 12/2023.",
+      "Caixa aplicado em fundo e CDBs do BTG, que era a administradora (notas 5 e 20 das demonstrações de 30/06/2026).",
+      "Capitania Log FII (R$ 45 mi em 10/2025) e GTIS Brazil Logistics FII (R$ 10 mi): cotas de outros FIIs, sem relação de controle publicada."
+    ],
+    "auditor": {
+      "atual": "KPMG Auditores Independentes (demonstrações de 30/06/2026; informe anual FY2026)",
+      "anterior": "PwC (2021 a 2025); KPMG já havia auditado em 2019-2020",
+      "parecer": "opinião sem ressalva sobre 30/06/2026; principal assunto de auditoria: valor justo das propriedades para investimento e das ações da SPE (83,36% do PL; laudo Binswanger de mar/2026; taxas de capitalização e desconto de cerca de 9,0% a 10,25%); KPMG contratada só para auditoria (nota 22.1)",
+      "motivo": "o fundo não pública o motivo da troca de auditor",
+      "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1378768",
+      "data": "2026-06-30"
+    },
+    "processos": "O fundo não informa processos (procurado em: informes anuais da CVM 2019-2026, tabelas de processo e processo semelhante, demonstrações de 30/06/2026, fatos relevantes): zero processos judiciais, administrativos ou arbitrais listados; sem representante de cotistas. Não foi pesquisado o sistema sancionador da CVM por nome da gestora (busca não oficial não achou multa). Dispensa de reembolso concedida pelo Colegiado da CVM em 03/11/2026 (consulta da gestora; precedente: decisão de 08/07/2025, Proc. 19957.001217/2025-22, Brookfield).",
+    "politica": null,
+    "entrevistas": [
+      {
+        "tipo": "evento oficial",
+        "titulo": "Patria Real Estate: Visão do Gestor para os fundos de Real Estate do Patria (Meet the Managers Real Estate)",
+        "quem": "Rodrigo Abbud, CEO e Head de Real Estate Brasil do Patria",
+        "data": "2026-12-11",
+        "link": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1409240 (apresentação, 23 páginas); convite no protocolo 1403612 (transmissão online no YouTube; link da gravação não encontrado)",
+        "pontos": [
+          "PATL e LVBI consolidados ao HGLG11 formam o maior FII logístico do país.",
+          "Mais de 50 mil m2 desenvolvidos no ano com YOC de 11,5%.",
+          "Reciclagem de ativos não core destravou lucro de R$ 59 milhões.",
+          "Macro citado: Selic 13,75%, NTN-B de 5 anos a 7,49%, IFIX de tijolo a 0,79x P/VP, vacância logística de 5,0% no 1S26."
+        ],
+        "promessa": "PROMESSA/PLANO (sem garantia, o próprio material diz que são leituras de mercado): em 2027 consolidar o portfólio do RBRL para unificar a estratégia logística, desenvolver para melhorar qualidade e renda recorrente e reciclar ativos não estratégicos; consolidação do RBRL no 1S27 em cronograma tentativo (relatório do HGLG11 de nov/26, página 7)."
+      },
+      {
+        "tipo": "material oficial",
+        "titulo": "Material de Apoio da AGE de dez/2025",
+        "data": "2025-12-01",
+        "link": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1051965",
+        "pontos": [
+          "Projeção de renda recorrente do HGLG11 de R$ 1,17 por cota (ano 0) a R$ 1,27 (ano 3), dividend yield de 8,5% a 9,2%."
+        ],
+        "promessa": "PROJEÇÃO, não garantia (slide 10); o número só vale porque está no documento oficial; o guidance atual de 2S26 do HGLG11 é de R$ 1,17 por cota."
+      },
+      {
+        "tipo": "cobertura de imprensa (fonte não oficial)",
+        "titulo": "Forbes Brasil, coletiva de Abbud em 11/12/2026",
+        "data": "2026-12-11",
+        "link": "forbes.com.br",
+        "pontos": [
+          "Foco em consolidar fundos de escritórios no HGRE11 em 2027; sem menção a HGLG11, LVBI11 ou RBRL11."
+        ],
+        "promessa": "(fonte não oficial)"
+      },
+      {
+        "tipo": "texto de IA (fonte não oficial)",
+        "titulo": "brapi, 07/11/2026, reaproveita InfoMoney de 02/12/2025",
+        "pontos": [
+          "Projeção de R$ 1,27 por cota em 3 anos, cerca de 24% dos contratos vencem em 2027 e volume diário de R$ 15 a 18 mi: só a projeção confere com o oficial (slide 10); o restante não foi confirmado em documento."
+        ],
+        "promessa": "(fonte não oficial)"
+      },
+      {
+        "tipo": "busca",
+        "titulo": "Podcast ou entrevista do gestor sobre a fusão",
+        "pontos": [
+          "Não encontrado (procurado em: Fundos.NET, comunicados do HGLG11, realestate.patria.com e buscas na web em 26/12/2026)."
+        ]
+      }
+    ],
+    "sinais": [
+      {
+        "sinal": "Contratos de Jandira (WALE 0,2 ano) e Araucária (0,4 ano) perto do fim: 20,2% da receita contratada do antigo LVBI11 (risco herdado pelo HGLG11).",
+        "gravidade": "media",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407883 (relatório de nov/26, páginas 5 e 15)",
+        "data": "2026-11-30"
+      },
+      {
+        "sinal": "Rendimento de nov/26 de R$ 1,00 por cota contra resultado de R$ 0,74 e recorrente de cerca de R$ 0,72: a reserva caiu de R$ 0,49 para R$ 0,22 por cota. Última distribuição antes da fusão, anunciada no relatório de set/26 (componente extraordinário limitado ao saldo da reserva).",
+        "gravidade": "baixa",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1397208 (aviso aos cotistas) e https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407883",
+        "data": "2026-12-07"
+      },
+      {
+        "sinal": "Diluição: 11.791.569 cotas novas (+25,2% sobre as 46.729.643 do HGLG11); o rendimento por cota do HGLG11 pode cair se a renda recorrente não acompanhar. Vigiar o relatório de dez/26.",
+        "gravidade": "media",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1411895",
+        "data": "2026-12-14"
+      },
+      {
+        "sinal": "Troca 2,8% acima da cotação de mercado de 30/11 (R$ 107,61 equivalentes contra R$ 104,69): informativo, favorece o cotista do LVBI11.",
+        "gravidade": "baixa",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1413691 (página 3)",
+        "data": "2026-11-30"
+      },
+      {
+        "sinal": "Mesma gestora (Patria) nos dois lados da fusão; administradora BTG sem recomendação formal; 0,36% das cotas como conflitadas; quórum de 27,41% (aprovação com 25,86%, perto do mínimo de 25%). Fato documentado, sem acusação.",
+        "gravidade": "baixa",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1073871 e https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1073869 (proposta, página 6)",
+        "data": "2025-12-30"
+      },
+      {
+        "sinal": "Risco de ITBI sobre os imóveis pela incorporação, apontado pela administradora (medidas administrativas ou judiciais previstas).",
+        "gravidade": "baixa",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1073869 (página 4)",
+        "data": "2025-12-03"
+      },
+      {
+        "sinal": "Troca de auditor (PwC para KPMG) sem motivo publicado; parecer sem ressalva.",
+        "gravidade": "baixa",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1378768",
+        "data": "2026-06-30"
+      },
+      {
+        "sinal": "Saída da ArcelorMittal em Extrema em fev/27 (3.340 m2, cerca de 0,7% da ABL).",
+        "gravidade": "baixa",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407883 (página 5)",
+        "data": "2026-11-30"
+      },
+      {
+        "sinal": "Divergência de avaliadora (Colliers em 30/10/2026 no ato de 10/12; Binswanger em 30/11/2026 no relatório e na carta do gestor): esclarecer qual laudo sustenta a relação de troca.",
+        "gravidade": "baixa",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1409556 (página 4, item 5) e https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1406149",
+        "data": "2026-12-10"
+      },
+      {
+        "sinal": "Nova consolidação do RBRL no HGLG11 prevista para o 1S27 (cronograma tentativo, sem garantia): mais conflito e diluição potenciais.",
+        "gravidade": "baixa",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório do HGLG11 de nov/26, página 7)",
+        "data": "2026-11-30"
+      },
+      {
+        "sinal": "Data e valor do leilão das frações ainda não divulgados (início de 2027); cada cotista apura o imposto sobre o ganho da fração.",
+        "gravidade": "baixa",
+        "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1413691 (página 3)",
+        "data": "2026-12-15"
+      }
+    ],
+    "fontes": [
+      {
+        "nome": "Demonstrações financeiras de 30/06/2026 (KPMG)",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1378768",
+        "data": "2026-11-05"
+      },
+      {
+        "nome": "Fato relevante de 29/09/2026 (venda de Itapevi)",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1333584",
+        "data": "2026-09-29"
+      },
+      {
+        "nome": "Regulamento consolidado de 30/12/2025",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1073872",
+        "data": "2025-12-30"
+      },
+      {
+        "nome": "Termo de apuração da AGE de 30/12/2025 (LVBI11)",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1073871",
+        "data": "2025-12-30"
+      },
+      {
+        "nome": "Proposta da administradora (03/12/2025)",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1073869",
+        "data": "2025-12-03"
+      },
+      {
+        "nome": "Ato dos prestadores de serviços essenciais (10/12/2026)",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1409556",
+        "data": "2026-12-14"
+      },
+      {
+        "nome": "Ata da AGO de 05/11/2026",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1380058",
+        "data": "2026-11-12"
+      },
+      {
+        "nome": "Material de apoio da AGE de dez/2025 (HGLG11)",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1051965",
+        "data": "2025-12-01"
+      },
+      {
+        "nome": "Material de apoio da incorporação (15/12/2026)",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1413691",
+        "data": "2026-12-15"
+      },
+      {
+        "nome": "Apresentação Patria Real Estate (11/12/2026)",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1409240",
+        "data": "2026-12-11"
+      },
+      {
+        "nome": "Relatório gerencial do HGLG11 de nov/2026",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904",
+        "data": "2026-12-10"
+      },
+      {
+        "nome": "Informes anuais da CVM de FII 2019-2026",
+        "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_ANUAL/DADOS/",
+        "data": "2026-12-26"
+      },
+      {
+        "nome": "Suno: mudanças no time de gestão do HGLG11 e HGRU11 (fonte não oficial)",
+        "url": "https://www.suno.com.br/noticias/?p=618758",
+        "data": "2025-08-08"
+      },
+      {
+        "nome": "Mercado&Consumo / Estadão Conteúdo: SBC (fonte não oficial)",
+        "url": "https://mercadoeconsumo.com.br",
+        "data": "2023-12-28"
+      }
+    ],
+    "data": "2026-12-26"
+  }
 }

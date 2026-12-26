@@ -7,7 +7,7 @@
 (function () {
   // app.js roda dentro de uma função fechada: as ferramentas dele chegam por parâmetro em abrir(a, H)
   let getJSON, nf, brl, esc, F, KV, KP, S, sheet, pgAbrir, logoHTML, perfilHTML, perfisCarregar, donutSVG, $, $$, navPush, comiteHTML;
-  const ABAS = [['geral', 'Visão geral'], ['ind', 'Indicadores'], ['check', 'Checklist'], ['prov', 'Proventos'], ['res', 'Resultados'], ['rec', 'Receitas'], ['comp', 'Comparadores'], ['lxc', 'Lucro × Cotação'], ['sobre', 'Sobre'], ['com', 'Comunicados'], ['comite', 'Comitê'], ['conversa', 'Conversa do analista']];
+  const ABAS = [['geral', 'Visão geral'], ['ind', 'Indicadores'], ['check', 'Checklist'], ['prov', 'Proventos'], ['res', 'Resultados'], ['rec', 'Receitas'], ['comp', 'Comparadores'], ['lxc', 'Lucro × Cotação'], ['sobre', 'Sobre'], ['com', 'Comunicados'], ['dossie', 'Dossiê'], ['comite', 'Comitê'], ['conversa', 'Conversa do analista']];
   const cache = {};
   async function carregar(u) {
     if (cache[u] !== undefined) return cache[u];
@@ -357,7 +357,7 @@
     return h;
   }
   // ───────────── Página do FII (desenho da Paleta: pareceres/design_pagina_fii_2026-12-26.md) ─────────────
-  const ABAS_FII = [['geral', 'Visão geral'], ['ind', 'Indicadores'], ['prov', 'Proventos'], ['comp', 'Comparadores'], ['port', 'Portfólio'], ['hist', 'Histórico'], ['com', 'Sobre e comunicados'], ['check', 'Checklist'], ['comite', 'Comitê'], ['conversa', 'Conversa do analista']];
+  const ABAS_FII = [['geral', 'Visão geral'], ['ind', 'Indicadores'], ['prov', 'Proventos'], ['comp', 'Comparadores'], ['port', 'Portfólio'], ['hist', 'Histórico'], ['com', 'Sobre e comunicados'], ['check', 'Checklist'], ['dossie', 'Dossiê'], ['comite', 'Comitê'], ['conversa', 'Conversa do analista']];
   const itensPort = an => an ? (Array.isArray(an.imoveis) && an.imoveis.length ? an.imoveis : Array.isArray(an.cris) ? an.cris : []).filter(Boolean) : [];
   const ehPapel = (a, an) => /papel|infra|cri/i.test(String(a.tipoF || '') + ' ' + String(a.setor || '')) || itensPort(an).some(i => i.codigo || i.devedor);
   const ultMes = f => f && Array.isArray(f.meses) && f.meses.length ? f.meses[f.meses.length - 1] : null;
@@ -554,9 +554,41 @@
     return h;
   }
   const abaComite = ctx => comiteHTML ? `<div class="card"><div class="pa-h2">Comitê</div><p class="sm mut">O mesmo painel que ficava na aba do Comitê: pesos, valuation, checklist de Buffett, Diagrama do Cerrado e nota final, com os números do Comitê de ${esc(dataBaseBR())}.</p>${comiteHTML(ctx.a)}</div>` : semDadoCard('Comitê', 'Painel do Comitê indisponível.');
-  const RENDER_FII = { geral: abaGeralFii, ind: abaIndFii, prov: abaProvFii, comp: abaCompFii, port: abaPort, hist: abaHist, com: abaSobreCom, check: abaCheckFii, comite: abaComite, conversa: abaConversaFii };
+  // Dossiê de gestão e sinais de alerta (dono, 26/12/2026: "quase que sentado na mesa do conselho"); só informação pública, escrita pelo especialista.
+  const NOMES_D = { quemManda: 'Quem manda', negociacoes: 'Quem comprou e vendeu', atas: 'Atas de conselho e assembleias', partesRelacionadas: 'Negócios com partes ligadas', auditor: 'Auditor', processos: 'Processos e reguladores', politica: 'Governo e política', entrevistas: 'Entrevistas e teleconferências' };
+  const rotK = k => (k.charAt(0).toUpperCase() + k.slice(1)).replace(/([a-zà-ú])([A-Z])/g, '$1 $2').toLowerCase().replace(/^./, c => c.toUpperCase());
+  function blocoD(v, nivel) {
+    if (v == null || v === '') return '';
+    if (typeof v !== 'object') { const s = String(v), u = /^https?:\/\//.test(s); return u ? link(s, 'abrir') : esc(s); }
+    if (Array.isArray(v)) return v.length ? `<ul class="pa-ul">${v.map(x => `<li>${blocoD(x, nivel + 1)}</li>`).join('')}</ul>` : '';
+    if (v.url && (v.nome || v.documento || v.titulo)) return `${link(v.url, v.nome || v.documento || v.titulo)}${v.data ? ` <small class="mut">${esc(String(v.data))}</small>` : ''}`;
+    return Object.entries(v).filter(([, x]) => x != null && x !== '').map(([k, x]) => typeof x === 'object' ? `<div class="pa-dsub"><b>${esc(rotK(k))}</b>${blocoD(x, nivel + 1)}</div>` : `<div class="sm"><b>${esc(rotK(k))}:</b> ${blocoD(x, nivel + 1)}</div>`).join('');
+  }
+  function abaDossie(ctx) {
+    const an = ctx.an, d = an && an.dossie, c = an && an.comparacao;
+    if (!d && !c) return semDadoCard('Dossiê', 'O especialista ainda não montou o dossiê de gestão e sinais de alerta deste ativo.');
+    let h = '';
+    if (d) {
+      const GR = { alta: ['bad', 'alto'], media: ['warn', 'médio'], 'média': ['warn', 'médio'], baixa: ['info', 'baixo'] };
+      const sin = Array.isArray(d.sinais) ? d.sinais.filter(Boolean).slice().sort((x, y) => ['alta', 'media', 'média', 'baixa'].indexOf(String(x.gravidade || '').toLowerCase()) - ['alta', 'media', 'média', 'baixa'].indexOf(String(y.gravidade || '').toLowerCase())) : [];
+      h += `<div class="card"><div class="pa-h2">Sinais de alerta · ${sin.length}</div>${d.aviso ? `<p class="sm mut">${esc(txt(d.aviso))}</p>` : ''}${sin.length ? `<ul class="pa-docs">${sin.map(s => { const g = GR[String(s.gravidade || '').toLowerCase()] || ['info', s.gravidade || 'a ver']; return `<li class="pa-doc"><div><b>${esc(txt(s.sinal))}</b><small>${esc([s.data, typeof s.fonte === 'string' ? s.fonte : ''].filter(Boolean).join(' · '))}</small></div><span class="chip ${g[0]}">${esc(g[1])}</span></li>`; }).join('')}</ul>` : '<p class="sm">Nenhum sinal anotado.</p>'}
+        <p class="sm mut">Sinal não é acusação: é o fato público e a fonte, para você acompanhar. ${esc(an.autor || 'Especialista')}, ${esc(String(d.data || an.data || ''))}.</p></div>`;
+      for (const k of Object.keys(NOMES_D)) if (d[k] != null && d[k] !== '' && !(Array.isArray(d[k]) && !d[k].length))
+        h += `<div class="card"><details class="more"${k === 'negociacoes' || k === 'quemManda' ? ' open' : ''}><summary><b>${NOMES_D[k]}</b></summary><div class="pa-dos">${blocoD(d[k], 0)}</div></details></div>`;
+      if (Array.isArray(d.fontes) && d.fontes.length) h += `<div class="card"><details class="more"><summary><b>Fontes do dossiê · ${d.fontes.length}</b></summary>${blocoD(d.fontes, 0)}</details></div>`;
+    }
+    if (c && typeof c === 'object') {
+      const L = Array.isArray(c.linhas) ? c.linhas : [], tk = Object.keys(L[0] || {}).filter(k => /^[A-Z]{4}\d{1,2}$/.test(k));
+      h += `<div class="card"><div class="pa-h2">${esc(c.titulo || 'Comparação com concorrente')}</div>${c.avisoDoEucalipto || c.aviso ? `<p class="sm mut">${esc(c.avisoDoEucalipto || c.aviso)}</p>` : ''}${c.periodo ? `<p class="sm"><b>Período:</b> ${esc(txt(c.periodo))}</p>` : ''}
+        ${tk.length ? `<ul class="pa-cmp">${L.map(r => `<li><b>${esc(r.indicador || '')}</b>${tk.map(x => `<div class="pa-kv"><span>${esc(x)}</span><b class="pa-kvt">${esc(txt(r[x]))}</b></div>`).join('')}${r.leitura && r.leitura !== '-' ? `<small>${esc(r.leitura)}</small>` : ''}</li>`).join('')}</ul>` : ''}
+        ${c.leitura ? `<div class="pa-msg">${blocoD(c.leitura, 0)}</div>` : ''}${c.precos ? `<details class="more"><summary>Preços usados</summary>${blocoD(c.precos, 0)}</details>` : ''}
+        <p class="sm mut">Só comparação dos números oficiais; trocar ou não é decisão sua.</p></div>`;
+    }
+    return h;
+  }
+  const RENDER_FII = { geral: abaGeralFii, ind: abaIndFii, prov: abaProvFii, comp: abaCompFii, port: abaPort, hist: abaHist, com: abaSobreCom, check: abaCheckFii, dossie: abaDossie, comite: abaComite, conversa: abaConversaFii };
 
-  const RENDER = { geral: abaGeral, ind: abaInd, check: abaCheck, prov: abaProv, res: abaRes, rec: abaRec, comp: abaComp, lxc: abaLxc, sobre: abaSobre, com: abaCom, comite: abaComite, conversa: abaConversa };
+  const RENDER = { geral: abaGeral, ind: abaInd, check: abaCheck, prov: abaProv, res: abaRes, rec: abaRec, comp: abaComp, lxc: abaLxc, sobre: abaSobre, com: abaCom, dossie: abaDossie, comite: abaComite, conversa: abaConversa };
 
   async function abrir(a, H, abaIni) {
     ({ getJSON, nf, brl, esc, F, KV, KP, S, sheet, pgAbrir, logoHTML, perfilHTML, perfisCarregar, donutSVG, $, $$, navPush, comiteHTML } = H);
