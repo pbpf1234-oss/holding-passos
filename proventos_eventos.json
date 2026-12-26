@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-26T03:58:52.291Z",
+ "geradoEm": "2026-12-26T13:03:01.503Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
@@ -8,34 +8,34 @@
  "saude": {
   "status": "atualizado",
   "rotulo": "Atualizado nas fontes monitoradas",
-  "ultimaExecucao": "2026-12-26T03:58:52.291Z",
-  "ultimaExecucaoOk": "2026-12-26T03:58:52.291Z",
-  "proximaExecucaoPrevista": "2026-12-26T12:15:00.000Z",
+  "ultimaExecucao": "2026-12-26T13:03:01.503Z",
+  "ultimaExecucaoOk": "2026-12-26T13:03:01.503Z",
+  "proximaExecucaoPrevista": "2026-12-26T15:15:00.000Z",
   "ativosMonitorados": 25,
   "fontes": {
    "b3": {
     "ok": true,
     "chamadas": 25,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-26T03:59:23.992Z",
+    "ultimaConsultaOk": "2026-12-26T13:03:32.093Z",
     "ultimoErro": null,
-    "msTotal": 6217
+    "msTotal": 5043
    },
    "cvm_rad": {
     "ok": true,
     "chamadas": 15,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-26T03:59:08.945Z",
+    "ultimaConsultaOk": "2026-12-26T13:03:17.661Z",
     "ultimoErro": null,
-    "msTotal": 2620
+    "msTotal": 2752
    },
    "fundosnet": {
     "ok": true,
     "chamadas": 10,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-26T03:59:23.459Z",
+    "ultimaConsultaOk": "2026-12-26T13:03:31.565Z",
     "ultimoErro": null,
-    "msTotal": 5674
+    "msTotal": 5603
    },
    "yahoo": {
     "ok": null,
@@ -144,7 +144,7 @@
     "historicos": 0,
     "avisosEnviados": 0,
     "falhas": 0,
-    "execucoes": 1
+    "execucoes": 2
    }
   },
   "hoje": {
@@ -155,7 +155,7 @@
    "historicos": 0,
    "avisosEnviados": 0,
    "falhas": 0,
-   "execucoes": 1
+   "execucoes": 2
   },
   "ontem": {
    "novos": 0,
@@ -8175,7 +8175,7 @@
     "tipo": "confirmado",
     "data": "2026-12-30"
    },
-   "situacao": "aprovado",
+   "situacao": "nao_localizado",
    "parcela": 2,
    "parcelas": 2,
    "relativoA": "Anual/2025",
@@ -8190,7 +8190,17 @@
    "chave": "id:BRCMIGACNPR3|JRS CAP PROPRIO|2025-12-18|2025-12-23|2",
    "detectadoEm": "2026-12-18T02:14:12.695Z",
    "rev": 1,
-   "historico": [],
+   "historico": [
+    {
+     "em": "2026-12-26T13:03:01.503Z",
+     "mudancas": [
+      {
+       "campo": "situacao",
+       "tipo": "nao_localizado"
+      }
+     ]
+    }
+   ],
    "avisos": [],
    "classe": "historico",
    "revisao": "id:BRCMIGACNPR3|JRS CAP PROPRIO|2025-12-18|2025-12-23|2#r1"
