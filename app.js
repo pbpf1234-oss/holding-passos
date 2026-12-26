@@ -1923,18 +1923,18 @@ async function irCnpjs() {
   try { const j = await getJSON('proventos_cadastro.json', 15000); for (const [k, v] of Object.entries((j && j.ativos) || {})) { const f = v && fmtCnpj(v.cnpj); if (f) m[k] = f; } IR_CNPJ = m; return m; }
   catch (e) { return m; }   // falha de rede: devolve os ETFs locais e NÃO guarda em cache (a próxima abertura tenta de novo)
 }
-function irDados(ano) {
+function irDados(ano, cnpjs) {   // cnpjs = mapa devolvido por irCnpjs() (inclui os ETFs locais mesmo sem rede)
   if (!window.ImpostoRenda || !S.dados) return null;
-  const d = { ativos: S.ativos.filter(a => a.classe !== 'caixa').map(a => ({ ticker: a.ticker, nome: a.nome || a.ticker, classe: a.classe, moeda: a.moeda, qtd: a.qtdBase ?? a.qtd, pm: a.pmBase !== undefined ? a.pmBase : a.pm })),
+  const d = { ativos: S.ativos.filter(a => a.classe !== 'caixa').map(a => ({ ticker: a.ticker, nome: a.nome || a.ticker, classe: a.classe, setor: a.setor, tipo: a.tipoF || a.tipo, moeda: a.moeda, qtd: a.qtdBase ?? a.qtd, pm: a.pmBase !== undefined ? a.pmBase : a.pm })),
     movimentos: S.dados.movimentos || [], dataBase: S.dados.dataBase };
-  try { return window.ImpostoRenda.montar({ dados: d, livroProventos: livroProv(), anoBase: ano, cnpjs: IR_CNPJ || {} }); } catch (e) { console.error('IR', e); return null; }
+  try { return window.ImpostoRenda.montar({ dados: d, livroProventos: livroProv(), anoBase: ano, cnpjs: cnpjs || IR_CNPJ || {} }); } catch (e) { console.error('IR', e); return null; }
 }
 const IR_SECS = [['resumo', 'Resumo'], ['bens', 'Bens e Direitos'], ['isentos', 'Rend. Isentos'], ['exclusiva', 'Trib. Exclusiva'], ['operacoes', 'Operações comuns'], ['fii', 'Operações FII'], ['exterior', 'Exterior']];
 const irFeita = (ano, s) => lerLS('hpp_ir_' + ano, {})[s] === true;
 async function pIR(box) {
   irAno = irAno || (new Date().getFullYear() - (new Date().getMonth() < 11 ? 1 : 0));
-  box.innerHTML = '<div class="card"><p class="sm mut">Carregando…</p></div>'; await irCnpjs();
-  const R = irDados(irAno);
+  box.innerHTML = '<div class="card"><p class="sm mut">Carregando…</p></div>'; const CN = await irCnpjs();
+  const R = irDados(irAno, CN);
   if (!R) { box.innerHTML = '<div class="card"><p>Módulo de imposto de renda ou base oficial indisponível agora. Abra de novo com internet.</p></div>'; return; }
   const sec = R.secoes, ano = irAno;
   const anos = [ano - 1, ano, ano + 1].filter(a => a >= 2026 && a <= new Date().getFullYear());
@@ -1989,7 +1989,7 @@ function irBaixar(R) {
   a.href = url; a.download = `IR_${R.exercicio}_ano-base_${R.anoBase}.txt`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
 async function pDarf(box) {
-  await irCnpjs(); const ano = new Date().getFullYear(), Rs = [irDados(ano - 1), irDados(ano)].filter(Boolean);
+  const CN = await irCnpjs(), ano = new Date().getFullYear(), Rs = [irDados(ano - 1, CN), irDados(ano, CN)].filter(Boolean);
   if (!Rs.length) { box.innerHTML = '<div class="card"><h2>DARFs</h2><p><b>Sem dado:</b> a base de movimentos ainda não carregou. Não dá para dizer se há DARF.</p></div>'; return; }
   const ms = Rs.flatMap(R => (R.darf && R.darf.meses) || [...(R.secoes.operacoesComuns.meses || []), ...(R.secoes.fii.meses || [])]).filter(m => m.status === 'devido' || m.status === 'pendente' || m.ir > 0);
   const st = Rs.map(R => (R.darf && R.darf.status) || 'indisponivel'), ord = ['pendente', 'devido', 'indisponivel', 'zero'], g = ord.find(s => st.includes(s)) || 'indisponivel';
@@ -1998,7 +1998,7 @@ async function pDarf(box) {
     : g === 'indisponivel' ? `<p><b>Não dá para afirmar que não há DARF.</b> ${esc(mot || 'O histórico de movimentos não cobre o ano inteiro.')}</p>`
     : g === 'pendente' ? '<p><b>Cálculo pendente:</b> há venda sem custo ou valor conhecido — o imposto do mês não foi calculado. Confira no extrato antes de concluir.</p>'
     : '<p><b>Há DARF a pagar.</b></p>';
-  box.innerHTML = `<div class="card"><h2>DARFs</h2>${topo}${ms.map(m => `<div class="row sp ir-c"><span><b>${esc(mesRotA(m.mes))}</b><small>código ${m.codigo || '6015'} · vence no último dia útil do mês seguinte</small></span><b>${m.status === 'pendente' || m.ir == null ? '<span class="ptag ar">pendente</span>' : brl(m.ir)}</b></div>`).join('')}
+  box.innerHTML = `<div class="card"><h2>DARFs</h2>${topo}${ms.map(m => `<div class="row sp ir-c"><span><b>${esc(mesRotA(m.mes))}</b><small>${m.codigo ? `código ${esc(m.codigo)} · vence no último dia útil do mês seguinte` : 'sem código: venda sem regra de apuração confirmada (Bitcoin, Tesouro ou ativo sem cadastro) — confira antes de pagar'}</small></span><b>${m.status === 'pendente' || m.ir == null ? '<span class="ptag ar">pendente</span>' : brl(m.ir)}</b></div>`).join('')}
     <p class="sm mut">Calculado das vendas registradas (movimentos). Não compensa prejuízo de meses anteriores nem o IR retido na fonte: confira antes de pagar. Incorporação (LVBI11 → HGLG11) não é venda.</p></div>`;
 }
 

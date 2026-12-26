@@ -194,7 +194,7 @@
     const primeiroMov = movs.length ? movs.map(x => x.data).sort()[0] : null;
     const semBase = !movs.length || (primeiroMov > anoBase + '-01-31');
     const darf = { status: darfMeses.some(x => x.status === 'pendente') ? 'pendente' : darfMeses.some(x => x.status === 'devido') ? 'devido' : semBase ? 'indisponivel' : 'zero',
-      meses: darfMeses, codigo: darfMeses.length && !darfMeses.some(x => x.codigo) ? null : '6015', cobertura: { primeiroMovimento: primeiroMov },
+      meses: darfMeses, codigo: darfMeses.some(x => x.codigo) ? '6015' : null, cobertura: { primeiroMovimento: primeiroMov },
       motivo: !movs.length ? 'sem movimentos: nao ha base para dizer se houve venda' : semBase ? `movimentos comecam em ${primeiroMov}: vendas de meses anteriores nao aparecem, nao da para afirmar que nao ha DARF` : null };
     if (darf.status === 'indisponivel') av(`DARF indisponivel: ${darf.motivo}.`);
     if (darf.status === 'pendente') av('DARF pendente: ha venda com custo ou valor desconhecido; nao conclua "sem DARF" antes de apurar.');
