@@ -12,6 +12,7 @@ const path = require('path');
 
 const DIR = __dirname;
 const ARQ = path.join(DIR, 'historico.json');
+const TESOURO_URL = 'https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/resource/796d2059-14e9-44e3-80c9-2d9e30b405c1/download/PrecoTaxaTesouroDireto.csv';
 const INICIO = '2026-09-25';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 const HOSTS = ['query1.finance.yahoo.com', 'query2.finance.yahoo.com'];
@@ -78,7 +79,8 @@ function lerJson(arq) { try { return JSON.parse(fs.readFileSync(arq, 'utf8').rep
 // lista de simbolos: { chave, simbolo }
 function montarAlvos(dados) {
   const b3 = new Set();
-  for (const m of dados.movimentos || []) if (m && m.papel && !/\s/.test(m.papel)) b3.add(m.papel);
+  const foraB3 = new Set((dados.ativos || []).filter(a => a.moeda && a.moeda !== 'BRL' || a.classe === 'cripto' || a.classe === 'tesouro').map(a => a.ticker)); // exterior, BTC e Tesouro tem serie propria
+  for (const m of dados.movimentos || []) if (m && m.papel && !/\s/.test(m.papel) && !foraB3.has(m.papel)) b3.add(m.papel);
   for (const a of dados.ativos || []) {
     if (!(a.qtd > 0) || a.moeda !== 'BRL' || /\s/.test(a.ticker)) continue;
     if (a.classe === 'acoes' || a.classe === 'fiis' || a.classe === 'etfs') b3.add(a.ticker);
@@ -145,6 +147,34 @@ async function main() {
       series[papel] = s; fontes[papel] = `proxy: ${inc.por} x ${inc.fator} (sem historico no Yahoo)`;
       const i = falhas.findIndex(f => f.startsWith(papel + ' ')); if (i >= 0) falhas[i] += ` -> proxy ${inc.por} x ${inc.fator}`;
     } else if (n) { series[papel] = s; fontes[papel] += ` + proxy ${inc.por} x ${inc.fator} em ${n} dia(s) apos ${ult}`; }
+  }
+
+  // Tesouro Direto: PU de venda (manha) diario da base oficial do Tesouro Transparente, para os titulos com posicao
+  const titulos = (dados.ativos || []).filter(a => a.classe === 'tesouro' && Number(a.qtd) > 0).map(a => a.ticker);
+  if (titulos.length) {
+    try {
+      const c = new AbortController(), to = setTimeout(() => c.abort(), 120000); let txt;
+      try { const r = await fetch(TESOURO_URL, { headers: { 'User-Agent': UA }, signal: c.signal }); if (!r.ok) throw new Error('HTTP ' + r.status); txt = Buffer.from(await r.arrayBuffer()).toString('latin1'); } finally { clearTimeout(to); }
+      const alv = titulos.map(n => { const m = /^(Tesouro (?:IPCA\+|Prefixado|Selic|RendA\+|Educa\+)(?: com Juros Semestrais)?) (\d{4})$/.exec(n); return m ? { n, tipo: m[1], ano: m[2] } : null; }).filter(Boolean);
+      const num = x => { const v = Number(String(x).trim().replace(/\./g, '').replace(',', '.')); return Number.isFinite(v) ? v : null; };
+      const achou = {};
+      for (const ln of txt.split('\n')) {
+        const col = ln.split(';'); if (col.length < 7 || col[2].length < 10) continue;
+        const a = alv.find(x => x.tipo === col[0] && col[1].slice(6, 10) === x.ano); if (!a) continue;
+        const d = col[2].slice(6, 10) + '-' + col[2].slice(3, 5) + '-' + col[2].slice(0, 2); if (d < INICIO) continue;
+        const pu = num(col[6]); if (!(pu > 0)) continue;
+        (achou[a.n] = achou[a.n] || {})[d] = arred(pu, 2);
+      }
+      for (const a of alv) {
+        if (!alvos.some(x => x.chave === a.n)) alvos.push({ chave: a.n, simbolo: 'TesouroTransparente', tesouro: true });
+        if (achou[a.n] && Object.keys(achou[a.n]).length) { series[a.n] = achou[a.n]; fontes[a.n] = 'Tesouro Transparente (PrecoTaxaTesouroDireto.csv, PU venda manha)'; }
+        else falhas.push(a.n + ': sem linhas na base do Tesouro');
+      }
+      for (const n of titulos) if (!alv.some(a => a.n === n)) falhas.push(n + ': nome fora do padrao Tesouro <tipo> <ano>');
+    } catch (e) {
+      falhas.push('Tesouro (Tesouro Transparente): ' + e.message);
+      for (const n of titulos) if (!alvos.some(x => x.chave === n)) alvos.push({ chave: n, simbolo: 'TesouroTransparente', tesouro: true });
+    }
   }
 
   // series que falharam: mantem a do arquivo anterior

@@ -27,7 +27,7 @@
   const pct = f => r2((f - 1) * 100);
   const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   const nomeMes = ym => MESES[Number(ym.slice(5, 7)) - 1] + '/' + ym.slice(0, 4);
-  const CLASSES = ['acoes', 'fiis', 'etfs'];
+  const CLASSES = ['acoes', 'fiis', 'etfs', 'tesouro', 'cripto'];
 
   function menosMeses(iso, n) {
     const y = Number(iso.slice(0, 4)), m = Number(iso.slice(5, 7)) - 1 - n, d = Number(iso.slice(8, 10));
@@ -81,7 +81,8 @@
       const ehUSD = !!(a && a.moeda === 'USD');
       if (a && a.moeda && a.moeda !== 'BRL' && !ehUSD) { fora.push({ papel: p, motivo: 'moeda ' + a.moeda + ' sem câmbio no histórico' }); continue; }
       if (ehUSD && !fxUSD) { fora.push({ papel: p, motivo: 'cotado em dólar e sem dólar histórico' }); continue; }
-      let s = ffill((H.precos || {})[p], n);
+      const ALIAS = { BTC: 'BTCBRL' };   // BTC da carteira = serie BTCBRL do historico
+      let s = ffill((H.precos || {})[p] || (H.precos || {})[ALIAS[p]], n);
       if (!s) { fora.push({ papel: p, motivo: 'sem cotação histórica' }); continue; }
       if (ehUSD) { s = s.map((v, i) => v * fxUSD[i]); usd.add(p); }
       px[p] = s; ok.add(p);
@@ -230,7 +231,7 @@
   }
 
   // recorte para os filtros do grafico: '1m'|'3m'|'6m'|'12m'|'inicio', tudo rebaseado a 1 no inicio do recorte
-  // classe opcional ('acoes'|'fiis'|'etfs'): usa a cota da classe (res.porClasse[classe].cota)
+  // classe opcional ('acoes'|'fiis'|'etfs'|'tesouro'|'cripto'): usa a cota da classe (res.porClasse[classe].cota)
   function serie(res, periodo, classe) {
     const vazio = { periodo, dias: [], carteira: [], CDI: [], IPCA: [], IBOV: [], total: null };
     if (!res || !res.dias || !res.dias.length) return vazio;

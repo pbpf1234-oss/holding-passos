@@ -653,9 +653,10 @@ function abrirAtivo(id) {
 const IC2 = {
   resumo: 'M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z', posicoes: 'M4 6h16M4 12h16M4 18h10',
   rent: 'M3 17l6-6 4 4 8-8M15 7h6v6', patr: 'M12 3a9 9 0 1 0 9 9h-9zM15 3.5A9 9 0 0 1 20.5 9H15z',
+  lanc: 'M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4',
   prov: TABS[1][1], anal: TABS[3][1]
 };
-const SUBC = [['resumo', 'Resumo'], ['posicoes', 'Posições'], ['rent', 'Rentabilidade'], ['patr', 'Patrimônio'], ['prov', 'Proventos', 1], ['anal', 'Análise', 3]];
+const SUBC = [['resumo', 'Resumo'], ['posicoes', 'Posições'], ['rent', 'Rentabilidade'], ['patr', 'Patrimônio'], ['lanc', 'Lançamentos'], ['prov', 'Proventos', 1], ['anal', 'Análise', 3]];
 let subC = (() => { try { return localStorage.getItem('hpp_subc') || 'resumo'; } catch (e) { return 'resumo'; } })();
 if (!SUBC.some(s => s[0] === subC && s[2] == null)) subC = 'resumo';
 // Voltar do celular: cada tela "aberta por cima" (classe na rosca, tabela da classe) empilha um passo no histórico
@@ -681,7 +682,7 @@ function subIr(k) {
 }
 function rSub() {
   const el = $('#c1'); if (!el) return;
-  ({ resumo: rResumo, posicoes: rPos, rent: rRent, patr: rPatr }[subC] || rResumo)(el);
+  ({ resumo: rResumo, posicoes: rPos, rent: rRent, patr: rPatr, lanc: rLanc }[subC] || rResumo)(el);
   const f = $('.sub-in', el) || el.firstElementChild; if (f) { f.classList.remove('sub-in'); void f.offsetWidth; f.classList.add('sub-in'); }
 }
 
@@ -928,10 +929,10 @@ function dnMontar(id, itens, o = {}) {
 // ───────── PATRIMÔNIO ─────────
 let patrV = 'evol', patrConsV = 'tipo', patrIdeal = false, patrAcV = 'ativo', evolPer = '12m', evolSel = null;
 function rPatr(el) {
-  const bt = [['evol', 'Evolução', IC2.rent], ['cons', 'Consolidado', IC2.patr], ['acoes', 'Ações', CL_IC.acoes]];
+  const bt = [['evol', 'Evolução', IC2.rent], ['cons', 'Consolidado', IC2.patr], ['acoes', 'Ações', CL_IC.acoes], ['ext', 'Exterior', CL_IC.etfs]];
   el.innerHTML = `<div class="sub-in"><div class="pbt">${bt.map(([k, n, d]) => `<button data-pv="${k}" class="${k === patrV ? 'on' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${n}</button>`).join('')}</div><div id="pvBox"></div></div>`;
   $$('[data-pv]', el).forEach(b => b.onclick = () => { patrV = b.dataset.pv; rSub(); });
-  ({ evol: pEvol, cons: pCons, acoes: pAcoes }[patrV] || pEvol)($('#pvBox', el));
+  ({ evol: pEvol, cons: pCons, acoes: pAcoes, ext: pExt }[patrV] || pEvol)($('#pvBox', el));
 }
 function eixo(mn, mx, n = 4) {
   const span = Math.max(mx - mn, 0.01), bruto = span / n, p10 = Math.pow(10, Math.floor(Math.log10(bruto)));
@@ -999,6 +1000,109 @@ function pAcoes(box) {
   $$('[data-av]', box).forEach(b => b.onclick = () => { patrAcV = b.dataset.av; pAcoes(box); });
 }
 
+// ── Exterior por dentro dos ETFs (pedido do dono 26/12/2026): EUA / Desenvolvidos / Emergentes → país → empresas.
+// Conta: valor do ETF na carteira × peso do país/empresa no ETF (composição oficial em exterior_composicao.json), somando os ETFs.
+// Mesma empresa em mais de um ETF (ou classes de ação diferentes) = uma linha só (chave "k"). Nada estimado: sem composição = "sem dado".
+let EXT = null, EXT_EST = 'nao', extNav = { g: null, p: null, n30: false };
+async function carregarExterior() {
+  if (EXT_EST === 'carregando') return; EXT_EST = 'carregando';
+  try { const r = await fetch('exterior_composicao.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json(); if (j && j.etfs) { EXT = j; EXT_EST = 'ok'; } else EXT_EST = 'ausente'; }
+  catch (e) { EXT_EST = EXT ? 'ok' : 'ausente'; }
+  if (tab === 0 && subC === 'patr' && patrV === 'ext') rSub();
+}
+const EXT_G = ['EUA', 'Desenvolvidos', 'Emergentes', 'Ouro', 'Outros', 'Sem composição'];
+const EXT_GN = { EUA: 'Estados Unidos', Desenvolvidos: 'Desenvolvidos (sem EUA)', Emergentes: 'Emergentes', Ouro: 'Ouro', Outros: 'Caixa e outros', 'Sem composição': 'Sem composição publicada' };
+const EXT_GC = { EUA: '#2f5bd3', Desenvolvidos: '#14a38b', Emergentes: '#e08a1e', Ouro: '#c9a227', Outros: '#94a3b8', 'Sem composição': '#cbd2dc' };
+function extAgregar() {
+  const ets = S.ativos.filter(a => a.classe === 'etfs' && vAt(a) > 0), P = (EXT && EXT.paises) || {};
+  const grupoDe = c => (P[c] && P[c].grupo) || (c === 'OURO' ? 'Ouro' : 'Outros');
+  const out = { total: 0, g: {}, pais: {}, emp: {}, etfs: [], cobG: {} };
+  for (const a of ets) {
+    const v = vAt(a), C = EXT && EXT.etfs ? EXT.etfs[a.ticker] : null; out.total += v;
+    const e = { tk: a.ticker, v, C, g: {} };
+    if (!C) { out.g['Sem composição'] = (out.g['Sem composição'] || 0) + v; e.g['Sem composição'] = v; out.etfs.push(e); continue; }
+    const paises = C.tipo === 'ouro' ? { OURO: 100 } : (C.paises || {});
+    for (const [c, w] of Object.entries(paises)) {
+      const r = v * w / 100, g = grupoDe(c);
+      out.g[g] = (out.g[g] || 0) + r; e.g[g] = (e.g[g] || 0) + r;
+      const p = out.pais[c] || (out.pais[c] = { c, nome: (P[c] && P[c].nome) || c, g, v: 0, porEtf: {} }); p.v += r; p.porEtf[a.ticker] = (p.porEtf[a.ticker] || 0) + r;
+    }
+    for (const m of C.empresas || []) {
+      const r = v * m.peso / 100, x = out.emp[m.k] || (out.emp[m.k] = { k: m.k, tk: m.tk, nome: m.nome, pais: m.pais, g: grupoDe(m.pais), v: 0, etfs: [] });
+      x.v += r; if (!x.etfs.includes(a.ticker)) x.etfs.push(a.ticker); x.porEtf = x.porEtf || {}; x.porEtf[a.ticker] = (x.porEtf[a.ticker] || 0) + r;
+    }
+    out.etfs.push(e);
+  }
+  return out;
+}
+function extLogo(m) {
+  const u = EXT && EXT.logos && EXT.logos[m.k];
+  if (u) return `<span class="lg-at sm" style="background-image:url(${esc(u)});background-color:#fff" aria-hidden="true"></span>`;
+  const ini = String(m.tk || m.nome || '?').replace(/[^A-Za-z0-9]/g, '').slice(0, 4).toUpperCase();
+  return `<span class="lg-at sm" style="background:${corIni(m.k || ini)};color:#fff;box-shadow:none">${esc(ini)}</span>`;
+}
+function extEmpresasHTML(X, filtro, titulo) {
+  const L = Object.values(X.emp).filter(filtro).sort((a, b) => b.v - a.v), base = Object.values(X.pais).filter(p => filtro({ g: p.g, pais: p.c })).reduce((s, p) => s + p.v, 0);
+  const vis = L.slice(0, extNav.n30 ? 30 : 10), cob = L.reduce((s, m) => s + m.v, 0);
+  if (!L.length) return `<div class="card"><h2>${titulo}</h2><p class="sm mut">sem dado: a composição publicada não traz empresas para este grupo.</p></div>`;
+  return `<div class="card"><div class="row sp"><h2 style="margin:0">${titulo}</h2><span class="sm mut">${L.length} empresas</span></div>
+    <div class="ativos" style="margin-top:8px">${vis.map((m, i) => `<div class="ativo" data-emp="${esc(m.k)}" role="button" tabindex="0"><span class="ext-n">${i + 1}</span>${extLogo(m)}<div class="at-l"><div class="at-t"><b>${esc(m.tk || m.nome)}</b><span class="at-p">${esc(((EXT.paises || {})[m.pais] || {}).nome || m.pais || '')}</span></div><div class="at-s">${esc(m.nome)}${m.etfs.length > 1 ? ' · em ' + m.etfs.join(', ') : ''}</div></div>
+      <div class="at-r"><b>${pc(X.total ? m.v / X.total * 100 : 0)}</b><span class="sm mut">${brl(m.v)}</span></div></div>`).join('')}</div>
+    ${L.length > 10 ? `<button class="btn ghost block sm" data-n30 style="margin-top:8px">${extNav.n30 ? 'Ver só as 10 maiores' : 'Ver as ' + Math.min(30, L.length) + ' maiores'}</button>` : ''}
+    <p class="sm mut">% = peso no seu exterior inteiro. As empresas listadas cobrem ${pc(base ? cob / base * 100 : 0)} deste grupo${cob < base * 0.995 ? ' (o resto são empresas menores fora da lista publicada ou caixa)' : ''}.</p></div>`;
+}
+const EXT_REG = ['EUA', 'Desenvolvidos', 'Emergentes'];
+// níveis: Exterior (ações no exterior × ouro × outros) → Ações no exterior (EUA/Desenv./Emerg.) → região (países) → país (empresas)
+function pExt(box) {
+  if (EXT_EST === 'nao') { carregarExterior(); }
+  if (!EXT) { box.innerHTML = `<div class="card"><h2>Exterior por dentro dos ETFs</h2><p class="sm mut">${EXT_EST === 'ausente' ? 'sem dado: a composição dos ETFs (exterior_composicao.json) ainda não foi publicada.' : 'Carregando a composição dos ETFs…'}</p></div>`; return; }
+  const X = extAgregar(), T = X.total || 1, acoesV = EXT_REG.reduce((s, g) => s + (X.g[g] || 0), 0);
+  const fontes = X.etfs.map(e => e.C ? `${esc(e.tk)}: ${esc(e.C.gestora || '')}${e.C.subjacente ? ' → ' + esc(e.C.subjacente) : ''}, composição de ${e.C.data ? dBR(e.C.data) : 'data não informada'}` : `${esc(e.tk)}: sem composição`).join(' · ');
+  const g = extNav.g, voltar = (rot, v) => `<div class="al-h"><button class="al-back" data-extb aria-label="Voltar">‹ ${esc(rot)}</button><span class="sm mut">${brl(v)} · ${pc(v / T * 100)} do exterior</span></div>`;
+  const bindDn = (id, itens, fn) => { $$('#' + id + ' [data-dk]', box).forEach(b => { const k = b.dataset.dk; b.onclick = () => fn(k); }); const dn = $('#' + id + ' [data-donut]', box); if (dn) dn.onclick = e => { const k = alocFatia(e, dn, itens); if (k) fn(k); }; };
+  if (!g) {
+    const itens = [{ k: 'ACOES', nome: 'Ações no exterior', val: acoesV, cor: '#2f5bd3', ic: 'etfs' }, { k: 'Ouro', nome: 'Ouro', val: X.g.Ouro || 0, cor: EXT_GC.Ouro, ic: 'cripto' }, { k: 'Outros', nome: 'Caixa e outros', val: X.g.Outros || 0, cor: EXT_GC.Outros, ic: 'caixa' }, { k: 'Sem composição', nome: EXT_GN['Sem composição'], val: X.g['Sem composição'] || 0, cor: EXT_GC['Sem composição'], ic: 'caixa' }].filter(x => x.val > 0.004);
+    box.innerHTML = `<div class="card"><div class="row sp"><h2 style="margin:0">Exterior por dentro dos ETFs</h2><span class="sm mut">${brl(X.total)}</span></div>
+        <p class="sm mut" style="margin:6px 0 4px">Soma o que há dentro de cada ETF. Toque para abrir.</p><div id="dnExt"></div></div>
+      <div class="card"><h2>Por ETF</h2>${X.etfs.slice().sort((a, b) => b.v - a.v).map(e => `<div class="ext-e"><div class="row sp"><span>${logoHTML(e.tk, 'sm')} <b>${esc(e.tk)}</b> <span class="sm mut">${esc(e.C ? (e.C.indice || e.C.nome || '') : 'sem composição')}</span></span><b class="sm">${brl(e.v)}</b></div>
+        <div class="ext-bar">${EXT_G.filter(k => e.g[k] > 0).map(k => `<i style="width:${e.g[k] / e.v * 100}%;background:${EXT_GC[k]}" title="${esc(EXT_GN[k])}"></i>`).join('')}</div></div>`).join('')}
+        <div class="pleg">${EXT_G.filter(k => X.g[k] > 0).map(k => `<span><i style="background:${EXT_GC[k]}"></i>${esc(EXT_GN[k])}</span>`).join('')}</div></div>
+      <p class="sm mut" style="margin:0 4px 12px">Composição oficial: ${fontes}. Países por ${esc(EXT.classificacao || '—')}.</p>`;
+    dnMontar('dnExt', itens, { titulo: 'Exterior', sub: pc(X.total / (resumo().total || 1) * 100) + ' da carteira' });
+    bindDn('dnExt', itens, k => extIr(k, null));
+  } else if (g === 'ACOES') {
+    const itens = EXT_REG.filter(r => X.g[r] > 0.004).map(r => ({ k: r, nome: EXT_GN[r], val: X.g[r], cor: EXT_GC[r], ic: r === 'EUA' ? 'acoes' : 'etfs' }));
+    box.innerHTML = voltar('Exterior', acoesV) + `<div class="card"><h2>Ações no exterior por região</h2><p class="sm mut" style="margin:-4px 0 4px">Toque numa região para ver os países e as empresas.</p><div id="dnExtR"></div></div>`
+      + extEmpresasHTML(X, m => EXT_REG.includes(m.g), 'Maiores empresas no exterior');
+    dnMontar('dnExtR', itens, { titulo: 'Ações no exterior', total: acoesV });
+    bindDn('dnExtR', itens, k => extIr(k, null));
+  } else if (EXT_REG.includes(g) && !extNav.p) {
+    const PS = Object.values(X.pais).filter(p => p.g === g).sort((a, b) => b.v - a.v), gv = X.g[g] || 0;
+    const itens = PS.map((p, i) => ({ k: p.c, nome: p.nome, val: p.v, cor: PAL_AT[i % PAL_AT.length], ic: 'etfs' }));
+    box.innerHTML = voltar('Ações no exterior', gv) + (PS.length > 1 ? `<div class="card"><h2>${esc(EXT_GN[g])} por país</h2><p class="sm mut" style="margin:-4px 0 4px">Toque num país para ver as empresas dele.</p><div id="dnExtP"></div></div>` : '')
+      + extEmpresasHTML(X, m => m.g === g, 'Maiores empresas · ' + EXT_GN[g]);
+    if (PS.length > 1) { dnMontar('dnExtP', itens, { titulo: EXT_GN[g], total: gv }); bindDn('dnExtP', itens, k => extIr(g, k)); }
+  } else if (extNav.p) {
+    const p = X.pais[extNav.p] || { nome: extNav.p, v: 0, porEtf: {} };
+    box.innerHTML = voltar(EXT_GN[g] || 'Exterior', p.v) + `<div class="card"><h2>${esc(p.nome)}: de onde vem</h2>${extOrigemHTML(p.porEtf, p.v)}</div>` + extEmpresasHTML(X, m => m.pais === extNav.p, 'Maiores empresas · ' + esc(p.nome));
+  } else {
+    box.innerHTML = voltar('Exterior', X.g[g] || 0) + `<div class="card"><p class="sm mut">${g === 'Ouro' ? 'Ouro físico (via ETF): não tem país nem empresa.' : g === 'Outros' ? 'Caixa, futuros e outros itens dos ETFs, sem país definido.' : 'ETF sem composição publicada na base: fica fora da divisão por país.'}</p></div>`;
+  }
+  const b = $('[data-extb]', box); if (b) b.onclick = navBack;
+  const n30 = $('[data-n30]', box); if (n30) n30.onclick = () => { extNav.n30 = !extNav.n30; pExt(box); };
+  $$('[data-emp]', box).forEach(r => r.onclick = () => { const m = X.emp[r.dataset.emp]; if (!m) return; sheet(m.tk || m.nome, `<div class="dh">${extLogo(m).replace('lg-at sm', 'lg-at lg')}<div><b>${esc(m.nome)}</b><small>${esc(((EXT.paises || {})[m.pais] || {}).nome || m.pais || '')} · ${esc(EXT_GN[m.g] || m.g)}</small></div></div>
+      <div class="dkp"><div><span>Sua exposição</span><b>${brl(m.v)}</b><small>${pc(m.v / T * 100)} do exterior · ${pc(m.v / (resumo().total || 1) * 100)} da carteira</small></div></div><h3>De onde vem (por ETF)</h3>${extOrigemHTML(m.porEtf || {}, m.v)}`, null); });
+}
+function extOrigemHTML(por, tot) {
+  const L = Object.entries(por).sort((a, b) => b[1] - a[1]);
+  return L.map(([tk, v]) => `<div class="idl">${logoHTML(tk, 'sm')}<div><div class="row sp"><b>${esc(tk)}</b><span class="sm">${brl(v)} <span class="mut">· ${pc(tot ? v / tot * 100 : 0)}</span></span></div><div class="idb"><i style="width:${tot ? v / tot * 100 : 0}%"></i></div></div></div>`).join('') || '<p class="sm mut">—</p>';
+}
+function extIr(g, p) {
+  const ant = { g: extNav.g, p: extNav.p };
+  navPush(() => { extNav.g = ant.g; extNav.p = ant.p; extNav.n30 = false; if (tab === 0 && subC === 'patr' && patrV === 'ext') rSub(); });
+  extNav.g = g; extNav.p = p; extNav.n30 = false; rSub(); window.scrollTo(0, 0);
+}
+
 // ───────── RENTABILIDADE ─────────
 let rentPer = 'inicio', rentTipo = 'todos', rentOn = { carteira: 1, CDI: 1, IPCA: 1, IBOV: 1 }, rentAtTipo = 'todos';
 const RCOR = { carteira: 'var(--em)', CDI: '#c9a227', IPCA: '#14a38b', IBOV: '#d6558f' }, RNOME = { carteira: 'Carteira', CDI: 'CDI', IPCA: 'IPCA', IBOV: 'Ibovespa' };
@@ -1015,14 +1119,14 @@ function rRent(el) {
     </div>${heroDots()}
     <div class="card"><h2>Carteira × índices</h2>
       <div class="fil">${[['1m', '1 mês'], ['3m', '3 meses'], ['6m', '6 meses'], ['12m', '12 meses'], ['inicio', 'Início']].map(([k, n]) => `<button data-rp="${k}" class="${k === rentPer ? 'on' : ''}">${n}</button>`).join('')}</div>
-      ${RT.porClasse ? `<div class="fil">${[['todos', 'Todos'], ['acoes', 'Ações'], ['fiis', 'FIIs'], ['etfs', 'ETFs']].filter(([k]) => k === 'todos' || RT.porClasse[k]).map(([k, n]) => `<button data-rt="${k}" class="${k === rentTipo ? 'on' : ''}">${n}</button>`).join('')}</div>` : ''}
+      ${RT.porClasse ? `<div class="fil">${[['todos', 'Todos'], ['acoes', 'Ações'], ['fiis', 'FIIs'], ['etfs', 'Exterior'], ['tesouro', 'Tesouro'], ['cripto', 'Bitcoin']].filter(([k]) => k === 'todos' || RT.porClasse[k]).map(([k, n]) => `<button data-rt="${k}" class="${k === rentTipo ? 'on' : ''}">${n}</button>`).join('')}</div>` : ''}
       <div class="rlg">${Object.keys(RNOME).map(k => `<button data-ro="${k}" class="${rentOn[k] ? 'on' : ''}" style="--c:${RCOR[k]}"><i></i>${RNOME[k]}</button>`).join('')}</div>
       <div id="rcBox"></div></div>
     <div class="card"><h2>Rentabilidade mês a mês</h2><div id="rtTab"></div></div>
     <div class="card"><h2>Performance por ativo</h2>
       <div class="fil">${[['todos', 'Todos'], ['acoes', 'Ações'], ['fiis', 'FIIs'], ['etfs', 'ETFs']].filter(([k]) => k === 'todos' || RT.porAtivo.some(p => p.classe === k)).map(([k, n]) => `<button data-ra="${k}" class="${k === rentAtTipo ? 'on' : ''}">${n}</button>`).join('')}</div>
       <div id="rtAt"></div></div>
-    <p class="sm mut" style="margin:0 4px 12px">Como calcula: preço de fechamento de cada dia (historico.json) × quantidade que você tinha (extratos da B3); cada compra entra como aporte, não como ganho; proventos recebidos somam. ${RT.fora && RT.fora.length ? 'Fora do cálculo: ' + esc(RT.fora.map(f => f.papel + ' (' + f.motivo + ')').join('; ')) + '.' : ''} ${RT.avisos && RT.avisos.length ? esc(RT.avisos.join(' · ')) : ''}</p></div>`;
+    <p class="sm mut" style="margin:0 4px 12px">Como calcula: preço de fechamento de cada dia (historico.json; ativo em dólar × dólar do dia; Tesouro pelo preço oficial do Tesouro Direto) × quantidade que você tinha (extratos da B3 e da conta internacional); cada compra entra como aporte, não como ganho; proventos recebidos somam. ${RT.fora && RT.fora.length ? 'Fora do cálculo: ' + esc(RT.fora.map(f => f.papel + ' (' + f.motivo + ')').join('; ')) + '.' : ''} ${RT.avisos && RT.avisos.length ? esc(RT.avisos.join(' · ')) : ''}</p></div>`;
   heroBind(); rentGraf(RT); rentTabela(RT); rentAtivos(RT);
   $$('[data-rp]', el).forEach(b => b.onclick = () => { rentPer = b.dataset.rp; $$('[data-rp]', el).forEach(k => k.classList.toggle('on', k === b)); rentGraf(RT); });
   $$('[data-rt]', el).forEach(b => b.onclick = () => { rentTipo = b.dataset.rt; $$('[data-rt]', el).forEach(k => k.classList.toggle('on', k === b)); rentGraf(RT); });
@@ -1247,40 +1351,233 @@ async function lancCopiar() {
   try { await navigator.clipboard.writeText(t); toast('Lançamentos copiados ✔ — cole no Comitê'); }
   catch (e) { sheet('Copie os lançamentos', `<textarea style="min-height:40vh" readonly>${esc(t)}</textarea>`, () => true); const ta = $('#sheet textarea'); ta.focus(); ta.select(); }
 }
-function lancSheet(pre) {
-  const opts = S.ativos.filter(a => a.classe !== 'caixa').map(a => `<option value="${esc(a.ticker)}" ${a.ticker === pre ? 'selected' : ''}>${esc(a.ticker)}</option>`).join('');
-  const body = `<label>Ativo<select id="lA">${opts}<option value="__novo">＋ Ativo novo (digitar)</option></select></label>
-    <div class="g2" id="lN" hidden style="margin-top:6px"><label>Ticker<input id="lT"></label><label>Classe<select id="lC">${S.classes.filter(c => c.id !== 'caixa').map(c => `<option value="${c.id}">${esc(c.nome)}</option>`).join('')}</select></label></div>
-    <div class="g2" style="margin-top:6px"><label>Tipo<select id="lK"><option value="compra">Compra</option><option value="venda">Venda</option></select></label><label>Data<input type="date" id="lD" value="${today()}" max="${today()}"></label></div>
-    <div class="g3" style="margin-top:6px"><label>Quantidade<input inputmode="decimal" id="lQ"></label><label>Preço unit.<input inputmode="decimal" id="lP"></label><label>Taxas (opc.)<input inputmode="decimal" id="lX"></label></div>
-    <div id="lV" style="margin-top:12px"></div>`;
-  const el = sheet('Lançar compra/venda', body, el => {
-    const f = lancLer(el); if (f.erro) { toast(f.erro); return false; }
-    const op = { id: 'op-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), ticker: f.ticker, tipo: f.tipo, data: f.data, qtd: f.qtd, preco: f.preco, taxas: f.taxas, criadoEm: new Date().toISOString() };
-    if (f.novo) op.classe = f.classe;
-    S.ops.push(op); lancRefazer(); changed(); toast('Lançamento registrado — carteira atualizada'); envEnviar();
-  });
-  const upd = () => { const f = lancLer(el); $('#lN', el).hidden = $('#lA', el).value !== '__novo'; $('#lV', el).innerHTML = f.erro ? `<span class="sm mut">${esc(f.erro)}</span>` : `<div class="kpi"><div><small>Hoje</small><b>${fin(f.base.qtd, 8)}</b><small>PM ${f.base.pm > 0 ? brl(f.base.pm) : '—'}</small></div><div><small>Depois do lançamento</small><b style="color:var(--em)">${fin(f.res.qtd, 8)}</b><small>PM ${f.res.pm > 0 ? brl(f.res.pm) : '—'}</small></div></div>${f.aviso ? `<div class="sm" style="color:var(--warn)">${esc(f.aviso)}</div>` : ''}`; };
-  el.addEventListener('input', upd); el.addEventListener('change', upd); upd();
+function lancSheet(pre) { addAbrir(pre ? { ticker: pre } : {}); }   // formulário em tela cheia (Adicionar ativo)
+
+// ───────── Adicionar ativo (formulário de lançamento em tela cheia, padrão painel de investidor; pedido do dono 26/12/2026) ─────────
+// Compra/Venda · Tipo de ativo (folha) · Ativo (folha com busca) · data + quantidade · preço + outros custos · valor total.
+// Grava em S.ops pelo mesmo caminho de sempre (lancRefazer + envEnviar). Nada de valuation aqui: só qtd × preço e o preço médio ponderado (lancAplica).
+const ADD_TIPOS = [
+  ['acoes', 'Ações', 'acoes', 'BRL'], ['fiis', 'FIIs', 'fiis', 'BRL'], ['stocks', 'Stocks', 'etfs', 'USD'], ['bdrs', 'BDRs', 'etfs', 'BRL'],
+  ['cripto', 'Criptomoedas', 'cripto', 'BRL'], ['etfs', 'ETFs', 'etfs', 'BRL'], ['reits', 'Reits', 'etfs', 'USD'], ['etfsint', 'ETFs Internacionais', 'etfs', 'USD'],
+  ['fundos', 'Fundos de Investimentos', null, 'BRL'], ['tesouro', 'Tesouro Direto', 'tesouro', 'BRL'], ['rf', 'Renda Fixa', 'tesouro', 'BRL'], ['outros', 'Outros', null, 'BRL']
+];
+const addTipo = k => ADD_TIPOS.find(t => t[0] === k) || ADD_TIPOS[0];
+function addTipoDe(a) {
+  if (!a) return 'acoes';
+  if (a.classe === 'acoes') return 'acoes'; if (a.classe === 'fiis') return 'fiis'; if (a.classe === 'cripto') return 'cripto';
+  if (a.classe === 'tesouro') return /^Tesouro /.test(a.ticker) ? 'tesouro' : 'rf';
+  if (a.classe === 'etfs') return a.moeda === 'USD' ? 'etfsint' : 'etfs';
+  return 'outros';
 }
-function lancLer(el) {
-  const novo = $('#lA', el).value === '__novo', ticker = novo ? $('#lT', el).value.trim().toUpperCase() : $('#lA', el).value;
-  const tipo = $('#lK', el).value, data = $('#lD', el).value, qtd = num($('#lQ', el).value), preco = num($('#lP', el).value), taxas = num($('#lX', el).value) || 0, classe = $('#lC', el).value;
-  const a = novo ? null : S.ativos.find(k => k.ticker === ticker);
-  const base = { qtd: a ? (a.qtd || 0) : 0, pm: a ? (a.pm ?? null) : null }, r = { novo, ticker, tipo, data, qtd, preco, taxas, classe, base, res: base };
-  if (!ticker) return { ...r, erro: 'Informe o ticker.' };
-  if (novo && S.ativos.some(k => k.ticker === ticker)) return { ...r, erro: 'Esse ticker já existe: escolha-o na lista.' };
-  if (!data || data > today()) return { ...r, erro: 'Data inválida (não pode ser futura).' };
-  if (!(qtd > 0)) return { ...r, erro: 'Quantidade deve ser maior que zero.' };
-  if (!(preco > 0)) return { ...r, erro: 'Preço unitário deve ser maior que zero.' };
-  if (taxas < 0) return { ...r, erro: 'Taxas não podem ser negativas.' };
-  const op = { id: '__novo', ticker, tipo, data, qtd: lancRnd(qtd, 8), preco, taxas, criadoEm: '9' };
-  const pend = lancPend(ticker).map(o => ({ ...o }));
-  const sim = lancSimular({ qtd: a ? (a.qtdBase ?? a.qtd ?? 0) : 0, pm: a ? (a.pmBase !== undefined ? a.pmBase : (a.pm ?? null)) : null }, [...pend, op]);
-  if (sim.erros.__novo) return { ...r, erro: sim.erros.__novo };
-  const outro = Object.keys(sim.erros)[0]; if (outro) return { ...r, erro: 'Este lançamento deixaria outro lançamento pendente inválido (venda acima da quantidade).' };
-  const aviso = tipo === 'compra' && base.qtd > 0 && !(base.pm > 0) ? 'Você tem esse ativo sem preço médio cadastrado: o novo PM ficará desconhecido (—).' : '';
-  return { ...r, res: sim.res, aviso };
+let addF = null;   // estado do formulário aberto
+function addAbrir(pre = {}) {
+  const a = pre.ticker ? S.ativos.find(k => k.ticker === pre.ticker) : null;
+  addF = { tipo: pre.tipo || 'compra', tp: pre.tp || addTipoDe(a), ticker: a ? a.ticker : (pre.ticker || ''), novo: !!(pre.ticker && !a), classe: pre.classe || (a ? a.classe : null),
+    data: pre.data || today(), qtd: pre.qtd != null ? String(pre.qtd).replace('.', ',') : '', preco: pre.preco != null ? String(pre.preco).replace('.', ',') : '', custos: pre.taxas ? String(pre.taxas).replace('.', ',') : '',
+    corrige: pre.corrige || null, confirmaDup: false };
+  let pg = $('#addPg');
+  if (!pg) { pg = document.createElement('div'); pg.id = 'addPg'; pg.className = 'addpg'; pg.setAttribute('role', 'dialog'); pg.setAttribute('aria-modal', 'true'); pg.setAttribute('aria-label', 'Adicionar ativo'); document.body.appendChild(pg); }
+  addPintar(); pg.hidden = false; document.body.classList.add('addpg-on');
+  navPush(addFechar);
+}
+function addFechar() { const pg = $('#addPg'); if (pg) { pg.hidden = true; pg.innerHTML = ''; } document.body.classList.remove('addpg-on'); addF = null; }
+const addSair = () => navBack();
+function addMoeda() {
+  const a = S.ativos.find(k => k.ticker === addF.ticker);
+  return a && a.moeda ? a.moeda : addTipo(addF.tp)[3];
+}
+// leitura + validação (mesmas regras do lancAplica; venda acima da carteira é barrada aqui)
+function addLer() {
+  const f = addF, t = addTipo(f.tp), a = f.novo ? null : S.ativos.find(k => k.ticker === f.ticker);
+  const qtd = num(f.qtd), preco = num(f.preco), custos = num(f.custos) || 0, moeda = addMoeda();
+  const classe = a ? a.classe : (t[2] || f.classe);
+  const r = { a, qtd, preco, custos, moeda, classe, base: { qtd: a ? a.qtd || 0 : 0, pm: a ? a.pm ?? null : null }, res: null, total: null, erro: '', aviso: '' };
+  if (qtd > 0 && preco > 0) r.total = qtd * preco + (f.tipo === 'venda' ? -custos : custos);
+  if (!f.ticker) return { ...r, erro: 'Escolha o ativo.' };
+  if (!classe) return { ...r, erro: 'Escolha em qual classe da carteira esse ativo entra.' };
+  if (f.novo && f.tipo === 'venda') return { ...r, erro: 'Não dá para vender um ativo que não está na carteira.' };
+  if (!f.data || f.data > today()) return { ...r, erro: 'Data inválida (não pode ser futura).' };
+  if (!(qtd > 0)) return { ...r, erro: 'Informe a quantidade (aceita fração, ex.: 0,00016939).' };
+  if (!(preco > 0)) return { ...r, erro: 'Informe o preço por unidade.' };
+  if (custos < 0) return { ...r, erro: 'Outros custos não podem ser negativos.' };
+  const op = { id: '__novo', ticker: f.ticker, tipo: f.tipo, data: f.data, qtd: lancRnd(qtd, 8), preco, taxas: custos, criadoEm: '9' };
+  const pend = lancPend(f.ticker).filter(o => o.id !== f.corrige).map(o => ({ ...o }));
+  const baseQ = a ? (a.qtdBase ?? a.qtd ?? 0) : 0, baseP = a ? (a.pmBase !== undefined ? a.pmBase : (a.pm ?? null)) : null;
+  // corrigindo um pendente: a base "de hoje" é sem ele
+  if (f.corrige) { const s0 = lancSimular({ qtd: baseQ, pm: baseP }, pend); r.base = s0.res; }
+  const sim = lancSimular({ qtd: baseQ, pm: baseP }, [...pend, op]);
+  if (sim.erros.__novo) return { ...r, erro: f.tipo === 'venda' ? `Você tem ${fin(r.base.qtd, 8)} ${esc(f.ticker)} na carteira: a venda não pode passar disso.` : sim.erros.__novo };
+  if (Object.keys(sim.erros).length) return { ...r, erro: 'Este lançamento deixaria outro lançamento pendente inválido (venda acima da quantidade).' };
+  r.res = sim.res;
+  if (f.tipo === 'compra' && r.base.qtd > 0 && !(r.base.pm > 0)) r.aviso = 'Esse ativo está sem preço médio cadastrado: o novo preço médio fica desconhecido (—).';
+  // repetido? mesmo ativo, tipo, data e quantidade já lançado (aqui ou na base oficial)
+  const igual = o => o.ticker === f.ticker && o.tipo === f.tipo && o.data === f.data && Math.abs((+o.qtd || 0) - qtd) < 1e-9 && o.id !== f.corrige && !o.cancelando;
+  const naBase = (S.dados && S.dados.movimentos || []).some(m => m.papel === f.ticker && (m.tipo || 'compra') === f.tipo && String(m.data).slice(0, 10) === f.data && Math.abs(Math.abs(+m.qtd) - qtd) < 1e-9);
+  r.dup = S.ops.some(igual) || naBase;
+  if (f.novo && !(classe === 'tesouro' || classe === 'etfs')) r.aviso = (r.aviso ? r.aviso + ' ' : '') + 'Ativo novo fora do radar: fica registrado no aparelho e o Comitê cadastra na base antes de aplicar.';
+  return r;
+}
+function addPintar() {
+  const pg = $('#addPg'); if (!pg || !addF) return;
+  const f = addF, t = addTipo(f.tp), r = addLer(), m = r.moeda === 'USD' ? 'US$' : 'R$', mm = m + ' ';
+  const fmtQ = v => fin(v, 8).replace(/(,\d*?)0+$/, '$1').replace(/,$/, '');
+  const prev = r.res ? `<div class="add-prev"><div class="a1"><small>Hoje</small><b>${fmtQ(r.base.qtd)}</b><small>PM ${r.base.pm > 0 ? mm + nf(r.base.pm, 2) : '—'}</small></div><div class="ar">→</div><div class="a2"><small>Depois</small><b>${fmtQ(r.res.qtd)}</b><small>PM ${r.res.pm > 0 ? mm + nf(r.res.pm, 2) : r.res.qtd > 0 ? '—' : 'posição zerada'}</small></div></div>` : '';
+  const precisaClasse = !t[2] && f.novo;
+  pg.innerHTML = `<div class="add-top"><button class="add-back" data-ab aria-label="Voltar">${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'}</button><b>${f.corrige ? 'Corrigir lançamento' : 'Adicionar ativo'}</b></div>
+  <div class="add-body">
+    <div class="add-sw" role="tablist"><button data-tp="compra" class="${f.tipo === 'compra' ? 'on' : ''}" role="tab" aria-selected="${f.tipo === 'compra'}"><i class="c">＋</i>Compra</button><button data-tp="venda" class="${f.tipo === 'venda' ? 'on' : ''}" role="tab" aria-selected="${f.tipo === 'venda'}"><i class="v">−</i>Venda</button></div>
+    <label class="add-l">Tipo de ativo<button class="add-in sel" data-at>${esc(t[1])}<span>›</span></button></label>
+    <label class="add-l">Ativo<button class="add-in sel" data-aa>${f.ticker ? `<span class="add-tk">${logoHTML(f.ticker, 'sm')}${esc(f.ticker)}${f.novo ? ' <em>novo</em>' : ''}</span>` : '<span class="mut">Selecione um ativo</span>'}<span>›</span></button></label>
+    ${precisaClasse ? `<label class="add-l">Classe na carteira<select class="add-in" id="adC">${S.classes.filter(c => c.id !== 'caixa').map(c => `<option value="${c.id}" ${c.id === f.classe ? 'selected' : ''}>${esc(c.nome)}</option>`).join('')}</select></label>` : ''}
+    <div class="add-g2"><label class="add-l">${f.tipo === 'venda' ? 'Data de venda' : 'Data de compra'}<input class="add-in" type="date" id="adD" value="${esc(f.data)}" max="${today()}"></label>
+      <label class="add-l">Quantidade<input class="add-in" id="adQ" inputmode="decimal" autocomplete="off" placeholder="0" value="${esc(f.qtd)}"></label></div>
+    <div class="add-g2"><label class="add-l">Preço em ${m}<input class="add-in" id="adP" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${esc(f.preco)}"></label>
+      <label class="add-l">Outros custos<input class="add-in" id="adX" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${esc(f.custos)}"></label></div>
+    <div class="add-tot"><span>Valor total</span><b id="adT">${r.total != null ? mm + nf(r.total, 2) : mm + '0,00'}</b></div>
+    <div id="adV">${addAviso(r, prev)}</div>
+    <button class="btn block dark add-go" data-ago ${r.erro ? 'disabled' : ''}>${svgI('plus', '')} ${f.corrige ? 'Salvar correção' : r.dup && !f.confirmaDup ? 'Adicionar ativo' : 'Adicionar ativo'}</button>
+    <p class="sm mut add-rod">${addRodape()}</p>
+  </div>`;
+  addBind();
+}
+function addAviso(r, prev) {
+  const f = addF;
+  return (r.erro && (f.qtd || f.preco || r.erro.startsWith('Você tem') || r.erro.startsWith('Não dá') || r.erro.startsWith('Data')) ? `<p class="add-err">${r.erro}</p>` : '') + (prev || '') +
+    (r.aviso ? `<p class="add-warn">${esc(r.aviso)}</p>` : '') + (r.dup && !r.erro ? `<p class="add-warn">Já existe um lançamento igual (${esc(f.ticker)}, ${dBR(f.data)}, mesma quantidade). Se for outra operação, toque em Adicionar de novo para confirmar.</p>` : '');
+}
+function addRodape() {
+  if (envPar()) return 'Ao adicionar, a carteira deste aparelho já muda e o lançamento é enviado ao Comitê pelo canal cifrado.';
+  return 'Ao adicionar, a carteira deste aparelho já muda. O envio automático não está ativo neste aparelho: o lançamento fica pendente até você copiar os lançamentos para o Comitê (aba Lançamentos).';
+}
+// atualiza só o que depende dos números (sem redesenhar os campos: não tira o foco do teclado)
+function addAtualizar() {
+  const r = addLer(), mm = (r.moeda === 'USD' ? 'US$' : 'R$') + ' ', pg = $('#addPg'); if (!pg) return;
+  const fmtQ = v => fin(v, 8).replace(/(,\d*?)0+$/, '$1').replace(/,$/, '');
+  $('#adT', pg).textContent = mm + nf(r.total != null ? r.total : 0, 2);
+  const prev = r.res ? `<div class="add-prev"><div class="a1"><small>Hoje</small><b>${fmtQ(r.base.qtd)}</b><small>PM ${r.base.pm > 0 ? mm + nf(r.base.pm, 2) : '—'}</small></div><div class="ar">→</div><div class="a2"><small>Depois</small><b>${fmtQ(r.res.qtd)}</b><small>PM ${r.res.pm > 0 ? mm + nf(r.res.pm, 2) : r.res.qtd > 0 ? '—' : 'posição zerada'}</small></div></div>` : '';
+  $('#adV', pg).innerHTML = addAviso(r, prev);
+  $('[data-ago]', pg).disabled = !!r.erro;
+}
+function addBind() {
+  const pg = $('#addPg'), f = addF;
+  $('[data-ab]', pg).onclick = addSair;
+  $$('[data-tp]', pg).forEach(b => b.onclick = () => { f.tipo = b.dataset.tp; f.confirmaDup = false; if (f.tipo === 'venda' && f.novo) { f.ticker = ''; f.novo = false; } addPintar(); });
+  $('[data-at]', pg).onclick = e => { e.preventDefault(); addFolhaTipo(); };
+  $('[data-aa]', pg).onclick = e => { e.preventDefault(); addFolhaAtivo(); };
+  const liga = (id, k) => { const i = $(id, pg); if (i) i.addEventListener('input', () => { f[k] = i.value; f.confirmaDup = false; addAtualizar(); }); };
+  liga('#adD', 'data'); liga('#adQ', 'qtd'); liga('#adP', 'preco'); liga('#adX', 'custos');
+  const c = $('#adC', pg); if (c) { if (!f.classe) f.classe = c.value; c.onchange = () => { f.classe = c.value; addAtualizar(); }; }
+  $('[data-ago]', pg).onclick = addSalvar;
+}
+function addSalvar() {
+  const f = addF; if (!f) return; const r = addLer();
+  if (r.erro) { toast(r.erro.replace(/<[^>]+>/g, '')); return; }
+  if (r.dup && !f.confirmaDup && !f.corrige) { f.confirmaDup = true; toast('Lançamento igual já existe: toque de novo para confirmar'); return; }
+  const op = { id: 'op-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), ticker: f.ticker, tipo: f.tipo, data: f.data, qtd: lancRnd(r.qtd, 8), preco: r.preco, taxas: r.custos, criadoEm: new Date().toISOString() };
+  if (f.novo) { op.classe = r.classe; if (!(r.classe === 'tesouro' || r.classe === 'etfs')) op.cadastro = true; }
+  if (f.novo && r.moeda === 'USD') op.moeda = 'USD';
+  if (f.corrige) { const old = S.ops.find(o => o.id === f.corrige); if (old && !old.aplicado) lancDesfazer(old, true); }
+  S.ops.push(op); lancRefazer(); changed();
+  toast((f.corrige ? 'Correção registrada' : f.tipo === 'venda' ? 'Venda registrada' : 'Compra registrada') + ' — carteira atualizada');
+  envEnviar(); addSair();
+}
+// folha "Tipo de ativo"
+function addFolhaTipo() {
+  const el = sheet('Tipo de ativo', `<div class="add-list">${ADD_TIPOS.map(t => `<button data-k="${t[0]}" class="${t[0] === addF.tp ? 'on' : ''}">${esc(t[1])}${t[0] === addF.tp ? '<span>✓</span>' : ''}</button>`).join('')}</div>`, null);
+  $$('[data-k]', el).forEach(b => b.onclick = () => {
+    const k = b.dataset.k; if (addF.tp !== k) { addF.tp = k; addF.ticker = ''; addF.novo = false; addF.classe = addTipo(k)[2]; }
+    $('[data-x]', el).click(); addPintar();
+  });
+}
+// folha "Selecione um ativo" com busca: ativos da carteira e do radar daquele tipo + digitar um ticker novo
+function addCandidatos() {
+  const t = addTipo(addF.tp);
+  return S.ativos.filter(a => a.classe !== 'caixa' && addTipoDe(a) === addF.tp || (!t[2] && a.classe !== 'caixa' && ['fundos', 'outros'].includes(addF.tp) && false))
+    .filter(a => addF.tipo !== 'venda' || (a.qtd || 0) > 0)
+    .sort((x, y) => ((y.qtd || 0) > 0) - ((x.qtd || 0) > 0) || x.ticker.localeCompare(y.ticker));
+}
+function addFolhaAtivo() {
+  const el = sheet('Selecione um ativo', `<input class="add-in" id="adBusca" placeholder="Buscar ativo" autocomplete="off" autocapitalize="characters"><div class="add-list" id="adLista"></div>`, null);
+  const L = addCandidatos(), lista = $('#adLista', el), busca = $('#adBusca', el);
+  const pinta = () => {
+    const q = busca.value.trim().toUpperCase();
+    const v = L.filter(a => !q || a.ticker.toUpperCase().includes(q) || String(a.nome || a.setor || '').toUpperCase().includes(q));
+    const novo = q && !S.ativos.some(a => a.ticker.toUpperCase() === q) && addF.tipo === 'compra' && /^[A-Z0-9][A-Z0-9 .+\-]{1,39}$/.test(q);
+    lista.innerHTML = v.map(a => `<button data-t="${esc(a.ticker)}" class="add-at">${logoHTML(a.ticker, 'sm')}<span><b>${esc(a.ticker)}</b><small>${(a.qtd || 0) > 0 ? 'na carteira: ' + fin(a.qtd, 8).replace(/(,\d*?)0+$/, '$1').replace(/,$/, '') : 'radar (saldo zero)'}</small></span></button>`).join('') +
+      (novo ? `<button data-novo="${esc(q)}" class="add-at"><span class="add-plus">＋</span><span><b>Usar “${esc(q)}”</b><small>ativo novo (não está na carteira nem no radar)</small></span></button>` : '') +
+      (!v.length && !novo ? `<p class="sm mut" style="padding:12px 4px">${addF.tipo === 'venda' ? 'Nenhum ativo desse tipo na carteira para vender.' : 'Nada encontrado. Digite o ticker para lançar um ativo novo.'}</p>` : '');
+    $$('[data-t]', lista).forEach(b => b.onclick = () => { addF.ticker = b.dataset.t; addF.novo = false; addF.confirmaDup = false; $('[data-x]', el).click(); addPintar(); });
+    $$('[data-novo]', lista).forEach(b => b.onclick = () => { addF.ticker = b.dataset.novo; addF.novo = true; addF.classe = addTipo(addF.tp)[2]; addF.confirmaDup = false; $('[data-x]', el).click(); addPintar(); });
+  };
+  busca.addEventListener('input', pinta); pinta(); setTimeout(() => { try { busca.focus(); } catch (e) { /* sem foco */ } }, 60);
+}
+
+// ───────── Aba Lançamentos (Carteira): histórico de compras e vendas + pendentes do aparelho ─────────
+// Base oficial = premissas.json → movimentos (extratos B3 / conta internacional / lançamentos aplicados). Preço só quando a fonte tem; senão "sem dado".
+let lancTab = { cl: 'todos', tipo: 'todos', q: '', sort: { k: 'data', d: -1 } };
+function lancLinhas() {
+  const M = (S.dados && S.dados.movimentos) || [], man = {}; for (const x of (S.dados && S.dados.lancManuais) || []) if (x && x.ref) man[x.ref] = x;
+  const refs = new Set(M.map(m => m.ref).filter(Boolean));
+  const clDe = t => { const a = S.ativos.find(k => k.ticker === t); return a ? a.classe : null; };
+  const moedaDe = t => { const a = S.ativos.find(k => k.ticker === t); return a && a.moeda === 'USD' ? 'USD' : 'BRL'; };
+  const L = M.map((m, i) => {
+    const q = Math.abs(+m.qtd || 0), tipo = m.tipo === 'incorporacao' ? 'incorporacao' : (m.tipo === 'venda' || +m.qtd < 0 ? 'venda' : 'compra');
+    const pm = m.preco > 0 ? +m.preco : man[m.ref] && man[m.ref].preco > 0 ? +man[m.ref].preco : null;
+    const tot = m.total > 0 ? +m.total : pm ? q * pm + (+m.taxas || 0) : null;
+    return { id: 'b' + i, ticker: m.papel, classe: clDe(m.papel), tipo, data: String(m.data).slice(0, 10), qtd: q, preco: pm != null ? pm : tot && q ? tot / q : null, total: tot, moeda: m.moeda || moedaDe(m.papel), fonte: m.fonte || '', oficial: true, sinal: +m.qtd < 0 ? -1 : 1 };
+  });
+  for (const o of S.ops) {
+    if (refs.has(o.id)) continue;
+    L.push({ id: o.id, ticker: o.ticker, classe: clDe(o.ticker) || o.classe, tipo: o.tipo, data: o.data, qtd: o.qtd, preco: o.preco, total: o.qtd * o.preco + (o.tipo === 'venda' ? -(o.taxas || 0) : (o.taxas || 0)), moeda: o.moeda || moedaDe(o.ticker), op: o, oficial: false });
+  }
+  return L;
+}
+const LANC_CL = [['todos', 'Todos'], ['acoes', 'Ações'], ['fiis', 'FIIs'], ['etfs', 'Internacional'], ['tesouro', 'Renda Fixa'], ['cripto', 'Bitcoin']];
+function rLanc(el) {
+  const t = lancTab, L = lancLinhas();
+  const clNome = c => (S.classes.find(k => k.id === c) || {}).nome || '—';
+  const v = L.filter(x => (t.cl === 'todos' || x.classe === t.cl) && (t.tipo === 'todos' || x.tipo === t.tipo) && (!t.q || x.ticker.toUpperCase().includes(t.q.toUpperCase())));
+  const k = t.sort.k, d = t.sort.d, val = x => k === 'ticker' ? x.ticker : k === 'classe' ? clNome(x.classe) : k === 'tipo' ? x.tipo : k === 'data' ? x.data : k === 'qtd' ? x.qtd : k === 'preco' ? (x.preco ?? -1) : (x.total ?? -1);
+  v.sort((a, b) => { const A = val(a), B = val(b); return (typeof A === 'string' ? A.localeCompare(B) : A - B) * d || b.data.localeCompare(a.data); });
+  const mo = x => x.moeda === 'USD' ? 'US$ ' : 'R$ ';
+  const selo = x => x.tipo === 'venda' ? '<span class="lselo v">VENDA</span>' : x.tipo === 'incorporacao' ? '<span class="lselo i">INCORP.</span>' : '<span class="lselo c">COMPRA</span>';
+  const qf = q => fin(q, 8).replace(/(,\d*?)0+$/, '$1').replace(/,$/, '');
+  const th = (kk, n, fx) => `<th data-ls="${kk}" class="${fx ? 'fx' : ''}">${n}${k === kk ? `<i>${d > 0 ? '▲' : '▼'}</i>` : ''}</th>`;
+  const pend = lancPend().length;
+  el.innerHTML = `<div class="sub-in">
+    <div class="cpills">${LANC_CL.filter(([c]) => c === 'todos' || L.some(x => x.classe === c)).map(([c, n]) => `<button data-lc="${c}" class="${c === t.cl ? 'on' : ''}">${n}</button>`).join('')}</div>
+    <div class="card">
+      <div class="row sp"><h2 style="margin:0">Lançamentos</h2>${pend ? `<span class="chip info">${pend} pendente(s)</span>` : ''}</div>
+      <button class="btn block dark" id="lInc" style="margin:10px 0">${svgI('plus')} Incluir lançamento</button>
+      <div class="lbusca"><input id="lQ" placeholder="Buscar ativo" value="${esc(t.q)}" autocomplete="off"><div class="fil">${[['todos', 'Todos'], ['compra', 'Compras'], ['venda', 'Vendas']].map(([kk, n]) => `<button data-lt="${kk}" class="${kk === t.tipo ? 'on' : ''}">${n}</button>`).join('')}</div></div>
+      <div class="tbw"><table class="tb"><thead><tr>${th('ticker', 'Ativo', 1)}${th('classe', 'Investimento')}${th('tipo', 'Tipo')}${th('data', 'Data')}${th('qtd', 'Quantidade')}${th('preco', 'Preço')}${th('total', 'Total')}</tr></thead><tbody>
+      ${v.map(x => `<tr data-lr="${esc(x.id)}"><td class="fx">${logoHTML(x.ticker, 'sm')}<b>${esc(x.ticker)}</b></td><td>${esc(clNome(x.classe))}</td><td>${selo(x)}${x.oficial ? '' : x.op.aplicado ? '' : ' <small class="lpend">pendente</small>'}</td><td>${dBR(x.data)}</td><td>${x.sinal < 0 ? '−' : ''}${qf(x.qtd)}</td><td>${x.preco != null ? mo(x) + nf(x.preco, x.preco < 1 ? 4 : 2) : '<span class="mut">sem dado</span>'}</td><td>${x.total != null ? mo(x) + nf(x.total, 2) : '<span class="mut">sem dado</span>'}</td></tr>`).join('') || `<tr><td class="fx mut" colspan="7" style="text-align:left">Nenhum lançamento com esse filtro.</td></tr>`}
+      </tbody></table></div>
+      <p class="sm mut" style="margin:10px 2px 0">${v.length} lançamento(s). Base oficial: extratos da B3 e da conta internacional e lançamentos já aplicados; “sem dado” = a fonte não traz o preço. Toque numa linha para ver a origem, corrigir ou excluir.</p>
+      <div class="lanc-env">${envRodape()}</div>
+    </div></div>`;
+  $$('[data-lc]', el).forEach(b => b.onclick = () => { t.cl = b.dataset.lc; rLanc(el); });
+  $$('[data-lt]', el).forEach(b => b.onclick = () => { t.tipo = b.dataset.lt; rLanc(el); });
+  $$('[data-ls]', el).forEach(b => b.onclick = () => { const kk = b.dataset.ls; t.sort = { k: kk, d: t.sort.k === kk ? -t.sort.d : (kk === 'ticker' || kk === 'classe' || kk === 'tipo' ? 1 : -1) }; rLanc(el); });
+  const q = $('#lQ', el); q.addEventListener('input', () => { t.q = q.value; clearTimeout(rLanc.tq); rLanc.tq = setTimeout(() => { rLanc(el); const n = $('#lQ', el); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); });
+  $('#lInc', el).onclick = () => addAbrir({});
+  $$('[data-lr]', el).forEach(r => r.onclick = () => { const x = L.find(y => y.id === r.dataset.lr); if (x) lancDetalhe(x); });
+  lancBind();
+}
+function lancDetalhe(x) {
+  const mo = x.moeda === 'USD' ? 'US$ ' : 'R$ ', qf = fin(x.qtd, 8).replace(/(,\d*?)0+$/, '$1').replace(/,$/, '');
+  const o = x.op, pode = o && !o.aplicado && !o.cancelando;
+  const body = `<div class="dh">${logoHTML(x.ticker, 'lg')}<div><b>${esc(x.ticker)}</b><small>${x.tipo === 'venda' ? 'Venda' : x.tipo === 'incorporacao' ? 'Incorporação' : 'Compra'} · ${dBR(x.data)}</small></div></div>
+    <div class="dkp"><div><span>Quantidade</span><b>${x.sinal < 0 ? '−' : ''}${qf}</b></div><div><span>Preço</span><b>${x.preco != null ? mo + nf(x.preco, x.preco < 1 ? 4 : 2) : 'sem dado'}</b></div><div><span>Total</span><b>${x.total != null ? mo + nf(x.total, 2) : 'sem dado'}</b></div>${o && o.taxas ? `<div><span>Outros custos</span><b>${mo + nf(o.taxas, 2)}</b></div>` : ''}</div>
+    <p class="sm">${x.oficial ? `<b>Registrado na base oficial.</b> Origem: ${esc(x.fonte || '—')}.<br><span class="mut">Para corrigir um lançamento da base oficial, avise o Comitê: ele confere com o extrato e ajusta a fonte (o app não apaga histórico conferido).</span>` : o.aplicado ? '<b>Aplicado na carteira oficial.</b> <span class="mut">Para corrigir, avise o Comitê.</span>' : o.cancelando ? 'Cancelamento pendente — aguardando o Comitê confirmar.' : `<b>Pendente</b> — ${lancSituacao(o)}`}</p>
+    ${pode ? '<div class="row" style="gap:8px"><button class="btn dark" id="ldC">' + svgI('edit') + ' Corrigir</button><button class="btn ghost" id="ldX" style="color:var(--bad)">Excluir</button></div>' : ''}`;
+  const el = sheet('Lançamento', body, null);
+  if (!pode) return;
+  $('#ldC', el).onclick = () => { $('[data-x]', el).click(); setTimeout(() => addAbrir({ ticker: o.ticker, tipo: o.tipo, data: o.data, qtd: o.qtd, preco: o.preco, taxas: o.taxas, classe: o.classe, corrige: o.id }), 220); };
+  const bx = $('#ldX', el); bx.onclick = () => {
+    if (!bx.dataset.ok) { bx.dataset.ok = 1; bx.textContent = 'Toque de novo para excluir'; return; }
+    $('[data-x]', el).click(); lancDesfazer(o);
+  };
 }
 
 // ───────────────────────── ABA 2 ─────────────────────────
@@ -1953,7 +2250,7 @@ function aplicarDados(j) {
   if (j.boletim && j.boletim.itens) j.boletim.itens = arr(j.boletim.itens);
   j.aReceber = arr(j.aReceber);
   S.dados = { versao: j.versao, dataBase: j.dataBase, aviso: j.aviso, politicaRF: j.politicaRF, aReceber: j.aReceber, boletim: j.boletim, resumo: j.resumo, contas: j.contas,
-    movimentos: arr(j.movimentos), proventosB3: arr(j.proventosB3), posOficial: arr(j.ativos).map(a => ({ ticker: a.ticker, classe: a.classe, qtd: +a.qtd || 0, pm: +a.pm || 0 })) };
+    movimentos: arr(j.movimentos), proventosB3: arr(j.proventosB3), lancManuais: arr(j.lancamentosManuais), posOficial: arr(j.ativos).map(a => ({ ticker: a.ticker, classe: a.classe, moeda: a.moeda || 'BRL', qtd: +a.qtd || 0, pm: +a.pm || 0 })) };
   S.dadosV = j.versao;
   changed();
 }
@@ -2202,11 +2499,11 @@ function envColarLink() {
   });
 }
 // só some na hora se nunca pôde ter saído deste aparelho; senão fica pendente até a base oficial confirmar ou conciliar
-function lancDesfazer(o) {
+function lancDesfazer(o, quieto) {
   (S.lancCancel = S.lancCancel || []).push({ id: o.id, em: new Date().toISOString() });
   const saiu = !!(o.enviada || o.copiado || envPar());
   if (saiu) o.cancelando = true; else S.ops = S.ops.filter(k => k.id !== o.id);
-  lancRefazer(); changed(); toast(saiu ? 'Cancelamento pendente — aguardando o Comitê' : 'Lançamento desfeito'); envEnviar();
+  lancRefazer(); changed(); if (!quieto) toast(saiu ? 'Cancelamento pendente — aguardando o Comitê' : 'Lançamento desfeito'); envEnviar();
 }
 // versão anterior guardava a chave legível no localStorage: apagar. O que estava pendente pode já ter sido enviado.
 function envLimparLegado() {
@@ -2223,7 +2520,7 @@ function envCancelados() { return (S.lancCancel || []).map(c => c.id); }
 async function envEnviar() {
   const par = envPar(); if (!par || envEnviar.suspenso) return;
   if (envEnviar.run) { envEnviar.denovo = true; return; }
-  const P = lancPend().filter(o => !o.erro), cx = envCaixaPend(), canc = envCancelados();
+  const P = lancPend().filter(o => !o.erro && !o.cadastro), cx = envCaixaPend(), canc = envCancelados();   // ativo novo fora do radar: o Comitê cadastra antes (um item recusado barraria o lote todo)
   if (!P.length && !cx && !canc.length) { envPintar(); return; }
   envEnviar.run = true;
   const agora = new Date().toISOString();
@@ -2271,6 +2568,7 @@ function envRodape() {
     '<p class="sm" style="margin:8px 0 0"><a href="#" id="lPar" class="mut">Tenho o link de pareamento (envio automático)</a></p>';
 }
 function envPintar() {
+  const le = $('.lanc-env'); if (le) { le.innerHTML = envRodape(); lancBind(); }
   const cards = $$('.lanc-card'); if (!cards.length) return;
   cards.forEach(el => { el.outerHTML = lancCard(); }); lancBind();
 }

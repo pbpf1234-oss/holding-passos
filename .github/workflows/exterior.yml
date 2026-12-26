@@ -1,0 +1,40 @@
+name: Exterior (carteiras dos ETFs -> exterior_composicao.json)
+
+on:
+  schedule:
+    # 1x por mes, dia 2, 12:00 UTC (09:00 BRT): as gestoras publicam a carteira do fim do mes nos primeiros dias
+    - cron: "0 12 2 * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: exterior
+  cancel-in-progress: false
+
+jobs:
+  exterior:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Buscar carteiras (Vanguard, Invesco) e logos que faltam
+        run: node exterior.js
+
+      - name: Testes da composicao
+        run: node --test testes/exterior.test.js
+
+      - name: Salvar exterior_composicao.json e logos novos
+        run: |
+          git config user.name "exterior-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add exterior_composicao.json logos/ext
+          if git diff --cached --quiet; then echo "exterior inalterado"; exit 0; fi
+          git commit -m "Exterior: $(date -u +%Y-%m-%dT%H:%MZ)"
+          ok=0; for i in 1 2 3; do if git pull --rebase && git push; then ok=1; break; fi; sleep 5; done; [ "$ok" = 1 ] || { echo "push falhou 3x"; exit 1; }
