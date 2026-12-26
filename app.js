@@ -837,7 +837,7 @@ function rPos(el) {
   const cx = R.byId.caixa ? R.byId.caixa.val : 0;
   el.innerHTML = `<div class="sub-in"><div class="hcar" id="hcar">
       <div class="card hero2 hc"><div class="row sp"><span class="lbl">Patrimônio total</span></div><div class="big">${brl(T).replace(/,(\d+)$/, '<span class="cents">,$1</span>')}</div>
-        <div class="kpis"><div><span>Investido</span><b>${brl(aplicado)}</b></div><div><span>Resultado</span><b class="${varCls(res)}">${sinal(res)}${brl(Math.abs(res))}</b><small class="${varCls(res)}">${pcS(resP)}</small></div><div><span>Hoje</span><b class="${varCls(dia.v)}">${sinal(dia.v)}${brl(Math.abs(dia.v))}</b><small class="${varCls(dia.v)}">${pcS(dia.p)}</small></div></div></div>
+        <div class="kpis"><div><span>Investido</span><b>${brl(aplicado)}</b></div><div><span>Resultado</span><b class="${varCls(res)}">${sinal(res)}${brl(Math.abs(res))}</b><small class="${varCls(res)}">${pcS(resP)}</small></div><div><span>Hoje</span>${dia.ok ? `<b class="${varCls(dia.v)}">${sinal(dia.v)}${brl(Math.abs(dia.v))}</b><small class="${varCls(dia.v)}">${pcS(dia.p)}</small>` : '<b class="mut">sem dado</b><small class="mut">sem fechamento anterior</small>'}</div></div></div>
       ${heroExtras()}</div>${heroDots()}
     <div class="row sp pos-h"><h2>Meus ativos <span class="mut">(${inv.length})</span></h2></div>
     <div class="row pos-bt"><button class="btn sm dark" id="pMeta">${svgI('edit')} Configurar % ideal</button><button class="btn ghost sm" id="pAdd">${svgI('plus')} Adicionar ativo</button></div>
@@ -1459,7 +1459,7 @@ function rResumo(el) {
     <div class="kpis">
       <div><span>Aplicado</span><b>${brl(aplicado)}</b></div>
       <div><span>Resultado</span><b class="${varCls(res)}">${sinal(res)}${brl(Math.abs(res))}</b><small class="${varCls(res)}">${sinal(resP)}${nf(Math.abs(resP), 2)}%</small></div>
-      <div><span>Hoje</span><b class="${varCls(dia.v)}">${sinal(dia.v)}${brl(Math.abs(dia.v))}</b><small class="${varCls(dia.v)}">${sinal(dia.p)}${nf(Math.abs(dia.p), 2)}%</small></div>
+      <div><span>Hoje</span>${dia.ok ? `<b class="${varCls(dia.v)}">${sinal(dia.v)}${brl(Math.abs(dia.v))}</b><small class="${varCls(dia.v)}">${sinal(dia.p)}${nf(Math.abs(dia.p), 2)}%</small>` : '<b class="mut">sem dado</b><small class="mut">sem fechamento anterior</small>'}</div>
     </div>
     <p class="upd" id="qSt">${cotStatus()}${navigator.onLine === false ? ' · offline' : ''}</p>
   </div>${heroExtras()}</div>${heroDots()}
@@ -2345,9 +2345,9 @@ function pareceres() {
 const tipoN = t => (PR ? PR.normalizarTipo(t) : String(t || '').toUpperCase()) || 'OUTRO';
 const valPorUn = v => (PR ? PR.nfValor(v) : nf(v, 4));
 function diaRet(total) {
-  let v = 0;
-  for (const a of S.ativos) if (a.prev > 0 && px(a) > 0 && a.qtd) v += a.qtd * (px(a) - a.prev) * (a.moeda === 'USD' ? S.fx : 1);
-  const base = total - v; return { v, p: base > 0 ? v / base * 100 : 0 };
+  let v = 0, n = 0;   // n = ativos com fechamento anterior; sem nenhum = "sem dado" (nunca R$ 0,00 inventado)
+  for (const a of S.ativos) if (a.prev > 0 && px(a) > 0 && a.qtd) { v += a.qtd * (px(a) - a.prev) * (a.moeda === 'USD' ? S.fx : 1); n++; }
+  const base = total - v; return { v, p: base > 0 ? v / base * 100 : 0, ok: n > 0 };
 }
 // Agenda e conferência: fonte principal = proventos_eventos.json (robô, com semântica do pagamento); sem ele, Brapi como
 // fonte secundária (data da Brapi pode ser prazo máximo). Sem total estimado, sem "Provisionado" inventado pela média.

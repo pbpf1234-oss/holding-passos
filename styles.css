@@ -10,12 +10,12 @@
   --bg: #eef0f3; --bg2: #ffffff; --card: #ffffff; --card2: #f5f6f8; --card3: #e9ecf0;
   --fg-rgb: 17 24 39;
   --line: rgb(var(--fg-rgb) / .08); --line2: rgb(var(--fg-rgb) / .15); --track: rgb(var(--fg-rgb) / .07);
-  --tx: #1a202c; --mut: #5b6472; --mut2: #858e9c;
+  --tx: #1a202c; --mut: #5b6472; --mut2: #6b7380;   /* Paleta 26/12: contraste AA (4,5:1) no fundo claro */
   /* ação = grafite azulado; destaque = bronze */
   --em-rgb: 43 54 76; --em: #2b364c; --em-d: #1d2638; --on-em: #ffffff;
   --gold-rgb: 160 124 72; --gold: #a07c48; --gold-d: #85643a; --on-gold: #ffffff;
-  --ok: #0e9f6e; --warn: #c27c0e; --bad: #dc3545; --info: #2f6bd8;
-  --ok-rgb: 14 159 110; --warn-rgb: 194 124 14; --bad-rgb: 220 53 69; --info-rgb: 47 107 216;
+  --ok: #0a7d57; --warn: #a16207; --bad: #dc3545; --info: #2f6bd8;
+  --ok-rgb: 10 125 87; --warn-rgb: 161 98 7; --bad-rgb: 220 53 69; --info-rgb: 47 107 216;
   --bar: #2f3a52; --bar2: rgb(160 124 72 / .55);
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
   --r-sm: 10px; --r-md: 12px; --r-lg: 16px; --r-xl: 24px; --r-pill: 999px;
