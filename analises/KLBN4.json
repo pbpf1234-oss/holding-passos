@@ -205,13 +205,10 @@
   "A empresa NÃO informa prazo, custo nem valor do seguro da caldeira de recuperação de Otacílio Costa. Procurado em: Fato Relevante de 18/11/2026; Comunicado de 25/11/2026 (diz só que há apólices de danos materiais e lucros cessantes 'conforme condições'); Fato Relevante de Projeções de 09/12/2026 (as projeções NÃO consideram a caldeira; 'tratativas com as seguradoras seguem seu trâmite regular'); release 3T26; atas do Conselho de 2026; Formulário de Referência v16 (18/12/2026). Qualquer prazo ou custo que apareça é estimativa de banco (fonte não oficial) e não sustenta recomendação.",
   "A empresa NÃO divulga quem é o investidor institucional da SPE florestal de R$ 1,2 bi (Comunicados de 06/11 e 18/12/2026) nem as condições dele (retorno, opção de recompra, prazo). Procurado em: os dois comunicados, Fato Relevante de 09/12/2026, atas do Conselho de 2026 e Formulário de Referência v16 (p.59 e 92 só citam 'investidor institucional' nas operações imobiliárias de 2025 e a TIMO no Projeto Plateau). O dono pode ver o efeito no ITR do 4T26/DFP (10/03/2027), nas notas de participação de não controladores.",
   "NÃO há dividendo declarado para o 4T26 nem valor para 2027: a política (payout 10% a 20% do EBITDA ajustado) só dá a faixa; quem declara é o Conselho. O que é ESTIMATIVA (não dado): se mantiver 10% a 20% sobre o EBITDA de R$ 7,3 bi dos 12 meses, daria R$ 0,73 a R$ 1,46 bi (R$ 0,12 a R$ 0,24 por ação), mas o FCL ajustado de 12 meses é só R$ 40 mi, então a manutenção do valor de 2026 (R$ 1,112 bi) vem do caixa e do balanço, não da geração do ano. Isto é conta do Eucalipto, não promessa da empresa. Próximo ponto de decisão: reunião do Conselho junto ao resultado de 10/03/2027.",
-  "Percentual de madeira e outros na receita: o release 3T26 (gráfico de receita por negócio) exclui o item; o valor de R$ 184 mi de madeira no trimestre aparece na tabela. Procurado no release e no Formulário de Referência v16. A divisão exata por segmento nas notas do ITR/DFP (RAD) não foi aberta.",
-  "Receita por país do exterior (além de 'exterior = 36%'): a empresa só abre isso nas notas explicativas do ITR/DFP (PDF no RAD da CVM, que pede verificação de robô e não foi contornado). PEDIDO AO DONO: salvar em PDF 'ITR 3T26 – Demonstrações Financeiras completas' (RI Klabin → Documentos entregues à CVM → 'Demonstração Financeira Completa – 3T26', link do release/DFs de 28/10/2026) para o Eucalipto ler a nota de 'Receita líquida por mercado/região'. O link do próprio RI é público e já está em fontes.",
   "O R$ 0,02 do DCF do motor: o cálculo é do motor (`valuation.ps1`) e eu não o refiz linha a linha; o que é confirmável é a causa: o lucro do controlador dos 12 meses é ~R$ 69,4 mi (LPA 0,011), e qualquer DCF construído sobre ele fica perto de zero. O DCF 'simples' do Eucalipto (analises/KLBN4.json → dcfSimples) tem premissas próprias, marcadas como estimativa.",
-  "Lucro do controlador no 4T25 (R$ 81,3 mi): não refeito por fonte oficial aberta (dados abertos da CVM trazem zerada a linha do controlador do 9M25). O consolidado do 4T25 (R$ 168,5 mi) é cálculo de DFP menos ITR. Para fechar, falta ler o release 4T25 (Anexo 1), que já está na lista de fontes mas não foi relido nesta rodada.",
-  "Notas explicativas do ITR 3T26 (composição das SPEs/SCPs, receita por país): ver item da receita por país. Também NÃO li, nesta rodada, os comunicados oficiais de 2026 sobre financiamento (Pré-Pagamento de Exportação 16/11 e 24/12; Term Loan 09/11; Aditivo 15/10; CDP 15/12), ratings (Fitch 25/03, Moody's 28/01 e 17/03, S&P 16 e 19/06), CPR-F 2ª emissão (R$ 1,75 bi, aprovada pelo Conselho em 27/03/2026; Ata p.2) e Fato Relevante de 13/02/2026 'Descontinuação da projeção de EBITDA'. Estão no RI e dentro do escopo da próxima rodada.",
   "Entrevistas e falas do CEO/CFO: o RI da Klabin (aba Klabin Invest) traz só vídeos institucionais (embalagens, sacos industriais, ForYou, 125 anos, comunicação com o investidor) e podcasts educativos de investimento; NENHUMA entrevista datada com o Diretor-Geral ou a CFO sobre resultados, caldeira ou dividendos. A teleconferência de resultados do 3T26 e o Klabin Day (adiado de 09/12 para 09/12/2027) são o canal oficial; a transcrição da teleconferência não foi localizada nesta rodada.",
-  "Atas do Conselho Fiscal e do Comitê de Auditoria de 2026 só trataram, nas atas públicas, de demonstrações financeiras de 2025 e da incorporação da Klabin da Amazônia. As atas de aprovação dos ITR de 2026 não aparecem na página de Assembleias e Reuniões do RI (ali estão só as de 11/02, 26/02, 27/03, 15/04 (arquivo de 27/04), 05/05 e 24/06/2026)."
+  "Atas do Conselho Fiscal e do Comitê de Auditoria de 2026 só trataram, nas atas públicas, de demonstrações financeiras de 2025 e da incorporação da Klabin da Amazônia. As atas de aprovação dos ITR de 2026 não aparecem na página de Assembleias e Reuniões do RI (ali estão só as de 11/02, 26/02, 27/03, 15/04 (arquivo de 27/04), 05/05 e 24/06/2026).",
+  "Não li ainda, por escopo: comunicados de 2026 sobre financiamento (Pré-Pagamento de Exportação 16/11 e 24/12; Term Loan 09/11; Aditivo 15/10; CDP 15/12), relatórios de rating (Fitch, Moody's, S&P), Fato Relevante de 13/02/2026 (descontinuação da projeção de EBITDA) e avisos de participação relevante (art. 12). Todos públicos no RI, sem verificação de robô."
  ],
  "receitaPorNegocioReais_3T26": [
   {
@@ -297,6 +294,18 @@
    "url": "https://api.mziq.com/mzfilemanager/v2/d/516eff19-62b9-464f-af20-6d866d6fefd5/d0471129-c90f-c433-a72a-1a1fabca553d?origin=2",
    "data": "2026-10-30",
    "paginasLidas": "1 a 33 (todas)"
+  },
+  {
+   "documento": "Klabin, Demonstração Financeira Completa 3T26 (ITR; 167 págs.)",
+   "url": "https://filemanager-cdn.mziq.com/published/1c41fa99-efe7-4e72-81dd-5b571f5aa376/194b88c2-af40-4a9b-a205-2d54dee3028e",
+   "data": "2026-10-28",
+   "paginasLidas": "41-44 (segmentos) e 136-138 (notas 24.2 e 24.3); demais notas não lidas"
+  },
+  {
+   "documento": "Klabin, Release de Resultados 4T25 (55 págs.)",
+   "url": "https://api.mziq.com/mzfilemanager/v2/d/1c41fa99-efe7-4e72-81dd-5b571f5aa376/496e4d67-c5cb-b6e7-aa9a-43d42ee66cae?origin=2",
+   "data": "2026-02-11",
+   "paginasLidas": "p.50 (resultado líquido por acionista)"
   }
  ],
  "fontesNaoOficiais": [
@@ -407,6 +416,27 @@
    "achado": "Continua só com a divisão Brasil 64% / exterior 36% do release; a divisão do exterior por país está nas notas explicativas do ITR/DFP em PDF (RAD da CVM). Não achei outro documento oficial gratuito que a traga. Ver 'naoConfirmado'.",
    "fonte": "Release 3T26",
    "data": "2026-10-28"
+  },
+  {
+   "item": "Receita por país (nota 24.3 do ITR 3T26)",
+   "achado": "9M26 (e 9M25) em R$ mi e % da receita líquida consolidada de R$ 15.662,7 mi: Brasil 10.259 (65,5%; 9.777 = 62,9%); Itália 864 (5,5%; 739); China 766 (4,9%; 616); Argentina 561 (3,6%; 539); Estados Unidos 558 (3,6%; 621); México 491 (3,1%; 634); Alemanha 174 (1,1%; 115); Vietnã 173 (1,1%; 163); Arábia Saudita 162 (1,0%; 114); Egito 149 (1,0%; 84); Equador 125 (0,8%; 206); Espanha 103 (0,7%; 118); França 90 (0,6%; 115); África do Sul 80 (0,5%; 85); Índia 76 (0,5%; 58); Turquia 73 (0,5%; 158); demais países 959 (6,0%; 1.390). A soma bate com a receita consolidada. Nenhum cliente passa de 10% da receita. A empresa reapresentou os países de 2025 para comparar.",
+   "fonte": "Klabin, Demonstração Financeira Completa 3T26 (ITR 3T26, 167 págs. no PDF), nota 24.3, PDF p.138 (p.128 de 157 do ITR)",
+   "url": "https://filemanager-cdn.mziq.com/published/1c41fa99-efe7-4e72-81dd-5b571f5aa376/194b88c2-af40-4a9b-a205-2d54dee3028e",
+   "data": "2026-10-28"
+  },
+  {
+   "item": "Madeira e outros na receita",
+   "achado": "Segmento Florestal vende a terceiros R$ 501,4 mi no 9M26 (3,2% da receita de R$ 15.662,7 mi; 9M25: R$ 465,6 mi), 100% no mercado interno. Por mercado: interno R$ 10.258,6 mi (65,5%) e externo R$ 5.404,1 mi (34,5%) no 9M26. Por segmento para terceiros: Celulose R$ 4.367,0 mi, Papéis R$ 5.290,1 mi, Embalagens R$ 5.717,7 mi, eliminações −R$ 213,5 mi.",
+   "fonte": "Klabin, ITR 3T26, nota 24.2 (informações dos segmentos), PDF p.136",
+   "url": "https://filemanager-cdn.mziq.com/published/1c41fa99-efe7-4e72-81dd-5b571f5aa376/194b88c2-af40-4a9b-a205-2d54dee3028e",
+   "data": "2026-10-28"
+  },
+  {
+   "item": "Lucro do 4T25 atribuído ao acionista",
+   "achado": "Confirmado: R$ 81.253 mil no 4T25 (3T25: R$ 348.574 mil; 4T24: R$ 397.699 mil); consolidado R$ 168.499 mil, minoritários R$ 87.246 mil. 2025: R$ 1.403.134 mil (bate com a ata da AGOE).",
+   "fonte": "Klabin, Release de Resultados 4T25, Anexo, p.50 (55 págs., lido por busca da linha)",
+   "url": "https://api.mziq.com/mzfilemanager/v2/d/1c41fa99-efe7-4e72-81dd-5b571f5aa376/496e4d67-c5cb-b6e7-aa9a-43d42ee66cae?origin=2",
+   "data": "2026-02-11"
   }
  ],
  "dossie": {
@@ -835,5 +865,13 @@
    "A Irani publica duas contagens de ações em tesouraria no release (1.465.400 e 1.609.400): usei as ações em circulação do release (228.891.819).",
    "Os ROE de 5 anos usam PL do fim de ano (não média do ano): são contas do Eucalipto, não números publicados pelas empresas."
   ]
- }
+ },
+ "pdfsParaODono": [
+  {
+   "documento": "Transcrição (ou áudio) da teleconferência de resultados do 3T26",
+   "data": "2026-10-29",
+   "ondeFica": "https://ri.klabin.com.br/divulgacoes-e-resultados/central-de-resultados/ (categoria 'Transcrição da Teleconferência')",
+   "porque": "É o único canal oficial em que a gestão fala de caldeira, dividendo e alavancagem; a página tem a categoria, mas os links vêm sem rótulo e não consegui identificar com segurança o arquivo do 3T26."
+  }
+ ]
 }

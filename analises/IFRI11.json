@@ -682,7 +682,8 @@
   "dataBase": "2026-11-30",
   "auditor": "Deloitte Touche Tohmatsu Auditores Independentes Ltda.",
   "diretorResponsavel": "Roberta Anchieta da Silva (cadastro da CVM)",
-  "publicoAlvo": "Público Geral (cadastro da CVM)"
+  "publicoAlvo": "Público Geral (cadastro da CVM)",
+  "investeEm": "Pelo CDA oficial da CVM de 30/11/2026: cotas de dois fundos do Itaú, IFRI (54.884.180/0001-40, R$ 981 mi) e IFRI II (67.280.664/0001-22, R$ 487 mi); sem partes ligadas marcadas (campo emissor ligado = N)."
  },
  "fontes": [
   {
@@ -703,6 +704,11 @@
   {
    "nome": "Cadastro de fundos da CVM e informe diário (dados abertos)",
    "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202612.zip",
+   "data": "2026-12-26"
+  },
+  {
+   "nome": "CDA de fundos da CVM, novembro/2026 (dados abertos)",
+   "url": "https://dados.cvm.gov.br/dados/FI/DOC/CDA/DADOS/cda_fi_202611.zip",
    "data": "2026-12-26"
   }
  ],
@@ -726,7 +732,8 @@
   "O fundo não informa o vencimento e as garantias por debênture (procurado nas 21 páginas da carta).",
   "Valor patrimonial final de dezembro e distribuição de dezembro: saem em janeiro; o informe diário traz a cota até 23/12 (R$ 91,84).",
   "Fundos.NET: a busca por CNPJ devolveu zero documentos; regulamento, atas e fatos relevantes não lidos. O dono pode salvar o regulamento do IFRI11 no portal da B3.",
-  "Fotos: nenhuma."
+  "Fotos: nenhuma.",
+  "Posições por debênture e vencimento: o CDA oficial da CVM (nov/26) mostra só títulos públicos e cotas nos fundos Master; as debêntures ficam em posições sob sigilo temporário (arquivo de sigilo traz só valores agregados). Procurado em: dados abertos da CVM (CDA, perfil mensal, informe diário, cadastro), relatório da gestora e site de RI. Não há fonte aberta com vencimento por papel."
  ],
  "fontesNaoOficiais": [
   {
@@ -810,5 +817,25 @@
    }
   ],
   "data": "2026-12-26"
- }
+ },
+ "pdfsParaODono": [
+  {
+   "documento": "Regulamento vigente do IFRI11",
+   "data": "última versão",
+   "ondeFica": "https://fnet.bmfbovespa.com.br/fnet/publico/abrirGerenciadorDocumentosCVM (Fundos.NET, buscar pelo ticker)",
+   "porQue": "Fundos.NET devolveu zero documentos pela busca automática do CNPJ. O regulamento diz a regra de distribuição, taxas, público-alvo e limites de crédito."
+  },
+  {
+   "documento": "Ata/edital da última assembleia de cotistas do IFRI11",
+   "data": "últimos 12 meses",
+   "ondeFica": "https://fnet.bmfbovespa.com.br/fnet/publico/abrirGerenciadorDocumentosCVM (Fundos.NET, buscar pelo ticker)",
+   "porQue": "Único lugar oficial onde fundo registra decisões; não há conselho nem formulário de negociações."
+  },
+  {
+   "documento": "Demonstrações financeiras auditadas do IFRI11 (com parecer do auditor)",
+   "data": "último exercício",
+   "ondeFica": "https://fnet.bmfbovespa.com.br/fnet/publico/abrirGerenciadorDocumentosCVM (Fundos.NET, buscar pelo ticker)",
+   "porQue": "Para checar ressalva e troca de auditor; o cadastro da CVM só informa o nome do auditor."
+  }
+ ]
 }

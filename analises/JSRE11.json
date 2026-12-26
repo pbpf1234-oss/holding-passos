@@ -853,6 +853,15 @@
         "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1150755",
         "data": "2026-03-31"
       }
-    ]
-  }
+    ],
+    "buscaVLMO": "VLMO (negociações de administradores) existe só para companhia aberta, no dados.cvm.gov.br; FII não entra. Procurado também nos dados abertos de FII (informe mensal, trimestral e anual) e na lista do Fundos.NET: sem formulário equivalente. A DF 2025 do JSRE11 (Deloitte) já foi lida inteira."
+  },
+  "pdfsParaODono": [
+    {
+      "documento": "Regulamento e prospecto do JS Renda Imobiliária FII (JSRI, CNPJ 62.950.991/0001-20) e do JS Renda Ativa (JSRA, CNPJ 62.206.618/0001-60)",
+      "data": "2025-12 a 2026-03 (emissões do JSRI)",
+      "ondeFica": "Fundos.NET (B3), busca por CNPJ do JSRI e do JSRA, aba Regulamento e Ofertas",
+      "porQue": "Diz a ordem de prioridade da cota sênior, o fim da Renda Mínima Garantida de R$ 60 mi e as taxas na estrutura; os slides do JSRE11 não trazem o mecanismo. Não achei esse PDF em fonte aberta sem verificação."
+    }
+  ]
 }

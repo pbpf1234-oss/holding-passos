@@ -870,6 +870,11 @@
    "nome": "Esclarecimento de oscilação atípica (B3)",
    "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=863647",
    "data": "2025-03-24"
+  },
+  {
+   "nome": "Site de RI da Kinea: página do KNRI11 e página do Biosquare (documentos: carta do gestor 11/2026, planilha de fundamentos 10/2026, sumário 05/2026, regulamento, informe trimestral)",
+   "url": "https://www.kinea.com.br/fundos/imobiliarios/biosquare-sao-paulo/",
+   "data": "2026-12-26"
   }
  ],
  "naoConfirmado": [
@@ -878,8 +883,8 @@
   "O fundo não informa o motivo da alta da cota de 18 a 23/12/2026 (nenhum comunicado no período; procurado em: lista do Fundos.NET).",
   "O fundo não informa o nome do inquilino do CD Pouso Alegre ('empresa do setor de consumo') nem a lista de inquilinos além de uma amostra por imóvel (procurado em: gerencial p.5-6, informe trimestral 3T26, DF 06/2026).",
   "O fundo não informa o grupo do devedor NK 089 Empreendimentos e Participações S.A. (CRI Vert de R$ 250 mi) além de 'lastro em debêntures, alienação fiduciária de imóvel e de ações' (procurado em: DF 06/2026, nota 5).",
-  "O fundo não informa o endereço correto da Biosquare: o Fato Relevante diz Rua Capitão Antônio Rosa, 422; o gerencial diz Rua dos Pinheiros, 701 (divergência entre documentos oficiais). E o Botafogo Trade Center: gerencial Rua Prof. Álvaro Rodrigues, 352; informe trimestral Rua Voluntários da Pátria, 113.",
-  "Previsão (estimativa, não documento): RMG da Torre Crystal até cerca de ago/2030; 2ª parcela do Athenas por volta de dez/2026 e 3ª por volta de dez/2027; extraordinário de dez/26 possível, não anunciado."
+  "Previsão (estimativa, não documento): RMG da Torre Crystal até cerca de ago/2030; 2ª parcela do Athenas por volta de dez/2026 e 3ª por volta de dez/2027; extraordinário de dez/26 possível, não anunciado.",
+  "Biosquare: o Fato Relevante (FNET 865148) cita Rua Capitão Antônio Rosa, 422; o gerencial e o site de RI da Kinea citam Rua dos Pinheiros, 701 (o endereço de RI e do gerencial prevalece para exibição). Botafogo Trade Center: gerencial Rua Prof. Álvaro Rodrigues, 352; informe trimestral Rua Voluntários da Pátria, 113 (divergência não explicada). CD Cabreúva: o site de RI diz 'Data de aquisição: Outubro/2019' e as demonstrações financeiras dizem 'adquirido em junho de 2022'."
  ],
  "naoConfirmadoImovel": "O relatório gerencial traz só uma amostra dos principais inquilinos por imóvel; o que o fundo não informa fica como 'o fundo não informa'. Fotos: nenhuma ligada (ver fotosOficiais).",
  "pdfsLidos": [
@@ -997,15 +1002,15 @@
   },
   {
    "item": "Inquilino, valor do aluguel e data de início da receita da Biosquare",
-   "achado": "O fundo não informa. O Fato Relevante de 26/03/2025 diz 'determinada empresa multinacional', locação de toda a torre (7º ao 25º andar, 39.229,18 m² BOMA), conclusão da obra prevista para o 1º trimestre de 2026, carências de aluguel e regras de confidencialidade contratuais, e que não afeta o rendimento no curto prazo. O gerencial de nov/26 não traz inquilino, valor nem início.",
+   "achado": "O fundo não informa. O Fato Relevante de 26/03/2025 diz 'determinada empresa multinacional', locação de toda a torre (7º ao 25º andar, 39.229,18 m² BOMA), conclusão da obra prevista para o 1º trimestre de 2026, carências de aluguel e regras de confidencialidade contratuais, e que não afeta o rendimento no curto prazo. O gerencial de nov/26 não traz inquilino, valor nem início. Procurado também no site de RI da Kinea (página do KNRI11 e página do Biosquare, 26/12/2026): traz endereço Rua dos Pinheiros, 701, expectativa de conclusão no 1º semestre de 2026, ABL 41.930 m², participação de 69%, e nenhum inquilino ou valor.",
    "documento": "Fato Relevante FNET 865148 (p.1); gerencial nov/26 p.5",
    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=865148",
    "pagina": "1",
-   "procuradoEm": "fato relevante, gerencial nov/26, DF 06/2026 (sem menção a Biosquare), informe trimestral 3T26, regulamento"
+   "procuradoEm": "fato relevante, gerencial nov/26, DF 06/2026 (sem menção a Biosquare), informe trimestral 3T26, regulamento, site de RI da Kinea (páginas do fundo e do Biosquare), Planilha de Fundamentos 10/2026 (xlsx sem inquilinos)"
   },
   {
    "item": "Fim da carência de juros do financiamento Bradesco",
-   "achado": "O gerencial diz 18 meses após o término da obra e 133 meses de amortização, mas o fundo não informa a data de término da obra (o Fato Relevante previa 1T2026). O financiamento não aparece no balanço de 06/2026 (sem menção a Bradesco nas notas).",
+   "achado": "O gerencial diz 18 meses após o término da obra e 133 meses de amortização, mas o fundo não informa a data de término da obra (o Fato Relevante previa 1T2026). O financiamento não aparece no balanço de 06/2026 (sem menção a Bradesco nas notas). O site de RI diz 'expectativa de conclusão 1º semestre de 2026' (a mesma informação, sem data de término).",
    "documento": "Gerencial nov/26 p.5; FNET 865148",
    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1399896",
    "pagina": "5",
@@ -1140,5 +1145,13 @@
     "data": "2026-05-27"
    }
   ]
- }
+ },
+ "buscaNoRI": {
+  "data": "2026-12-26",
+  "kinea": "https://www.kinea.com.br/fundos/fundo-imobiliario-kinea-renda-knri11/",
+  "cvmDadosAbertos": "Os dados abertos da CVM para FII (informe mensal, trimestral e anual) já são a base do fundamentos/KNRI11.json. VLMO (negociações de administradores) e FRE (formulário de referência) são de companhias abertas e não existem para FII; o equivalente do FII é o informe anual (diretor responsável, cotas negociadas por ele: zero) e as demonstrações financeiras, já lidos.",
+  "bloqueioDeRobo": "Nenhum: Fundos.NET e site de RI da Kinea abriram sem verificação."
+ },
+ "pdfsParaODono": [],
+ "pdfsParaODonoNota": "Nenhum PDF precisa ser salvo pelo dono: todos os documentos oficiais abriram sem verificação de robô. O que continua sem resposta (inquilino, valor e início do aluguel da Biosquare; término da obra; motivo da alta de 18 a 23/12) o fundo não publica em nenhum documento nem no site de RI; nenhum PDF de terceiros resolveria."
 }

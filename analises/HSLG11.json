@@ -991,8 +991,8 @@
       "documento": "Demonstrações financeiras do exercício 30/06/2026",
       "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1331558",
       "data": "2026-09-28",
-      "paginasLidas": "nenhuma",
-      "naoConseguiLer": "PDF com criptografia AES; falta a biblioteca 'cryptography' (não instalamos). O dono precisa salvar cópia sem proteção."
+      "paginasLidas": "inteiro (texto, pdftotext), em 26/12/2026",
+      "naoConseguiLer": ""
     },
     {
       "documento": "Informes anuais 2024, 2025 e 2026 e trimestrais 2024-2026 da CVM (dados abertos, .zip)",
@@ -1309,10 +1309,13 @@
     "assembleiasPendentes": "Nenhuma assembleia convocada em aberto na lista do Fundos.NET até 26/12/2026 (a próxima AGO por consulta formal costuma ser convocada em outubro).",
     "partesRelacionadas": "Nos documentos lidos: (i) a consultora especializada do fundo é a HSI Gestora de Real Estate Private Equity Ltda., do mesmo grupo da gestora (informe anual CVM 2026); (ii) a gestora também tem equipe de engenharia interna que coordena as obras do Meli (FR de 29/07/2025 e 01/12/2025): 'área de engenharia dedicada aos ativos' (relatório p. 3); (iii) o regulamento exige assembleia (quórum qualificado) para atos de conflito de interesses (Art. 27 XI e Art. 31). Valor pago à consultora e à engenharia interna: o fundo não informa (procurado em: relatórios, informes, regulamento, DRE do relatório: a DRE traz só 'Taxa de Gestão' e 'Outras Despesas'). Despesa com 'consultoria' de R$ 85,7 mil em nov/26 (nota 1 da DRE, p. 6) sem identificar o prestador.",
     "auditor": {
-      "nome": "PricewaterhouseCoopers Auditores Independentes (CNPJ 61.562.112/0009-88)",
-      "troca": "Sem troca nos informes anuais 2024, 2025 e 2026.",
-      "ressalva": "O parecer do auditor sobre as DFs de 30/06/2026 NÃO foi lido (PDF protegido com criptografia AES; ver naoConfirmado). As DFs foram aprovadas em AGO sem ressalva dos cotistas (FNET 1367716). Resposta oficial sobre ressalva: o PDF precisa ser salvo pelo dono.",
-      "fonte": "https://dados.cvm.gov.br/dados/FII/DOC/INF_ANUAL/DADOS/inf_anual_fii_2026.zip"
+      "nome": "Ernst & Young Auditores Independentes (EY), conforme o relatório do auditor das demonstrações de 30/06/2026",
+      "opiniao": "Sem ressalva: 'apresentam adequadamente, em todos os aspectos relevantes' a posição e o desempenho do fundo em 30/06/2026 (DFs, p. 1 do relatório do auditor).",
+      "principalAssuntoDeAuditoria": "Existência e mensuração das propriedades para investimento: R$ 1.742.518 mil a valor justo (fluxo de caixa descontado, avaliador externo), 124,90% do patrimônio líquido; a EY considerou critérios e premissas adequados.",
+      "troca": "O informe anual da CVM 2026 lista PricewaterhouseCoopers como auditor; as DFs de 30/06/2026 foram assinadas pela EY. Qual exercício cada uma auditou e se houve troca: o fundo não informa isso (procurado em: informes anuais 2024-2026 e DFs 30/06/2026).",
+      "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1331558",
+      "data": "2026-12-26",
+      "leitura": "Lido em 26/12/2026 com pdftotext (o arquivo tem proteção, mas o texto abre). Antes constava como não lido."
     },
     "processos": {
       "cvm": "Informe anual CVM 2024, 2025 e 2026: nenhuma linha de processo (judicial, administrativo ou arbitral) registrada para o fundo nas tabelas 'processo' e 'processo_semelhante'. Busca web de 26/12/2026 por processo sancionador ou multa da CVM contra a HSI Gestora ou o HSLG11 não achou nada (portal de processos sancionadores da CVM não consultado diretamente).",
@@ -1509,6 +1512,61 @@
         "url": "https://www.infomoney.com.br/onde-investir/fiis-engatam-seis-meses-seguidos-de-alta-ha-espaco-para-mais-ganhos/",
         "data": "2026-02-02"
       }
-    ]
-  }
+    ],
+    "partesRelacionadasDF": {
+      "taxaAdministracaoApexR$mil": 1009,
+      "taxaGestaoHSIR$mil": 8478,
+      "taxaPerformanceR$mil": 0,
+      "totalGestoraR$mil": 9487,
+      "anoAnteriorTotalR$mil": 9408,
+      "performanceAnteriorR$mil": 774,
+      "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1331558 (nota 22)"
+    },
+    "eventoSubsequenteDF": "Nota 28 das DFs de 30/06/2026: a Casas Bahia protocolou pedido de recuperação judicial em 16/08/2026; os aluguéis de julho/2026 foram integralmente pagos; os de agosto/2026 não tinham sido pagos até a emissão das DFs; os contratos seguem vigentes e a administradora e a gestora acompanham. Nota 21: demanda trabalhista de R$ 162 mil, perda possível, sem provisão. Nota 27: BRL Trust passou a se chamar Apex Group DTVM por AGO/AGE de 01/06/2026.",
+    "casasBahiaRJ": {
+      "fonte": "CVM dados abertos IPE (ipe_cia_aberta_2026.zip), lista oficial de documentos da Grupo Casas Bahia S.A.",
+      "linhaDoTempo": [
+        {
+          "data": "2026-08-16",
+          "documento": "Fato Relevante: Pedido de Recuperação Judicial",
+          "protocolo": "006505IPE160820260145018456-39"
+        },
+        {
+          "data": "2026-08-31",
+          "documento": "Fato Relevante: Deferimento de Tutela de Urgência na Recuperação Judicial",
+          "protocolo": "006505IPE310820260170920575-64"
+        },
+        {
+          "data": "2026-10-19",
+          "documento": "Fato Relevante: Ratificação do Pedido de Recuperação Judicial",
+          "protocolo": "006505IPE191020260101192350-89"
+        },
+        {
+          "data": "2026-10-21",
+          "documento": "Fato Relevante: Deferimento do pedido de Recuperação Judicial",
+          "protocolo": "006505IPE211020260116241989-70"
+        },
+        {
+          "data": "2026-11-11",
+          "documento": "Fato Relevante: Informações financeiras gerenciais mensais de agosto/2026",
+          "protocolo": "006505IPE111120260156061613-95"
+        }
+      ],
+      "observacao": "Só a lista oficial foi lida. O texto dos documentos fica atrás da verificação do RAD (devolve página de verificação, não contornada) e o site de RI da empresa dá 403. Não existe Fato Relevante de 21/12/2026 na lista da CVM até 18/12/2026 (último documento listado); o 'plano de recuperação de 21/12' continua só como notícia, fonte não oficial."
+    }
+  },
+  "pdfsParaODono": [
+    {
+      "documento": "Fato Relevante da Casas Bahia: Deferimento do pedido de Recuperação Judicial (21/10/2026) e, se já protocolado, o plano de recuperação",
+      "data": "2026-10-21",
+      "ondeFica": "RAD da CVM, Grupo Casas Bahia S.A., protocolo 006505IPE211020260116241989-70 (lista oficial em dados.cvm.gov.br, IPE 2026); também no RI da empresa (403 para robô)",
+      "porQue": "A Casas Bahia é 30,5% da receita do HSLG11; o texto diz o que os contratos de locação podem sofrer na recuperação. Link do RAD e site de RI bloqueiam robô."
+    },
+    {
+      "documento": "Fato Relevante da Casas Bahia: informações financeiras gerenciais mensais de agosto/2026 (e as seguintes)",
+      "data": "2026-11-11",
+      "ondeFica": "RAD da CVM, protocolo 006505IPE111120260156061613-95",
+      "porQue": "Mostra o caixa da locatária durante a recuperação, que sustenta ou não o pagamento dos aluguéis do fundo."
+    }
+  ]
 }

@@ -782,8 +782,8 @@
     "Consolidação 2027 (PVBI11, RBRP11, RBRK11, PATC11, BLMO11, TOPP11): ACHADO em fonte oficial, apresentação do gestor de 11/12/2026 (FNET 1409267), status 'Visão 2027', depende de aprovação em assembleia, e gerencial nov/26 p. 9 (AGE em estudo). Termos de troca, data e quórum: o fundo não informa isso (procurado em: gerencial, apresentação, comunicados de 04/12 e 11/12). Fusão também publicada pela imprensa (fonte não oficial) com o mesmo conteúdo.",
     "Aluguel em reais por inquilino e inadimplência: o fundo não informa isso (procurado em: gerencial nov/26 e anteriores, informe mensal e trimestral, fatos relevantes de aquisição).",
     "Resultado da compra do BMLC11 (portfólio de R$ 107,483 mi, ofício CVM 219/2026): o fundo não informa isso (procurado em: gerencial nov/26, lista de documentos do Fundos.NET até 26/12, apresentação de 11/12). A resposta de 23/09/2026 diz que a avaliação independente ainda estava pendente.",
-    "Demonstrações financeiras 2025 do HGRE11 (FNET 1144637): não conseguiu ler. O PDF é criptografado (AES) e este ambiente não abre; o dono precisa salvar uma cópia sem senha. O auditor consta como Ernst & Young pelo informe anual 2025 (FNET 1150656).",
-    "Documentos protocolados depois de 21/12/2026: não conferidos."
+    "Documentos protocolados depois de 21/12/2026: não conferidos.",
+    "RESOLVIDO: Demonstrações financeiras 2025 (FNET 1144637) lidas inteiras com outra ferramenta (pdftotext). Parecer da Ernst & Young de 20/03/2026 sem ressalva; exercício de 2024 auditado por outro auditor (relatório de 26/03/2025), ou seja, houve troca de auditor, motivo não publicado; principal assunto de auditoria: propriedades para investimento R$ 1.556.158 mil (89,14% do PL); nota 18: nenhuma transação com partes relacionadas além da taxa de administração; nota 23: sem eventos subsequentes; o fundo se chamava CSHG Real Estate FII."
   ],
   "fontesNaoOficiais": [
     {
@@ -829,8 +829,8 @@
         "oQueMuda": "Entraram R$ 431,2 mi (2.939.082 cotas a R$ 146,64), menos que o teto: o mercado absorveu 62% do pedido."
       }
     ],
-    "partesRelacionadas": "Coordenador líder da 10ª emissão: Itaú BBA; comissão de R$ 1,83 por cota paga pela gestora, não pelo fundo (FNET 1413984). Cotas de outros fundos da própria Patria em carteira em 31/12/2025 (informe anual 1150656): JSRE11 R$ 9,83 mi (fundo de outra gestora), BTLG11 R$ 7,33 mi, RBRP11 R$ 5,33 mi (RBRP11 está na lista de fusão de 2027), RCRB11 R$ 4,34 mi, KORE11, AIEC11, SARE11 e 2 CRIs. Jatobá: três fundos da casa têm unidades no mesmo prédio (CBOP11, HGRE11 e SPTW11; Forbes, fonte não oficial).",
-    "auditor": "Ernst & Young Auditores Independentes (informe anual 2025, FNET 1150656). Troca de auditor: não identificada. Parecer 2025: não conseguiu ler (PDF criptografado, FNET 1144637).",
+    "partesRelacionadas": "DF 2025, nota 18: o fundo não realizou transações com partes relacionadas além da taxa de administração. Coordenador líder da 10ª emissão: Itaú BBA; comissão de R$ 1,83 por cota paga pela gestora, não pelo fundo (FNET 1413984). Cotas de outros fundos da própria Patria em carteira em 31/12/2025 (informe anual 1150656): JSRE11 R$ 9,83 mi (fundo de outra gestora), BTLG11 R$ 7,33 mi, RBRP11 R$ 5,33 mi (RBRP11 está na lista de fusão de 2027), RCRB11 R$ 4,34 mi, KORE11, AIEC11, SARE11 e 2 CRIs. Jatobá: três fundos da casa têm unidades no mesmo prédio (CBOP11, HGRE11 e SPTW11; Forbes, fonte não oficial).",
+    "auditor": "Ernst & Young Auditores Independentes, parecer de 20/03/2026 sem ressalva sobre 2025 (DF 2025, FNET 1144637, lida inteira). O exercício de 2024 foi auditado por outro auditor (relatório de 26/03/2025): houve troca, motivo não publicado. Principal assunto de auditoria: existência e valor justo das propriedades para investimento (R$ 1.556.158 mil, 89,14% do PL).",
     "processos": [
       {
         "tipo": "CVM",
@@ -922,6 +922,12 @@
         "gravidade": "baixa",
         "fonte": "FNET 1150656",
         "data": "2025-12-31"
+      },
+      {
+        "sinal": "Troca de auditor em 2025 (2024 por outro auditor, 2025 Ernst & Young), sem motivo publicado; os dois pareceres sem ressalva.",
+        "gravidade": "baixa",
+        "fonte": "FNET 1144637",
+        "data": "2026-03-20"
       }
     ],
     "fontes": [
@@ -959,7 +965,14 @@
         "nome": "Forbes Real Estate, coletiva de Abbud (fonte não oficial)",
         "url": "https://forbes.com.br/forbes-money/forbes-real-estate/2026/12/patria-consolida-fiis-escritorios-hgre11/",
         "data": "2026-12-11"
+      },
+      {
+        "nome": "DF 2025 com parecer da Ernst & Young",
+        "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1144637",
+        "data": "2026-03-20"
       }
-    ]
-  }
+    ],
+    "buscaVLMO": "VLMO (negociações de administradores) existe só para companhia aberta, no dados.cvm.gov.br; FII não entra. Procurado também no RI da Patria e nos dados abertos de FII (informe mensal, trimestral e anual): sem formulário equivalente."
+  },
+  "pdfsParaODono": []
 }

@@ -564,10 +564,25 @@
     if (v.url && (v.nome || v.documento || v.titulo)) return `${link(v.url, v.nome || v.documento || v.titulo)}${v.data ? ` <small class="mut">${esc(String(v.data))}</small>` : ''}`;
     return Object.entries(v).filter(([, x]) => x != null && x !== '').map(([k, x]) => typeof x === 'object' ? `<div class="pa-dsub"><b>${esc(rotK(k))}</b>${blocoD(x, nivel + 1)}</div>` : `<div class="sm"><b>${esc(rotK(k))}:</b> ${blocoD(x, nivel + 1)}</div>`).join('');
   }
+  // Agenda e vídeos (dono, 26/12/2026): webcast, entrevista, podcast, gestor, visita; antes = data e link; depois = resumo do especialista
+  const TIPO_EV = { webcast: 'Webcast de resultado', teleconferencia: 'Teleconferência', entrevista: 'Entrevista', podcast: 'Podcast', gestor: 'Gestor comenta o relatório', visita: 'Visita', bcb: 'Banco Central' };
+  function agendaHTML(ctx) {
+    const L = ctx.ag && Array.isArray(ctx.ag.eventos) ? ctx.ag.eventos.filter(e => e && e.ticker === ctx.a.ticker) : [];
+    if (!L.length) return `<div class="card"><div class="pa-h2">Agenda e vídeos</div><p class="sm mut">${ctx.ag ? 'Nenhum evento oficial anotado para este ativo ainda.' : 'A agenda de eventos ainda não foi publicada.'}</p></div>`;
+    const agora = Date.now(), quando = e => { const d = Date.parse(e.inicio); if (!isFinite(d)) return esc(String(e.inicio || 'data a confirmar')); const s = new Date(d); return s.toLocaleDateString('pt-BR') + (/T\d/.test(e.inicio) ? ' às ' + s.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : ' (hora não publicada)'); };
+    const fut = L.filter(e => e.status !== 'realizado' && !(Date.parse(e.inicio) < agora - 864e5)).sort((x, y) => String(x.inicio).localeCompare(String(y.inicio)));
+    const pas = L.filter(e => !fut.includes(e)).sort((x, y) => String(y.inicio).localeCompare(String(x.inicio)));
+    const li = e => { const r = e.resumo && typeof e.resumo === 'object' ? e.resumo : null, v = r ? String(r.veredito || '').toUpperCase() : '';
+      return `<li class="pa-doc"><div><small>${esc(TIPO_EV[e.tipo] || e.tipo || 'Evento')} · ${quando(e)}${e.onde ? ' · ' + esc(e.onde) : ''}</small><b>${esc(e.titulo || '')}</b>${e.quem ? `<small>${esc(e.quem)}</small>` : ''}
+        ${r && r.texto ? `<details class="more"><summary>${v ? `<span class="chip ${v === 'POSITIVO' ? 'ok' : v === 'NEGATIVO' ? 'bad' : 'info'}">${esc(v)}</span> ` : ''}Resumo do especialista</summary><div class="sm" style="white-space:pre-wrap">${esc(String(r.texto))}</div><small class="mut">${esc([r.autor, r.data].filter(Boolean).join(' · '))}</small></details>` : e.status === 'realizado' ? '<small class="mut">Resumo do especialista ainda não saiu.</small>' : ''}</div>
+        <div class="pa-btns" style="margin:0;flex-direction:column">${urlOk(e.link) ? `<a class="btn sm ghost" href="${esc(e.link)}" target="_blank" rel="noopener noreferrer">${e.status === 'realizado' ? 'Ver' : 'Assistir'}</a>` : ''}${urlOk(e.gravacao) && e.gravacao !== e.link ? `<a class="btn sm ghost" href="${esc(e.gravacao)}" target="_blank" rel="noopener noreferrer">Gravação</a>` : ''}${urlOk(e.transcricaoOficial) ? `<a class="btn sm ghost" href="${esc(e.transcricaoOficial)}" target="_blank" rel="noopener noreferrer">Transcrição</a>` : ''}</div></li>`; };
+    return `<div class="card"><div class="pa-h2">Agenda e vídeos</div>${fut.length ? `<p class="sm"><b>Próximos</b></p><ul class="pa-docs">${fut.map(li).join('')}</ul>` : ''}${pas.length ? `<p class="sm"><b>Já aconteceram</b></p><ul class="pa-docs">${pas.slice(0, 12).map(li).join('')}</ul>` : ''}
+      <p class="sm mut">Só canais oficiais da empresa, da gestora, do Banco Central, ou visitas com fonte. O aviso no celular sai na véspera e cerca de 1 hora antes.</p></div>`;
+  }
   function abaDossie(ctx) {
     const an = ctx.an, d = an && an.dossie, c = an && an.comparacao;
-    if (!d && !c) return semDadoCard('Dossiê', 'O especialista ainda não montou o dossiê de gestão e sinais de alerta deste ativo.');
-    let h = '';
+    let h = agendaHTML(ctx);
+    if (!d && !c) return h + semDadoCard('Dossiê', 'O especialista ainda não montou o dossiê de gestão e sinais de alerta deste ativo.');
     if (d) {
       const GR = { alta: ['bad', 'alto'], media: ['warn', 'médio'], 'média': ['warn', 'médio'], baixa: ['info', 'baixo'] };
       const sin = Array.isArray(d.sinais) ? d.sinais.filter(Boolean).slice().sort((x, y) => ['alta', 'media', 'média', 'baixa'].indexOf(String(x.gravidade || '').toLowerCase()) - ['alta', 'media', 'média', 'baixa'].indexOf(String(y.gravidade || '').toLowerCase())) : [];
@@ -597,10 +612,10 @@
       box.innerHTML = `<div class="pa-top">${logoHTML(a.ticker, 'lg')}<div><b>${esc(a.ticker)}</b><small>${esc(a.nome || '')}${a.setor && a.setor !== '—' ? ' · ' + esc(a.setor) : ''}</small></div><div class="pa-px"><b>${num(a.precoVivo) && a.precoVivo > 0 ? brl(a.precoVivo) : num(a.preco) && a.preco > 0 ? brl(a.preco) : sd()}</b>${a.pesos && num(a.pesos.carteiraAtual) ? `<small>você tem ${nf(a.pesos.carteiraAtual, 1)}% da carteira</small>` : ''}</div></div>
         <nav class="pa-abas" role="tablist">${ABS.map(([k, n]) => `<button role="tab" data-paaba="${k}">${esc(n)}</button>`).join('')}</nav><div class="pa-corpo"><p class="sm mut">Carregando…</p></div>`;
       const T = a.ticker;
-      const [f, cl, an, ex, ev, co] = await Promise.all([carregar('fundamentos/' + T + '.json'), carregar('cotacoes_longas.json'), carregar('analises/' + T + '.json'), carregar('explicacoes.json'), carregar('proventos_eventos.json'), carregar('comunicados/' + T + '.json')]);
+      const [f, cl, an, ex, ev, co, ag] = await Promise.all([carregar('fundamentos/' + T + '.json'), carregar('cotacoes_longas.json'), carregar('analises/' + T + '.json'), carregar('explicacoes.json'), carregar('proventos_eventos.json'), carregar('comunicados/' + T + '.json'), carregar('agenda_eventos.json')]);
       if (perfisCarregar) { try { perfisCarregar(); } catch (e) { } }
       const seguro = (fn, x) => { try { return fn(x); } catch (e) { return null; } };
-      const ctx = { a, f: seguro(norm, f), cl: seguro(normCot, cl), an, ex, ev, co, aba: abaIni || 'geral', perCot: 1, perComp: 5, indSel: 'lucro' };
+      const ctx = { a, f: seguro(norm, f), cl: seguro(normCot, cl), an, ex, ev, co, ag, aba: abaIni || 'geral', perCot: 1, perComp: 5, indSel: 'lucro' };
       const corpo = $('.pa-corpo', box), nav = $('.pa-abas', box), topo = box.closest('.addpg') && $('.add-top', box.closest('.addpg'));
       if (topo) nav.style.top = topo.offsetHeight + 'px';   // abas grudam logo abaixo do cabeçalho (não cobrem o Voltar)
       const pintar = () => {

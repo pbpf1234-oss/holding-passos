@@ -2509,8 +2509,7 @@
   "Aluguel por imóvel: o fundo não informa isso (procurado em: relatório, demonstrações, informe anual; o informe trimestral traz só o peso por imóvel).",
   "Área do imóvel M3 Storage Santos: o fato relevante de 29/06/2026 (doc. 1231782) diz 4.505 m² e o anexo do relatório diz 2.439 m². Os dois documentos são do próprio fundo e divergem; a diferença não é explicada em nenhum deles (não resolvido).",
   "Rendimento do 1S27 (guidance): previsão, ainda não divulgada; fica como estimativa.",
-  "Ata da assembleia de 30/04/2026 com texto integral: o documento 1186100 não tem texto extraível (imagem). O sumário das decisões (doc. 1177448) traz o resultado; o dono pode salvar o PDF 1186100 se quiser a ata completa.",
-  "Instrumento de alteração do regulamento (doc. 934615) e emissão: PDF criptografado (AES) que a ferramenta atual não abre sem o pacote \"cryptography\"; não lido. O regulamento vigente (doc. 934617) não foi relido nesta rodada."
+  "Instrumento de alteração do regulamento (doc. 934615, 27/06/2025): criptografado em AES também na cópia do site de RI da Rio Bravo; não lido. Sem pendência: o que ele faz (adaptação à Resolução CVM 175) está no comunicado de 27/06/2025 (doc. 934635, lido) e o texto resultante é o regulamento vigente (doc. 934617)."
  ],
  "pdfsLidos": [
   {
@@ -2568,6 +2567,13 @@
    "data": "2026-12-21",
    "paginasLidas": "texto integral extraído do PDF e lido por busca dirigida nos trechos citados: abertura, resumo e dados de cada operação",
    "naoConseguiLer": []
+  },
+  {
+   "documento": "Ata da consulta formal nº 01/2026 (cópia do site de RI)",
+   "url": "https://docs.riobravo.com.br/RBVA11/assembleia/assembleia-2026%2016:00-04-30-1186100.pdf",
+   "data": "2026-04-30",
+   "paginasLidas": "1 a 4 (todas, imagem de cada página)",
+   "naoConseguiLer": []
   }
  ],
  "resolvidos": [
@@ -2618,12 +2624,20 @@
    "data": "2026-12-21",
    "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416818",
    "onde": "cada documento citado"
+  },
+  {
+   "item": "Ata completa da consulta formal nº 01/2026 (doc. 1186100)",
+   "resposta": "Lida inteira (4 páginas, imagem digitalizada, do site de RI da Rio Bravo): presença de 1,33% das cotas; demonstrações de 2025 aprovadas por 0,91%; comitê eleito por 0,77% a 0,81%; mandato único de 1 ano com reeleição; mesa com Matheus Borgato (presidente) e Geovanni Araujo (secretário); mesmo resultado do sumário.",
+   "documento": "Ata de AGO/E por consulta formal",
+   "data": "2026-04-30",
+   "url": "https://docs.riobravo.com.br/RBVA11/assembleia/assembleia-2026%2016:00-04-30-1186100.pdf",
+   "onde": "páginas 1 a 4, site de RI da Rio Bravo (docs.riobravo.com.br)"
   }
  ],
  "dossie": {
   "quemManda": "Administradora: Rio Bravo Investimentos Distribuidora de Títulos e Valores Mobiliários Ltda. (CNPJ 72.600.026/0001-81). Gestora: Rio Bravo Investimentos Ltda. (CNPJ 03.864.607/0001-08), mesma casa e mesmo endereço (Av. Chedid Jafet, 222, São Paulo). Diretor responsável perante a CVM: Paulo André Porto Bilyk, na função desde 01/07/1994, CIO da Rio Bravo desde 2015 e CEO desde 2019 (informe anual 2025, doc. 1166886). Custodiante: Banco Itaú. Formador de mercado: XP Investimentos no informe anual 2025 e, em comunicado de 16/09/2026, Suno Desenvolvimento Ltda. (troca de formador). A Moody's Local atribuiu ao fundo o rating REF-2.br (segundo nível de cinco) em 14/09/2026. Mudança de administradora, gestora ou diretor responsável nos documentos de 06/2025 a 12/2026: não encontrada. Taxa: 0,651% a.a. sobre o valor de mercado (relatório 11/2026).",
   "negociacoes": "O diretor responsável declara 0 cota detida, 0 comprada e 0 vendida (informe anual 2025). O informe lista dois fatos com a própria administradora como contraparte em 31/12/2025: venda de cotas de RBED11 (R$ 4,57 mi) e SHPH11 (R$ 1,10 mi) à Rio Bravo DTVM, autorizadas em assembleia de 14/04/2020. Um cotista pessoa jurídica detém 6% das cotas (16.278.790); o nome não é publicado. Compras de cotas pela gestora ou por ligadas nos últimos 12 meses: o fundo não informa (procurado em: informe anual, demonstrações, fatos relevantes e comunicados).",
-  "atas": "Consulta formal nº 01/2026 (convocada em 31/03/2026, encerrada em 30/04/2026): demonstrações de 2025 aprovadas por cotistas que representam só 0,91% das cotas; Comitê Consultivo eleito com Flavia Venturoli Pettena, Valdir da Silva Milani e Adailton Cesar da Costa Martins (indicados pelos cotistas, 0,77% a 0,81% das cotas) e Anita Scal e Alexandre Rodrigues de Oliveira (indicados pela administradora). O comitê é consultivo, não deliberativo. A administradora abriu candidaturas em 16/03/2026. Doc. 1177448, 1152023 e 1139032.",
+  "atas": "Consulta formal nº 01/2026 (convocada em 31/03/2026, encerrada em 30/04/2026): demonstrações de 2025 aprovadas por cotistas que representam só 0,91% das cotas; Comitê Consultivo eleito com Flavia Venturoli Pettena, Valdir da Silva Milani e Adailton Cesar da Costa Martins (indicados pelos cotistas, 0,77% a 0,81% das cotas) e Anita Scal e Alexandre Rodrigues de Oliveira (indicados pela administradora). O comitê é consultivo, não deliberativo. A administradora abriu candidaturas em 16/03/2026. Doc. 1177448, 1152023 e 1139032. A ata completa (doc. 1186100, lida no site de RI) registra presença de 1,33% das cotas na consulta formal.",
   "partesRelacionadas": "Nota 38 das demonstrações 2025: negociou cotas de fundos geridos pela mesma casa (Rio Bravo Renda Corporativa R$ 1,48 mi, Pateo Higienópolis R$ 1,56 mi, Fundo de Fundos R$ 5,14 mi, Tellus Renda Logística R$ 3,18 mi; total R$ 11,36 mi contra R$ 15,92 mi em 2024) e pagou taxas à Rio Bravo (gestão R$ 4,70 mi, administração líquida R$ 2,72 mi, escrituração R$ 1,28 mi). Saldo a pagar à Rio Bravo em 31/12/2025: R$ 835 mil. Parte das compras de 2026 foi paga com cotas do fundo (Estácio e PBKids), o que torna vendedores cotistas.",
   "auditor": "RSM Brasil Auditores Independentes Ltda. (CRC 2SP-030.002/O-7); contador responsável Raphael Teixeira Maciel (CRC 1SP-302.257/O-5). Opinião sem ressalva em 31/03/2026, com ênfase sobre registro de imóveis em cartório e principal assunto de auditoria sobre o valor justo das propriedades. Troca de auditor: não encontrada nos documentos do período.",
   "processos": "Demonstrações 2025 (nota de demandas judiciais): processos cíveis contra o fundo com perda possível de R$ 3,83 mi (R$ 4,12 mi em 2024) e nenhum com perda provável (R$ 18 mil em 2024). Processo administrativo ou multa da CVM contra o fundo ou o diretor responsável: o informe anual 2025 traz o campo de condenações em branco; nenhum aparece nos comunicados.",
@@ -2677,5 +2691,6 @@
    "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1406802"
   ],
   "data": "2026-12-26"
- }
+ },
+ "pdfsParaODono": []
 }

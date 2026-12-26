@@ -1380,7 +1380,7 @@
   "Cidade do CD Mercado Livre: o fundo não informa isso (procurado em: relatório gerencial 11/2026, 66 documentos do Fundos.NET de 06/2025 a 12/2026 (fatos relevantes, comunicados, atas, ofertas, prospecto da 8ª emissão), informe anual e regulamento). O relatório diz Ribeirão Preto e o cadastro da CVM diz Cravinhos; o fato relevante da Shopee (17/03/2026) cita Ribeirão Preto só como cidade próxima de outro imóvel. Divergência não resolvida.",
   "Atento (Del Castilho): contrato típico ou atípico após a renovação: o fundo não informa isso (procurado em: relatório gerencial 11/2026, 66 documentos do Fundos.NET de 06/2025 a 12/2026 (fatos relevantes, comunicados, atas, ofertas, prospecto da 8ª emissão), informe anual e regulamento). A tabela do relatório lista o contrato como atípico e a nota diz que renovou e virou típico até jul/2031; nenhum fato relevante trata da renovação. Dois textos do próprio relatório se contradizem.",
   "LTV de cada CRI: o fundo não informa isso (procurado em: relatório e informe anual; as demonstrações de 30/06/2026 (doc. 1331812) estão em PDF criptografado que a ferramenta atual não abre).",
-  "Demonstrações financeiras de 30/06/2026 (doc. 1331812): PDF criptografado em AES; leitura exige o pacote Python \"cryptography\" (instalação depende do dono) ou o dono salvar o PDF. O auditor e a diretoria vieram do informe anual.",
+  "Demonstrações financeiras de 30/06/2026 (doc. 1331812): o PDF é criptografado em AES e não abre sem o pacote \"cryptography\". Dados abertos da CVM (dfin_fii_2026.csv) informam o parecer do auditor: \"Sem ressalva e sem ênfase\" (entrega em 28/09/2026). Notas explicativas (CRIs, LTV, partes relacionadas): não lidas; o site da gestora/RI não publica o arquivo e a CVM só traz o link do próprio Fundos.NET.",
   "Resultado de dezembro com o lucro da FEMSA e a entrada da Carandá: previsão; o fundo só divulga no relatório de dezembro. Fica como estimativa.",
   "Distribuição por locatário consolidado (soma de empreendimentos do mesmo grupo): o fundo não informa isso (procurado em: relatório; o cálculo por locatário consolidado é da casa, não do fundo).",
   "Resposta do cotista majoritário do TSER11 e demais fundos investidos: o fundo não informa isso (procurado em: informe anual traz só as cotas e o valor justo)."
@@ -1500,7 +1500,7 @@
   "negociacoes": "Diretor responsável: 0 cota detida, comprada e vendida (informe anual). Em 30/06/2025 e 01/07/2025 o fundo comprou do próprio grupo do BTG: CRI com aplicação Selic (R$ 128,1 mi, contraparte Banco BTG Pactual), cotas do Alianza Digital Realty FII (R$ 130,1 mi) e cotas do BTG Pactual Yield DI (R$ 100,7 mi + R$ 1,6 mi), todas autorizadas em assembleia de 30/06/2022. Três cotistas pessoa jurídica detêm cada um entre 5% e 10% das cotas (20,6% no conjunto, 33,95 milhões de cotas); os nomes não são publicados. Compras de cotas da própria gestora ou de ligadas nos últimos 12 meses: o fundo não informa (procurado em: informe anual e comunicados).",
   "atas": "AGO em 13/11/2026 (manifestação de voto até 06/11): aprovou as demonstrações auditadas do exercício encerrado em 30/06/2026 (doc. 1385423). AGEs por consulta formal: 20/10/2026 (aprovou a 9ª emissão, doc. 1355258), 01/09/2026 (termo de apuração, doc. 1307367), 29/05/2026 (doc. 1208104) e 27/10/2025 (doc. 1020955); modernização do regulamento proposta em 12/05/2026 (docs. 1187634, 1187636, 1189700). Regulamento vigente de 29/05/2026 (doc. 1209828).",
   "partesRelacionadas": "Informe anual: compra de CRI com aplicação Selic, cotas do Alianza Digital Realty FII e cotas de fundo DI do BTG em 30/06/2025 (R$ 128,1 mi, R$ 130,1 mi e R$ 100,7 mi), com administradora e gestão no mesmo grupo; carteira inclui ainda DEVANT, Fator Verita, GGR Covepi e Inter Logístico (FIIs de terceiros). O ALZR11 é cotista majoritário do TSER11 (Prime Offices), que comprou o Oscar Freire Office. Parte do pagamento do Carandá e de outras compras usa recursos das emissões.",
-  "auditor": "KPMG Auditores Independentes (CNPJ 57.755.217/0001-29), segundo o informe anual de 28/09/2026. Parecer e notas das demonstrações de 30/06/2026: não lidos (PDF criptografado, doc. 1331812). Troca de auditor: não encontrada.",
+  "auditor": "KPMG Auditores Independentes (CNPJ 57.755.217/0001-29), segundo o informe anual de 28/09/2026. Parecer das demonstrações de 30/06/2026: sem ressalva e sem ênfase, segundo os dados abertos da CVM (dfin_fii_2026.csv); notas explicativas não lidas (PDF criptografado, doc. 1331812). Troca de auditor: não encontrada.",
   "processos": "Prospecto da 8ª emissão (informe anual anexo): \"Relação de processos judiciais, não sigilosos e relevantes: não possui informação apresentada\" (itens 7, 8 e 9). Processo da CVM contra o fundo ou a gestora: não encontrado nos documentos do período.",
   "politica": "Não se aplica.",
   "entrevistas": "Cartas aos cotistas de 06/2025 a 12/2026 (docs. 921410, 958907, 1051501, 1065759, 1140971, 1192249, 1223699, 1260198, 1323324, 1414859): comentário mensal da gestora, já considerado na análise. Entrevista externa do gestor: não encontrada em fonte oficial.",
@@ -1554,5 +1554,13 @@
    "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1209828"
   ],
   "data": "2026-12-26"
- }
+ },
+ "pdfsParaODono": [
+  {
+   "documento": "Demonstrações financeiras do ALZR11, exercício encerrado em 30/06/2026 (com notas explicativas e parecer da KPMG)",
+   "data": "2026-09-28",
+   "ondeFica": "Fundos.NET (fnet.bmfbovespa.com.br), documento 1331812: Informes Periódicos > Demonstrações Financeiras; o link também consta de dados.cvm.gov.br/dados/FII/DOC/DFIN/DADOS/dfin_fii_2026.csv",
+   "porQue": "O PDF vem com criptografia AES que a ferramenta não abre; o site da gestora não tem cópia pública e a CVM só aponta para o mesmo arquivo. É onde estão as notas dos CRIs (garantia, LTV), partes relacionadas e contingências. Alternativa: o dono autorizar a instalação do pacote Python \"cryptography\"."
+  }
+ ]
 }

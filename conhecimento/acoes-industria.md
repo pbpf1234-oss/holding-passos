@@ -218,3 +218,10 @@ _Dica para ficar de olho. Nunca entra sozinha na carteira nem no plano._
 - **Método que funcionou:** RAD da CVM costuma devolver a tela "ENET Download" (HTML), mas o site de RI (`ri.weg.net`, links `api.mziq.com/mzfilemanager/...`) entrega o PDF do mesmo comunicado; usar o RI primeiro. Relatórios anuais e DFP ficam em `ri.weg.net/informacoes-financeiras/relatorios-anuais/`. O Formulário de Referência não está listado nas páginas do RI que abri (a ata de 19/05/2026 diz que foi aprovado).
 - **Pendente (o dono precisa salvar do RAD, eu não contorno):** valores mobiliários mensais de 12/2025 a 05/2026 e 07-11/2026; atas do Conselho de 28/04, 19/05, 16/09 e 04/02/2026; AGO e ata do Conselho Fiscal de 23/04/2026. Entrevistas e podcasts fora do RI: não pesquisados.
 - **Recomendação:** não muda. AGUARDAR WEGE3, teto 5%, preço máximo R$ 14,27.
+
+### Lição (26/12/2026, 4ª passada): dados abertos da CVM antes de pedir PDF ao dono
+- `dados.cvm.gov.br/dados/CIA_ABERTA/DOC/VLMO/DADOS/vlmo_cia_aberta_con_AAAA.zip` traz o CONTEÚDO das negociações (por cargo, mês, quantidade, preço, volume); o arquivo sem `con` é só índice. WEG dez/2025-nov/2026: controlador e ligados vendeu 11,8 mi ações (R$ 591,7 mi) e comprou 2,7 mi (R$ 120,2 mi); Conselho sem movimento; Diretoria só comprou 7.300.
+- `.../FRE/DADOS/fre_cia_aberta_2026.zip`: auditor com justificativa (PwC por rotatividade, Res. CVM 23; KPMG desde 03/2021 substituindo Deloitte), posição acionária e distribuição do capital (free float 34,796% em 23/04/2026; 359.032 PF). Partes relacionadas veio vazio; processos não estão em tabela.
+- O site de RI da WEG não tem seção de atas, governança nem Formulário de Referência (só resultados, comunicados, relatórios anuais, WEG Day, downloads).
+- Ata do Comitê de Auditoria nº 33 (19/10/2026) lida: PwC sem fraude nem deficiência significativa.
+- Pendente ao dono (3 itens, em `pdfsParaODono`): Formulário de Referência completo, atas AGO e CA de 28/04 e 19/05, ata CA 16/09.
