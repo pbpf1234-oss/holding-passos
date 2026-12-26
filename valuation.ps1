@@ -12,7 +12,8 @@ function Brl([double]$v) { 'R$ ' + (Rnd $v 2).ToString('N2', [Globalization.Cult
 
 $P = ReadJson (Join-Path $root 'premissas.json')
 $outPath = Join-Path $root 'carteira_dados.json'
-$old = $null; if (Test-Path $outPath) { try { $old = ReadJson $outPath } catch { Write-Host "ERRO: carteira_dados.json existente nao pode ser lido (alertas, boletim, analises e ideias seriam perdidos). Corrija ou restaure o arquivo (git checkout) e rode de novo."; exit 1 } }
+$old = $null; if (Test-Path $outPath) { try { $old = ReadJson $outPath } catch { $old = $null }
+  if ($null -eq $old -or $old -isnot [pscustomobject] -or -not ($old.PSObject.Properties.Name -contains 'ativos')) { Write-Host "ERRO: carteira_dados.json existente esta ilegivel, vazio ou sem a lista de ativos (alertas, boletim, analises e ideias seriam perdidos). Restaure o arquivo (git checkout -- carteira_dados.json) e rode de novo."; exit 1 } }
 
 $KE_MIN = 0.13; $G_MAX = 0.04; $MS = 0.20   # $MS = piso de 20% (FIIs e acoes sem nota Buffett)
 $fx = [double]$P.fx

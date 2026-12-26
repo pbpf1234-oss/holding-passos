@@ -54,7 +54,16 @@ function gravarRaiz(texto, nome, valor) {
 
 // Desfazer duravel: id ainda nao aplicado entra em lancamentosCancelados (nunca mais aplica);
 // id ja aplicado entra em lancamentosConciliar (o Comite precisa conferir; nada e revertido sozinho).
+// Migracao da linhagem ANTES dos cancelamentos da rodada: o que ja estava cancelado quando a linhagem passou a existir vira _legado
+// (correcao dessas raizes = conciliar). Vale tambem para linhagem antiga sem o campo _legado.
+function migrarLinhagem(texto) {
+  const P = JSON.parse(texto), L = P.lancamentosLinhagem;
+  if (L && typeof L === 'object' && Array.isArray(L._legado)) return texto;
+  const canc = (P.lancamentosCancelados || []).map(String);
+  return gravarRaiz(texto, 'lancamentosLinhagem', { ...(L && typeof L === 'object' ? L : {}), _legado: canc });
+}
 function registrarCancelados(texto, ids) {
+  texto = migrarLinhagem(texto);
   const P = JSON.parse(texto), ap = new Set((P.lancamentosAplicados || []).map(String));
   const canc = new Set((P.lancamentosCancelados || []).map(String)), conc = new Set((P.lancamentosConciliar || []).map(String));
   let novos = 0, conciliar = 0;
@@ -212,12 +221,14 @@ const canonJSON = v => JSON.stringify(v, (k, x) => x && typeof x === 'object' &&
 function decidirSubstituicoes(texto, ops) {
   const P0 = JSON.parse(texto), S = k => new Set((P0[k] || []).map(String));
   const apl0 = S('lancamentosAplicados'), canc0 = S('lancamentosCancelados'), conc0 = S('lancamentosConciliar');
-  const linh = JSON.parse(JSON.stringify(P0.lancamentosLinhagem || { _legado: [...canc0] }));   // 1a vez: raizes ja canceladas antes da linhagem ficam como legado (correcao delas = conciliar)
-  const legado = new Set((linh._legado || []).map(String));
+  const linh = JSON.parse(JSON.stringify(P0.lancamentosLinhagem || {}));
+  if (!Array.isArray(linh._legado)) linh._legado = [...canc0];   // sem migracao previa: conservador (todo cancelado conta como legado)
+  const legado = new Set(linh._legado.map(String));
+  const assin = linh._assin && typeof linh._assin === 'object' ? linh._assin : (linh._assin = {});   // id aplicado -> conteudo: variante posterior divergente = conciliar
   const conc = new Set(), ver = {};
   const chave = o => { const c = { ...o }; delete c.tickerCanon; if (c.taxas === 0) delete c.taxas; return canonJSON(c); };
   const unicas = [];
-  for (const o of ops) { const id = String(o.id); if (!(id in ver)) { ver[id] = chave(o); unicas.push(o); } else if (ver[id] !== chave(o)) conc.add(id); }
+  for (const o of ops) { const id = String(o.id); if (!(id in ver)) { ver[id] = chave(o); unicas.push(o); } else if (ver[id] !== chave(o)) conc.add(id); if (apl0.has(id) && assin[id] && assin[id] !== chave(o)) conc.add(id); }
   const cad = o => [...new Set((Array.isArray(o.cadeia) ? o.cadeia : []).map(String).concat(o.substitui ? [String(o.substitui)] : []))];
   const raiz = o => cad(o)[0];
   const vivas = unicas.filter(o => !canc0.has(String(o.id)) && !apl0.has(String(o.id)));   // aplicada ja foi decidida: nao reabre nem disputa
@@ -234,9 +245,9 @@ function decidirSubstituicoes(texto, ops) {
   const resto = vivas.filter(o => !conc.has(String(o.id)) && !ancestrais.has(String(o.id)) && !apl0.has(String(o.id)) && (!o.substitui || cad(o).every(x => canc0.has(x))));
   // grava a linhagem: correcao aceita e disputas por raiz
   let mudouL = false;
-  for (const o of resto) if (o.substitui) { const r = raiz(o); linh[r] = { aceita: String(o.id), disputa: (linh[r] && linh[r].disputa) || [] }; mudouL = true; }
+  for (const o of resto) { assin[String(o.id)] = chave(o); mudouL = true; if (o.substitui) { const r = raiz(o); linh[r] = { aceita: String(o.id), disputa: (linh[r] && linh[r].disputa) || [] }; } }
   for (const o of vivas) if (o.substitui && conc.has(String(o.id))) { const r = raiz(o); linh[r] = linh[r] || { aceita: null, disputa: [] }; if (!linh[r].disputa.includes(String(o.id))) { linh[r].disputa.push(String(o.id)); mudouL = true; } }
-  if (mudouL || !P0.lancamentosLinhagem) texto = gravarRaiz(texto, 'lancamentosLinhagem', linh);
+  if (mudouL || !P0.lancamentosLinhagem || !Array.isArray((P0.lancamentosLinhagem || {})._legado)) texto = gravarRaiz(texto, 'lancamentosLinhagem', linh);
   const novosConc = [...conc].filter(x => !conc0.has(x));
   if (novosConc.length) texto = gravarRaiz(texto, 'lancamentosConciliar', [...conc0, ...novosConc]);
   const aguardando = vivas.filter(o => !conc.has(String(o.id)) && !resto.includes(o) && !apl0.has(String(o.id))).length;
@@ -335,4 +346,4 @@ function main(argv) {
   } catch (e) { console.error('ERRO (nada foi gravado): ' + e.message); return 1; }
 }
 if (require.main === module) process.exit(main(process.argv));
-module.exports = { canonJSON, decidirSubstituicoes, assinatura, aplica, lerOps, lerCaixa, aplicarCaixa, aplicarNoTexto, cadastrar, lerTesouro, lerRevCaixa, registrarCancelados, decidirCaixas, gravarRaiz, caixaComOrigem, rnd };
+module.exports = { migrarLinhagem, canonJSON, decidirSubstituicoes, assinatura, aplica, lerOps, lerCaixa, aplicarCaixa, aplicarNoTexto, cadastrar, lerTesouro, lerRevCaixa, registrarCancelados, decidirCaixas, gravarRaiz, caixaComOrigem, rnd };

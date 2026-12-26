@@ -65,7 +65,9 @@ if (-not (Test-Path $claude)) { $c = Get-Command claude -ErrorAction SilentlyCon
 git fetch origin 2>&1 | ForEach-Object { Log ('git: ' + $_) }
 if ($LASTEXITCODE -ne 0) { Log 'git fetch falhou - nao vou resetar'; Send-Ntfy 'Holding PP - robo falhou' 'git fetch origin falhou (rede ou credenciais). Nada foi alterado.' 4 @('warning'); exit 1 }
 # seguranca: o reset --hard apagaria commits locais ainda nao enviados. Se houver, tenta enviar; se nao conseguir, NAO reseta.
-$ahead = [int]((git rev-list --count origin/main..HEAD 2>$null) | Select-Object -First 1)
+$aheadTxt = (git rev-list --count origin/main..HEAD 2>$null | Select-Object -First 1)
+if ($LASTEXITCODE -ne 0 -or -not ([string]$aheadTxt -match '^\d+$')) { Log 'git rev-list falhou - nao vou resetar'; Send-Ntfy 'Holding PP - robo falhou' 'Nao consegui contar os commits locais (git rev-list). Nada foi alterado.' 4 @('warning'); exit 1 }
+$ahead = [int]$aheadTxt
 if ($ahead -gt 0) {
   Log "$ahead commit(s) locais ainda nao enviados - tentando git push antes do reset"
   git branch -f backup-pre-reset HEAD 2>&1 | Out-Null
@@ -74,11 +76,31 @@ if ($ahead -gt 0) {
 }
 git reset --hard origin/main 2>&1 | ForEach-Object { Log ('git: ' + $_) }
 if ($LASTEXITCODE -ne 0) { Log 'git reset --hard falhou'; Send-Ntfy 'Holding PP - robo falhou' 'git fetch/reset --hard origin/main falhou (rede ou credenciais).' 4 @('warning'); exit 1 }
-# sobras nao rastreadas de rodada reprovada (pareceres e memoria dos especialistas) nao podem entrar no proximo commit
-git clean -fdq -- conhecimento pareceres/especialistas 2>&1 | Out-Null
+# arquivos nao rastreados que ja existiam ANTES da rodada (rascunhos do dono ou de outra sessao): nunca sao apagados nem commitados pelo robo
+$pastasRodada = @('conhecimento', 'pareceres') | Where-Object { Test-Path (Join-Path $root $_) }
+$preNaoRastreados = @()
+if ($pastasRodada) {
+  $preNaoRastreados = @(git ls-files --others --exclude-standard -- @pastasRodada 2>$null)
+  if ($LASTEXITCODE -ne 0) { Log 'git ls-files falhou'; Send-Ntfy 'Holding PP - robo falhou' 'Nao consegui listar os arquivos locais (git ls-files). Nada foi alterado.' 4 @('warning'); exit 1 }
+}
+function Novos-Da-Rodada {
+  if (-not $pastasRodada) { return @() }
+  $agora = @(git ls-files --others --exclude-standard -- @pastasRodada 2>$null)
+  if ($LASTEXITCODE -ne 0) { throw 'git ls-files falhou' }
+  return @($agora | Where-Object { $preNaoRastreados -notcontains $_ })
+}
+# descarta SO o que a rodada gerou: rastreados voltam ao HEAD (origin/main do inicio); nao rastreados novos sao apagados; os de antes ficam
 function Descartar-Rodada {
-  git checkout -- carteira_dados.json premissas.json relatorio_aporte_mensal.md conhecimento 2>&1 | Out-Null
-  git clean -fdq -- conhecimento pareceres/especialistas 2>&1 | Out-Null
+  try {
+    $rastreados = @('carteira_dados.json', 'premissas.json', 'relatorio_aporte_mensal.md', 'conhecimento', 'pareceres') | Where-Object { (git ls-files -- $_ 2>$null) }
+    if ($rastreados) { git checkout HEAD -- @rastreados 2>&1 | ForEach-Object { Log ('git: ' + $_) }; if ($LASTEXITCODE -ne 0) { throw 'git checkout falhou' } }
+    foreach ($f in (Novos-Da-Rodada)) { Remove-Item -LiteralPath (Join-Path $root $f) -Force -ErrorAction Stop }
+    Log 'Rodada descartada (so o que ela gerou).'
+  } catch {
+    Log ('DESCARTE FALHOU: ' + $_)
+    Send-Ntfy 'Holding PP - descarte falhou' 'A rodada foi reprovada e o descarte automatico falhou. Nada foi publicado, mas o PC ficou com alteracoes locais: confira antes da proxima rodada.' 4 @('warning')
+    exit 6
+  }
 }
 
 # ---------- montar prompt ----------
@@ -97,6 +119,7 @@ Add-Content -Path $log -Value ($out | Out-String) -Encoding UTF8
 Log ("claude terminou rc=$rc em " + [int]((Get-Date) - $ini).TotalMinutes + ' min')
 
 if ($rc -ne 0) {
+  Descartar-Rodada
   Send-Ntfy 'Holding PP - robo 18h30 falhou' ("O Claude Code saiu com codigo $rc. Veja logs\robo_" + $hoje.ToString('yyyy-MM-dd') + '.log no PC.') 4 @('warning')
   exit $rc
 }
@@ -143,10 +166,16 @@ Log 'validar_dados.ps1: ZERO DIVERGENCIAS'
 $tipo = if ($Modo -eq 'mensal') { 'Comite Mensal' } else { 'Cobertura diaria' }
 if (-not $SemPush) {
   $alvos = @('carteira_dados.json', 'premissas.json', 'relatorio_aporte_mensal.md', 'conhecimento', 'pareceres/especialistas') | Where-Object { Test-Path (Join-Path $root $_) }
-  git add -A -- @alvos 2>&1 | ForEach-Object { Log ('git: ' + $_) }
-  if ($LASTEXITCODE -ne 0) { Log 'git add falhou'; Send-Ntfy 'Holding PP - robo nao publicou' 'git add falhou; nada foi publicado. Veja o log.' 4 @('warning'); exit 5 }
+  # rastreados alterados + nao rastreados NOVOS desta rodada (rascunhos que ja existiam antes ficam fora do commit)
+  $okAdd = $true
+  git add -u -- @alvos 2>&1 | ForEach-Object { Log ('git: ' + $_) }; if ($LASTEXITCODE -ne 0) { $okAdd = $false }
+  try { $novos = @(Novos-Da-Rodada | Where-Object { $_ -like 'conhecimento/*' -or $_ -like 'pareceres/especialistas/*' }) } catch { $novos = @(); $okAdd = $false }
+  if ($okAdd -and $novos) { git add -- @novos 2>&1 | ForEach-Object { Log ('git: ' + $_) }; if ($LASTEXITCODE -ne 0) { $okAdd = $false } }
+  if (-not $okAdd) { Log 'git add falhou'; Send-Ntfy 'Holding PP - robo nao publicou' 'git add falhou; nada foi publicado. Veja o log.' 4 @('warning'); exit 5 }
   git diff --cached --quiet
-  if ($LASTEXITCODE -ne 0) {
+  $dq = $LASTEXITCODE
+  if ($dq -gt 1) { Log 'git diff --cached falhou'; Send-Ntfy 'Holding PP - robo nao publicou' 'git diff falhou; nada foi publicado. Veja o log.' 4 @('warning'); exit 5 }
+  if ($dq -eq 1) {
     git commit -m ("Robo CIO: $tipo " + $hoje.ToString('dd/MM/yyyy')) 2>&1 | ForEach-Object { Log ('git: ' + $_) }
     if ($LASTEXITCODE -ne 0) { Log 'git commit falhou'; Send-Ntfy 'Holding PP - robo nao publicou' 'git commit falhou; nada foi publicado. Veja o log.' 4 @('warning'); exit 5 }
     git push 2>&1 | ForEach-Object { Log ('git: ' + $_) }

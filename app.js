@@ -1073,14 +1073,18 @@ function pAcoes(box) {
 // Mesma empresa em mais de um ETF (ou classes de ação diferentes) = uma linha só (chave "k"). Nada estimado: sem composição = "sem dado".
 let EXT = null, EXT_EST = 'nao', extNav = { g: null, p: null, n30: false };
 let PERFIS = null, PERFIS_EST = 'nao';
-async function carregarPerfis() { if (PERFIS_EST !== 'nao') return; PERFIS_EST = 'carregando'; try { const j = await getJSON('perfis.json?t=' + Date.now(), 15000); PERFIS = j && j.perfis ? j.perfis : null; PERFIS_EST = 'ok'; } catch (e) { PERFIS_EST = 'falhou'; } }
+async function carregarPerfis() {
+  if (PERFIS_EST === 'carregando' || PERFIS_EST === 'ok') return; PERFIS_EST = 'carregando';
+  try { const j = await getJSON('perfis.json?t=' + Date.now(), 15000); if (!j || typeof j.perfis !== 'object') throw new Error('formato'); PERFIS = j.perfis; PERFIS_EST = 'ok'; } catch (e) { PERFIS_EST = 'falhou'; }
+  $$('[data-perfil]').forEach(el => { el.outerHTML = perfilHTML(el.dataset.perfil); });   // ficha já aberta: troca o "carregando" pelo relato (ou pelo aviso de falha)
+}
 // "Sobre a empresa" — texto curto escrito pelos especialistas a partir de fonte conferida (perfis/<chave>.json); sem perfil = diz que falta
 function perfilHTML(chave) {
   const p = PERFIS && PERFIS[chave];
-  if (!p) return `<h3>Sobre</h3><p class="sm mut">${PERFIS_EST === 'ok' ? 'Breve relato ainda não escrito para este ativo.' : 'Carregando o breve relato…'}</p>`;
+  if (!p) return `<div data-perfil="${esc(chave)}"><h3>Sobre</h3><p class="sm mut">${PERFIS_EST === 'ok' ? 'Breve relato ainda não escrito para este ativo.' : PERFIS_EST === 'falhou' ? 'Não foi possível carregar o breve relato agora (sem conexão?). Tenta de novo ao voltar para o app.' : 'Carregando o breve relato…'}</p></div>`;
   const fts = Array.isArray(p.fontes) ? p.fontes : [];
-  return `<h3>Sobre</h3><div class="perf"><p>${esc(p.oQueFaz || '')}</p>${p.comoGanha ? `<p><b>Como ganha dinheiro:</b> ${esc(p.comoGanha)}</p>` : ''}${p.curiosidade ? `<p class="mut">${esc(p.curiosidade)}</p>` : ''}
-    <p class="sm mut">${[p.setor, p.pais].filter(Boolean).map(esc).join(' · ')}${fts.length ? ' · fontes: ' + fts.slice(0, 3).map(f => { const u = String(f); let h = u; try { h = new URL(u).hostname.replace(/^www\./, ''); } catch (e) { /* texto */ } return /^https?:/.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(h)}</a>` : esc(u); }).join(', ') : ''}${p.data ? ' · ' + esc(dBR(String(p.data).slice(0, 10))) : ''}</p></div>`;
+  return `<div data-perfil-ok><h3>Sobre</h3><div class="perf"><p>${esc(p.oQueFaz || '')}</p>${p.comoGanha ? `<p><b>Como ganha dinheiro:</b> ${esc(p.comoGanha)}</p>` : ''}${p.curiosidade ? `<p class="mut">${esc(p.curiosidade)}</p>` : ''}
+    <p class="sm mut">${[p.setor, p.pais].filter(Boolean).map(esc).join(' · ')}${fts.length ? ' · fontes: ' + fts.slice(0, 3).map(f => { const u = String(f); let h = u; try { h = new URL(u).hostname.replace(/^www\./, ''); } catch (e) { /* texto */ } return /^https?:/.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(h)}</a>` : esc(u); }).join(', ') : ''}${p.data ? ' · ' + esc(dBR(String(p.data).slice(0, 10))) : ''}</p></div></div>`;
 }
 async function carregarExterior() {
   if (EXT_EST === 'carregando') return; EXT_EST = 'carregando';
@@ -1715,7 +1719,7 @@ function pIdeias(box) {
     return `<div class="card"><div class="row sp"><span>${logoHTML(x.ticker, 'sm')} <b>${esc(x.ticker)}</b> <small class="mut">${esc(x.setor || x.classe || '')}</small></span><small class="mut">${dS(x.data)} · ${esc(x.olheiro || '')}</small></div>
       <p class="sm"><b>O que é:</b> ${esc(x.oQue || 'sem dado')}</p><p class="sm"><b>Por que agora:</b> ${esc(x.porQueAgora || 'sem dado')}</p>
       <p class="sm"><b>O que melhora frente ao que você tem:</b> ${esc(x.melhoraFrente || 'sem dado')}</p><p class="sm"><b>Principal risco:</b> ${esc(x.risco || 'sem dado')}</p>
-      <div class="dkp"><div><span>Preço na dica</span><b>${p0 ? brl(p0) : 'sem dado'}</b><small>${dS(x.dataPreco)}</small></div><div><span>Desde a dica</span><b>${v != null ? `<span class="${varCls(v)}">${pcS(v)}</span>` : 'sem dado'}</b><small>${q1 ? 'cotação de ' + dS(q1.em) + ' ' + esc(q1.em.slice(11, 16)) + ': ' + brl(p1) : 'sem cotação ao vivo no app'}</small></div></div>
+      <div class="dkp"><div><span>Preço na dica</span><b>${p0 ? brl(p0) : 'sem dado'}</b><small>${dS(x.dataPreco)}</small></div><div><span>Desde a dica</span><b>${v != null ? `<span class="${varCls(v)}">${pcS(v)}</span>` : 'sem dado'}</b><small>${q1 ? 'cotação de ' + esc(hmLocal(q1.em)) + ': ' + brl(p1) : 'sem cotação ao vivo no app'}</small></div></div>
       ${x.cerrado ? `<p class="sm mut">Diagrama do Cerrado: ${esc(x.cerrado)}${x.multiplos ? ' · ' + esc(x.multiplos) : ''}</p>` : ''}${x.advogado ? `<p class="sm mut"><b>Advogado do Diabo:</b> ${esc(x.advogado)}</p>` : ''}
       ${fts.length ? `<p class="sm mut">Fontes: ${fts.map(f => esc(String(f))).join(' · ')}</p>` : ''}</div>`;
   }).join('') + '<p class="sm mut" style="margin:4px">Ideia é para ficar de olho: não entra na carteira, no radar nem no plano de aporte sem decisão sua.</p>'
@@ -1946,12 +1950,14 @@ function pCalc(box) {
 // ───────────────────────── ABA 2 ─────────────────────────
 let lastPlan = null;
 function r2() {
+  const dig = {}; $$('#t3 input[id]').forEach(i => { if (i.type === 'checkbox' ? i.checked !== i.defaultChecked : i.value !== i.defaultValue) dig[i.id] = i.type === 'checkbox' ? i.checked : i.value; });   // digitado e ainda não calculado
   $('#t3').innerHTML = `<div class="card"><h2>Motor de Aporte (Simulador CIO)</h2>
     <label>Dinheiro novo que vou colocar (R$)<input id="aIn" inputmode="decimal" value="${nf(S.settings.aporte)}" style="font-size:24px;font-weight:700;letter-spacing:-.02em;min-height:56px"></label>
     <label style="margin-top:8px">Saldo livre na corretora hoje (R$)<input id="aCx" inputmode="decimal" value="${nf(caixaInformado() ? caixaInformado().valor : caixaServidor())}"></label>
     <p class="sm mut" style="margin:4px 0 8px">O app <b>soma os dois</b> sozinho. Não some o caixa no campo de cima: coloque lá só o dinheiro novo. Confira o saldo livre no app da BTG antes de calcular.</p>
     <div class="g2" style="margin:8px 0"><label>Nota mínima p/ comprar (0–10)<input id="aMin" inputmode="decimal" value="${fin(S.settings.minNota, 1)}"></label><label>Teto por setor (%)<input id="aCap" inputmode="decimal" value="${fin(S.settings.capSetor, 1)}"></label></div>
     <label class="sm" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="aStr" ${S.settings.estrito ? 'checked' : ''}> Modo estrito da política (só ativos abaixo do preço-teto)</label><button class="btn block" id="aGo">Calcular distribuição</button></div><div id="aOut"></div>`;
+  for (const [id, v] of Object.entries(dig)) { const i = $('#' + id, $('#t3')); if (i) { if (i.type === 'checkbox') i.checked = v; else i.value = v; } }
   $('#aGo').onclick = calcular; calcular();
 }
 function calcular() {
@@ -2567,12 +2573,16 @@ function aplicarMaestri(txt) {
   return aplicarObj({ alertas: txt.split('\n').map(l => l.trim()).filter(Boolean).map(l => ({ titulo: l.slice(0, 120), texto: l.length > 120 ? l : '', nivel: /venda|perda|urgente|🔴/i.test(l) ? 'danger' : /quarent|atenç|🟡/i.test(l) ? 'warn' : 'info' })) });
 }
 // carteira_dados.json — gerado por valuation.ps1 e atualizado pelos robôs (18:30 / Comitê Mensal)
-async function carregarDados(manual) {
+let FILA = Promise.resolve();
+const emFila = f => (FILA = FILA.catch(() => {}).then(f));
+function carregarDados(manual) { return emFila(() => carregarDados0(manual)); }
+async function carregarDados0(manual) {
   try {
     const j = await getJSON('carteira_dados.json?t=' + Date.now(), 12000);
     if (!j || !Array.isArray(j.ativos)) throw new Error('formato inválido');
     if (!manual && S.dadosV === j.versao) return;
     aplicarDados(j); if (manual) toast('Dados do Comitê aplicados (' + String(j.versao).replace('T', ' ') + ')');
+    if (S.ultCot) setTimeout(() => atualizarPrecos(false), 500);   // base nova: busca as cotações de novo (vão para a fila)
   } catch (e) { if (manual) toast('Falha ao carregar carteira_dados.json: ' + e.message); }
 }
 function aplicarDados(j) {
@@ -2589,7 +2599,7 @@ function aplicarDados(j) {
     // Campos legados (Brapi) nunca sobrevivem: o JSON do Comitê é a única fonte dos números de valuation.
     for (const k of ['graham', 'pvpAuto', 'dy', 'd12', 'justo', 'bazin', 'pvp', 'radar']) delete a[k]; // 'radar' sai quando o ativo ganha posição
     Object.assign(a, u, { id }); a.qtdBase = a.qtd ?? 0; a.pmBase = a.pm ?? null;
-    a.precoVivo = null; a.precoVivoEm = null; // dado novo do Comitê substitui a cotação ao vivo antiga
+    if (!(a.precoVivoEm && Date.parse(a.precoVivoEm) > Date.parse(j.versao))) { a.precoVivo = null; a.precoVivoEm = null; } // cotação ao vivo mais velha que a base sai; a mais nova fica
     a.divs = u.divs || keep.divs || []; a.prev = keep.prev ?? null;
   }
   S.ativos = S.ativos.filter(a => ids.has(a.id) || (a.alvo && !(a.qtd > 0))); // posições fora do arquivo saem; lista-alvo fica
@@ -2745,17 +2755,20 @@ function instISO(x) {
 }
 // Horário real da cotação mais nova da carteira (precoVivoEm de cada ativo), não só a hora em que o app buscou.
 // Pregão B3: 10h–17h (dias úteis). Fora do pregão vale o último fechamento; em pregão, cotação com mais de 40 min = "atrasada".
+const hmLocal = iso => { const d = new Date(iso); return Number.isFinite(+d) ? d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : ''; };
 function cotStatus() {
-  const ats = S.ativos.filter(a => a.qtd > 0 && a.classe !== 'caixa' && a.classe !== 'tesouro' && a.precoVivoEm);
-  if (!S.ultCot && !ats.length) return 'Cotações ainda não atualizadas';
-  const ts = ats.map(a => Date.parse(a.precoVivoEm)).filter(Number.isFinite), ult = ts.length ? Math.max(...ts) : Date.parse(S.ultCot.ts);
-  const d = new Date(ult), agora = new Date(), mesmoDia = d.toDateString() === agora.toDateString();
+  const cart = S.ativos.filter(a => a.qtd > 0 && ['acoes', 'fiis', 'etfs'].includes(a.classe));
+  const dat = cart.filter(a => a.precoVivoEm && Number.isFinite(Date.parse(a.precoVivoEm))), semH = cart.length - dat.length;
+  const semTxt = semH ? ` · <span style="color:var(--warn)">${semH} sem cotação ao vivo (preço-base do Comitê)</span>` : '';
+  if (!dat.length) return (S.ultCot ? 'Última busca às ' + hmLocal(S.ultCot.ts) + ' · horário das cotações indisponível' : 'Cotações ainda não atualizadas') + semTxt;
+  const ult = Math.max(...dat.map(a => Date.parse(a.precoVivoEm))), d = new Date(ult), agora = new Date();
   const hm = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }), dm = d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
   const h = agora.getHours() + agora.getMinutes() / 60, util = agora.getDay() > 0 && agora.getDay() < 6, pregao = util && h >= 10 && h < 17.25;
-  const velhos = ats.filter(a => pregao && agora - Date.parse(a.precoVivoEm) > 40 * 60 * 1000 && a.classe !== 'cripto').length;
-  return `Atualizado às ${mesmoDia ? hm : hm + ' de ' + dm}${pregao ? '' : ' · mercado fechado'}${velhos ? ` · <span style="color:var(--warn)">${velhos} cotação(ões) atrasada(s)</span>` : ''}`;
+  const velhos = pregao ? dat.filter(a => agora - Date.parse(a.precoVivoEm) > 40 * 60 * 1000).length : 0;
+  return `Atualizado às ${d.toDateString() === agora.toDateString() ? hm : hm + ' de ' + dm}${pregao ? '' : ' · mercado fechado'}${velhos ? ` · <span style="color:var(--warn)">${velhos} cotação(ões) atrasada(s)</span>` : ''}${semTxt}`;
 }
-async function atualizarPrecos(manual) {
+function atualizarPrecos(manual) { if (atualizarPrecos.fila) return atualizarPrecos.fila; return (atualizarPrecos.fila = emFila(() => atualizarPrecos0(manual)).finally(() => { atualizarPrecos.fila = null; })); }
+async function atualizarPrecos0(manual) {
   if (atualizarPrecos.run) return; atualizarPrecos.run = true;
   const ok = [], fail = [], btn = $('#qGo'); if (btn) { btn.disabled = true; btn.textContent = '⏳ Atualizando…'; }
   let cotTxt = '';   // fora do try: o finally usa (antes ficava no bloco do try e o finally lançava ReferenceError)
@@ -2767,12 +2780,13 @@ async function atualizarPrecos(manual) {
       const cj = await getJSON('cotacoes.json?t=' + Date.now(), 10000);
       if (cj && cj.tesouro) TES_CAT = Object.keys(cj.tesouro);
       if (cj && cj.versao && Date.now() - new Date(cj.versao) < 36 * 3600 * 1000) {
-        if (cj.fx > 0) { S.fx = cj.fx; cobertos.add('__fx'); ok.push('dólar'); }
+        const tCj = Date.parse(cj.versao);
+        if (cj.fx > 0) { if (!(S.fxEm > tCj)) { S.fx = cj.fx; S.fxEm = tCj; } cobertos.add('__fx'); ok.push('dólar'); }
         const b = S.ativos.find(a => a.ticker === 'BTC');
-        if (b && !b.nota1 && cj.btcBRL > 0) { b.preco = cj.btcBRL; cobertos.add('BTC'); ok.push('BTC'); }
+        if (b && !b.nota1 && cj.btcBRL > 0) { if (!(b.precoEm > tCj)) { b.preco = cj.btcBRL; b.precoEm = tCj; } cobertos.add('BTC'); ok.push('BTC'); }
         for (const a of S.ativos) {
           const q = cj.cotacoes && cj.cotacoes[a.ticker]; if (!q || !(q.p > 0) || (a.classe !== 'etfs' && a.classe !== 'acoes' && a.classe !== 'fiis')) continue;
-          a.precoVivo = q.p; a.precoVivoEm = instISO(q.t); a.prev = q.prev > 0 ? q.prev : null; cobertos.add(a.ticker); ok.push(a.ticker);
+          const em = instISO(q.t); if (!(a.precoVivoEm && Date.parse(a.precoVivoEm) > Date.parse(em))) { a.precoVivo = q.p; a.precoVivoEm = em; a.prev = q.prev > 0 ? q.prev : null; } cobertos.add(a.ticker); ok.push(a.ticker);
         }
         // Tesouro Direto: PU de venda oficial (Tesouro Transparente, base D-1) -> so precoVivo (patrimonio), sem variacao do dia
         for (const a of S.ativos.filter(k => k.classe === 'tesouro')) {
@@ -2782,10 +2796,10 @@ async function atualizarPrecos(manual) {
         const d = new Date(cj.versao); cotTxt = 'cotações de ' + String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
       }
     } catch (e) { /* sem cotacoes.json: segue para os fallbacks */ }
-    try { let j; try { j = await getJSON('https://economia.awesomeapi.com.br/json/last/USD-BRL'); } catch (e) { j = await getJSON('https://economia.awesomeapi.com.br/last/USD-BRL'); } const fx = parseFloat(j.USDBRL.bid); if (!(fx > 0)) throw 0; S.fx = fx; if (!ok.includes('dólar')) ok.push('dólar'); } catch (e) { if (!cobertos.has('__fx')) fail.push('dólar'); }   // dólar sempre direto da fonte (mais novo que o robô)
+    try { let j; try { j = await getJSON('https://economia.awesomeapi.com.br/json/last/USD-BRL'); } catch (e) { j = await getJSON('https://economia.awesomeapi.com.br/last/USD-BRL'); } const fx = parseFloat(j.USDBRL.bid); if (!(fx > 0)) throw 0; S.fx = fx; S.fxEm = Date.now(); if (!ok.includes('dólar')) ok.push('dólar'); } catch (e) { if (!cobertos.has('__fx')) fail.push('dólar'); }   // dólar sempre direto da fonte (mais novo que o robô)
     const btc = S.ativos.find(a => a.ticker === 'BTC');
     if (btc && !btc.nota1) {   // Bitcoin negocia 24h: sempre direto da fonte
-      try { let p; try { p = (await getJSON('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=brl')).bitcoin.brl; } catch (e) { p = parseFloat((await getJSON('https://economia.awesomeapi.com.br/json/last/BTC-BRL')).BTCBRL.bid); } if (!(p > 0)) throw 0; btc.preco = p; if (!ok.includes('BTC')) ok.push('BTC'); } catch (e) { if (!cobertos.has('BTC')) fail.push('BTC'); }
+      try { let p; try { p = (await getJSON('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=brl')).bitcoin.brl; } catch (e) { p = parseFloat((await getJSON('https://economia.awesomeapi.com.br/json/last/BTC-BRL')).BTCBRL.bid); } if (!(p > 0)) throw 0; btc.preco = p; btc.precoEm = Date.now(); if (!ok.includes('BTC')) ok.push('BTC'); } catch (e) { if (!cobertos.has('BTC')) fail.push('BTC'); }
     }
     for (const a of S.ativos.filter(k => k.classe === 'etfs' && k.moeda === 'USD' && !cobertos.has(k.ticker))) {
       try {
@@ -2816,7 +2830,9 @@ async function atualizarPrecos(manual) {
     atualizarPrecos.run = false;
     const msg = `${ok.length} atualizados` + (cotTxt ? ' · ' + cotTxt : '') + (fail.length ? ` · falhas: ${fail.slice(0, 6).join(', ')}${fail.length > 6 ? '…' : ''}` : '');
     if (ok.length) S.ultCot = { ts: new Date().toISOString(), msg }; else if (S.ultCot) S.ultCot.msg += ' (última tentativa falhou)';
-    changed(); if (manual) toast(msg.slice(0, 140));
+    const ae = document.activeElement, digitando = !manual && ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
+    if (digitando) { save(); refreshHeader(); const q = $('#qSt'); if (q) q.innerHTML = cotStatus(); } else changed();
+    if (manual) toast(msg.slice(0, 140));
   }
 }
 
@@ -2980,11 +2996,13 @@ function init() {
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - PEts > 5 * 60 * 1000) carregarProventos(false).then(alertasAoAbrir); });
   carregarDados(false).finally(() => { envEnviar(); alertasAoAbrir(); if (!S.ultCot || Date.now() - new Date(S.ultCot.ts) > 5 * 60 * 1000) setTimeout(() => atualizarPrecos(false), 1500); });
   carregarPerfis();
+  window.addEventListener('online', carregarPerfis);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') carregarPerfis(); });
   // com o app aberto: a cada 5 min (o robô das cotações publica a cada 10 min no pregão; dólar e Bitcoin vêm direto da fonte)
   setInterval(() => { if (document.visibilityState === 'visible' && navigator.onLine !== false) atualizarPrecos(false); }, 5 * 60 * 1000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && (!S.ultCot || Date.now() - new Date(S.ultCot.ts) > 2 * 60 * 1000)) atualizarPrecos(false); });
   // puxar a tela para baixo no topo = atualizar
-  { let y0 = null; window.addEventListener('touchstart', e => { y0 = window.scrollY <= 0 && !($('#sheet') && !$('#sheet').hidden) && !document.querySelector('.addpg') ? e.touches[0].clientY : null; }, { passive: true });
+  { let y0 = null; window.addEventListener('touchstart', e => { y0 = window.scrollY <= 0 && !($('#sheet') && !$('#sheet').hidden) && ![...document.querySelectorAll('.addpg')].some(p => !p.hidden && p.getClientRects().length && getComputedStyle(p).display !== 'none' && getComputedStyle(p).visibility !== 'hidden') ? e.touches[0].clientY : null; }, { passive: true });
     window.addEventListener('touchend', e => { if (y0 != null && e.changedTouches[0].clientY - y0 > 90) { toast('Atualizando cotações…'); atualizarPrecos(true); } y0 = null; }, { passive: true }); }
   if (S.settings.url) { sincronizar(false); setInterval(() => sincronizar(false), 15 * 60 * 1000); }
   window.__hpp = { get S() { return S; }, get PE() { return PE; }, resumo, plan, gerarAlertas, relatorio, carregarDados, carregarProventos };

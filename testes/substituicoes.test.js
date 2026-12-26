@@ -87,3 +87,23 @@ test('SUB-16: migracao: raiz cancelada antes da linhagem existir = vinculo duvid
   const P = JSON.parse(base()); P.lancamentosLinhagem = { _legado: [] }; P.lancamentosCancelados = ['A'];
   assert.deepEqual(ids(rodada(JSON.stringify(P, null, 2), [D])), ['D']);
 });
+
+// Rodada 7 (Lince)
+test('SUB-17: linhagem antiga sem _legado: cancelados antigos viram legado (correcao deles = conciliar)', () => {
+  const P = JSON.parse(base([], ['K', 'A'], [], { A: { aceita: null, disputa: [] } }));
+  const t = AL.registrarCancelados(JSON.stringify(P, null, 2), []).texto;
+  const r = AL.decidirSubstituicoes(t, [op('Z', { substitui: 'K', cadeia: ['K'] })]);
+  assert.deepEqual(ids(r), []); assert.deepEqual(conc(r), ['Z']);
+});
+test('SUB-18: primeira rodada sem linhagem: cancelar A e enviar B no mesmo lote -> B entra (migracao antes do cancelamento)', () => {
+  const t = AL.registrarCancelados(base([], [], [], null), ['A']).texto;
+  const r = AL.decidirSubstituicoes(t, [op('B', { substitui: 'A', cadeia: ['A'] })]);
+  assert.deepEqual(ids(r), ['B']); assert.deepEqual(conc(r), []);
+});
+test('SUB-19: variante divergente de id ja aplicado em rodada posterior -> conciliar (assinatura persistida)', () => {
+  const r1 = AL.decidirSubstituicoes(base(), [op('B', { qtd: 12 })]); assert.deepEqual(ids(r1), ['B']);
+  const P = JSON.parse(r1.texto); P.lancamentosAplicados = ['B'];
+  const t = JSON.stringify(P, null, 2);
+  assert.deepEqual(conc(AL.decidirSubstituicoes(t, [op('B', { qtd: 99 })])), ['B']);
+  assert.deepEqual(conc(AL.decidirSubstituicoes(t, [op('B', { qtd: 12 })])), []);
+});
