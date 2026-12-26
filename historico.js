@@ -80,6 +80,9 @@ function lerJson(arq) { try { return JSON.parse(fs.readFileSync(arq, 'utf8').rep
 function montarAlvos(dados) {
   const b3 = new Set();
   const foraB3 = new Set((dados.ativos || []).filter(a => a.moeda && a.moeda !== 'BRL' || a.classe === 'cripto' || a.classe === 'tesouro').map(a => a.ticker)); // exterior, BTC e Tesouro tem serie propria
+  const movidos = new Set((dados.movimentos || []).map(m => m && m.papel).filter(Boolean));
+  // ativos em dolar (com saldo ou com movimento): simbolo da bolsa americana, sem .SA
+  const usd = (dados.ativos || []).filter(a => a.moeda === 'USD' && a.classe !== 'cripto' && (a.qtd > 0 || movidos.has(a.ticker)) && /^[A-Z.\-]{1,10}$/.test(a.ticker)).map(a => a.ticker);
   for (const m of dados.movimentos || []) if (m && m.papel && !/\s/.test(m.papel) && !foraB3.has(m.papel)) b3.add(m.papel);
   for (const a of dados.ativos || []) {
     if (!(a.qtd > 0) || a.moeda !== 'BRL' || /\s/.test(a.ticker)) continue;
@@ -88,7 +91,7 @@ function montarAlvos(dados) {
   const alvos = [...b3].sort().map(t => ({ chave: t, simbolo: t + '.SA' }));
   alvos.push({ chave: 'IBOV', simbolo: '^BVSP', casas: 2 }, { chave: 'USDBRL', simbolo: 'USDBRL=X', reserva: 'BRL=X' },
     { chave: 'BTCBRL', simbolo: 'BTC-BRL', casas: 2 }, { chave: 'BTCUSD', simbolo: 'BTC-USD', casas: 2, interno: true },
-    { chave: 'SPHQ', simbolo: 'SPHQ' }, { chave: 'VOO', simbolo: 'VOO' });
+    ...[...new Set(['SPHQ', 'VOO', ...usd])].sort().map(t => ({ chave: t, simbolo: t })));
   return alvos;
 }
 
@@ -150,7 +153,8 @@ async function main() {
   }
 
   // Tesouro Direto: PU de venda (manha) diario da base oficial do Tesouro Transparente, para os titulos com posicao
-  const titulos = (dados.ativos || []).filter(a => a.classe === 'tesouro' && Number(a.qtd) > 0).map(a => a.ticker);
+  const movT = new Set((dados.movimentos || []).map(m => m && m.papel).filter(Boolean));   // titulo vendido inteiro continua com serie (rentabilidade do periodo)
+  const titulos = (dados.ativos || []).filter(a => a.classe === 'tesouro' && (Number(a.qtd) > 0 || movT.has(a.ticker))).map(a => a.ticker);
   if (titulos.length) {
     try {
       const c = new AbortController(), to = setTimeout(() => c.abort(), 120000); let txt;

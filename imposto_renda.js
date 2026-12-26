@@ -1,0 +1,179 @@
+'use strict';
+// IMPOSTO DE RENDA (IRPF) - modulo PURO (26/12/2026). UMD: self.ImpostoRenda no navegador, module.exports no node.
+// Monta o que o dono precisa digitar na declaracao a partir de carteira_dados.json + livro de proventos (ProvCarteira.montar).
+// REGRAS: Bens e Direitos pelo CUSTO de aquisicao (nunca valor de mercado); dividendo e rendimento de FII = isentos; JCP = tributacao
+// exclusiva (valor LIQUIDO); venda real = tipo 'venda' em movimentos (incorporacao NAO e venda); nada estimado: sem fonte = null + aviso.
+(function (raiz, fab) {
+  const m = fab();
+  if (typeof module === 'object' && module.exports) module.exports = m; else raiz.ImpostoRenda = m;
+})(typeof self !== 'undefined' ? self : this, function () {
+  // FONTE OFICIAL consultada em 25/12/2026 (baixada e lida; nada de memoria):
+  //  Receita Federal, "Perguntas e Respostas IRPF 2026" (exercicio 2026, ano-calendario 2025), v1.00 de 23/04/2026:
+  //  https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/dirpf/p-r-irpf-2026-v1-00-2026-04-23.pdf
+  //  - Criptoativos: "Grupo 08 - Criptoativos", Codigo 01 = Criptomoeda Bitcoin - BTC (tabela de codigos da pergunta de criptoativos, p. 219);
+  //    declarados pelo valor de aquisicao.
+  //  - Grupo 06 - Deposito a Vista e Numerario, Codigo 01 - Deposito em conta corrente ou conta pagamento (pergunta 469).
+  //  - Grupo 99 - Outros Bens e Direitos (existe; o codigo de Tesouro Direto NAO consta no texto).
+  //  - Isencao de R$ 20.000,00 de vendas no mes (acoes no mercado a vista) e 20% para FII: secao de ganhos de capital/renda variavel do mesmo PDF.
+  // NAO CONFIRMADOS na fonte oficial (ficam null + aviso, nunca chute): grupo/codigo de acoes, FII, ETF, Tesouro Direto e os codigos das
+  // fichas Rendimentos Isentos (dividendos/FII) e Tributacao Exclusiva (JCP). O CEO pode informa-los em opcoes.codigos depois de conferir
+  // no programa da Receita (tabela do programa IRPF 2027), sem mexer neste arquivo.
+  const FONTE = {
+    url: 'https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/dirpf/p-r-irpf-2026-v1-00-2026-04-23.pdf',
+    consultadoEm: '2026-12-25', documento: 'Perguntas e Respostas IRPF 2026 v1.00 (23/04/2026)'
+  };
+  const CODIGOS = { // por classe do app; null = nao confirmado na fonte oficial
+    acoes: { grupo: null, codigo: null }, fiis: { grupo: null, codigo: null }, etfs: { grupo: null, codigo: null },
+    tesouro: { grupo: null, codigo: null }, cripto: { grupo: '08', codigo: '01' }
+  };
+  const CODIGOS_RENDA = { dividendo: { codigo: null }, fii: { codigo: null }, jcp: { codigo: null } };
+  const LIMITE_ISENCAO_MES = 20000;
+
+  const r2 = x => x == null ? null : Math.round((x + Math.sign(x) * 1e-9) * 100) / 100;
+  const ehDia = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
+  const brl = x => x == null ? 'n/d' : 'R$ ' + r2(x).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const num = x => typeof x === 'number' && isFinite(x);
+  const qtdTxt = q => String(Math.round(q * 1e8) / 1e8).replace('.', ',');
+  const NOME_CLASSE = { acoes: 'acoes', fiis: 'cotas do FII', etfs: 'cotas do ETF', tesouro: 'titulo do Tesouro Direto', cripto: 'criptoativo' };
+
+  // valor (R$) de um movimento de compra, so se a fonte trouxe preco ou total; senao null (nada estimado)
+  function valorMov(mv) {
+    if (num(mv.total) && mv.total > 0) return mv.total;
+    if (num(mv.preco) && mv.preco > 0) return Math.abs(mv.qtd) * mv.preco + (num(mv.taxas) ? mv.taxas : 0);
+    return null;
+  }
+  const cambioMov = mv => [mv.cambio, mv.dolar, mv.fx].find(v => num(v) && v > 0) || null;
+
+  function montar({ dados, livroProventos, anoBase, cnpjs, opcoes } = {}) {
+    dados = dados || {}; opcoes = opcoes || {}; cnpjs = cnpjs || {};
+    anoBase = +anoBase || (+String(dados.dataBase || '').slice(0, 4)) || null;
+    const avisos = [], passos = [], av = t => { if (!avisos.includes(t)) avisos.push(t); };
+    if (!anoBase) throw new Error('anoBase obrigatorio');
+    const fim = anoBase + '-12-31', fimAnt = (anoBase - 1) + '-12-31', dataBase = ehDia(dados.dataBase) ? dados.dataBase : null;
+    const cod = { ...CODIGOS, ...(opcoes.codigos || {}) }, codR = { ...CODIGOS_RENDA, ...(opcoes.codigosRenda || {}) };
+    const ativos = dados.ativos || [], movs = (dados.movimentos || []).filter(x => x && x.papel && ehDia(x.data) && num(+x.qtd)).map(x => ({ ...x, qtd: +x.qtd }));
+    const qtdEm = (p, d) => Math.round(movs.filter(x => x.papel === p && x.data <= d).reduce((s, x) => s + x.qtd, 0) * 1e8) / 1e8;
+    const historicoFecha = a => movs.some(x => x.papel === a.ticker) && Math.abs(movs.filter(x => x.papel === a.ticker).reduce((s, x) => s + x.qtd, 0) - (+a.qtd || 0)) < 1e-6;
+    // custo (R$) da posicao em uma data a partir dos movimentos; null se algum movimento nao tem valor/cambio
+    function custoPorMov(a, ate) {
+      let q = 0, c = 0;
+      for (const x of movs.filter(y => y.papel === a.ticker && y.data <= ate)) {
+        if (x.tipo === 'compra') {
+          const v = valorMov(x); if (v == null) return null;
+          if (a.moeda === 'USD') { const cb = cambioMov(x); if (cb == null) return null; c += v * cb; } else c += v;
+          q += x.qtd;
+        } else if (x.tipo === 'incorporacao') return null; // custo transferido: nao se calcula sem a fonte
+        else if (x.qtd < 0) return null;
+      }
+      return Math.abs(q) < 1e-9 ? 0 : c;
+    }
+
+    if (dataBase && dataBase < fim) av(`A carteira esta na data-base ${dataBase}, antes de 31/12/${anoBase}: compras ate o fim do ano mudam o custo de 31/12. Gere de novo depois do ultimo pregao.`);
+    if (dataBase && dataBase > fim) av(`A data-base (${dataBase}) e posterior a 31/12/${anoBase}: o custo de 31/12 so e calculado para ativos com compras valorizadas nos movimentos.`);
+
+    // ───────── 1) Bens e Direitos pelo CUSTO ─────────
+    const bens = [], ign = [];
+    for (const a of ativos) {
+      const q = +a.qtd || 0;
+      if (a.classe === 'caixa') { if (q > 0) ign.push(a.ticker); continue; }
+      if (!NOME_CLASSE[a.classe]) continue;
+      let q31 = q, custo31 = null, custoAnt = null;
+      if (!dataBase || dataBase <= fim) {
+        q31 = q; custo31 = num(a.pm) && a.pm > 0 ? r2(q * a.pm) : null; // posicao da base = posicao de 31/12 (ver aviso da data-base)
+      } else {
+        q31 = movs.some(x => x.papel === a.ticker) ? qtdEm(a.ticker, fim) : null;
+        if (q31 === q && num(a.pm) && a.pm > 0) custo31 = r2(q * a.pm); else if (q31 === 0) custo31 = 0; else if (q31 != null) { const c = custoPorMov(a, fim); custo31 = c == null ? null : r2(c); }
+      }
+      if (a.moeda === 'USD') { // ativo no exterior: custo em US$ convertido pelo dolar de compra, so se os movimentos trouxerem
+        const c = custoPorMov(a, fim); custo31 = c == null ? null : r2(c);
+        if (custo31 == null && q > 0) av(`${a.ticker}: sem dolar de compra nos movimentos (campo cambio) - custo em reais nao calculado. Custo em US$ pela carteira: US$ ${r2(q * a.pm)}.`);
+      }
+      if (historicoFecha(a)) { const qa = qtdEm(a.ticker, fimAnt); custoAnt = qa === 0 ? 0 : (() => { const c = custoPorMov(a, fimAnt); return c == null ? null : r2(c); })(); }
+      else if (movs.some(x => x.papel === a.ticker)) av(`${a.ticker}: historico de movimentos nao fecha com a quantidade atual - custo de 31/12/${anoBase - 1} nao calculado.`);
+      else av(`${a.ticker}: sem historico de movimentos - custo de 31/12/${anoBase - 1} nao calculado (se ja tinha o ativo, confira a declaracao anterior).`);
+      if (!(q31 > 0) && !(q > 0)) continue;
+      if (q31 === 0 && !(q > 0)) continue;
+      if (custo31 == null && a.moeda !== 'USD') av(`${a.ticker}: sem preco medio na base - custo de 31/12/${anoBase} nao calculado.`);
+      const cc = cod[a.classe] || { grupo: null, codigo: null };
+      const cnpj = cnpjs[a.ticker] || null;
+      if (!cc.grupo || !cc.codigo) av(`Grupo/codigo de Bens e Direitos de ${a.classe} nao confirmado na fonte oficial da Receita (${FONTE.documento}) - confira no programa IRPF e informe em opcoes.codigos.`);
+      if ((a.classe === 'acoes' || a.classe === 'fiis' || a.classe === 'etfs') && !cnpj && a.moeda !== 'USD') av(`${a.ticker}: CNPJ nao informado (mapa cnpjs).`);
+      const nome = a.nome || a.ticker;
+      const disc = `${qtdTxt(q31 != null ? q31 : q)} ${NOME_CLASSE[a.classe]} ${a.ticker} - ${nome}` + (cnpj ? `, CNPJ ${cnpj}` : '') +
+        `. Custo de aquisicao em 31/12/${anoBase}: ${custo31 == null ? 'nao calculado' : brl(custo31)} (quantidade x preco medio, nunca valor de mercado).`;
+      bens.push({ grupo: cc.grupo || null, codigo: cc.codigo || null, ticker: a.ticker, nome, classe: a.classe, moeda: a.moeda || 'BRL', cnpj, qtd: q31 != null ? q31 : q,
+        custo31dezAnterior: custoAnt, custo31dez: custo31, discriminacao: disc });
+    }
+    if (ign.length) av(`Saldos em conta (${ign.join(', ')}) ficam fora de Bens e Direitos neste modulo: use o saldo de 31/12 do extrato (Grupo 06, Codigo 01 - fonte oficial acima).`);
+
+    // ───────── 2) rendimentos recebidos no ano ─────────
+    const linhas = (livroProventos && livroProventos.linhas) || [];
+    const noAno = l => l.status === 'recebido' && l.qtdConfirmada !== false && (l.pagamento || '').slice(0, 4) === String(anoBase);
+    const acum = (arr, l, tipoCod, desc, valor) => {
+      let x = arr.find(y => y.ticker === l.papel && y.descricao === desc);
+      if (!x) { x = { codigo: tipoCod.codigo || null, descricao: desc, ticker: l.papel, cnpjFontePagadora: cnpjs[l.papel] || null, valor: 0 }; arr.push(x); }
+      x.valor = r2(x.valor + valor);
+    };
+    const isentos = [], exclusiva = [];
+    let jcpEstimado = false;
+    for (const l of linhas.filter(noAno)) {
+      if (l.amortizacao || l.tipo === 'AMORTIZACAO') { av(`${l.papel}: amortizacao de cotas nao e renda: reduz o custo (nao entra em isentos). Confira o valor no informe do administrador.`); continue; }
+      const v = l.liquido != null ? l.liquido : null;
+      if (v == null) { av(`${l.papel}: provento de ${l.pagamento} sem valor liquido - fora dos totais.`); continue; }
+      if (l.tipo === 'JCP') { if (l.liquidoEstimado) jcpEstimado = true; acum(exclusiva, l, codR.jcp, 'Juros sobre capital proprio (valor liquido)', v); }
+      else if (l.tipo === 'RENDIMENTO' && l.classe === 'fiis') acum(isentos, l, codR.fii, 'Rendimentos de FII', v);
+      else if (l.tipo === 'DIVIDENDO') acum(isentos, l, codR.dividendo, 'Lucros e dividendos recebidos', v);
+      else av(`${l.papel}: provento do tipo ${l.tipo} em ${l.pagamento} nao classificado (fora dos totais).`);
+    }
+    if (jcpEstimado) av('Ha JCP com liquido estimado pela aliquota da regra, nao confirmado no extrato da B3: confira o informe de rendimentos do banco/corretora.');
+    if (linhas.length && !linhas.some(noAno)) av(`Nenhum provento com status recebido em ${anoBase} no livro.`);
+    if (!livroProventos) av('livroProventos nao informado: rendimentos isentos e exclusiva vazios.');
+    if (isentos.some(x => !x.codigo) || exclusiva.some(x => !x.codigo)) av('Codigos das fichas Rendimentos Isentos (dividendos/FII) e Tributacao Exclusiva (JCP) nao confirmados na fonte oficial - ficam null; confira no programa IRPF.');
+    if (isentos.some(x => x.descricao === 'Rendimentos de FII')) av('Rendimento de FII so e isento se o fundo e o cotista cumprirem as condicoes da lei (ex.: cotas negociadas em bolsa, cotista com menos de 10% das cotas): o modulo nao verifica.');
+    if (exclusiva.length && exclusiva.some(x => !x.cnpjFontePagadora)) av('CNPJ da fonte pagadora do JCP nao informado (mapa cnpjs).');
+
+    // ───────── 3) operacoes: so vendas reais ─────────
+    const vendas = movs.filter(x => x.tipo === 'venda' && x.data.slice(0, 4) === String(anoBase));
+    if (movs.some(x => x.tipo === 'incorporacao')) av('Existem incorporacoes (ex.: LVBI11 -> HGLG11): nao sao venda e ficam fora das operacoes; o custo da cota incorporada passa para a nova cota (confira o fato relevante do fundo).');
+    const classeDe = {}; for (const a of ativos) classeDe[a.ticker] = a;
+    const mesesDe = (filtro, isento20k, aliq) => {
+      const por = {};
+      for (const v of vendas.filter(filtro)) {
+        const mes = v.data.slice(0, 7), x = por[mes] = por[mes] || { mes, vendas: 0, custo: 0, custoOk: true };
+        const vv = valorMov(v); if (vv == null) { x.vendas = null; } else if (x.vendas != null) x.vendas = r2(x.vendas + vv);
+        const a = classeDe[v.papel]; let custo = null;
+        const prev = movs.filter(y => y.papel === v.papel && y.data < v.data && y.tipo === 'compra');
+        if (prev.length && prev.every(y => valorMov(y) != null) && !movs.some(y => y.papel === v.papel && y.data < v.data && y.tipo !== 'compra')) {
+          const q = prev.reduce((s, y) => s + y.qtd, 0); custo = prev.reduce((s, y) => s + valorMov(y), 0) / q * Math.abs(v.qtd);
+        } else if (a) av(`${v.papel}: sem custo medio confiavel na venda de ${v.data} - lucro do mes nao calculado.`);
+        if (custo == null) x.custoOk = false; else x.custo += custo;
+      }
+      return Object.values(por).sort((p, q) => p.mes.localeCompare(q.mes)).map(x => {
+        const lucro = x.vendas != null && x.custoOk ? r2(x.vendas - x.custo) : null;
+        const iso = isento20k ? (x.vendas != null ? x.vendas <= LIMITE_ISENCAO_MES : null) : false;
+        const ir = lucro == null || iso == null ? null : (lucro > 0 && !iso ? r2(lucro * aliq) : 0);
+        return { mes: x.mes, vendas: x.vendas, lucro, isento20k: iso, ir };
+      });
+    };
+    const ehBR = v => classeDe[v.papel] && classeDe[v.papel].moeda !== 'USD';
+    const operacoesComuns = { meses: mesesDe(v => ehBR(v) && classeDe[v.papel].classe === 'acoes', true, 0.15) };
+    const fii = { meses: mesesDe(v => ehBR(v) && classeDe[v.papel].classe === 'fiis', false, 0.20) };
+    const exterior = vendas.filter(v => classeDe[v.papel] && classeDe[v.papel].moeda === 'USD').map(v => ({ data: v.data, papel: v.papel, qtd: Math.abs(v.qtd), valorUSD: num(v.total) ? v.total : null, ganho: null }));
+    if (exterior.length) av('Venda de ativo no exterior: apuracao anual (Lei 14.754/2023) com dolar de compra e de venda; este modulo nao calcula o ganho (null).');
+    const etfBR = vendas.filter(v => ehBR(v) && classeDe[v.papel].classe === 'etfs');
+    if (etfBR.length) av('Venda de ETF na B3 (15% sem isencao de R$ 20 mil): nao calculada neste modulo - apure no programa/DARF.');
+    if (!vendas.length) passos.push(`Operacoes: nenhuma venda real em ${anoBase} nos movimentos (incorporacao nao e venda) - nada a apurar no mes, sem DARF.`);
+    else av('IR das vendas sem compensar prejuizo de meses anteriores nem IRRF "dedo-duro": confira antes de pagar o DARF.');
+    if (movs.length && movs.every(x => x.data > (anoBase - 1) + '-12-31')) av(`Os movimentos comecam em ${movs.map(x => x.data).sort()[0]}: sem eles nao ha como provar o custo anterior - tenha as notas/extratos antigos.`);
+
+    // ───────── passos ─────────
+    passos.unshift(`1) Bens e Direitos: informe CADA ativo abaixo pelo custo de aquisicao em 31/12/${anoBase} (e o de 31/12/${anoBase - 1} para ativos que ja tinha). Total de itens: ${bens.length}.`);
+    passos.push(`2) Rendimentos Isentos: dividendos e rendimentos de FII recebidos em ${anoBase} (${isentos.length} linha(s), ${brl(isentos.reduce((s, x) => s + x.valor, 0))}).`);
+    passos.push(`3) Tributacao Exclusiva: JCP recebido em ${anoBase} pelo valor LIQUIDO (${exclusiva.length} linha(s), ${brl(exclusiva.reduce((s, x) => s + x.valor, 0))}), com o CNPJ de cada pagadora.`);
+    passos.push(`4) Codigos: fonte oficial ${FONTE.documento} (${FONTE.url}, consultada em ${FONTE.consultadoEm}); onde o codigo e null, confira no programa da Receita antes de preencher.`);
+
+    return { anoBase, exercicio: anoBase + 1, fonte: FONTE, dataBase,
+      secoes: { bens, isentos, exclusiva, operacoesComuns, fii, exterior }, passos, avisos };
+  }
+  return { montar, FONTE, CODIGOS, CODIGOS_RENDA, LIMITE_ISENCAO_MES };
+});

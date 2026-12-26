@@ -115,12 +115,12 @@
       let T = 0, semPm = false;
       for (const p of gs) {
         const a = ativoDe[p], q = a ? Number(a.qtd) || 0 : 0; if (!(q > 0)) continue; if (!(a.pm > 0)) { semPm = true; continue; }
-        if (usd.has(p)) { // custo em US$ (qtd x PM) convertido pelo dolar do dia de cada compra
-          const cs = compras.filter(m => m.papel === p), qc = cs.reduce((x, m) => x + m.q, 0);
-          T += qc > 0 ? a.pm * cs.reduce((x, m) => x + m.q * fxUSD[m.i], 0) * (q / qc) : q * a.pm * fxUSD[n - 1];
+        if (usd.has(p)) { // custo historico em R$: PM (US$) x dolar do dia de CADA compra (inclui o que ja foi vendido; venda nao reescala)
+          const cs = compras.filter(m => m.papel === p);
+          T += cs.length ? a.pm * cs.reduce((x, m) => x + m.q * fxUSD[m.i], 0) : q * a.pm * fxUSD[n - 1];
         } else T += q * a.pm;
       }
-      for (const m of vendas) { const a = ativoDe[m.papel]; T += -m.q * (a && a.pm > 0 ? a.pm * (usd.has(m.papel) ? fxUSD[m.i] : 1) : px[m.papel][m.i]); }
+      for (const m of vendas) { if (usd.has(m.papel) && compras.some(c => c.papel === m.papel)) continue; const a = ativoDe[m.papel]; T += -m.q * (a && a.pm > 0 ? a.pm : px[m.papel][m.i]); }
       const k = !semPm && B > 0 && T > 0 ? T / B : 1;
       if (semPm) avisos.push(`${gs.join(', ')}: sem preço médio; compras avaliadas pelo fechamento do dia.`);
       for (const m of compras) fluxoMov.set(m, m.q * px[m.papel][m.i] * k);

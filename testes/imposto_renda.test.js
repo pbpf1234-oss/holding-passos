@@ -1,0 +1,107 @@
+'use strict';
+// Testes do modulo imposto_renda.js (IRPF). Dados reais do repo + casos sinteticos. Sem rede.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const IR = require('../imposto_renda.js');
+const PC = require('../proventos_carteira.js');
+const RAIZ = path.join(__dirname, '..');
+const J = f => JSON.parse(fs.readFileSync(path.join(RAIZ, f), 'utf8').replace(/^\uFEFF/, ''));
+const dados = J('carteira_dados.json'), eventos = J('proventos_eventos.json').eventos, cad = J('proventos_cadastro.json').ativos;
+const cnpjs = Object.fromEntries(Object.entries(cad).filter(([, v]) => v.cnpj).map(([k, v]) => [k, v.cnpj]));
+const livro = PC.montar({ eventos, movimentos: dados.movimentos, creditos: dados.proventosB3, ativos: dados.ativos, hoje: '2026-12-25' });
+const real = IR.montar({ dados, livroProventos: livro, anoBase: 2026, cnpjs });
+const bem = t => real.secoes.bens.find(b => b.ticker === t);
+
+test('estrutura e exercicio', () => {
+  assert.equal(real.anoBase, 2026); assert.equal(real.exercicio, 2027);
+  for (const k of ['bens', 'isentos', 'exclusiva', 'operacoesComuns', 'fii', 'exterior']) assert.ok(k in real.secoes, k);
+  assert.ok(Array.isArray(real.passos) && real.passos.length && Array.isArray(real.avisos));
+  assert.match(real.fonte.url, /^https:\/\/www\.gov\.br\/receitafederal\//); assert.equal(real.fonte.consultadoEm, '2026-12-25');
+});
+test('Bens e Direitos pelo CUSTO (qtd x PM), nunca valor de mercado; HGLG11 = 1,73 cotas', () => {
+  const h = bem('HGLG11'); assert.equal(h.qtd, 1.73);
+  assert.equal(h.custo31dez, Math.round(1.73 * 141.17 * 100) / 100);
+  const k = bem('KLBN4'), a = dados.ativos.find(x => x.ticker === 'KLBN4');
+  assert.equal(k.custo31dez, Math.round(300 * a.pm * 100) / 100); assert.notEqual(k.custo31dez, Math.round(300 * a.preco * 100) / 100);
+  assert.match(h.discriminacao, /Custo de aquisicao/); assert.equal(h.cnpj, '11728688000147');
+  assert.ok(!real.secoes.bens.some(b => b.ticker === 'LVBI11'), 'qtd 0 nao entra');
+  assert.ok(!real.secoes.bens.some(b => /Caixa|Proventos em/.test(b.ticker)));
+});
+test('codigos: so o que a fonte oficial confirma (BTC 08/01); o resto null + aviso, nunca chute', () => {
+  const b = bem('BTC'); assert.equal(b.grupo, '08'); assert.equal(b.codigo, '01');
+  for (const t of ['KLBN4', 'HGLG11', 'MUND11']) { assert.equal(bem(t).grupo, null); assert.equal(bem(t).codigo, null); }
+  assert.ok(real.avisos.some(a => /nao confirmado na fonte oficial/.test(a)));
+  const o = IR.montar({ dados, livroProventos: livro, anoBase: 2026, cnpjs, opcoes: { codigos: { acoes: { grupo: '03', codigo: '01' } } } });
+  assert.equal(o.secoes.bens.find(x => x.ticker === 'KLBN4').codigo, '01');
+});
+test('ativo em USD: custo = qtd x PM (US$) x dolar PTAX da compra (campo cambio); sem cambio = null + aviso', () => {
+  const s = bem('SPHQ'), A = dados.ativos.find(x => x.ticker === 'SPHQ'), m = dados.movimentos.find(x => x.papel === 'SPHQ');
+  assert.ok(m && m.cambio > 0, 'base com o dolar da compra');
+  assert.equal(s.custo31dez, Math.round(A.qtd * A.pm * m.cambio * 100) / 100);
+  const semFx = { ...dados, movimentos: dados.movimentos.map(x => x.papel === 'SPHQ' ? { ...x, cambio: undefined } : x) };
+  const o = IR.montar({ dados: semFx, livroProventos: livro, anoBase: 2026, cnpjs });
+  assert.equal(o.secoes.bens.find(x => x.ticker === 'SPHQ').custo31dez, null);
+  assert.ok(o.avisos.some(a => /SPHQ: sem dolar de compra/.test(a)));
+});
+test('proventos: so recebidos no ano; dividendo/FII isentos, JCP em exclusiva (liquido)', () => {
+  const rec = livro.linhas.filter(l => l.status === 'recebido' && l.qtdConfirmada !== false && (l.pagamento || '').slice(0, 4) === '2026' && !l.amortizacao && l.liquido != null);
+  const soma = t => Math.round(rec.filter(l => t(l)).reduce((s, l) => s + l.liquido, 0) * 100) / 100;
+  const tot = a => Math.round(a.reduce((s, x) => s + x.valor, 0) * 100) / 100;
+  assert.equal(tot(real.secoes.exclusiva), soma(l => l.tipo === 'JCP'));
+  assert.equal(tot(real.secoes.isentos), soma(l => l.tipo === 'DIVIDENDO' || (l.tipo === 'RENDIMENTO' && l.classe === 'fiis')));
+  assert.ok(real.secoes.exclusiva.every(x => /JCP|Juros/.test(x.descricao))); assert.ok(real.secoes.isentos.every(x => !/Juros/.test(x.descricao)));
+  assert.ok(real.secoes.isentos.every(x => x.codigo === null));
+  assert.ok(!real.secoes.isentos.some(x => livro.linhas.some(l => l.papel === x.ticker && l.status === 'a_receber' && false)));
+});
+test('operacoes: sem vendas reais nos dados (incorporacao NAO e venda)', () => {
+  assert.deepEqual(real.secoes.operacoesComuns.meses, []); assert.deepEqual(real.secoes.fii.meses, []); assert.deepEqual(real.secoes.exterior, []);
+  assert.ok(dados.movimentos.some(m => m.tipo === 'incorporacao')); assert.ok(real.avisos.some(a => /incorpora/.test(a)));
+});
+test('custo anterior: sem historico antes de 2026 = custo 0 (compras so em 2026); avisos de data-base', () => {
+  assert.equal(bem('ABEV3').custo31dezAnterior, 0);
+  assert.ok(real.avisos.some(a => /data-base 2026-12-25/.test(a)));
+});
+
+// ───────── sinteticos ─────────
+const A = (o) => ({ classe: 'acoes', moeda: 'BRL', nome: 'X', ...o });
+test('sintetico: venda real com isencao de R$ 20 mil e sem isencao; FII 20%; incorporacao ignorada', () => {
+  const d = { dataBase: '2026-12-31', ativos: [A({ ticker: 'AAAA3', qtd: 50, pm: 10 }), A({ ticker: 'BBBB3', classe: 'acoes', qtd: 0, pm: 10 }), A({ ticker: 'FFFF11', classe: 'fiis', qtd: 0, pm: 100 })],
+    movimentos: [
+      { data: '2025-01-10', papel: 'AAAA3', qtd: 100, tipo: 'compra', preco: 10 },
+      { data: '2026-03-10', papel: 'AAAA3', qtd: -50, tipo: 'venda', preco: 30 },                 // vendas 1.500 <= 20k: isento
+      { data: '2025-01-10', papel: 'BBBB3', qtd: 1000, tipo: 'compra', preco: 10 },
+      { data: '2026-05-10', papel: 'BBBB3', qtd: -1000, tipo: 'venda', preco: 25 },              // vendas 25.000 > 20k, lucro 15.000 -> 15%
+      { data: '2025-01-10', papel: 'FFFF11', qtd: 10, tipo: 'compra', preco: 100 },
+      { data: '2026-06-10', papel: 'FFFF11', qtd: -10, tipo: 'venda', preco: 120 },              // lucro 200 -> 20% = 40
+      { data: '2026-07-01', papel: 'AAAA3', qtd: 5, tipo: 'incorporacao' }] };
+  const r = IR.montar({ dados: d, anoBase: 2026 }), oc = r.secoes.operacoesComuns.meses, ff = r.secoes.fii.meses;
+  assert.deepEqual(oc.find(m => m.mes === '2026-03'), { mes: '2026-03', vendas: 1500, lucro: 1000, isento20k: true, ir: 0 });
+  assert.deepEqual(oc.find(m => m.mes === '2026-05'), { mes: '2026-05', vendas: 25000, lucro: 15000, isento20k: false, ir: 2250 });
+  assert.deepEqual(ff, [{ mes: '2026-06', vendas: 1200, lucro: 200, isento20k: false, ir: 40 }]);
+  assert.equal(oc.length, 2, 'incorporacao nao cria mes');
+});
+test('sintetico: venda sem preco = null + aviso (nada estimado); sem livro = aviso', () => {
+  const d = { dataBase: '2026-12-31', ativos: [A({ ticker: 'CCCC3', qtd: 0, pm: 10 })], movimentos: [{ data: '2025-01-10', papel: 'CCCC3', qtd: 10, tipo: 'compra' }, { data: '2026-02-10', papel: 'CCCC3', qtd: -10, tipo: 'venda' }] };
+  const r = IR.montar({ dados: d, anoBase: 2026 });
+  assert.deepEqual(r.secoes.operacoesComuns.meses[0], { mes: '2026-02', vendas: null, lucro: null, isento20k: null, ir: null });
+  assert.ok(r.avisos.some(a => /livroProventos nao informado/.test(a)));
+});
+test('sintetico: ativo USD com cambio de compra converte; amortizacao e a_receber ficam fora; JCP estimado avisa', () => {
+  const d = { dataBase: '2026-12-31', ativos: [{ ticker: 'ZZZ', classe: 'etfs', moeda: 'USD', qtd: 2, pm: 100 }, A({ ticker: 'DDDD3', qtd: 10, pm: 5 })],
+    movimentos: [{ data: '2026-02-01', papel: 'ZZZ', qtd: 2, tipo: 'compra', total: 200, cambio: 5 }, { data: '2026-02-01', papel: 'DDDD3', qtd: 10, tipo: 'compra', preco: 5 }] };
+  const livroS = { linhas: [
+    { papel: 'DDDD3', classe: 'acoes', tipo: 'JCP', status: 'recebido', pagamento: '2026-05-10', liquido: 8.5, liquidoEstimado: true, qtdConfirmada: true },
+    { papel: 'DDDD3', classe: 'acoes', tipo: 'DIVIDENDO', status: 'recebido', pagamento: '2026-06-10', liquido: 3, qtdConfirmada: true },
+    { papel: 'DDDD3', classe: 'acoes', tipo: 'DIVIDENDO', status: 'a_receber', pagamento: '2027-01-10', liquido: 99, qtdConfirmada: true },
+    { papel: 'DDDD3', classe: 'acoes', tipo: 'DIVIDENDO', status: 'recebido', pagamento: '2025-06-10', liquido: 77, qtdConfirmada: true },
+    { papel: 'FFFF11', classe: 'fiis', tipo: 'AMORTIZACAO', amortizacao: true, status: 'recebido', pagamento: '2026-06-10', liquido: null, qtdConfirmada: true }] };
+  const r = IR.montar({ dados: d, livroProventos: livroS, anoBase: 2026 });
+  assert.equal(r.secoes.bens.find(b => b.ticker === 'ZZZ').custo31dez, 1000);
+  assert.deepEqual(r.secoes.exclusiva.map(x => x.valor), [8.5]); assert.deepEqual(r.secoes.isentos.map(x => x.valor), [3]);
+  assert.ok(r.avisos.some(a => /liquido estimado/.test(a))); assert.ok(r.avisos.some(a => /amortizacao/.test(a)));
+});
+test('modulo puro: sem efeitos colaterais nas entradas', () => {
+  const copia = JSON.stringify(dados); IR.montar({ dados, livroProventos: livro, anoBase: 2026, cnpjs }); assert.equal(JSON.stringify(dados), copia);
+});

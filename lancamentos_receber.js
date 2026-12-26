@@ -58,6 +58,11 @@ async function juntar(mensagens, chave) {
 // Aplica no texto do premissas.json. Com QUALQUER falha, o workflow nao publica nada deste lote.
 function aplicar(texto, { ops, cancelados, caixas, recusados = 0 }, tesouro, revCaixa = 0) {
   const can = AL.registrarCancelados(texto, [...cancelados]); texto = can.texto;
+  const P0 = JSON.parse(texto), apl0 = new Set((P0.lancamentosAplicados || []).map(String)), canc0 = new Set((P0.lancamentosCancelados || []).map(String));
+  // correcao de um lancamento (o.substitui = id antigo): so entra com a antiga cancelada; se a antiga ja foi aplicada, a correcao vai para conciliar (o Comite decide); sem decisao ainda, espera
+  const concNovos = [];
+  ops = ops.filter(o => { if (!o.substitui) return true; const s = String(o.substitui); if (canc0.has(s)) return true; if (apl0.has(s) && !canc0.has(String(o.id))) concNovos.push(String(o.id)); return false; });
+  if (concNovos.length) { const c = new Set([...(P0.lancamentosConciliar || []).map(String), ...concNovos]); texto = AL.gravarRaiz(texto, 'lancamentosConciliar', [...c]); }
   const P = JSON.parse(texto);
   const ja = new Set([...(P.lancamentosAplicados || []), ...(P.lancamentosCancelados || [])].map(String));
   const porTicker = new Map();
