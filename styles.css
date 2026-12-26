@@ -604,7 +604,7 @@ details.res-it a { color: var(--em); }
 .ptag.pg { background: rgb(var(--ok-rgb) / .14); color: var(--ok); } .ptag.ar { background: rgb(var(--gold-rgb) / .16); color: var(--gold-d); }
 :root[data-theme=dark] .ptag.ar { color: var(--gold); }
 .fil.wrap { flex-wrap: wrap; overflow: visible; margin: 4px 0; padding: 0; }
-.pbt { grid-template-columns: repeat(4, 1fr); gap: 6px; } .pbt button { padding: 12px 4px 10px; font-size: var(--t-xs); }
+.pbt { grid-template-columns: repeat(3, 1fr); gap: 6px; } .pbt button { padding: 12px 4px 10px; font-size: var(--t-xs); }
 .ext-n { flex: none; width: 18px; text-align: right; font-size: var(--t-xs); color: var(--mut2); font-weight: 650; align-self: center; }
 .ext-e { padding: 10px 0; border-top: 1px solid var(--line); } .ext-e:first-of-type { border-top: 0; }
 .ext-e .row span { display: inline-flex; align-items: center; gap: 6px; }

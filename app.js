@@ -1004,10 +1004,10 @@ function dnMontar(id, itens, o = {}) {
 // ───────── PATRIMÔNIO ─────────
 let patrV = 'evol', patrConsV = 'tipo', patrIdeal = false, patrAcV = 'ativo', evolPer = '12m', evolSel = null;
 function rPatr(el) {
-  const bt = [['evol', 'Evolução', IC2.rent], ['cons', 'Consolidado', IC2.patr], ['acoes', 'Ações', CL_IC.acoes], ['ext', 'Exterior', CL_IC.etfs]];
+  const bt = [['evol', 'Evolução', IC2.rent], ['cons', 'Consolidado', IC2.patr], ['acoes', 'Ações', CL_IC.acoes], ['fiis', 'FIIs', CL_IC.fiis], ['rf', 'Renda Fixa', CL_IC.tesouro], ['ext', 'Exterior', CL_IC.etfs]];
   el.innerHTML = `<div class="sub-in"><div class="pbt">${bt.map(([k, n, d]) => `<button data-pv="${k}" class="${k === patrV ? 'on' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${n}</button>`).join('')}</div><div id="pvBox"></div></div>`;
   $$('[data-pv]', el).forEach(b => b.onclick = () => { patrV = b.dataset.pv; rSub(); });
-  ({ evol: pEvol, cons: pCons, acoes: pAcoes, ext: pExt }[patrV] || pEvol)($('#pvBox', el));
+  ({ evol: pEvol, cons: pCons, acoes: pAcoes, fiis: pFiis, rf: pRf, ext: pExt }[patrV] || pEvol)($('#pvBox', el));
 }
 function eixo(mn, mx, n = 4) {
   const span = Math.max(mx - mn, 0.01), bruto = span / n, p10 = Math.pow(10, Math.floor(Math.log10(bruto)));
@@ -1075,10 +1075,90 @@ function pAcoes(box) {
   $$('[data-av]', box).forEach(b => b.onclick = () => { patrAcV = b.dataset.av; pAcoes(box); });
 }
 
+// ── FIIs e Renda Fixa por dentro (pedido do dono 26/12/2026): mesmos gráficos de Ações e Exterior.
+// Classificação só pelo cadastro do Comitê (FII: setor e tipoF; título: nome oficial do Tesouro e vencimento do "info").
+// Sem dado = grupo "Sem classificação (falta dado)", nunca estimado. Tocar num grupo abre os ativos dele (voltar = "‹" ou o voltar do celular).
+const SEMCL = 'Sem classificação (falta dado)';
+let fiiNav = { v: 'tipo', sel: null }, rfNav = { v: 'titulo', sel: null };
+const grpOk = s => { s = String(s || '').trim(); return s && s !== '—' ? s : null; };
+const fiiTipo = a => grpOk(a.setor) || SEMCL;
+const fiiTP = a => /^papel/i.test(String(a.tipoF || '')) ? 'Papel' : /^tijolo/i.test(String(a.tipoF || '')) ? 'Tijolo' : SEMCL;
+function rfInfo(a) {
+  const n = String(a.ticker || ''), info = String((a.val && a.val.info) || '');
+  const idx = /IPCA|Renda\+|Educa\+/i.test(n) ? 'IPCA+' : /Selic/i.test(n) ? 'Selic' : /Prefixado/i.test(n) ? 'Prefixado' : null;
+  const m = info.match(/vencimento\s+(\d{2})\/(\d{2})\/(\d{4})/i), venc = m ? m[3] + '-' + m[2] + '-' + m[1] : null;
+  const tx = info.match(/((?:IPCA|Selic)\s*\+\s*)?(\d+,\d+)\s*%\s*a\.a\./i);
+  let faixa = SEMCL;
+  if (venc) { const anos = (Date.parse(venc + 'T12:00:00') - Date.now()) / (365.25 * 864e5); faixa = anos <= 2 ? 'Até 2 anos' : anos <= 5 ? '2 a 5 anos' : anos <= 10 ? '5 a 10 anos' : 'Mais de 10 anos'; }
+  return { idx: idx || SEMCL, venc, faixa, taxa: tx ? (tx[1] ? tx[1].replace(/\s+/g, ' ').trim() + ' ' : '') + tx[2] + '% a.a.' : null };
+}
+// lista de grupos -> itens da rosca (cores fixas na ordem); "sem classificação" sempre cinza e por último
+function grpItens(ats, chave, ic) {
+  const g = {}; for (const a of ats) { const k = chave(a); g[k] = (g[k] || 0) + vAt(a); }
+  return Object.entries(g).sort((p, q) => (p[0] === SEMCL) - (q[0] === SEMCL) || q[1] - p[1]).map(([k, v], i) => ({ k, nome: k, val: v, cor: k === SEMCL ? '#cbd2dc' : PAL_AT[i % PAL_AT.length], ic }));
+}
+function dnAbrir(box, id, itens, fn) {   // mesmo toque da rosca do Exterior: fatia ou legenda abre o grupo
+  $$('#' + id + ' [data-dk]', box).forEach(b => { const k = b.dataset.dk; b.onclick = () => fn(k); });
+  const dn = $('#' + id + ' [data-donut]', box); if (dn) dn.onclick = e => { const k = alocFatia(e, dn, itens); if (k) fn(k); };
+}
+function grpIr(nav, sel, rv) {
+  const ant = nav.sel; navPush(() => { nav.sel = ant; if (tab === 0 && subC === 'patr' && patrV === rv) rSub(); });
+  nav.sel = sel; rSub(); window.scrollTo(0, 0);
+}
+function segHTML(ops, atual, attr) { return `<div class="seg3">${ops.map(([k, n]) => `<button ${attr}="${k}" class="${k === atual ? 'on' : ''}">${n}</button>`).join('')}</div>`; }
+function pFiis(box) {
+  const ats = S.ativos.filter(a => a.classe === 'fiis' && vAt(a) > 0).sort((a, b) => vAt(b) - vAt(a)), T = ats.reduce((s, a) => s + vAt(a), 0);
+  if (!ats.length) { box.innerHTML = '<div class="card"><h2>Fundos imobiliários</h2><p class="sm mut">Nenhum fundo imobiliário com saldo na carteira.</p></div>'; return; }
+  const chave = fiiNav.v === 'tp' ? fiiTP : fiiTipo, faltam = ats.filter(a => chave(a) === SEMCL);
+  if (fiiNav.sel != null) {
+    const L = ats.filter(a => chave(a) === fiiNav.sel); if (!L.length) { fiiNav.sel = null; return pFiis(box); }
+    const v = L.reduce((s, a) => s + vAt(a), 0);
+    box.innerHTML = `<div class="al-h"><button class="al-back" data-grpb aria-label="Voltar">‹ Fundos imobiliários</button><span class="sm mut">${brl(v)} · ${pc(v / T * 100)} dos FIIs</span></div>
+      <div class="card"><h2>${esc(fiiNav.sel)}</h2>${fiiNav.sel === SEMCL ? '<p class="sm mut">Estes fundos estão sem essa classificação no cadastro do Comitê. O app não estima: o Comitê precisa completar.</p>' : ''}<div id="dnFiiG"></div></div>`;
+    dnMontar('dnFiiG', L.map((a, i) => ({ k: a.id, nome: a.ticker, val: vAt(a), cor: PAL_AT[i % PAL_AT.length], logo: a.ticker })), { titulo: fiiNav.sel, total: v });
+    $('[data-grpb]', box).onclick = navBack; return;
+  }
+  const itens = fiiNav.v === 'fundo' ? ats.map((a, i) => ({ k: a.id, nome: a.ticker, val: vAt(a), cor: PAL_AT[i % PAL_AT.length], logo: a.ticker })) : grpItens(ats, chave, 'fiis');
+  const pap = ats.filter(a => fiiTP(a) === 'Papel').reduce((s, a) => s + vAt(a), 0);
+  box.innerHTML = `<div class="card"><h2>Fundos imobiliários</h2>${segHTML([['tipo', 'Por tipo'], ['fundo', 'Por fundo'], ['tp', 'Tijolo × Papel']], fiiNav.v, 'data-fv')}
+    ${fiiNav.v !== 'fundo' ? '<p class="sm mut" style="margin:-4px 0 4px">Toque num grupo para abrir os fundos dele.</p>' : ''}<div id="dnFii"></div>
+    ${fiiNav.v === 'tp' ? `<p class="sm mut">Referência da política: Tijolo 60–70% e Papel 30–40% do bloco de FIIs (Papel com P/VP acima de 1,00 não recebe aporte). Hoje: Papel ${pc(T ? pap / T * 100 : 0)}.</p>` : ''}
+    ${faltam.length ? `<p class="sm mut">Sem classificação no cadastro: ${faltam.map(a => esc(a.ticker)).join(', ')} (falta dado; não estimado).</p>` : ''}</div>`;
+  dnMontar('dnFii', itens, { titulo: 'FIIs', total: T });
+  if (fiiNav.v !== 'fundo') dnAbrir(box, 'dnFii', itens, k => grpIr(fiiNav, k, 'fiis'));
+  $$('[data-fv]', box).forEach(b => b.onclick = () => { fiiNav.v = b.dataset.fv; fiiNav.sel = null; pFiis(box); });
+}
+function pRf(box) {
+  const ats = S.ativos.filter(a => a.classe === 'tesouro' && vAt(a) > 0).sort((a, b) => vAt(b) - vAt(a)), T = ats.reduce((s, a) => s + vAt(a), 0);
+  if (!ats.length) { box.innerHTML = '<div class="card"><h2>Renda fixa</h2><p class="sm mut">Nenhum título de renda fixa com saldo na carteira.</p></div>'; return; }
+  const I = new Map(ats.map(a => [a.id, rfInfo(a)])), chave = rfNav.v === 'idx' ? (a => I.get(a.id).idx) : rfNav.v === 'venc' ? (a => I.get(a.id).faixa) : null;
+  const linhas = L => `<div class="ativos" style="margin-top:8px">${L.map(a => { const r = I.get(a.id); return `<div class="ativo" data-rfa="${esc(a.id)}" role="button" tabindex="0">${clIco('tesouro', 'cp-ic')}<div class="at-l"><div class="at-t"><b>${esc(a.ticker)}</b><span class="at-p">${esc(r.idx)}</span></div><div class="at-s">${r.taxa ? 'taxa ' + esc(r.taxa) : 'taxa: sem dado'} · ${r.venc ? 'vence ' + esc(dBR(r.venc)) : 'vencimento: sem dado'}</div></div><div class="at-r"><b>${brl(vAt(a))}</b><span class="sm mut">${pc(T ? vAt(a) / T * 100 : 0)}</span></div></div>`; }).join('')}</div>`;
+  const bindAt = () => $$('[data-rfa]', box).forEach(r => r.onclick = () => { const a = S.ativos.find(k => k.id === r.dataset.rfa); if (a) abrirAtivo(a.id); });
+  if (rfNav.sel != null && chave) {
+    const L = ats.filter(a => chave(a) === rfNav.sel); if (!L.length) { rfNav.sel = null; return pRf(box); }
+    const v = L.reduce((s, a) => s + vAt(a), 0);
+    box.innerHTML = `<div class="al-h"><button class="al-back" data-grpb aria-label="Voltar">‹ Renda fixa</button><span class="sm mut">${brl(v)} · ${pc(v / T * 100)} da renda fixa</span></div>
+      <div class="card"><h2>${esc(rfNav.sel)}</h2>${rfNav.sel === SEMCL ? '<p class="sm mut">Sem indexador ou vencimento no cadastro: o app não estima.</p>' : ''}<div id="dnRfG"></div>${linhas(L)}</div>`;
+    dnMontar('dnRfG', L.map((a, i) => ({ k: a.id, nome: a.ticker, val: vAt(a), cor: PAL_AT[i % PAL_AT.length], ic: 'tesouro' })), { titulo: rfNav.sel, total: v });
+    $('[data-grpb]', box).onclick = navBack; bindAt(); return;
+  }
+  const itens = chave ? grpItens(ats, chave, 'tesouro') : ats.map((a, i) => ({ k: a.id, nome: a.ticker, val: vAt(a), cor: PAL_AT[i % PAL_AT.length], ic: 'tesouro' }));
+  const faltam = chave ? ats.filter(a => chave(a) === SEMCL) : [];
+  box.innerHTML = `<div class="card"><h2>Renda fixa</h2>${segHTML([['titulo', 'Por título'], ['idx', 'Por indexador'], ['venc', 'Por vencimento']], rfNav.v, 'data-rv')}
+    ${chave ? '<p class="sm mut" style="margin:-4px 0 4px">Toque num grupo para abrir os títulos dele.</p>' : ''}<div id="dnRf"></div>
+    ${rfNav.v === 'venc' ? '<p class="sm mut">Prazo contado de hoje até o vencimento do título.</p>' : ''}
+    ${faltam.length ? `<p class="sm mut">Sem classificação no cadastro: ${faltam.map(a => esc(a.ticker)).join(', ')} (falta dado; não estimado).</p>` : ''}</div>
+    <div class="card"><h2>Títulos</h2>${linhas(ats)}<p class="sm mut">Taxa e vencimento como estão no cadastro do Comitê. Toque no título para o detalhe.</p></div>`;
+  dnMontar('dnRf', itens, { titulo: 'Renda fixa', total: T });
+  if (chave) dnAbrir(box, 'dnRf', itens, k => grpIr(rfNav, k, 'rf'));
+  $$('[data-rv]', box).forEach(b => b.onclick = () => { rfNav.v = b.dataset.rv; rfNav.sel = null; pRf(box); });
+  bindAt();
+}
+
 // ── Exterior por dentro dos ETFs (pedido do dono 26/12/2026): EUA / Desenvolvidos / Emergentes → país → empresas.
 // Conta: valor do ETF na carteira × peso do país/empresa no ETF (composição oficial em exterior_composicao.json), somando os ETFs.
 // Mesma empresa em mais de um ETF (ou classes de ação diferentes) = uma linha só (chave "k"). Nada estimado: sem composição = "sem dado".
-let EXT = null, EXT_EST = 'nao', extNav = { g: null, p: null, n30: false };
+let EXT = null, EXT_EST = 'nao', extNav = { g: null, p: null, n30: false, pAll: false, nAll: 10 };
 let PERFIS = null, PERFIS_EST = 'nao';
 async function carregarPerfis() {
   if (PERFIS_EST === 'carregando' || PERFIS_EST === 'ok') return; PERFIS_EST = 'carregando';
@@ -1141,6 +1221,24 @@ function extEmpresasHTML(X, filtro, titulo) {
     <p class="sm mut">% = peso no seu exterior inteiro. ${L.length < 50 ? `A composição publicada traz só ${L.length} empresa${L.length > 1 ? 's' : ''} deste grupo; elas` : 'As 50 maiores'} cobrem ${pc(base ? cob / base * 100 : 0)} deste grupo${cob < base * 0.995 ? ' (o resto são empresas menores fora da lista publicada, ou caixa)' : ''}.</p></div>`;
 }
 const EXT_REG = ['EUA', 'Desenvolvidos', 'Emergentes'];
+// Consolidado de todo o exterior: a mesma empresa em mais de um ETF já vem somada (chave "k" em extAgregar)
+function extConsolidadoHTML(X) {
+  const T = X.total || 1, acoesV = EXT_REG.reduce((s, g) => s + (X.g[g] || 0), 0);
+  const reg = EXT_REG.filter(g => X.g[g] > 0).map(g => `<button class="alr" data-extr="${g}"><i style="background:${EXT_GC[g]}"></i><span class="alr-n"><b>${esc(EXT_GN[g])}</b><span class="ext-bar" style="margin-top:4px"><i style="width:${(X.g[g] / (acoesV || 1) * 100).toFixed(2)}%;background:${EXT_GC[g]}"></i></span></span><span class="alr-v"><b>${pc(X.g[g] / T * 100)}</b><small>${brl(X.g[g])}</small></span></button>`).join('');
+  const PS = Object.values(X.pais).filter(p => EXT_REG.includes(p.g) && p.v > 0).sort((a, b) => b.v - a.v), psVis = extNav.pAll ? PS : PS.slice(0, 10);
+  const fora = ['Ouro', 'Outros', 'Sem composição'].filter(k => X.g[k] > 0).map(k => esc(EXT_GN[k]) + ' ' + brl(X.g[k])).join(' · ');
+  const E = Object.values(X.emp).sort((a, b) => b.v - a.v), eVis = E.slice(0, extNav.nAll), cobE = E.reduce((s, m) => s + m.v, 0);
+  const porEtf = X.etfs.filter(e => e.C && e.C.tipo !== 'ouro' && e.C.nEmpresas).map(e => `${esc(e.tk)} ${e.C.empresas.length} de ${e.C.nEmpresas} empresas (${pc(e.C.cobertura || 0)} do fundo)`).join(' · ');
+  return `<div class="card"><h2>Ações no exterior por região</h2><p class="sm mut" style="margin:-4px 0 6px">${brl(acoesV)} · ${pc(acoesV / T * 100)} do exterior. Toque numa região para abrir.</p><div class="legs">${reg}</div></div>
+    <div class="card"><div class="row sp"><h2 style="margin:0">Países</h2><span class="sm mut">${PS.length} país${PS.length === 1 ? '' : 'es'}</span></div>
+      <div class="ativos" style="margin-top:8px">${psVis.map((p, i) => `<div class="ativo" data-extpais="${esc(p.g)}|${esc(p.c)}" role="button" tabindex="0"><span class="ext-n">${i + 1}</span><div class="at-l"><div class="at-t"><b>${esc(p.nome)}</b><span class="at-p">${esc(EXT_GN[p.g])}</span></div><div class="at-s">via ${Object.keys(p.porEtf).join(', ')}</div></div><div class="at-r"><b>${pc(p.v / T * 100)}</b><span class="sm mut">${brl(p.v)}</span></div></div>`).join('')}</div>
+      ${PS.length > 10 ? `<button class="btn ghost block sm" data-extpall style="margin-top:8px">${extNav.pAll ? 'Ver só os 10 maiores' : 'Ver todos os ' + PS.length + ' países'}</button>` : ''}
+      <p class="sm mut">% = peso no seu exterior inteiro.${fora ? ' Fora da lista de países (não têm país): ' + fora + '.' : ''}</p></div>
+    <div class="card"><div class="row sp"><h2 style="margin:0">Empresas</h2><span class="sm mut">${E.length} empresas</span></div>
+      <div class="ativos" style="margin-top:8px">${eVis.map((m, i) => `<div class="ativo" data-emp="${esc(m.k)}" role="button" tabindex="0"><span class="ext-n">${i + 1}</span>${extLogo(m)}<div class="at-l"><div class="at-t"><b>${esc(m.tk || m.nome)}</b><span class="at-p">${esc(((EXT.paises || {})[m.pais] || {}).nome || m.pais || '')}</span></div><div class="at-s">${esc(m.nome)}${m.etfs.length > 1 ? ' · em ' + m.etfs.join(', ') : ''}</div></div><div class="at-r"><b>${pc(m.v / T * 100)}</b><span class="sm mut">${brl(m.v)}</span></div></div>`).join('')}</div>
+      <div class="row" style="gap:8px;margin-top:8px">${E.length > eVis.length ? `<button class="btn ghost sm" data-extmais style="flex:1">Ver mais ${Math.min(50, E.length - eVis.length)}</button>` : ''}${extNav.nAll > 10 ? '<button class="btn ghost sm" data-extmenos style="flex:1">Ver só as 10 maiores</button>' : ''}</div>
+      <p class="sm mut">Mesma empresa em mais de um ETF aparece uma vez, somada. A composição publicada pelas gestoras lista empresas que somam ${pc(acoesV ? cobE / acoesV * 100 : 0)} das suas ações no exterior (${brl(cobE)} de ${brl(acoesV)}); o resto são empresas menores fora da lista publicada. ${porEtf ? 'Por ETF: ' + porEtf + '.' : ''}</p></div>`;
+}
 // níveis: Exterior (ações no exterior × ouro × outros) → Ações no exterior (EUA/Desenv./Emerg.) → região (países) → país (empresas)
 function pExt(box) {
   if (EXT_EST === 'nao') { carregarExterior(); }
@@ -1152,7 +1250,8 @@ function pExt(box) {
   if (!g) {
     const itens = [{ k: 'ACOES', nome: 'Ações no exterior', val: acoesV, cor: '#2f5bd3', ic: 'etfs' }, { k: 'Ouro', nome: 'Ouro', val: X.g.Ouro || 0, cor: EXT_GC.Ouro, ic: 'cripto' }, { k: 'Outros', nome: 'Caixa e outros', val: X.g.Outros || 0, cor: EXT_GC.Outros, ic: 'caixa' }, { k: 'Sem composição', nome: EXT_GN['Sem composição'], val: X.g['Sem composição'] || 0, cor: EXT_GC['Sem composição'], ic: 'caixa' }].filter(x => x.val > 0.004);
     box.innerHTML = `<div class="card"><div class="row sp"><h2 style="margin:0">Exterior por dentro dos ETFs</h2><span class="sm mut">${brl(X.total)}</span></div>
-        <p class="sm mut" style="margin:6px 0 4px">Soma o que há dentro de cada ETF. Toque para abrir.</p><div id="dnExt"></div></div>
+        <p class="sm mut" style="margin:6px 0 4px">Consolidado de todos os seus ETFs. Toque para abrir.</p><div id="dnExt"></div></div>
+      ${extConsolidadoHTML(X)}
       <div class="card"><h2>Por ETF</h2>${X.etfs.slice().sort((a, b) => b.v - a.v).map(e => `<div class="ext-e"><div class="row sp"><span>${logoHTML(e.tk, 'sm')} <b>${esc(e.tk)}</b> <span class="sm mut">${esc(e.C ? (e.C.indice || e.C.nome || '') : 'sem composição')}</span></span><b class="sm">${brl(e.v)}</b></div>
         <div class="ext-bar">${EXT_G.filter(k => e.g[k] > 0).map(k => `<i style="width:${e.g[k] / e.v * 100}%;background:${EXT_GC[k]}" title="${esc(EXT_GN[k])}"></i>`).join('')}</div></div>`).join('')}
         <div class="pleg">${EXT_G.filter(k => X.g[k] > 0).map(k => `<span><i style="background:${EXT_GC[k]}"></i>${esc(EXT_GN[k])}</span>`).join('')}</div></div>
@@ -1178,6 +1277,11 @@ function pExt(box) {
     box.innerHTML = voltar('Exterior', X.g[g] || 0) + `<div class="card"><p class="sm mut">${g === 'Ouro' ? 'Ouro físico (via ETF): não tem país nem empresa.' : g === 'Outros' ? 'Caixa, futuros e outros itens dos ETFs, sem país definido.' : 'ETF sem composição publicada na base: fica fora da divisão por país.'}</p></div>`;
   }
   const b = $('[data-extb]', box); if (b) b.onclick = navBack;
+  $$('[data-extr]', box).forEach(r => r.onclick = () => extIr(r.dataset.extr, null));
+  $$('[data-extpais]', box).forEach(r => r.onclick = () => { const [g, c] = r.dataset.extpais.split('|'); extIr(g, c); });
+  { const x = $('[data-extpall]', box); if (x) x.onclick = () => { extNav.pAll = !extNav.pAll; pExt(box); }; }
+  { const x = $('[data-extmais]', box); if (x) x.onclick = () => { extNav.nAll += 50; pExt(box); }; }
+  { const x = $('[data-extmenos]', box); if (x) x.onclick = () => { extNav.nAll = 10; pExt(box); }; }
   $$('[data-n30]', box).forEach(b => b.onclick = () => { extNav.n30 = extNav.n30 === b.dataset.n30 ? false : b.dataset.n30; pExt(box); });
   $$('[data-emp]', box).forEach(r => r.onclick = () => { const m = X.emp[r.dataset.emp]; if (!m) return; sheet(m.tk || m.nome, `<div class="dh">${extLogo(m).replace('lg-at sm', 'lg-at lg')}<div><b>${esc(m.nome)}</b><small>${esc(((EXT.paises || {})[m.pais] || {}).nome || m.pais || '')} · ${esc(EXT_GN[m.g] || m.g)}</small></div></div>
       <div class="dkp"><div><span>Sua exposição</span><b>${brl(m.v)}</b><small>${pc(m.v / T * 100)} do exterior · ${pc(m.v / (resumo().total || 1) * 100)} da carteira</small></div></div><h3>De onde vem (por ETF)</h3>${extOrigemHTML(m.porEtf || {}, m.v)}${perfilHTML(m.k)}`, null); });
