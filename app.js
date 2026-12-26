@@ -714,7 +714,7 @@ function abrirPaginaAcao(a) {
   if (window.PaginaAcao) return PaginaAcao.abrir(a, H);
   if (!paCarga) paCarga = new Promise((ok, erro) => { const s = document.createElement('script'); s.src = 'pagina_acao.js'; s.onload = ok; s.onerror = () => { paCarga = null; erro(new Error('falha ao carregar')); }; document.head.appendChild(s); });
   const passo = voltarPilha.length, tk = abrirPaginaAcao.tk = (abrirPaginaAcao.tk || 0) + 1;   // voltar ou outro toque durante a carga cancela esta abertura
-  paCarga.then(() => { if (abrirPaginaAcao.tk === tk && voltarPilha.length === passo) PaginaAcao.abrir(a, H); }).catch(() => toast('Sem conexão para abrir a página da ação. Tente de novo.'));
+  paCarga.then(() => { if (abrirPaginaAcao.tk === tk && voltarPilha.length === passo) PaginaAcao.abrir(a, H); }).catch(() => toast('Sem conexão para abrir a página completa. Tente de novo.'));
 }
 function abrirAtivo(id) {
   const a = S.ativos.find(k => k.id === id); if (!a) return;
@@ -729,7 +729,7 @@ function abrirAtivo(id) {
   const body = `<div class="dh">${logoHTML(a.ticker, 'lg')}<div><b>${esc(a.ticker)}</b><small>${esc(nomeCl)}${a.setor && a.setor !== '—' ? ' · ' + esc(a.setor) : ''}</small></div><div style="margin-left:auto">${badgeHTML(a)}</div></div>
     ${perfilHTML(a.ticker)}
     ${detPosicaoHTML(a, T)}
-    ${isAcao(a) ? `<button class="btn pa-abrir" data-pagacao>Página completa da ação · gráficos e análise ›</button>` : ''}
+    ${isAcao(a) ? `<button class="btn pa-abrir" data-pagacao>Página completa da ação · gráficos e análise ›</button>` : a.classe === 'fiis' ? `<button class="btn pa-abrir" data-pagacao>Página completa do fundo · imóveis, contratos e análise ›</button>` : ''}
     ${pesosHTML(a)}${val}${valHTML(a)}`;
   const sh = sheet('Detalhes da posição', body, null); detBind(sh, a);
   const bp = $('[data-pagacao]', sh); if (bp) bp.onclick = () => abrirPaginaAcao(a);

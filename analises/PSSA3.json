@@ -11,9 +11,11 @@
       "A receita do grupo cresce: R$ 11,3 bilhões no 3T26, cerca de 10% mais que um ano antes (CVM e RI).",
       "O lucro dos acionistas passou de R$ 1,10 bilhão em 2017 para R$ 3,38 bilhões em 2025, três vezes mais (CVM).",
       "A Porto Serviço cresce: lucro de R$ 51,6 milhões, margem EBITDA de 14,6% (RI, 3T26).",
-      "Um investidor de longo prazo, o IFC (braço do Banco Mundial), pôs R$ 462,9 milhões na Porto Saúde por 3,656% do negócio, concluído em 16/12/2026. Isso dá capital para crescer e é um selo externo de qualidade.",
-      "Pagou JCP (uma forma de dividendo) de R$ 0,5308 por ação bruto no 4T26, data-com em 16/12/2026. O pagamento é trimestral e regular.",
-      "A ação custa 1,56 vez o patrimônio, sem excesso, para uma empresa com ROE contábil de 22% nos 12 meses."
+      "Um investidor de longo prazo, o IFC (braço do Banco Mundial), pôs R$ 462,9 milhões na Porto Saúde por 3,656% do negócio, concluído em 16/12/2026 (fonte não oficial). Isso dá capital para crescer e é um selo externo de qualidade.",
+      "Pagou JCP (uma forma de dividendo) de R$ 0,5308 por ação bruto no 4T26, data-com em 16/12/2026 (fonte não oficial). O pagamento é trimestral e regular.",
+      "A ação custa 1,56 vez o patrimônio, sem excesso, para uma empresa com ROE contábil de 22% nos 12 meses.",
+      "A Porto tem R$ 4,8 bilhões de capital acima do mínimo exigido (patrimônio ajustado R$ 13,2 bi contra necessidade de R$ 8,3 bi) e recomprou R$ 247 milhões em ações em nove meses (release 3T26).",
+      "O pagamento de dividendos é crescente: payout de 40%, 43%, 50% e 55% do lucro em 2022 a 2025, com dividend yield de 3,0%, 5,3%, 5,6% e 5,9% (release 3T26). No ITR, o JCP intercalar de 2026 até setembro soma R$ 1,55 por ação (R$ 1,43 em 2025), confirmando que o R$ 3,00 da base é alto."
     ],
     "oQuePreocupa": [
       "O lucro recorrente caiu 14,3% no 3T26 e o retorno caiu de 22,3% para 17,6%. O lucro de 12 meses que a CVM mostra (R$ 3,69 bilhões, LPA R$ 5,82) é maior que o ritmo atual: o motor usa R$ 4,41 por ação, que é o 3T26 multiplicado por quatro.",
@@ -21,16 +23,19 @@
       "O Porto Bank perdeu 13% de lucro com mais perda de crédito. Calote no cartão é um risco típico de ciclo ruim.",
       "O resultado financeiro de 2026 foi cortado para R$ 1,1 a 1,5 bilhão. Se a Selic cair, isso cai mais.",
       "O preço (R$ 40,41) está um pouco acima do valor justo do motor (R$ 39,78), e bem acima do preço máximo de compra (R$ 33,81).",
-      "O dividendo dos últimos 12 meses não está confirmado. Os JCPs trimestrais somam cerca de R$ 2,10 por ação, o que dá 5,2%. O R$ 3,00 que a base usa (7,4%) pode estar alto.",
-      "Houve troca de diretoria executiva em 16/12/2026. Não li o comunicado.",
-      "A sinistralidade do auto aparece como 51,9% no RI e como 59,1% na reportagem da Exame. São recortes diferentes e eu não conferi a diferença."
+      "O dividendo dos últimos 12 meses não está confirmado. Os JCPs trimestrais somam cerca de R$ 2,10 por ação (fonte não oficial), o que dá 5,2%. O R$ 3,00 que a base usa (7,4%) pode estar alto.",
+      "Houve troca de diretoria executiva em 16/12/2026 (fonte não oficial). Não li o comunicado.",
+      "A sinistralidade do auto é de 59,1% (+0,9 ponto) no release; os 51,9% que aparecem no RI são a sinistralidade da vertical Seguro inteira (auto, patrimonial e vida juntos). Os dois números estão certos, em recortes diferentes (release 3T26).",
+      "O imposto efetivo do trimestre foi de só 6,7% (17,0% em nove meses) por um crédito fiscal de reorganização da Porto Serviço. Por isso o lucro contábil de R$ 839 milhões (+0,9%) engana; o recorrente de R$ 712,7 milhões (-14,3%) é a régua melhor. A Porto revisou a taxa efetiva de 2026 para 17-21% (antes 23-27%).",
+      "No Porto Bank, o atraso acima de 90 dias subiu para 10,2% da carteira (7,2% no 3T25), o custo do crédito foi a 12,3% e as perdas de crédito somaram R$ 843 milhões (+48%). A Porto subiu a previsão de perdas de 2026 para R$ 3,4 a 3,8 bilhões (antes 3,1 a 3,5) e cortou a receita do banco para R$ 7,5 a 7,9 bilhões (release 3T26).",
+      "A previsão de crescimento do prêmio ganho da Saúde caiu para +12% a +16% (antes +14% a +22%) e a sinistralidade da Saúde+Odonto chegou a 82,0% (+4,7 pontos), com IC de 97,7% (release 3T26)."
     ],
     "indicadores": [
       {
         "nome": "Preço",
         "valor": "R$ 40,41",
         "frase": "Último preço do RI da empresa. O pico recente foi de R$ 48,36 em dezembro de 2025. De lá para cá a ação caiu 17%.",
-        "fonte": "RI da Porto, cotação de 25/12/2026; cotacoes_longas.json (Yahoo Finance, fechamento mensal)"
+        "fonte": "RI da Porto, cotação de 25/12/2026; cotacoes_longas.json (Yahoo Finance, fechamento mensal) (fonte não oficial)"
       },
       {
         "nome": "Lucro por ação (LPA) usado pelo motor",
@@ -72,7 +77,7 @@
         "nome": "Dividend Yield (DY)",
         "valor": "7,4% pela base; cerca de 5,2% só com os JCPs trimestrais",
         "frase": "A base usa R$ 3,00 por ação de dividendos nos 12 meses, mas esse valor não está confirmado. Só com os JCPs conhecidos (R$ 0,5308 em dez/2026 e cerca de R$ 0,54 em mar/2026) a conta dá cerca de R$ 2,10 por ano.",
-        "fonte": "carteira_dados.json (val.dy e consenso); Estadão e Visno Invest, 11/12/2026 (JCP 4T26); ADVFN, março/2026 (JCP de R$ 347 mi)"
+        "fonte": "carteira_dados.json (val.dy e consenso); Estadão e Visno Invest, 11/12/2026 (JCP 4T26) (fonte não oficial); ADVFN, março/2026 (JCP de R$ 347 mi; confirmado depois no ITR 3T26, nota de patrimônio líquido)"
       },
       {
         "nome": "Margem líquida",
@@ -164,17 +169,17 @@
       "data": "2026-12-25"
     },
     {
-      "nome": "Exame, Porto vê lucro cair 14% no 3º tri e corta projeções (recorrente 9M26, resultado financeiro, saúde, Porto Bank)",
+      "nome": "Exame, Porto vê lucro cair 14% no 3º tri e corta projeções (recorrente 9M26, resultado financeiro, saúde, Porto Bank) (fonte não oficial)",
       "url": "https://exame.com/invest/mercados/porto-ve-lucro-cair-14-no-3o-tri-e-corta-projecoes-calote-no-cartao-pesa/",
       "data": "2026-11"
     },
     {
-      "nome": "Estadão, Porto aprova R$ 339,9 milhões em JCP (R$ 0,5308 bruto por ação, 4T26)",
+      "nome": "Estadão, Porto aprova R$ 339,9 milhões em JCP (R$ 0,5308 bruto por ação, 4T26) (fonte não oficial)",
       "url": "https://www.estadao.com.br/einvestidor/cenarios-e-mercado/porto-seguro-anuncia-pagamento-de-jcp-de-quase-r-340-milhoes-aos-acionistas/",
       "data": "2026-12-11"
     },
     {
-      "nome": "Genial Análises, Porto (PSSA3) Resultado 3T26: guidance reforça ventos contrários",
+      "nome": "Genial Análises, Porto (PSSA3) Resultado 3T26: guidance reforça ventos contrários (fonte não oficial)",
       "url": "https://analisa.genialinvestimentos.com.br/acoes/PSSA3/Porto-PSSA3--Resultado-3T26-Guidance-Reforca-Ventos-Contrarios-Apesar-do-Alivio-Tributario",
       "data": "2026-11"
     },
@@ -184,7 +189,7 @@
       "data": "2026-12-26"
     },
     {
-      "nome": "Yahoo Finance, fechamento mensal (cotacoes_longas.json)",
+      "nome": "Yahoo Finance, fechamento mensal (cotacoes_longas.json) (fonte não oficial)",
       "url": "https://finance.yahoo.com/quote/PSSA3.SA/",
       "data": "2026-12-26"
     },
@@ -198,9 +203,76 @@
     "Lucro recorrente do 4T25 (por isso o recorrente de 12 meses exato).",
     "Dividendos e JCP dos últimos 12 meses somados: a base usa R$ 3,00; só confirmei o JCP de R$ 0,5308 (dez/2026) e um de cerca de R$ 0,54 (mar/2026).",
     "ROE médio de 5 anos: a CVM dá 17,2% (contábil) e a base tem 18,1%.",
-    "Sinistralidade do auto: 51,9% (RI) contra 59,1% (Exame), recortes diferentes.",
     "Comunicado da troca de diretoria executiva de 16/12/2026 (não li).",
-    "Receita por país: o release que li não abre; a empresa atua no Brasil pela descrição do negócio, mas não achei número. Por isso a seção ficou vazia.",
-    "A divisão do lucro por negócio usa a soma dos quatro negócios (R$ 749,4 mi), maior que o lucro recorrente do grupo (R$ 712,7 mi); a diferença é holding e eliminações, não detalhada."
+    "A divisão do lucro por negócio usa a soma dos quatro negócios (R$ 749,4 mi), maior que o lucro recorrente do grupo (R$ 712,7 mi); a diferença é holding e eliminações, não detalhada.",
+    "Receita por país: a única operação fora do Brasil é a Uruguay Seguros (prêmios de R$ 199,2 milhões no 3T26, +1,3%, cerca de 3% da receita da vertical Seguro). O release não dá a fatia no grupo inteiro por país, então a seção continua vazia em vez de estimar.",
+    "Dividendo por ação do 3T26: o release não traz DPA nem a política; só há o JCP intercalar de R$ 1,55 por ação até setembro (ITR) e o R$ 0,5308 de dezembro (fonte anterior)."
+  ],
+  "pdfsLidos": [
+    {
+      "documento": "Porto, Release de Resultados 3T26, 45 páginas (RI da empresa, central de resultados)",
+      "url": "https://filemanager-cdn.mziq.com/published/b77a3922-d280-4451-b3ee-0afec4577834/0bc9a5a3-01e1-4c3f-ae12-9d086e7ad1f7",
+      "data": "2026-11-05",
+      "paginasLidas": "1 a 45 (inteiro)",
+      "naoConseguiLer": null
+    },
+    {
+      "documento": "Porto, ITR 3T26 (Informações Trimestrais), 113 páginas",
+      "url": "https://filemanager-cdn.mziq.com/published/b77a3922-d280-4451-b3ee-0afec4577834/98767fe8-638a-44ee-b346-c8d103530fff",
+      "data": "2026-09-30",
+      "paginasLidas": "DRE (pág. 12 e 22), DMPL (pág. 15, 25 e 47) e demonstrações de resultado por ação; conferido o LPA de R$ 1,2924 no trimestre e R$ 4,3937 em nove meses, e o JCP de R$ 1,55 por ação",
+      "naoConseguiLer": "o programa pdf_oficial.py falhou ao cortar este arquivo em partes (erro do pypdf), então não li o ITR inteiro com a ferramenta de partes; extraí só o texto das páginas citadas. Notas explicativas não lidas."
+    },
+    {
+      "documento": "Porto, Release 3T26 pelo RAD da CVM",
+      "url": "(link RAD da CVM em comunicados/PSSA3.json)",
+      "data": "2026-11-05",
+      "paginasLidas": "0",
+      "naoConseguiLer": "o RAD devolveu página de verificação em vez do PDF; não foi contornado (a leitura foi feita pelo mesmo release no site de RI)."
+    },
+    {
+      "documento": "Porto, Reporte Setorial Mensal (Susep) Outubro/26, 2 páginas",
+      "url": "https://filemanager-cdn.mziq.com/published/b77a3922-d280-4451-b3ee-0afec4577834/0f5bf7db-60ed-4c8d-85cb-faa179484d9d",
+      "data": "2026-12-14 (CVM) / RI da Porto",
+      "paginasLidas": "1 e 2 (inteiro)",
+      "naoConseguiLer": null
+    }
+  ],
+  "fontesNaoOficiais": [
+    {
+      "trecho": "JCP de R$ 0,5308 por ação bruto no 4T26 (data-com 16/12/2026)",
+      "fonte": "Estadão e Visno Invest, 11/12/2026",
+      "oQueFaltaNoOficial": "Ler o PDF do comunicado/aviso aos acionistas da Porto sobre o JCP do 4T26 (RI/CVM); não confirmei valor por ação nem data de pagamento no documento da empresa."
+    },
+    {
+      "trecho": "IFC investiu R$ 462,9 mi na Porto Saúde por 3,656%, concluído em 16/12/2026",
+      "fonte": "reportagem de imprensa (fonte exata não gravada na primeira versão)",
+      "oQueFaltaNoOficial": "Ler o Fato Relevante/comunicado oficial do IFC/Porto Saúde; no ITR 3T26 (até 30/09) a operação ainda não consta."
+    },
+    {
+      "trecho": "Troca de diretoria executiva em 16/12/2026",
+      "fonte": "RI/imprensa, comunicado não lido",
+      "oQueFaltaNoOficial": "Ler o comunicado oficial (nomes, data de efeito, motivo)."
+    },
+    {
+      "trecho": "JCP trimestrais somam cerca de R$ 2,10 por ação (DY 5,2%)",
+      "fonte": "conta do Ancora sobre JCPs vistos em imprensa",
+      "oQueFaltaNoOficial": "Só os JCP de 2026 até setembro estão confirmados no ITR (R$ 1.009,4 mi bruto, R$ 1,55 por ação); falta o do 4T26 em documento oficial."
+    },
+    {
+      "trecho": "Cotação e histórico de preço (R$ 40,41; pico de R$ 48,36 em dez/2025)",
+      "fonte": "Yahoo Finance via cotacoes_longas.json",
+      "oQueFaltaNoOficial": "Dado de mercado, não de documento; serve só de régua contra o preço máximo do motor."
+    },
+    {
+      "trecho": "Fontes Exame e Genial listadas em fontes",
+      "fonte": "Exame; Genial Análises",
+      "oQueFaltaNoOficial": "Os números de resultado do 3T26 foram conferidos no release oficial (45 páginas) e prevalecem; as duas ficam só como contexto."
+    },
+    {
+      "trecho": "(nenhum dos trechos acima sustenta a recomendação)",
+      "fonte": "—",
+      "oQueFaltaNoOficial": "AGUARDAR em PSSA3 vem do preço acima do preço máximo do motor, da queda do lucro recorrente (release 3T26) e da piora de Saúde e Bank (release 3T26), todos oficiais. JCP, IFC e diretoria são complementos."
+    }
   ]
 }

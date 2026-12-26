@@ -5,37 +5,38 @@
   "conversa": {
     "oQueFaz": "A Sanepar é a empresa de água e esgoto do Paraná. Ela capta e trata a água, leva até a casa das pessoas, recolhe o esgoto e trata antes de devolver ao rio. Atende 346 cidades, quase todas com contrato até 05/06/2048. Em setembro de 2026 eram 3,57 milhões de ligações de água e 2,71 milhões de ligações de esgoto, 90% delas em residências. O governo do Paraná tem 60% das ações com voto (20% do capital total). Os outros acionistas, entre eles milhares de pessoas físicas e investidores de fora do país, têm o resto.",
     "comoGanhaDinheiro": "A Sanepar é um monopólio regulado: só ela entrega água e esgoto naquela cidade, e o preço da conta é decidido pela Agepar, a agência do Paraná que fiscaliza o setor. A agência calcula quanto a empresa investiu em redes e estações (a base regulatória) e permite cobrar uma tarifa que pague esse investimento e dê um retorno justo. Por isso, quanto mais a Sanepar investe e a agência reconhece, maior o lucro permitido. No 9M26, 59% da receita bruta veio da água, 38% do esgoto e 3% de serviços e outros itens. A conta sobe todo mês de maio por um reajuste (+2,4993% em maio/2026). Todo o dinheiro é em real e quase toda a receita fica no Paraná.",
-    "ultimoResultado": "O 3T26 (julho a setembro de 2026) teve um número bonito e um número feio. O bonito: o lucro líquido foi de R$ 302,6 milhões, 22,8% acima do 3T25, e a receita líquida subiu 7,6%, para R$ 1.940,5 milhões. O feio: o lucro operacional recorrente (EBITDA ajustado, que tira efeitos que não se repetem) caiu 6,6%, de R$ 784,3 milhões para R$ 732,6 milhões, e a margem caiu de 43,5% para 37,8%. A conta de energia subiu 42,6% e os serviços de terceiros 16,2%. O lucro cresceu porque o 3T25 estava pesado por provisões e porque o caixa de R$ 4,88 bilhões rende juros. A empresa investiu R$ 576,7 milhões, 24,6% menos que no 3T25. No ano, o lucro contábil do 9M26 ficou perto de R$ 150 milhões porque a empresa devolveu à tarifa o dinheiro de um precatório (uma vitória judicial de ~R$ 4 bilhões que ela tinha recebido em 2025). Sem esse efeito, o lucro ajustado do 9M26 foi de R$ 1.348 milhões.",
+    "ultimoResultado": "O 3T26 (julho a setembro de 2026) teve um número bonito e um número feio. O bonito: o lucro líquido foi de R$ 302,6 milhões, 22,8% acima do 3T25, e a receita líquida subiu 7,6%, para R$ 1.940,5 milhões. O feio: o lucro operacional recorrente (EBITDA ajustado, que tira efeitos que não se repetem) caiu 6,6%, de R$ 784,3 milhões para R$ 732,6 milhões, e a margem caiu de 43,5% para 37,8%. A conta de energia subiu 42,6% e os serviços de terceiros 16,2%. O lucro cresceu porque o 3T25 estava pesado por provisões e porque o caixa de R$ 4,88 bilhões rende juros. A empresa investiu R$ 576,7 milhões, 24,6% menos que no 3T25. No ano, o lucro contábil do 9M26 ficou perto de R$ 150 milhões porque a empresa registrou como dívida com os clientes (passivo regulatório) o dinheiro de um precatório, uma vitória judicial de ~R$ 4 bilhões recebida em 2025. Só no 9M26 foram R$ 1.197,9 milhões lançados nessa conta (R$ 938,3 mi no resultado financeiro e R$ 259,6 mi nos custos); em 30/09/2026 o saldo era de R$ 4.503,3 milhões. Sem esse efeito, o lucro ajustado do 9M26 foi de R$ 1.348 milhões.",
     "oQueEstaBom": [
-      "Dívida baixa. A dívida líquida (o que ela deve menos o caixa) é de R$ 2.422 milhões, cerca de 0,76 vez o EBITDA dos últimos 12 meses (0,84 vez pelo número da CVM, sem ajustes). A Sabesp, por exemplo, está perto de 2,7 vezes. Fonte: release 3T26 e dados da CVM.",
-      "Caixa grande: R$ 4,88 bilhões, mais de 2/3 da dívida bruta de R$ 7,31 bilhões. Só cerca de 41% da dívida vence depois de 5 anos, mas o caixa cobre bem os próximos vencimentos.",
+      "Dívida bruta baixa para uma empresa de saneamento: R$ 7.306 milhões, 38% com a Caixa Econômica até 2046 e o resto em debêntures e bancos. A dívida líquida (dívida menos caixa) é de R$ 2.422 milhões, 0,8 vez o EBITDA do release (0,76 vez pelo EBITDA ajustado dos 12 meses; 0,84 vez pela CVM). Atenção: o caixa inclui dinheiro que a Sanepar deve aos clientes (veja o item sobre o passivo regulatório abaixo). Fonte: Release de Resultados 3T26 da Sanepar (12/11/2026) (pp. 2, 14-15, 25-26).",
+      "Caixa grande: R$ 4.884 milhões em 30/09/2026 (R$ 5.608 milhões em dez/2025), contra R$ 1.224 milhões de dívida que vence em 12 meses. Mas R$ 4.503 milhões do total são o passivo regulatório, que é dinheiro que a Agepar quer devolver aos clientes na tarifa.",
       "Preço baixo para o que a empresa tem. A ação custa R$ 6,56 e o patrimônio por ação é de R$ 8,21 (P/VP de 0,80). Pelo lucro ajustado de 12 meses, o preço é cerca de 5,4 vezes o lucro por ação.",
       "Contratos longos: 343 municípios com vencimento uniformizado em 05/06/2048. Maringá (5,3% da receita) vence em 2040.",
-      "Água chega a 100% da área urbana. O esgoto coletado está em 83,5% (era 81,9%); a meta legal é 90% até 2033.",
-      "A empresa distribui lucro de forma regular: em 2025 pagou R$ 585 milhões, 29,6% do lucro ajustado (o mínimo do estatuto é 25%). O JCP do 2S26, de R$ 0,0891 por ação PN, foi aprovado em 17/12/2026 e tem data-com em 30/12/2026."
+      "Água chega a 100% da área urbana. O esgoto coletado está em 83,5% (release 3T26, p. 3); a meta legal é 90% até 2033 (Marco Legal, Lei 14.026/2020 (fonte nao oficial)).",
+      "A empresa distribui lucro de forma regular: em 2025 pagou R$ 585 milhões, 29,6% do lucro ajustado (o mínimo do estatuto é 25%). O JCP do 2S26, de R$ 0,0891 por ação PN, foi aprovado em 17/12/2026 e tem data-com em 30/12/2026 (fonte nao oficial)."
     ],
     "oQuePreocupa": [
-      "Dividendo menor. O JCP do 1S26 foi cancelado em 24/06/2026 por causa da decisão da Agepar de destinar 100% do precatório à redução das tarifas. O do 2S26 (R$ 0,0891) é só 1,4% do preço. Em 2025 foram R$ 0,3994 por ação PN. Quem comprou pensando em renda precisa esperar a Agepar e a Justiça.",
+      "Passivo regulatório de R$ 4.503,3 milhões (R$ 1.704,3 mi a pagar em até 12 meses e R$ 2.799,0 mi depois), contra R$ 3.305,4 milhões em dez/2025. É o precatório do IRPJ que a Agepar mandou devolver aos clientes. Em 9M26 foram lançados R$ 1.197,9 milhões nessa conta e, no 3T26 sozinho, mais R$ 95,4 milhões no resultado financeiro. Somando esse passivo à dívida líquida, a conta passa de R$ 2.422 milhões para R$ 6.925 milhões, ou cerca de 2,2 vezes o EBITDA ajustado dos 12 meses (conta do Nascente). Fonte: Release de Resultados 3T26 da Sanepar (12/11/2026), pp. 8-11, 25-26.",
+      "Dividendo menor. O JCP do 1S26 foi cancelado em 24/06/2026 por causa da decisão da Agepar de destinar 100% do precatório à redução das tarifas. O do 2S26 (R$ 0,0891 (fonte nao oficial)) é só 1,4% do preço. Em 2025 foram R$ 0,3994 por ação PN. Quem comprou pensando em renda precisa esperar a Agepar e a Justiça.",
       "Risco político e regulatório. O governo do Paraná é o dono e a Agepar é a agência do mesmo estado. A Sanepar discute a decisão do precatório na Justiça e não há prazo. A base regulatória da 3ª revisão tarifária (BRR) ainda não teve decisão final localizada.",
       "A margem recorrente caiu. O EBITDA ajustado do 3T26 teve margem de 37,8% contra 43,5% um ano antes, por energia e terceiros mais caros. Se isso virar regra, o lucro de 2027 não acompanha a tarifa.",
-      "Parte do lucro vem de render caixa, não de operar. O lucro ajustado do 3T26 (R$ 398,0 milhões) subiu 52% principalmente pelo resultado financeiro (~+R$ 45 milhões contra −R$ 106 milhões). Se os juros caírem ou o caixa for usado em obra, esse ganho encolhe.",
-      "Investimento abaixo do ritmo. O capex do 3T26 foi 24,6% menor (esgoto −38,2%) e o release não explica por quê. Para chegar a 90% de esgoto em 2033 a empresa precisa seguir investindo.",
-      "Inadimplência subiu de 0,50% para 1,59%.",
+      "O lucro ajustado depende de dois efeitos que podem não se repetir. (1) O ajuste do 3T26 soma de volta R$ 95,4 milhões da atualização do passivo regulatório (302,6 + 95,4 = 398,0); se essa atualização continuar todo trimestre, o lucro ajustado está inflado em até R$ 0,25 por ação ao ano (95,4 × 4 ÷ 1.511,2). Não é confirmado que ela se repita. (2) Os ganhos com aplicações financeiras foram de R$ 174,0 milhões no 3T26 (R$ 113,7 milhões no 3T25) e de R$ 555,1 milhões no 9M26, sobre um caixa que em boa parte é dos clientes. Fonte: Release de Resultados 3T26 da Sanepar (12/11/2026), pp. 10-11.",
+      "Investimento abaixo do ritmo. O capex do 3T26 foi 24,6% menor (R$ 576,7 mi contra R$ 765,1 mi) e o de esgoto caiu 38,2%; no 9M26 o total foi de R$ 1.728,6 mi (-7,3%). O release não explica a queda. Para chegar a 90% de esgoto em 2033 a empresa precisa seguir investindo.",
+      "Inadimplência (evasão de receitas) subiu de 0,50% para 1,59% em 12 meses; as perdas de água no faturamento estão em 31,24% (32,28% um ano antes). Fonte: Release de Resultados 3T26 da Sanepar (12/11/2026), p. 6.",
       "O critério do lucro ajustado mudou. O 9M25 ajustado aparece como R$ 1.017,6 milhões no release do 3T26, mas o release do 4T25 implica R$ 1.102,3 milhões. A empresa não explicou. Por isso o LPA de R$ 1,21 é o menor dos cálculos possíveis (faixa 1,21 a 1,27).",
-      "O governo do Paraná é o controlador, e o critério \"sem controle estatal\" do checklist do Cerrado sai negativo. A liquidez da PN também não passa de R$ 10 milhões por dia no critério do motor."
+      "O governo do Paraná é o controlador (60,08% das ações com voto, 20,03% do capital total), e o critério \"sem controle estatal\" do checklist do Cerrado sai negativo. Fonte: Release de Resultados 3T26 da Sanepar (12/11/2026), p. 19."
     ],
     "indicadores": [
       {
         "nome": "Preço",
         "valor": "R$ 6,56",
         "fonte": "Site de RI da Sanepar, 26/12/2026 (igual ao preço-base da carteira)",
-        "frase": "É o preço de hoje. Em 30/09/2026 era R$ 6,52; em dez/2025 era R$ 7,83."
+        "frase": "É o preço de hoje. Em 30/09/2026 era R$ 6,52; em dez/2025 era R$ 7,83 (fonte nao oficial)."
       },
       {
         "nome": "Lucro por ação (LPA) ajustado 12 meses",
         "valor": "R$ 1,21",
         "fonte": "Release de Resultados 3T26 da Sanepar (12/11/2026) (lucro ajustado 9M26 R$ 1.348,0 mi) + Release de Resultados 4T25 da Sanepar (4T25 R$ 482,2 mi) ÷ 1.511,2 mi de ações; conta do Nascente",
-        "frase": "É quanto a empresa ganhou por ação nos últimos 12 meses sem os efeitos que não se repetem (precatório, provisões). O lucro contábil de 12 meses é de R$ 511,4 milhões, ou R$ 0,34 por ação (CVM), mas ele esconde o precatório devolvido."
+        "frase": "É quanto a empresa ganhou por ação nos últimos 12 meses sem os efeitos que não se repetem (precatório, provisões). O lucro contábil de 12 meses é de R$ 511,4 milhões, ou R$ 0,34 por ação (CVM), mas ele esconde o precatório devolvido. Cuidado: o lucro ajustado soma de volta R$ 95,4 milhões do 3T26 de atualização do passivo regulatório (release 3T26, p. 11). Se essa atualização se repetir todo trimestre, o lucro por ação recorrente seria cerca de R$ 0,96 (conta do Nascente, não confirmada)."
       },
       {
         "nome": "P/L (preço ÷ lucro por ação)",
@@ -47,17 +48,17 @@
         "nome": "P/VP (preço ÷ patrimônio por ação)",
         "valor": "0,80 vez",
         "fonte": "Release de Resultados 3T26 da Sanepar (12/11/2026): VPA R$ 8,21, patrimônio de R$ 12.406,4 mi",
-        "frase": "A ação custa R$ 0,80 para cada R$ 1,00 de patrimônio. A Sabesp e a Copasa estão acima de 2 vezes; o mercado cobra desconto da Sanepar pelo risco político."
+        "frase": "A ação custa R$ 0,80 para cada R$ 1,00 de patrimônio. A Sabesp e a Copasa estão acima de 2 vezes (fonte nao oficial); o mercado cobra desconto da Sanepar pelo risco político."
       },
       {
         "nome": "ROE (retorno sobre o patrimônio) em 12 meses",
         "valor": "14,7%",
         "fonte": "carteira_dados.json (motor): LPA ajustado ÷ VPA = 1,21 ÷ 8,21",
-        "frase": "A cada R$ 100 de patrimônio a empresa ganhou R$ 14,70 sem contar os efeitos pontuais. Pelo lucro contábil (com o precatório devolvido) o ROE anualizado do 3T26 foi de só 4,1% (release). A média de 5 anos da base (14,9%) não foi confirmada."
+        "frase": "A cada R$ 100 de patrimônio a empresa ganhou R$ 14,70 sem contar os efeitos pontuais. Pelo lucro contábil (com o precatório devolvido) o ROE anualizado do 3T26 foi de só 4,1% (release). A média de 5 anos da base (14,9%) não foi confirmada (fonte nao oficial)."
       },
       {
         "nome": "Dividend Yield (DY) do próximo JCP",
-        "valor": "1,4%",
+        "valor": "1,4% (fonte nao oficial)",
         "fonte": "R$ 0,0891 (JCP 2S26 bruto, PN) ÷ R$ 6,56; valor do aviso de 17/12/2026 conforme comunicado da Sanepar e Status Invest, RAD não reconferido",
         "frase": "DY é o quanto de dividendo a ação paga em relação ao preço. O JCP (parecido com dividendo, com 17,5% de imposto retido na fonte em 2026) está baixo porque o 1S26 foi cancelado."
       },
@@ -75,9 +76,9 @@
       },
       {
         "nome": "Dívida líquida ÷ EBITDA",
-        "valor": "0,76 vez",
-        "fonte": "Dívida líquida R$ 2.422,1 mi (Release de Resultados 3T26 da Sanepar (12/11/2026)) ÷ EBITDA ajustado 12m ≈ R$ 3.178 mi (R$ 2.375,9 mi do 9M26 + R$ 802,1 mi do 4T25); conta do Nascente. Pela CVM, sem ajustes: 0,84 vez",
-        "frase": "Significa que ela pagaria a dívida líquida com menos de 1 ano de EBITDA. Abaixo de 2 é confortável para o setor."
+        "valor": "0,8 vez (2,2 vezes se contar o passivo regulatório)",
+        "fonte": "Release 3T26, pp. 2 e 25-26: dívida líquida R$ 2.422,1 mi (dívida R$ 7.306,1 mi − caixa R$ 4.884,0 mi); EBITDA ajustado 12m ≈ R$ 3.178 mi (R$ 2.375,9 mi do 9M26 + R$ 802,1 mi do 4T25, do release do 4T25); passivo regulatório R$ 4.503,3 mi. Contas do Nascente. Pela CVM, sem ajustes: 0,84 vez.",
+        "frase": "Significa quantos anos de EBITDA seriam precisos para pagar a dívida líquida. O release mostra 0,8 vez. Mas o caixa tem dinheiro que a Sanepar deve aos clientes (passivo regulatório de R$ 4,5 bilhões). Somando os dois, a conta sobe para cerca de 2,2 vezes, ainda confortável, mas bem diferente do que parece."
       },
       {
         "nome": "Margem EBITDA ajustada",
@@ -87,15 +88,27 @@
       },
       {
         "nome": "Valor da empresa ÷ lucro operacional (EV/EBIT)",
-        "valor": "5,5 vezes",
+        "valor": "5,5 vezes (fonte nao oficial)",
         "fonte": "Fundamentus, 23/12/2026 (referência de tela, usada pelo motor)",
         "frase": "É a conta da empresa inteira, com dívida e caixa. Perto de 5 é baixo para um serviço essencial."
       },
       {
         "nome": "Cobertura de esgoto (zona urbana)",
         "valor": "83,5%",
-        "fonte": "Release de Resultados 3T26 da Sanepar (12/11/2026)",
+        "fonte": "Release de Resultados 3T26 da Sanepar (12/11/2026), p. 3",
         "frase": "De cada 100 imóveis urbanos, 83 têm rede de esgoto. A lei exige 90% até 2033."
+      },
+      {
+        "nome": "Passivo regulatório (dívida com os clientes)",
+        "valor": "R$ 4.503,3 milhões",
+        "fonte": "Release de Resultados 3T26 da Sanepar (12/11/2026), pp. 25-26 (R$ 1.704,3 mi no circulante + R$ 2.799,0 mi no não circulante; dez/2025: R$ 3.305,4 mi)",
+        "frase": "É o dinheiro do precatório do IRPJ que a Agepar decidiu devolver aos clientes por meio de descontos na tarifa. Para o acionista é quase uma dívida. A Sanepar contesta a decisão e o início dos descontos foi adiado."
+      },
+      {
+        "nome": "Geração de caixa operacional",
+        "valor": "R$ 977,9 milhões no 3T26",
+        "fonte": "Release de Resultados 3T26 da Sanepar (12/11/2026), p. 27",
+        "frase": "Foi o caixa que as operações geraram no trimestre, contra R$ 4.977,8 milhões no 3T25, quando entrou o precatório. O investimento do trimestre foi de R$ 567,9 milhões. Parte do caixa operacional do 3T26 veio de impostos a recuperar e de mais R$ 95,4 milhões lançados como passivo regulatório que ainda não saíram do caixa."
       }
     ],
     "oQueFazer": "AGUARDAR SAPR4. O Comitê de hoje mantém a Sanepar com teto de 3% da carteira, sem Quarentena e sem venda. O motivo: o negócio é bom e barato (P/VP 0,80; dívida de 0,76 vez o EBITDA; lucro ajustado de ~R$ 1,21 por ação), mas o dividendo foi cortado, o precatório de ~R$ 4 bilhões foi para a tarifa e a margem recorrente caiu. O preço máximo que o Nascente aceita pagar é R$ 6,00 (30% de payout × lucro ajustado ÷ 6%); o motor aceita até R$ 6,62 pelo DCF com 20% de margem. O preço de hoje é R$ 6,56, no limite do motor e acima do limite humano. Sobe a compra se a revisão tarifária fechar sem corte e o JCP voltar a cerca de 30% do lucro. Risco: nova perda para a tarifa na Justiça somada a mais um corte de JCP."
@@ -107,9 +120,10 @@
       "Trazendo esses 10 anos a valor de hoje com o desconto de 15%, eles valem R$ 5,52. Depois do décimo ano o motor supõe que o negócio segue crescendo 3% ao ano para sempre; isso vale mais R$ 2,75 hoje (33% do total). Soma: R$ 8,27 por ação. Esse é o valor justo do motor.",
       "Como a casa só compra com margem de segurança, desconta 20% do valor justo: R$ 8,27 × 0,80 = R$ 6,62. É o preço máximo do motor. A ação está a R$ 6,56, ou seja, 0,9% abaixo desse limite; praticamente em cima.",
       "O Nascente usa um limite mais baixo, de R$ 6,00, por duas razões. Primeiro, o DCF supõe que o lucro vira caixa para o acionista, mas hoje o caixa que chega ao acionista é pequeno: o dividendo foi cortado. Segundo, o lucro ajustado depende de um critério que a empresa mudou sem explicar.",
-      "A régua de Bazin (dividendo ÷ 6%) do motor dá R$ 1,49, porque usa só o JCP de R$ 0,0891. Isso distorce, pois o dividendo está em baixa por uma decisão pontual da Agepar. Com um dividendo normal de 30% do lucro (R$ 0,36), Bazin dá R$ 6,00.",
+      "A régua de Bazin (dividendo ÷ 6%) do motor dá R$ 1,49, porque usa só o JCP de R$ 0,0891 (fonte nao oficial). Isso distorce, pois o dividendo está em baixa por uma decisão pontual da Agepar. Com um dividendo normal de 30% do lucro (R$ 0,36), Bazin dá R$ 6,00.",
       "A régua de Graham (fórmula antiga que mistura lucro e patrimônio por ação) dá R$ 14,95. Ela fica alta porque o lucro ajustado e o patrimônio estão inflados por efeitos do precatório, e o Nascente não a usa como limite de compra.",
-      "O que faria o valor justo subir: Agepar aprovar a base regulatória sem corte, JCP voltar ao patamar de 30%, juros caindo (a taxa de desconto de 15% cai) e margem voltando a 40% ou mais. O que faria cair: decisão final contra a Sanepar no precatório, mais um corte de JCP, energia e terceiros seguindo mais caros e capex seguindo baixo."
+      "O que faria o valor justo subir: Agepar aprovar a base regulatória sem corte, JCP voltar ao patamar de 30%, juros caindo (a taxa de desconto de 15% cai) e margem voltando a 40% ou mais. O que faria cair: decisão final contra a Sanepar no precatório, mais um corte de JCP, energia e terceiros seguindo mais caros e capex seguindo baixo.",
+      "Teste de estresse do Nascente (conta de ilustração, não é previsão): o release soma de volta R$ 95,4 milhões do 3T26 de atualização do passivo regulatório. Se essa atualização se repetir todo trimestre e deixar de ser somada, o lucro por ação cairia de R$ 1,21 para cerca de R$ 0,96. Nesse cenário o valor justo do motor ficaria entre R$ 6,1 e R$ 6,6 por ação (de proporcional ao lucro até refazendo a conta com o ROE menor). Por isso o limite do Nascente é de R$ 6,00 e não os R$ 6,62 do motor."
     ],
     "numeros": {
       "precoMercado": 6.56,
@@ -132,28 +146,30 @@
       "bazinDoMotor": 1.49,
       "grahamDoMotor": 14.95,
       "dcfValido": true,
-      "observacao": "Numeros do motor lidos de carteira_dados.json (ativos[].val). O Nascente nao refez o DCF; so conferiu a conta do primeiro fluxo (1,21 x 1,03 x (1 - 0,03/0,1474) = 0,993)."
+      "observacao": "Numeros do motor lidos de carteira_dados.json (ativos[].val). O Nascente nao refez o DCF; so conferiu a conta do primeiro fluxo (1,21 x 1,03 x (1 - 0,03/0,1474) = 0,993). Revisão pelo PDF (26/12/2026): acrescentado o teste com o passivo regulatório; os números do motor não foram mexidos.",
+      "lpaSeAtualizacaoDoPassivoSeRepetir": 0.96,
+      "passivoRegulatorioMi": 4503.3
     }
   },
   "receitaPorNegocio": [
     {
       "nome": "Água (captação, tratamento e distribuição)",
       "pct": 59,
-      "fonte": "Release de Resultados 3T26 da Sanepar (12/11/2026), seção 2.1, receita operacional bruta do 9M26: R$ 3.650,4 mi de R$ 6.212,0 mi (58,8%)"
+      "fonte": "Release de Resultados 3T26 da Sanepar (12/11/2026), p. 7, receita operacional bruta do 9M26: R$ 3.650,4 mi de R$ 6.212,0 mi (58,8%)"
     },
     {
       "nome": "Esgoto (coleta e tratamento)",
       "pct": 38,
-      "fonte": "Release de Resultados 3T26 da Sanepar (12/11/2026), seção 2.1, receita operacional bruta do 9M26: R$ 2.375,4 mi de R$ 6.212,0 mi (38,2%)"
+      "fonte": "Release de Resultados 3T26 da Sanepar (12/11/2026), p. 7, receita operacional bruta do 9M26: R$ 2.375,4 mi de R$ 6.212,0 mi (38,2%)"
     },
     {
       "nome": "Serviços, resíduos sólidos, serviços a municípios e outras receitas",
       "pct": 3,
-      "fonte": "Release de Resultados 3T26 da Sanepar (12/11/2026), seção 2.1, receita operacional bruta do 9M26: R$ 186,2 mi de R$ 6.212,0 mi (3,0%)"
+      "fonte": "Release de Resultados 3T26 da Sanepar (12/11/2026), p. 7, receita operacional bruta do 9M26: R$ 186,2 mi de R$ 6.212,0 mi (3,0%): serviços 112,6 + resíduos sólidos 16,6 + serviços a municípios 21,5 + doações de clientes 27,0 + outras 8,5"
     }
   ],
   "receitaPorPais": [],
-  "lucroXCotacao": "Entre o fim de 2019 e hoje o lucro cresceu e a cotação ficou parada: o lucro líquido foi de R$ 1.080 milhões em 2019 (CVM, dados abertos) para R$ 1.545 milhões em 2024 e R$ 1.830 milhões ajustados nos 12 meses até setembro de 2026 (cálculo do Nascente), enquanto a cotação passou de R$ 7,03 para R$ 6,56 (fechamentos ajustados por desdobramento, Yahoo Finance em cotacoes_longas.json; sem proventos). No ciclo recente, a ação subiu de R$ 3,65 (fim de 2022) para R$ 7,83 (fim de 2025), +114%, com lucro ajustado subindo menos (R$ 1.152 milhões em 2022 para R$ 1.584 milhões ajustados em 2025). Em 2026 devolveu 16% com o corte do dividendo e a decisão da Agepar.",
+  "lucroXCotacao": "Entre o fim de 2019 e hoje o lucro cresceu e a cotação ficou parada: o lucro líquido foi de R$ 1.080 milhões em 2019 (CVM, dados abertos) para R$ 1.545 milhões em 2024 e R$ 1.830 milhões ajustados nos 12 meses até setembro de 2026 (cálculo do Nascente), enquanto a cotação (fonte nao oficial) passou de R$ 7,03 para R$ 6,56 (fechamentos ajustados por desdobramento, Yahoo Finance em cotacoes_longas.json; sem proventos). No ciclo recente, a ação subiu de R$ 3,65 (fim de 2022) para R$ 7,83 (fim de 2025), +114% (fonte nao oficial), com lucro ajustado subindo menos (R$ 1.152 milhões em 2022 para R$ 1.584 milhões ajustados em 2025). Em 2026 devolveu 16% com o corte do dividendo e a decisão da Agepar.",
   "fontes": [
     {
       "nome": "Release de Resultados 3T26 da Sanepar (12/11/2026) (seções 2.1, 4.1, 4.2, 4.3 e tabelas de operação)",
@@ -181,13 +197,18 @@
       "data": "2026-12-26"
     },
     {
-      "nome": "Yahoo Finance, fechamentos mensais (cotacoes_longas.json)",
+      "nome": "Yahoo Finance, fechamentos mensais (cotacoes_longas.json) (fonte nao oficial)",
       "url": "https://finance.yahoo.com/quote/SAPR4.SA/",
       "data": "2026-12"
     },
     {
-      "nome": "Status Invest, JCP provisionado 30/12/2026 (referência de tela para o valor do JCP 2S26)",
+      "nome": "Status Invest, JCP provisionado 30/12/2026 (referência de tela para o valor do JCP 2S26) (fonte nao oficial)",
       "url": "https://statusinvest.com.br/acoes/sapr4",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "CVM, lista de documentos da Sanepar (comunicados/SAPR4.json): Aviso aos Acionistas sobre JCP (17/12/2026), AGE de capitalização de reservas (16/12/2026) e SPE Biofazenda (17/12/2026); não lidos",
+      "url": "https://www.rad.cvm.gov.br/",
       "data": "2026-12-26"
     }
   ],
@@ -199,6 +220,58 @@
     "Desfecho judicial do precatório e quando os descontos nas tarifas começam.",
     "Por que o capex do 3T26 caiu 24,6%.",
     "Receita por país: o release não separa; a empresa atende o Paraná. Não coloquei percentual.",
-    "Preço atual e dívida da Sabesp (comparação de 2,7 vezes vem de reportagem de 11/2026, não do RI da Sabesp)."
+    "Se a atualização do passivo regulatório (R$ 95,4 mi no 3T26) se repete a cada trimestre; o release a trata como item não recorrente.",
+    "Quando e como os descontos do precatório entram na tarifa e quanto da decisão da Agepar a Justiça vai manter.",
+    "Perfil da dívida por prazo e evolução do ativo (gráficos das pp. 13-14 do release, que não consegui ler como imagem); o prazo da dívida por contrato está na p. 15.",
+    "EBITDA ajustado e lucro ajustado do 4T25 (R$ 802,1 mi e R$ 482,2 mi): não estão neste PDF, vêm do release do 4T25.",
+    "Aviso aos Acionistas de 17/12/2026 sobre o JCP, AGE de 16/12/2026 (capitalização de reservas) e SPE Biofazenda (17/12/2026): aparecem na lista da CVM, mas não li os documentos; o RAD bloqueia robô.",
+    "O critério \"liquidez acima de R$ 10 milhões por dia\" do checklist do Cerrado da base está marcado como não atendido; o Status Invest (referência de tela) mostra R$ 1,3 bilhão negociados em nov/2026 com a SAPR4. Não conferi na B3.",
+    "Preço atual e dívida da Sabesp: a comparação de 2,7 vezes vem de reportagem, não do RI da Sabesp."
+  ],
+  "pdfsLidos": [
+    {
+      "documento": "Release de Resultados 3T26 da Sanepar (12/11/2026)",
+      "url": "https://ri.sanepar.com.br/docs/Sanepar-2026-09-30-BKgNnWkr.pdf",
+      "data": "2026-11-12",
+      "paginasLidas": "1 a 28 (todas), pelo texto extraído página a página; tabelas e textos conferidos número a número",
+      "naoConseguiLer": "Gráficos e imagens das páginas: a leitura da página como imagem falhou porque o programa pdftoppm não está instalado nesta máquina. Ficaram sem leitura visual os gráficos de ligações, volume e perdas (pp. 4-6), evolução do ativo e da dívida (pp. 13-14), níveis das barragens (p. 6), a tabela de remuneração da p. 21 (lida pela p. 22) e a foto da capa. O ITR e as notas explicativas não foram lidos."
+    }
+  ],
+  "fontesNaoOficiais": [
+    {
+      "trecho": "JCP do 2S26 de R$ 0,0891 por ação PN, aprovado em 17/12/2026, data-com 30/12/2026 (usado no DY de 1,4%, na régua de Bazin do motor e no texto de dividendo)",
+      "fonte": "Status Invest (referência de tela) e comunicado da Sanepar visto em rede social",
+      "oQueFaltaNoOficial": "O Aviso aos Acionistas de 17/12/2026 no RAD/RI (consta na lista da CVM, não li o PDF). O release do 3T26 só confirma o cancelamento do 1S26 e os proventos de 2025."
+    },
+    {
+      "trecho": "Cotação de dez/2025 (R$ 7,83), de dez/2019 (R$ 7,03), de dez/2022 (R$ 3,65) e a variação de +114% / -16%",
+      "fonte": "Yahoo Finance (cotacoes_longas.json)",
+      "oQueFaltaNoOficial": "O release traz só os fechamentos de 30/09/2025 e 30/09/2026 (R$ 7,25 e R$ 6,52) e o histórico anual de preço da p. 20 (gráfico, não lido); falta a série completa em fonte oficial da B3."
+    },
+    {
+      "trecho": "EV/EBIT de 5,5 vezes",
+      "fonte": "Fundamentus, 23/12/2026",
+      "oQueFaltaNoOficial": "O release não calcula EV/EBIT; precisaria de valor de mercado oficial da B3 e do EBIT dos 12 meses (CVM tem o EBIT, falta o valor de mercado)."
+    },
+    {
+      "trecho": "Sabesp e Copasa com P/VP acima de 2 vezes (comparação de desconto da Sanepar)",
+      "fonte": "Investidor10 (referência de tela, dez/2026)",
+      "oQueFaltaNoOficial": "Release de resultados e cotação oficial de SBSP3 e CSMG3 (RI das duas empresas e B3)."
+    },
+    {
+      "trecho": "ROE médio de 5 anos de 14,9% (citado como não confirmado)",
+      "fonte": "Base da carteira (premissas.json), sem fonte conferida",
+      "oQueFaltaNoOficial": "DFP de 2021 a 2025 (a CVM em fundamentos/SAPR4.json tem lucro; falta o patrimônio de cada ano para fechar a média)."
+    },
+    {
+      "trecho": "Meta legal de 90% de esgoto até 2033",
+      "fonte": "Trata Brasil / Ministério das Cidades (lido em estudo anterior)",
+      "oQueFaltaNoOficial": "Texto da Lei 14.026/2020 no Planalto, que não li inteiro."
+    },
+    {
+      "trecho": "Comparação de dívida da Sabesp (2,7 vezes, no caderno e em naoConfirmado)",
+      "fonte": "Reportagem (Money Times)",
+      "oQueFaltaNoOficial": "Release do 3T26 da Sabesp."
+    }
   ]
 }

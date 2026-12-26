@@ -1,0 +1,733 @@
+{
+ "ticker": "IFRI11",
+ "data": "2026-12-26",
+ "autor": "Ponte (especialista de FI-Infra e Fiagro)",
+ "conversa": {
+  "oQueFazer": "AGUARDAR (radar), com teto de 0,5% da carteira se o CEO decidir incluí-lo (consenso do Comitê; o especialista propôs 1%). O IFRI11 cumpre a condição de entrada do dono (P/VP abaixo de 1,00): negocia a R$ 85,50 (fonte não oficial: Yahoo Finance, 23/12/2026), 0,925 do valor patrimonial de R$ 92,40. Mas a cota patrimonial caiu 12,0% em 12 meses (de R$ 105,06 para R$ 92,40) porque o fundo distribuiu R$ 14,52 e rendeu só +1,46%, tem cerca de 3,6% do patrimônio em cotas de FIDC (que alavancam) e papéis com spread alto, como Águas do Rio, Iguá Rio e Rio+. O CDII11 cumpre o mesmo papel (CDI isento) com mais qualidade e liquidez. Preço até onde vale comprar: R$ 81,30 (0,88 do VP). Gatilho para entrar com até 1%: três meses seguidos com retorno da cota patrimonial igual ou acima do CDI e P/VP até 0,88; VP abaixo de R$ 90 ou evento de crédito acima de 1% do patrimônio mantém o fundo fora. Isto é leitura do especialista; o Comitê consolida e o dono decide.",
+  "oQueTem": "O IFRI11 é um fundo de fundos da Itaú Asset (FIC de FI-Infra CDI) que investe em debêntures incentivadas com derivativos que trocam a taxa de juros real pelo CDI (hedge): o efeito da curva de juros é neutro. Meta: CDI + 0,5% a 1,0% ao ano. Em 30/11/2026: patrimônio de R$ 1.451,1 milhões, 21.122 cotistas, 113 linhas de ativos, 95,37% em crédito privado (R$ 1.383,9 milhões), caixa de 1,93%, caixa em margem de 3,79% e despesas provisionadas de −1,09%. Duration de crédito 5,25 anos; taxa de marcação a mercado média de CDI + 1,98%. Por rating (gráfico e soma das linhas): AAA 20%, AA+ 16%, AA 15%, AA- 12%, A 9%, A+ 4%, A- 1%, BBB 1%, CCC+ 0,8% e sem rating ou não disponível 21%. Cerca de 9,3% do patrimônio estão em debêntures NÃO incentivadas (CDI puro, como Localiza, PetroRio, NTS) e 3,6% em cotas de cinco FIDCs Pirineus (II a IV, gerido pela própria Itaú Asset, estratégia igual à do IFRA11), que funcionam como alavancagem embutida. Setores: saneamento 14%, rodovias 12%, telecomunicações 9%, transmissão 8%, geração solar 8%, óleo e gás 8%.",
+  "comoVemORendimento": "O retorno é o CDI (pelo hedge) mais o spread de crédito (CDI + 1,98% marcado a mercado), menos a taxa de 0,85% ao ano, mais ou menos a marcação do crédito. Distribuição mensal paga no 5º dia útil: R$ 1,40 (jan), 1,35, 1,10, 1,20, 1,20, 1,40, 1,40, 1,32, 1,15, 1,00, 1,00 e 1,00 (pago em 07/12/2026, 108,7% do CDI de novembro): R$ 14,52 em 12 meses. Esse valor é maior que o retorno do fundo: o valor patrimonial da cota caiu de R$ 105,06 (28/11/2025) para R$ 92,40 e o retorno nominal de 12 meses ficou em +1,46%, 12,69 pontos abaixo do CDI. Em novembro a cota patrimonial recuou 1,48% pela abertura dos spreads (48 pontos no IDA-IPCA Infraestrutura) e a cota de mercado subiu 2,07%. O gestor vendeu cerca de R$ 24,5 milhões de papéis CDI não incentivados e diz que vai comprar mais incentivadas com a liquidez.",
+  "caroOuBarato": "Barato no patrimônio, mas o patrimônio vem encolhendo. Preço de R$ 85,50 (23/12/2026) contra valor patrimonial de R$ 92,40 (30/11): P/VP 0,925, desconto de 7,5%. O relatório traz cota de mercado de R$ 89,60 em 30/11 (P/VP 0,97 naquele dia): em dezembro o preço caiu 4,6% (fonte não oficial: Yahoo Finance), motivo não confirmado. R$ 1,00 por mês sobre o preço dá 14,0% ao ano isento, mas o rendimento pago está acima do retorno. Pelo Gordon da casa (R$ 1,00 por mês recorrente), o valor justo sai R$ 102.00 e o preço máximo com 20% de margem R$ 81.60; esse método supõe que o R$ 1,00 se mantém, o que a queda do VP contradiz. Usamos R$ 81,30 (0,88 do VP) como teto de compra.",
+  "locatariosEContratos": "FI-Infra não tem inquilinos nem contratos de aluguel: tem devedores (empresas que emitiram as debêntures). O maior devedor individual é BRK Maceió (saneamento) com 3,11%; por grupo: Corsan (Aegea) 2,84%, Entrevias 2,98%, Concessionária Linhas 8 e 9 (metrô) 2,44%, Brava Energia 2,38%, Rialma V 2,29%, EPR Vias do Café 2,23%, Localiza 2,17% (não incentivada). O grupo Aegea (Corsan, Águas do Rio e Águas de Teresina) soma cerca de 5,1% do patrimônio. Prazo: o relatório informa a duration de cada papel (entre 1 e 9 anos), não o vencimento. A tabela do relatório traz a taxa de entrada e a taxa marcada a mercado de cada papel (já com o derivativo). Garantias: não informadas. Lista dos devedores em 'imoveis'.",
+  "oQueEstaBom": [
+   "Carteira pulverizada (113 linhas) e gestora grande (Itaú Asset); taxa de 0,85% ao ano.",
+   "Hedge total para CDI: a curva de juros não mexe na cota (em nov/26 a NTN-B 2033 caiu 45 pontos e o efeito foi neutro).",
+   "Perto de 63% do patrimônio em AA- ou melhor (AAA 20%, AA+ 16%, AA 15%, AA- 12%).",
+   "O gestor usa o desconto para comprar incentivadas mais baratas e já vendeu papéis não incentivados.",
+   "Isenção de IR para pessoa física; a Lei 15.588/2026 não alcança debêntures incentivadas.",
+   "Liquidez média de R$ 3,5 a 3,9 milhões por dia."
+  ],
+  "oQuePreocupa": [
+   "A cota patrimonial caiu 12,0% em 12 meses (R$ 105,06 → R$ 92,40) enquanto distribuiu R$ 14,52: o fundo paga mais do que ganha (retorno de +1,46%).",
+   "Cota patrimonial: queda de 7,50% em outubro e de 1,48% em novembro de 2026 (linhas do relatório; leitura de tabela com texto desalinhado, conferir).",
+   "Crédito estressado: CEEE G (CCC+) 0,84% (duas séries), Águas do Rio (rating A, marcada a CDI + 7,3%) 1,12%, Iguá Rio (CDI + 4,9%) 1,78%, Rio+ (CDI + 4,2%) 1,83%, Highline (CDI + 6,0%) 1,28%, Nicnet (CDI + 6,0%) 0,53%, fibra (Vero 0,61%, Brasil Tecpar 0,52%). Papéis marcados a CDI + 4% ou mais somam cerca de 7,8% do patrimônio.",
+   "Cerca de 3,6% em cotas de FIDC Pirineus, que alavancam: não há rating público dessas cotas no relatório.",
+   "Sem rating em cerca de 13% do patrimônio (fora os FIDCs).",
+   "Histórico curto: o fundo começou em 02/05/2024.",
+   "O rodapé do relatório diz que o fundo recebe recursos de investidores qualificados, enquanto a ficha traz 'público geral': conferir o regulamento antes de qualquer compra."
+  ],
+  "indicadores": [
+   {
+    "nome": "Preço da cota (fonte não oficial)",
+    "valor": "R$ 85,50",
+    "frase": "Fechamento de 23/12/2026; o relatório traz R$ 89,60 em 30/11. (fonte não oficial)",
+    "fonte": "Yahoo Finance (cotação do Comitê); carta Itaú nov/26"
+   },
+   {
+    "nome": "Valor patrimonial (VP) por cota",
+    "valor": "R$ 92,40",
+    "frase": "Cota patrimonial de 30/11/2026; a de dezembro ainda não saiu.",
+    "fonte": "Carta do gestor Itaú nov/26, p. 3"
+   },
+   {
+    "nome": "P/VP",
+    "valor": "0,925",
+    "frase": "Paga-se 92,5 centavos por R$ 1,00 de patrimônio; abaixo da trava de 1,00.",
+    "fonte": "cálculo do Ponte: 85,50 ÷ 92,40"
+   },
+   {
+    "nome": "Patrimônio líquido / cotistas",
+    "valor": "R$ 1.451,1 milhões / 21.122",
+    "frase": "Menor que os fundos da Sparta.",
+    "fonte": "Carta Itaú nov/26, p. 6 e 21"
+   },
+   {
+    "nome": "Rendimento mensal",
+    "valor": "R$ 1,00 (108,7% do CDI)",
+    "frase": "Pago em 07/12/2026.",
+    "fonte": "Carta Itaú nov/26, p. 4"
+   },
+   {
+    "nome": "Distribuições em 12 meses",
+    "valor": "R$ 14,52",
+    "frase": "Maior que o retorno do fundo; 14,0% ao ano sobre o preço, isento.",
+    "fonte": "Carta Itaú nov/26, p. 3; cálculo do Ponte"
+   },
+   {
+    "nome": "Retorno 12 meses (cota patrimonial com rendimentos)",
+    "valor": "+1,46% (12,69 pontos abaixo do CDI)",
+    "frase": "Valor patrimonial de R$ 105,06 para R$ 92,40.",
+    "fonte": "Carta Itaú nov/26, p. 3"
+   },
+   {
+    "nome": "Spread MtM / duration de crédito",
+    "valor": "CDI + 1,98% / 5,25 anos",
+    "frase": "Já considera o derivativo.",
+    "fonte": "Carta Itaú nov/26, p. 6"
+   },
+   {
+    "nome": "Em crédito privado / caixa",
+    "valor": "95,37% / caixa 1,93% + margem 3,79%",
+    "frase": "Despesas provisionadas −1,09%; total R$ 1.451,10 milhões.",
+    "fonte": "Carta Itaú nov/26, p. 6"
+   },
+   {
+    "nome": "Debêntures não incentivadas",
+    "valor": "cerca de 9,3% do patrimônio",
+    "frase": "CDI puro, sem a isenção do FI-Infra naquela fatia.",
+    "fonte": "cálculo do Ponte com a tabela de ativos"
+   },
+   {
+    "nome": "Cotas de FIDC Pirineus",
+    "valor": "cerca de 3,6% do patrimônio",
+    "frase": "Cinco linhas (II sub 0,02%, II mez 0,71%, III sub 0,60%, IV mez 0,98%, IV sub 1,31%).",
+    "fonte": "Carta Itaú nov/26, p. 6"
+   },
+   {
+    "nome": "Taxa de administração",
+    "valor": "0,85% a.a.",
+    "frase": "Meta: CDI + 0,5% a 1,0%.",
+    "fonte": "Carta Itaú nov/26, p. 21"
+   },
+   {
+    "nome": "Liquidez média (fonte não oficial)",
+    "valor": "R$ 3,5 milhões por dia em nov; R$ 1,8 milhão desde o início",
+    "frase": "20 pregões até 23/12/2026: cerca de R$ 3,9 milhões. (fonte não oficial)",
+    "fonte": "Carta Itaú nov/26, p. 4; Yahoo Finance"
+   }
+  ],
+  "gordonFrases": [
+   "Gordon da casa: R$ 1,00 por mês × 12 × (1 + 2%) ÷ (14% − 2%) = R$ 102.00 por cota.",
+   "Preço máximo de compra com margem de segurança de 20%: R$ 81.60; o preço de R$ 85,50 está 16.2% abaixo do valor justo pelo Gordon, mas acima do preço máximo com margem.",
+   "Rendimento recorrente de 14% ao ano sobre o preço e P/FFO de 7.1: leia como P/rendimento, pois fundo de crédito não tem FFO.",
+   "Cobertura da distribuição: a base grava 100%, mas o fundo pagou R$ 14,52 em 12 meses com retorno de +1,46%: a distribuição foi paga com parte do patrimônio. O Gordon superestima o valor porque supõe renda sustentável.",
+   "Limite do método: Gordon trata a renda como perpétua; o VP do IFRI11 caiu 12% em 12 meses."
+  ]
+ },
+ "imoveis": [
+  {
+   "codigo": "RMSA12",
+   "devedor": "BRK Maceió",
+   "setor": "Saneamento",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 2,86% a.a. (marcação a mercado; entrada CDI + 1,40%)",
+   "vencimento": "o relatório informa só a duration de 6,93 anos",
+   "pctPL": 3.11,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "moderado; rating AA-"
+  },
+  {
+   "codigo": "ENTV13",
+   "devedor": "Entrevias",
+   "setor": "Rodovias",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 1,65% a.a. (marcação a mercado; entrada CDI + 0,37%)",
+   "vencimento": "o relatório informa só a duration de 4,99 anos",
+   "pctPL": 2.98,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "baixo; rating AA+"
+  },
+  {
+   "codigo": "RSAN26",
+   "devedor": "Corsan",
+   "setor": "Saneamento",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 2,47% a.a. (marcação a mercado; entrada CDI + 1,04%)",
+   "vencimento": "o relatório informa só a duration de 7,88 anos",
+   "pctPL": 2.56,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "moderado; rating A"
+  },
+  {
+   "codigo": "CLTM14",
+   "devedor": "Concessionária Linhas 8 e 9",
+   "setor": "Mobilidade Urbana",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 1,73% a.a. (marcação a mercado; entrada CDI + 1,19%)",
+   "vencimento": "o relatório informa só a duration de 5,48 anos",
+   "pctPL": 2.44,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "moderado; rating AA"
+  },
+  {
+   "codigo": "CRCF12",
+   "devedor": "EPR Vias do Café",
+   "setor": "Rodovias",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 1,89% a.a. (marcação a mercado; entrada CDI + 0,79%)",
+   "vencimento": "o relatório informa só a duration de 7,69 anos",
+   "pctPL": 2.23,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "moderado; rating AA"
+  },
+  {
+   "codigo": "RENTH7",
+   "devedor": "Localiza",
+   "setor": "Locação",
+   "indexador": "debênture NÃO incentivada, em CDI",
+   "taxa": "CDI + 1,33% a.a. (marcação a mercado; entrada CDI + 1,23%)",
+   "vencimento": "o relatório informa só a duration de 5,79 anos",
+   "pctPL": 2.17,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "sem rating (não avaliado); rating não informado"
+  },
+  {
+   "codigo": "RALM21",
+   "devedor": "Rialma V",
+   "setor": "Transmissão de Energia",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 1,93% a.a. (marcação a mercado; entrada CDI + 0,53%)",
+   "vencimento": "o relatório informa só a duration de 7,01 anos",
+   "pctPL": 2.1,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "baixo; rating AAA"
+  },
+  {
+   "codigo": "SABP12",
+   "devedor": "Rio+ Saneamento",
+   "setor": "Saneamento",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 4,16% a.a. (marcação a mercado; entrada CDI + 1,15%)",
+   "vencimento": "o relatório informa só a duration de 6,98 anos",
+   "pctPL": 1.83,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "moderado; rating AA"
+  },
+  {
+   "codigo": "ENAT13",
+   "devedor": "Brava Energia",
+   "setor": "Óleo e Gás",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 1,59% a.a. (marcação a mercado; entrada CDI + 1,54%)",
+   "vencimento": "o relatório informa só a duration de 3,02 anos",
+   "pctPL": 1.75,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "baixo; rating AA+"
+  },
+  {
+   "codigo": "IRJS15",
+   "devedor": "Iguá Rio",
+   "setor": "Saneamento",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 4,92% a.a. (marcação a mercado; entrada CDI + 1,80%)",
+   "vencimento": "o relatório informa só a duration de 7,10 anos",
+   "pctPL": 1.71,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "moderado; rating AA"
+  },
+  {
+   "codigo": "MEZU12",
+   "devedor": "Mez 1 Energia",
+   "setor": "Transmissão de Energia",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 1,76% a.a. (marcação a mercado; entrada CDI + 1,57%)",
+   "vencimento": "o relatório informa só a duration de 6,58 anos",
+   "pctPL": 1.71,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "sem rating (não avaliado); rating não informado"
+  },
+  {
+   "codigo": "QMCT14",
+   "devedor": "QMC",
+   "setor": "Telecomunicações",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 1,64% a.a. (marcação a mercado; entrada CDI + 1,60%)",
+   "vencimento": "o relatório informa só a duration de 4,67 anos",
+   "pctPL": 1.66,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "moderado; rating AA-"
+  },
+  {
+   "codigo": "ITPE13",
+   "devedor": "Águas de Itapema",
+   "setor": "Saneamento",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 0,97% a.a. (marcação a mercado; entrada CDI + 1,08%)",
+   "vencimento": "o relatório informa só a duration de 6,59 anos",
+   "pctPL": 1.58,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "moderado; rating AA"
+  },
+  {
+   "codigo": "NNAE12",
+   "devedor": "Novo Norte Aeroportos",
+   "setor": "Aeroportos",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 1,50% a.a. (marcação a mercado; entrada CDI + 1,47%)",
+   "vencimento": "o relatório informa só a duration de 5,36 anos",
+   "pctPL": 1.57,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "baixo; rating AA+"
+  },
+  {
+   "codigo": "RLMS13",
+   "devedor": "Way 112",
+   "setor": "Rodovias",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 1,98% a.a. (marcação a mercado; entrada CDI + 0,73%)",
+   "vencimento": "o relatório informa só a duration de 7,66 anos",
+   "pctPL": 1.57,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "moderado; rating AA"
+  },
+  {
+   "codigo": "SRQE11",
+   "devedor": "São Roque",
+   "setor": "Geração hidrelétrica",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 2,16% a.a. (marcação a mercado; entrada CDI + 1,94%)",
+   "vencimento": "o relatório informa só a duration de 4,57 anos",
+   "pctPL": 1.51,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "moderado; rating A"
+  },
+  {
+   "codigo": "CRTR12",
+   "devedor": "EPR Triângulo",
+   "setor": "Rodovias",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 1,81% a.a. (marcação a mercado; entrada CDI + 1,00%)",
+   "vencimento": "o relatório informa só a duration de 6,57 anos",
+   "pctPL": 1.51,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "moderado; rating A+"
+  },
+  {
+   "codigo": "URBI13",
+   "devedor": "Urbia Cataratas",
+   "setor": "Parques",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 0,62% a.a. (marcação a mercado; entrada CDI + 0,49%)",
+   "vencimento": "o relatório informa só a duration de 6,11 anos",
+   "pctPL": 1.48,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "baixo; rating AA+"
+  },
+  {
+   "codigo": "BTCL12",
+   "devedor": "BTC",
+   "setor": "Telecomunicações",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 2,50% a.a. (marcação a mercado; entrada CDI + 2,77%)",
+   "vencimento": "o relatório informa só a duration de 5,23 anos",
+   "pctPL": 1.47,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "sem rating (não avaliado); rating não informado"
+  },
+  {
+   "codigo": "UNEG11",
+   "devedor": "GNA",
+   "setor": "Geração termelétrica",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 2,13% a.a. (marcação a mercado; entrada CDI + 1,63%)",
+   "vencimento": "o relatório informa só a duration de 6,38 anos",
+   "pctPL": 1.44,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "moderado; rating A"
+  },
+  {
+   "codigo": "VBBRA0",
+   "devedor": "Vibra Energia",
+   "setor": "Óleo e Gás",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 0,62% a.a. (marcação a mercado; entrada CDI + 0,05%)",
+   "vencimento": "o relatório informa só a duration de 5,58 anos",
+   "pctPL": 1.37,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "baixo; rating AAA"
+  },
+  {
+   "codigo": "GASC28",
+   "devedor": "Rumo",
+   "setor": "Ferrovias",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 1,54% a.a. (marcação a mercado; entrada CDI + 0,20%)",
+   "vencimento": "o relatório informa só a duration de 7,99 anos",
+   "pctPL": 1.34,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "baixo; rating AAA"
+  },
+  {
+   "codigo": "HGLB23",
+   "devedor": "Highline",
+   "setor": "Telecomunicações",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 5,99% a.a. (marcação a mercado; entrada CDI + 2,24%)",
+   "vencimento": "o relatório informa só a duration de 4,24 anos",
+   "pctPL": 1.28,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "moderado; rating A-"
+  },
+  {
+   "codigo": "BNOM12",
+   "devedor": "Bon Nome Solar Particip.",
+   "setor": "Geração Solar",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 2,85% a.a. (marcação a mercado; entrada CDI + 2,09%)",
+   "vencimento": "o relatório informa só a duration de 4,66 anos",
+   "pctPL": 1.25,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "baixo; rating AAA"
+  },
+  {
+   "codigo": "PCHV12",
+   "devedor": "PCH BV II",
+   "setor": "Transmissão de Energia",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 1,82% a.a. (marcação a mercado; entrada CDI + 1,95%)",
+   "vencimento": "o relatório informa só a duration de 4,76 anos",
+   "pctPL": 1.24,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "moderado; rating A"
+  },
+  {
+   "codigo": "RIS414",
+   "devedor": "Águas do Rio",
+   "setor": "Saneamento",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 7,25% a.a. (marcação a mercado; entrada CDI + 1,53%)",
+   "vencimento": "o relatório informa só a duration de 4,36 anos",
+   "pctPL": 0.89,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "moderado; rating A"
+  },
+  {
+   "codigo": "GDSS11",
+   "devedor": "GD Sun",
+   "setor": "Geração Solar",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 2,53% a.a. (marcação a mercado; entrada CDI + 1,54%)",
+   "vencimento": "o relatório informa só a duration de 5,91 anos",
+   "pctPL": 0.64,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "alto; rating BBB"
+  },
+  {
+   "codigo": "ANET12",
+   "devedor": "Vero",
+   "setor": "Telecomunicações",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 0,00% a.a. (marcação a mercado; entrada CDI + 0,93%)",
+   "vencimento": "o relatório informa só a duration de 2,20 anos",
+   "pctPL": 0.61,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "moderado; rating A+"
+  },
+  {
+   "codigo": "CGEE23",
+   "devedor": "CEEE G",
+   "setor": "Geração hidrelétrica",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 8,32% a.a. (marcação a mercado; entrada CDI + 2,10%)",
+   "vencimento": "o relatório informa só a duration de 5,78 anos",
+   "pctPL": 0.6,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "alto; rating CCC+"
+  },
+  {
+   "codigo": "IBIP11",
+   "devedor": "Nicnet",
+   "setor": "Telecomunicações",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 5,95% a.a. (marcação a mercado; entrada CDI + 5,87%)",
+   "vencimento": "o relatório informa só a duration de 3,41 anos",
+   "pctPL": 0.53,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "sem rating (não avaliado); rating não informado"
+  },
+  {
+   "codigo": "TEPA13",
+   "devedor": "Brasil Tecpar",
+   "setor": "Telecomunicações",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 0,00% a.a. (marcação a mercado; entrada CDI + 3,52%)",
+   "vencimento": "o relatório informa só a duration de 3,06 anos",
+   "pctPL": 0.52,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "moderado; rating A+"
+  },
+  {
+   "codigo": "GSTS24",
+   "devedor": "Águas de Teresina",
+   "setor": "Saneamento",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 4,29% a.a. (marcação a mercado; entrada CDI + 2,34%)",
+   "vencimento": "o relatório informa só a duration de 6,22 anos",
+   "pctPL": 0.38,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "moderado; rating AA-"
+  },
+  {
+   "codigo": "CGEE13",
+   "devedor": "CEEE G",
+   "setor": "Geração hidrelétrica",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 5,42% a.a. (marcação a mercado; entrada CDI + 5,10%)",
+   "vencimento": "o relatório informa só a duration de 5,25 anos",
+   "pctPL": 0.24,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "alto; rating CCC+"
+  },
+  {
+   "codigo": "RISP14",
+   "devedor": "Águas do Rio",
+   "setor": "Saneamento",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 7,30% a.a. (marcação a mercado; entrada CDI + 1,56%)",
+   "vencimento": "o relatório informa só a duration de 4,36 anos",
+   "pctPL": 0.17,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "moderado; rating A"
+  },
+  {
+   "codigo": "IRJS14",
+   "devedor": "Iguá Rio",
+   "setor": "Saneamento",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 5,20% a.a. (marcação a mercado; entrada CDI + 2,53%)",
+   "vencimento": "o relatório informa só a duration de 6,80 anos",
+   "pctPL": 0.07,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "moderado; rating AA"
+  },
+  {
+   "codigo": "RISP24",
+   "devedor": "Águas do Rio",
+   "setor": "Saneamento",
+   "indexador": "debênture incentivada (com derivativo para CDI)",
+   "taxa": "CDI + 6,51% a.a. (marcação a mercado; entrada CDI + 1,16%)",
+   "vencimento": "o relatório informa só a duration de 8,19 anos",
+   "pctPL": 0.06,
+   "ltv": "não se aplica (dívida de empresa, sem imóvel)",
+   "garantias": "o relatório não informa",
+   "risco": "moderado; rating A"
+  }
+ ],
+ "fotosOficiais": {
+  "resultado": "O PDF não tem fotos; FI-Infra não tem imóveis.",
+  "o_que_foi_verificado": "A ferramenta extraiu 0 fotos do PDF da carta do gestor.",
+  "fonte": "https://assetfront.arquivosparceiros.cloud.itau.com.br/FND/IFRI11-carta-mensal.pdf"
+ },
+ "locatariosFundo": [
+  {
+   "nome": "BRK Maceió",
+   "pctReceita": null,
+   "pctPL": 3.11,
+   "fonte": "https://assetfront.arquivosparceiros.cloud.itau.com.br/FND/IFRI11-carta-mensal.pdf (tabela de ativos, p. 5 e 6)"
+  },
+  {
+   "nome": "Entrevias",
+   "pctReceita": null,
+   "pctPL": 2.98,
+   "fonte": "https://assetfront.arquivosparceiros.cloud.itau.com.br/FND/IFRI11-carta-mensal.pdf (tabela de ativos, p. 5 e 6)"
+  },
+  {
+   "nome": "Corsan",
+   "pctReceita": null,
+   "pctPL": 2.56,
+   "fonte": "https://assetfront.arquivosparceiros.cloud.itau.com.br/FND/IFRI11-carta-mensal.pdf (tabela de ativos, p. 5 e 6)"
+  },
+  {
+   "nome": "Concessionária Linhas 8 e 9",
+   "pctReceita": null,
+   "pctPL": 2.44,
+   "fonte": "https://assetfront.arquivosparceiros.cloud.itau.com.br/FND/IFRI11-carta-mensal.pdf (tabela de ativos, p. 5 e 6)"
+  },
+  {
+   "nome": "EPR Vias do Café",
+   "pctReceita": null,
+   "pctPL": 2.23,
+   "fonte": "https://assetfront.arquivosparceiros.cloud.itau.com.br/FND/IFRI11-carta-mensal.pdf (tabela de ativos, p. 5 e 6)"
+  },
+  {
+   "nome": "Localiza",
+   "pctReceita": null,
+   "pctPL": 2.17,
+   "fonte": "https://assetfront.arquivosparceiros.cloud.itau.com.br/FND/IFRI11-carta-mensal.pdf (tabela de ativos, p. 5 e 6)"
+  },
+  {
+   "nome": "Rialma V",
+   "pctReceita": null,
+   "pctPL": 2.1,
+   "fonte": "https://assetfront.arquivosparceiros.cloud.itau.com.br/FND/IFRI11-carta-mensal.pdf (tabela de ativos, p. 5 e 6)"
+  },
+  {
+   "nome": "Rio+ Saneamento",
+   "pctReceita": null,
+   "pctPL": 1.83,
+   "fonte": "https://assetfront.arquivosparceiros.cloud.itau.com.br/FND/IFRI11-carta-mensal.pdf (tabela de ativos, p. 5 e 6)"
+  },
+  {
+   "nome": "Brava Energia",
+   "pctReceita": null,
+   "pctPL": 1.75,
+   "fonte": "https://assetfront.arquivosparceiros.cloud.itau.com.br/FND/IFRI11-carta-mensal.pdf (tabela de ativos, p. 5 e 6)"
+  },
+  {
+   "nome": "Iguá Rio",
+   "pctReceita": null,
+   "pctPL": 1.71,
+   "fonte": "https://assetfront.arquivosparceiros.cloud.itau.com.br/FND/IFRI11-carta-mensal.pdf (tabela de ativos, p. 5 e 6)"
+  },
+  {
+   "nome": "Mez 1 Energia",
+   "pctReceita": null,
+   "pctPL": 1.71,
+   "fonte": "https://assetfront.arquivosparceiros.cloud.itau.com.br/FND/IFRI11-carta-mensal.pdf (tabela de ativos, p. 5 e 6)"
+  },
+  {
+   "nome": "QMC",
+   "pctReceita": null,
+   "pctPL": 1.66,
+   "fonte": "https://assetfront.arquivosparceiros.cloud.itau.com.br/FND/IFRI11-carta-mensal.pdf (tabela de ativos, p. 5 e 6)"
+  },
+  {
+   "nome": "Águas de Itapema",
+   "pctReceita": null,
+   "pctPL": 1.58,
+   "fonte": "https://assetfront.arquivosparceiros.cloud.itau.com.br/FND/IFRI11-carta-mensal.pdf (tabela de ativos, p. 5 e 6)"
+  },
+  {
+   "nome": "Novo Norte Aeroportos",
+   "pctReceita": null,
+   "pctPL": 1.57,
+   "fonte": "https://assetfront.arquivosparceiros.cloud.itau.com.br/FND/IFRI11-carta-mensal.pdf (tabela de ativos, p. 5 e 6)"
+  },
+  {
+   "nome": "Way 112",
+   "pctReceita": null,
+   "pctPL": 1.57,
+   "fonte": "https://assetfront.arquivosparceiros.cloud.itau.com.br/FND/IFRI11-carta-mensal.pdf (tabela de ativos, p. 5 e 6)"
+  }
+ ],
+ "contratos": {
+  "tipicoPct": null,
+  "atipicoPct": null,
+  "observacao": "Não se aplica a FI-Infra: não há contratos de aluguel.",
+  "indexador": "debêntures IPCA + spread (derivativo para CDI) e papéis CDI não incentivados",
+  "waultAnos": null,
+  "duracaoCreditoAnos": 5.25,
+  "vencimentos": "a carta informa a duration de cada papel, não o vencimento",
+  "fonte": "https://assetfront.arquivosparceiros.cloud.itau.com.br/FND/IFRI11-carta-mensal.pdf"
+ },
+ "dadosFundo": {
+  "nome": "Itaú FIC de Fundos Incentivados de Investimento Financeiro em Infraestrutura CDI Renda Fixa Crédito Privado (IFRI11)",
+  "cnpj": "53.556.099/0001-79",
+  "cnpjFonte": "https://assetfront.arquivosparceiros.cloud.itau.com.br/FND/IFRI11-carta-mensal.pdf (página 21, Características e rodapé legal)",
+  "segmento": "FIC de FI-Infra CDI, Anbima Renda Fixa Duração Livre Crédito Livre",
+  "gestora": "Itaú Asset Management (gestora de recursos do grupo Itaú Unibanco)",
+  "administrador": "não informado na carta",
+  "taxaAdm": "0,85% a.a. (máxima)",
+  "inicioFuncionamento": "2024-05-02",
+  "negociacaoBolsa": "desde 20/06/2024",
+  "cotistas": 21122,
+  "cotistasData": "2026-11-30",
+  "vpCota": 92.4,
+  "cotaMercado30_11": 89.6,
+  "patrimonio": "R$ 1.451,1 milhões (30/11/2026)",
+  "carrego": "MtM CDI + 1,98%",
+  "durationCredito": "5,25 anos",
+  "politica": "meta CDI + 0,5% a 1,0% ao ano; pagamento de rendimentos no 5º dia útil",
+  "alavancagem": "cotas de FIDC Pirineus (~3,6% do patrimônio); crédito privado 95,37%",
+  "dataBase": "2026-11-30"
+ },
+ "fontes": [
+  {
+   "nome": "Carta do Gestor IFRI11, novembro/2026 (Itaú Asset; o link é fixo e sobrescrito todo mês)",
+   "url": "https://assetfront.arquivosparceiros.cloud.itau.com.br/FND/IFRI11-carta-mensal.pdf",
+   "data": "2026-11 (dados de 30/11/2026)"
+  },
+  {
+   "nome": "Cotação do fechamento de 23/12/2026 (Yahoo Finance, fonte do robô)",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/IFRI11.SA",
+   "data": "2026-12-23"
+  },
+  {
+   "nome": "Lei 12.431/2011",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12431.htm",
+   "data": "2026-12-26"
+  }
+ ],
+ "pdfsLidos": [
+  {
+   "documento": "Carta do Gestor IFRI11 — novembro/2026",
+   "url": "https://assetfront.arquivosparceiros.cloud.itau.com.br/FND/IFRI11-carta-mensal.pdf",
+   "data": "2026-11 (dados de 30/11/2026)",
+   "paginasLidas": "1 a 21 (21 páginas; texto de todas; tabela de ativos das páginas 5 e 6 lida por extração com coordenadas: 113 linhas, soma 91,79% mais FIDC 3,62% = 95,41% contra 95,37% do total impresso)",
+   "naoConseguiLer": "Não consegui ver as imagens das páginas (sem leitor de imagem de PDF); o gráfico de rating e de setor da página 7 foi lido por coordenadas das etiquetas e valores; a descrição dos emissores (páginas 8 a 20) foi lida só para os devedores relevantes."
+  }
+ ],
+ "naoConfirmado": [
+  "O Fundos.NET não traz o IFRI11 na listagem; CNPJ lido na carta do gestor.",
+  "Valor patrimonial, distribuição e spreads de dezembro (a carta de dezembro sai em janeiro).",
+  "Motivo da queda de 4,6% do preço em dezembro.",
+  "Rating e risco das cotas de FIDC Pirineus (3,6% do patrimônio): não informados.",
+  "Rating de cerca de 13% do patrimônio (papéis sem rating).",
+  "Administrador: não informado na carta.",
+  "Vencimento, garantias e covenants de cada debênture.",
+  "Público-alvo: o rodapé fala em investidores qualificados e a ficha em público geral.",
+  "Notícias sobre Águas do Rio, Aegea e CSN vêm de imprensa e do RI da Aegea.",
+  "Fotos: nenhuma."
+ ],
+ "fontesNaoOficiais": [
+  {
+   "trecho": "Preço da cota de R$ 85,50 (fechamento de 23/12/2026) e o P/VP calculado com ele, na conversa, nos indicadores e no Gordon",
+   "fonte": "Yahoo Finance, a mesma fonte do robô",
+   "oQueFaltaNoOficial": "Cotação de fechamento publicada pela B3 (não consegui um arquivo oficial da B3 para o dia). O valor patrimonial e a distribuição, que sustentam a tese, vêm do relatório oficial da gestora. O preço entra só no cálculo do P/VP e na faixa de preço de compra: se a B3 mostrar outro fechamento, o P/VP muda, a tese não."
+  },
+  {
+   "trecho": "Liquidez média de R$ 3,9 milhões por dia (20 pregões até 23/12/2026)",
+   "fonte": "Yahoo Finance (volume diário; cálculo do Ponte)",
+   "oQueFaltaNoOficial": "Volume negociado oficial da B3; o relatório da gestora traz só a média do mês quando traz. A liquidez não sustenta a recomendação."
+  },
+  {
+   "trecho": "Queda de 4,6% do preço em dezembro (de R$ 89,62 em 30/11 para R$ 85,50 em 23/12)",
+   "fonte": "Yahoo Finance",
+   "oQueFaltaNoOficial": "Cotação oficial da B3 e comunicado do fundo sobre o motivo. A recomendação (AGUARDAR) se apoia no valor patrimonial, na distribuição e no retorno de 12 meses da carta oficial do Itaú, não nesta queda."
+  }
+ ]
+}

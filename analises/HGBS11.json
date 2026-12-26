@@ -1,0 +1,731 @@
+{
+ "ticker": "HGBS11",
+ "data": "2026-12-26",
+ "autor": "Vitrine (especialista de FIIs de shoppings)",
+ "conversa": {
+  "oQueFazer": "AGUARDAR HGBS11, com teto de exposição de 2%. Fundo de primeira (rating brAA+), mas o recorrente de R$ 0,123 cobre só 72% dos R$ 0,17 pagos e a reserva de R$ 0,04 dura cerca de um mês: corte provável. Sem aporte novo até o recorrente chegar a R$ 0,15 ou os juros começarem a cair. (Consenso do Comitê de 26/12/2026.)",
+  "oQueTem": "19 shoppings: 14 comprados direto, 4 por cotas de outros FIIs (Parque Dom Pedro, Floripa, Grand Plaza, Via Parque) e West Plaza em formato misto. Os 8 maiores somam 52% do fundo; 90% estão em São Paulo. Operadores: Allos 32%, WE9 24%, Ancar 12%, Soul Malls 11%, AD Shopping 8%, Multiplan 7%. ABL própria de 284,9 mil m² e 209 mil cotistas. 69,8% do ativo está em imóveis e 22,3% em cotas de FIIs. A gestora é a Hedge; o fundo tem 20 anos.",
+  "comoVemORendimento": "Do aluguel dos lojistas (imóveis R$ 0,121 por cota em nov/26) e dos rendimentos dos FIIs de shopping em carteira (R$ 0,039), total de receita imobiliária de R$ 0,160. Menos despesa financeira de R$ 0,037, o recorrente operacional foi de R$ 0,123; com R$ 0,016 de lucro em operações (venda de imóveis) o resultado foi de R$ 0,139. O rendimento pago foi de R$ 0,170, o guidance de 2026.",
+  "caroOuBarato": "Barato sobre o patrimônio: cota de R$ 17,88 contra R$ 20,63 de valor patrimonial. Pelo Gordon do Comitê (custo de capital 14%, crescimento 2%), o valor justo é de R$ 12,55 e o teto com margem de 20% é de R$ 10,04; o preço de R$ 17,87 (23/12) está muito acima. Preço máximo de compra do Vitrine: R$ 14,05.",
+  "locatariosEContratos": "O fundo não informa tipo de contrato (típico/atípico), vencimentos, índice de reajuste nem prazo médio. O relatório traz, por shopping, os principais lojistas (marcas) e, por operador, a divisão da carteira. Vacância total de 5,0% em out/26; as piores são Goiabeiras (16,4%), Via Parque (12,6%), São Bernardo (8,3%) e West Plaza (8,2%).",
+  "oQueEstaBom": [
+   "Rating brAA+ (S&P) e dívida moderada (Dívida/PL de 22,9%).",
+   "Vendas por m² de R$ 1.265 em out/26 (+1,8%; no ano +3,5%) e NOI por m² de R$ 91,5 (+2,1%; no ano +4,7%).",
+   "Venda de 45,3% do Shopping Sinop a cap rate de 10,3% sobre o NOI de 2027 (4,9% abaixo do laudo da CBRE), com ganho não recorrente de cerca de R$ 1,0 mi: mostra preço de mercado acima da cota.",
+   "Portfólio de grandes ativos (Parque Dom Pedro, Jardim Sul) com operadores fortes."
+  ],
+  "oQuePreocupa": [
+   "Recorrente de R$ 0,123 cobre 72% do rendimento de R$ 0,17; a reserva caiu de R$ 0,134 (set) para R$ 0,071 (out) e R$ 0,040 (nov): corte provável.",
+   "TIR líquida de 2026 de −1,5% e retorno total bruto da cota de −1,4% no ano.",
+   "Dívida em CRIs com custo alto (IPCA+8,0% e IPCA+8,6%; CDI+1,5% a CDI+2,4%), com despesa financeira de R$ 0,037 por cota por mês.",
+   "Ativos fracos: Goiabeiras (NOI negativo, inadimplência de 28,0%) e Via Parque (vacância de 12,6%).",
+   "Guidance de 2027 ainda não publicado."
+  ],
+  "indicadores": [
+   {
+    "nome": "Cota de mercado / patrimonial",
+    "valor": "R$ 17,88 / R$ 20,63",
+    "frase": "Desconto de cerca de 13% sobre o patrimônio.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26)"
+   },
+   {
+    "nome": "Rendimento (nov/26)",
+    "valor": "R$ 0,170 por cota",
+    "frase": "Igual ao guidance de 2026; renda acumulada de 9,2% no ano.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26)"
+   },
+   {
+    "nome": "Recorrente operacional (nov/26)",
+    "valor": "R$ 0,123 por cota",
+    "frase": "Cobre 72% do rendimento; com lucro de operações o resultado foi de R$ 0,139.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26)"
+   },
+   {
+    "nome": "Reserva",
+    "valor": "R$ 0,040 por cota",
+    "frase": "Dá para cerca de um mês da diferença entre pago e gerado.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26)"
+   },
+   {
+    "nome": "Vacância (out/26)",
+    "valor": "5,0%",
+    "frase": "Do portfólio atual; Goiabeiras 16,4% e Via Parque 12,6% puxam para cima.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26), p. 14"
+   },
+   {
+    "nome": "NOI por m² (out/26)",
+    "valor": "R$ 91,5",
+    "frase": "+2,1% sobre out/25 e +4,7% no ano.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26)"
+   },
+   {
+    "nome": "Vendas por m² (out/26)",
+    "valor": "R$ 1.265",
+    "frase": "+1,8% sobre out/25 e +3,5% no ano.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26)"
+   },
+   {
+    "nome": "Dívida / PL",
+    "valor": "22,9%",
+    "frase": "Nove CRIs listados, de 2028 a 2041.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26)"
+   },
+   {
+    "nome": "Liquidez diária",
+    "valor": "R$ 6,4 mi",
+    "frase": "Volume de R$ 122,4 mi em nov/26; 209.182 cotistas.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26)"
+   }
+  ]
+ },
+ "gordonFrases": [
+  "Pelo método de Gordon do Comitê (custo de capital 14%, crescimento 2%), o valor justo da cota é R$ 12,55; com margem de 20%, o teto é R$ 10,04.",
+  "Em 23/12/2026 a cota estava em R$ 17,87: 42% acima do valor justo e 78% acima do teto. O desconto sobre o patrimônio (P/VP 0,87) não é margem de segurança pelo fluxo de caixa.",
+  "O dividend yield recorrente é de 8,3% e o pago é de 11,4%: o fundo paga bem mais do que gera, por isso o consenso é de 2% do patrimônio e o preço máximo do Vitrine é R$ 14,05."
+ ],
+ "imoveis": [
+  {
+   "nome": "Shopping Jardim Sul",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "abl": 28700,
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 61,0%",
+   "operadora": "Ancar + Hedge",
+   "inauguracao": 1990,
+   "numOperacoes": 171,
+   "vacanciaPct": 2.2,
+   "pctDaCarteiraRelatorio": 12,
+   "principaisLojistas": "Brooksfield Donna, C&A, CEMA, Camicado, Centauro, Daiso, Fast Shop, Le Lis Blanc, Vivara, Lojas Americanas, Pão de Açúcar, Renner, Schutz, UCI Cinemas, Madero, Outback",
+   "locatariosPorImovel": "o fundo informa só os principais lojistas do shopping (marcas da página do relatório), sem peso individual nem contrato",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26) — página 22 (ficha do shopping) e p. 14 (tabela por shopping)",
+   "data": "2026-11",
+   "pctReceita": 9.9,
+   "endereco": "Av. Giovanni Gronchi, 5819, Morumbi, São Paulo/SP",
+   "fonteEndereco": "Informe trimestral CVM 3T26 (ref. 30/09/2026)",
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 22,
+    "arquivo": "p22_Im2.jpg",
+    "legenda": "Fachada do Jardim Sul (foto da página do shopping no relatório; crédito do relatório: Maurício Moreno)"
+   }
+  },
+  {
+   "nome": "Shopping Penha",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "abl": 29800,
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 87,6%",
+   "operadora": "WE9 + Hedge",
+   "inauguracao": 1992,
+   "numOperacoes": 167,
+   "vacanciaPct": 3.3,
+   "pctDaCarteiraRelatorio": 8,
+   "principaisLojistas": "C&A, Centauro, Kalunga, Magazine Luiza, Pandora, Renner, Riachuelo, Smart Fit, Outback, Moviecom",
+   "locatariosPorImovel": "o fundo informa só os principais lojistas do shopping (marcas da página do relatório), sem peso individual nem contrato",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26) — página 24 (ficha do shopping) e p. 14 (tabela por shopping)",
+   "data": "2026-11",
+   "pctReceita": 6.1,
+   "endereco": "R Dr. João Ribeiro, 304 - Penha de França, São Paulo - SP",
+   "fonteEndereco": "Informe trimestral CVM 3T26 (ref. 30/09/2026)",
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 24,
+    "arquivo": "p24_Im2.jpg",
+    "legenda": "Fachada do Shopping Penha (página do shopping no relatório)"
+   }
+  },
+  {
+   "nome": "Boulevard Shopping Bauru",
+   "cidade": "Bauru",
+   "uf": "SP",
+   "abl": 34600,
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 100%",
+   "operadora": "WE9 + Hedge",
+   "inauguracao": 2012,
+   "numOperacoes": 163,
+   "vacanciaPct": 4.6,
+   "pctDaCarteiraRelatorio": 7,
+   "principaisLojistas": "Renner, Riachuelo, Centauro, Daiso, Farm, Levi's, Polícia Federal (PEP), Cinépolis",
+   "locatariosPorImovel": "o fundo informa só os principais lojistas do shopping (marcas da página do relatório), sem peso individual nem contrato",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26) — página 26 (ficha do shopping) e p. 14 (tabela por shopping)",
+   "data": "2026-11",
+   "pctReceita": 6.7,
+   "endereco": "Rua Marcondes Salgado, Quadra 11, Bauru - SP",
+   "fonteEndereco": "Informe trimestral CVM 3T26 (ref. 30/09/2026)",
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 26,
+    "arquivo": "p26_Im2.jpg",
+    "legenda": "Vista aérea do Boulevard Shopping Bauru (página do shopping no relatório)"
+   }
+  },
+  {
+   "nome": "ParkShopping São Caetano",
+   "cidade": "São Caetano do Sul",
+   "uf": "SP",
+   "abl": 39200,
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 20%",
+   "operadora": "Multiplan",
+   "inauguracao": 2011,
+   "numOperacoes": 252,
+   "vacanciaPct": 1.5,
+   "pctDaCarteiraRelatorio": 7,
+   "principaisLojistas": "Zara, Sephora, Cinemark, Renner, Riachuelo",
+   "locatariosPorImovel": "o fundo informa só os principais lojistas do shopping (marcas da página do relatório), sem peso individual nem contrato",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26) — página 28 (ficha do shopping) e p. 14 (tabela por shopping)",
+   "data": "2026-11",
+   "pctReceita": 4.1,
+   "endereco": "Alameda Terracota, 545 - Cerâmica, São Caetano do Sul - SP, 09531-190",
+   "fonteEndereco": "Informe trimestral CVM 3T26 (ref. 30/09/2026)",
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 28,
+    "arquivo": "p28_Im2.jpg",
+    "legenda": "Vista aérea noturna do ParkShopping São Caetano (página do shopping no relatório)"
+   }
+  },
+  {
+   "nome": "Capim Dourado Shopping",
+   "cidade": "Palmas",
+   "uf": "TO",
+   "abl": 39000,
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 60,0%",
+   "operadora": "Soul Malls",
+   "inauguracao": 2010,
+   "numOperacoes": 153,
+   "vacanciaPct": 2.0,
+   "pctDaCarteiraRelatorio": 6,
+   "principaisLojistas": "Renner, Riachuelo, C&A, Centauro, Drogasil, Cinemark, Super Big",
+   "locatariosPorImovel": "o fundo informa só os principais lojistas do shopping (marcas da página do relatório), sem peso individual nem contrato",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26) — página 30 (ficha do shopping) e p. 14 (tabela por shopping)",
+   "data": "2026-11",
+   "pctReceita": 5.2,
+   "endereco": "Q. 107 Norte Avenida NS 5, s/n - Plano Diretor Norte, Palmas - TO",
+   "fonteEndereco": "Informe trimestral CVM 3T26 (ref. 30/09/2026)",
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 30,
+    "arquivo": "p30_Im3.jpg",
+    "legenda": "Fachada do Capim Dourado Shopping (página do shopping no relatório)"
+   }
+  },
+  {
+   "nome": "Mooca Plaza Shopping",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "abl": 42100,
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 20%",
+   "operadora": "Allos",
+   "inauguracao": 2011,
+   "numOperacoes": 220,
+   "vacanciaPct": 3.0,
+   "pctDaCarteiraRelatorio": 6,
+   "principaisLojistas": "Zara, Renner, Riachuelo, Cinemark, Petz, Sephora",
+   "locatariosPorImovel": "o fundo informa só os principais lojistas do shopping (marcas da página do relatório), sem peso individual nem contrato",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26) — página 32 (ficha do shopping) e p. 14 (tabela por shopping)",
+   "data": "2026-11",
+   "pctReceita": 3.8,
+   "endereco": "Rua Cap. Pacheco e Chaves, 313 - Mooca, São Paulo - SP",
+   "fonteEndereco": "Informe trimestral CVM 3T26 (ref. 30/09/2026)",
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 32,
+    "arquivo": "p32_Im2.jpg",
+    "legenda": "Fachada do Mooca Plaza Shopping (página do shopping no relatório)"
+   }
+  },
+  {
+   "nome": "Shopping West Plaza",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "abl": 35000,
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 89,9% (4% direto + 1% via WPLZ11, segundo o relatório)",
+   "operadora": "Soul Malls",
+   "inauguracao": 1991,
+   "numOperacoes": 165,
+   "vacanciaPct": 8.2,
+   "pctDaCarteiraRelatorio": 5,
+   "principaisLojistas": "Renner, Magazine Luiza, Cinemark, Bio Ritmo",
+   "locatariosPorImovel": "o fundo informa só os principais lojistas do shopping (marcas da página do relatório), sem peso individual nem contrato",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26) — página 34 (ficha do shopping) e p. 14 (tabela por shopping)",
+   "data": "2026-11",
+   "pctReceita": 2.8,
+   "endereco": "Av. Francisco Matarazzo s/n, Bloco B, São Paulo, SP",
+   "fonteEndereco": "Informe trimestral CVM 3T26 (ref. 30/09/2026)",
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 34,
+    "arquivo": "p34_Im2.jpg",
+    "legenda": "Vista aérea do Shopping West Plaza (página do shopping no relatório)"
+   }
+  },
+  {
+   "nome": "Tivoli Shopping",
+   "cidade": "Santa Bárbara d'Oeste",
+   "uf": "SP",
+   "abl": 25800,
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 59,0%",
+   "operadora": "AD Shopping",
+   "inauguracao": 1998,
+   "numOperacoes": 145,
+   "vacanciaPct": 2.0,
+   "pctDaCarteiraRelatorio": 5,
+   "principaisLojistas": "Renner, C&A, Magazine Luiza, Riachuelo, Moviecom, Pernambucanas, Cobasi, Coco Bambu",
+   "locatariosPorImovel": "o fundo informa só os principais lojistas do shopping (marcas da página do relatório), sem peso individual nem contrato",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26) — página 36 (ficha do shopping) e p. 14 (tabela por shopping)",
+   "data": "2026-11",
+   "pctReceita": 4.0,
+   "endereco": "Av. Santa Barbara, 777 - Vila Mollon IV, Santa Bárbara D'Oeste - SP",
+   "fonteEndereco": "Informe trimestral CVM 3T26 (ref. 30/09/2026)",
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 36,
+    "arquivo": "p36_Im2.jpg",
+    "legenda": "Fachada do Tivoli Shopping (página do shopping no relatório)"
+   }
+  },
+  {
+   "nome": "São Bernardo Plaza Shopping",
+   "cidade": "São Bernardo do Campo",
+   "uf": "SP",
+   "abl": 42900,
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 35,0%",
+   "operadora": "Allos",
+   "inauguracao": 2012,
+   "numOperacoes": 186,
+   "vacanciaPct": 8.3,
+   "pctDaCarteiraRelatorio": 5,
+   "principaisLojistas": "Cinépolis, Estrela do Lar, Magazine Luiza, Renner, Riachuelo, C&A, Vivara, Smart Fit",
+   "locatariosPorImovel": "o fundo informa só os principais lojistas do shopping (marcas da página do relatório), sem peso individual nem contrato",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26) — página 38 (ficha do shopping) e p. 14 (tabela por shopping)",
+   "data": "2026-11",
+   "pctReceita": 3.4,
+   "endereco": "Av. Rotary, 624 - Centro, São Bernardo do Campo - SP",
+   "fonteEndereco": "Informe trimestral CVM 3T26 (ref. 30/09/2026)",
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 38,
+    "arquivo": "p38_Im2.jpg",
+    "legenda": "Vista aérea do São Bernardo Plaza (página do shopping no relatório)"
+   }
+  },
+  {
+   "nome": "Shopping Villa Lobos",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "abl": 28400,
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 15,0%",
+   "operadora": "Allos",
+   "inauguracao": 2000,
+   "numOperacoes": 217,
+   "vacanciaPct": 2.3,
+   "pctDaCarteiraRelatorio": 4,
+   "principaisLojistas": "St. Marche, Zara, MAC, Fast Shop, Adidas, Cinemark",
+   "locatariosPorImovel": "o fundo informa só os principais lojistas do shopping (marcas da página do relatório), sem peso individual nem contrato",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26) — página 40 (ficha do shopping) e p. 14 (tabela por shopping)",
+   "data": "2026-11",
+   "pctReceita": 2.7,
+   "endereco": "Av. das Nações Unidas, 4777, São Paulo - SP",
+   "fonteEndereco": "Informe trimestral CVM 3T26 (ref. 30/09/2026)",
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 40,
+    "arquivo": "p40_Im2.jpg",
+    "legenda": "Interior do Shopping Villa Lobos (página do shopping no relatório)"
+   }
+  },
+  {
+   "nome": "Shopping Praça da Moça",
+   "cidade": "Diadema",
+   "uf": "SP",
+   "abl": 31400,
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 23,1%",
+   "operadora": "AD Shopping",
+   "inauguracao": 2009,
+   "numOperacoes": 137,
+   "vacanciaPct": 1.0,
+   "pctDaCarteiraRelatorio": 3,
+   "principaisLojistas": "Riachuelo, C&A, Renner, Magazine Luiza, Smart Fit",
+   "locatariosPorImovel": "o fundo informa só os principais lojistas do shopping (marcas da página do relatório), sem peso individual nem contrato",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26) — página 42 (ficha do shopping) e p. 14 (tabela por shopping)",
+   "data": "2026-11",
+   "pctReceita": 2.2,
+   "endereco": "Rua Manoel da Nobrega, 712, Centro, Diadema - SP",
+   "fonteEndereco": "Informe trimestral CVM 3T26 (ref. 30/09/2026)",
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 42,
+    "arquivo": "p42_Im2.jpg",
+    "legenda": "Fachada do Shopping Praça da Moça (página do shopping no relatório)"
+   }
+  },
+  {
+   "nome": "Shopping Jaraguá Araraquara",
+   "cidade": "Araraquara",
+   "uf": "SP",
+   "abl": 21100,
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 100% (o cadastro da CVM mostra 25%)",
+   "operadora": "WE9 + Hedge",
+   "inauguracao": 2001,
+   "numOperacoes": 118,
+   "vacanciaPct": 4.4,
+   "pctDaCarteiraRelatorio": 8,
+   "principaisLojistas": "Coco Bambu, Renner, Riachuelo, C&A, Moviecom, Cobasi",
+   "locatariosPorImovel": "o fundo informa só os principais lojistas do shopping (marcas da página do relatório), sem peso individual nem contrato",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26) — página 44 (ficha do shopping) e p. 14 (tabela por shopping)",
+   "data": "2026-11",
+   "pctReceita": 1.4,
+   "endereco": "Avenida Alberto Benassi, 2.270, Jardim dos Manacas, Araraquara, SP",
+   "fonteEndereco": "Informe trimestral CVM 3T26 (ref. 30/09/2026)",
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 44,
+    "arquivo": "p44_Im6.jpg",
+    "legenda": "Fachada do Shopping Jaraguá (página do shopping no relatório)"
+   }
+  },
+  {
+   "nome": "Santana Parque Shopping",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "abl": 24600,
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 15,0%",
+   "operadora": "Partage",
+   "inauguracao": 2007,
+   "numOperacoes": 165,
+   "vacanciaPct": 7.2,
+   "pctDaCarteiraRelatorio": 1,
+   "principaisLojistas": "Cacau Show, Centauro, C&A, Riachuelo, Renner, UCI",
+   "locatariosPorImovel": "o fundo informa só os principais lojistas do shopping (marcas da página do relatório), sem peso individual nem contrato",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26) — página 46 (ficha do shopping) e p. 14 (tabela por shopping)",
+   "data": "2026-11",
+   "pctReceita": 1.0,
+   "endereco": "Rua Conselheiro Moreira de Barros, 2.780, São Paulo - SP",
+   "fonteEndereco": "Informe trimestral CVM 3T26 (ref. 30/09/2026)",
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 46,
+    "arquivo": "p46_Im2.jpg",
+    "legenda": "Fachada do Santana Parque Shopping (página do shopping no relatório)"
+   }
+  },
+  {
+   "nome": "Goiabeiras Shopping",
+   "cidade": "Cuiabá",
+   "uf": "MT",
+   "abl": 25800,
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 54,0%",
+   "operadora": "Soul Malls",
+   "inauguracao": 1989,
+   "numOperacoes": 166,
+   "vacanciaPct": 16.4,
+   "pctDaCarteiraRelatorio": 0.6,
+   "principaisLojistas": "Bodytech, Cinelaser, Vivara, Le Lis Blanc",
+   "locatariosPorImovel": "o fundo informa só os principais lojistas do shopping (marcas da página do relatório), sem peso individual nem contrato",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26) — página 48 (ficha do shopping) e p. 14 (tabela por shopping)",
+   "data": "2026-11",
+   "endereco": "Av. José Monteiro Figueiredo, 500 - Duque de Caxias, Cuiabá - MT",
+   "fonteEndereco": "Informe trimestral CVM 3T26 (ref. 30/09/2026)",
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 48,
+    "arquivo": "p48_Im2.jpg",
+    "legenda": "Fachada do Goiabeiras Shopping (página do shopping no relatório)"
+   }
+  },
+  {
+   "nome": "Franca Shopping",
+   "cidade": "Franca",
+   "uf": "SP",
+   "abl": 19000,
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 0,4%",
+   "operadora": "Allos",
+   "inauguracao": 1993,
+   "numOperacoes": 100,
+   "vacanciaPct": 1.7,
+   "pctDaCarteiraRelatorio": 0.03,
+   "principaisLojistas": "Renner, C&A, Riachuelo, Magazine Luiza, Unimed, Polícia Federal",
+   "locatariosPorImovel": "o fundo informa só os principais lojistas do shopping (marcas da página do relatório), sem peso individual nem contrato",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26) — página 50 (ficha do shopping) e p. 14 (tabela por shopping)",
+   "data": "2026-11",
+   "pctReceita": 0.0,
+   "endereco": "Av. Rio Negro, 1.100, Franca - SP",
+   "fonteEndereco": "Informe trimestral CVM 3T26 (ref. 30/09/2026)",
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 50,
+    "arquivo": "p50_Im4.jpg",
+    "legenda": "Corredor interno do Franca Shopping (página do shopping no relatório)"
+   }
+  },
+  {
+   "nome": "Shopping Parque Dom Pedro",
+   "cidade": "Campinas",
+   "uf": "SP",
+   "abl": 126300,
+   "tipo": "Shopping center (por cotas de FII)",
+   "situacao": "participação indireta: 23,6% (via HPDP11/PQDP11), 18% da carteira",
+   "operadora": "Allos",
+   "inauguracao": 2002,
+   "numOperacoes": 448,
+   "endereco": "Av. Guilherme Campos, 500 – Campinas/SP",
+   "fonteEndereco": "Relatório gerencial, ficha do shopping",
+   "principaisLojistas": "H&M, Zara, Decathlon, Renner, Riachuelo, Savegnago (a inaugurar em dez/26)",
+   "locatariosPorImovel": "o fundo informa só os principais lojistas do shopping",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26) — página 52",
+   "data": "2026-11",
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 52,
+    "arquivo": "p52_Im2.jpg",
+    "legenda": "Área do Parque Dom Pedro (página do shopping no relatório)"
+   },
+   "vacanciaPct": 3.0
+  },
+  {
+   "nome": "Shopping Floripa",
+   "cidade": "Florianópolis",
+   "uf": "SC",
+   "abl": 50800,
+   "tipo": "Shopping center (por cotas de FII)",
+   "situacao": "participação indireta: 25,6% via FLRP11, 3% da carteira",
+   "operadora": "Plena Malls",
+   "inauguracao": 2006,
+   "numOperacoes": 151,
+   "endereco": "Rodovia SC-401, 3.116 – Florianópolis/SC",
+   "fonteEndereco": "Relatório gerencial, ficha do shopping",
+   "principaisLojistas": "C&A, Renner, Havan, Cinemark",
+   "locatariosPorImovel": "o fundo informa só os principais lojistas do shopping",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26) — página 53",
+   "data": "2026-11",
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 53,
+    "arquivo": "p53_Im2.jpg",
+    "legenda": "Fachada do Floripa Shopping (página do shopping no relatório)"
+   },
+   "vacanciaPct": 6.6
+  },
+  {
+   "nome": "Grand Plaza Shopping",
+   "cidade": "Santo André",
+   "uf": "SP",
+   "abl": 69500,
+   "tipo": "Shopping center (por cotas de FII)",
+   "situacao": "participação indireta: 7,4% via ABCP11, 2% da carteira",
+   "operadora": "SYN",
+   "inauguracao": 1997,
+   "numOperacoes": 284,
+   "endereco": "Av. Industrial, 600 – Santo André/SP",
+   "fonteEndereco": "Relatório gerencial, ficha do shopping",
+   "principaisLojistas": "Playcenter Family, Renner, Riachuelo, Cinemark",
+   "locatariosPorImovel": "o fundo informa só os principais lojistas do shopping",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26) — página 54",
+   "data": "2026-11",
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 54,
+    "arquivo": "p54_Im2.jpg",
+    "legenda": "Imagem do projeto de revitalização da fachada (não é foto do prédio atual; página do shopping no relatório)"
+   },
+   "observacaoVacancia": "o relatório diz que não tem acesso aos números do Grand Plaza"
+  },
+  {
+   "nome": "Via Parque Shopping",
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "abl": 56500,
+   "tipo": "Shopping center (por cotas de FII)",
+   "situacao": "participação indireta: 12,4% via FVPQ11, 0,4% da carteira",
+   "operadora": "Alqia",
+   "inauguracao": 1993,
+   "numOperacoes": 200,
+   "endereco": "Av. Ayrton Senna, 3.000 – Rio de Janeiro/RJ",
+   "fonteEndereco": "Relatório gerencial, ficha do shopping",
+   "principaisLojistas": "Ironberg (a inaugurar), Cobasi, Centro Médico Barra D'Or",
+   "locatariosPorImovel": "o fundo informa só os principais lojistas do shopping",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26) — página 55",
+   "data": "2026-11",
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 55,
+    "arquivo": "p55_Im2.jpg",
+    "legenda": "Fachada do Via Parque Shopping (página do shopping no relatório)"
+   },
+   "vacanciaPct": 12.6
+  }
+ ],
+ "imoveisEmAquisicao": [
+  {
+   "nome": "Shopping Sinop",
+   "cidade": "Sinop",
+   "uf": "MT",
+   "situacao": "compra de 45,3% por R$ 83,4 mi + R$ 10,6 mi em dinheiro (cap rate de 10,3% sobre o NOI de 2027)",
+   "dadosShopping": "23 mil m²; 133 operações; vacância de 6,1%; vendas de 12 meses de R$ 304 mi; NOI de 2026 de R$ 17,6 mi (+9,3% a.a. de 2027 a 2032)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26) (comentário do gestor)",
+   "observacao": "o relatório não tem página nem foto do Sinop"
+  }
+ ],
+ "locatariosFundo": {
+  "situacao": "o fundo não informa os maiores lojistas com peso",
+  "operadoresPctCarteira": [
+   {
+    "nome": "Allos",
+    "pct": 32
+   },
+   {
+    "nome": "WE9",
+    "pct": 24
+   },
+   {
+    "nome": "Ancar",
+    "pct": 12
+   },
+   {
+    "nome": "Soul Malls",
+    "pct": 11
+   },
+   {
+    "nome": "AD Shopping",
+    "pct": 8
+   },
+   {
+    "nome": "Multiplan",
+    "pct": 7
+   },
+   {
+    "nome": "Plena",
+    "pct": 3
+   },
+   {
+    "nome": "SYN",
+    "pct": 2
+   },
+   {
+    "nome": "Partage",
+    "pct": 1
+   },
+   {
+    "nome": "Alqia",
+    "pct": 0.4
+   }
+  ],
+  "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26), p. 14"
+ },
+ "contratos": {
+  "situacao": "o fundo não informa tipo, vencimentos, índice de reajuste nem prazo médio dos contratos"
+ },
+ "dividas": [
+  {
+   "nome": "CRI HGBS I (174E 1S)",
+   "saldoMi": 93.8,
+   "taxa": "IPCA+8,0%",
+   "vencimento": "06/2033"
+  },
+  {
+   "nome": "CRI HGBS I (197E 1S)",
+   "saldoMi": 96.9,
+   "taxa": "CDI+2,4%",
+   "vencimento": "06/2033"
+  },
+  {
+   "nome": "CRI HGBS II (196E 1S)",
+   "saldoMi": 87.7,
+   "taxa": "IPCA+8,6%",
+   "vencimento": "12/2032"
+  },
+  {
+   "nome": "CRI PSC",
+   "saldoMi": 127.5,
+   "taxa": "CDI+1,75%",
+   "vencimento": "12/2037"
+  },
+  {
+   "nome": "CRI Bauru I",
+   "saldoMi": 28.3,
+   "taxa": "CDI+1,75%",
+   "vencimento": "12/2037"
+  },
+  {
+   "nome": "CRI Bauru II",
+   "saldoMi": 69.7,
+   "taxa": "CDI+1,6%",
+   "vencimento": "12/2028"
+  },
+  {
+   "nome": "CRI Habitasec",
+   "saldoMi": 9.3,
+   "taxa": "IPCA+5,38%",
+   "vencimento": "09/2032"
+  },
+  {
+   "nome": "CRI Jaraguá I",
+   "saldoMi": 65.0,
+   "taxa": "CDI+1,5%",
+   "vencimento": "09/2041"
+  },
+  {
+   "nome": "CRI Jaraguá II",
+   "saldoMi": 153.9,
+   "taxa": "CDI+1,5%",
+   "vencimento": "09/2041"
+  }
+ ],
+ "dadosFundo": {
+  "nome": "Hedge Brasil Shopping FII (HGBS11)",
+  "gestora": "Hedge Investments",
+  "taxaAdm": "0,60% a.a. (inclui gestão; sem performance)",
+  "cotas": 154926110,
+  "cotistas": 209182,
+  "vpCota": "R$ 20,63",
+  "valorMercado": "R$ 2,8 bi",
+  "patrimonio": "R$ 3,2 bi",
+  "rating": "brAA+ (S&P)",
+  "abl": "284,9 mil m² (própria)"
+ },
+ "fontes": [
+  {
+   "nome": "Relatório gerencial HGBS11 – nov/2026 (Hedge), Fundos.NET, id 1416398",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398",
+   "data": "2026-11"
+  },
+  {
+   "nome": "Informe trimestral CVM 3T26 (endereço, área, peso na receita)",
+   "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/inf_trimestral_fii_2026.zip",
+   "data": "2026-09-30"
+  }
+ ],
+ "naoConfirmado": [
+  "Alinhamento das colunas da tabela de CRIs (taxa × vencimento × saldo): lido do texto extraído; conferir antes de usar.",
+  "Participação em Araraquara: o relatório diz 100%, o informe da CVM diz 25% no nome do imóvel; usei o relatório.",
+  "Participação em West Plaza: o relatório diz 89,9% (4% direto + 1% via WPLZ11); o cadastro da CVM diz 70%.",
+  "NOI por shopping, vendas e inadimplência por shopping existem nas páginas de cada shopping, mas não foram transcritos aqui (só vacância).",
+  "Lojistas com peso, contratos, vencimentos, índice de reajuste e prazo médio: o fundo não informa.",
+  "Foto do Grand Plaza é imagem de projeto, não do prédio atual. Sinop sem foto.",
+  "Parte das fotos do relatório traz só o crédito “Maurício Moreno” sem legenda por foto; a identificação do shopping vem do cabeçalho da página."
+ ],
+ "pdfsLidos": [
+  {
+   "documento": "Relatório gerencial HGBS11 – nov/2026",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398",
+   "data": "2026-11",
+   "paginasLidas": "1–58 (texto; páginas de abertura de cada shopping também vistas como imagem)",
+   "naoConseguiLer": "Séries dos gráficos das p. 8, 9, 15 e 17 lidas apenas por rótulos; mapa/gráficos de composição não detalhados."
+  }
+ ]
+}

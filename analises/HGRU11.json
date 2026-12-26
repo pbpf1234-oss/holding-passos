@@ -1,0 +1,2644 @@
+{
+ "ticker": "HGRU11",
+ "data": "2026-12-26",
+ "autor": "Esquina (especialista de FIIs de renda urbana e varejo, Claude Code)",
+ "conversa": {
+  "oQueFazer": "AGUARDAR HGRU11 PORQUE é o fundo de maior qualidade do segmento (vacância 0,8%, Atacadão AAA, vendas acima do laudo), mas o preço já paga isso: recorrente de 0,77 (nov) contra 0,95 pagos, dívida de 5,6% para ~15% do PL, Carrefour a 40% da receita e R$ 223 mi a pagar em dez/27. Preço até onde vale comprar: R$ 106. Gatilho: recorrente ≥ 0,90 nos gerenciais de dez/26-jan/27 → 5% e COMPRAR. Teto de exposição do consenso: 3% da carteira (risco temporario). Fundo do radar: o dono não tem posição hoje.",
+  "oQueTem": "O HGRU11 (Patria Renda Urbana) é o maior fundo de renda urbana do mercado: 103 imóveis em 15 estados, 610.702 m² de área locável e 29 inquilinos. A carteira é de varejo alimentício (52% da receita: Sam's Club, Atacadão, Assaí, DMA), educação (25%: Estácio, Ibmec, Ânima, Cruzeiro do Sul), varejo de vestuário (16%: mais de 60 lojas Pernambucanas) e outros (6%). 79% dos contratos são atípicos e 99% da receita é corrigida pelo IPCA. O patrimônio é de R$ 3,2 bilhões, com 237,8 mil cotistas.",
+  "comoVemORendimento": "Em novembro o fundo teve receita de R$ 1,18 por cota e resultado distribuível de R$ 0,97, mas boa parte foi não recorrente: parcelas de venda de duas lojas Pernambucanas (R$ 0,11) e venda de CRI e FII (R$ 0,09). Descontados os R$ 0,20 de receitas não recorrentes, o recorrente foi de cerca de R$ 0,77 (o gráfico do relatório mostra 0,98 de receita recorrente menos 0,22 de despesas, ou 0,76). O fundo distribuiu R$ 0,95, que é o guidance do 2º semestre de 2026; para o 1º semestre de 2027 o gestor espera subir a R$ 1,00. A diferença entre o recorrente e o pago sai da reserva acumulada, que caiu de R$ 1,13 por cota em dez/25 para R$ 0,41 em out e nov/26.",
+  "caroOuBarato": "A cota fechou novembro a R$ 118,15 (R$ 118,19 no preço-base do Comitê) contra patrimônio de R$ 127,39: P/VP de 0,93, desconto de 7%. O IFIX inteiro negocia a 0,86 e os fundos de renda urbana do IFIX a 0,78, então o HGRU11 está mais caro do que os pares: o mercado paga um prêmio pela qualidade. Pelo modelo conservador da casa (Gordon sobre R$ 0,77) o valor justo é R$ 78,54, bem abaixo do preço; o dividend yield sobre o recorrente é 7,8% e sobre o pago 9,6%.",
+  "locatariosEContratos": "Carrefour (23% da receita), Assaí (21%), Pernambucanas (16%), YDUQS (12%) e DMA (6%) respondem por 79% da receita; outros somam 21%. Os contratos são longos: 85% da receita vence só a partir de 2030 e nada vence em 2026 e 2027. O prazo médio (WALE) é de 8,8 anos. A vacância é 0,8%, só no Passeio Dutra. O ponto fraco é a concentração em varejo alimentício de uma única família de grupos (Carrefour/Atacadão/Sam's Club e Assaí).",
+  "oQueEstaBom": [
+   "Vacância de 0,8% e contratos longos (85% da receita só vence a partir de 2030).",
+   "99% da receita é corrigida pelo IPCA e há 103 imóveis diluindo o risco de cada ponto.",
+   "Gestão ativa com reciclagem: venda de CRI e FII, de lojas Pernambucanas e do Edifício Santo Alberto (R$ 110,3 milhões a receber: R$ 27,6 milhões em até 12 meses e R$ 82,7 milhões depois).",
+   "Retorno desde o início de 166,0% (12,6% ao ano) contra IFIX 71,9% e CDI 112,0% (relatório, p. 7).",
+   "Taxa de administração de 0,7% ao ano sobre o valor de mercado."
+  ],
+  "oQuePreocupa": [
+   "O recorrente (cerca de R$ 0,77) está abaixo dos R$ 0,95 pagos, e a reserva acumulada caiu de R$ 1,13 para R$ 0,41 por cota em 11 meses.",
+   "A dívida de CRIs é de R$ 198 milhões (5,6% do ativo), mas a casa lembra que sobe para cerca de 15% com as compras de dezembro (Atacadão, Standard Building e Campus Cruzeiro, conforme a base da casa; não está neste relatório).",
+   "7ª emissão de R$ 1,1 bilhão em andamento: pode diluir o recorrente até que o dinheiro seja investido.",
+   "Concentração: Carrefour 23% e Assaí 21%; alimentício 52% da receita.",
+   "Taxa de performance de 20% do que exceder IPCA + 5,5% ao ano."
+  ],
+  "indicadores": [
+   {
+    "nome": "Preço da cota (preço-base do Comitê)",
+    "valor": "R$ 118,19",
+    "frase": "Fechamento de 23/12/2026. O relatório traz R$ 118,15 em 30/11/2026.",
+    "fonte": "carteira_dados.json; Relatório Gerencial nov/26, FNET 1407807"
+   },
+   {
+    "nome": "Valor patrimonial por cota",
+    "valor": "R$ 127,39",
+    "frase": "Patrimônio líquido de R$ 3,2 bilhões (R$ 3.212,0 milhões).",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (p. 5 e 9)"
+   },
+   {
+    "nome": "P/VP",
+    "valor": "0,93",
+    "frase": "Os fundos de renda urbana do IFIX negociam a 0,78 em média.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (p. 3 e 5)"
+   },
+   {
+    "nome": "Rendimento distribuído",
+    "valor": "R$ 0,95/cota/mês",
+    "frase": "Constante de jan a nov/26; guidance 2S26 R$ 0,95; expectativa 1S27 R$ 1,00. Média 12 meses R$ 0,99 (inclui R$ 1,45 de dez/25).",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (p. 5 e 7)"
+   },
+   {
+    "nome": "Resultado distribuível em novembro",
+    "valor": "R$ 0,97/cota",
+    "frase": "Inclui R$ 0,20 de receitas não recorrentes. Recorrente ≈ R$ 0,77 (base da casa) ou 0,76 (gráfico do relatório).",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (p. 5 e 8)"
+   },
+   {
+    "nome": "Reserva acumulada",
+    "valor": "R$ 0,41/cota",
+    "frase": "Era R$ 1,13 em dez/25.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (p. 8)"
+   },
+   {
+    "nome": "Vacância e prazo médio",
+    "valor": "0,8% / 8,8 anos",
+    "frase": "Física e financeira iguais; só o Passeio Dutra tem vacância (22,7%).",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (p. 6 e 15)"
+   },
+   {
+    "nome": "Alavancagem",
+    "valor": "5,6% (4,2% pela dívida líquida)",
+    "frase": "CRIs de R$ 198 milhões; projeção de 5,5% no fim de 2026 e queda progressiva.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (p. 6 e 11)"
+   },
+   {
+    "nome": "Dividend yield",
+    "valor": "9,6% (mercado) / 8,9% (patrimonial)",
+    "frase": "Anualizado sobre o fechamento de novembro e sobre a cota patrimonial.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (p. 5)"
+   },
+   {
+    "nome": "Liquidez",
+    "valor": "R$ 6,0 milhões/dia",
+    "frase": "Giro de 49,3% em 2026.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (p. 21)"
+   }
+  ]
+ },
+ "imoveis": [
+  {
+   "nome": "IBMEC",
+   "numero": 1,
+   "setor": "Educacional",
+   "abl": 8040,
+   "vacanciaPct": 0.0,
+   "waleAnos": 2.4,
+   "vpPctImoveis": 4.34,
+   "locatario": "Ibmec (YDUQS)",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 16)",
+   "data": "2026-11",
+   "endereco": "Av. Armando Lombardi, 940, Barra da Tijuca, RJ",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 5.55,
+   "cvm": {
+    "nomeCvm": "IBMEC - RJ",
+    "setorInquilinoCvm": [
+     "Educação"
+    ]
+   }
+  },
+  {
+   "nome": "Estácio Salvador",
+   "numero": 2,
+   "setor": "Educacional",
+   "abl": 32808,
+   "vacanciaPct": 0.0,
+   "waleAnos": 2.1,
+   "vpPctImoveis": 3.92,
+   "locatario": "Estácio (YDUQS)",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 16)",
+   "data": "2026-11",
+   "endereco": "Rua Xingu, 179, Stiep, BA",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 4.44,
+   "cvm": {
+    "nomeCvm": "Estácio Salvador",
+    "setorInquilinoCvm": [
+     "Educação"
+    ]
+   }
+  },
+  {
+   "nome": "Loja Sam's Club Morumbi",
+   "numero": 3,
+   "setor": "Varejo Alimentício",
+   "abl": 24292,
+   "vacanciaPct": 0.0,
+   "waleAnos": 7.9,
+   "vpPctImoveis": 3.82,
+   "locatario": "Sam's Club",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 16)",
+   "data": "2026-11",
+   "endereco": "Av. Professor Francisco Morato, 2585, Butantã, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 3.28,
+   "cvm": {
+    "nomeCvm": "Sam's Club Morumbi",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja Sam's Club Campinas",
+   "numero": 4,
+   "setor": "Varejo Alimentício",
+   "abl": 15776,
+   "vacanciaPct": 0.0,
+   "waleAnos": 7.9,
+   "vpPctImoveis": 3.67,
+   "locatario": "Sam's Club",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 16)",
+   "data": "2026-11",
+   "endereco": "Rod. Dom Pedro I, km 132, Parque Imperador, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 3.21,
+   "cvm": {
+    "nomeCvm": "Sam's Club Campinas",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Cruzeiro do Sul Vila Leopoldina",
+   "numero": 5,
+   "setor": "Educacional",
+   "abl": 23298,
+   "vacanciaPct": 0.0,
+   "waleAnos": 5.6,
+   "vpPctImoveis": 3.57,
+   "locatario": "Cruzeiro do Sul",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 16)",
+   "data": "2026-11",
+   "endereco": "Av. Imperatriz Leopoldina, 550, Vila Leopoldina, São Paulo, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json; casado pelo bairro (CVM: Universidade de Mogi das Cruzes, Vila Leopoldina)",
+   "pctReceita": 2.78,
+   "cvm": {
+    "nomeCvm": "Universidade de Mogi das Cruzes",
+    "setorInquilinoCvm": [
+     "Educação"
+    ]
+   }
+  },
+  {
+   "nome": "Loja Atacadão Indianópolis",
+   "numero": 6,
+   "setor": "Varejo Alimentício",
+   "abl": 24345,
+   "vacanciaPct": 0.0,
+   "waleAnos": 7.9,
+   "vpPctImoveis": 3.27,
+   "locatario": "Atacadão",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 16)",
+   "data": "2026-11",
+   "endereco": "Av. Jabaquara, 2979, Mirandópolis, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json; casado pelo bairro (CVM: Walmart Indianópolis)",
+   "pctReceita": 2.29,
+   "cvm": {
+    "nomeCvm": "Walmart Indianópolis",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Paulista 2.000",
+   "numero": 7,
+   "setor": "Educacional",
+   "abl": 6089,
+   "vacanciaPct": 0.0,
+   "waleAnos": 5.0,
+   "vpPctImoveis": 3.22,
+   "locatario": "o fundo não informa (setor educacional)",
+   "locatarioFonte": null,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 16)",
+   "data": "2026-11",
+   "endereco": "Avenida Paulista, 1.998/2.000, São Paulo, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 2.23,
+   "cvm": {
+    "nomeCvm": "Paulista 2.000",
+    "setorInquilinoCvm": [
+     "Educação"
+    ]
+   }
+  },
+  {
+   "nome": "Passeio Dutra",
+   "numero": 8,
+   "setor": "Varejo",
+   "abl": 21482,
+   "vacanciaPct": 22.7,
+   "waleAnos": 11.5,
+   "vpPctImoveis": 3.08,
+   "locatario": "o fundo não informa (setor varejo)",
+   "locatarioFonte": null,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 16)",
+   "data": "2026-11",
+   "endereco": null,
+   "enderecoFonte": "o fundo não informa (sem linha correspondente no informe trimestral da CVM de 30/09/2026)",
+   "pctReceita": null,
+   "observacao": "Único ativo com vacância relevante: 22,7% de 21.482 m² (cerca de 4,9 mil m², que explicam os 0,8% de vacância física do fundo)."
+  },
+  {
+   "nome": "Loja Assaí Curitiba",
+   "numero": 9,
+   "setor": "Varejo Alimentício",
+   "abl": 12880,
+   "vacanciaPct": 0.0,
+   "waleAnos": 13.1,
+   "vpPctImoveis": 3.0,
+   "locatario": "Assaí",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 16)",
+   "data": "2026-11",
+   "endereco": "Av. Juscelino Kubitschek de Oliveira, 2511",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 2.45,
+   "cvm": {
+    "nomeCvm": "Curitiba",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja Atacadão Joaquina Ramalho",
+   "numero": 10,
+   "setor": "Varejo Alimentício",
+   "abl": 29640,
+   "vacanciaPct": 0.0,
+   "waleAnos": 7.9,
+   "vpPctImoveis": 2.95,
+   "locatario": "Atacadão",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 16)",
+   "data": "2026-11",
+   "endereco": "Av. Joaquina Ramalho, 340, Vila Guilherme, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json; casado pela rua (CVM: Walmart Joaquina Ramalho)",
+   "pctReceita": 2.38,
+   "cvm": {
+    "nomeCvm": "Walmart Joaquina Ramalho",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja Assaí Rondonópolis",
+   "numero": 11,
+   "setor": "Varejo Alimentício",
+   "abl": 14415,
+   "vacanciaPct": 0.0,
+   "waleAnos": 14.8,
+   "vpPctImoveis": 2.68,
+   "locatario": "Assaí",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 16)",
+   "data": "2026-11",
+   "endereco": "Av. Bandeirantes, nº 4.335",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 2.22,
+   "cvm": {
+    "nomeCvm": "Rondonópolis",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja Assaí Petrópolis",
+   "numero": 12,
+   "setor": "Varejo Alimentício",
+   "abl": 14196,
+   "vacanciaPct": 0.0,
+   "waleAnos": 13.6,
+   "vpPctImoveis": 2.64,
+   "locatario": "Assaí",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 16)",
+   "data": "2026-11",
+   "endereco": "Estrada União e Indústria, 870",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 2.2,
+   "cvm": {
+    "nomeCvm": "Petrópolis",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja Sam's Club Atuba",
+   "numero": 13,
+   "setor": "Varejo Alimentício",
+   "abl": 10131,
+   "vacanciaPct": 0.0,
+   "waleAnos": 7.9,
+   "vpPctImoveis": 2.57,
+   "locatario": "Sam's Club",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 16)",
+   "data": "2026-11",
+   "endereco": "Estrada do Ribeira, 144, Atuba, PR",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 2.11,
+   "cvm": {
+    "nomeCvm": "Sam's Club Atuba",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja Sam's Club Radial Leste",
+   "numero": 14,
+   "setor": "Varejo Alimentício",
+   "abl": 14051,
+   "vacanciaPct": 0.0,
+   "waleAnos": 7.9,
+   "vpPctImoveis": 2.46,
+   "locatario": "Sam's Club",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 16)",
+   "data": "2026-11",
+   "endereco": "Rua Padre Adelino, 685, Belém, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 1.99,
+   "cvm": {
+    "nomeCvm": "Sam's Club Radial Leste",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja Assaí Taubaté",
+   "numero": 15,
+   "setor": "Varejo Alimentício",
+   "abl": 12950,
+   "vacanciaPct": 0.0,
+   "waleAnos": 13.1,
+   "vpPctImoveis": 2.33,
+   "locatario": "Assaí",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 16)",
+   "data": "2026-11",
+   "endereco": "Av. Dom Pedro I, E-630",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 1.93,
+   "cvm": {
+    "nomeCvm": "Loja Taubaté",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja Assaí Palmas",
+   "numero": 16,
+   "setor": "Varejo Alimentício",
+   "abl": 15789,
+   "vacanciaPct": 0.0,
+   "waleAnos": 13.1,
+   "vpPctImoveis": 2.23,
+   "locatario": "Assaí",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 16)",
+   "data": "2026-11",
+   "endereco": "Av. Joaquim Teotônio Segurado, s/n",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 1.86,
+   "cvm": {
+    "nomeCvm": "Palmas",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja Assaí Camaçari",
+   "numero": 17,
+   "setor": "Varejo Alimentício",
+   "abl": 12732,
+   "vacanciaPct": 0.0,
+   "waleAnos": 13.1,
+   "vpPctImoveis": 2.17,
+   "locatario": "Assaí",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 16)",
+   "data": "2026-11",
+   "endereco": "Av. Jorge Amado, s/n",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 1.8,
+   "cvm": {
+    "nomeCvm": "Camaçari",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja Sam's Club Barigui",
+   "numero": 18,
+   "setor": "Varejo Alimentício",
+   "abl": 13565,
+   "vacanciaPct": 0.0,
+   "waleAnos": 7.9,
+   "vpPctImoveis": 2.08,
+   "locatario": "Sam's Club",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 16)",
+   "data": "2026-11",
+   "endereco": "Rod. Curitiba Ponta Grossa, km 65, Barigui, PR",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 1.84,
+   "cvm": {
+    "nomeCvm": "Sam's Club Barigui",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja Assaí Arapiraca",
+   "numero": 19,
+   "setor": "Varejo Alimentício",
+   "abl": 11503,
+   "vacanciaPct": 0.0,
+   "waleAnos": 13.1,
+   "vpPctImoveis": 1.93,
+   "locatario": "Assaí",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 16)",
+   "data": "2026-11",
+   "endereco": "Rua Maria Genusir Soares, nº 308",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 1.58,
+   "cvm": {
+    "nomeCvm": "Arapiraca",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja Sam's Club São José dos Campos",
+   "numero": 20,
+   "setor": "Varejo Alimentício",
+   "abl": 7549,
+   "vacanciaPct": 0.0,
+   "waleAnos": 7.9,
+   "vpPctImoveis": 1.92,
+   "locatario": "Sam's Club",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 16)",
+   "data": "2026-11",
+   "endereco": "Av. Cassiano Ricardo, 1993, Jardim Alvorada, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 1.64,
+   "cvm": {
+    "nomeCvm": "Sam's Club São José dos Campos",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Una Aimorés",
+   "numero": 21,
+   "setor": "Educacional",
+   "abl": 9738,
+   "vacanciaPct": 0.0,
+   "waleAnos": 3.4,
+   "vpPctImoveis": 1.78,
+   "locatario": "Una (Ânima)",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 16)",
+   "data": "2026-11",
+   "endereco": "Rua dos Aimorés, 1451",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 1.81,
+   "cvm": {
+    "nomeCvm": "Una Aimorés",
+    "setorInquilinoCvm": [
+     "Educação"
+    ]
+   }
+  },
+  {
+   "nome": "Loja Sam's Club Granja Viana",
+   "numero": 22,
+   "setor": "Varejo Alimentício",
+   "abl": 24235,
+   "vacanciaPct": 0.0,
+   "waleAnos": 7.9,
+   "vpPctImoveis": 1.72,
+   "locatario": "Sam's Club",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 17)",
+   "data": "2026-11",
+   "endereco": "Rod. Raposo Tavares, 23.033, Granja Viana, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 1.14,
+   "cvm": {
+    "nomeCvm": "Sam's Club Granja Viana",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Faculdade São Judas",
+   "numero": 23,
+   "setor": "Educacional",
+   "abl": 10543,
+   "vacanciaPct": 0.0,
+   "waleAnos": 2.7,
+   "vpPctImoveis": 1.7,
+   "locatario": "São Judas (Ânima)",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 17)",
+   "data": "2026-11",
+   "endereco": null,
+   "enderecoFonte": "o fundo não informa (sem linha correspondente no informe trimestral da CVM de 30/09/2026)",
+   "pctReceita": null
+  },
+  {
+   "nome": "Loja Assaí Iguatú",
+   "numero": 24,
+   "setor": "Varejo Alimentício",
+   "abl": 11257,
+   "vacanciaPct": 0.0,
+   "waleAnos": 13.6,
+   "vpPctImoveis": 1.59,
+   "locatario": "Assaí",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 17)",
+   "data": "2026-11",
+   "endereco": "Av. Carlos Roberto Costa, 180",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 1.37,
+   "cvm": {
+    "nomeCvm": "Iguatú",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja Assaí Guanambi",
+   "numero": 25,
+   "setor": "Varejo Alimentício",
+   "abl": 10806,
+   "vacanciaPct": 0.0,
+   "waleAnos": 13.1,
+   "vpPctImoveis": 1.51,
+   "locatario": "Assaí",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 17)",
+   "data": "2026-11",
+   "endereco": "Estrada Lagoa Patos (BR 030), km 6",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 1.3,
+   "cvm": {
+    "nomeCvm": "Guanambi",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja Assaí Castanhal",
+   "numero": 26,
+   "setor": "Varejo Alimentício",
+   "abl": 11070,
+   "vacanciaPct": 0.0,
+   "waleAnos": 13.1,
+   "vpPctImoveis": 1.51,
+   "locatario": "Assaí",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 17)",
+   "data": "2026-11",
+   "endereco": "Av. Presidente Vargas, 5600",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 1.25,
+   "cvm": {
+    "nomeCvm": "Castanhal",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja A – Guilhermina",
+   "numero": 27,
+   "setor": "Varejo",
+   "abl": 1496,
+   "vacanciaPct": 0.0,
+   "waleAnos": 4.7,
+   "vpPctImoveis": 1.45,
+   "locatario": "o fundo não informa (setor varejo)",
+   "locatarioFonte": null,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 17)",
+   "data": "2026-11",
+   "endereco": null,
+   "enderecoFonte": "o fundo não informa (sem linha correspondente no informe trimestral da CVM de 30/09/2026)",
+   "pctReceita": null
+  },
+  {
+   "nome": "Escola Parque",
+   "numero": 28,
+   "setor": "Educacional",
+   "abl": 5588,
+   "vacanciaPct": 0.0,
+   "waleAnos": 3.7,
+   "vpPctImoveis": 1.39,
+   "locatario": "o fundo não informa (setor educacional)",
+   "locatarioFonte": null,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 17)",
+   "data": "2026-11",
+   "endereco": "Rua Pedra de Itauna, 111",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 1.04,
+   "cvm": {
+    "nomeCvm": "Escola Parque",
+    "setorInquilinoCvm": [
+     "Educação"
+    ]
+   }
+  },
+  {
+   "nome": "São Judas Angélica",
+   "numero": 29,
+   "setor": "Educacional",
+   "abl": 4849,
+   "vacanciaPct": 0.0,
+   "waleAnos": 11.2,
+   "vpPctImoveis": 1.37,
+   "locatario": "São Judas (Ânima)",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 17)",
+   "data": "2026-11",
+   "endereco": "Av. Angélica, 2563, Bela Vista, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 1.19,
+   "cvm": {
+    "nomeCvm": "Ed. Angelica",
+    "setorInquilinoCvm": [
+     "Educação"
+    ]
+   }
+  },
+  {
+   "nome": "Loja DMA Contagem",
+   "numero": 30,
+   "setor": "Varejo Alimentício",
+   "abl": 15740,
+   "vacanciaPct": 0.0,
+   "waleAnos": 12.4,
+   "vpPctImoveis": 1.14,
+   "locatario": "DMA (rede Mineirão)",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 17)",
+   "data": "2026-11",
+   "endereco": "Rod. Fernão Dias, 3700 - Km 3,5, Riacho Pedras, Contagem, MG",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 1.09,
+   "cvm": {
+    "nomeCvm": "Mineirão Contagem",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas São Paulo - Teodoro Sampaio",
+   "numero": 31,
+   "setor": "Varejo Vestuário",
+   "abl": 4888,
+   "vacanciaPct": 0.0,
+   "waleAnos": 8.0,
+   "vpPctImoveis": 1.08,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 17)",
+   "data": "2026-11",
+   "endereco": "Rua Teodoro Sampaio, 2.160 - Pinheiros",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.78,
+   "cvm": {
+    "nomeCvm": "Pernambucanas São Paulo - Teodoro Sampaio",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja A – Severiano Ribeiro",
+   "numero": 32,
+   "setor": "Varejo",
+   "abl": 1108,
+   "vacanciaPct": 0.0,
+   "waleAnos": 5.6,
+   "vpPctImoveis": 0.98,
+   "locatario": "o fundo não informa (setor varejo)",
+   "locatarioFonte": null,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 17)",
+   "data": "2026-11",
+   "endereco": null,
+   "enderecoFonte": "o fundo não informa (sem linha correspondente no informe trimestral da CVM de 30/09/2026)",
+   "pctReceita": null
+  },
+  {
+   "nome": "Pernambucanas BH - Centro",
+   "numero": 33,
+   "setor": "Varejo Vestuário",
+   "abl": 4909,
+   "vacanciaPct": 0.0,
+   "waleAnos": 10.0,
+   "vpPctImoveis": 0.98,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 17)",
+   "data": "2026-11",
+   "endereco": "R. São Paulo, 540/546/552 e 566, Belo Horizonte, MG",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.73,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Bh - Centro",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja Assaí São Luis",
+   "numero": 34,
+   "setor": "Varejo Alimentício",
+   "abl": 7868,
+   "vacanciaPct": 0.0,
+   "waleAnos": 15.1,
+   "vpPctImoveis": 0.95,
+   "locatario": "Assaí",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 17)",
+   "data": "2026-11",
+   "endereco": "Av. Jerônimo de Albuquerque, 260",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.8,
+   "cvm": {
+    "nomeCvm": "São Luis",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Ribeirão Preto",
+   "numero": 35,
+   "setor": "Varejo Vestuário",
+   "abl": 6305,
+   "vacanciaPct": 0.0,
+   "waleAnos": 10.0,
+   "vpPctImoveis": 0.93,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 17)",
+   "data": "2026-11",
+   "endereco": "R. General Osório, 323, Ribeirão Preto, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.68,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Ribeirão Preto",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja DMA Natal",
+   "numero": 36,
+   "setor": "Varejo Alimentício",
+   "abl": 8613,
+   "vacanciaPct": 0.0,
+   "waleAnos": 13.4,
+   "vpPctImoveis": 0.88,
+   "locatario": "DMA (rede Mineirão)",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 17)",
+   "data": "2026-11",
+   "endereco": "Rua Lúcia Viveiros, 4511, Neópolis, Natal, RN",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.84,
+   "cvm": {
+    "nomeCvm": "Mineirão Natal",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas São Paulo - Rua Direita",
+   "numero": 37,
+   "setor": "Varejo Vestuário",
+   "abl": 2611,
+   "vacanciaPct": 0.0,
+   "waleAnos": 8.0,
+   "vpPctImoveis": 0.83,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 17)",
+   "data": "2026-11",
+   "endereco": "Rua Direita, 226 - Centro",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.6,
+   "cvm": {
+    "nomeCvm": "Pernambucanas São Paulo - Rua Direita",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja Sendas Foz do Iguaçu",
+   "numero": 38,
+   "setor": "Varejo Alimentício",
+   "abl": 6983,
+   "vacanciaPct": 0.0,
+   "waleAnos": 15.7,
+   "vpPctImoveis": 0.78,
+   "locatario": "Sendas (Assaí)",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 17)",
+   "data": "2026-11",
+   "endereco": "Av. Paraná, 4195, Conjunto A, Foz do Iguaçu, PR",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.63,
+   "cvm": {
+    "nomeCvm": "Sendas Foz do Iguaçu",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja Atacadão São Carlos",
+   "numero": 39,
+   "setor": "Varejo Alimentício",
+   "abl": 8336,
+   "vacanciaPct": 0.0,
+   "waleAnos": 11.5,
+   "vpPctImoveis": 0.76,
+   "locatario": "Atacadão",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 17)",
+   "data": "2026-11",
+   "endereco": "Rua Miguel Petroni, 5.170, D.F. Embare Cabeceira do Can Can, São Carlos, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.61,
+   "cvm": {
+    "nomeCvm": "Atacadão São Carlos",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja Atacadão Cambé",
+   "numero": 40,
+   "setor": "Varejo Alimentício",
+   "abl": 6585,
+   "vacanciaPct": 0.0,
+   "waleAnos": 33.2,
+   "vpPctImoveis": 0.66,
+   "locatario": "Atacadão",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 17)",
+   "data": "2026-11",
+   "endereco": "Rod. Melo Peixoto, 1314 - BR 369 - Km.159, Pq.Maracanã, Cambé, PR",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.54,
+   "cvm": {
+    "nomeCvm": "Atacadão Londrina Cambé",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja DMA João Pessoa",
+   "numero": 41,
+   "setor": "Varejo Alimentício",
+   "abl": 8508,
+   "vacanciaPct": 0.0,
+   "waleAnos": 13.4,
+   "vpPctImoveis": 0.64,
+   "locatario": "DMA (rede Mineirão)",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 17)",
+   "data": "2026-11",
+   "endereco": "Rod. BR 230 - Km. 27, s/nº , Esplanada, João Pessoa, PB",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.71,
+   "cvm": {
+    "nomeCvm": "Mineirão João Pessoa",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja DMA Uberaba",
+   "numero": 42,
+   "setor": "Varejo Alimentício",
+   "abl": 7972,
+   "vacanciaPct": 0.0,
+   "waleAnos": 13.3,
+   "vpPctImoveis": 0.63,
+   "locatario": "DMA (rede Mineirão)",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 17)",
+   "data": "2026-11",
+   "endereco": "Av. Coronel Cacildo Arantes, 50, Parque Hiléia, Uberaba, MG",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.59,
+   "cvm": {
+    "nomeCvm": "Mineirão Uberaba",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja DMA Uberlândia",
+   "numero": 43,
+   "setor": "Varejo Alimentício",
+   "abl": 6698,
+   "vacanciaPct": 0.0,
+   "waleAnos": 13.3,
+   "vpPctImoveis": 0.63,
+   "locatario": "DMA (rede Mineirão)",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 18)",
+   "data": "2026-11",
+   "endereco": "Rod. BR 050 Km 73, nº 7085, Fazenda Buriti, Uberlândia, MG",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.65,
+   "cvm": {
+    "nomeCvm": "Mineirão Uberlândia",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas São Paulo - Brooklin",
+   "numero": 44,
+   "setor": "Varejo Vestuário",
+   "abl": 1057,
+   "vacanciaPct": 0.0,
+   "waleAnos": 8.0,
+   "vpPctImoveis": 0.61,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 18)",
+   "data": "2026-11",
+   "endereco": "Rua Joaquim Nabuco, 112/126 - Brooklin",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.44,
+   "cvm": {
+    "nomeCvm": "Pernambucanas São  Paulo - Brooklin",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja DMA Juiz de Fora",
+   "numero": 45,
+   "setor": "Varejo Alimentício",
+   "abl": 7692,
+   "vacanciaPct": 0.0,
+   "waleAnos": 12.4,
+   "vpPctImoveis": 0.6,
+   "locatario": "DMA (rede Mineirão)",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 18)",
+   "data": "2026-11",
+   "endereco": "Av.Garcia Rodrigues Paes(Acesso Norte),s/n-Área C4, Joquei Clube II, Juiz de Fora, MG",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.67,
+   "cvm": {
+    "nomeCvm": "Mineirão Juiz de fora",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja DMA Rio Branco",
+   "numero": 46,
+   "setor": "Varejo Alimentício",
+   "abl": 7710,
+   "vacanciaPct": 0.0,
+   "waleAnos": 14.3,
+   "vpPctImoveis": 0.58,
+   "locatario": "DMA (rede Mineirão)",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 18)",
+   "data": "2026-11",
+   "endereco": "Rua São João, 2500, Floresta",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json; casado pelo nome (CVM: Rio Branco, Rua São João, Floresta)",
+   "pctReceita": 0,
+   "cvm": {
+    "nomeCvm": "Rio Branco",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Carapicuíba",
+   "numero": 47,
+   "setor": "Varejo Vestuário",
+   "abl": 1564,
+   "vacanciaPct": 0.0,
+   "waleAnos": 10.0,
+   "vpPctImoveis": 0.56,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 18)",
+   "data": "2026-11",
+   "endereco": "Av. Rui Barbosa, 447, Carapicuíba, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.41,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Carapicuíba",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Pindamonhangaba",
+   "numero": 48,
+   "setor": "Varejo Vestuário",
+   "abl": 2000,
+   "vacanciaPct": 0.0,
+   "waleAnos": 10.0,
+   "vpPctImoveis": 0.53,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 18)",
+   "data": "2026-11",
+   "endereco": "R. Deputado Claro César, 200, Pindamonhangaba, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.4,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Pindamonhangaba",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Tatuí",
+   "numero": 49,
+   "setor": "Varejo Vestuário",
+   "abl": 2028,
+   "vacanciaPct": 0.0,
+   "waleAnos": 10.0,
+   "vpPctImoveis": 0.52,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 18)",
+   "data": "2026-11",
+   "endereco": "Praça Da Matriz, 106, Tatuí, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.3,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Tatuí",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Colégio POP",
+   "numero": 50,
+   "setor": "Educacional",
+   "abl": 4226,
+   "vacanciaPct": 0.0,
+   "waleAnos": 4.3,
+   "vpPctImoveis": 0.47,
+   "locatario": "o fundo não informa (setor educacional)",
+   "locatarioFonte": null,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 18)",
+   "data": "2026-11",
+   "endereco": "Praça Padre Aleixo Monteiro Mafra, 18",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.41,
+   "cvm": {
+    "nomeCvm": "Colégio POP",
+    "setorInquilinoCvm": [
+     "Educação"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Barretos",
+   "numero": 51,
+   "setor": "Varejo Vestuário",
+   "abl": 1517,
+   "vacanciaPct": 0.0,
+   "waleAnos": 10.0,
+   "vpPctImoveis": 0.46,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 18)",
+   "data": "2026-11",
+   "endereco": "R. Vinte, 776, Barretos, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.35,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Barretos",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Guarapuava",
+   "numero": 52,
+   "setor": "Varejo Vestuário",
+   "abl": 3802,
+   "vacanciaPct": 0.0,
+   "waleAnos": 14.0,
+   "vpPctImoveis": 0.43,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 18)",
+   "data": "2026-11",
+   "endereco": "Rua XV de Novembro, 7.795 - Centro",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.33,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Guarapuava",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas São Paulo - Tucuruvi",
+   "numero": 53,
+   "setor": "Varejo Vestuário",
+   "abl": 2750,
+   "vacanciaPct": 0.0,
+   "waleAnos": 10.0,
+   "vpPctImoveis": 0.43,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 18)",
+   "data": "2026-11",
+   "endereco": "Av. Tucuruvi, 400 - Tucuruvi",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.31,
+   "cvm": {
+    "nomeCvm": "Pernambucanas São Paulo - Tucuruvi",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Caraguatatuba",
+   "numero": 54,
+   "setor": "Varejo Vestuário",
+   "abl": 2550,
+   "vacanciaPct": 0.0,
+   "waleAnos": 10.0,
+   "vpPctImoveis": 0.42,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 18)",
+   "data": "2026-11",
+   "endereco": "Praça Dr. Cândido Mota, 145 - Centro",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.32,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Caraguatatuba",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Ribeirão Preto - Campos Elíseos",
+   "numero": 55,
+   "setor": "Varejo Vestuário",
+   "abl": 2331,
+   "vacanciaPct": 0.0,
+   "waleAnos": 14.0,
+   "vpPctImoveis": 0.41,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 18)",
+   "data": "2026-11",
+   "endereco": "Av. da Saudade, 1.119/1.129 - Centro",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.3,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Ribeirão Preto - Campos Elíseos",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Registro",
+   "numero": 56,
+   "setor": "Varejo Vestuário",
+   "abl": 3021,
+   "vacanciaPct": 0.0,
+   "waleAnos": 10.0,
+   "vpPctImoveis": 0.4,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 18)",
+   "data": "2026-11",
+   "endereco": "Av. Prof. Jonas Banks Leite, 497 - Centro",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.31,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Registro",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja A – Ed. Essência",
+   "numero": 57,
+   "setor": "Varejo",
+   "abl": 569,
+   "vacanciaPct": 0.0,
+   "waleAnos": 7.7,
+   "vpPctImoveis": 0.39,
+   "locatario": "o fundo não informa (setor varejo)",
+   "locatarioFonte": null,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 18)",
+   "data": "2026-11",
+   "endereco": null,
+   "enderecoFonte": "o fundo não informa (sem linha correspondente no informe trimestral da CVM de 30/09/2026)",
+   "pctReceita": null
+  },
+  {
+   "nome": "Pernambucanas Jundiaí",
+   "numero": 58,
+   "setor": "Varejo Vestuário",
+   "abl": 1505,
+   "vacanciaPct": 0.0,
+   "waleAnos": 10.0,
+   "vpPctImoveis": 0.39,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 18)",
+   "data": "2026-11",
+   "endereco": "R. Barão De Jundiai, 736, 740 e 744, Jundiaí, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.28,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Jundiaí",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja T – Ed. Essência",
+   "numero": 59,
+   "setor": "Varejo",
+   "abl": 569,
+   "vacanciaPct": 0.0,
+   "waleAnos": 8.0,
+   "vpPctImoveis": 0.38,
+   "locatario": "o fundo não informa (setor varejo)",
+   "locatarioFonte": null,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 18)",
+   "data": "2026-11",
+   "endereco": null,
+   "enderecoFonte": "o fundo não informa (sem linha correspondente no informe trimestral da CVM de 30/09/2026)",
+   "pctReceita": null
+  },
+  {
+   "nome": "Pernambucanas Paranaguá",
+   "numero": 60,
+   "setor": "Varejo Vestuário",
+   "abl": 2410,
+   "vacanciaPct": 0.0,
+   "waleAnos": 10.0,
+   "vpPctImoveis": 0.36,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 18)",
+   "data": "2026-11",
+   "endereco": "R. Xv De Novembro, 0352, Paranaguá, PR",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.28,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Paranaguá",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Itanhaém",
+   "numero": 61,
+   "setor": "Varejo Vestuário",
+   "abl": 1462,
+   "vacanciaPct": 0.0,
+   "waleAnos": 10.0,
+   "vpPctImoveis": 0.35,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 18)",
+   "data": "2026-11",
+   "endereco": "Av. Condessa D'Vimieiros, 17, Itanhaém, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.12,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Itanhaém",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Itapetininga",
+   "numero": 62,
+   "setor": "Varejo Vestuário",
+   "abl": 1826,
+   "vacanciaPct": 0.0,
+   "waleAnos": 10.0,
+   "vpPctImoveis": 0.35,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 18)",
+   "data": "2026-11",
+   "endereco": "R. Campos Sales, 703, Itapetininga, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.27,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Itapetininga",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Itapeva",
+   "numero": 63,
+   "setor": "Varejo Vestuário",
+   "abl": 1959,
+   "vacanciaPct": 0.0,
+   "waleAnos": 10.0,
+   "vpPctImoveis": 0.34,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 18)",
+   "data": "2026-11",
+   "endereco": "R. Dr. Pinheiro, 294/312, Itapeva, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.26,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Itapeva",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Botucatu",
+   "numero": 64,
+   "setor": "Varejo Vestuário",
+   "abl": 2422,
+   "vacanciaPct": 0.0,
+   "waleAnos": 14.0,
+   "vpPctImoveis": 0.33,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 19)",
+   "data": "2026-11",
+   "endereco": "Rua Amando de Barros, 470 - Centro",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.25,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Botucatu",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Foz Do Iguaçu",
+   "numero": 65,
+   "setor": "Varejo Vestuário",
+   "abl": 3525,
+   "vacanciaPct": 0.0,
+   "waleAnos": 10.0,
+   "vpPctImoveis": 0.31,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 19)",
+   "data": "2026-11",
+   "endereco": "Av. Brasil, 1.015 - Centro",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.23,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Foz do Iguaçu",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Itú",
+   "numero": 66,
+   "setor": "Varejo Vestuário",
+   "abl": 1552,
+   "vacanciaPct": 0.0,
+   "waleAnos": 10.0,
+   "vpPctImoveis": 0.3,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 19)",
+   "data": "2026-11",
+   "endereco": "R. Floriano Peixoto, 963, 967, 971 e 975, Itu, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.23,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Itú",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Mauá",
+   "numero": 67,
+   "setor": "Varejo Vestuário",
+   "abl": 1355,
+   "vacanciaPct": 0.0,
+   "waleAnos": 4.0,
+   "vpPctImoveis": 0.3,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 19)",
+   "data": "2026-11",
+   "endereco": "Av. Barão De Mauá, 74, Mauá, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.2,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Mauá",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Telêmaco Borba",
+   "numero": 68,
+   "setor": "Varejo Vestuário",
+   "abl": 1194,
+   "vacanciaPct": 0.0,
+   "waleAnos": 10.0,
+   "vpPctImoveis": 0.29,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 19)",
+   "data": "2026-11",
+   "endereco": "Av. Horácio Klabin, 205 e 215, Telêmaco Borba , PR",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.13,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Telêmaco Borba",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Olímpia",
+   "numero": 69,
+   "setor": "Varejo Vestuário",
+   "abl": 1210,
+   "vacanciaPct": 0.0,
+   "waleAnos": 8.0,
+   "vpPctImoveis": 0.28,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 19)",
+   "data": "2026-11",
+   "endereco": "Praça Rui Barbosa, 157, Olímpia, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.21,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Olímpia",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Itapecerica da Serra",
+   "numero": 70,
+   "setor": "Varejo Vestuário",
+   "abl": 1450,
+   "vacanciaPct": 0.0,
+   "waleAnos": 10.0,
+   "vpPctImoveis": 0.27,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 19)",
+   "data": "2026-11",
+   "endereco": "Ladeira Capitão Moraes, 49, Itapecerica da Serra, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.2,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Itapecerica Da Serra",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Loja C – Ed. Essência",
+   "numero": 71,
+   "setor": "Varejo",
+   "abl": 397,
+   "vacanciaPct": 0.0,
+   "waleAnos": 8.2,
+   "vpPctImoveis": 0.26,
+   "locatario": "o fundo não informa (setor varejo)",
+   "locatarioFonte": null,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 19)",
+   "data": "2026-11",
+   "endereco": null,
+   "enderecoFonte": "o fundo não informa (sem linha correspondente no informe trimestral da CVM de 30/09/2026)",
+   "pctReceita": null
+  },
+  {
+   "nome": "Pernambucanas Lins",
+   "numero": 72,
+   "setor": "Varejo Vestuário",
+   "abl": 1197,
+   "vacanciaPct": 0.0,
+   "waleAnos": 8.0,
+   "vpPctImoveis": 0.26,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 19)",
+   "data": "2026-11",
+   "endereco": "R. Vinte E Um De Abril, 162, Lins, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.2,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Lins",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Jaboticabal",
+   "numero": 73,
+   "setor": "Varejo Vestuário",
+   "abl": 1561,
+   "vacanciaPct": 0.0,
+   "waleAnos": 12.0,
+   "vpPctImoveis": 0.25,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 19)",
+   "data": "2026-11",
+   "endereco": "Rua Barão do Rio Branco, 665 - Centro",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.19,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Jaboticabal",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Passos",
+   "numero": 74,
+   "setor": "Varejo Vestuário",
+   "abl": 985,
+   "vacanciaPct": 0.0,
+   "waleAnos": 10.0,
+   "vpPctImoveis": 0.24,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 19)",
+   "data": "2026-11",
+   "endereco": "R. Presidente Antonio Carlos, 160, Passos, MG",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.19,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Passos",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Barra Bonita",
+   "numero": 75,
+   "setor": "Varejo Vestuário",
+   "abl": 990,
+   "vacanciaPct": 0.0,
+   "waleAnos": 8.0,
+   "vpPctImoveis": 0.22,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 19)",
+   "data": "2026-11",
+   "endereco": "R. Um De Março, 129, Barra Bonita, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.17,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Barra Bonita",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Amparo",
+   "numero": 76,
+   "setor": "Varejo Vestuário",
+   "abl": 830,
+   "vacanciaPct": 0.0,
+   "waleAnos": 10.0,
+   "vpPctImoveis": 0.22,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 19)",
+   "data": "2026-11",
+   "endereco": "R. Treze De Maio, 0186, Amparo, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.16,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Amparo",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Marília",
+   "numero": 77,
+   "setor": "Varejo Vestuário",
+   "abl": 761,
+   "vacanciaPct": 0.0,
+   "waleAnos": 10.0,
+   "vpPctImoveis": 0.22,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 19)",
+   "data": "2026-11",
+   "endereco": "R. São Luiz, 693, Marília, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.16,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Marília",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Pirassununga",
+   "numero": 78,
+   "setor": "Varejo Vestuário",
+   "abl": 1445,
+   "vacanciaPct": 0.0,
+   "waleAnos": 12.0,
+   "vpPctImoveis": 0.22,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 19)",
+   "data": "2026-11",
+   "endereco": "Rua Duque de Caxias, 1.412 - Centro",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.16,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Pirassununga",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Dracena",
+   "numero": 79,
+   "setor": "Varejo Vestuário",
+   "abl": 1216,
+   "vacanciaPct": 0.0,
+   "waleAnos": 6.0,
+   "vpPctImoveis": 0.2,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 19)",
+   "data": "2026-11",
+   "endereco": "Av. Presidente Roosevelt, 902, Dracena, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.23,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Dracena",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Itararé",
+   "numero": 80,
+   "setor": "Varejo Vestuário",
+   "abl": 1161,
+   "vacanciaPct": 0.0,
+   "waleAnos": 6.0,
+   "vpPctImoveis": 0.2,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 19)",
+   "data": "2026-11",
+   "endereco": "Rua Amazonas Ribas, 402 e R. São Pedro, 1213, Itararé, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.2,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Itararé",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Ituverava",
+   "numero": 81,
+   "setor": "Varejo Vestuário",
+   "abl": 1099,
+   "vacanciaPct": 0.0,
+   "waleAnos": 6.0,
+   "vpPctImoveis": 0.2,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 19)",
+   "data": "2026-11",
+   "endereco": "Av. Dr. Soares De Oliveira, 280 e 272, 282 e 284 e Rua Dr. Getúlio Vargas, 305, Ituverava, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.22,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Ituverava",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Taquaritinga",
+   "numero": 82,
+   "setor": "Varejo Vestuário",
+   "abl": 1161,
+   "vacanciaPct": 0.0,
+   "waleAnos": 12.0,
+   "vpPctImoveis": 0.18,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 19)",
+   "data": "2026-11",
+   "endereco": "Rua Prudente de Moraes, 485 - Centro",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.14,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Taquaritinga",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Cruzeiro",
+   "numero": 83,
+   "setor": "Varejo Vestuário",
+   "abl": 1724,
+   "vacanciaPct": 0.0,
+   "waleAnos": 6.0,
+   "vpPctImoveis": 0.17,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 19)",
+   "data": "2026-11",
+   "endereco": "Av. Dr. Jorge Tibiriça, 565, Cruzeiro, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.14,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Cruzeiro",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Paranaíba",
+   "numero": 84,
+   "setor": "Varejo Vestuário",
+   "abl": 1824,
+   "vacanciaPct": 0.0,
+   "waleAnos": 12.0,
+   "vpPctImoveis": 0.16,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 19)",
+   "data": "2026-11",
+   "endereco": "Rua Coronel Carlos, 1.595 - Centro",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.12,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Paranaíba",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Itapira",
+   "numero": 85,
+   "setor": "Varejo Vestuário",
+   "abl": 992,
+   "vacanciaPct": 0.0,
+   "waleAnos": 6.0,
+   "vpPctImoveis": 0.15,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 20)",
+   "data": "2026-11",
+   "endereco": "R. José Bonifácio, 48, Itapira, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.16,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Itapira",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Muzambinho",
+   "numero": 86,
+   "setor": "Varejo Vestuário",
+   "abl": 791,
+   "vacanciaPct": 0.0,
+   "waleAnos": 14.0,
+   "vpPctImoveis": 0.15,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 20)",
+   "data": "2026-11",
+   "endereco": "Av. Dr. Américo Luz, 172 - Centro",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.11,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Muzambinho",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Capão Bonito",
+   "numero": 87,
+   "setor": "Varejo Vestuário",
+   "abl": 719,
+   "vacanciaPct": 0.0,
+   "waleAnos": 10.0,
+   "vpPctImoveis": 0.14,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 20)",
+   "data": "2026-11",
+   "endereco": "R. Floriano Peixoto, 575, Capão Bonito, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.11,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Capão Bonito",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Carlos de Campos",
+   "numero": 88,
+   "setor": "Varejo Vestuário",
+   "abl": 1059,
+   "vacanciaPct": 0.0,
+   "waleAnos": 6.0,
+   "vpPctImoveis": 0.14,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 20)",
+   "data": "2026-11",
+   "endereco": "Rua Sete de Setembro, 608 e 617, Piraju, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.18,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Carlos De Campos",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Sete Quedas",
+   "numero": 89,
+   "setor": "Varejo Vestuário",
+   "abl": 1335,
+   "vacanciaPct": 0.0,
+   "waleAnos": 4.0,
+   "vpPctImoveis": 0.14,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 20)",
+   "data": "2026-11",
+   "endereco": "Av. Mate Laranjeiras, 496, Guaíra - PR, PR",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.11,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Sete Quedas",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Aquidauana",
+   "numero": 90,
+   "setor": "Varejo Vestuário",
+   "abl": 1837,
+   "vacanciaPct": 0.0,
+   "waleAnos": 14.0,
+   "vpPctImoveis": 0.14,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 20)",
+   "data": "2026-11",
+   "endereco": "Rua Sete de Setembro, 585 - Centro",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.11,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Aquidauana",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Guaíra",
+   "numero": 91,
+   "setor": "Varejo Vestuário",
+   "abl": 909,
+   "vacanciaPct": 0.0,
+   "waleAnos": 4.0,
+   "vpPctImoveis": 0.14,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 20)",
+   "data": "2026-11",
+   "endereco": "R. Dez, 482, Guaíra, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.18,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Guaíra",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Adamantina",
+   "numero": 92,
+   "setor": "Varejo Vestuário",
+   "abl": 771,
+   "vacanciaPct": 0.0,
+   "waleAnos": 6.0,
+   "vpPctImoveis": 0.13,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 20)",
+   "data": "2026-11",
+   "endereco": "Av. Rio Branco, 511, Adamantina, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.14,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Adamantina",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Palmas",
+   "numero": 93,
+   "setor": "Varejo Vestuário",
+   "abl": 893,
+   "vacanciaPct": 0.0,
+   "waleAnos": 4.0,
+   "vpPctImoveis": 0.12,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 20)",
+   "data": "2026-11",
+   "endereco": "Praça Bom Jesus, 154, Palmas, PR",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.11,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Palmas",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Ituiutaba",
+   "numero": 94,
+   "setor": "Varejo Vestuário",
+   "abl": 806,
+   "vacanciaPct": 0.0,
+   "waleAnos": 10.0,
+   "vpPctImoveis": 0.12,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 20)",
+   "data": "2026-11",
+   "endereco": "Rua Vinte e Dois, 798 - Centro",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.1,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Ituiutaba",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Jacarezinho",
+   "numero": 95,
+   "setor": "Varejo Vestuário",
+   "abl": 1218,
+   "vacanciaPct": 0.0,
+   "waleAnos": 14.0,
+   "vpPctImoveis": 0.12,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 20)",
+   "data": "2026-11",
+   "endereco": "R. Paraná, 889 - Centro",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.09,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Jacarezinho",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Pereira Barreto",
+   "numero": 96,
+   "setor": "Varejo Vestuário",
+   "abl": 783,
+   "vacanciaPct": 0.0,
+   "waleAnos": 4.0,
+   "vpPctImoveis": 0.12,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 20)",
+   "data": "2026-11",
+   "endereco": "Av. Brasil, 1168, Pereira Barreto, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.14,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Pereira Barreto",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Apiaí",
+   "numero": 97,
+   "setor": "Varejo Vestuário",
+   "abl": 791,
+   "vacanciaPct": 0.0,
+   "waleAnos": 4.0,
+   "vpPctImoveis": 0.12,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 20)",
+   "data": "2026-11",
+   "endereco": "R. Dr. Gabriel Rib. Dos Santos, 40, Apiaí, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.16,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Apiaí",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Mirandópolis",
+   "numero": 98,
+   "setor": "Varejo Vestuário",
+   "abl": 641,
+   "vacanciaPct": 0.0,
+   "waleAnos": 4.0,
+   "vpPctImoveis": 0.11,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 20)",
+   "data": "2026-11",
+   "endereco": "R. Nove De Julho, 1223, Mirandópolis, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.12,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Mirandópolis",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Bandeirantes",
+   "numero": 99,
+   "setor": "Varejo Vestuário",
+   "abl": 1068,
+   "vacanciaPct": 0.0,
+   "waleAnos": 4.0,
+   "vpPctImoveis": 0.1,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 20)",
+   "data": "2026-11",
+   "endereco": "Av. Bandeirantes, 892, Bandeirantes, PR",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.09,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Bandeirantes",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Presidente Epitácio",
+   "numero": 100,
+   "setor": "Varejo Vestuário",
+   "abl": 872,
+   "vacanciaPct": 0.0,
+   "waleAnos": 4.0,
+   "vpPctImoveis": 0.1,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 20)",
+   "data": "2026-11",
+   "endereco": "Av. Presidente Vargas, 670, Presidente Epitácio, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.14,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Presidente Epitácio",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Taquarituba",
+   "numero": 101,
+   "setor": "Varejo Vestuário",
+   "abl": 510,
+   "vacanciaPct": 0.0,
+   "waleAnos": 4.0,
+   "vpPctImoveis": 0.09,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 20)",
+   "data": "2026-11",
+   "endereco": "R. Dr. Ataliba Leonel, 671, Taquarituba, SP",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.09,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Taquarituba",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Jardim",
+   "numero": 102,
+   "setor": "Varejo Vestuário",
+   "abl": 867,
+   "vacanciaPct": 0.0,
+   "waleAnos": 10.0,
+   "vpPctImoveis": 0.08,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 20)",
+   "data": "2026-11",
+   "endereco": "Av. Duque de Caxias, 436 - Centro",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.06,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Jardim",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   }
+  },
+  {
+   "nome": "Pernambucanas Araguari",
+   "numero": 103,
+   "setor": "Varejo Vestuário",
+   "abl": 0,
+   "vacanciaPct": 0.0,
+   "waleAnos": 10.0,
+   "vpPctImoveis": 0.0,
+   "locatario": "Pernambucanas",
+   "locatarioFonte": "nome do ativo no relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 20)",
+   "data": "2026-11",
+   "endereco": "R. Rui Barbosa, 0226, Araguari, MG",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/HGRU11.json",
+   "pctReceita": 0.22,
+   "cvm": {
+    "nomeCvm": "Pernambucanas Araguari",
+    "setorInquilinoCvm": [
+     "Varejo"
+    ]
+   },
+   "observacao": "ABL zerada no relatório (0 m²); o informe da CVM lista o imóvel."
+  }
+ ],
+ "fotosOficiais": {
+  "resultado": "Nenhuma foto de imóvel ligada. O relatório do HGRU11 não tem galeria nem foto de imóvel por ativo: as imagens extraídas são capas (com um Assaí desfocado ao fundo), gráficos e painéis.",
+  "observacao": "Nada foi copiado para o repositório."
+ },
+ "imoveisEmAquisicao": [
+  {
+   "nome": "Aquisições de dezembro (Atacadão, Standard Building, Campus Cruzeiro)",
+   "situacao": "fora deste relatório; vêm de fatos relevantes e da base da casa (Atacadão 15 imóveis R$ 744,4 mi; Standard Building R$ 79,3 mi, Rede D'Or; Campus Cruzeiro R$ 83,5 mi)",
+   "fonte": "pareceres/especialistas/fii-renda-urbana_2026-12-26_comite.md; FNET 1413220, 1418395, 1420579, 1408940"
+  }
+ ],
+ "naoConfirmadoImovel": "O relatório lista os 103 ativos só pelo nome (loja ou escola), setor, ABL, vacância, prazo e % do valor dos imóveis; não traz endereço nem aluguel por imóvel. O endereço vem do informe trimestral da CVM (30/09/2026). O locatário é o do nome do ativo: Sam's Club, Atacadão, Assaí, Sendas, DMA e Pernambucanas pelo nome; para os ativos educacionais o relatório só agrupa 'YDUQS 12%'. A ligação Sam's Club/Atacadão → Carrefour (23%) é do gráfico por inquilino do fundo, não confirmada ativo a ativo. Para Paulista 2.000, Escola Parque, Colégio POP, Passeio Dutra, Loja A/T/C (Ed. Essência, Guilhermina, Severiano Ribeiro) o fundo não informa o locatário.",
+ "locatariosFundo": [
+  {
+   "nome": "Carrefour",
+   "pctReceita": 23,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (p. 13, alocação por inquilino)"
+  },
+  {
+   "nome": "Assaí",
+   "pctReceita": 21,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (p. 13, alocação por inquilino)"
+  },
+  {
+   "nome": "Pernambucanas",
+   "pctReceita": 16,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (p. 13, alocação por inquilino)"
+  },
+  {
+   "nome": "YDUQS",
+   "pctReceita": 12,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (p. 13, alocação por inquilino)"
+  },
+  {
+   "nome": "DMA",
+   "pctReceita": 6,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (p. 13, alocação por inquilino)"
+  },
+  {
+   "nome": "Outros",
+   "pctReceita": 21,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (p. 13, alocação por inquilino)"
+  }
+ ],
+ "contratos": {
+  "tipicoPct": 21,
+  "atipicoPct": 79,
+  "tipicoAtipicoBase": "% da receita contratada potencial do mês (p. 13)",
+  "vencimentos": [
+   {
+    "ano": "2026",
+    "pctReceita": 0
+   },
+   {
+    "ano": "2027",
+    "pctReceita": 0
+   },
+   {
+    "ano": "2028",
+    "pctReceita": 6
+   },
+   {
+    "ano": "2029",
+    "pctReceita": 8
+   },
+   {
+    "ano": "2030 em diante",
+    "pctReceita": 85
+   }
+  ],
+  "indices": [
+   {
+    "indice": "IPCA",
+    "pctReceita": 99
+   },
+   {
+    "indice": "IGP-M",
+    "pctReceita": 1
+   }
+  ],
+  "revisionalPorAno": [
+   {
+    "ano": "2026",
+    "pctReceita": 9
+   },
+   {
+    "ano": "2027",
+    "pctReceita": 4
+   },
+   {
+    "ano": "2028",
+    "pctReceita": 7
+   },
+   {
+    "ano": "2029",
+    "pctReceita": 8
+   },
+   {
+    "ano": "2030 em diante",
+    "pctReceita": 72
+   }
+  ],
+  "mesReajustePctReceita": {
+   "jan": 3,
+   "fev": 2,
+   "mar": 10,
+   "abr": 6,
+   "mai": 0,
+   "jun": 5,
+   "jul": 4,
+   "ago": 2,
+   "set": 26,
+   "out": 1,
+   "nov": 19,
+   "dez": 22
+  },
+  "multaRescisoria": "o fundo não informa",
+  "waultAnos": 8.8,
+  "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (p. 13-14)",
+  "data": "2026-11"
+ },
+ "historicoImoveis": [
+  {
+   "data": "2026-11",
+   "evento": "venda",
+   "imovel": "parcelas de duas lojas Pernambucanas; CRI Texas (hedge da dívida) e um FII",
+   "valor": "R$ 0,11 + R$ 0,09 por cota de resultado não recorrente",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (p. 5)"
+  },
+  {
+   "data": "a receber",
+   "evento": "parcelas de vendas",
+   "imovel": "Edifício Santo Alberto e Pernambucanas",
+   "valor": "R$ 36,3 mi em até 12 meses; R$ 90,8 mi depois",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (p. 10)"
+  }
+ ],
+ "porEstado": [
+  {
+   "uf": "SP",
+   "pctReceita": 44.9,
+   "observacao": "O mapa do relatório (p. 12) traz os percentuais por estado sem a sigla; só o 44,9% de São Paulo é inequívoco. Os demais (15,1%, 10,4%, 9,5%, 7,3%, 2,5%, 2,3%, 2,1%, 1,5%, 1,4%, 0,9%, 0,9%, 0,8%, 0,3%, 0,1%) não foram atribuídos a estado."
+  }
+ ],
+ "porEstadoFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (p. 12)",
+ "alocacaoPorBloco": {
+  "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (p. 12)",
+  "blocos": [
+   {
+    "bloco": "Varejo alimentício SP",
+    "valorPatrimonialPct": 23,
+    "receitaPct": 22
+   },
+   {
+    "bloco": "Outros 13",
+    "valorPatrimonialPct": 21,
+    "receitaPct": 21
+   },
+   {
+    "bloco": "Varejo vestuário SP",
+    "valorPatrimonialPct": 14,
+    "receitaPct": 13
+   },
+   {
+    "bloco": "Educacional SP",
+    "valorPatrimonialPct": 9,
+    "receitaPct": 7
+   },
+   {
+    "bloco": "Varejo alimentício PR",
+    "valorPatrimonialPct": 9,
+    "receitaPct": 9
+   },
+   {
+    "bloco": "Educacional RJ",
+    "valorPatrimonialPct": 7,
+    "receitaPct": 10
+   },
+   {
+    "bloco": "Educacional BA",
+    "valorPatrimonialPct": 4,
+    "receitaPct": 6
+   },
+   {
+    "bloco": "Varejo alimentício BA",
+    "valorPatrimonialPct": 4,
+    "receitaPct": 4
+   },
+   {
+    "bloco": "Varejo RJ",
+    "valorPatrimonialPct": 3,
+    "receitaPct": 3
+   },
+   {
+    "bloco": "Varejo SP",
+    "valorPatrimonialPct": 3,
+    "receitaPct": 3
+   },
+   {
+    "bloco": "Varejo alimentício MG",
+    "valorPatrimonialPct": 3,
+    "receitaPct": 3
+   }
+  ]
+ },
+ "dadosFundo": {
+  "nome": "Patria Renda Urbana FII (HGRU11)",
+  "cnpj": "29.641.226/0001-53",
+  "segmento": "Renda urbana (Tijolo Renda Gestão Ativa – Multicategoria)",
+  "gestao": "Ativa",
+  "inicioFuncionamento": "2018-04",
+  "gestora": "Patria Investimentos Ltda.",
+  "administrador": "Banco Genial S.A.",
+  "taxaAdm": "0,7% ao ano sobre o valor de mercado; performance de 20% do que exceder 5,5% ao ano da cota de integralização atualizada pelo IPCA",
+  "cotistas": 237800,
+  "cotasEmitidas": 24834204,
+  "patrimonioLiquido": "R$ 3.212,0 milhões",
+  "valorMercado": "R$ 3,0 bilhões",
+  "liquidezDiaria": "R$ 6,0 milhões",
+  "imoveis": 103,
+  "abl": 610702,
+  "balanco": "imóveis R$ 2.944,7 mi; FIIs 221,6; CRIs 45,1; renda fixa 182,1; parcelas a receber 127,1; outros −32,6; aquisições a pagar −275,9; PL 3.212,0",
+  "aPagar": "R$ 84,8 mi em até 12 meses (parcelas de imóveis 58,2; ITBI 0,3; CRIs 26,3) e R$ 191,1 mi depois (CRIs 171,6; outros 19,6)",
+  "fiisCarteira": "6,9% do PL: FCFL11 3,12%, SPVJ11 1,91%, GARE11 1,24%, JFLL11 0,33%, TVRI11 0,29%",
+  "cris": [
+   {
+    "codigo": "CRI Makro (21L0666509)",
+    "devedor": "o fundo (dívida)",
+    "indexador": "IPCA",
+    "taxa": "IPCA + 6,50%",
+    "vencimento": "10 anos de dez/2021 (2031)",
+    "saldo": "R$ 70,4 mi",
+    "pctPL": null,
+    "ltv": "não informado",
+    "garantias": "não informado",
+    "risco": "baixo"
+   },
+   {
+    "codigo": "CRI Sendas IPCA (19L0882479)",
+    "devedor": "o fundo",
+    "indexador": "IPCA",
+    "taxa": "IPCA + 4,90%",
+    "vencimento": "15 anos de dez/2019 (2034)",
+    "saldo": "R$ 43,0 mi",
+    "pctPL": null,
+    "ltv": "não informado",
+    "garantias": "não informado",
+    "risco": "baixo"
+   },
+   {
+    "codigo": "CRI Sendas CDI (19L0867734)",
+    "devedor": "o fundo",
+    "indexador": "CDI",
+    "taxa": "CDI + 1,50%",
+    "vencimento": "15 anos de dez/2019 (2034)",
+    "saldo": "R$ 27,4 mi",
+    "pctPL": null,
+    "ltv": "não informado",
+    "garantias": "não informado",
+    "risco": "baixo"
+   },
+   {
+    "codigo": "CRI Mint (20C0936929)",
+    "devedor": "o fundo",
+    "indexador": "IPCA",
+    "taxa": "IPCA + 6,50%",
+    "vencimento": "10 anos de mar/2020 (2030)",
+    "saldo": "R$ 17,0 mi",
+    "pctPL": null,
+    "ltv": "não informado",
+    "garantias": "não informado",
+    "risco": "baixo"
+   },
+   {
+    "codigo": "CRI Texas (22L0004001)",
+    "devedor": "o fundo",
+    "indexador": "IPCA",
+    "taxa": "IPCA + 6,50%",
+    "vencimento": "15 anos de dez/2022 (2037)",
+    "saldo": "R$ 40,1 mi",
+    "pctPL": null,
+    "ltv": "não informado",
+    "garantias": "não informado",
+    "risco": "o relatório diz que o fundo vendeu o CRI Texas (ativo de hedge) em novembro; a tabela de dívida ainda o lista: tratado como dívida"
+   }
+  ],
+  "crisObservacao": "Saldo devedor total R$ 198 mi = 5,6% do ativo (4,2% pela dívida líquida). Amortização (R$ mi): 2026 3,8; 2027 26,5; 2028 28,4; 2029 30,4; 2030 28,1; 2031 27,3; 2032 13,7; 2033 14,8; 2034 14,9."
+ },
+ "fontes": [
+  {
+   "descricao": "Relatório Gerencial HGRU11 novembro/2026 (24 páginas, lido inteiro)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807",
+   "data": "2026-12-10"
+  },
+  {
+   "descricao": "CVM, informe trimestral de FII, ref. 30/09/2026",
+   "url": "fundamentos/HGRU11.json",
+   "data": "2026-11-13"
+  },
+  {
+   "descricao": "carteira_dados.json (consenso e valuation da casa)",
+   "url": "carteira_dados.json",
+   "data": "2026-12-26"
+  }
+ ],
+ "gordonFrases": [
+  "Método (Gordon sobre o recorrente): rendimento recorrente por cota × 12 × (1 + g) ÷ (Ke − g), Com recorrente de R$ 0,770/mês, Ke de 14% e g de 2%, o valor justo dá R$ 78,54 por cota (fonte: carteira_dados.json → val, calculado pelo valuation.ps1, 26/12/2026).",
+  "Preço máximo de compra com a margem de 20% do piso de FIIs: R$ 62,83, A cota fechou a R$ 118,19 (preço-base do Comitê, 23/12/2026), margem de segurança de -50,5% pelo modelo.",
+  "Dividend yield: 7,8% sobre o recorrente e 9,6% sobre o que o fundo paga; P/VP 0,93; cobertura do pago pelo recorrente 81%,",
+  "Leitura humana: o Gordon com Ke de 14% é um piso conservador, não um preço-alvo. Quando o valor justo fica abaixo do preço (margem negativa), a cota pode até estar barata contra o patrimônio (P/VP < 1), mas o modelo diz que o mercado já paga o recorrente com folga pequena. O consenso do Comitê calibra o peso (teto de exposição) em vez de travar."
+ ],
+ "naoConfirmado": [
+  "Endereço, aluguel e locatário de cada imóvel: o relatório não traz; endereço vem da CVM (30/09/2026) e locatário só pelo nome do ativo.",
+  "Atribuição dos percentuais do mapa a cada estado (exceto SP 44,9%).",
+  "Multa rescisória dos contratos atípicos.",
+  "Efeito das compras de dezembro (Atacadão, Standard Building, Campus Cruzeiro) na alavancagem e no recorrente: não estão no relatório de novembro.",
+  "Volume final e preço da 7ª emissão (R$ 1,1 bilhão é o montante total anunciado em 21/08).",
+  "Ligação Sam's Club/Atacadão → Carrefour ativo a ativo."
+ ],
+ "pdfsLidos": [
+  {
+   "documento": "Relatório Gerencial HGRU11 – novembro/2026",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807",
+   "data": "2026-12-10",
+   "paginasLidas": "1 a 24 (todas, texto e imagem de cada página)",
+   "naoConseguiLer": []
+  }
+ ]
+}

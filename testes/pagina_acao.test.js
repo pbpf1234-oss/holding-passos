@@ -81,3 +81,18 @@ test('gráficos: série curta não desenha (vira "sem dado"); eixo sem cortar R$
   const svg = T.barrasSVG([{ lab: '24', v: 10 }, { lab: '25', v: -5 }], v => 'R$ ' + v, 'x');
   assert.match(svg, /pa-neg/); assert.doesNotMatch(svg, /class="pa-ax" text-anchor="end">R\$/);
 });
+
+test('página do FII: endereço só oficial (com número), papel reconhecido, todas as abas montam sem erro', () => {
+  const T = carregar();
+  assert.strictEqual(T.enderecoOficial({ endereco: 'Rua Pedro I, 373', cidade: 'Fortaleza', uf: 'CE' }, null), 'Rua Pedro I, 373, Fortaleza - CE');
+  assert.strictEqual(T.enderecoOficial({ endereco: 'Galpão perto da rodovia' }, null), null, 'sem número = sem mapa');
+  assert.strictEqual(T.enderecoOficial({ nome: 'X' }, { endereco: { v: 'Avenida A, 450, Sem Complemento, Louveira/SP, Brasil, 13294-002' } }), 'Avenida A, 450, Louveira/SP, 13294-002');
+  const cad = json('carteira_dados.json').ativos, cl = T.normCot(json('cotacoes_longas.json'));
+  for (const tk of ['BTLG11', 'KNCR11', 'CDII11', 'HGBS11']) {
+    const a = cad.find(x => x.ticker === tk); if (!a || !fs.existsSync(R('analises/' + tk + '.json'))) continue;
+    const an = json('analises/' + tk + '.json'), f = fs.existsSync(R('fundamentos/' + tk + '.json')) ? json('fundamentos/' + tk + '.json') : null;
+    assert.strictEqual(T.ehPapel(a, an), a.tipoF === 'Papel', tk + ' tijolo x papel');
+    assert.ok(T.itensPort(an).length > 0, tk + ' tem portfólio');
+    assert.strictEqual(JSON.stringify(T.ABAS_FII.map(x => x[0])), JSON.stringify(['geral', 'ind', 'prov', 'comp', 'port', 'hist', 'com', 'check', 'conversa']));
+  }
+});

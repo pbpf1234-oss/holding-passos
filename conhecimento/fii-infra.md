@@ -279,3 +279,16 @@ Fontes (`fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=`):
 - Parecer em `pareceres/especialistas/fii-infra_2026-12-26_comite.md`: CDII11 COMPRAR (teto 3%, preço máx. R$ 92,50, em duas parcelas) · JURO11 AGUARDAR (teto 1%, máx. R$ 95,10) · IFRI11 AGUARDAR (teto 1%, máx. R$ 81,30). Correções de base: VPs oficiais, Braskem confirmada, critério 1 do Cerrado do JURO11, retorno de 12 meses.
 - Fontes: relatórios Sparta e Itaú nov/2026 (links acima), Yahoo Finance.
 - Lição: o campo `preco` já é o de 23/12; não há dado novo de fundamento antes dos relatórios de janeiro. Não reabrir a pesquisa sem fato novo.
+
+### 26/12/2026 · Comitê (página por ativo): leitura inteira dos PDFs oficiais de CDII11, JURO11 e IFRI11
+- Gravei `analises/CDII11.json`, `analises/JURO11.json` e `analises/IFRI11.json`. Fonte: relatórios de nov/2026 da Sparta (CDII11 e JURO11, 24 e 25 páginas) e carta do Itaú (IFRI11, 21 páginas), lidos inteiros; tabelas de ativos por extração com coordenadas (pypdf).
+- **CNPJs (lidos no próprio relatório da gestora; o Fundos.NET não lista FI-Infra):** CDII11 48.973.783/0001-16 · JURO11 42.730.834/0001-00 · IFRI11 53.556.099/0001-79.
+- **Correções aos meus números anteriores** (a tabela agora foi lida inteira, não só as linhas legíveis):
+  - AAA em % do PL: CDII11 66,9% (eu tinha 56,5%) e JURO11 54,8% (eu tinha 47,1%).
+  - Spread ≥ 4%: CDII11 ~5,2% (eu tinha 4,8%) e JURO11 ~7,8% (eu tinha 7,5%).
+  - IFRI11: CEEE G = 0,84% do PL (duas séries, CCC+); FIDC Pirineus = 3,62%; rating AAA 20 · AA+ 16 · AA 15 · AA− 12 · A 9 · A+ 4 · A− 1 · BBB 1 · CCC+ 0,8 · sem rating/FIDC 21; Águas do Rio 1,12%, Corsan 2,84%, Águas de Teresina 1,12% (Aegea ≈ 5,1%); caixa 1,93% + caixa em margem 3,79%; ~9,3% em debêntures não incentivadas (CDI puro).
+  - JURO11: o motivo do zero em nov/26 é "sem reserva acumulada suficiente", além da política de preservar a cota perto de R$ 100 (as duas coisas valem; a base estava parcialmente certa).
+  - JURO11: Enel SP 1,9% (1,6+0,2+0,1); compromissadas −15,0% e caixa 8,2%.
+- **Fotos:** nenhuma ligada. Os PDFs só têm capa (banco de imagens), foto de pessoa da equipe e logotipos; FI-Infra não tem imóvel.
+- **Lição técnica:** `pypdf` com `visitor_text` dá as coordenadas e reconstrói a tabela de ativos inteira; o `pdftotext -layout` desalinha. O Read de PDF sem `pages` mostra texto e imagem; com `pages` exige pdftoppm.
+- **Não confirmado:** VP e distribuição de dezembro; guidance do CDII11 para 1S27; retomada da distribuição do JURO11; rating das cotas de FIDC Pirineus; público-alvo do IFRI11 (rodapé "qualificados" x ficha "público geral").

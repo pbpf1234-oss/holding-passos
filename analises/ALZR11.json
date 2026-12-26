@@ -1,0 +1,1353 @@
+{
+ "ticker": "ALZR11",
+ "data": "2026-12-26",
+ "autor": "Esquina (especialista de FIIs de renda urbana e varejo, Claude Code)",
+ "conversa": {
+  "oQueFazer": "CHEGOU A HORA DE COMPRAR ALZR11 PORQUE gera ~R$ 0,082/cota de recorrente na média jul-nov (cobertura ~97%; os 80% de novembro foram ajuste contábil de um mês), tem 94% de contratos atípicos IPCA, WALE de 9,3 anos, vacância ~0, 22% do PL em caixa e provou o valor do imóvel (FEMSA vendida 12% acima do laudo; lucro de ~R$ 0,105/cota em dezembro, não recorrente). Preço até onde vale comprar: R$ 10,30. Gatilho: guidance 1S27 ≥ 0,082 e Carandá fechada → sobe a 5-6%. Teto de exposição do consenso: 4% da carteira (risco temporario).",
+  "oQueTem": "O ALZR11 (Alianza Trust Renda Imobiliária) tem 26 ativos e 277.843 m² de área locável: galpões logísticos secos (31%), edifícios comerciais (32%), renda urbana (24%), data centers (11%) e galpões refrigerados (2%). Quase tudo foi feito sob medida para o inquilino (contratos atípicos: 94% da carteira), com prazo médio de 9,3 anos. 67% está na Grande São Paulo. O fundo tem mais de 216 mil cotistas e patrimônio de R$ 1,73 bilhão.",
+  "comoVemORendimento": "O resultado de caixa de novembro foi R$ 0,0709 por cota (R$ 0,0030 extraordinário) e o fundo distribuiu R$ 0,0850. O recorrente de novembro caiu porque um valor recebido de FII foi reclassificado como amortização, com efeito em dois meses ajustado de uma vez; a média de julho a novembro é cerca de R$ 0,082. O gestor projeta R$ 0,082 a R$ 0,084 por cota no 2º semestre de 2026, sem contar ganhos de venda. Sobram R$ 0,0141 por cota de reserva depois da distribuição. Em dezembro entra o lucro da venda da Coca-Cola FEMSA (R$ 140 milhões, extraordinário).",
+  "caroOuBarato": "A cota está perto de R$ 9,85 (preço-base do Comitê, 23/12) contra patrimônio de R$ 10,54: P/VP de cerca de 0,93. O relatório lembra que desde o IPO a cota negociou acima do patrimônio em mais de 71% dos pregões e que o máximo foi 1,57. O fundo comprou 51.454 cotas de volta em novembro a R$ 9,57 (9% abaixo do patrimônio). Pelo modelo conservador da casa (Gordon sobre R$ 0,082) o valor justo é R$ 8,36, abaixo do preço; a margem se fecha só com o recorrente subindo.",
+  "locatariosEContratos": "Os cinco maiores pesos por empreendimento são DuPont (14% da receita), Scala (9%), Shopee (8%), Mercado Livre (7%) e Coca-Cola FEMSA (6%, vendido em dezembro). Segmento do inquilino: alimentos e bebidas 25%, varejo 18%, data center 11%, medicina diagnóstica 10%, educação 9%. Contratos atípicos exigem multa alta se o inquilino sair (no Carandá, 15 anos de aluguel). Só o Oscar Freire Office (6%) é típico. Todos os reajustes são pelo IPCA. Os vencimentos são longos: nada antes de 2029; 2033 (15%), 2035 (19%), 2036 (22%) e 2039 (17%) concentram a carteira.",
+  "oQueEstaBom": [
+   "Vacância praticamente zero e 94% de contratos atípicos pelo IPCA, com prazo médio de 9,3 anos.",
+   "Prova de valor: a FEMSA foi vendida por R$ 140 milhões, 12% acima do laudo, e a Santillana por R$ 53 milhões, mostrando que os imóveis valem mais do que a cota sugere.",
+   "Caixa de R$ 373,3 milhões (22% do PL) e dívida de 18% do ativo, com amortização de CRIs distribuída até 2041.",
+   "Recompra de cotas abaixo do patrimônio (51.454 cotas a R$ 9,57 em novembro).",
+   "Nova compra: Escola Carandá (Vila Mariana, SP) por até R$ 84,5 milhões, rendimento de aquisição de cerca de 9,6% no 1º ano, contrato atípico até jul/2041 com caução de 12 aluguéis."
+  ],
+  "oQuePreocupa": [
+   "O recorrente é uma média que esconde o mês fraco: R$ 0,0709 de resultado e R$ 0,068 de recorrente em novembro contra R$ 0,085 distribuídos.",
+   "A 9ª emissão fracassou: no encerramento da sobra de montante adicional (01/12) foram subscritas só 1.864 cotas (R$ 19.777,04).",
+   "Receita pode cair com a venda da FEMSA (R$ 0,94 milhão de aluguel por mês) e a venda a prazo da Santillana, até que o dinheiro seja reinvestido.",
+   "Fluxo de obrigações: a tabela do relatório prevê saída líquida de R$ 90,3 milhões em 2027 e R$ 82,8 milhões em 2028; as parcelas a pagar incluem R$ 24,15 milhões do Decathlon e earn-outs (Shopee R$ 20 milhões em jul/2027, Oscar Freire R$ 33 milhões).",
+   "Três imóveis do relatório estão vendidos ou não pagos (FEMSA, Santillana, Assaí Guarujá), o que torna as listas de ativos e a contagem (26 ativos, 20 inquilinos) menos estáveis."
+  ],
+  "indicadores": [
+   {
+    "nome": "Preço da cota (preço-base do Comitê)",
+    "valor": "R$ 9,85",
+    "frase": "Fechamento de 23/12/2026. O relatório traz R$ 9,93 em 30/11/2026 e média de R$ 9,70 no mês.",
+    "fonte": "carteira_dados.json; Relatório Gerencial nov/26, FNET 1416339"
+   },
+   {
+    "nome": "Valor patrimonial por cota",
+    "valor": "R$ 10,54",
+    "frase": "PL de R$ 1.730.814.141 sobre 164.209.488 cotas.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 3-5)"
+   },
+   {
+    "nome": "P/VP",
+    "valor": "0,93 (base) / 0,92 (relatório)",
+    "frase": "Cota abaixo do patrimônio.",
+    "fonte": "carteira_dados.json; relatório"
+   },
+   {
+    "nome": "Rendimento distribuído em novembro",
+    "valor": "R$ 0,0850/cota",
+    "frase": "Pago em 23/12 a quem tinha cota em 16/12. 2026 acumulado: R$ 0,9233.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 6-7)"
+   },
+   {
+    "nome": "Recorrente (base da casa)",
+    "valor": "R$ 0,082/mês",
+    "frase": "Média de julho a novembro/26; novembro isolado deu R$ 0,068 por reclassificação contábil. Cobertura de 96%.",
+    "fonte": "carteira_dados.json → val; relatório p. 6"
+   },
+   {
+    "nome": "Guidance do gestor 2S26",
+    "valor": "R$ 0,082 a R$ 0,084/cota",
+    "frase": "Recorrente, sem contar ganhos de venda de imóveis.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 6)"
+   },
+   {
+    "nome": "Dividend yield",
+    "valor": "10,3% (mercado) / 9,7% (patrimonial)",
+    "frase": "Anualizado sobre a cota de mercado e sobre a patrimonial.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 3)"
+   },
+   {
+    "nome": "Vacância e prazo médio (WALE)",
+    "valor": "~0% / 9,3 anos",
+    "frase": "WALE é a média ponderada do prazo restante dos contratos.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 3)"
+   },
+   {
+    "nome": "Endividamento",
+    "valor": "CRIs R$ 544,7 mi; passivo/ativo 18%",
+    "frase": "Juros dos últimos 12 meses R$ 34,2 mi sobre receita bruta anual de R$ 182,5 mi; caixa e títulos R$ 373,3 mi.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 8-9)"
+   },
+   {
+    "nome": "9ª emissão (sobra)",
+    "valor": "1.864 cotas / R$ 19.777,04",
+    "frase": "Encerramento em 01/12/2026: praticamente sem demanda no montante adicional.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 10)"
+   }
+  ]
+ },
+ "imoveis": [
+  {
+   "nome": "Atento – Del Castilho",
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "abl": 8178,
+   "terreno": 2662,
+   "tipo": "Edifício comercial monousuário",
+   "locatario": "Atento",
+   "situacao": "próprio",
+   "contrato": "Atípico (tabela) – a nota diz que renovou em março e virou típico até jul/2031",
+   "aluguelMensal": 350000,
+   "terminoContrato": "jul/2031",
+   "reajuste": "IPCA, março",
+   "garantia": "Carta fiança R$ 14,0 mi",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "pctReceita": 2,
+   "pctReceitaFonte": "relatório nov/26, p. 8-9 (por empreendimento, arredondado)",
+   "foto": {
+    "relatorio": "gerencial_nov26",
+    "pagina": 17,
+    "arquivo": "p17_Image183.jpg",
+    "legenda": "Atento – Del Castilho (card do relatório, p. 17)"
+   },
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
+   "data": "2026-11",
+   "endereco": "Avenida Dom Helder Camara, 3.203, Sem Complemento, Del Castilho, Rio De Janeiro/RJ, Brasil, 21050-624",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/ALZR11.json",
+   "pctReceitaCvm": 1.93,
+   "setorInquilinoCvm": [
+    "Serviços Diversos"
+   ]
+  },
+  {
+   "nome": "Air Liquide – Vila Carioca",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "abl": 5008,
+   "terreno": 9126,
+   "tipo": "Galpão logístico/industrial",
+   "locatario": "Air Liquide",
+   "situacao": "próprio",
+   "contrato": "Atípico",
+   "aluguelMensal": 487713,
+   "terminoContrato": "fev/2030",
+   "reajuste": "IPCA, janeiro",
+   "garantia": "Fiança bancária R$ 25,25 mi",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "pctReceita": 3,
+   "pctReceitaFonte": "relatório nov/26, p. 8-9 (por empreendimento, arredondado)",
+   "foto": {
+    "relatorio": "gerencial_nov26",
+    "pagina": 17,
+    "arquivo": "p17_Image179.jpg",
+    "legenda": "Air Liquide – Vila Carioca (card do relatório, p. 17)"
+   },
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
+   "data": "2026-11",
+   "endereco": "Avenida Carioca, 798, Antigo Numero 70, Lote 30, Vila Carioca, Sao Paulo/SP, Brasil, 04225-002",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/ALZR11.json",
+   "pctReceitaCvm": 2.69,
+   "setorInquilinoCvm": [
+    "Outros"
+   ]
+  },
+  {
+   "nome": "BRF Bauru",
+   "cidade": "Bauru",
+   "uf": "SP",
+   "abl": 3840,
+   "terreno": 12906,
+   "tipo": "Galpão refrigerado",
+   "locatario": "BRF",
+   "situacao": "próprio",
+   "contrato": "Atípico",
+   "aluguelMensal": 177315,
+   "terminoContrato": "ago/2029",
+   "reajuste": "IPCA",
+   "garantia": "não informada",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "pctReceita": null,
+   "pctReceitaFonte": null,
+   "foto": {
+    "relatorio": "gerencial_nov26",
+    "pagina": 18,
+    "arquivo": "p18_Image195.jpg",
+    "legenda": "BRF Bauru (card do relatório, p. 18)"
+   },
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
+   "data": "2026-11",
+   "endereco": "Avenida Nacoes Unidas, 51, 51 - 15, Jardim Godoy, Bauru/SP, Brasil, 17021-365",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/ALZR11.json",
+   "pctReceitaCvm": 0.97,
+   "setorInquilinoCvm": [
+    "Alimentos Processados"
+   ]
+  },
+  {
+   "nome": "BRF Guarulhos",
+   "cidade": "Guarulhos",
+   "uf": "SP",
+   "abl": 3763,
+   "terreno": 11200,
+   "tipo": "Galpão refrigerado",
+   "locatario": "BRF",
+   "situacao": "próprio",
+   "contrato": "Atípico",
+   "aluguelMensal": 158081,
+   "terminoContrato": "ago/2029",
+   "reajuste": "IPCA",
+   "garantia": "não informada",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "pctReceita": null,
+   "pctReceitaFonte": null,
+   "foto": {
+    "relatorio": "gerencial_nov26",
+    "pagina": 18,
+    "arquivo": "p18_Image193.jpg",
+    "legenda": "BRF Guarulhos (card do relatório, p. 18)"
+   },
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
+   "data": "2026-11",
+   "endereco": "Rua Barao De Penedo, 248, Sem Complemento, Cidade Industrial Satélite De São Paulo, Guarulhos/SP, Brasil, 07222-015",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/ALZR11.json",
+   "pctReceitaCvm": 0.86,
+   "setorInquilinoCvm": [
+    "Alimentos Processados"
+   ]
+  },
+  {
+   "nome": "Santillana",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "abl": 9261,
+   "terreno": 5403,
+   "tipo": "Edifício comercial",
+   "locatario": "Santillana (Editora Moderna)",
+   "situacao": "vendido a prazo (Diálogo): escritura só após a 30ª parcela; o fundo ainda recebe as parcelas",
+   "contrato": "Atípico",
+   "aluguelMensal": 479794,
+   "terminoContrato": "dez/2029",
+   "reajuste": "IPCA",
+   "garantia": "Seguro fiança R$ 5,5 mi",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "pctReceita": 3,
+   "pctReceitaFonte": "relatório nov/26, p. 8-9 (por empreendimento, arredondado)",
+   "foto": {
+    "relatorio": "gerencial_nov26",
+    "pagina": 19,
+    "arquivo": "p19_Image204.jpg",
+    "legenda": "Santillana (card do relatório, p. 19)"
+   },
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
+   "data": "2026-11",
+   "endereco": "Rua Padre Adelino, 758, Sem Complemento, Quarta Parada, Sao Paulo/SP, Brasil, 03303-000",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/ALZR11.json",
+   "pctReceitaCvm": 2.65,
+   "setorInquilinoCvm": [
+    "Comércio"
+   ]
+  },
+  {
+   "nome": "Coca-Cola FEMSA",
+   "cidade": "Santo André",
+   "uf": "SP",
+   "abl": 12753,
+   "terreno": 36740,
+   "tipo": "Centro de distribuição",
+   "locatario": "Coca-Cola FEMSA",
+   "situacao": "vendido em 16/12/2026 por R$ 140 mi (o fundo deixa de receber o aluguel)",
+   "contrato": "Atípico",
+   "aluguelMensal": 940945,
+   "terminoContrato": "out/2033",
+   "reajuste": "IPCA",
+   "garantia": "não informada",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "pctReceita": 6,
+   "pctReceitaFonte": "relatório nov/26, p. 8-9 (por empreendimento, arredondado)",
+   "foto": {
+    "relatorio": "gerencial_nov26",
+    "pagina": 19,
+    "arquivo": "p19_Image202.jpg",
+    "legenda": "Coca-Cola FEMSA (card do relatório, p. 19)"
+   },
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
+   "data": "2026-11",
+   "endereco": "Avenida Dos Estados, S/n, Sem Complemento, Vila Metalurgica, Santo Andre/SP, Brasil, 09220-570",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/ALZR11.json",
+   "pctReceitaCvm": 5.12,
+   "setorInquilinoCvm": [
+    "Bebidas"
+   ]
+  },
+  {
+   "nome": "DASA – Ascendino Reis",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "abl": 2284,
+   "terreno": 1650,
+   "tipo": "Laboratório",
+   "locatario": "DASA",
+   "situacao": "próprio",
+   "contrato": "Atípico",
+   "aluguelMensal": 188289,
+   "terminoContrato": "dez/2035",
+   "reajuste": "IPCA",
+   "garantia": "Seguro fiança R$ 2,9 mi",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "pctReceita": 3,
+   "pctReceitaFonte": "relatório nov/26, p. 8-9 (por empreendimento, arredondado)",
+   "foto": {
+    "relatorio": "gerencial_nov26",
+    "pagina": 20,
+    "arquivo": "p20_Image222.jpg",
+    "legenda": "DASA – Ascendino Reis (card do relatório, p. 20)"
+   },
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
+   "data": "2026-11",
+   "endereco": "Avenida Professor Ascendino Reis, 549, Sem Complemento, Vila Clementino, Sao Paulo/SP, Brasil, 04027-000",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/ALZR11.json",
+   "pctReceitaCvm": 1.04,
+   "setorInquilinoCvm": [
+    "Análises e Diagnósticos"
+   ],
+   "observacao": "3% é a soma dos dois imóveis DASA"
+  },
+  {
+   "nome": "DASA – Sumaré",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "abl": 5227,
+   "terreno": 2248,
+   "tipo": "Laboratório",
+   "locatario": "DASA",
+   "situacao": "próprio",
+   "contrato": "Atípico",
+   "aluguelMensal": 504521,
+   "terminoContrato": "dez/2035",
+   "reajuste": "IPCA",
+   "garantia": "Seguro fiança R$ 8,4 mi",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "pctReceita": 3,
+   "pctReceitaFonte": "relatório nov/26, p. 8-9 (por empreendimento, arredondado)",
+   "foto": {
+    "relatorio": "gerencial_nov26",
+    "pagina": 20,
+    "arquivo": "p20_Image220.jpg",
+    "legenda": "DASA – Sumaré (card do relatório, p. 20)"
+   },
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
+   "data": "2026-11",
+   "endereco": "Avenida Sumare, 1500, Sem Complemento, Perdizes, Sao Paulo/SP, Brasil, 05016-110",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/ALZR11.json",
+   "pctReceitaCvm": 2.79,
+   "setorInquilinoCvm": [
+    "Análises e Diagnósticos"
+   ],
+   "observacao": "3% é a soma dos dois imóveis DASA"
+  },
+  {
+   "nome": "Decathlon – Morumbi",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "abl": 8765,
+   "terreno": 14978,
+   "tipo": "Edifício comercial/varejo",
+   "locatario": "Decathlon",
+   "situacao": "próprio; faltam R$ 24,15 mi a pagar (em até 12 meses após aprovação do projeto de expansão)",
+   "contrato": "Atípico até dez/2030",
+   "aluguelMensal": 342166,
+   "terminoContrato": "dez/2050",
+   "reajuste": "IPCA, janeiro",
+   "garantia": "não informada",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "pctReceita": 2,
+   "pctReceitaFonte": "relatório nov/26, p. 8-9 (por empreendimento, arredondado)",
+   "foto": {
+    "relatorio": "gerencial_nov26",
+    "pagina": 21,
+    "arquivo": "p21_Image231.jpg",
+    "legenda": "Decathlon – Morumbi (card do relatório, p. 21)"
+   },
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
+   "data": "2026-11",
+   "endereco": "Avenida Duquesa De Goias, 381, Sem Complemento, Real Parque, Sao Paulo/SP, Brasil, 05686-001",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/ALZR11.json",
+   "pctReceitaCvm": 1.89,
+   "setorInquilinoCvm": [
+    "Comércio"
+   ]
+  },
+  {
+   "nome": "Globo – Jardim Botânico",
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "abl": 3879,
+   "terreno": 1125,
+   "tipo": "Edifício comercial",
+   "locatario": "Globo",
+   "situacao": "próprio",
+   "contrato": "Atípico",
+   "aluguelMensal": 332847,
+   "terminoContrato": "jan/2031",
+   "reajuste": "IPCA",
+   "garantia": "não informada",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "pctReceita": null,
+   "pctReceitaFonte": null,
+   "foto": {
+    "relatorio": "gerencial_nov26",
+    "pagina": 21,
+    "arquivo": "p21_Image229.jpg",
+    "legenda": "Globo – Jardim Botânico (card do relatório, p. 21)"
+   },
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
+   "data": "2026-11",
+   "endereco": "Rua Pacheco Leao, 70, Sem Complemento, Jardim Botanico, Rio De Janeiro/RJ, Brasil, 22460-030",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/ALZR11.json",
+   "pctReceitaCvm": 1.84,
+   "setorInquilinoCvm": [
+    "Mídia"
+   ]
+  },
+  {
+   "nome": "Sky – Tamboré (data center)",
+   "cidade": "Santana de Parnaíba",
+   "uf": "SP",
+   "abl": 4027,
+   "terreno": 19814,
+   "tipo": "Data center (via Alianza Digital Realty FII)",
+   "locatario": "Sky",
+   "situacao": "via FII (Alianza Digital Realty)",
+   "contrato": "Atípico",
+   "aluguelMensal": 399100,
+   "terminoContrato": "mar/2036",
+   "reajuste": "IPCA",
+   "garantia": "Fiança bancária R$ 13,5 mi",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "pctReceita": 3,
+   "pctReceitaFonte": "relatório nov/26, p. 8-9 (por empreendimento, arredondado)",
+   "foto": {
+    "relatorio": "gerencial_nov26",
+    "pagina": 22,
+    "arquivo": "p22_Image240.jpg",
+    "legenda": "Sky – Tamboré (data center) (card do relatório, p. 22)"
+   },
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
+   "data": "2026-11",
+   "endereco": null,
+   "enderecoFonte": "não consta do informe trimestral da CVM de 30/09/2026 (ativo comprado depois ou detido via outro FII)"
+  },
+  {
+   "nome": "Pandurata (Bauducco) – Guarulhos",
+   "cidade": "Guarulhos",
+   "uf": "SP",
+   "abl": 11833,
+   "terreno": 8000,
+   "tipo": "Edifício comercial",
+   "locatario": "Pandurata (Bauducco)",
+   "situacao": "próprio",
+   "contrato": "Atípico",
+   "aluguelMensal": 559078,
+   "terminoContrato": "jun/2036",
+   "reajuste": "IPCA, junho",
+   "garantia": "não informada",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "pctReceita": 4,
+   "pctReceitaFonte": "relatório nov/26, p. 8-9 (por empreendimento, arredondado)",
+   "foto": {
+    "relatorio": "gerencial_nov26",
+    "pagina": 22,
+    "arquivo": "p22_Image238.jpg",
+    "legenda": "Pandurata (Bauducco) – Guarulhos (card do relatório, p. 22)"
+   },
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
+   "data": "2026-11",
+   "endereco": "Rua Fritz Reimann, 500, Sem Complemento, Vila Sao Joao, Guarulhos/SP, Brasil, 07044-020",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/ALZR11.json",
+   "pctReceitaCvm": 3.09,
+   "setorInquilinoCvm": [
+    "Alimentos Processados"
+   ]
+  },
+  {
+   "nome": "DuPont – Alphaville (TSER11)",
+   "cidade": "Barueri",
+   "uf": "SP",
+   "abl": 19026,
+   "terreno": null,
+   "tipo": "Edifício corporativo (99,98% via TSER11; ocupação 97%)",
+   "locatario": "DuPont",
+   "situacao": "via FII (TSER11)",
+   "contrato": "Atípico",
+   "aluguelMensal": 2154344,
+   "terminoContrato": "set/2035",
+   "reajuste": "IPCA, outubro",
+   "garantia": "não informada",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "pctReceita": 14,
+   "pctReceitaFonte": "relatório nov/26, p. 8-9 (por empreendimento, arredondado)",
+   "foto": {
+    "relatorio": "gerencial_nov26",
+    "pagina": 23,
+    "arquivo": "p23_Image254.jpg",
+    "legenda": "DuPont – Alphaville (TSER11) (card do relatório, p. 23)"
+   },
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
+   "data": "2026-11",
+   "endereco": null,
+   "enderecoFonte": "não consta do informe trimestral da CVM de 30/09/2026 (ativo comprado depois ou detido via outro FII)"
+  },
+  {
+   "nome": "Pueri Domus",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "abl": 8016,
+   "terreno": 5121,
+   "tipo": "Edifício comercial, renda urbana educacional",
+   "locatario": "Pueri Domus (escola)",
+   "situacao": "próprio",
+   "contrato": "Atípico",
+   "aluguelMensal": 799496,
+   "terminoContrato": "set/2033",
+   "reajuste": "IPCA",
+   "garantia": "Fiança R$ 8,8 mi",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "pctReceita": 5,
+   "pctReceitaFonte": "relatório nov/26, p. 8-9 (por empreendimento, arredondado)",
+   "foto": {
+    "relatorio": "gerencial_nov26",
+    "pagina": 23,
+    "arquivo": "p23_Image252.jpg",
+    "legenda": "Pueri Domus (card do relatório, p. 23)"
+   },
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
+   "data": "2026-11",
+   "endereco": "Rua Ministro Godoi, 1697, Sem Complemento, Perdizes, Sao Paulo/SP, Brasil, 05015-001",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/ALZR11.json",
+   "pctReceitaCvm": 4.3,
+   "setorInquilinoCvm": [
+    "Outros"
+   ]
+  },
+  {
+   "nome": "Oba Hortifruti – São José do Rio Preto",
+   "cidade": "São José do Rio Preto",
+   "uf": "SP",
+   "abl": 2722,
+   "terreno": 7000,
+   "tipo": "Loja",
+   "locatario": "Oba Hortifruti",
+   "situacao": "próprio",
+   "contrato": "Atípico",
+   "aluguelMensal": 196095,
+   "terminoContrato": "jun/2039",
+   "reajuste": "IPCA, julho",
+   "garantia": "Seguro fiança R$ 6,4 mi",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "pctReceita": null,
+   "pctReceitaFonte": null,
+   "foto": {
+    "relatorio": "gerencial_nov26",
+    "pagina": 24,
+    "arquivo": "p24_Image261.jpg",
+    "legenda": "Oba Hortifruti – São José do Rio Preto (card do relatório, p. 24)"
+   },
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
+   "data": "2026-11",
+   "endereco": "Avenida Presidente Juscelino Kubitschek De Oliveira, 3530, Sem Complemento, Jardim Moysés Miguel Haddad, São José Do Rio Preto/SP, Brasil, 15093-215",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/ALZR11.json",
+   "pctReceitaCvm": 1.42,
+   "setorInquilinoCvm": [
+    "Outros",
+    "Comércio e Distribuição"
+   ]
+  },
+  {
+   "nome": "Oba Hortifruti – São Bernardo do Campo",
+   "cidade": "São Bernardo do Campo",
+   "uf": "SP",
+   "abl": 4428,
+   "terreno": 2111,
+   "tipo": "Loja",
+   "locatario": "Oba Hortifruti",
+   "situacao": "próprio",
+   "contrato": "Atípico",
+   "aluguelMensal": 143413,
+   "terminoContrato": "jun/2039",
+   "reajuste": "IPCA, julho",
+   "garantia": "Seguro fiança R$ 4,7 mi",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "pctReceita": null,
+   "pctReceitaFonte": null,
+   "foto": {
+    "relatorio": "gerencial_nov26",
+    "pagina": 24,
+    "arquivo": "p24_Image263.jpg",
+    "legenda": "Oba Hortifruti – São Bernardo do Campo (card do relatório, p. 24)"
+   },
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
+   "data": "2026-11",
+   "endereco": "Avenida Francisco Prestes Maia, 1497, Sem Complemento, Centro, São Bernardo Do Campo/SP, Brasil, 09770-000",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/ALZR11.json",
+   "pctReceitaCvm": 0.79,
+   "setorInquilinoCvm": [
+    "Comércio e Distribuição"
+   ]
+  },
+  {
+   "nome": "CD Oba – Sumaré",
+   "cidade": "Sumaré",
+   "uf": "SP",
+   "abl": 33795,
+   "terreno": 90602,
+   "tipo": "Centro de distribuição (expansão de até 14.116 m²)",
+   "locatario": "Oba Hortifruti",
+   "situacao": "próprio",
+   "contrato": "Atípico",
+   "aluguelMensal": 918676,
+   "terminoContrato": "jul/2039",
+   "reajuste": "IPCA",
+   "garantia": "Seguro fiança R$ 30,0 mi",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "pctReceita": 6,
+   "pctReceitaFonte": "relatório nov/26, p. 8-9 (por empreendimento, arredondado)",
+   "foto": {
+    "relatorio": "gerencial_nov26",
+    "pagina": 25,
+    "arquivo": "p25_Image272.jpg",
+    "legenda": "CD Oba – Sumaré (card do relatório, p. 25)"
+   },
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
+   "data": "2026-11",
+   "endereco": "Avenida Americo Ribeiro Dos Santos, 385, Sem Complemento, Parque Bandeirantes I (nova Veneza), Sumaré/SP, Brasil, 13181-715",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/ALZR11.json",
+   "pctReceitaCvm": 5.04,
+   "setorInquilinoCvm": [
+    "Comércio e Distribuição"
+   ]
+  },
+  {
+   "nome": "CD Mercado Livre",
+   "cidade": "Ribeirão Preto (relatório)",
+   "uf": "SP",
+   "abl": 38383,
+   "terreno": 114630,
+   "tipo": "Centro de distribuição",
+   "locatario": "Mercado Livre",
+   "situacao": "próprio",
+   "contrato": "Atípico",
+   "aluguelMensal": 1107496,
+   "terminoContrato": "nov/2036",
+   "reajuste": "IPCA, agosto",
+   "garantia": "não informada",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "pctReceita": 7,
+   "pctReceitaFonte": "relatório nov/26, p. 8-9 (por empreendimento, arredondado)",
+   "foto": {
+    "relatorio": "gerencial_nov26",
+    "pagina": 25,
+    "arquivo": "p25_Image270.jpg",
+    "legenda": "CD Mercado Livre (card do relatório, p. 25)"
+   },
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
+   "data": "2026-11",
+   "endereco": "Rod. Anhanguera, 28, Sem Complemento, Cravinhos, Cravinhos/SP, Brasil, 14140-000",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/ALZR11.json",
+   "pctReceitaCvm": 6.03,
+   "setorInquilinoCvm": [
+    "Comércio e Distribuição"
+   ],
+   "observacao": "O informe da CVM dá o endereço em Cravinhos/SP (Rod. Anhanguera, 28); o relatório diz Ribeirão Preto. Cidades vizinhas; não confirmado qual está correta."
+  },
+  {
+   "nome": "CDB – Ana Rosa",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "abl": 1598,
+   "terreno": 621,
+   "tipo": "Clínica de diagnóstico",
+   "locatario": "CDB (Centro de Diagnósticos Brasil)",
+   "situacao": "próprio",
+   "contrato": "Atípico",
+   "aluguelMensal": 114626,
+   "terminoContrato": "jan/2034",
+   "reajuste": "IPCA, julho",
+   "garantia": "não informada",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "pctReceita": null,
+   "pctReceitaFonte": null,
+   "foto": {
+    "relatorio": "gerencial_nov26",
+    "pagina": 26,
+    "arquivo": "p26_Image279.jpg",
+    "legenda": "CDB – Ana Rosa (card do relatório, p. 26)"
+   },
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
+   "data": "2026-11",
+   "endereco": "Avenida Conselheiro Rodrigues Alves, 300, Sem Complemento, Vila Mariana, São Paulo/SP, Brasil, 04014-000",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/ALZR11.json",
+   "pctReceitaCvm": 0.63,
+   "setorInquilinoCvm": [
+    "Análises e Diagnósticos"
+   ]
+  },
+  {
+   "nome": "CDB – Morumbi",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "abl": 5573,
+   "terreno": 3000,
+   "tipo": "Clínica de diagnóstico",
+   "locatario": "CDB (Centro de Diagnósticos Brasil)",
+   "situacao": "próprio",
+   "contrato": "Atípico",
+   "aluguelMensal": 362218,
+   "terminoContrato": "jan/2034",
+   "reajuste": "IPCA, julho",
+   "garantia": "não informada",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "pctReceita": 2,
+   "pctReceitaFonte": "relatório nov/26, p. 8-9 (por empreendimento, arredondado)",
+   "foto": {
+    "relatorio": "gerencial_nov26",
+    "pagina": 26,
+    "arquivo": "p26_Image281.jpg",
+    "legenda": "CDB – Morumbi (card do relatório, p. 26)"
+   },
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
+   "data": "2026-11",
+   "endereco": "Rua Pasquale Gallupi, 7, Sem Complemento, Paraisópolis, São Paulo/SP, Brasil, 05660-000",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/ALZR11.json",
+   "pctReceitaCvm": 2.0,
+   "setorInquilinoCvm": [
+    "Análises e Diagnósticos"
+   ]
+  },
+  {
+   "nome": "Scala Data Center – Porto Alegre",
+   "cidade": "Porto Alegre",
+   "uf": "RS",
+   "abl": 5311,
+   "terreno": 4730,
+   "tipo": "Data center (via Alianza Digital Realty FII)",
+   "locatario": "Scala Data Centers",
+   "situacao": "via FII (Alianza Digital Realty)",
+   "contrato": "Atípico",
+   "aluguelMensal": 1217697,
+   "terminoContrato": "nov/2039",
+   "reajuste": "IPCA, novembro (aplicado em nov)",
+   "garantia": "Carta fiança R$ 11,2 mi",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "pctReceita": 9,
+   "pctReceitaFonte": "relatório nov/26, p. 8-9 (por empreendimento, arredondado)",
+   "foto": {
+    "relatorio": "gerencial_nov26",
+    "pagina": 27,
+    "arquivo": "p27_Image290.jpg",
+    "legenda": "Scala Data Center – Porto Alegre (card do relatório, p. 27)"
+   },
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
+   "data": "2026-11",
+   "endereco": null,
+   "enderecoFonte": "não consta do informe trimestral da CVM de 30/09/2026 (ativo comprado depois ou detido via outro FII)"
+  },
+  {
+   "nome": "Assaí – Guarujá",
+   "cidade": "Guarujá",
+   "uf": "SP",
+   "abl": 17554,
+   "terreno": 63172,
+   "tipo": "Loja de varejo alimentício",
+   "locatario": "Assaí",
+   "situacao": "AINDA NÃO ADQUIRIDO/PAGO: \"fase final de diligência\"; R$ 18,7 mi no fechamento + até R$ 21 mi",
+   "contrato": "Atípico",
+   "aluguelMensal": 1068194,
+   "terminoContrato": "dez/2044",
+   "reajuste": "não informado",
+   "garantia": "não informada",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "pctReceita": null,
+   "pctReceitaFonte": null,
+   "foto": {
+    "relatorio": "gerencial_nov26",
+    "pagina": 27,
+    "arquivo": "p27_Image288.jpg",
+    "legenda": "Assaí – Guarujá (card do relatório, p. 27)"
+   },
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
+   "data": "2026-11",
+   "endereco": null,
+   "enderecoFonte": "não consta do informe trimestral da CVM de 30/09/2026 (ativo comprado depois ou detido via outro FII)"
+  },
+  {
+   "nome": "Assaí – Rio de Janeiro (Bangu)",
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "abl": 12132,
+   "terreno": 31940,
+   "tipo": "Loja de varejo alimentício",
+   "locatario": "Assaí",
+   "situacao": "próprio",
+   "contrato": "Atípico",
+   "aluguelMensal": 611353,
+   "terminoContrato": "dez/2043",
+   "reajuste": "IPCA, outubro",
+   "garantia": "não informada",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "pctReceita": 4,
+   "pctReceitaFonte": "relatório nov/26, p. 8-9 (por empreendimento, arredondado)",
+   "foto": {
+    "relatorio": "gerencial_nov26",
+    "pagina": 28,
+    "arquivo": "p28_Image300.jpg",
+    "legenda": "Assaí – Rio de Janeiro (Bangu) (card do relatório, p. 28)"
+   },
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
+   "data": "2026-11",
+   "endereco": "Avenida Brasil, 33809, Sem Complemento, Bangu, Rio De Janeiro/RJ, Brasil, 21852-002",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/ALZR11.json",
+   "pctReceitaCvm": 3.23,
+   "setorInquilinoCvm": [
+    "Comércio"
+   ],
+   "observacao": "Aluguel de R$ 611.353 é valor bruto; o CRI Assaí RJ (Bari 21ª) financia o ativo."
+  },
+  {
+   "nome": "Fleury – Campinas",
+   "cidade": "Campinas",
+   "uf": "SP",
+   "abl": 4227,
+   "terreno": 1145,
+   "tipo": "Laboratório de diagnóstico",
+   "locatario": "Fleury",
+   "situacao": "próprio; R$ 29,5 mi pagos + earn-out de até R$ 7,5 mi (pago em novembro)",
+   "contrato": "Atípico",
+   "aluguelMensal": 267206,
+   "terminoContrato": "jul/2040",
+   "reajuste": "IPCA, julho",
+   "garantia": "não informada",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "pctReceita": null,
+   "pctReceitaFonte": null,
+   "foto": {
+    "relatorio": "gerencial_nov26",
+    "pagina": 28,
+    "arquivo": "p28_Image298.jpg",
+    "legenda": "Fleury – Campinas (card do relatório, p. 28)"
+   },
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
+   "data": "2026-11",
+   "endereco": null,
+   "enderecoFonte": "não consta do informe trimestral da CVM de 30/09/2026 (ativo comprado depois ou detido via outro FII)"
+  },
+  {
+   "nome": "Oscar Freire Office (TSER11)",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "abl": 5266,
+   "terreno": null,
+   "tipo": "Edifício corporativo (100% via TSER11)",
+   "locatario": "o fundo não informa",
+   "situacao": "via FII (TSER11)",
+   "contrato": "Típico",
+   "aluguelMensal": 869317,
+   "terminoContrato": "abr/2032",
+   "reajuste": "IPCA, abril",
+   "garantia": "não informada",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "pctReceita": null,
+   "pctReceitaFonte": null,
+   "foto": {
+    "relatorio": "gerencial_nov26",
+    "pagina": 29,
+    "arquivo": "p29_Image307.jpg",
+    "legenda": "Oscar Freire Office (TSER11) (card do relatório, p. 29)"
+   },
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
+   "data": "2026-11",
+   "endereco": null,
+   "enderecoFonte": "não consta do informe trimestral da CVM de 30/09/2026 (ativo comprado depois ou detido via outro FII)",
+   "observacao": "O relatório e o informe não trazem o locatário: o fundo não informa."
+  },
+  {
+   "nome": "CD Shopee – Ibitinga",
+   "cidade": "Ibitinga",
+   "uf": "SP",
+   "abl": 29545,
+   "terreno": null,
+   "tipo": "Centro de distribuição",
+   "locatario": "Shopee",
+   "situacao": "próprio; R$ 125 mi pagos + earn-out de até R$ 20 mi (jul/2027)",
+   "contrato": "Atípico",
+   "aluguelMensal": 1166006,
+   "terminoContrato": "mar/2036",
+   "reajuste": "IPCA, março",
+   "garantia": "não informada",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "pctReceita": 8,
+   "pctReceitaFonte": "relatório nov/26, p. 8-9 (por empreendimento, arredondado)",
+   "foto": {
+    "relatorio": "gerencial_nov26",
+    "pagina": 29,
+    "arquivo": "p29_Image306.jpg",
+    "legenda": "CD Shopee – Ibitinga (card do relatório, p. 29)"
+   },
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
+   "data": "2026-11",
+   "endereco": "Area Rural, Sn, Estância Bela Vista\", Situado Nas Fazendas \"monte Alegre\" E \"marimbondo\",, Área Rural De Ibitinga, Ibitinga/SP, Brasil, 14949-899",
+   "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/ALZR11.json",
+   "pctReceitaCvm": 4.29,
+   "setorInquilinoCvm": [
+    "Comércio e Distribuição"
+   ]
+  }
+ ],
+ "fotosOficiais": {
+  "resultado": "Cada card de imóvel do relatório (p. 17-29) traz uma foto; as 24 fotos dos cards foram ligadas ao imóvel pela página do card (dois imóveis por página, ordem conferida contra a imagem da página). A foto de Atento/Air Liquide, DASA Sumaré/Ascendino e Assaí SP/Scala foi atribuída pelo conteúdo visível (letreiro, logomarca ou tipo de construção) e pela posição na página.",
+  "observacao": "Fotos ficam em %LOCALAPPDATA%/HoldingPP/pdfs/ALZR11/ (fora do git). Não foram copiadas para o repositório. Os PNGs pequenos de cada página são logotipos e ficaram de fora."
+ },
+ "imoveisEmAquisicao": [
+  {
+   "nome": "Escola Carandá – Vila Mariana",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "situacao": "compromisso de compra assinado em 14/12/2026; fechamento esperado em até 30 dias",
+   "area": "cerca de 10.500 m² construídos; cerca de 900 alunos",
+   "tipo": "Escola, built-to-suit de 2021",
+   "preco": "R$ 77,0 mi no fechamento + até R$ 7,5 mi na parcela final (até R$ 84,5 mi)",
+   "yieldAquisicao": "cerca de 9,6% no 1º ano",
+   "aluguelMensal": "R$ 630.846",
+   "reajuste": "IPCA em agosto",
+   "contrato": "Atípico até jul/2041; multa de rescisão = aluguéis até o 15º ano; caução de 12 aluguéis (escrow)",
+   "efeitoNoResultado": "cerca de R$ 0,004 por cota por mês",
+   "foto": {
+    "relatorio": "gerencial_nov26",
+    "pagina": 4,
+    "arquivo": "p04_Image68.jpg",
+    "legenda": "Escola Carandá – fachada (p. 4 do relatório)"
+   },
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 4)"
+  },
+  {
+   "nome": "Assaí – Guarujá",
+   "situacao": "em fase final de diligência; nada desembolsado ainda",
+   "preco": "R$ 18,7 mi no fechamento + até R$ 21 mi",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 10 e 27)"
+  }
+ ],
+ "naoConfirmadoImovel": "O relatório lista 'BAT (São Paulo)' com 6% da receita, mas não há card nem imóvel com esse nome; pode ser o Oscar Freire Office (também 6%), não confirmado. O locatário do Oscar Freire Office não aparece no relatório nem no informe da CVM: o fundo não informa. O informe da CVM de 30/09/2026 não traz Sky, DuPont, Scala, Fleury, Oscar Freire e Assaí Guarujá (comprados depois ou via FII).",
+ "locatariosFundo": [
+  {
+   "nome": "DuPont (Alphaville, via TSER11)",
+   "pctReceita": 14,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 8-9, % da receita por empreendimento, arredondado)",
+   "observacao": ""
+  },
+  {
+   "nome": "Scala (Porto Alegre, via Alianza Digital Realty)",
+   "pctReceita": 9,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 8-9, % da receita por empreendimento, arredondado)",
+   "observacao": ""
+  },
+  {
+   "nome": "Shopee (Ibitinga)",
+   "pctReceita": 8,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 8-9, % da receita por empreendimento, arredondado)",
+   "observacao": ""
+  },
+  {
+   "nome": "Mercado Livre (Ribeirão Preto)",
+   "pctReceita": 7,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 8-9, % da receita por empreendimento, arredondado)",
+   "observacao": ""
+  },
+  {
+   "nome": "Coca-Cola FEMSA",
+   "pctReceita": 6,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 8-9, % da receita por empreendimento, arredondado)",
+   "observacao": "vendido em 16/12/2026"
+  },
+  {
+   "nome": "Oba (CD Sumaré)",
+   "pctReceita": 6,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 8-9, % da receita por empreendimento, arredondado)",
+   "observacao": "mais lojas Oba SBC e SJRP"
+  },
+  {
+   "nome": "BAT (São Paulo)",
+   "pctReceita": 6,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 8-9, % da receita por empreendimento, arredondado)",
+   "observacao": "não bate com nenhum card; não confirmado"
+  },
+  {
+   "nome": "Pueri Domus",
+   "pctReceita": 5,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 8-9, % da receita por empreendimento, arredondado)",
+   "observacao": ""
+  },
+  {
+   "nome": "Assaí Rio de Janeiro",
+   "pctReceita": 4,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 8-9, % da receita por empreendimento, arredondado)",
+   "observacao": ""
+  },
+  {
+   "nome": "Bauducco (Pandurata)",
+   "pctReceita": 4,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 8-9, % da receita por empreendimento, arredondado)",
+   "observacao": ""
+  },
+  {
+   "nome": "DASA",
+   "pctReceita": 3,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 8-9, % da receita por empreendimento, arredondado)",
+   "observacao": ""
+  },
+  {
+   "nome": "Air Liquide",
+   "pctReceita": 3,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 8-9, % da receita por empreendimento, arredondado)",
+   "observacao": ""
+  },
+  {
+   "nome": "Santillana",
+   "pctReceita": 3,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 8-9, % da receita por empreendimento, arredondado)",
+   "observacao": "vendido a prazo"
+  },
+  {
+   "nome": "Sky",
+   "pctReceita": 3,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 8-9, % da receita por empreendimento, arredondado)",
+   "observacao": ""
+  },
+  {
+   "nome": "CDB Morumbi",
+   "pctReceita": 2,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 8-9, % da receita por empreendimento, arredondado)",
+   "observacao": ""
+  },
+  {
+   "nome": "Atento",
+   "pctReceita": 2,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 8-9, % da receita por empreendimento, arredondado)",
+   "observacao": ""
+  },
+  {
+   "nome": "Decathlon Morumbi",
+   "pctReceita": 2,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 8-9, % da receita por empreendimento, arredondado)",
+   "observacao": ""
+  },
+  {
+   "nome": "Outros",
+   "pctReceita": 11,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 8-9, % da receita por empreendimento, arredondado)",
+   "observacao": ""
+  }
+ ],
+ "contratos": {
+  "tipicoPct": 6,
+  "atipicoPct": 94,
+  "tipicoAtipicoBase": "Natureza dos contratos do relatório (p. 8). O único típico é o Oscar Freire Office; o Atento é atípico na tabela, mas a nota diz que renovou e virou típico até jul/2031 (não confirmado qual vale).",
+  "vencimentos": [
+   {
+    "ano": "2029",
+    "pctReceita": 5
+   },
+   {
+    "ano": "2030",
+    "pctReceita": 3
+   },
+   {
+    "ano": "2031",
+    "pctReceita": 5
+   },
+   {
+    "ano": "2032",
+    "pctReceita": 6
+   },
+   {
+    "ano": "2033",
+    "pctReceita": 15
+   },
+   {
+    "ano": "2035",
+    "pctReceita": 19
+   },
+   {
+    "ano": "2036",
+    "pctReceita": 22
+   },
+   {
+    "ano": "2039",
+    "pctReceita": 17
+   },
+   {
+    "ano": "2040",
+    "pctReceita": 2
+   },
+   {
+    "ano": "2043",
+    "pctReceita": 4
+   },
+   {
+    "ano": "2044",
+    "pctReceita": 0
+   },
+   {
+    "ano": "2050",
+    "pctReceita": 2
+   }
+  ],
+  "indices": [
+   {
+    "indice": "IPCA",
+    "pctReceita": 100,
+    "observacao": "todos os cards indicam reajuste pelo IPCA; o relatório não traz um gráfico de índice"
+   }
+  ],
+  "revisionalPorAno": null,
+  "mesReajustePctReceita": {
+   "jan": 8,
+   "mar": 13,
+   "jun": 7,
+   "jul": 10,
+   "ago": 16,
+   "set": 5,
+   "out": 19,
+   "nov": 9,
+   "dez": 14
+  },
+  "multaRescisoria": "Contratos atípicos: multa de rescisão proporcional ao prazo restante (no Carandá, aluguéis até o 15º ano); valor por contrato não informado.",
+  "waultAnos": 9.3,
+  "prazoMinimoAtipico": "5 anos (política do fundo)",
+  "politica": "mínimo de 55% do PL em ativos-alvo (art. 54-A); até 45% em outros ativos; imóveis em construção limitados a 20%",
+  "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 8-9)",
+  "data": "2026-11"
+ },
+ "historicoImoveis": [
+  {
+   "data": "2026-12-16",
+   "evento": "venda",
+   "imovel": "Coca-Cola FEMSA (Santo André)",
+   "valor": "R$ 140 mi (lucro contabilizado só em dezembro)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 4)"
+  },
+  {
+   "data": "2025-2026",
+   "evento": "venda a prazo",
+   "imovel": "Santillana",
+   "valor": "R$ 53 mi (39 parcelas de R$ 1,25 mi, IPCA)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 10)"
+  },
+  {
+   "data": "2025-11 em diante",
+   "evento": "venda a prazo",
+   "imovel": "IPG",
+   "valor": "R$ 19,5 mi (21 parcelas de R$ 604 mil)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 10)"
+  },
+  {
+   "data": "2026-12-14",
+   "evento": "compra (compromisso)",
+   "imovel": "Escola Carandá",
+   "valor": "até R$ 84,5 mi",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 4)"
+  },
+  {
+   "data": "2026",
+   "evento": "compras com parcelas a pagar",
+   "imovel": "Decathlon (R$ 44,85 mi pagos, faltam R$ 24,15 mi); Fleury Campinas (R$ 29,5 mi + earn-out R$ 7,5 mi); CD Shopee (R$ 125 mi + earn-out até R$ 20 mi); Oscar Freire Office (R$ 99 mi + R$ 33 mi)",
+   "valor": "ver relatório",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 10)"
+  }
+ ],
+ "porEstado": [
+  {
+   "uf": "SP",
+   "pctReceita": null,
+   "observacao": "Grande São Paulo 67% e interior de SP 16% (somam 83% em SP)"
+  },
+  {
+   "uf": "RJ",
+   "pctReceita": 9
+  },
+  {
+   "uf": "RS",
+   "pctReceita": 9
+  }
+ ],
+ "porEstadoFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (p. 8, localização por receita)",
+ "dadosFundo": {
+  "nome": "Alianza Trust Renda Imobiliária FII (ALZR11)",
+  "cnpj": "28.737.771/0001-85",
+  "segmento": "Renda urbana e logística (contratos atípicos)",
+  "gestao": "Ativa",
+  "inicioFuncionamento": "2018-01",
+  "gestora": "Alianza Gestão de Recursos",
+  "administrador": "BTG Pactual Serviços Financeiros DTVM",
+  "taxaAdm": "1,00% ao ano sobre o PL (ou valor de mercado se o fundo estiver no IFIX); sem performance",
+  "cotistas": 216410,
+  "cotasEmitidas": 164209488,
+  "patrimonioLiquido": "R$ 1.730.814.141",
+  "valorMercado": "R$ 1.592.832.034",
+  "liquidezDiaria": "R$ 2.933.970",
+  "ativos": 26,
+  "abl": 277843,
+  "cris": [
+   {
+    "codigo": "CRI Dasa (Sumaré e Ascendino)",
+    "devedor": "o fundo (securitizadora Planeta, 169ª série da 4ª emissão)",
+    "indexador": "IPCA",
+    "taxa": "IPCA + 5,23%",
+    "vencimento": "até 2041",
+    "saldo": "R$ 60,8 mi",
+    "pctPL": null,
+    "ltv": "não informado",
+    "garantias": "imóveis DASA",
+    "risco": "baixo"
+   },
+   {
+    "codigo": "CRI Coca-Cola FEMSA",
+    "devedor": "o fundo (Planeta, 159ª)",
+    "indexador": "IPCA",
+    "taxa": "IPCA + 5,50%",
+    "vencimento": "até 2041",
+    "saldo": "R$ 44,5 mi",
+    "pctPL": null,
+    "ltv": "não informado",
+    "garantias": "imóvel FEMSA",
+    "risco": "quitado em 16/12/2026 com a venda"
+   },
+   {
+    "codigo": "CRI TSER11 (DuPont)",
+    "devedor": "o fundo (Virgo, 240ª)",
+    "indexador": "IPCA",
+    "taxa": "IPCA + 5,50%",
+    "vencimento": "até 2041",
+    "saldo": "R$ 83,6 mi",
+    "pctPL": null,
+    "ltv": "não informado",
+    "garantias": "não informado",
+    "risco": "baixo"
+   },
+   {
+    "codigo": "CRI Oba (CD Sumaré)",
+    "devedor": "o fundo (True, 324ª)",
+    "indexador": "IPCA",
+    "taxa": "IPCA + 7,65%",
+    "vencimento": "até 2041",
+    "saldo": "R$ 62,8 mi",
+    "pctPL": null,
+    "ltv": "não informado",
+    "garantias": "não informado",
+    "risco": "taxa mais alta entre os CRIs"
+   },
+   {
+    "codigo": "CRI Alianza Digital (Scala)",
+    "devedor": "o fundo (Opea, 346ª)",
+    "indexador": "IPCA",
+    "taxa": "IPCA + 8,54%",
+    "vencimento": "até 2041",
+    "saldo": "R$ 73,9 mi",
+    "pctPL": null,
+    "ltv": "não informado",
+    "garantias": "não informado",
+    "risco": "maior taxa"
+   },
+   {
+    "codigo": "CRI Mercado Livre",
+    "devedor": "o fundo (Opea, 362ª)",
+    "indexador": "IPCA",
+    "taxa": "IPCA + 7,75%",
+    "vencimento": "até 2041",
+    "saldo": "R$ 67,0 mi",
+    "pctPL": null,
+    "ltv": "não informado",
+    "garantias": "não informado",
+    "risco": "baixo"
+   },
+   {
+    "codigo": "CRI Assaí RJ",
+    "devedor": "o fundo (Bari, 21ª)",
+    "indexador": "IPCA",
+    "taxa": "IPCA + 7,75%",
+    "vencimento": "até 2041",
+    "saldo": "R$ 55,0 mi",
+    "pctPL": null,
+    "ltv": "não informado",
+    "garantias": "não informado",
+    "risco": "baixo"
+   }
+  ],
+  "crisObservacao": "São dívidas do fundo (CRIs emitidos para financiar compras), não ativos. Total R$ 447,5 mi na tabela da p. 9 (R$ 544,7 mi nas obrigações totais da p. 8). Amortização (R$ mi): 2026 2,8; 2027 34,7; 2028-2041 410,0. O CRI da FEMSA foi quitado em 16/12 e o total cai.",
+  "estruturaCapital": "caixa e valores mobiliários R$ 373,3 mi (22% do PL); obrigações por aquisição de imóveis R$ 31,6 mi; passivo/ativo 18%; razão de juros+amortização 12 meses sobre receita 42%"
+ },
+ "fontes": [
+  {
+   "descricao": "Relatório Gerencial ALZR11 novembro/2026 (31 páginas, lido inteiro)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339",
+   "data": "2026-12-18"
+  },
+  {
+   "descricao": "CVM, informe trimestral de FII, ref. 30/09/2026",
+   "url": "fundamentos/ALZR11.json",
+   "data": "2026-11-13"
+  },
+  {
+   "descricao": "carteira_dados.json (consenso e valuation da casa)",
+   "url": "carteira_dados.json",
+   "data": "2026-12-26"
+  }
+ ],
+ "gordonFrases": [
+  "Método (Gordon sobre o recorrente): rendimento recorrente por cota × 12 × (1 + g) ÷ (Ke − g), Com recorrente de R$ 0,082/mês, Ke de 14% e g de 2%, o valor justo dá R$ 8,36 por cota (fonte: carteira_dados.json → val, calculado pelo valuation.ps1, 26/12/2026).",
+  "Preço máximo de compra com a margem de 20% do piso de FIIs: R$ 6,69, A cota fechou a R$ 9,85 (preço-base do Comitê, 23/12/2026), margem de segurança de -17,8% pelo modelo.",
+  "Dividend yield: 10,0% sobre o recorrente e 10,4% sobre o que o fundo paga; P/VP 0,93; cobertura do pago pelo recorrente 96%,",
+  "Leitura humana: o Gordon com Ke de 14% é um piso conservador, não um preço-alvo. Quando o valor justo fica abaixo do preço (margem negativa), a cota pode até estar barata contra o patrimônio (P/VP < 1), mas o modelo diz que o mercado já paga o recorrente com folga pequena. O consenso do Comitê calibra o peso (teto de exposição) em vez de travar."
+ ],
+ "naoConfirmado": [
+  "Volume total subscrito na 9ª emissão (o relatório só traz a sobra: 1.864 cotas).",
+  "Locatário do Oscar Freire Office e o que é \"BAT (São Paulo) 6%\".",
+  "Se o Atento é atípico ou típico após a renovação.",
+  "Cidade do CD Mercado Livre (Ribeirão Preto no relatório, Cravinhos na CVM).",
+  "LTV e garantias de cada CRI.",
+  "Resultado de dezembro com o lucro da FEMSA e fechamento da Carandá.",
+  "Distribuição por locatário consolidado (o relatório só traz por empreendimento)."
+ ],
+ "pdfsLidos": [
+  {
+   "documento": "Relatório Gerencial ALZR11 – novembro/2026",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339",
+   "data": "2026-12-18",
+   "paginasLidas": "1 a 31 (todas, texto e imagem de cada página)",
+   "naoConseguiLer": []
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+  "ticker": "BBDC3",
+  "data": "2026-12-26",
+  "autor": "Basalto (especialista de Bancos)",
+  "conversa": {
+    "oQueFaz": "O Bradesco é um dos maiores bancos privados do Brasil. Ele empresta a pessoas e a empresas, guarda o dinheiro de milhões de clientes e, além disso, tem uma grande seguradora (Bradesco Seguros), que vende seguro de vida, saúde, carro e previdência. BBDC3 é a ação ordinária (ON), a que dá direito a voto. O dono da carteira tem 5 ações dela. Descrição geral do especialista; o banco não foi medido por receita por negócio (veja \"não confirmado\").",
+    "comoGanhaDinheiro": "O banco ganha na diferença entre o que cobra de quem pega empréstimo e o que paga a quem deposita (margem financeira). Também cobra tarifas e lucra com a seguradora, que cobra o prêmio do seguro e investe esse dinheiro até pagar a indenização. Do que ganha, desconta o que reserva para calotes e as despesas. A seguradora é a parte mais lucrativa: o retorno sobre o patrimônio dela (ROAE) é de cerca de 22%, contra 15,6% do banco inteiro (release gerencial 3T26).",
+    "ultimoResultado": "O 3T26 (julho a setembro de 2026) foi o melhor dos últimos 11 trimestres. O lucro que ficou com os acionistas foi de R$ 7,33 bilhões (CVM), 33% a mais que os R$ 5,50 bilhões do 3T25. Nos 12 meses até setembro, o lucro foi de R$ 26,15 bilhões, contra R$ 14,25 bilhões em 2023. O lucro recorrente por ação nos 12 meses foi de R$ 2,46, e o ROAE (retorno do banco sobre o patrimônio médio) foi de 15,6% (release gerencial do 3T26). A eficiência melhorou para 47,2%: o banco gasta R$ 47 para ganhar R$ 100, e um ano antes gastava cerca de R$ 51. Em outubro de 2026 o banco concluiu um aumento de capital de R$ 10 bilhões, com 604,9 milhões de ações novas. A inadimplência acima de 90 dias foi de 4,6% e ainda sobe.",
+    "oQueEstaBom": [
+      "O lucro cresceu de forma firme: R$ 26,15 bilhões em 12 meses, quase o dobro dos R$ 14,25 bilhões de 2023 (CVM).",
+      "O banco está mais eficiente: eficiência de 47,2%, melhor que os cerca de 51% de um ano antes (release gerencial 3T26).",
+      "A seguradora rende cerca de 22% ao ano sobre o patrimônio dela, o que puxa o resultado do grupo para cima.",
+      "Capital recomposto: o capital principal está em 12,10% e o índice de Basileia em 16,00% depois do aumento de R$ 10 bilhões (Genial, sobre o release).",
+      "A reserva para calotes cobre 142,6% da inadimplência acima de 90 dias (release gerencial 3T26).",
+      "A ação paga bem: R$ 1,449 de dividendos e juros sobre capital próprio (JCP) por ação nos últimos 12 meses, cerca de 11% ao preço de hoje, antes do imposto (Status Invest e aviso do banco, dezembro de 2026). O banco paga todo mês um JCP pequeno, de R$ 0,01725 por ação.",
+      "A ação está barata: custa 0,74 vez o patrimônio por ação (já contando o aumento de capital) e 5,3 vezes o lucro por ação."
+    ],
+    "oQuePreocupa": [
+      "A inadimplência acima de 90 dias ainda sobe: 4,6% no 3T26. Se passar de 5,0% ou se a cobertura cair abaixo de 135% no 4T26, o Comitê suspende a compra.",
+      "O barato pode ser em parte contábil. O BTG estimou o patrimônio tangível (sem ágio e ativos que não viram dinheiro) em cerca de R$ 28 bilhões antes do aumento de capital. O P/VP de 0,74 usa o patrimônio contábil, que é maior.",
+      "O aumento de capital diluiu o acionista: entraram 604,9 milhões de ações novas. A conta do especialista dá cerca de R$ 16,5 por ação nessa captação (R$ 10 bi ÷ 604,9 mi), e a ação hoje está abaixo disso, a R$ 13,07.",
+      "A ação caiu 19% de setembro a dezembro de 2026 (de R$ 16,22 para R$ 13,07, Yahoo, fechamento mensal). A causa da queda desde outubro não foi confirmada.",
+      "O retorno do banco, 15,6% (ou 13,4% pela conta da CVM), ainda não chega ao patamar do Itaú (23,6%) nem do BTG (26,4%). O banco precisa continuar melhorando para justificar um preço maior.",
+      "Os números de patrimônio divergem: o release mostra R$ 188,5 bilhões e a CVM mostra R$ 195,0 bilhões em 30/09/2026. Não consegui explicar a diferença."
+    ],
+    "indicadores": [
+      {
+        "nome": "Preço",
+        "valor": "R$ 13,07",
+        "fonte": "Status Invest, 26/12/2026; Yahoo Finance (cotacoes_longas.json), fechamento de dezembro de 2026",
+        "frase": "É o preço do Comitê. A média de compra do dono é R$ 16,71, então a posição está no prejuízo."
+      },
+      {
+        "nome": "Lucro por ação (LPA) recorrente 12 meses",
+        "valor": "R$ 2,46",
+        "fonte": "Release gerencial do Bradesco, 3T26 (RI do banco). CVM (fundamentos/BBDC3.json): R$ 2,47",
+        "frase": "É o lucro do banco, sem itens que só acontecem uma vez, dividido pelas ações. O R$ 2,29 que estava na base era o número de março de 2026; foi corrigido para R$ 2,46."
+      },
+      {
+        "nome": "P/L (preço ÷ lucro por ação)",
+        "valor": "5,3x",
+        "fonte": "Motor: carteira_dados.json (R$ 13,07 ÷ R$ 2,46)",
+        "frase": "Se o lucro ficasse igual, o lucro de 5,3 anos pagaria o preço da ação. É baixo para um banco que cresce o lucro."
+      },
+      {
+        "nome": "P/VP (preço ÷ patrimônio por ação)",
+        "valor": "0,74x",
+        "fonte": "Motor: carteira_dados.json (R$ 13,07 ÷ VPA pró-forma R$ 17,76). Release 3T26: VPA R$ 16,86 antes do aumento de capital",
+        "frase": "O mercado paga R$ 0,74 para cada R$ 1,00 do patrimônio contábil por ação, já contando os R$ 10 bilhões do aumento de capital. O patrimônio tangível é menor do que o contábil, então a ação não é tão barata quanto parece."
+      },
+      {
+        "nome": "ROE (retorno sobre o patrimônio)",
+        "valor": "15,6% (release, recorrente); 13,4% (CVM, 12 meses)",
+        "fonte": "Release gerencial 3T26 (ROAE recorrente 15,6%); CVM, fundamentos/BBDC3.json (lucro dos controladores ÷ patrimônio final: 0,134)",
+        "frase": "Para cada R$ 100 de patrimônio do acionista, o banco ganha entre R$ 13,40 e R$ 15,60 por ano. A média de 5 anos que consta na base (13,5%) não foi confirmada."
+      },
+      {
+        "nome": "Inadimplência acima de 90 dias (NPL 90)",
+        "valor": "4,6%",
+        "fonte": "Release gerencial do Bradesco, 3T26",
+        "frase": "É a parte dos empréstimos atrasada há mais de 90 dias. Ainda sobe. O gatilho do Comitê é 5,0%."
+      },
+      {
+        "nome": "Cobertura da inadimplência",
+        "valor": "142,6%",
+        "fonte": "Release gerencial do Bradesco, 3T26",
+        "frase": "O banco separou R$ 1,43 para cada R$ 1,00 de crédito atrasado há mais de 90 dias. O gatilho do Comitê é 135%."
+      },
+      {
+        "nome": "Capital principal e Basileia",
+        "valor": "12,10% e 16,00%",
+        "fonte": "Genial Analisa, Bradesco 3T26, sobre o release do banco",
+        "frase": "É o colchão do banco para absorver perdas. Subiu com o aumento de capital de R$ 10 bilhões. Os números vieram da Genial, e a confirmação no RI do banco está pendente."
+      },
+      {
+        "nome": "Eficiência",
+        "valor": "47,2%",
+        "fonte": "Release gerencial do Bradesco, 3T26",
+        "frase": "De cada R$ 100 que o banco ganha, R$ 47 vão para custos. Quanto menor, melhor. Era cerca de 51 um ano antes."
+      },
+      {
+        "nome": "Dividendos e JCP por ação, 12 meses (bruto)",
+        "valor": "R$ 1,449",
+        "fonte": "Status Invest e Safra (aviso aos acionistas de 16/12/2026), conferidos pelo Basalto no Comitê de 26/12/2026. R$ 1,1165 de JCP de 2026 (inclui 12 mensais de R$ 0,01725) mais R$ 0,3327 do complemento com data-com em 28/12/2026",
+        "frase": "A data-com é o último dia para comprar a ação e ter direito ao dinheiro. O complemento de R$ 0,3327 tem data-com em 28/12/2026 e ainda não aconteceu. O rendimento (DY) é de cerca de 11,1% antes do imposto. O JCP paga 17,5% de imposto de renda na fonte em 2026, então o líquido é menor. A base antiga (R$ 1,18) misturava valores brutos e líquidos."
+      },
+      {
+        "nome": "Payout (parte do lucro que vira dividendo)",
+        "valor": "50% em 2025",
+        "fonte": "CVM, fundamentos/BBDC3.json (dividendos pagos R$ 11,83 bi ÷ lucro dos controladores R$ 23,67 bi, 2025)",
+        "frase": "O banco devolveu metade do lucro de 2025 ao acionista. É um nível confortável: sobra dinheiro para crescer sem depender de novo aumento de capital."
+      }
+    ],
+    "oQueFazer": "CHEGOU A HORA DE COMPRAR BBDC3, EM PARCELAS PEQUENAS. O Comitê de hoje dá teto de exposição de 3,5% do patrimônio (sobe para 4% quando o capital e a inadimplência forem confirmados no RI do banco). A posição do dono é de só 1,1%, então há espaço. O motivo: o banco virou a chave com eficiência de 47%, uma seguradora que rende 22%, capital recomposto, lucro recorrente crescendo e cerca de 11% de dividendos e JCP antes do imposto, tudo com a ação a 0,74 vez o patrimônio. A compra é gradual, e não de uma vez, porque a inadimplência ainda sobe, o patrimônio tangível é menor que o contábil e a causa da queda desde outubro não foi confirmada. O preço máximo do motor é R$ 14,62. O Comitê suspende a compra se a inadimplência acima de 90 dias chegar a 5,0% ou se a cobertura cair abaixo de 135% no 4T26."
+  },
+  "dcfSimples": {
+    "frases": [
+      "O DCF (fluxo de caixa descontado) pergunta: quanto dinheiro o banco deve gerar para o acionista nos próximos 10 anos, trazido a valor de hoje? O motor parte do lucro por ação e desconta a parte que o banco precisa guardar para crescer.",
+      "O ponto de partida é R$ 2,46 por ação (lucro recorrente dos últimos 12 meses). O motor supõe que o lucro cresce 6% ao ano no começo e depois 3,5% ao ano para sempre, com ROE de 13,85%. Para crescer 6%, o banco precisa guardar cerca de 43% do lucro, e sobram R$ 1,48 por ação no primeiro ano, subindo para R$ 3,07 no décimo ano.",
+      "A taxa de desconto é de 14% ao ano. É o retorno que a casa exige de um banco. A soma dos 10 anos de fluxos vale R$ 10,12 por ação hoje, e o valor depois do 10º ano vale mais R$ 8,15. O total, o DCF do motor, é de R$ 18,27 por ação. O valor depois do 10º ano é 45% do total, o que é normal para uma conta de longo prazo.",
+      "O Comitê exige uma margem de segurança de 20%: só compra se o preço estiver 20% abaixo do DCF. Isso dá R$ 14,62. O preço de hoje, R$ 13,07, está 28% abaixo do DCF e 11% abaixo do preço máximo. Pelo DCF, o BBDC3 está dentro da faixa de compra.",
+      "Cuidados com a conta: ela usa o patrimônio pró-forma de R$ 17,76 por ação, que já conta o aumento de capital de R$ 10 bilhões. Se o patrimônio tangível for muito menor que o contábil, parte do ROE de 13,85% pode ser mais difícil de manter. O LPA de R$ 2,46 também é recorrente, ou seja, sem itens que só acontecem uma vez; se o lucro cair por causa de calotes maiores, o DCF cai junto.",
+      "O que faria a conta subir: inadimplência parando de subir, eficiência abaixo de 47%, seguradora mantendo ROAE perto de 22% e ROE do banco passando de 16%.",
+      "O que faria a conta cair: inadimplência passando de 5,0%, cobertura abaixo de 135%, novo aumento de capital e ROE voltando para perto de 10%."
+    ],
+    "numeros": {
+      "precoMercado": 13.07,
+      "dataPreco": "2026-12-26",
+      "lpaRecorrente12m": 2.46,
+      "vpaProForma": 17.76,
+      "vpaRelease": 16.86,
+      "roe12mDoMotor": 0.1385,
+      "roe12mCVM": 0.134,
+      "roe5aDaBase": 0.135,
+      "roe5aObservacao": "valor da base; nao confirmado",
+      "taxaDesconto": 0.14,
+      "crescimentoInicial": 0.06,
+      "crescimentoPerpetuo": 0.035,
+      "dcfDoMotorPorAcao": 18.27,
+      "pvFluxos": 10.12,
+      "pvTerminal": 8.15,
+      "pesoTerminalPct": 45,
+      "margemExigidaPct": 20,
+      "precoMaxCompraMotor": 14.62,
+      "margemAtualPct": 28.4,
+      "dcfValido": true
+    }
+  },
+  "receitaPorNegocio": [],
+  "receitaPorPais": [],
+  "lucroXCotacao": "O lucro dos acionistas caiu de R$ 23,2 bilhões em 2021 para R$ 14,3 bilhões em 2023 e voltou a R$ 26,15 bilhões nos 12 meses até setembro de 2026 (CVM). A cotação (fechamento de dezembro, Yahoo, ajustada só por desdobramento) foi de R$ 14,72 em 2021 para R$ 15,28 em 2023, R$ 10,64 em 2024, R$ 15,60 em 2025 e R$ 13,07 em 2026. Ou seja, o lucro quase dobrou desde 2023 e a ação está 14% mais barata que em dezembro de 2023. Com os dividendos reinvestidos (série ajustada por proventos), a ação subiu 30% de dezembro de 2021 a dezembro de 2026. O mercado ainda não pagou pela virada do lucro, e parte disso é o aumento de capital e a inadimplência que ainda sobe.",
+  "fontes": [
+    { "nome": "CVM, dados abertos (DFP e ITR, demonstrações consolidadas): fundamentos/BBDC3.json", "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/", "data": "2026-12-26" },
+    { "nome": "Bradesco, Relações com Investidores: release de resultados e análise gerencial do 3T26", "url": "https://www.bradescori.com.br/", "data": "2026-12-26" },
+    { "nome": "Genial Analisa, Bradesco 3T26 (capital principal e Basileia)", "url": "https://analisa.genialinvestimentos.com.br/acoes/BBDC4/Bradesco-BBDC4--Resultado-3T26-Decimo-Primeiro-Trimestre-Agora-Sem-Muita-Folga", "data": "2026-11" },
+    { "nome": "Status Invest, BBDC3 (preço e proventos)", "url": "https://statusinvest.com.br/acoes/bbdc3", "data": "2026-12-26" },
+    { "nome": "Safra, aviso do complemento de juros sobre capital próprio do Bradesco", "url": "https://www.safra.com.br/", "data": "2026-12-16" },
+    { "nome": "Yahoo Finance, fechamentos mensais (cotacoes_longas.json)", "url": "https://finance.yahoo.com/quote/BBDC3.SA/", "data": "2026-12-26" },
+    { "nome": "Holding Paulo Passos, carteira_dados.json (valuation do motor e consenso do Comitê)", "url": "carteira_dados.json", "data": "2026-12-26" }
+  ],
+  "naoConfirmado": [
+    "O complemento de R$ 0,3327 por ação (data-com 28/12/2026) no RI do banco: veio de Status Invest e do aviso via Safra, e ainda não ocorreu",
+    "Capital principal (12,10%) e Basileia (16,00%) no RI do banco: vieram da Genial, que cita o release",
+    "A causa da queda da ação desde outubro de 2026 (de R$ 16,22 em setembro para R$ 13,07)",
+    "O patrimônio líquido: o release mostra R$ 188,5 bilhões e a CVM mostra R$ 195,0 bilhões em 30/09/2026; o VPA pró-forma de R$ 17,76 é conta do Comitê (patrimônio mais R$ 10 bi do aumento ÷ 11.175,6 milhões de ações)",
+    "O preço médio do aumento de capital: R$ 16,5 por ação é conta do especialista (R$ 10 bi ÷ 604,9 mi de ações), sem confirmação no comunicado do banco",
+    "O patrimônio tangível de cerca de R$ 28 bilhões é estimativa do BTG, não do banco",
+    "O ROE médio de 5 anos da base (13,5%), a margem de eficiência de 51% de um ano antes (aproximação) e o ROAE de 22% da seguradora (consta do release, não conferi a tabela por segmento)",
+    "A receita por negócio e por país: não foi aberta a nota de segmentos do release ou do ITR; por isso as listas ficam vazias. Para o Bradesco, o ideal seria banco x seguros x previdência x saúde",
+    "A série de preços (Yahoo) é ajustada por desdobramento e grupamento; se houve bonificação (ações grátis) nos anos citados, o preço antigo pode estar diferente do que se negociava naquele dia"
+  ]
+}

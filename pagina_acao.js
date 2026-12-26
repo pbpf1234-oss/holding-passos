@@ -92,10 +92,10 @@
     if (!cl || cl._n || cl.series) return cl;
     const ser = o => { const ks = Object.keys(o || {}).sort(); return { d: ks, c: ks.map(k => o[k] ? o[k].c : null), a: ks.map(k => o[k] ? o[k].a : null) }; };
     const idx = o => { const ks = Object.keys(o || {}).sort(); return { m: ks, pct: ks.map(k => o[k]) }; };
-    cl.series = {}; for (const t of Object.keys(cl.acoes || {})) cl.series[t] = ser(cl.acoes[t]); if (cl.ibov) cl.series.IBOV = ser(cl.ibov);
+    cl.series = {}; for (const t of Object.keys(cl.acoes || {})) cl.series[t] = ser(cl.acoes[t]); for (const t of Object.keys(cl.fiis || {})) cl.series[t] = ser(cl.fiis[t]); if (cl.ibov) cl.series.IBOV = ser(cl.ibov);
     cl.indices = { cdi: idx(cl.cdi), ipca: idx(cl.ipca) };
-    cl.fechamentoAnual = {}; for (const t of Object.keys(cl.acoes || {})) { const o = {}; for (const k of Object.keys(cl.acoes[t] || {})) { const x = cl.acoes[t][k]; if (k.endsWith('-12') && x && num(x.c)) o[+k.slice(0, 4)] = x.c; } cl.fechamentoAnual[t] = o; }
-    const F0 = cl.fonte || {}; cl.fonteTxt = 'Fechamento mensal: ' + (F0.acoes ? 'Yahoo Finance (B3)' : 'cotações gravadas') + (cl.mesParcial ? '; ' + cl.mesParcial.split('-').reverse().join('/') + ' ainda em curso' : '');
+    cl.fechamentoAnual = {}; const todas = Object.assign({}, cl.fiis || {}, cl.acoes || {}); for (const t of Object.keys(todas)) { const o = {}; for (const k of Object.keys(todas[t] || {})) { const x = todas[t][k]; if (k.endsWith('-12') && x && num(x.c)) o[+k.slice(0, 4)] = x.c; } cl.fechamentoAnual[t] = o; }
+    const F0 = cl.fonte || {}; cl.fonteTxt = 'Fechamento mensal: ' + (F0.acoes || F0.fiis ? 'Yahoo Finance (B3)' : 'cotações gravadas') + (cl.mesParcial ? '; ' + cl.mesParcial.split('-').reverse().join('/') + ' ainda em curso' : '');
     cl._n = true; return cl;
   }
   function anual(f) { return f && Array.isArray(f.anual) ? f.anual.filter(r => r && num(+r.ano)).sort((a, b) => a.ano - b.ano) : []; }
@@ -109,6 +109,7 @@
   // Retornos por mês fechado: preço do fim do mês M contra o do fim do mês M-n; CDI/IPCA somam os meses M-n+1..M.
   // Todos os números de uma tabela usam o MESMO mês final (o último fechado em todas as séries usadas); mês faltando = sem dado.
   const mesAdd = (k, n) => { let y = +k.slice(0, 4), m = +k.slice(5, 7) + n; y += Math.floor((m - 1) / 12); m = ((m - 1) % 12 + 12) % 12 + 1; return y + '-' + String(m).padStart(2, '0'); };
+  const mapaP = (cl, T) => (cl && cl.acoes && cl.acoes[T]) || (cl && cl.fiis && cl.fiis[T]) || null;
   const mesBR = k => k ? k.slice(5, 7) + '/' + k.slice(0, 4) : '';
   const vPreco = (o, k, aj) => { const x = o && o[k]; const v = x && (aj ? x.a : x.c); return num(v) && v > 0 ? v : null; };
   const vIdx = (o, k) => o && num(o[k]) ? o[k] : null;
@@ -140,8 +141,21 @@
       ${t('ROE 12m', 'roe', Fm.roe12, 'média 5 anos ' + Fm.roe5 + (p.roe5a != null ? ' (não confirmada)' : ''))}
       ${t('Dív. líq./EBITDA 12m', 'divLiqEbitda', num(dl) ? nf(dl, 2) + 'x' : sd(), (num(dlA) ? 'ajustado ' + nf(dlA, 2) + 'x · ' : '') + (num(a.roic) ? 'ROIC ' + nf(a.roic, 1) + '%' : ''))}
     </div>${fora ? `<p class="sm mut">P/L fora da escala: o lucro do acionista em 12 meses está quase zero, então o múltiplo perde o sentido (ver a Conversa do analista).</p>` : ''}${fonteHTML('Comitê de ' + dataBaseBR() + ' (premissas com fonte nos pareceres)')}</div>`;
+    h += blocoCot(ctx);
+    // Graham e Bazin do Comitê
+    const gb = (nome, id, val, mg, txtMg) => { if (!num(val)) return `<div class="pa-tile"><span>${nome} ${iBtn(id)}</span><b>${sd()}</b></div>`;
+      if (val <= 0) return `<div class="pa-tile"><span>${nome} ${iBtn(id)}</span><b>${sd('sem cálculo')}</b><small>lucro, patrimônio ou dividendo por ação não positivo</small></div>`;
+      return `<div class="pa-tile"><span>${nome} ${iBtn(id)}</span><b>${brl(val)}</b>${num(mg) ? `<small class="${mg >= 0 ? 'up' : 'dn'}">${txtMg(mg)}</small>` : '<small>diferença: sem dado</small>'}</div>`; };
+    h += `<div class="card"><div class="pa-h2">Preço justo pelo Comitê</div><div class="pa-tiles">${gb('Graham', 'graham', v.graham, v.margemGraham, m => 'margem de segurança ' + pctx(m, 1, 1))}${gb('Bazin', 'bazin', v.bazin, v.margemBazin, m => pctx(Math.abs(m), 1) + (m >= 0 ? ' acima' : ' abaixo') + ' do preço (' + Fm.preco + ')')}</div>
+      <p class="sm mut">Graham = raiz de 22,5 × lucro por ação × patrimônio por ação. Bazin = dividendo por ação ÷ ${nfx(p.yBazin, 0)}%. Preço máximo de compra do Comitê: ${dcfValido(a) === true ? Fm.max : dcfValido(a) === false ? 'sem sentido hoje (ver a Conversa)' : 'sem dado'}.</p>${fonteHTML('valuation.ps1, Comitê de ' + dataBaseBR())}</div>`;
+    h += `<div class="card"><div class="pa-h2">Comitê</div><div class="pa-chips"><span class="chip">${esc(v.veredito || '—')}</span>${v.consenso ? `<span class="chip">teto ${nf(v.consenso.tetoExposicaoPct, 1)}% · risco ${esc(v.consenso.risco || '—')}</span>` : ''}</div>${v.consenso && v.consenso.racional ? `<details class="more"><summary>Por quê</summary><p class="sm">${esc(v.consenso.racional)}</p></details>` : ''}
+      <button class="btn" data-paaba="conversa">Ler a conversa do analista ↓</button></div>`;
+    return h;
+  }
+  function blocoCot(ctx) {
+    const { a, cl } = ctx, prov = a.classe === 'fiis' ? 'rendimentos' : 'dividendos'; let h = '';
     // gráfico de cotação (mês fechado; o mês corrente fica de fora das contas)
-    const mp = cl && cl.acoes && cl.acoes[a.ticker], pts = serie(cl, a.ticker), fimP = mp ? fimComum(cl, [[mp, 'p']]) : null;
+    const mp = mapaP(cl, a.ticker), pts = serie(cl, a.ticker), fimP = mp ? fimComum(cl, [[mp, 'p']]) : null;
     if (pts.length >= 3 && fimP) {
       const per = ctx.perCot || 1, n = per * 12, ini = mesAdd(fimP, -n), r = retPreco(mp, fimP, n);
       const t0 = r != null ? Date.parse(ini + '-01') : pts[0][0], t1 = Date.parse(fimP + '-01'), sub = pts.filter(q => q[0] >= t0 && q[0] <= t1);
@@ -152,8 +166,8 @@
         ${fonteHTML(cl.fonteTxt || 'cotações gravadas', null)}</div>`;
       const fim = fimComum(cl, [[mp, 'p'], [cl.cdi, 'i'], [cl.ipca, 'i']]);
       const lin = [1, 5, 10].map(k => { const ra = retPreco(mp, fim, k * 12); if (ra == null) return ''; const rA = retPreco(mp, fim, k * 12, true), rc = retIndice(cl.cdi, fim, k * 12), ri = retIndice(cl.ipca, fim, k * 12);
-        return `<li><b>${k} ano${k > 1 ? 's' : ''}:</b> R$ 100 viraram <b>${brl(100 * (1 + ra / 100))}</b> só com o preço${rA != null ? `, ou <b>${brl(100 * (1 + rA / 100))}</b> reinvestindo os dividendos` : ''}${rc != null ? ` · no CDI, ${brl(100 * (1 + rc / 100))}` : ''}${ri != null ? ` · a inflação foi ${pctx(ri, 1)}` : ''}</li>`; }).join('');
-      if (lin) h += `<div class="card"><div class="pa-h2">Se você tivesse investido R$ 100</div><ul class="pa-ul">${lin}</ul><p class="sm mut">Até ${mesBR(fim)}, último mês fechado com CDI e IPCA publicados. "Reinvestindo os dividendos" usa o preço ajustado por proventos do Yahoo Finance; não é extrato da corretora.</p>${fonteHTML((cl.fonteTxt || 'cotações') + ' · CDI e IPCA: Banco Central')}</div>`;
+        return `<li><b>${k} ano${k > 1 ? 's' : ''}:</b> R$ 100 viraram <b>${brl(100 * (1 + ra / 100))}</b> só com o preço${rA != null ? `, ou <b>${brl(100 * (1 + rA / 100))}</b> reinvestindo os ${prov}` : ''}${rc != null ? ` · no CDI, ${brl(100 * (1 + rc / 100))}` : ''}${ri != null ? ` · a inflação foi ${pctx(ri, 1)}` : ''}</li>`; }).join('');
+      if (lin) h += `<div class="card"><div class="pa-h2">Se você tivesse investido R$ 100</div><ul class="pa-ul">${lin}</ul><p class="sm mut">Até ${mesBR(fim)}, último mês fechado com CDI e IPCA publicados. "Reinvestindo os ${prov}" usa o preço ajustado por proventos do Yahoo Finance; não é extrato da corretora.</p>${fonteHTML((cl.fonteTxt || 'cotações') + ' · CDI e IPCA: Banco Central')}</div>`;
       let infl = false; try { infl = localStorage.getItem('hpp_acao_infl') === '1'; } catch (e) { }
       const per2 = [[1, '1M'], [6, '6M'], [12, '1A'], [36, '3A'], [60, '5A'], [120, '10A']];
       const real = (x, m) => { if (x == null) return null; if (!infl) return x; const ri = retIndice(cl.ipca, fim, m); return ri == null ? null : ((1 + x / 100) / (1 + ri / 100) - 1) * 100; };
@@ -162,14 +176,6 @@
         <div class="pa-tw"><table class="pa-tab"><tr><th></th>${per2.map(q => `<th>${q[1]}</th>`).join('')}</tr><tr><th>${esc(a.ticker)}</th>${per2.map(q => cel(real(retPreco(mp, fim, q[0]), q[0]))).join('')}</tr><tr><th>CDI</th>${per2.map(q => cel(real(retIndice(cl.cdi, fim, q[0]), q[0]))).join('')}</tr></table></div>
         <p class="sm mut">Até ${mesBR(fim)}. Só a variação do preço. "—" = a série não cobre o período.</p>${fonteHTML((cl.fonteTxt || 'cotações') + ' · IPCA e CDI: Banco Central')}</div>`;
     } else h += semDadoCard('Cotação, R$ 100 e rentabilidade', 'Falta a série longa de cotações.');
-    // Graham e Bazin do Comitê
-    const gb = (nome, id, val, mg, txtMg) => { if (!num(val)) return `<div class="pa-tile"><span>${nome} ${iBtn(id)}</span><b>${sd()}</b></div>`;
-      if (val <= 0) return `<div class="pa-tile"><span>${nome} ${iBtn(id)}</span><b>${sd('sem cálculo')}</b><small>lucro, patrimônio ou dividendo por ação não positivo</small></div>`;
-      return `<div class="pa-tile"><span>${nome} ${iBtn(id)}</span><b>${brl(val)}</b>${num(mg) ? `<small class="${mg >= 0 ? 'up' : 'dn'}">${txtMg(mg)}</small>` : '<small>diferença: sem dado</small>'}</div>`; };
-    h += `<div class="card"><div class="pa-h2">Preço justo pelo Comitê</div><div class="pa-tiles">${gb('Graham', 'graham', v.graham, v.margemGraham, m => 'margem de segurança ' + pctx(m, 1, 1))}${gb('Bazin', 'bazin', v.bazin, v.margemBazin, m => pctx(Math.abs(m), 1) + (m >= 0 ? ' acima' : ' abaixo') + ' do preço (' + Fm.preco + ')')}</div>
-      <p class="sm mut">Graham = raiz de 22,5 × lucro por ação × patrimônio por ação. Bazin = dividendo por ação ÷ ${nfx(p.yBazin, 0)}%. Preço máximo de compra do Comitê: ${dcfValido(a) === true ? Fm.max : dcfValido(a) === false ? 'sem sentido hoje (ver a Conversa)' : 'sem dado'}.</p>${fonteHTML('valuation.ps1, Comitê de ' + dataBaseBR())}</div>`;
-    h += `<div class="card"><div class="pa-h2">Comitê</div><div class="pa-chips"><span class="chip">${esc(v.veredito || '—')}</span>${v.consenso ? `<span class="chip">teto ${nf(v.consenso.tetoExposicaoPct, 1)}% · risco ${esc(v.consenso.risco || '—')}</span>` : ''}</div>${v.consenso && v.consenso.racional ? `<details class="more"><summary>Por quê</summary><p class="sm">${esc(v.consenso.racional)}</p></details>` : ''}
-      <button class="btn" data-paaba="conversa">Ler a conversa do analista ↓</button></div>`;
     return h;
   }
   const dcfValido = a => { const x = KV(a).dcfValido; return typeof x === 'boolean' ? x : null; };   // decidido pelo motor (valuation.ps1)
@@ -251,7 +257,7 @@
   }
 
   function abaComp(ctx) {
-    const { a, cl } = ctx, mp = cl && cl.acoes && cl.acoes[a.ticker];
+    const { a, cl } = ctx, mp = mapaP(cl, a.ticker);
     if (!mp || serie(cl, a.ticker).length < 3) return semDadoCard('Comparadores', 'Falta a série longa de cotações.');
     const usa = [[mp, 'p'], [cl.ibov, 'p'], [cl.cdi, 'i'], [cl.ipca, 'i']].filter(x => x[0]), fim = fimComum(cl, usa);
     const per = ctx.perComp || 5, ini = mesAdd(fim, -per * 12);
@@ -319,13 +325,213 @@
     if (Array.isArray(an.fontes) && an.fontes.length) h += `<div class="card"><div class="pa-h2">Fontes da análise</div><ul class="pa-ul">${an.fontes.map(fz => `<li>${link(fz.url, fz.nome || fz.url || '')} <small>${esc(fz.data || '')}</small></li>`).join('')}</ul></div>`;
     return h;
   }
+  // ───────────── Página do FII (desenho da Paleta: pareceres/design_pagina_fii_2026-12-26.md) ─────────────
+  const ABAS_FII = [['geral', 'Visão geral'], ['ind', 'Indicadores'], ['prov', 'Proventos'], ['comp', 'Comparadores'], ['port', 'Portfólio'], ['hist', 'Histórico'], ['com', 'Sobre e comunicados'], ['check', 'Checklist'], ['conversa', 'Conversa do analista']];
+  const itensPort = an => an ? (Array.isArray(an.imoveis) && an.imoveis.length ? an.imoveis : Array.isArray(an.cris) ? an.cris : []).filter(Boolean) : [];
+  const ehPapel = (a, an) => /papel|infra|cri/i.test(String(a.tipoF || '') + ' ' + String(a.setor || '')) || itensPort(an).some(i => i.codigo || i.devedor);
+  const ultMes = f => f && Array.isArray(f.meses) && f.meses.length ? f.meses[f.meses.length - 1] : null;
+  const txt = x => x == null ? '' : typeof x === 'string' ? x : typeof x === 'number' ? nf(x, 2) : Array.isArray(x) ? x.map(txt).filter(Boolean).join(', ') : typeof x === 'object' ? (x.texto || x.nome || Object.entries(x).filter(([, v]) => typeof v !== 'object').map(([k, v]) => k + ': ' + v).join(' · ')) : String(x);
+  const urlDe = s => { const m = /https?:\/\/[^\s)"']+/.exec(String(s || '')); return m ? m[0] : null; };
+  const fonteCurta = s => { const u = urlDe(s), r = String(s || '').replace(/https?:\/\/[^\s)"']+/, '').replace(/^\s*[(·,-]\s*/, '').replace(/[()]/g, '').trim(); return u ? link(u, r || 'documento oficial') : esc(r); };
+  const pct1 = v => num(v) ? nf(v, 1) + '%' : sd();
+  const tileF = (lb, id, val, sub, selo) => `<div class="pa-tile"><span>${esc(lb)} ${iBtn(id)}</span><b>${val}</b>${selo ? `<em class="chip warn">${selo}</em>` : ''}${sub ? `<small>${sub}</small>` : ''}</div>`;
+
+  function abaGeralFii(ctx) {
+    const { a, f, an } = ctx, v = KV(a), m = ultMes(f), papel = ehPapel(a, an);
+    const ms = f && Array.isArray(f.meses) ? f.meses : [], cot = m && VV(m.cotistas), cot12 = ms.length > 12 ? VV(ms[ms.length - 13].cotistas) : null;
+    let h = `<div class="card"><div class="pa-tiles">
+      ${tileF('Cotação', 'cotacao', num(a.preco) && a.preco > 0 ? brl(a.preco) : sd(), 'preço-base do Comitê (' + esc(dataBaseBR()) + ')')}
+      ${tileF('Dividend yield 12m', 'dyFii', pct1(v.dyRec), 'recorrente ' + pct1(v.dyRec) + ' · pago ' + pct1(v.dyPago))}
+      ${tileF('P/VP', 'pvpFii', num(v.pvp) ? nf(v.pvp, 2) : sd(), 'valor patrimonial por cota ' + (num(a.vp) ? brl(a.vp) : 'sem dado'), papel && v.trava ? 'trava: sem aporte' : '')}
+      ${tileF('Liquidez diária', 'liquidezDiaria', num(v.liquidezMi) ? 'R$ ' + nf(v.liquidezMi, 1) + ' mi' : sd(), 'média negociada por dia')}
+      ${tileF('Cotistas', 'cotistas', num(cot) ? nf(cot, 0) : sd(), num(cot) && num(cot12) && cot12 > 0 ? 'em 12 meses: ' + pctx((cot / cot12 - 1) * 100, 1, 1) : (m ? 'informe de ' + mesBR(m.mes) : ''))}
+      ${papel ? tileF('Indexador', 'indexadorCri', esc(v.indexador && v.indexador !== '-' ? v.indexador : 'ver Portfólio'), 'composição na aba Portfólio') : tileF('Vacância', 'vacanciaFisica', pct1(v.vacancia), 'dado do Comitê')}
+    </div>${m && num(VV(m.patrimonio)) ? `<p class="sm mut">Patrimônio líquido ${mi(VV(m.patrimonio) / 1e6)} · ${num(VV(m.cotasEmitidas)) ? nf(VV(m.cotasEmitidas), 0) + ' cotas' : 'cotas sem dado'} (informe mensal da CVM de ${mesBR(m.mes)}).</p>` : ''}${fonteHTML('Comitê de ' + dataBaseBR() + (m ? ' · informe mensal CVM' : ''))}</div>`;
+    h += blocoCot(ctx);
+    h += `<div class="card"><div class="pa-h2">Comitê</div><div class="pa-chips"><span class="chip">${esc(v.veredito || '—')}</span>${v.consenso ? `<span class="chip">teto ${nf(v.consenso.tetoExposicaoPct, 1)}% · risco ${esc(v.consenso.risco || '—')}</span>` : ''}${num(v.notaFinal) ? `<span class="chip">nota ${nf(v.notaFinal, 2)}</span>` : ''}</div>
+      ${papel ? `<p class="sm">Regra da casa: fundo de papel só recebe aporte com P/VP até 1,00. Hoje: ${num(v.pvp) ? nf(v.pvp, 2) : 'sem dado'}${v.trava ? ' (trava ligada: sem aporte)' : ''}.</p>` : ''}
+      ${v.consenso && v.consenso.racional ? `<details class="more"><summary>Por quê</summary><p class="sm">${esc(v.consenso.racional)}</p></details>` : ''}<button class="btn" data-paaba="conversa">Ler a conversa do analista ↓</button></div>`;
+    return h;
+  }
+
+  function abaIndFii(ctx) {
+    const { a, f, cl, an } = ctx, v = KV(a), ms = f && Array.isArray(f.meses) ? f.meses : [];
+    let h = '';
+    const vpPts = ms.map(m => [Date.parse(m.mes + '-01'), VV(m.vpCota)]).filter(p => num(p[1]) && p[1] > 0 && isFinite(p[0]));
+    const t0 = vpPts.length ? vpPts[Math.max(0, vpPts.length - 60)][0] : 0, pr = serie(cl, a.ticker).filter(p => p[0] >= t0), vp = vpPts.filter(p => p[0] >= t0);
+    if (vp.length >= 3 && pr.length >= 3) h += `<div class="card"><div class="pa-h2">Valor patrimonial × preço da cota ${iBtn('vpCota')}</div><div class="pa-leg"><span><i class="pa-l4"></i>Valor patrimonial por cota</span><span><i class="pa-l1"></i>Cotação</span></div>${linhaSVG([{ pts: vp, cls: 'pa-l4' }, { pts: pr, cls: 'pa-l1' }], y => nf(y, 0), 'Valor patrimonial e cotação') || ''}
+      <p class="sm mut">Cotação abaixo da linha do valor patrimonial = o mercado paga menos do que os ativos valem nos livros (desconto). Últimos 5 anos, fim de cada mês.</p>${fonteHTML('Informe mensal da CVM (valor patrimonial) · ' + ((cl && cl.fonteTxt) || 'cotações'))}</div>`;
+    else h += semDadoCard('Valor patrimonial × preço', 'Falta a série do informe mensal da CVM ou das cotações deste fundo.');
+    const L = [['P/VP', 'pvpFii', num(v.pvp) ? nf(v.pvp, 2) : null], ['Valor patrimonial por cota', 'vpCota', num(a.vp) ? brl(a.vp) : null], ['Dividend yield recorrente 12m', 'dyFii', num(v.dyRec) ? pct1(v.dyRec) : null], ['Dividend yield pago 12m', 'dyFii', num(v.dyPago) ? pct1(v.dyPago) : null], ['P/FFO', 'pffo', num(v.pffo) ? nf(v.pffo, 1) : null], ['Rendimento pago por mês', 'rendimento', num(a.rendPago) ? 'R$ ' + nf(a.rendPago, 2) + ' por cota' : null], ['Resultado recorrente por mês', 'ffo', num(a.rec) ? 'R$ ' + nf(a.rec, 2) + ' por cota' : null], ['Cobertura do rendimento', 'coberturaRendimento', num(v.cobertura) ? nf(v.cobertura, 0) + '%' : null], ['Vacância', 'vacanciaFisica', ehPapel(a, an) ? 'não se aplica' : num(v.vacancia) ? pct1(v.vacancia) : null], ['Prazo médio dos contratos (WAULT)', 'wault', num(v.wault) ? nf(v.wault, 1) + ' anos' : null], ['Liquidez diária', 'liquidezDiaria', num(v.liquidezMi) ? 'R$ ' + nf(v.liquidezMi, 1) + ' mi' : null]];
+    h += `<div class="card"><div class="pa-h2">Indicadores do Comitê</div>${L.map(([n, id, x]) => `<div class="pa-kv"><span>${esc(n)} ${iBtn(id)}</span><b>${x == null ? sd() : x}</b></div>`).join('')}${v.cri ? `<p class="sm mut">Dívida e CRIs: ${esc(txt(v.cri))}</p>` : ''}${fonteHTML('valuation.ps1, Comitê de ' + dataBaseBR())}</div>`;
+    const tri = f && Array.isArray(f.trimestres) ? f.trimestres.slice(-12) : [];
+    const R = q => num(VV(q.receitaAluguelFinanceiro)) ? VV(q.receitaAluguelFinanceiro) / 1e6 : null, D = q => num(VV(q.rendimentosDeclarados)) ? VV(q.rendimentosDeclarados) / 1e6 : null;
+    const bar = tri.map(q => ({ lab: String(q.dtRef || '').slice(5, 7) + '/' + String(q.dtRef || '').slice(2, 4), v: R(q), v2: D(q) }));
+    if (bar.filter(b => num(b.v) || num(b.v2)).length >= 2) h += `<div class="card"><div class="pa-h2">Aluguel recebido × rendimento declarado, por trimestre</div><div class="pa-leg"><i class="pa-b1"></i>Receita de aluguel (caixa) <i class="pa-b2"></i>Rendimentos declarados</div>${barrasSVG(bar, mi, 'Receita de aluguel e rendimentos por trimestre') || ''}
+      ${tabelaNums(['Trimestre', 'Aluguel', 'Rendimentos', 'Por cota'], tri.slice().reverse().map(q => [String(q.dtRef || '').split('-').reverse().join('/'), mi(R(q)), mi(D(q)), num(VV(q.rendimentoCotaTrimestre)) ? 'R$ ' + nf(VV(q.rendimentoCotaTrimestre), 2) : '—']))}
+      <p class="sm mut">"Por cota" = rendimentos declarados ÷ cotas do trimestre (conta do levantamento dos dados da CVM). Fundo de papel não tem aluguel: a barra fica vazia.</p>${fonteHTML('Informe trimestral da CVM (dados abertos)')}</div>`;
+    const d = an && an.dadosFundo;
+    if (d && typeof d === 'object') {
+      const NOME = { nome: 'Nome', cnpj: 'CNPJ', segmento: 'Segmento', gestao: 'Gestão', inicioFuncionamento: 'Início', prazo: 'Prazo', gestora: 'Gestora', administrador: 'Administrador', taxaAdm: 'Taxa de administração', taxaPerformance: 'Taxa de performance', cotistas: 'Cotistas', cotasEmitidas: 'Cotas emitidas', vpCota: 'Valor patrimonial por cota', patrimonio: 'Patrimônio líquido', vacanciaFisica: 'Vacância física', vacanciaFinanceira: 'Vacância financeira', wault: 'Prazo médio dos contratos', imoveisABL: 'Imóveis e área', alavancagem: 'Dívida', publicoAlvo: 'Público-alvo', auditor: 'Auditor', dataBase: 'Data-base' };
+      const fmt = (k, x) => k === 'patrimonio' && num(x) ? mi(x / 1e6) : k === 'vpCota' && num(x) ? brl(x) : typeof x === 'number' ? nf(x, 0) : esc(txt(x));
+      const linhas = Object.entries(d).filter(([k, x]) => x != null && x !== '' && !/fonte|data$|valorAtivo|cotistasData/i.test(k) && typeof x !== 'object');
+      if (linhas.length) h += `<div class="card"><div class="pa-h2">Dados do fundo</div>${linhas.map(([k, x]) => `<div class="pa-kv"><span>${esc(NOME[k] || k)}</span><b class="pa-kvt">${fmt(k, x)}</b></div>`).join('')}${d.fonte ? `<small class="pa-fonte">Fonte: ${fonteCurta(d.fonte)}</small>` : ''}</div>`;
+    }
+    return h;
+  }
+
+  function abaProvFii(ctx) {
+    const { a, ev } = ctx, v = KV(a);
+    const E = ev ? Object.values(ev.eventos || {}).filter(e => e && e.ticker === a.ticker && e.situacao !== 'substituido' && e.situacao !== 'cancelado' && !e.reserva) : [];
+    let h = `<div class="card"><div class="pa-tiles">${tileF('Dividend yield 12m', 'dyFii', pct1(v.dyRec), 'recorrente · pago ' + pct1(v.dyPago))}${tileF('Último rendimento', 'rendimento', num(a.rendPago) ? 'R$ ' + nf(a.rendPago, 2) : sd(), 'por cota, por mês (Comitê)')}</div><p class="sm mut">Rendimento de FII é isento de IR para pessoa física nas condições da lei.</p>${fonteHTML('Comitê (premissas)')}</div>`;
+    if (E.length) {
+      const ord = E.sort((x, y) => String(y.dataCom || y.dataEx || '').localeCompare(String(x.dataCom || x.dataEx || '')));
+      const dt = s => s ? new Date(s + 'T12:00').toLocaleDateString('pt-BR') : '—', chave = e => String(e.dataCom || (e.pagamento && e.pagamento.data) || '').slice(0, 7);
+      const porMes = {}; for (const e of ord) { const k = chave(e); if (k && num(e.valor)) porMes[k] = (porMes[k] || 0) + e.valor; }
+      const meses = Object.keys(porMes).sort().slice(-24), lim = ctx.provLim || 12;
+      if (meses.length >= 3) h += `<div class="card"><div class="pa-h2">Rendimento por cota, mês a mês</div>${barrasSVG(meses.map(k => ({ lab: k.slice(5, 7) + '/' + k.slice(2, 4), v: porMes[k] })), y => 'R$ ' + nf(y, 2), 'Rendimento por cota por mês') || ''}<p class="sm mut">Mês da data-com (ou do pagamento, quando a data-com falta). Só anúncios oficiais registrados pelo robô de proventos.</p>${fonteHTML('comunicados de rendimento (Fundos.NET), robô de proventos')}</div>`;
+      h += `<div class="card"><div class="pa-h2">Rendimentos anunciados</div><div class="pa-tw"><table class="pa-tab"><tr><th>Tipo</th><th>Data-com</th><th>Pagamento</th><th>Por cota</th></tr>${ord.slice(0, lim).map(e => `<tr><td>${esc(e.tipo || 'Rendimento')}</td><td>${e.dataCom ? dt(e.dataCom) : 'sem dado'}</td><td>${dt(e.pagamento && e.pagamento.data)}</td><td>${num(e.valor) ? 'R$ ' + nf(e.valor, 4) : 'sem dado'}</td></tr>`).join('')}</table></div>${ord.length > lim ? '<button class="btn ghost block" data-paprovmais>Ver mais</button>' : ''}${fonteHTML('comunicados de rendimento (Fundos.NET)')}</div>`;
+    } else h += semDadoCard('Rendimentos anunciados', 'O robô de proventos ainda não tem anúncio oficial deste fundo.');
+    return h;
+  }
+
+  function paresFii(ctx) {
+    const a = ctx.a, ts = (S && S.dados && Array.isArray(S.dados.ativos) ? S.dados.ativos : []).filter(x => x.classe === 'fiis' && (x.tipoF || '') === (a.tipoF || ''));
+    if (ts.length < 2) return '';
+    const ord = ts.slice().sort((x, y) => (KV(y).notaFinal || 0) - (KV(x).notaFinal || 0)), pap = a.tipoF === 'Papel';
+    return `<div class="card"><div class="pa-h2">Comparado aos fundos ${esc(String(a.tipoF || '').toLowerCase())} do nosso cadastro</div><div class="pa-tw"><table class="pa-tab"><tr><th>Fundo</th><th>P/VP</th><th>DY rec.</th><th>${pap ? 'Cobertura' : 'Vacância'}</th><th>Nota</th></tr>${ord.map(x => { const w = KV(x); return `<tr${x.ticker === a.ticker ? ' class="pa-eu"' : ''}><th>${esc(x.ticker)}</th><td>${num(w.pvp) ? nf(w.pvp, 2) : '—'}</td><td>${num(w.dyRec) ? nf(w.dyRec, 1) + '%' : '—'}</td><td>${pap ? (num(w.cobertura) ? nf(w.cobertura, 0) + '%' : '—') : (num(w.vacancia) ? nf(w.vacancia, 1) + '%' : '—')}</td><td>${num(w.notaFinal) ? nf(w.notaFinal, 1) : '—'}</td></tr>`; }).join('')}</table></div><p class="sm mut">Só os ${ord.length} fundos ${esc(String(a.tipoF || '').toLowerCase())} da carteira e do radar, com os números do Comitê de ${esc(dataBaseBR())}.</p></div>`;
+  }
+  function abaCompFii(ctx) {
+    return abaComp(ctx) + `<p class="sm mut pa-nota">IFIX: sem série gratuita confiável ainda; a comparação usa Ibovespa, CDI e IPCA.</p>` + paresFii(ctx);
+  }
+
+  // imóvel / ativo do portfólio
+  const nomeN = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+  function imovelCVM(f, im, T) {
+    const L = f && Array.isArray(f.imoveis) ? f.imoveis : []; if (!L.length || !im.nome) return null;
+    const pre = nomeN(T.slice(0, 4)), alvo = nomeN(im.nome).replace(pre, '');
+    return L.find(x => { const n = nomeN(x.nome).replace(pre, ''); return n && alvo && n === alvo; }) || null;   // só nome igual: casamento duvidoso não entra
+  }
+  const pctRec = im => [im.pctReceita, im.pctReceitaFundo, im.pctDaCarteiraRelatorio, im.pctDoPatrimonioImoveis, im.pctPL].find(num);
+  const vacDe = im => { const x = [im.vacanciaPct, im.vacanciaFinanceiraPct].find(num); return x != null ? x : num(im.ocupacaoPct) ? 100 - im.ocupacaoPct : null; };
+  function enderecoOficial(im, cvm) {
+    const e = (typeof im.endereco === 'string' && im.endereco) || (cvm && VV(cvm.endereco));
+    if (typeof e !== 'string') return null;
+    const s = e.replace(/,\s*Sem Complemento/gi, '').replace(/,\s*Brasil\b/i, '').trim();
+    if (s.length < 8 || !/\d|s\/n/i.test(s)) return null;   // precisa de logradouro com número (ou s/n)
+    const cid = im.cidade && !nomeN(s).includes(nomeN(im.cidade)) ? ', ' + im.cidade + (im.uf ? ' - ' + im.uf : '') : '';   // cidade do mesmo relatório
+    return s + cid;
+  }
+  function abaPort(ctx) {
+    const { a, an } = ctx, papel = ehPapel(a, an), L = itensPort(an);
+    if (!L.length) return semDadoCard(papel ? 'Carteira de ativos' : 'Portfólio', 'O especialista ainda não leu o relatório deste fundo.');
+    let h = '';
+    if (!papel) {
+      let est = Array.isArray(an.porEstado) && an.porEstado.length ? an.porEstado.filter(e => e && e.uf).map(e => ({ k: e.uf, val: num(e.ablPct) ? e.ablPct : e.abl })) : null, base = '% da área, pelo relatório';
+      if (!est || !est.length) { const o = {}; for (const im of L) if (im.uf && num(im.abl)) o[im.uf] = (o[im.uf] || 0) + im.abl; const tot = Object.values(o).reduce((s, x) => s + x, 0); est = tot ? Object.entries(o).map(([k, x]) => ({ k, val: x / tot * 100 })) : null; base = 'soma da área dos imóveis listados no relatório'; }
+      if (est && est.length && est.every(x => num(x.val))) {
+        est.sort((x, y) => y.val - x.val); const top = est.slice(0, 5), resto = est.slice(5).reduce((s, x) => s + x.val, 0); if (resto > 0) top.push({ k: 'Outros', val: resto });
+        const cores = ['var(--bar)', 'var(--gold)', 'var(--info)', 'var(--ok)', 'var(--warn)', 'var(--mut2)']; top.forEach((x, i) => { x.cor = cores[i % cores.length]; });
+        h += `<div class="card"><div class="pa-h2">Onde estão os imóveis</div><div class="pa-rosca">${donutSVG(top, L.length + ' imóveis')}<ul class="pa-ul">${top.map(x => `<li><i class="pa-dot" style="background:${x.cor}"></i>${esc(x.k)} <b>${nf(x.val, 1)}%</b></li>`).join('')}</ul></div><p class="sm mut">Base: ${esc(base)}.</p></div>`;
+      }
+    }
+    const ord = L.slice().sort((x, y) => (num(pctRec(y)) ? pctRec(y) : -1) - (num(pctRec(x)) ? pctRec(x) : -1)), lim = ctx.portLim || 12;
+    h += `<div class="card"><div class="pa-h2">${papel ? 'Ativos da carteira (devedores)' : 'Imóveis'} · ${L.length}</div><ul class="pa-docs">${ord.slice(0, lim).map(im => { const i = L.indexOf(im), p = pctRec(im), vc = vacDe(im);
+      return `<li class="pa-doc pa-im" data-paim="${i}"><div><b>${esc(im.nome || im.devedor || im.codigo || 'Ativo')}</b><small>${papel ? esc([im.codigo, im.setor, txt(im.taxa)].filter(Boolean).join(' · ')) : esc([im.cidade, im.uf].filter(Boolean).join('/')) + (num(im.abl) ? ' · ' + nf(im.abl, 0) + ' m²' : '') + (num(vc) ? ' · vago ' + nf(vc, 1) + '%' : '')}${im.foto ? ' · 📷' : ''}</small></div><span class="pa-imp">${num(p) ? nf(p, 1) + '%' : ''}</span><span class="pa-seta">›</span></li>`; }).join('')}</ul>
+      ${L.length > lim ? `<button class="btn ghost block" data-paportmais>Ver mais (${L.length - lim})</button>` : ''}<p class="sm mut">Toque para ver ${papel ? 'o devedor, a taxa e as garantias' : 'endereço, locatários, mapa e foto'}. % = peso pelo relatório do fundo.</p>${fonteHTML('relatório gerencial lido inteiro pelo especialista' + (an.autor ? ' (' + an.autor + ')' : ''))}</div>`;
+    const lf = Array.isArray(an.locatariosFundo) ? an.locatariosFundo.filter(x => x && x.nome) : [];
+    if (lf.length) h += `<div class="card"><div class="pa-h2">${papel ? 'Maiores devedores' : 'Quem paga o aluguel'}</div>${lf.slice(0, 15).map(x => `<div class="pa-bar"><span>${esc(x.nome)}</span><div><i style="width:${num(x.pctReceita) ? Math.min(100, x.pctReceita * 4) : 0}%"></i></div><b>${num(x.pctReceita) ? nf(x.pctReceita, 1) + '%' : '—'}</b></div>`).join('')}<p class="sm mut">% da receita do fundo${lf.length > 15 ? ' · os 15 maiores de ' + lf.length : ''}.</p>${lf[0].fonte ? `<small class="pa-fonte">Fonte: ${fonteCurta(lf[0].fonte)}</small>` : ''}</div>`;
+    const c = an.contratos;
+    if (c && typeof c === 'object' && !Array.isArray(c)) {
+      const barras = (L2, rot) => Array.isArray(L2) && L2.length ? `<p class="sm"><b>${rot}</b></p>${L2.map(x => `<div class="pa-bar"><span>${esc(String(x.ano || x.indice || x.faixa || ''))}</span><div><i style="width:${num(x.pctReceita) ? Math.min(100, x.pctReceita) : 0}%"></i></div><b>${num(x.pctReceita) ? nf(x.pctReceita, 0) + '%' : '—'}</b></div>`).join('')}` : '';
+      h += `<div class="card"><div class="pa-h2">Contratos ${iBtn('wault')}</div>${num(c.tipicoPct) || num(c.atipicoPct) ? `<p>Típicos <b>${pct1(c.tipicoPct)}</b> · atípicos <b>${pct1(c.atipicoPct)}</b> <small class="mut">(atípico = contrato longo, com multa alta para sair)</small></p>` : ''}${num(c.waultAnos) ? `<p>Prazo médio que falta: <b>${nf(c.waultAnos, 1)} anos</b>${c.waultObservacao ? ` <small class="mut">${esc(c.waultObservacao)}</small>` : ''}</p>` : ''}
+        ${barras(c.vencimentos, 'Quando vencem (% da receita)')}${barras(c.revisionalPorAno, 'Revisão do aluguel (% da receita)')}${barras(c.indices, 'Índice de reajuste')}
+        ${Object.entries(c).filter(([k, x]) => typeof x === 'string' && !/fonte|data|observacao/i.test(k)).map(([k, x]) => `<p class="sm"><b>${esc(k)}:</b> ${esc(x)}</p>`).join('')}
+        ${c.fonte ? `<small class="pa-fonte">Fonte: ${fonteCurta(c.fonte)}${c.data ? ' · ' + esc(txt(c.data)) : ''}</small>` : ''}</div>`;
+    }
+    const aq = Array.isArray(an.imoveisEmAquisicao) ? an.imoveisEmAquisicao : [];
+    if (aq.length) h += `<div class="card"><div class="pa-h2">Em compra</div><ul class="pa-ul">${aq.map(x => `<li><b>${esc(x.nome || '')}</b> ${esc([x.cidade, x.uf].filter(Boolean).join('/'))}${num(x.abl) ? ' · ' + nf(x.abl, 0) + ' m²' : ''}<br><small>${esc(txt(x.situacao))}</small></li>`).join('')}</ul></div>`;
+    return h;
+  }
+  function relatorioUrl(an, im) {
+    if (im && im.fotoRelatorio && urlOk(im.fotoRelatorio.url)) return { url: im.fotoRelatorio.url, pagina: im.fotoRelatorio.pagina };
+    const pl = an && Array.isArray(an.pdfsLidos) ? (an.pdfsLidos.find(p => p && urlOk(p.url) && /gerencial|relat/i.test(String(p.documento || ''))) || an.pdfsLidos.find(p => p && urlOk(p.url))) : null;
+    return pl ? { url: pl.url, pagina: im && im.foto && im.foto.pagina } : null;
+  }
+  function folhaImovel(ctx, i) {
+    const { a, an, f } = ctx, im = itensPort(an)[i]; if (!im) return;
+    const papel = ehPapel(a, an), cvm = papel ? null : imovelCVM(f, im, a.ticker), end = papel ? null : enderecoOficial(im, cvm);
+    const NOME = { tipo: 'Tipo', situacao: 'Situação', abl: 'Área bruta locável (m²)', participacao: 'Participação do fundo', tipoContrato: 'Contrato', numLocatarios: 'Número de locatários', operadora: 'Administradora', administradora: 'Administradora', inauguracao: 'Inauguração', numOperacoes: 'Lojas', valorAvaliacaoRS: 'Valor de avaliação', codigo: 'Código', devedor: 'Devedor', setor: 'Setor', indexador: 'Indexador', taxa: 'Taxa', vencimento: 'Vencimento', pctPL: '% do patrimônio', ltv: 'LTV', garantias: 'Garantias', rating: 'Rating', risco: 'Situação de pagamento', duration: 'Duration', vacanciaPct: 'Vacância', vacanciaFinanceiraPct: 'Vacância financeira', ocupacaoPct: 'Ocupação', pctReceita: '% da receita do fundo', pctReceitaFundo: '% da receita do fundo', areaCvm: 'Área no informe da CVM (m²)', vacanciaCvmPct: 'Vacância no informe da CVM', inadimplenciaCvmPct: 'Inadimplência (informe da CVM)', pctReceitaCvm: '% da receita (informe da CVM)', casamentoInformeCvm: 'Como foi casado com o informe da CVM', regiao: 'Região', classe: 'Classe', valorAvaliacao: 'Valor de avaliação' };
+    const rot = k => NOME[k] || (k.charAt(0).toUpperCase() + k.slice(1)).replace(/([a-z])([A-Z])/g, '$1 $2').replace(/ Pct$/, ' (%)').replace(/ Cvm/g, ' (CVM)');
+    const pula = /^(n|locatario|nome|cidade|uf|endereco|enderecoFonte|fonteEndereco|foto|fotoRelatorio|fotoNaPagina|fonte|data|locatarios|locatariosPorImovel|inquilinosPorSetor|lat|lng)$/i;
+    const kv = Object.entries(im).filter(([k, x]) => !pula.test(k) && x != null && x !== '' && typeof x !== 'object').map(([k, x]) => `<div class="pa-kv"><span>${esc(rot(k))}</span><b class="pa-kvt">${k === 'valorAvaliacaoRS' && num(x) ? mi(x / 1e6) : typeof x === 'number' ? nf(x, /pct|vacancia|ocupacao/i.test(k) ? 1 : 0) + (/pct|vacancia|ocupacao/i.test(k) ? '%' : '') : esc(x)}</b></div>`).join('');
+    let loc = '';
+    if (Array.isArray(im.locatarios) && im.locatarios.length) loc = `<ul class="pa-ul">${im.locatarios.map(l => `<li>${esc(typeof l === 'string' ? l : [l.nome, num(l.pctReceita) ? nf(l.pctReceita, 1) + '% da receita' : num(l.pctReceitaDoAtivo) ? nf(l.pctReceitaDoAtivo, 0) + '% do imóvel' : '', l.vencimento ? 'vence ' + l.vencimento : '', l.tipo, l.indice].filter(Boolean).join(' · '))}</li>`).join('')}</ul>`;
+    else if (typeof im.locatarios === 'string' && im.locatarios) loc = `<p>${esc(im.locatarios)}</p>`;
+    else if (typeof im.locatario === 'string' && im.locatario) loc = `<p>${esc(im.locatario)}</p>`;
+    else if (Array.isArray(im.inquilinosPorSetor) && im.inquilinosPorSetor.length) loc = `<p class="sm">${esc(typeof im.locatariosPorImovel === 'string' ? im.locatariosPorImovel : 'O fundo não informa o nome dos locatários deste imóvel.')} Pelo informe da CVM, por setor:</p><ul class="pa-ul">${im.inquilinosPorSetor.map(q => `<li>${esc(txt(q.setor || q.nome || q))}${num(q.pctReceitaImovel) ? ': ' + nf(q.pctReceitaImovel <= 1 ? q.pctReceitaImovel * 100 : q.pctReceitaImovel, 0) + '% da receita do imóvel' : ''}</li>`).join('')}</ul>`;
+    else if (typeof im.locatariosPorImovel === 'string' && im.locatariosPorImovel) loc = `<p class="sm mut">${esc(im.locatariosPorImovel)}</p>`;
+    else if (cvm && Array.isArray(cvm.inquilinos) && cvm.inquilinos.length) loc = `<p class="sm">O fundo não informa o nome dos locatários deste imóvel. Pelo informe da CVM, por setor:</p><ul class="pa-ul">${cvm.inquilinos.map(q => `<li>${esc(q.setor || '—')}: ${num(q.pctReceitaImovel) ? nf(q.pctReceitaImovel * 100, 0) + '% da receita do imóvel' : 'sem dado'}</li>`).join('')}</ul>`;
+    else if (!papel) loc = '<p class="sm mut">O fundo não informa os locatários deste imóvel.</p>';
+    const rel = relatorioUrl(an, im), mapa = end ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(end) : null;
+    const fp = im.foto && im.foto.pagina ? im.foto : im.fotoNaPagina && im.fotoNaPagina.pagina ? im.fotoNaPagina : null;
+    const foto = fp ? `<p class="sm"><b>Foto:</b> página ${esc(String(fp.pagina))} do relatório${fp.legenda ? ' (' + esc(fp.legenda) + ')' : ''}. Toque em "Ver fotos no relatório".</p>` : (!papel ? '<p class="sm mut">Sem foto deste imóvel no relatório.</p>' : '');
+    const body = `${end ? `<p><b>Endereço oficial:</b> ${esc(end)}</p>` : (!papel ? '<p class="sm mut">Endereço: o fundo não informa o endereço completo.</p>' : '')}${kv}
+      ${!papel ? `<div class="pa-h2">Locatários</div>${loc}` : ''}${foto}
+      <div class="pa-btns">${mapa ? `<a class="btn" href="${esc(mapa)}" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a>` : ''}${rel ? `<a class="btn ghost" href="${esc(rel.url + (fp && fp.pagina ? '#page=' + fp.pagina : rel.pagina ? '#page=' + rel.pagina : ''))}" target="_blank" rel="noopener noreferrer">${papel ? 'Ver no relatório' : 'Ver fotos no relatório'}</a>` : ''}</div>
+      ${im.fonte ? `<small class="pa-fonte">Fonte: ${fonteCurta(im.fonte)}${im.data ? ' · ' + esc(txt(im.data)) : ''}</small>` : ''}${end && (im.fonteEndereco || im.enderecoFonte) ? `<small class="pa-fonte">Endereço: ${fonteCurta(im.fonteEndereco || im.enderecoFonte)}</small>` : end && !im.endereco && cvm ? '<small class="pa-fonte">Endereço: informe trimestral da CVM.</small>' : ''}`;
+    const el = sheet((im.nome || im.devedor || im.codigo || 'Ativo') + (im.cidade ? ' · ' + im.cidade + (im.uf ? '/' + im.uf : '') : ''), body, null);
+    const tk = sheet.tok, aberta = () => !el.hidden && sheet.tok === tk;
+    if (navPush) navPush(() => { if (aberta()) { const b = el.querySelector('[data-x]'); if (b) b.click(); } }, aberta);
+  }
+  function abaHist(ctx) {
+    const an = ctx.an, L = an ? (an.historicoImoveis || an['históricoImoveis'] || an.historicoCarteira || []) : [];
+    if (!Array.isArray(L) || !L.length) return semDadoCard('Histórico', 'Não encontramos eventos com fonte oficial (compras, vendas, locações) no relatório lido.');
+    const ord = L.filter(Boolean).slice().sort((x, y) => String(y.data || '').localeCompare(String(x.data || ''))); let ano = '', h = '<div class="card"><div class="pa-h2">Compras, vendas e mudanças</div><ul class="pa-tl">';
+    for (const e of ord) { const y = String(e.data || '').slice(0, 4); if (y !== ano) { ano = y; h += `<li class="pa-tl-ano">${esc(y || 'sem data')}</li>`; }
+      h += `<li><b>${esc(txt(e.evento || e.tipo || 'Evento'))}</b> · ${esc(txt(e.imovel || e.ativo || ''))}${e.valor ? ` <span class="mut">(${esc(txt(e.valor))})</span>` : ''}<br><small>${esc(String(e.data || ''))}${e.efeito ? ' · ' + esc(txt(e.efeito)) : ''}${e.fonte ? ' · ' + fonteCurta(typeof e.fonte === 'string' ? e.fonte : (e.fonte.url || '') + ' ' + (e.fonte.documento || '')) : ''}</small></li>`; }
+    return h + '</ul></div>';
+  }
+  function abaSobreCom(ctx) { return (perfilHTML ? `<div class="card">${perfilHTML(ctx.a.ticker)}</div>` : '') + abaCom(ctx); }
+  function abaCheckFii(ctx) {
+    const v = KV(ctx.a), cr = Array.isArray(v.criterios) ? v.criterios : [], ok = cr.filter(c => c.ok === true).length;
+    if (!cr.length) return semDadoCard('Checklist', 'Sem os critérios do Diagrama do Cerrado para FIIs.');
+    return `<div class="card"><div class="pa-h2">Diagrama do Cerrado para FIIs ${iBtn('cerrado')}</div><p><b>${ok} de ${cr.length}</b> critérios atendidos · nota oficial do Comitê ${num(ctx.a.nota) ? nf(ctx.a.nota, 0) + ' de ' + (ctx.a.notaMax || cr.length) : '—'}</p>
+      <div class="pa-seg17">${cr.map(c => `<i class="${c.ok === true ? 'ok' : c.ok === false ? 'bad' : 'nd'}"></i>`).join('')}</div>
+      <ul class="pa-check">${cr.map(c => `<li class="${c.ok === true ? 'ok' : c.ok === false ? 'bad' : 'nd'}"><span>${c.ok === true ? '✓' : c.ok === false ? '✗' : '◌'}</span>${esc(c.c)}</li>`).join('')}</ul>${fonteHTML('Mesa 04 e motor do Comitê')}</div>`;
+  }
+  function abaConversaFii(ctx) {
+    const an = ctx.an, a = ctx.a;
+    if (!an || !an.conversa) return semDadoCard('Conversa do analista', 'A análise de ' + a.ticker + ' ainda não foi escrita pelo especialista.');
+    const c = an.conversa, B = (tit, x) => x ? `<div class="pa-msg">${tit ? `<b>${tit}</b> ` : ''}${esc(txt(x))}</div>` : '';
+    const lista = L => Array.isArray(L) && L.length ? `<ul>${L.map(x => `<li>${esc(txt(x))}</li>`).join('')}</ul>` : '';
+    let h = `<div class="card"><div class="pa-autor"><span class="pa-av">${esc(String(an.autor || 'A').slice(0, 2).toUpperCase())}</span><div><b>${esc(an.autor || 'Especialista')}</b><small>análise de ${esc(an.data || '')}</small></div></div>
+      ${c.oQueFazer ? `<div class="pa-msg pa-dest">${esc(txt(c.oQueFazer))}</div>` : ''}${B('O que o fundo tem.', c.oQueTem)}${B('De onde vem o rendimento.', c.comoVemORendimento)}${B('Caro ou barato?', c.caroOuBarato)}${B('Locatários e contratos.', c.locatariosEContratos)}
+      ${Array.isArray(c.oQueEstaBom) && c.oQueEstaBom.length ? `<div class="pa-msg pa-bom"><b>O que está bom</b>${lista(c.oQueEstaBom)}</div>` : ''}
+      ${Array.isArray(c.oQuePreocupa) && c.oQuePreocupa.length ? `<div class="pa-msg pa-preoc"><b>O que preocupa</b>${lista(c.oQuePreocupa)}</div>` : ''}
+      ${Array.isArray(c.indicadores) && c.indicadores.length ? `<div class="pa-msg"><b>Os números em palavras</b><ul>${c.indicadores.map(i => `<li><b>${esc(i.nome || '')}${i.valor ? ' (' + esc(txt(i.valor)) + ')' : ''}:</b> ${esc(i.frase || '')}${i.fonte ? ` <small class="mut">— ${esc(txt(i.fonte))}</small>` : ''}</li>`).join('')}</ul></div>` : ''}
+      <div class="pa-msg"><b>O que eu não consegui confirmar</b>${lista(an.naoConfirmado) || '<p>Nada pendente.</p>'}</div>
+      ${Array.isArray(an.fontesNaoOficiais) && an.fontesNaoOficiais.length ? `<div class="pa-msg"><b>Fora do documento oficial (só complemento)</b>${lista(an.fontesNaoOficiais.map(x => typeof x === 'string' ? x : [x.trecho, x.fonte ? '(' + x.fonte + ')' : ''].filter(Boolean).join(' ')))}</div>` : ''}
+      <p class="sm mut">Isto é análise do nosso Comitê, não ordem de compra ou venda; quem decide é você.</p></div>`;
+    const g = c.gordonFrases || an.gordonFrases;
+    if (Array.isArray(g) && g.length) h += `<div class="card"><div class="pa-h2">Preço justo pelo rendimento, em poucas frases ${iBtn('gordonRecorrente')}</div><ol class="pa-ol">${g.map(x => `<li>${esc(txt(x))}</li>`).join('')}</ol></div>`;
+    const v = KV(a), P = v.premissas || {};
+    h += `<div class="card"><details class="more"><summary>Ver todos os números do Comitê</summary><div class="pa-tw"><table class="pa-tab">${[['Preço-base', num(a.preco) ? brl(a.preco) : '—'], ['Valor patrimonial por cota', num(a.vp) ? brl(a.vp) : '—'], ['P/VP', num(v.pvp) ? nf(v.pvp, 2) : '—'], ['Recorrente por mês', num(a.rec) ? 'R$ ' + nf(a.rec, 2) : '—'], ['Pago por mês', num(a.rendPago) ? 'R$ ' + nf(a.rendPago, 2) : '—'], ['DY recorrente', pct1(v.dyRec)], ['DY pago', pct1(v.dyPago)], ['Cobertura', num(v.cobertura) ? nf(v.cobertura, 0) + '%' : '—'], ['Preço justo (Gordon)', num(v.dcf) ? brl(v.dcf) : '—'], ['Preço máx. de compra', num(v.precoMaxCompra) ? brl(v.precoMaxCompra) : '—'], ['Ke', num(P.ke) ? nf(P.ke * 100, 1) + '%' : '—'], ['g', num(P.g) ? nf(P.g * 100, 1) + '%' : '—'], ['Nota final', num(v.notaFinal) ? nf(v.notaFinal, 2) : '—'], ['Veredito', esc(v.veredito || '—')], ['Teto do consenso', v.consenso ? nf(v.consenso.tetoExposicaoPct, 1) + '%' : '—']].map(([k, x]) => `<tr><th>${k}</th><td>${x}</td></tr>`).join('')}</table></div>${v.metodo ? `<p class="sm mut">${esc(v.metodo)}</p>` : ''}</details></div>`;
+    const pl = Array.isArray(an.pdfsLidos) ? an.pdfsLidos : [];
+    if (pl.length) h += `<div class="card"><div class="pa-h2">Documentos oficiais lidos</div><ul class="pa-ul">${pl.map(p => `<li>${link(p.url, p.documento || p.url || 'documento')} <small>${esc(txt(p.data))}${p.paginasLidas ? ' · páginas lidas: ' + esc(txt(p.paginasLidas)) : ''}${p.naoConseguiLer ? ' · não deu para ler: ' + esc(txt(p.naoConseguiLer)) : ''}</small></li>`).join('')}</ul></div>`;
+    if (Array.isArray(an.fontes) && an.fontes.length) h += `<div class="card"><div class="pa-h2">Fontes da análise</div><ul class="pa-ul">${an.fontes.map(fz => `<li>${link(fz.url, fz.nome || fz.url || '')} <small>${esc(txt(fz.data))}</small></li>`).join('')}</ul></div>`;
+    return h;
+  }
+  const RENDER_FII = { geral: abaGeralFii, ind: abaIndFii, prov: abaProvFii, comp: abaCompFii, port: abaPort, hist: abaHist, com: abaSobreCom, check: abaCheckFii, conversa: abaConversaFii };
+
   const RENDER = { geral: abaGeral, ind: abaInd, check: abaCheck, prov: abaProv, res: abaRes, rec: abaRec, comp: abaComp, lxc: abaLxc, sobre: abaSobre, com: abaCom, conversa: abaConversa };
 
   async function abrir(a, H, abaIni) {
     ({ getJSON, nf, brl, esc, F, KV, KP, S, sheet, pgAbrir, logoHTML, perfilHTML, perfisCarregar, donutSVG, $, $$, navPush } = H);
+    const fii = a.classe === 'fiis', ABS = fii ? ABAS_FII : ABAS, REND = fii ? RENDER_FII : RENDER;
     pgAbrir(a.ticker + ' · página completa', async box => {
       box.innerHTML = `<div class="pa-top">${logoHTML(a.ticker, 'lg')}<div><b>${esc(a.ticker)}</b><small>${esc(a.nome || '')}${a.setor && a.setor !== '—' ? ' · ' + esc(a.setor) : ''}</small></div><div class="pa-px"><b>${num(a.precoVivo) && a.precoVivo > 0 ? brl(a.precoVivo) : num(a.preco) && a.preco > 0 ? brl(a.preco) : sd()}</b>${a.pesos && num(a.pesos.carteiraAtual) ? `<small>você tem ${nf(a.pesos.carteiraAtual, 1)}% da carteira</small>` : ''}</div></div>
-        <nav class="pa-abas" role="tablist">${ABAS.map(([k, n]) => `<button role="tab" data-paaba="${k}">${esc(n)}</button>`).join('')}</nav><div class="pa-corpo"><p class="sm mut">Carregando…</p></div>`;
+        <nav class="pa-abas" role="tablist">${ABS.map(([k, n]) => `<button role="tab" data-paaba="${k}">${esc(n)}</button>`).join('')}</nav><div class="pa-corpo"><p class="sm mut">Carregando…</p></div>`;
       const T = a.ticker;
       const [f, cl, an, ex, ev, co] = await Promise.all([carregar('fundamentos/' + T + '.json'), carregar('cotacoes_longas.json'), carregar('analises/' + T + '.json'), carregar('explicacoes.json'), carregar('proventos_eventos.json'), carregar('comunicados/' + T + '.json')]);
       if (perfisCarregar) { try { perfisCarregar(); } catch (e) { } }
@@ -335,17 +541,20 @@
       if (topo) nav.style.top = topo.offsetHeight + 'px';   // abas grudam logo abaixo do cabeçalho (não cobrem o Voltar)
       const pintar = () => {
         $$('[data-paaba]', nav).forEach(b => { const on = b.dataset.paaba === ctx.aba; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); if (on && b.scrollIntoView) b.scrollIntoView({ inline: 'center', block: 'nearest' }); });
-        let h; try { h = RENDER[ctx.aba](ctx); } catch (e) { h = semDadoCard('Esta aba', 'Erro ao montar: ' + e.message); }
+        let h; try { h = (REND[ctx.aba] || REND.geral)(ctx); } catch (e) { h = semDadoCard('Esta aba', 'Erro ao montar: ' + e.message); }
         corpo.innerHTML = h;
       };
       box.onclick = e => {
-        const t = e.target.closest('[data-paaba],[data-per],[data-pacomp],[data-paind],[data-pai],[data-pacg],[data-pacmais]'); if (!t) return;
+        const t = e.target.closest('[data-paaba],[data-per],[data-pacomp],[data-paind],[data-pai],[data-pacg],[data-pacmais],[data-paim],[data-paportmais],[data-paprovmais]'); if (!t) return;
         if (t.getAttribute('aria-disabled') === 'true') return;
         if (t.dataset.paaba) { ctx.aba = t.dataset.paaba; pintar(); box.parentElement && (box.parentElement.scrollTop = 0); return; }
         if (t.dataset.per) { ctx.perCot = +t.dataset.per; pintar(); return; }
         if (t.dataset.pacomp) { ctx.perComp = +t.dataset.pacomp; pintar(); return; }
         if (t.dataset.paind) { ctx.indSel = t.dataset.paind; pintar(); return; }
         if (t.dataset.pacg) { ctx.comGrupo = t.dataset.pacg; ctx.comLim = 20; pintar(); return; }
+        if (t.dataset.paim != null) { folhaImovel(ctx, +t.dataset.paim); return; }
+        if ('paportmais' in t.dataset) { ctx.portLim = (ctx.portLim || 12) + 20; pintar(); return; }
+        if ('paprovmais' in t.dataset) { ctx.provLim = (ctx.provLim || 12) + 24; pintar(); return; }
         if ('pacmais' in t.dataset) { ctx.comLim = (ctx.comLim || 20) + 20; pintar(); return; }
         if (t.dataset.pai) { const x = ctx.ex && ctx.ex[t.dataset.pai]; const el = sheet(x ? x.titulo || t.dataset.pai : 'Explicação', x ? `<p><b>O que é:</b> ${esc(x.oQueE || '')}</p><p><b>Como ler:</b> ${esc(x.comoLer || '')}</p>${x.porQueImporta ? `<p><b>Por que importa para a carteira:</b> ${esc(x.porQueImporta)}</p>` : ''}${x.formula ? `<p class="sm mut">Conta: ${esc(x.formula)}</p>` : ''}` : '<p class="sm mut">Explicação ainda não escrita.</p>', null);
           const tk = sheet.tok, aberta = () => !el.hidden && sheet.tok === tk;   // voltar do celular fecha só a explicação
@@ -355,5 +564,5 @@
       pintar();
     });
   }
-  window.PaginaAcao = { abrir, _t: { linhaSVG, barrasSVG, retornoPeriodo, indiceAcum, serie, mi, norm, normCot, anual, mesAdd, fimComum, retPreco, retIndice, curvaPreco, curvaIndice, urlOk, ini: H => ({ getJSON, nf, brl, esc, F, KV, KP, S, sheet, pgAbrir, logoHTML, perfilHTML, perfisCarregar, donutSVG, $, $$ } = H) } };
+  window.PaginaAcao = { abrir, _t: { ABAS_FII, RENDER_FII, enderecoOficial, imovelCVM, ehPapel, itensPort, linhaSVG, barrasSVG, retornoPeriodo, indiceAcum, serie, mi, norm, normCot, anual, mesAdd, fimComum, retPreco, retIndice, curvaPreco, curvaIndice, urlOk, ini: H => ({ getJSON, nf, brl, esc, F, KV, KP, S, sheet, pgAbrir, logoHTML, perfilHTML, perfisCarregar, donutSVG, $, $$ } = H) } };
 })();

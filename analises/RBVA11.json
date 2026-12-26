@@ -1,0 +1,2458 @@
+{
+ "ticker": "RBVA11",
+ "data": "2026-12-26",
+ "autor": "Esquina (especialista de FIIs de renda urbana e varejo, Claude Code)",
+ "conversa": {
+  "oQueFazer": "AGUARDAR RBVA11 PORQUE paga R$ 0,09 e gera ~R$ 0,066 (cobertura de 73%), o resultado acumulado do semestre está negativo e a distribuição se apoia em multa rescisória e venda de imóvel, o que torna provável um guidance menor no 1S27 (meados de jan/27). Concentração: Cogna 27,3%, Caixa 18,5% e 33,9% da receita vencendo em 2029. Não é Quarentena: CRIs de 11% do PL sem default e imóvel barato (cap implícito ~10,9%). Preço até onde vale comprar: R$ 7,00. Gatilho: venda de R$ 88,7 mi concluída com lucro + guidance ≥ 0,075 → 2-3%. Teto de exposição do consenso: 1% da carteira (risco alto).",
+  "oQueTem": "O RBVA11 (Rio Bravo Renda Varejo) tem 74 imóveis e 299.783 m² de área locável, 28 inquilinos e 67 contratos. É um fundo de imóveis urbanos de rua alugados a empresas de educação, bancos e varejo: 51,2% do ativo é renda urbana, 24,7% educacional e 23,3% varejo \"triple A\" (relatório nov/26, p. 19). Os maiores inquilinos são Cogna (27,3% da receita) e Caixa (18,5%). Mais 11% do patrimônio está em CRIs que o próprio fundo emitiu para comprar imóveis (dívida).",
+  "comoVemORendimento": "O fundo paga R$ 0,09 por cota por mês, mas o resultado do mês foi R$ 0,065 em novembro (R$ 0,079 em outubro e R$ 0,084 em setembro). No segundo semestre inteiro o resultado somou R$ 0,422 contra R$ 0,450 pagos: sobrou prejuízo de R$ 0,028 por cota no acumulado. A diferença é coberta por multa rescisória (R$ 11,98 milhões no semestre) e por lucro na venda de imóveis (R$ 3,19 milhões). O gestor linearizou a distribuição em R$ 0,09 contando com resultados extraordinários futuros. Em novembro a multa foi zero e o lucro de venda foi só R$ 0,30 milhão.",
+  "caroOuBarato": "Fechou nov/26 a R$ 8,21 (relatório) e a R$ 7,77 no preço-base do Comitê (23/12), contra patrimônio de R$ 10,59 por cota: P/VP de 0,73, desconto de 27%. Pelo modelo conservador da casa (Gordon sobre o recorrente de R$ 0,066) o valor justo é R$ 6,73, abaixo do preço. Ou seja: barato contra o papel dos imóveis, mas sem folga contra o que o fundo realmente gera de renda recorrente.",
+  "locatariosEContratos": "Cogna (educação) responde por 27,3% da receita e Caixa por 18,5% (18 agências em 74 imóveis). Em seguida Assaí 10,6%, GPA 8,2%, Centauro 5,8%, Estácio 5,1%. Contratos atípicos (aluguel garantido por multa de rescisão alta) cobrem a maior parte da área locada; o prazo médio ponderado é de 6,2 anos. O ponto de atenção é o calendário: 33,9% da receita contratada vence em 2029 (os contratos da Cogna e do GPA) e 7,5% em 2027. Hoje 77,3% da receita é corrigida pelo IPCA e 22,7% pelo IGP-M.",
+  "oQueEstaBom": [
+   "Preço bem abaixo do patrimônio (P/VP 0,73) e valor negociado de R$ 5.082/m², abaixo do custo de reposição citado pelo gestor.",
+   "Inadimplência pontual resolvida: a PBKids quitou os atrasos com multa e juros em 27/11/2026.",
+   "Contratos atípicos longos nos maiores ativos (Cogna até 2029-2034, Assaí até 2035, Centauro até 2041, Portobello até 2046).",
+   "CRIs de 11,3% do PL com taxas de IPCA+4,48% a IPCA+8,15% e sem atraso.",
+   "Comercialização de cerca de 16,4 mil m² vagos em andamento: Liberdade (5.033 m²) já tem contratos assinados (Santander, Daiso e Regus/Spaces) e Recife (2.343 m²) tem proposta aprovada."
+  ],
+  "oQuePreocupa": [
+   "O fundo paga mais do que ganha de forma recorrente: R$ 0,09 pagos contra R$ 0,065 de resultado em novembro; no semestre o resultado acumulado está negativo (−R$ 0,028 por cota).",
+   "A distribuição depende de multa rescisória e de venda de imóvel, que acabam; sem isso o guidance do 1S27 pode cair.",
+   "Concentração: Cogna 27,3% e Caixa 18,5% da receita; 33,9% da receita vence em 2029.",
+   "Vacância física de 9,7% (14 imóveis vagos) e despesa de vacância de R$ 0,64 milhão por mês.",
+   "Rentabilidade de 2026 de −11,97% contra IFIX −2,23% e CDI +10,91% (relatório, p. 13).",
+   "A venda de R$ 88,7 milhões ainda não foi concluída (diligência, previsão dez/2026) e o relatório não diz qual é o imóvel."
+  ],
+  "indicadores": [
+   {
+    "nome": "Preço da cota (preço-base do Comitê)",
+    "valor": "R$ 7,77",
+    "frase": "Fechamento de 23/12/2026. O relatório traz R$ 8,21 em 30/11/2026.",
+    "fonte": "carteira_dados.json; Relatório Gerencial nov/26, FNET 1414814"
+   },
+   {
+    "nome": "Valor patrimonial por cota",
+    "valor": "R$ 10,62 (relatório, ref. out) / R$ 10,59 (base da casa)",
+    "frase": "O patrimônio líquido é R$ 1.754.870.910,84 sobre 165.268.143 cotas.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 3)"
+   },
+   {
+    "nome": "P/VP",
+    "valor": "0,73",
+    "frase": "A cota vale 73% do patrimônio contábil.",
+    "fonte": "carteira_dados.json → val.pvp"
+   },
+   {
+    "nome": "Rendimento pago",
+    "valor": "R$ 0,09/cota/mês",
+    "frase": "13,2% ao ano sobre o fechamento de novembro. Anunciado em 30/11 e pago em 15/12/2026.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 5 e 9)"
+   },
+   {
+    "nome": "Resultado por cota em novembro",
+    "valor": "R$ 0,065",
+    "frase": "Receita de locação de R$ 13,22 milhões e resultado de R$ 10,74 milhões; paga R$ 14,87 milhões.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 9, DRE)"
+   },
+   {
+    "nome": "Resultado acumulado do 2º semestre",
+    "valor": "−R$ 0,028/cota",
+    "frase": "Resultado de R$ 0,422 contra R$ 0,450 distribuídos de julho a novembro.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 9)"
+   },
+   {
+    "nome": "Recorrente (base da casa)",
+    "valor": "R$ 0,066/mês",
+    "frase": "Cobertura de 73% do que é pago. É a leitura do Comitê, não do gestor.",
+    "fonte": "carteira_dados.json → val.premissas.recMensal e val.cobertura"
+   },
+   {
+    "nome": "Vacância física",
+    "valor": "9,7%",
+    "frase": "14 dos 74 imóveis estão vagos.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 5 e anexo p. 23-24)"
+   },
+   {
+    "nome": "Prazo médio dos contratos (WAULT)",
+    "valor": "6,2 anos",
+    "frase": "Média ponderada do prazo restante dos aluguéis.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 5)"
+   },
+   {
+    "nome": "Endividamento (CRIs)",
+    "valor": "11,32% do PL",
+    "frase": "Cinco CRIs de IPCA+4,48% a IPCA+8,15%, vencimentos de 2027 a 2035; amortização de cerca de R$ 40 milhões em 2027.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 20)"
+   },
+   {
+    "nome": "Rentabilidade 2026",
+    "valor": "−11,97%",
+    "frase": "IFIX −2,23% e CDI +10,91% no mesmo período. Desde mai/18: fundo 92,85%, IFIX 66,43%, CDI 97,20%.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 13)"
+   }
+  ]
+ },
+ "imoveis": [
+  {
+   "nome": "Vago – Rua Pedro I, 373",
+   "cidade": "Fortaleza",
+   "uf": "CE",
+   "endereco": "Rua Pedro I, 373",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 2582,
+   "tipo": "Imóvel Varejo",
+   "locatario": null,
+   "situacao": "vago",
+   "contrato": null,
+   "terminoContrato": null,
+   "vacanciaPct": 100,
+   "numLocatarios": 0,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 0,
+   "cvm": {
+    "nomeCvm": "Pedro I - Centro - Fortaleza/CE",
+    "enderecoCvm": "Rua Pedro I, 373",
+    "setorInquilinoCvm": [
+     "Vago"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Vago – Rua Floriano Peixoto, 915",
+   "cidade": "Fortaleza",
+   "uf": "CE",
+   "endereco": "Rua Floriano Peixoto, 915",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 2374,
+   "tipo": "Imóvel Varejo",
+   "locatario": null,
+   "situacao": "vago",
+   "contrato": null,
+   "terminoContrato": null,
+   "vacanciaPct": 100,
+   "numLocatarios": 0,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 0.99,
+   "cvm": {
+    "nomeCvm": "Floriano Peixoto - Centro - Fortaleza/CE",
+    "enderecoCvm": "Rua Floriano Peixoto, 915",
+    "setorInquilinoCvm": [
+     "Bancário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "GPA – EQ 406/407-SUL – Lote 1",
+   "cidade": "Brasília",
+   "uf": "DF",
+   "endereco": "EQ 406/407-SUL – Lote 1",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 2601,
+   "tipo": "Imóvel Varejo",
+   "locatario": "GPA",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "dez-29",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 0.65,
+   "cvm": {
+    "nomeCvm": "GPA - Asa Sul  - Brasilia/DF",
+    "enderecoCvm": "EQ 406/407-SUL - Lote 1 - Brasília - DF",
+    "setorInquilinoCvm": [
+     "Alimentício"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Cogna – Avenida São Luís Rei de França, 32, Turu",
+   "cidade": "São Luís",
+   "uf": "MA",
+   "endereco": "Avenida São Luís Rei de França, 32, Turu",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 26182,
+   "tipo": "Imóvel Educacional",
+   "locatario": "Cogna",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "mar-29",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 5.08,
+   "cvm": {
+    "nomeCvm": "Cogna - Turu - São Luis/MA",
+    "enderecoCvm": "Avenida São Luís Rei de França, 32, Turu",
+    "setorInquilinoCvm": [
+     "Educacional"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Super Nosso – Av. João Pinheiro, 500",
+   "cidade": "Belo Horizonte",
+   "uf": "MG",
+   "endereco": "Av. João Pinheiro, 500",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 4114,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Super Nosso",
+   "situacao": "locado",
+   "contrato": "Típico",
+   "terminoContrato": "mar-34",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 1.53,
+   "cvm": {
+    "nomeCvm": "Super Nosso - Centro - Belo Horizonte/MG",
+    "enderecoCvm": "Av. João Pinheiro, 500",
+    "setorInquilinoCvm": [
+     "Alimentício"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Cogna – Rua dos Timbiras, 1375, Boa Viagem",
+   "cidade": "Belo Horizonte",
+   "uf": "MG",
+   "endereco": "Rua dos Timbiras, 1375, Boa Viagem",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 5501,
+   "tipo": "Imóvel Educacional",
+   "locatario": "Cogna",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "dez-29",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 2.02,
+   "cvm": {
+    "nomeCvm": "Cogna - Funcionários - Belo Horizonte/MG",
+    "enderecoCvm": "Rua dos Timbiras, 1375, Boa Viagem ",
+    "setorInquilinoCvm": [
+     "Educacional"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Cogna – Avenida Presidente Kubitschek, 227, Centro",
+   "cidade": "Betim",
+   "uf": "MG",
+   "endereco": "Avenida Presidente Kubitschek, 227, Centro",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 26083,
+   "tipo": "Imóvel Educacional",
+   "locatario": "Cogna",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "dez-29",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 6.95,
+   "cvm": {
+    "nomeCvm": "Cogna - Centro - Betim/MG",
+    "enderecoCvm": "Avenida Presidente Kubitschek, 227, Centro",
+    "setorInquilinoCvm": [
+     "Educacional"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Cogna – Avenida Manoel José de Arruda, 3100",
+   "cidade": "Cuiabá",
+   "uf": "MT",
+   "endereco": "Avenida Manoel José de Arruda, 3100",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 14556,
+   "tipo": "Imóvel Educacional",
+   "locatario": "Cogna",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "mar-29",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 3.84,
+   "cvm": {
+    "nomeCvm": "Cogna - Jardim Europa - Cuiabá/MT",
+    "enderecoCvm": "Avenida Manoel José de Arruda, 3100",
+    "setorInquilinoCvm": [
+     "Educacional"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "GPA – Rua Desembargador Góes Cavalcante, 261",
+   "cidade": "Recife",
+   "uf": "PE",
+   "endereco": "Rua Desembargador Góes Cavalcante, 261",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 4513,
+   "tipo": "Imóvel Varejo",
+   "locatario": "GPA",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "dez-29",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 1.03,
+   "cvm": {
+    "nomeCvm": "GPA - Parnamirim - Recife/PE",
+    "enderecoCvm": "Rua Desembargador Góes Cavalcante, 261",
+    "setorInquilinoCvm": [
+     "Alimentício"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Vago – Rua Imperador Dom Pedro II, 255 (Santo Antônio)",
+   "cidade": "Recife",
+   "uf": "PE",
+   "endereco": "Rua Imperador Dom Pedro II, 255 (Santo Antônio)",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 2343,
+   "tipo": "Imóvel Varejo",
+   "locatario": null,
+   "situacao": "vago",
+   "contrato": null,
+   "terminoContrato": null,
+   "vacanciaPct": 100,
+   "numLocatarios": 0,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 0,
+   "cvm": {
+    "nomeCvm": "- Santo Antônio - Recife/PE",
+    "enderecoCvm": "Rua Imperador Dom Pedro II, 255",
+    "setorInquilinoCvm": [
+     "Vago"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Confialtiva – Rua Monsenhor Celso, 154 (Corporativo)",
+   "cidade": "Curitiba",
+   "uf": "PR",
+   "endereco": "Rua Monsenhor Celso, 154 (Corporativo)",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 1188,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Confialtiva",
+   "situacao": "locado",
+   "contrato": "Típico",
+   "terminoContrato": "out-30",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 0.15,
+   "cvm": {
+    "nomeCvm": "Corporativo Monsenhor Celso - Curitiba/PR",
+    "enderecoCvm": "Rua Marechal Deodoro, 195",
+    "setorInquilinoCvm": [
+     "Corporativo"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Vago – Rua Monsenhor Celso, 154 (Corporativo)",
+   "cidade": "Curitiba",
+   "uf": "PR",
+   "endereco": "Rua Monsenhor Celso, 154 (Corporativo)",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 150,
+   "tipo": "Imóvel Varejo",
+   "locatario": null,
+   "situacao": "vago",
+   "contrato": null,
+   "terminoContrato": null,
+   "vacanciaPct": 100,
+   "numLocatarios": 0,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 0.15,
+   "cvm": {
+    "nomeCvm": "Corporativo Monsenhor Celso - Curitiba/PR",
+    "enderecoCvm": "Rua Marechal Deodoro, 195",
+    "setorInquilinoCvm": [
+     "Corporativo"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Panvel – Rua Monsenhor Celso, 154 (Loja)",
+   "cidade": "Curitiba",
+   "uf": "PR",
+   "endereco": "Rua Monsenhor Celso, 154 (Loja)",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 871,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Panvel",
+   "situacao": "locado",
+   "contrato": "Típico",
+   "terminoContrato": "fev-36",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 0.15,
+   "cvm": {
+    "nomeCvm": "Corporativo Monsenhor Celso - Curitiba/PR",
+    "enderecoCvm": "Rua Marechal Deodoro, 195",
+    "setorInquilinoCvm": [
+     "Corporativo"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Pernambucanas – Avenida República Argentina, 4044, Loja",
+   "cidade": "Curitiba",
+   "uf": "PR",
+   "endereco": "Avenida República Argentina, 4044, Loja",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 1930,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Pernambucanas",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "out-31",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 0.59,
+   "cvm": {
+    "nomeCvm": "Pernambucanas - Curitiba - Paraná/PR",
+    "enderecoCvm": "Avenida República Argentina, 4044, Loja",
+    "setorInquilinoCvm": [
+     "Vestuário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Caixa – Estrada Rio do A, 1131 (Campo Grande)",
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "endereco": "Estrada Rio do A, 1131 (Campo Grande)",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 576,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Caixa",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "nov-28",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 0.97,
+   "cvm": {
+    "nomeCvm": "Caixa - Rio do A - Campo Grande/RJ",
+    "enderecoCvm": "Est. Rio do A, 1131",
+    "setorInquilinoCvm": [
+     "Bancário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Caixa – Av. Marechal Floriano Peixoto, 2.370",
+   "cidade": "Nova Iguaçu",
+   "uf": "RJ",
+   "endereco": "Av. Marechal Floriano Peixoto, 2.370",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 2616,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Caixa",
+   "situacao": "locado",
+   "contrato": "Típico",
+   "terminoContrato": "nov-32",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 1.66,
+   "cvm": {
+    "nomeCvm": "Caixa - Centro - Nova Iguaçu/RJ",
+    "enderecoCvm": "Av. Marechal Floriano Peixoto, nº 2.370",
+    "setorInquilinoCvm": [
+     "Bancário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Estácio – Rua General Olímpio, 100, Santa Cruz",
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "endereco": "Rua General Olímpio, 100, Santa Cruz",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 16208,
+   "tipo": "Imóvel Educacional",
+   "locatario": "Estácio",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "mar-32",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 4.94,
+   "cvm": {
+    "nomeCvm": "Estácio - Santa Cruz - Rio de Janeiro/RJ",
+    "enderecoCvm": "Rua General Olímpio, 100, Santa Cruz, Rio de Janeiro",
+    "setorInquilinoCvm": [
+     "Educacional"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Caixa – Av. Marechal Câmara, 160 (14 bis)",
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "endereco": "Av. Marechal Câmara, 160 (14 bis)",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 1082,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Caixa",
+   "situacao": "locado",
+   "contrato": "Típico",
+   "terminoContrato": "nov-32",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 2.52,
+   "cvm": {
+    "nomeCvm": "Caixa - 14 bis - Rio de Janeiro/RJ",
+    "enderecoCvm": "Av. Marechal Câmara, nº 160",
+    "setorInquilinoCvm": [
+     "Bancário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Caixa – Rua Visconde de Pirajá, 127 (Ipanema)",
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "endereco": "Rua Visconde de Pirajá, 127 (Ipanema)",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 642,
+   "tipo": "Imóvel Varejo (classificação Triple A pelo gestor)",
+   "locatario": "Caixa",
+   "situacao": "locado",
+   "contrato": "Típico",
+   "terminoContrato": "nov-32",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 1.62,
+   "cvm": {
+    "nomeCvm": "Caixa - Ipanema - Rio de Janeiro/RJ",
+    "enderecoCvm": "Rua Visconde de Pirajá, 127",
+    "setorInquilinoCvm": [
+     "Bancário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Caixa – Rua Antônio Vieira, 24 – Loja A (Leme)",
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "endereco": "Rua Antônio Vieira, 24 – Loja A (Leme)",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 787,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Caixa",
+   "situacao": "locado",
+   "contrato": "Típico",
+   "terminoContrato": "nov-32",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 1.4,
+   "cvm": {
+    "nomeCvm": "Caixa - Leme - Rio de Janeiro/RJ",
+    "enderecoCvm": "Rua Antônio Vieira, 24 - Loja A",
+    "setorInquilinoCvm": [
+     "Bancário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Caixa – Av. das Américas, 15.545 (Recreio)",
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "endereco": "Av. das Américas, 15.545 (Recreio)",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 1260,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Caixa",
+   "situacao": "locado",
+   "contrato": "Típico",
+   "terminoContrato": "nov-32",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 1.31,
+   "cvm": {
+    "nomeCvm": "Caixa - Recreio dos Bandeirantes - Rio de Janeiro/RJ",
+    "enderecoCvm": "Av. das Américas, 15.545",
+    "setorInquilinoCvm": [
+     "Bancário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Caixa – Av. República do Chile, 230",
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "endereco": "Av. República do Chile, 230",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 762,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Caixa",
+   "situacao": "locado",
+   "contrato": "Típico",
+   "terminoContrato": "nov-32",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 1.24,
+   "cvm": {
+    "nomeCvm": "Caixa - Avenida Chile - Rio de Janeiro/RJ",
+    "enderecoCvm": "Av. República do Chile, nº 230",
+    "setorInquilinoCvm": [
+     "Bancário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Caixa – Rua Dias da Cruz, 28-A (Méier)",
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "endereco": "Rua Dias da Cruz, 28-A (Méier)",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 1320,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Caixa",
+   "situacao": "locado",
+   "contrato": "Típico",
+   "terminoContrato": "nov-32",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 1.16,
+   "cvm": {
+    "nomeCvm": "Caixa - Meier - Rio de Janeiro/RJ",
+    "enderecoCvm": "Rua Dias da Cruz, 28-A",
+    "setorInquilinoCvm": [
+     "Bancário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Vago – Av. Rio Branco, 115 (Ouvidor)",
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "endereco": "Av. Rio Branco, 115 (Ouvidor)",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 1343,
+   "tipo": "Imóvel Varejo",
+   "locatario": null,
+   "situacao": "vago",
+   "contrato": null,
+   "terminoContrato": null,
+   "vacanciaPct": 100,
+   "numLocatarios": 0,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 0,
+   "cvm": {
+    "nomeCvm": "- Ouvidor - Rio de Janeiro/RJ",
+    "enderecoCvm": "Av. Rio Branco, 115",
+    "setorInquilinoCvm": [
+     "Vago"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Vago – Rua Buenos Aires, 48 (Candelária)",
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "endereco": "Rua Buenos Aires, 48 (Candelária)",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 1066,
+   "tipo": "Imóvel Varejo",
+   "locatario": null,
+   "situacao": "vago",
+   "contrato": null,
+   "terminoContrato": null,
+   "vacanciaPct": 100,
+   "numLocatarios": 0,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 0,
+   "cvm": {
+    "nomeCvm": "- Candelária - Rio de Janeiro/RJ",
+    "enderecoCvm": "Rua Buenos Aires, 48",
+    "setorInquilinoCvm": [
+     "Vago"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Vago – Praça Pio X, 78",
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "endereco": "Praça Pio X, 78",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 1964,
+   "tipo": "Imóvel Varejo",
+   "locatario": null,
+   "situacao": "vago",
+   "contrato": null,
+   "terminoContrato": null,
+   "vacanciaPct": 100,
+   "numLocatarios": 0,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 0,
+   "cvm": {
+    "nomeCvm": "- Praça Pio X - Rio de Janeiro/RJ",
+    "enderecoCvm": "Praça Pio X, 78",
+    "setorInquilinoCvm": [
+     "Vago"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Vago – Rua da Quitanda, 70 (Centro)",
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "endereco": "Rua da Quitanda, 70 (Centro)",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 1797,
+   "tipo": "Imóvel Varejo",
+   "locatario": null,
+   "situacao": "vago",
+   "contrato": null,
+   "terminoContrato": null,
+   "vacanciaPct": 100,
+   "numLocatarios": 0,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 0,
+   "cvm": {
+    "nomeCvm": "- Centro - Rio de Janeiro/RJ",
+    "enderecoCvm": "Rua da Quitanda, 70",
+    "setorInquilinoCvm": [
+     "Vago"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Itaú – Av. Afrânio de Melo Franco, 131 (Leblon)",
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "endereco": "Av. Afrânio de Melo Franco, 131 (Leblon)",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 864,
+   "tipo": "Imóvel Varejo (classificação Triple A pelo gestor)",
+   "locatario": "Itaú",
+   "situacao": "locado",
+   "contrato": "Típico",
+   "terminoContrato": "mai-29",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 1.26,
+   "cvm": {
+    "nomeCvm": "Itaú - Leblon - Rio de Janeiro/RJ",
+    "enderecoCvm": "Av. Afrânio de Melo Franco, 131",
+    "setorInquilinoCvm": [
+     "Bancário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Vago – Av. Rio Branco, 311 (Presidente Wilson)",
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "endereco": "Av. Rio Branco, 311 (Presidente Wilson)",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 743,
+   "tipo": "Imóvel Varejo",
+   "locatario": null,
+   "situacao": "vago",
+   "contrato": null,
+   "terminoContrato": null,
+   "vacanciaPct": 100,
+   "numLocatarios": 0,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 0,
+   "cvm": {
+    "nomeCvm": "- Presidente Wilson - Rio de Janeiro/RJ",
+    "enderecoCvm": "Av. Rio Branco, 311-B",
+    "setorInquilinoCvm": [
+     "Vago"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Caixa – Rua Mariz e Barros, 79 (Loja, Bandeira)",
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "endereco": "Rua Mariz e Barros, 79 (Loja, Bandeira)",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 1941,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Caixa",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "nov-27",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 0.73,
+   "cvm": {
+    "nomeCvm": "Caixa - Bandeira - Rio de Janeiro/RJ",
+    "enderecoCvm": "Rua Mariz e Barros, 79",
+    "setorInquilinoCvm": [
+     "Bancário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Santander – Rua 12, 239 (Vila Santa Cecília)",
+   "cidade": "Volta Redonda",
+   "uf": "RJ",
+   "endereco": "Rua 12, 239 (Vila Santa Cecília)",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 2566,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Santander",
+   "situacao": "locado",
+   "contrato": "Típico",
+   "terminoContrato": "dez-27",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 0.72,
+   "cvm": {
+    "nomeCvm": "Santander - Vila Santa Cecília - Volta Redonda/RJ",
+    "enderecoCvm": "Rua 12, 239",
+    "setorInquilinoCvm": [
+     "Bancário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Vago – Rua 7 de Setembro, 1100 (Centro Histórico)",
+   "cidade": "Porto Alegre",
+   "uf": "RS",
+   "endereco": "Rua 7 de Setembro, 1100 (Centro Histórico)",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 2224,
+   "tipo": "Imóvel Varejo",
+   "locatario": null,
+   "situacao": "vago",
+   "contrato": null,
+   "terminoContrato": null,
+   "vacanciaPct": 100,
+   "numLocatarios": 0,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 0,
+   "cvm": {
+    "nomeCvm": "- Centro Histórico - Porto Alegre/RS",
+    "enderecoCvm": "Rua 7 de Setembro, 1100",
+    "setorInquilinoCvm": [
+     "Vago"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "GPA – Av. Barão de Itapura, 2233",
+   "cidade": "Campinas",
+   "uf": "SP",
+   "endereco": "Av. Barão de Itapura, 2233",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 3368,
+   "tipo": "Imóvel Varejo",
+   "locatario": "GPA",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "dez-29",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 0.87,
+   "cvm": {
+    "nomeCvm": "GPA - Vila Rossi e Borchi - Campinas/SP",
+    "enderecoCvm": "Av. Barão de Itapura, 2233",
+    "setorInquilinoCvm": [
+     "Alimentício"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Caixa – Av. Sesefredo Klein Doll, 12",
+   "cidade": "Embu-Guaçu",
+   "uf": "SP",
+   "endereco": "Av. Sesefredo Klein Doll, 12",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 549,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Caixa",
+   "situacao": "locado",
+   "contrato": "Típico",
+   "terminoContrato": "ago-30",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 0.07,
+   "cvm": {
+    "nomeCvm": "Caixa - Cipo Guaçu - Embu Guaçu/SP",
+    "enderecoCvm": "Rua Sesefredo Klein Doll, 12",
+    "setorInquilinoCvm": [
+     "Bancário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "GPA – Estrada do Pernambuco, 500",
+   "cidade": "Guarujá",
+   "uf": "SP",
+   "endereco": "Estrada do Pernambuco, 500",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 2490,
+   "tipo": "Imóvel Varejo",
+   "locatario": "GPA",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "dez-29",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 0.76,
+   "cvm": {
+    "nomeCvm": "GPA - Centro - Guarujá/SP",
+    "enderecoCvm": "Estrada do Pernambuco, 500",
+    "setorInquilinoCvm": [
+     "Alimentício"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Assaí – Avenida Salgado Filho, 1301, Centro",
+   "cidade": "Guarulhos",
+   "uf": "SP",
+   "endereco": "Avenida Salgado Filho, 1301, Centro",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 20952,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Assaí",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "dez-29",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 4.88,
+   "cvm": {
+    "nomeCvm": "Assaí - Guarulhos - Guarulhos/SP",
+    "enderecoCvm": "Avenida Salgado Filho, 1301 - Centro",
+    "setorInquilinoCvm": [
+     "Alimentício"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Geo Cosméticos – Rua Barão de Jundiaí, 884",
+   "cidade": "Jundiaí",
+   "uf": "SP",
+   "endereco": "Rua Barão de Jundiaí, 884",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 2653,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Geo Cosméticos",
+   "situacao": "locado",
+   "contrato": "Típico",
+   "terminoContrato": "jul-36",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 1.46,
+   "cvm": {
+    "nomeCvm": "Geo cosméticos - Centro - Jundiaí/SP",
+    "enderecoCvm": "R. Barao de Jundiai, 884",
+    "setorInquilinoCvm": [
+     "Bancário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Vago – Rua Barão de Jundiaí, 884",
+   "cidade": "Jundiaí",
+   "uf": "SP",
+   "endereco": "Rua Barão de Jundiaí, 884",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 2770,
+   "tipo": "Imóvel Varejo",
+   "locatario": null,
+   "situacao": "vago",
+   "contrato": null,
+   "terminoContrato": null,
+   "vacanciaPct": 100,
+   "numLocatarios": 0,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 23)",
+   "data": "2026-11",
+   "pctReceita": 0,
+   "cvm": {
+    "nomeCvm": "Centro - Jundiaí/SP",
+    "enderecoCvm": "R. Barao de Jundiai, 884",
+    "setorInquilinoCvm": [
+     "Vago"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Vago – Av. das Esmeraldas, 512 e R. Rubi, 371",
+   "cidade": "Osasco",
+   "uf": "SP",
+   "endereco": "Av. das Esmeraldas, 512 e R. Rubi, 371",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 831,
+   "tipo": "Imóvel Varejo",
+   "locatario": null,
+   "situacao": "vago",
+   "contrato": null,
+   "terminoContrato": null,
+   "vacanciaPct": 100,
+   "numLocatarios": 0,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 0,
+   "cvm": {
+    "nomeCvm": "Mutinga - Osasco/SP",
+    "enderecoCvm": "Avenida das Esmeraldas, 512",
+    "setorInquilinoCvm": [
+     "Vago"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Vago – Rua Senador Flaquer, 305",
+   "cidade": "Santo André",
+   "uf": "SP",
+   "endereco": "Rua Senador Flaquer, 305",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 6085,
+   "tipo": "Imóvel Varejo",
+   "locatario": null,
+   "situacao": "vago",
+   "contrato": null,
+   "terminoContrato": null,
+   "vacanciaPct": 100,
+   "numLocatarios": 0,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 0,
+   "cvm": {
+    "nomeCvm": "Centro - Santo André/SP",
+    "enderecoCvm": "Rua. Senador Flaquer, 305",
+    "setorInquilinoCvm": [
+     "Bancário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Cogna – Rua Coronel Abílio Soares, 163, Centro",
+   "cidade": "Santo André",
+   "uf": "SP",
+   "endereco": "Rua Coronel Abílio Soares, 163, Centro",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 7628,
+   "tipo": "Imóvel Educacional",
+   "locatario": "Cogna",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "jun-27",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 3.33,
+   "cvm": {
+    "nomeCvm": "Cogna - Santo André - Santo André/SP",
+    "enderecoCvm": "Rua Coronel Abílio Soares, 163, Centro",
+    "setorInquilinoCvm": [
+     "Educacional"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "M3Storage – Praça Visconde de Mauá, 20",
+   "cidade": "Santos",
+   "uf": "SP",
+   "endereco": "Praça Visconde de Mauá, 20",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 2439,
+   "tipo": "Imóvel Varejo",
+   "locatario": "M3Storage",
+   "situacao": "locado",
+   "contrato": "Típico",
+   "terminoContrato": "jun-31",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 0,
+   "cvm": {
+    "nomeCvm": "M3Storage - Centro - Santos/SP",
+    "enderecoCvm": "Praça Visconde de Mauá, 20",
+    "setorInquilinoCvm": [
+     "Outros"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "GPA – Rua Santa Filomena, 677, 687 e 697, Centro",
+   "cidade": "São Bernardo do Campo",
+   "uf": "SP",
+   "endereco": "Rua Santa Filomena, 677, 687 e 697, Centro",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 2365,
+   "tipo": "Imóvel Varejo",
+   "locatario": "GPA",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "dez-29",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 0.65,
+   "cvm": {
+    "nomeCvm": "GPA - Centro - São Bernardo do Campo/SP",
+    "enderecoCvm": "Rua Santa Filomena, nºs 677, 687 e 697, Centro",
+    "setorInquilinoCvm": [
+     "Alimentício"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Plano&Plano – Rua Marechal Deodoro, 460",
+   "cidade": "São Bernardo do Campo",
+   "uf": "SP",
+   "endereco": "Rua Marechal Deodoro, 460",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 1491,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Plano&Plano",
+   "situacao": "locado",
+   "contrato": "Típico",
+   "terminoContrato": "abr-27",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 0.57,
+   "cvm": {
+    "nomeCvm": "Plano&Plano - Centro - São Bernardo do Campo/SP",
+    "enderecoCvm": "R. Marechal Deodoro, 460",
+    "setorInquilinoCvm": [
+     "Outros"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Cogna – Avenida Doutor Rudge Ramos, 1501, Rudge Ramos",
+   "cidade": "São Bernardo do Campo",
+   "uf": "SP",
+   "endereco": "Avenida Doutor Rudge Ramos, 1501, Rudge Ramos",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 24270,
+   "tipo": "Imóvel Educacional",
+   "locatario": "Cogna",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "out-34",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 4.94,
+   "cvm": {
+    "nomeCvm": "Cogna - São Bernardo do Campo - São Bernardo do Campo/SP",
+    "enderecoCvm": "Avenida Doutor Rudge Ramos, 1501, Rudge Ramos",
+    "setorInquilinoCvm": [
+     "Educacional"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Assaí – Avenida Jorge Zarur, 100",
+   "cidade": "São José dos Campos",
+   "uf": "SP",
+   "endereco": "Avenida Jorge Zarur, 100",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 32286,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Assaí",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "dez-35",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 5.32,
+   "cvm": {
+    "nomeCvm": "Assaí - Jardim Apolo - São José dos Campos/SP",
+    "enderecoCvm": "Avenida Jorge Zarur, 100",
+    "setorInquilinoCvm": [
+     "Alimentício"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "GPA – Av. Padre Antônio José dos Santos, 872",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "endereco": "Av. Padre Antônio José dos Santos, 872",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 3820,
+   "tipo": "Imóvel Varejo",
+   "locatario": "GPA",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "dez-29",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 1.3,
+   "cvm": {
+    "nomeCvm": "GPA - Brooklin - São Paulo/SP",
+    "enderecoCvm": "Av. Padre Antônio Jose Dos Santos, 872",
+    "setorInquilinoCvm": [
+     "Alimentício"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Ânima – Rua da Consolação, 2320",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "endereco": "Rua da Consolação, 2320",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 569,
+   "tipo": "Imóvel Educacional",
+   "locatario": "Ânima",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "out-29",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 0.29,
+   "cvm": {
+    "nomeCvm": "Ânima - Consolação - São Paulo/SP",
+    "enderecoCvm": " Rua da Consolação, 2320",
+    "setorInquilinoCvm": [
+     "Educacional"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Grupo Ultra – Av. Eng. Luiz Carlos Berrini, 1307",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "endereco": "Av. Eng. Luiz Carlos Berrini, 1307",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 1032,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Grupo Ultra",
+   "situacao": "locado",
+   "contrato": "Típico",
+   "terminoContrato": "set-34",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 0.22,
+   "cvm": {
+    "nomeCvm": "Grupo Ultra - Berrini - São Paulo/SP",
+    "enderecoCvm": "Av Eng. Luiz Carlos Berrini, 1307",
+    "setorInquilinoCvm": [
+     "Academia"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Fan Food – Av. Paulista, 447, Loja",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "endereco": "Av. Paulista, 447, Loja",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 701,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Fan Food",
+   "situacao": "locado",
+   "contrato": "Típico",
+   "terminoContrato": "out-35",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 0,
+   "cvm": {
+    "nomeCvm": "- Ed. Olivetti Paulista - São Paulo/SP",
+    "enderecoCvm": "Av Paulista 447 Loja",
+    "setorInquilinoCvm": [
+     "Alimentício"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Caixa – Av. de Pinedo, 228",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "endereco": "Av. de Pinedo, 228",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 1313,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Caixa",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "nov-27",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 0.63,
+   "cvm": {
+    "nomeCvm": "Caixa - Guarapiranga - São Paulo/SP",
+    "enderecoCvm": "Av. de Pinedo, 228",
+    "setorInquilinoCvm": [
+     "Bancário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Caixa – Av. do Cursino, 1348",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "endereco": "Av. do Cursino, 1348",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 1836,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Caixa",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "nov-27",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 0.82,
+   "cvm": {
+    "nomeCvm": "Caixa - Jardim da Saúde - São Paulo/SP",
+    "enderecoCvm": "Av. do Cursino, 1348",
+    "setorInquilinoCvm": [
+     "Bancário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Caixa – Av. do Imperador, 3892",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "endereco": "Av. do Imperador, 3892",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 1025,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Caixa",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "prazo indeterminado",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 0.5,
+   "cvm": {
+    "nomeCvm": "Caixa - Imperador - São Paulo/SP",
+    "enderecoCvm": "Av. do Imperador, 3892",
+    "setorInquilinoCvm": [
+     "Bancário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Grupo Ultra – Av. Duque de Caxias, 200",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "endereco": "Av. Duque de Caxias, 200",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 2310,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Grupo Ultra",
+   "situacao": "locado",
+   "contrato": "Típico",
+   "terminoContrato": "mai-46",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 0,
+   "cvm": {
+    "nomeCvm": "- Duque de Caxias - São Paulo/SP",
+    "enderecoCvm": "Av. Duque de Caxias, 200 - Sta. Ifigênia",
+    "setorInquilinoCvm": [
+     "Academia"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Santander – Av. Liberdade, 151",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "endereco": "Av. Liberdade, 151",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 5033,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Santander",
+   "situacao": "locado",
+   "contrato": "Típico",
+   "terminoContrato": "dez-32",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 2.26,
+   "cvm": {
+    "nomeCvm": "Santander - Liberdade - São Paulo/SP",
+    "enderecoCvm": "Av. Liberdade, 151",
+    "setorInquilinoCvm": [
+     "Bancário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Vago – Av. Mateo Bei, 3286",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "endereco": "Av. Mateo Bei, 3286",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 2048,
+   "tipo": "Imóvel Varejo",
+   "locatario": null,
+   "situacao": "vago",
+   "contrato": null,
+   "terminoContrato": null,
+   "vacanciaPct": 100,
+   "numLocatarios": 0,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 1.09,
+   "cvm": {
+    "nomeCvm": "- São Mateus - São Paulo/SP",
+    "enderecoCvm": "Av. Mateo Bei, 3286",
+    "setorInquilinoCvm": [
+     "Vago"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Centauro – Av. Paulista, 1.227",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "endereco": "Av. Paulista, 1.227",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 2551,
+   "tipo": "Imóvel Varejo (classificação Triple A pelo gestor)",
+   "locatario": "Centauro",
+   "situacao": "locado",
+   "contrato": "Típico",
+   "terminoContrato": "jul-41",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 5.53,
+   "cvm": {
+    "nomeCvm": "Centauro - Paulista  - São Paulo/SP",
+    "enderecoCvm": "Av. Paulista, 1.227",
+    "setorInquilinoCvm": [
+     "Esportivo"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Grupo Ultra – Av. Paulista, 436",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "endereco": "Av. Paulista, 436",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 2857,
+   "tipo": "Imóvel Varejo (classificação Triple A pelo gestor)",
+   "locatario": "Grupo Ultra",
+   "situacao": "locado",
+   "contrato": "Típico",
+   "terminoContrato": "mai-46",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 0,
+   "cvm": {
+    "nomeCvm": "- Paulista  - São Paulo/SP",
+    "enderecoCvm": "Av. Paulista, 436",
+    "setorInquilinoCvm": [
+     "Academia"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "M3Storage – Av. Paulista, 726 – L1",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "endereco": "Av. Paulista, 726 – L1",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 693,
+   "tipo": "Imóvel Varejo",
+   "locatario": "M3Storage",
+   "situacao": "locado",
+   "contrato": "Típico",
+   "terminoContrato": "fev-27",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 0.23,
+   "cvm": {
+    "nomeCvm": "M3Storage - Nova Paulista - São Paulo/SP",
+    "enderecoCvm": "Av. Paulista, 726 - L1",
+    "setorInquilinoCvm": [
+     "Outros"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Caixa – Av. Santa Catarina, 287",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "endereco": "Av. Santa Catarina, 287",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 753,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Caixa",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "mai-30",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 0.49,
+   "cvm": {
+    "nomeCvm": "Caixa - Vila Mascote - São Paulo/SP",
+    "enderecoCvm": "Av. Santa Catarina, 287",
+    "setorInquilinoCvm": [
+     "Bancário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Goodbe – Av. Santo Amaro, 3332",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "endereco": "Av. Santo Amaro, 3332",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 618,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Goodbe",
+   "situacao": "locado",
+   "contrato": "Típico",
+   "terminoContrato": "set-34",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 0,
+   "cvm": {
+    "nomeCvm": "Goodbe - Monções - São Paulo/SP",
+    "enderecoCvm": "Av. Sto. Amaro, 3332",
+    "setorInquilinoCvm": [
+     "Academia"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Caixa – Av. Vereador João Batista Fitipaldi, 115, Vila Maluf",
+   "cidade": "Suzano",
+   "uf": "SP",
+   "endereco": "Av. Vereador João Batista Fitipaldi, 115, Vila Maluf",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 576,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Caixa",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "dez-29",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 0.38,
+   "cvm": {
+    "nomeCvm": "Caixa - Parque Maria Helena - Suzano/SP",
+    "enderecoCvm": "Avenida Vereador João Batista Fitipaldi, 115",
+    "setorInquilinoCvm": [
+     "Bancário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Pernambucanas – Avenida Rui Barbosa, 205, Loja, Centro",
+   "cidade": "Assis",
+   "uf": "SP",
+   "endereco": "Avenida Rui Barbosa, 205, Loja, Centro",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 2267,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Pernambucanas",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "out-35",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 0.67,
+   "cvm": {
+    "nomeCvm": "Pernambucanas - Assis - São Paulo/SP",
+    "enderecoCvm": "Avenida Rui Barbosa, 205, Loja, Centro",
+    "setorInquilinoCvm": [
+     "Vestuário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Caixa – Estrada de Taipas, 355",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "endereco": "Estrada de Taipas, 355",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 1335,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Caixa",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "prazo indeterminado",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 0.77,
+   "cvm": {
+    "nomeCvm": "Caixa - Taipas - São Paulo/SP",
+    "enderecoCvm": "Estrada de Taipas, 355",
+    "setorInquilinoCvm": [
+     "Bancário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Caixa – Largo Páteo do Colégio, 1",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "endereco": "Largo Páteo do Colégio, 1",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 1221,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Caixa",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "nov-29",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 0.9,
+   "cvm": {
+    "nomeCvm": "Caixa - Páteo do Colégio - São Paulo/SP",
+    "enderecoCvm": "Lg. Páteo do Colégio, 1",
+    "setorInquilinoCvm": [
+     "Bancário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "M3Storage – Rua dos Italianos, 609",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "endereco": "Rua dos Italianos, 609",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 521,
+   "tipo": "Imóvel Varejo",
+   "locatario": "M3Storage",
+   "situacao": "locado",
+   "contrato": "Típico",
+   "terminoContrato": "jun-31",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 0,
+   "cvm": {
+    "nomeCvm": "M3Storage - Italianos - São Paulo/SP",
+    "enderecoCvm": "Rua dos Italianos, 609",
+    "setorInquilinoCvm": [
+     "Outros"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Vago – Rua Paes Leme, 250",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "endereco": "Rua Paes Leme, 250",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 910,
+   "tipo": "Imóvel Varejo",
+   "locatario": null,
+   "situacao": "vago",
+   "contrato": null,
+   "terminoContrato": null,
+   "vacanciaPct": 100,
+   "numLocatarios": 0,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 0.23,
+   "cvm": {
+    "nomeCvm": "Pinheiros - São Paulo/SP",
+    "enderecoCvm": "Rua Paes Leme, 250/258",
+    "setorInquilinoCvm": [
+     "Vago"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Caixa – Rua Pedro Vicente, 222",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "endereco": "Rua Pedro Vicente, 222",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 814,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Caixa",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "nov-29",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 0.8,
+   "cvm": {
+    "nomeCvm": "Caixa - Pedro Vicente - São Paulo/SP",
+    "enderecoCvm": "R. Pedro Vicente, 222",
+    "setorInquilinoCvm": [
+     "Bancário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "GPA – Rua Alves Guimarães, 50",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "endereco": "Rua Alves Guimarães, 50",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 2667,
+   "tipo": "Imóvel Varejo (classificação Triple A pelo gestor)",
+   "locatario": "GPA",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "dez-35",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 0.81,
+   "cvm": {
+    "nomeCvm": "GPA - Pinheiros  - São Paulo/SP",
+    "enderecoCvm": "Rua Alves Guimarães, 50",
+    "setorInquilinoCvm": [
+     "Alimentício"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Pernambucanas – Rua Major Claudiano, 1800, Loja, Centro",
+   "cidade": "Franca",
+   "uf": "SP",
+   "endereco": "Rua Major Claudiano, 1800, Loja, Centro",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 4360,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Pernambucanas",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "out-37",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 1.43,
+   "cvm": {
+    "nomeCvm": "Pernambucanas - Franca - São Paulo/SP",
+    "enderecoCvm": "Rua Major Claudiano, 1800, Loja, Centro",
+    "setorInquilinoCvm": [
+     "Vestuário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Renner – Rua Oscar Freire, 585, Jardins",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "endereco": "Rua Oscar Freire, 585, Jardins",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 2045,
+   "tipo": "Imóvel Varejo (classificação Triple A pelo gestor)",
+   "locatario": "Renner",
+   "situacao": "locado",
+   "contrato": "Típico",
+   "terminoContrato": "out-33",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 3.49,
+   "cvm": {
+    "nomeCvm": "Renner - Oscar Freire - São Paulo/SP",
+    "enderecoCvm": "Rua Oscar Freire, 585, Jardins",
+    "setorInquilinoCvm": [
+     "Vestuário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "GPA – Rua Serra do Japi, 647",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "endereco": "Rua Serra do Japi, 647",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 5161,
+   "tipo": "Imóvel Varejo",
+   "locatario": "GPA",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "dez-35",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 1.8,
+   "cvm": {
+    "nomeCvm": "GPA - Tatuapé - São Paulo/SP",
+    "enderecoCvm": "Rua Serra do Japi, 647",
+    "setorInquilinoCvm": [
+     "Alimentício"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Pernambucanas – Rua Sete, 825, Loja, Centro",
+   "cidade": "Santa Fé do Sul",
+   "uf": "SP",
+   "endereco": "Rua Sete, 825, Loja, Centro",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 1020,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Pernambucanas",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "out-31",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 0.29,
+   "cvm": {
+    "nomeCvm": "Pernambucanas - Santa Fé do Sul - São Paulo/SP",
+    "enderecoCvm": "Rua Sete, 825, Loja, Centro",
+    "setorInquilinoCvm": [
+     "Vestuário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Pernambucanas – Rua Silva Bueno, 2374, Loja, Ipiranga",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "endereco": "Rua Silva Bueno, 2374, Loja, Ipiranga",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 1000,
+   "tipo": "Imóvel Varejo",
+   "locatario": "Pernambucanas",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "out-31",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 0.62,
+   "cvm": {
+    "nomeCvm": "Pernambucanas - Ipiranga - São Paulo/SP",
+    "enderecoCvm": "Rua Silva Bueno, 2374, Loja, Ipiranga",
+    "setorInquilinoCvm": [
+     "Vestuário"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Portobello – Alameda Gabriel Monteiro, 1193",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "endereco": "Alameda Gabriel Monteiro, 1193",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 1645,
+   "tipo": "Imóvel Varejo (classificação Triple A pelo gestor)",
+   "locatario": "Portobello",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "fev-46",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 3.04,
+   "cvm": {
+    "nomeCvm": "Portobello - Jardins - São Paulo/SP",
+    "enderecoCvm": "Alameda Gabriel Monteiro, 1193",
+    "setorInquilinoCvm": [
+     "Casa e Construção"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "PBKids – Avenida Rebouças, 2538",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "endereco": "Avenida Rebouças, 2538",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 455,
+   "tipo": "Imóvel Varejo (classificação Triple A pelo gestor)",
+   "locatario": "PBKids",
+   "situacao": "locado",
+   "contrato": "Atípico",
+   "terminoContrato": "dez-27",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 0.24,
+   "cvm": {
+    "nomeCvm": "PBKids - Avenida Rebouças - São Paulo/SP",
+    "enderecoCvm": "Avenida Rebouças, nº 2538, São Paulo/SP",
+    "setorInquilinoCvm": [
+     "Outros"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   }
+  },
+  {
+   "nome": "Diversos – Rua Maria Antônia, 140, Higienópolis (Pátio Maria Antônia)",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "endereco": "Rua Maria Antônia, 140, Higienópolis (Pátio Maria Antônia)",
+   "enderecoFonte": "Relatório Gerencial nov/2026, anexo Portfólio do Fundo (p. 23-24), FNET 1414814",
+   "abl": 1820,
+   "tipo": "Imóvel Varejo (classificação Triple A pelo gestor)",
+   "locatario": "Diversos",
+   "situacao": "locado",
+   "contrato": "Típico",
+   "terminoContrato": "nov-34",
+   "vacanciaPct": 0,
+   "numLocatarios": 1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (página 24)",
+   "data": "2026-11",
+   "pctReceita": 1.36,
+   "cvm": {
+    "nomeCvm": "Pátio Maria Antônia - Higienópolis - São Paulo/SP",
+    "enderecoCvm": "Rua Maria Antônia, 140, Higienópolis, São Paulo/SP",
+    "setorInquilinoCvm": [
+     "Outros"
+    ],
+    "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "foto": {
+    "relatorio": "gerencial_nov26",
+    "pagina": 25,
+    "arquivo": "p25_Image570.jpg",
+    "legenda": "Pátio Maria Antônia: o ativo do fundo RBVA11 em Higienópolis (01/07/2026)",
+    "observacao": "É a miniatura do vídeo \"Pátio Maria Antônia\" que o relatório traz na p. 25; mostra o prédio com Subway, Smart Fit e McDonald's. Única foto do relatório que se liga com certeza a um imóvel."
+   }
+  }
+ ],
+ "observacaoImoveis": "O anexo do relatório tem 77 linhas para 74 imóveis: o prédio de Curitiba (Rua Monsenhor Celso, 154) aparece em 3 linhas (Confialtiva, vago e Panvel) e o de Jundiaí (Rua Barão de Jundiaí, 884) em 2. No informe da CVM o prédio de Curitiba está com o endereço Rua Marechal Deodoro, 195; casado pelo nome.",
+ "fotosOficiais": {
+  "resultado": "Das imagens extraídas do PDF (17 arquivos, contando as menores), só uma se liga com certeza a um imóvel: p. 25 índice 2 (miniatura do vídeo do Pátio Maria Antônia, Higienópolis). As demais são capa, mapa e miniaturas de vídeos e recortes de imprensa (p. 25-26) e ficaram de fora.",
+  "observacao": "As fotos NÃO foram copiadas para o repositório (público); ficam em %LOCALAPPDATA%/HoldingPP/pdfs/RBVA11/. Cópia só com o sim do dono."
+ },
+ "imoveisEmAquisicao": [],
+ "naoConfirmadoImovel": "O relatório não abre o imóvel que será vendido por R$ 88,7 milhões. O relatório também não traz aluguel por imóvel nem a divisão de receita por contrato: o peso por imóvel vem do informe trimestral da CVM (30/09/2026) e só existe onde o endereço do anexo casa com o do informe. As linhas de um mesmo prédio compartilham a mesma linha do informe. O informe da CVM ainda lista imóveis que o anexo do relatório de novembro não tem.",
+ "locatariosFundo": [
+  {
+   "nome": "Cogna",
+   "pctReceita": 27.3,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 18, receita por locatário)"
+  },
+  {
+   "nome": "Caixa Econômica Federal",
+   "pctReceita": 18.5,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 18, receita por locatário)"
+  },
+  {
+   "nome": "Assaí",
+   "pctReceita": 10.6,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 18, receita por locatário)"
+  },
+  {
+   "nome": "GPA (Pão de Açúcar)",
+   "pctReceita": 8.2,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 18, receita por locatário)"
+  },
+  {
+   "nome": "Centauro",
+   "pctReceita": 5.8,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 18, receita por locatário)"
+  },
+  {
+   "nome": "Estácio",
+   "pctReceita": 5.1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 18, receita por locatário)"
+  },
+  {
+   "nome": "Pernambucanas",
+   "pctReceita": 3.7,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 18, receita por locatário)"
+  },
+  {
+   "nome": "Renner",
+   "pctReceita": 3.6,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 18, receita por locatário)"
+  },
+  {
+   "nome": "Portobello",
+   "pctReceita": 3.2,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 18, receita por locatário)"
+  },
+  {
+   "nome": "Santander",
+   "pctReceita": 3.1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 18, receita por locatário)"
+  },
+  {
+   "nome": "Grupo Ultra",
+   "pctReceita": 2.5,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 18, receita por locatário)"
+  },
+  {
+   "nome": "Super Nosso",
+   "pctReceita": 1.6,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 18, receita por locatário)"
+  },
+  {
+   "nome": "Geo Cosméticos",
+   "pctReceita": 1.5,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 18, receita por locatário)"
+  },
+  {
+   "nome": "Itaú",
+   "pctReceita": 1.3,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 18, receita por locatário)"
+  },
+  {
+   "nome": "Outros",
+   "pctReceita": 4.0,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 18, receita por locatário)"
+  }
+ ],
+ "contratos": {
+  "tipicoPct": 16.8,
+  "atipicoPct": 83.2,
+  "tipicoAtipicoBase": "Calculado pelo especialista a partir do anexo (p. 23-24): área locada (excluídos os vagos), não receita. O relatório não publica a divisão típico/atípico por receita.",
+  "vencimentos": [
+   {
+    "ano": "2027",
+    "pctReceita": 7.5
+   },
+   {
+    "ano": "2028",
+    "pctReceita": 0.8
+   },
+   {
+    "ano": "2029",
+    "pctReceita": 33.9
+   },
+   {
+    "ano": "2030",
+    "pctReceita": 0.9
+   },
+   {
+    "ano": "2031",
+    "pctReceita": 1.6
+   },
+   {
+    "ano": "2032",
+    "pctReceita": 19.1
+   },
+   {
+    "ano": "2033",
+    "pctReceita": 3.7
+   },
+   {
+    "ano": "2034",
+    "pctReceita": 7.3
+   },
+   {
+    "ano": "depois de 2034",
+    "pctReceita": 25.4
+   }
+  ],
+  "indices": [
+   {
+    "indice": "IPCA",
+    "pctReceita": 77.3
+   },
+   {
+    "indice": "IGP-M",
+    "pctReceita": 22.7
+   }
+  ],
+  "revisionalPorAno": null,
+  "mesReajustePctReceita": null,
+  "multaRescisoria": null,
+  "waultAnos": 6.2,
+  "observacao": "O relatório traz o cronograma de reajuste por mês e por índice como gráfico (p. 18), de leitura ambígua; não foi transcrito. Revisional por ano e multa rescisória: o relatório não informa.",
+  "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 5, 18, 23-24)",
+  "data": "2026-11"
+ },
+ "historicoImoveis": [
+  {
+   "data": "2026-11",
+   "evento": "recebimento de vendas",
+   "imovel": "São Gonçalo Centro R$ 4,26 mi; Nilo Peçanha R$ 0,31 mi; São Gonçalo Alcântara R$ 0,15 mi",
+   "valor": "R$ 4,72 mi",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 5 e 10)"
+  },
+  {
+   "data": "2026-12 (previsto)",
+   "evento": "venda em diligência",
+   "imovel": "não identificado no relatório",
+   "valor": "R$ 88,7 mi (carta de intenções de out/26)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 8)"
+  },
+  {
+   "data": "a receber",
+   "evento": "parcelas de vendas",
+   "imovel": "Haddock Lobo R$ 5,03 mi (1S27); cotas Iguatemi R$ 1,50 mi; São Gonçalo Alcântara R$ 1,65 mi",
+   "valor": "R$ 8,18 mi no total",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 10)"
+  }
+ ],
+ "porEstado": [
+  {
+   "uf": "SP",
+   "qtd": 45,
+   "abl": 165153,
+   "ablPct": 55.1
+  },
+  {
+   "uf": "RJ",
+   "qtd": 17,
+   "abl": 37537,
+   "ablPct": 12.5
+  },
+  {
+   "uf": "MG",
+   "qtd": 3,
+   "abl": 35698,
+   "ablPct": 11.9
+  },
+  {
+   "uf": "MA",
+   "qtd": 1,
+   "abl": 26182,
+   "ablPct": 8.7
+  },
+  {
+   "uf": "MT",
+   "qtd": 1,
+   "abl": 14556,
+   "ablPct": 4.9
+  },
+  {
+   "uf": "PE",
+   "qtd": 2,
+   "abl": 6856,
+   "ablPct": 2.3
+  },
+  {
+   "uf": "CE",
+   "qtd": 2,
+   "abl": 4956,
+   "ablPct": 1.7
+  },
+  {
+   "uf": "PR",
+   "qtd": 4,
+   "abl": 4139,
+   "ablPct": 1.4
+  },
+  {
+   "uf": "DF",
+   "qtd": 1,
+   "abl": 2601,
+   "ablPct": 0.9
+  },
+  {
+   "uf": "RS",
+   "qtd": 1,
+   "abl": 2224,
+   "ablPct": 0.7
+  }
+ ],
+ "porEstadoFonte": "Calculado pelo especialista sobre a ABL do anexo (p. 23-24), 74 imóveis. Pela receita o relatório traz: SP 57%, RJ 20%, MG 11%, MA 5%, MT 4%, PR 1%, PE 1%, DF 1%, CE 0% (p. 17).",
+ "dadosFundo": {
+  "nome": "Rio Bravo Renda Varejo Fundo de Investimento Imobiliário (RBVA11)",
+  "cnpj": "15.576.907/0001-70",
+  "segmento": "Renda urbana e varejo de rua",
+  "gestao": "Ativa (desde mai/2018)",
+  "inicioFuncionamento": "2012-11-01",
+  "gestora": "Rio Bravo Investimentos",
+  "administrador": "Rio Bravo Investimentos",
+  "taxaAdm": "0,651% ao ano sobre o valor de mercado (mínimo mensal R$ 64.170,04)",
+  "cotistas": 95947,
+  "cotasEmitidas": 165268143,
+  "emissoes": 6,
+  "patrimonioLiquido": "R$ 1.754.870.910,84 (ref. out/26)",
+  "valorMercado": "R$ 1,36 bi",
+  "liquidezDiaria": "R$ 2,15 mi",
+  "alocacao": "imóveis 99,3% / FIIs 0,7% (LASC11 e SHPH11)",
+  "tipologia": "renda urbana 51,2% / educacional 24,7% / varejo triple A 23,3% / FIIs 0,7% (% do ativo)",
+  "balanco": "ativo R$ 2.008,51 mi (imóveis 1.930,77; FIIs 13,71; renda fixa e caixa 18,40; a receber 45,63); passivo R$ 253,64 mi (CRIs 199,57)",
+  "cris": [
+   {
+    "codigo": "CRI Estácio",
+    "devedor": "não informado no relatório (imóvel Estácio)",
+    "indexador": "IPCA",
+    "taxa": "IPCA + 8,15%",
+    "vencimento": "fev/2032",
+    "saldo": "R$ 36,8 mi",
+    "pctPL": null,
+    "ltv": "não confirmado",
+    "garantias": "não confirmado",
+    "risco": "sem atraso informado"
+   },
+   {
+    "codigo": "CRI GPA 345",
+    "devedor": "não informado",
+    "indexador": "IPCA",
+    "taxa": "IPCA + 5,30%",
+    "vencimento": "dez/2029",
+    "saldo": "R$ 49,9 mi",
+    "pctPL": null,
+    "ltv": "não confirmado",
+    "garantias": "não confirmado",
+    "risco": "vence no mesmo ano dos contratos GPA (2029)"
+   },
+   {
+    "codigo": "CRI GPA 346",
+    "devedor": "não informado",
+    "indexador": "IPCA",
+    "taxa": "IPCA + 5,60%",
+    "vencimento": "dez/2035",
+    "saldo": "R$ 98,5 mi",
+    "pctPL": null,
+    "ltv": "não confirmado",
+    "garantias": "não confirmado",
+    "risco": "maior CRI do fundo"
+   },
+   {
+    "codigo": "CRI OPEA SBC 81",
+    "devedor": "não informado",
+    "indexador": "IPCA",
+    "taxa": "IPCA + 4,48%",
+    "vencimento": "nov/2027",
+    "saldo": "R$ 9,4 mi",
+    "pctPL": null,
+    "ltv": "não confirmado",
+    "garantias": "não confirmado",
+    "risco": "vence em 2027"
+   },
+   {
+    "codigo": "CRI Santo André",
+    "devedor": "não informado",
+    "indexador": "IPCA",
+    "taxa": "IPCA + 6,00%",
+    "vencimento": "jul/2027",
+    "saldo": "R$ 4,1 mi",
+    "pctPL": null,
+    "ltv": "não confirmado",
+    "garantias": "não confirmado",
+    "risco": "vence em 2027"
+   }
+  ],
+  "crisObservacao": "Total de 11,32% do PL (p. 20). Pagamento mensal; a gestão não prevê pré-pagamento. Amortização anual (R$ mi): 2027 ≈ 40, 2028 ≈ 31, 2029 ≈ 33."
+ },
+ "fontes": [
+  {
+   "descricao": "Relatório Gerencial RBVA11 novembro/2026 (27 páginas, lido inteiro)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814",
+   "data": "2026-12-17"
+  },
+  {
+   "descricao": "CVM, informe trimestral de FII, ref. 30/09/2026 (endereços e peso por imóvel)",
+   "url": "fundamentos/RBVA11.json",
+   "data": "2026-11-13"
+  },
+  {
+   "descricao": "carteira_dados.json (consenso do Comitê e valuation da casa)",
+   "url": "carteira_dados.json",
+   "data": "2026-12-26"
+  }
+ ],
+ "gordonFrases": [
+  "Método (Gordon sobre o recorrente): rendimento recorrente por cota × 12 × (1 + g) ÷ (Ke − g), Com recorrente de R$ 0,066/mês, Ke de 14% e g de 2%, o valor justo dá R$ 6,73 por cota (fonte: carteira_dados.json → val, calculado pelo valuation.ps1, 26/12/2026).",
+  "Preço máximo de compra com a margem de 20% do piso de FIIs: R$ 5,38, A cota fechou a R$ 7,77 (preço-base do Comitê, 23/12/2026), margem de segurança de -15,4% pelo modelo.",
+  "Dividend yield: 10,2% sobre o recorrente e 13,9% sobre o que o fundo paga; P/VP 0,73; cobertura do pago pelo recorrente 73%,",
+  "Leitura humana: o Gordon com Ke de 14% é um piso conservador, não um preço-alvo. Quando o valor justo fica abaixo do preço (margem negativa), a cota pode até estar barata contra o patrimônio (P/VP < 1), mas o modelo diz que o mercado já paga o recorrente com folga pequena. O consenso do Comitê calibra o peso (teto de exposição) em vez de travar."
+ ],
+ "naoConfirmado": [
+  "LTV e garantias de cada CRI e o devedor de cada série: o relatório só traz taxa, vencimento e saldo.",
+  "Qual é o imóvel da venda de R$ 88,7 milhões.",
+  "Divisão típico × atípico por receita, revisionais por ano e multa rescisória: o relatório não informa.",
+  "Aluguel por imóvel: o relatório não informa.",
+  "Cronograma de reajuste por mês (gráfico ambíguo na p. 18): não transcrito.",
+  "Rendimento do 1S27 (guidance): ainda não divulgado."
+ ],
+ "pdfsLidos": [
+  {
+   "documento": "Relatório Gerencial RBVA11 – novembro/2026",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814",
+   "data": "2026-12-17",
+   "paginasLidas": "1 a 27 (todas, texto e imagem de cada página)",
+   "naoConseguiLer": []
+  }
+ ]
+}

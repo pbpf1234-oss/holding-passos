@@ -1,0 +1,151 @@
+{
+  "ticker": "BBAS3",
+  "data": "2026-12-26",
+  "autor": "Basalto (especialista de Bancos)",
+  "conversa": {
+    "oQueFaz": "O Banco do Brasil é um banco controlado pela União (o governo federal). Ele empresta dinheiro a pessoas e a empresas, atende o governo e financia a agricultura. O crédito ao agronegócio é a parte que mais pesa no risco hoje. A carteira de crédito é dividida em pessoa física, empresas e agro, e é nessas três frentes que o banco mede a inadimplência. Esta descrição é do especialista; o banco não foi medido por receita por produto (veja \"não confirmado\").",
+    "comoGanhaDinheiro": "Como todo banco, ele ganha na diferença entre o que cobra de quem toma emprestado e o que paga a quem deposita ou empresta a ele. Isso se chama margem financeira. Soma a isso tarifas e seguros. Do ganho, ele desconta o que reserva para calotes (o custo do crédito) e as despesas. Quando muita gente deixa de pagar, a reserva sobe e o lucro encolhe. É o que está acontecendo, principalmente no agro.",
+    "ultimoResultado": "No 3T26 (julho a setembro de 2026) o lucro que ficou com os acionistas foi de R$ 981,7 milhões (CVM). Foi o menor dos últimos 11 trimestres. Um ano antes, no 3T25, tinha sido de R$ 2.237 milhões. Nos 12 meses até setembro, o lucro dos acionistas foi de R$ 11,02 bilhões, contra R$ 29,86 bilhões em 2023. Segundo a análise da Genial sobre o relatório do banco (11/11/2026), esse lucro só apareceu por causa de um crédito de imposto de R$ 3,1 bilhões, e o lucro antes do imposto teria sido negativo em R$ 832 milhões. A DRE da CVM mostra um número diferente nessa linha (mais de R$ 1,7 bilhão positivo), e eu não consegui conciliar as duas versões. O banco também cortou a previsão de lucro de 2026 para R$ 9 a 11 bilhões. A inadimplência acima de 90 dias foi de 6,08% da carteira.",
+    "oQueEstaBom": [
+      "O banco ainda dá lucro, mesmo fraco: R$ 11,02 bilhões em 12 meses até setembro de 2026 (CVM). Não é prejuízo.",
+      "O capital está acima do mínimo. O capital principal (CET1, o dinheiro 'de verdade' que protege o banco de perdas) é de 10,80% e o índice de Basileia é de 13,45% (Genial, 11/11/2026, sobre o relatório do banco). O próprio banco mira 10,5%, com piso de 10%.",
+      "A reserva para calotes cobre 137,8% do que está atrasado há mais de 90 dias. Quer dizer: há mais dinheiro separado do que o atraso medido (Genial, 11/11/2026).",
+      "A ação está barata em relação ao patrimônio: custa 0,46 vez o valor patrimonial (P/VP). O mercado paga R$ 0,46 por cada R$ 1,00 do patrimônio do acionista. Isso só é bom se o lucro voltar.",
+      "O dinheiro que o banco devolve ao acionista continua sendo pago, embora pouco: R$ 0,5727 por ação nos últimos 12 meses (Status Invest, 26/12/2026)."
+    ],
+    "oQuePreocupa": [
+      "A qualidade do lucro. O lucro do 3T26 só existe por um crédito de imposto de R$ 3,1 bilhões, segundo a Genial. Sem ele, o banco teria perdido dinheiro antes de pagar imposto.",
+      "A inadimplência de 6,08% é alta. Por tipo: pessoa física 9,14%, empresas 3,44% e agro 6,92% (Genial, 11/11/2026). No 3T25 era 4,51%.",
+      "O agro ainda piora. Em outubro, só 66% da carteira estava 'pontualizada', que é o jeito do banco dizer quanto do agro paga em dia. O banco avisou que o custo de crédito do 4T26 será maior.",
+      "O retorno sobre o patrimônio (ROE) caiu para cerca de 5,9% em 12 meses (CVM). Em 2023 era 17,6%. Um banco que rende 5,9% quando o investidor exige 15% ao ano, no mínimo, não cria valor.",
+      "O dividendo está no mínimo. O banco pagou 25% do lucro em 2026 e diz que pagará só o mínimo legal em 2027.",
+      "O governo é o dono. Uma capitalização pelo Tesouro, que significa o governo botar dinheiro novo no banco, diluiria o acionista. Hoje não há anúncio disso, mas é o gatilho de Quarentena.",
+      "A ação caiu 37% de setembro a dezembro de 2026, de R$ 23,07 para R$ 14,44 (Yahoo, fechamento mensal). A causa da queda de dezembro não foi confirmada em fonte oficial."
+    ],
+    "indicadores": [
+      {
+        "nome": "Preço",
+        "valor": "R$ 14,44",
+        "fonte": "Status Invest, 26/12/2026; Yahoo Finance (cotacoes_longas.json), fechamento de dezembro de 2026",
+        "frase": "É o preço do Comitê. Hoje vale 66% do preço de dezembro de 2025 (R$ 21,92)."
+      },
+      {
+        "nome": "Lucro por ação (LPA) 12 meses",
+        "valor": "R$ 1,93 (CVM). A base do motor usa R$ 1,57",
+        "fonte": "CVM, fundamentos/BBAS3.json (lucro dos controladores R$ 11,02 bi ÷ 5.709 mi de ações, 12 meses até 30/09/2026). Motor: carteira_dados.json, premissa lpa 1,57",
+        "frase": "O lucro por ação é o lucro dividido pelo número de ações. O R$ 1,57 que o motor usa é o piso da previsão do banco para 2026, e não o valor dos últimos 12 meses. O número medido pela CVM é R$ 1,93. Outras fontes mostram cerca de R$ 2,47 a R$ 2,50 (Status Invest, 26/12/2026) e eu não consegui explicar a diferença."
+      },
+      {
+        "nome": "P/L (preço ÷ lucro por ação)",
+        "valor": "9,2x (motor); 7,5x (com LPA da CVM)",
+        "fonte": "Motor: carteira_dados.json (R$ 14,44 ÷ R$ 1,57). Cálculo do especialista: R$ 14,44 ÷ R$ 1,93",
+        "frase": "O P/L diz em quantos anos o lucro, se ficasse igual, pagaria o preço da ação. Está baixo, mas o lucro está caindo, e por isso o P/L baixo não quer dizer 'barato'."
+      },
+      {
+        "nome": "P/VP (preço ÷ patrimônio por ação)",
+        "valor": "0,46x",
+        "fonte": "Motor: carteira_dados.json (R$ 14,44 ÷ VPA R$ 31,63). CVM: patrimônio dos controladores R$ 186,15 bi, 30/09/2026",
+        "frase": "A ação vale menos da metade do patrimônio contábil. Isso acontece quando o mercado acha que o patrimônio rende pouco ou que há prejuízos escondidos no crédito."
+      },
+      {
+        "nome": "ROE (retorno sobre o patrimônio) 12 meses",
+        "valor": "5,9% (CVM); 2,8% no 3T26 segundo o banco",
+        "fonte": "CVM, fundamentos/BBAS3.json (ROE 12m = 0,0592); Genial, 11/11/2026 (ROE reportado 2,8% no trimestre)",
+        "frase": "O ROE mostra quanto o banco ganha para cada R$ 100 do patrimônio do acionista. Aqui são R$ 5,90 em 12 meses. Em 2023 eram R$ 17,60. O motor da casa usa 4,96% (R$ 1,57 ÷ R$ 31,63)."
+      },
+      {
+        "nome": "Inadimplência acima de 90 dias (NPL 90)",
+        "valor": "6,08%",
+        "fonte": "Genial Analisa BBAS3 3T26, 11/11/2026, sobre o relatório do banco",
+        "frase": "É a parte dos empréstimos que está atrasada há mais de 90 dias. Subiu de 4,51% no 3T25. Pessoa física 9,14%, empresas 3,44%, agro 6,92%."
+      },
+      {
+        "nome": "Capital principal (CET1) e Basileia",
+        "valor": "10,80% e 13,45%",
+        "fonte": "Genial Analisa BBAS3 3T26, 11/11/2026, sobre o relatório do banco",
+        "frase": "É o colchão do banco para absorver perdas. O mínimo que o banco mesmo se impõe é de 10,0% a 10,5% de capital principal. Hoje está poucos décimos acima."
+      },
+      {
+        "nome": "Cobertura da inadimplência",
+        "valor": "137,8%",
+        "fonte": "Genial Analisa BBAS3 3T26, 11/11/2026",
+        "frase": "O banco já separou R$ 1,38 para cada R$ 1,00 de crédito atrasado há mais de 90 dias. Quanto maior, mais protegido. Se cair, o banco terá de reservar mais e o lucro sofre."
+      },
+      {
+        "nome": "Dividendo por ação (DPA) 12 meses",
+        "valor": "R$ 0,5727 (realizado). Motor usa R$ 0,40",
+        "fonte": "Status Invest BBAS3, 26/12/2026 (realizado). Motor: carteira_dados.json, DPA 0,40 = 25% do LPA de 2026",
+        "frase": "Foi o que o banco pagou nos últimos 12 meses. O motor usa R$ 0,40 porque o banco só vai pagar 25% do lucro em 2026. O rendimento em dividendos (DY) é de cerca de 2,8% sobre R$ 14,44."
+      },
+      {
+        "nome": "Payout (parte do lucro que vira dividendo)",
+        "valor": "25% em 2026 e só o mínimo em 2027",
+        "fonte": "Genial Analisa BBAS3 3T26, 11/11/2026, sobre o relatório do banco",
+        "frase": "Em 2023 o banco pagou 51% do lucro e em 2025 pagou 68% (CVM: dividendos pagos ÷ lucro dos controladores). Agora o banco guarda mais dinheiro para se proteger."
+      }
+    ],
+    "oQueFazer": "AGUARDAR BBAS3. O Comitê de hoje mantém o Banco do Brasil com teto de exposição de apenas 1% do patrimônio, sem aporte novo e sem venda. A posição já é de cerca de 5% do patrimônio, bem acima do teto. O motivo: o lucro só aparece por causa de um crédito de imposto, o capital principal caiu para 10,80%, o agro ainda gera calotes e o dividendo está no mínimo. Não é caso de vender, porque o banco não corre risco de quebra: tem capital acima do mínimo e lucro positivo. Mas também não é hora de comprar mais. O preço máximo que o motor aceita é R$ 4,26, muito abaixo dos R$ 14,44 de hoje (veja a explicação do DCF). A Quarentena (bloqueio total) só vem se o Tesouro colocar dinheiro novo no banco, se o capital principal cair abaixo de 10,0% ou se o lucro antes do imposto for negativo no 4T26 e no 1T27. Se só o 4T26 for negativo, o teto cai para 0,5%. O teto sobe para 2% se o agro melhorar e o capital principal ficar acima de 11%."
+  },
+  "dcfSimples": {
+    "frases": [
+      "O DCF (fluxo de caixa descontado) pergunta: quanto dinheiro o banco deve gerar para o acionista nos próximos 10 anos, trazido a valor de hoje? Para banco, o motor usa o lucro por ação e desconta a parte que o banco precisa guardar para crescer.",
+      "O motor parte de um lucro de R$ 1,57 por ação, que é o piso da previsão do banco para 2026. Considera que o ROE é de 4,96% (R$ 1,57 ÷ patrimônio por ação de R$ 31,63). Como o banco rende pouco, ele precisa reter quase 60% do lucro para crescer 3% ao ano. Sobra para o acionista só R$ 0,64 por ação no primeiro ano, subindo até R$ 0,84 no décimo ano.",
+      "A taxa de desconto é de 15% ao ano. É o retorno que a casa exige de uma ação de banco. A conta soma os 10 anos de fluxos (R$ 3,56 por ação) mais o valor depois do 10º ano (R$ 1,77 por ação). O total, o DCF do motor, é de R$ 5,33 por ação.",
+      "O Comitê pede uma margem de segurança de 20%: só compra se o preço estiver 20% abaixo do DCF. Isso dá R$ 4,26 por ação. O preço de hoje, R$ 14,44, é cerca de 3,4 vezes esse preço máximo. Pelo DCF do motor, o BBAS3 está caro, mesmo com o P/VP baixo.",
+      "É preciso entender o limite dessa conta: ela toma o ROE baixo de hoje como se fosse para sempre. Se o banco voltar a render 15% ou mais (como em 2022 e 2023, quando rendeu 17%), o DCF sobe muito. É por isso que o P/VP está em 0,46 e o motor em R$ 5,33: o mercado paga mais que o motor porque aposta que o lucro vai voltar.",
+      "Conta de ilustração, que não é previsão: se usássemos o lucro por ação de 12 meses da CVM (R$ 1,93) e o ROE da CVM (5,92%), o mesmo método daria cerca de R$ 8,17 por ação. Ainda abaixo do preço de R$ 14,44. Para o DCF chegar ao preço de hoje, o ROE teria de subir e se manter bem acima de 10% por muitos anos.",
+      "O que faria a conta subir: agro voltando a pagar em dia, custo de crédito caindo, lucro antes do imposto positivo sem crédito de imposto e capital principal acima de 11%.",
+      "O que faria a conta cair: capitalização pelo Tesouro (mais ações, lucro dividido por mais gente), nova queda do lucro, dividendo ainda menor e capital principal abaixo de 10,0%."
+    ],
+    "numeros": {
+      "precoMercado": 14.44,
+      "dataPreco": "2026-12-26",
+      "lpaUsadoNoMotor": 1.57,
+      "lpa12mCVM": 1.93,
+      "vpaUsadoNoMotor": 31.63,
+      "roe12mDoMotor": 0.0496,
+      "roe12mCVM": 0.0592,
+      "roe5aDaBase": 0.183,
+      "roe5aObservacao": "valor da base, identico ao da ITSA4; nao confirmado",
+      "taxaDesconto": 0.15,
+      "crescimento": 0.03,
+      "dcfDoMotorPorAcao": 5.33,
+      "pvFluxos": 3.56,
+      "pvTerminal": 1.77,
+      "pesoTerminalPct": 33,
+      "margemExigidaPct": 20,
+      "precoMaxCompraMotor": 4.26,
+      "dcfValido": true,
+      "cenarioIlustracao": {
+        "lpa": 1.93,
+        "roe": 0.0592,
+        "taxaDesconto": 0.15,
+        "crescimento": 0.03,
+        "valorPorAcao": 8.17,
+        "observacao": "conta de ilustracao do Basalto: LPA x 1,03 x (1 - 0,03/ROE) / (0,15 - 0,03); nao e previsao nem recomendacao"
+      }
+    }
+  },
+  "receitaPorNegocio": [],
+  "receitaPorPais": [],
+  "lucroXCotacao": "O lucro que ficou com os acionistas caiu de R$ 29,9 bilhões em 2023 para R$ 11,0 bilhões nos 12 meses até setembro de 2026 (queda de 63%, CVM). A cotação (fechamento de dezembro, Yahoo) acompanhou com atraso: foi de R$ 27,70 em dezembro de 2023 para R$ 21,92 em dezembro de 2025 e R$ 14,44 em dezembro de 2026. O mercado demorou para reagir, e a maior parte da queda veio de outubro de 2026 em diante, quando a ação foi de R$ 23,07 (setembro) para R$ 16,47 (outubro). O lucro do 3T26 foi o menor dos últimos 11 trimestres.",
+  "fontes": [
+    { "nome": "CVM, dados abertos (DFP e ITR, demonstrações consolidadas): fundamentos/BBAS3.json", "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/", "data": "2026-12-26" },
+    { "nome": "Genial Analisa, BBAS3 Resultado 3T26 (sobre a Análise do Desempenho do Banco do Brasil)", "url": "https://analisa.genialinvestimentos.com.br/acoes/BBAS3/Banco-do-Brasil-BBAS3--Resultado-3T26-Lucro-Antes-do-Imposto-Negativo-e-Corte-Relevante-no-Guidance/", "data": "2026-11-11" },
+    { "nome": "Status Invest, BBAS3 (preço, dividendos 12 meses)", "url": "https://statusinvest.com.br/acoes/bbas3", "data": "2026-12-26" },
+    { "nome": "Yahoo Finance, fechamentos mensais (cotacoes_longas.json)", "url": "https://finance.yahoo.com/quote/BBAS3.SA/", "data": "2026-12-26" },
+    { "nome": "Banco do Brasil, Relações com Investidores (central de resultados)", "url": "https://ri.bb.com.br/", "data": "2026-12-26" },
+    { "nome": "Holding Paulo Passos, carteira_dados.json (valuation do motor e consenso do Comitê)", "url": "carteira_dados.json", "data": "2026-12-26" }
+  ],
+  "naoConfirmado": [
+    "O release original do RI do Banco do Brasil em PDF não foi aberto. CET1, Basileia, inadimplência, cobertura e payout vêm do relatório da Genial, que cita o release do banco",
+    "A diferença entre as duas versões do resultado do 3T26: a Genial mostra lucro antes do imposto de −R$ 832 milhões e a DRE da CVM mostra mais de +R$ 1,7 bilhão nessa linha. Também o lucro do trimestre: R$ 981,7 milhões (CVM, dos controladores) contra R$ 1,27 bilhão citado na análise (provavelmente inclui participação de sócios minoritários)",
+    "O lucro do 4T25: a CVM mostra R$ 5,24 bilhões para os controladores; eu tinha lido R$ 5,7 bilhões num gráfico, que não bate",
+    "O LPA de 12 meses: R$ 1,93 pela CVM, cerca de R$ 2,47 a R$ 2,50 pelo Status Invest, R$ 1,57 na base (piso da previsão de 2026). Não consegui explicar a diferença",
+    "O patrimônio dos controladores por ação (VPA): R$ 31,63 na base, R$ 32,61 pela CVM em 30/09/2026 e R$ 33,18 em outra fonte",
+    "O ROE médio de 5 anos da base (18,3%) é idêntico ao da ITSA4 e não foi confirmado",
+    "O mínimo de CET1 que o regulador exige do banco, e se há plano de capitalização pelo Tesouro",
+    "A causa da queda de dezembro de 2026 (fontes sociais citam incerteza fiscal e troca de presidente do banco; nenhuma fonte oficial confirmou)",
+    "A receita por negócio e por país: não foi aberta a nota de segmentos do release ou do ITR; por isso as listas ficam vazias. Para banco, o ideal seria margem financeira, tarifas e seguros por segmento, e a carteira por pessoa física, empresas e agro"
+  ]
+}

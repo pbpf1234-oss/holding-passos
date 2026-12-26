@@ -151,3 +151,10 @@ Fontes primárias lidas hoje: relatórios gerenciais e informes mensais no Fundo
 - **Posição entregue:** HGCR11 COMPRAR teto 5% até R$ 93,80 (0,95 do VP); AFHI11 AGUARDAR 2% até R$ 91,67; KNSC11 AGUARDAR 3% até R$ 8,16 (0,92 do VP); KNCR11 AGUARDAR 0%, destrava em R$ 102,40 com teto 4%. Preço máximo = 0,95 do VP (0,92 no KNSC11, que tem reserva mais fina): critério meu, não é regra da política; o limite duro continua P/VP ≤ 1,00.
 - **Base errada apontada ao CEO:** KNCR11 `cri` 91,7% (real 77,2% + 14,5% em cotas de FII); HGCR11 composição/LTV/watchlist já confirmados, falta receita extraordinária e performance; KNSC11 teto 4 contra 3.
 - **Segue não confirmado:** gerencial de nov do AFHI11, LTV de AFHI11/KNSC11/KNCR11, Mega Moda, art. 36 da Lei 15.588, cotação depois de 23/12.
+
+### 26/12/2026 · PDF oficial inteiro e página completa dos 4 FIIs de papel (Lastro)
+- Li inteiro o último relatório gerencial de cada fundo (HGCR11 nov/26, KNCR11 nov/26, KNSC11 nov/26, AFHI11 out/26; o de nov do AFHI11 ainda não saiu) e gravei `analises/HGCR11.json`, `AFHI11.json`, `KNSC11.json`, `KNCR11.json` (conversa, lista de CRIs, composição, Gordon, fontes, não confirmado, pdfsLidos).
+- Conferências próprias: LTV médio ponderado do HGCR11 pela tabela de 46 ativos = 46,1% (gestor: 46%); soma dos CRIs do AFHI11 mais caixa e compromissada fecha em ~100%.
+- AFHI11: fotos dos cartões ligadas por conteúdo a 44 linhas de CRI (cris[].foto, nome estável do pdf_oficial.py); fotos de banco de imagens e as de ligação incerta ficaram de fora. O índice k antigo não segue a ordem dos cartões: sempre conferir olhando a imagem.
+- Kinea (KNCR11/KNSC11): a tabela não traz vencimento, LTV nem garantias; só liguei os da seção de descrições quando o nome da linha é igual ao cabeçalho do bloco. KNSC11 não publica LTV médio nem watchlist; KNCR11 só diz que não há eventos negativos de crédito.
+- Erro corrigido no caminho: a primeira ligação por semelhança de nome trazia vencimento/LTV de outro shopping (Uberaba/Araraquara); troquei por igualdade exata.

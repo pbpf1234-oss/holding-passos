@@ -10,48 +10,48 @@
       "É a maior geradora privada do país, com contratos longos e reajustados pela inflação. A receita é previsível.",
       "A margem operacional é alta: o resultado antes de juros e impostos (EBIT) é cerca de 47% da receita de 12 meses (CVM).",
       "A empresa comprou 40% de Jirau, uma hidrelétrica com concessão até agosto de 2047. É um ativo grande e de vida longa.",
-      "A política de dividendos garante pelo menos 55% do lucro. Nos últimos 12 meses, os dividendos e JCP declarados somam R$ 1,10 por ação.",
+      "A política de dividendos garante pelo menos 55% do lucro. Nos últimos 12 meses, os dividendos e JCP declarados somam R$ 1,10 por ação (fonte não oficial).",
       "A água voltou: o GSF (índice que mede quanta energia as hidrelétricas conseguem entregar contra o que venderam) subiu para 77,1%, contra 64,9% um ano antes. Isso reduz o custo de comprar energia para cumprir contratos.",
       "A energia que ainda não está vendida cresce com o tempo: 198 MWm em 2027, 542 MWm em 2028, 1.270 MWm em 2029 e 1.458 MWm em 2030. Se o preço de venda subir, o lucro sobe muito. (MWm é megawatt médio, a energia média entregue ao longo do ano.)",
       "A transmissão em construção vai somar receita regulada nova nos próximos anos. O caixa da obra só aparece em 2029, segundo a estimativa do especialista."
     ],
     "oQuePreocupa": [
-      "O preço está caro pela régua da casa. O P/VP é 1,74 (você paga R$ 1,74 para cada R$ 1,00 de patrimônio) e o preço de R$ 26,19 é 2,1 vezes o preço máximo de compra do motor (R$ 12,19).",
-      "A oferta de ações de julho de 2026 aumentou o número de ações em 24% (de 1.142 milhões para 1.416 milhões). Cada ação passou a ter uma fatia menor do lucro. A oferta foi feita a R$ 30,50, mas a ação vale R$ 26,19 hoje, ou seja, quem subscreveu está perdendo 14%.",
+      "O preço está caro pela régua da casa. O P/VP é 1,74 (você paga R$ 1,74 para cada R$ 1,00 de patrimônio) e o preço de R$ 26,19 (fonte não oficial) é 2,1 vezes o preço máximo de compra do motor (R$ 12,19).",
+      "A oferta de ações de julho de 2026 aumentou o número de ações em 24% (de 1.142 milhões para 1.416 milhões). Cada ação passou a ter uma fatia menor do lucro. A oferta foi feita a R$ 30,50, mas a ação vale R$ 26,19 hoje (fonte não oficial), ou seja, quem subscreveu está perdendo 14%.",
       "O retorno sobre o patrimônio caiu. O release traz ROE ajustado de 18,1%, mas a conta da casa (lucro por ação ÷ patrimônio por ação, já com as ações novas) dá 13,8%, abaixo dos 14% que a casa exige de retorno.",
       "O curtailment subiu para 26%. É a energia de usinas eólicas e solares que não pôde ser entregue à rede por limite de transmissão ou de demanda. Esse risco vale também para as usinas novas.",
-      "O preço da energia nova está baixo. O preço spot (à vista) no Sudeste e Sul está em torno de R$ 100/MWh, bem abaixo dos R$ 201,77 que a empresa recebe hoje. Se os contratos de 2028 a 2030 forem fechados perto desse valor, o lucro cai.",
+      "O preço da energia nova está baixo. O preço spot (à vista) no Sudeste e Sul está em torno de R$ 100/MWh (fonte não oficial), bem abaixo dos R$ 201,77 que a empresa recebe hoje. Se os contratos de 2028 a 2030 forem fechados perto desse valor, o lucro cai.",
       "A dívida líquida é de R$ 25,3 bilhões (3,1x o Ebitda). O retorno sobre o capital investido (ROIC) caiu de 15,1% para 12,9%.",
       "O lucro por ação ficou mais baixo: R$ 2,07 por ação em 12 meses (ajustado), contra R$ 2,78 que a CVM calcula com o lucro contábil dividido pelas ações novas. A diferença não foi aberta item a item."
     ],
     "indicadores": [
       {
         "nome": "Preço",
-        "valor": "R$ 26,19",
-        "fonte": "BTG Content (EGIE3), fechamento de 23/12/2026; série mensal em cotacoes_longas.json (dez/2026)",
+        "valor": "R$ 26,19 (fonte não oficial)",
+        "fonte": "BTG Content (EGIE3), fechamento de 23/12/2026; série mensal em cotacoes_longas.json (dez/2026) (fonte não oficial)",
         "frase": "É o último preço de fechamento da base. A ação foi a R$ 35,31 em abril e caiu 26% desde então."
       },
       {
         "nome": "Lucro por ação (LPA) 12 meses, ajustado",
-        "valor": "R$ 2,07",
+        "valor": "R$ 2,07 (o lucro do 4T25 é fonte não oficial)",
         "fonte": "Releases Engie 3T26 (10/11/2026), 2T26 e 1T26; 4T25 por imprensa. Cálculo do especialista: lucro ajustado de 12 meses R$ 2.926 mi ÷ 1.416,4 mi de ações",
         "frase": "É o lucro sem itens pontuais, dividido pelas ações que existem hoje (depois da oferta de julho). O lucro contábil da CVM nos 12 meses é maior (R$ 3,94 bilhões, ou R$ 2,78 por ação), mas inclui itens que o Comitê não usa."
       },
       {
         "nome": "P/L (preço ÷ lucro por ação)",
-        "valor": "12,7x",
+        "valor": "12,7x (preço de fonte não oficial)",
         "fonte": "Cálculo da base: R$ 26,19 ÷ R$ 2,07 (carteira_dados.json, val.pl)",
         "frase": "O P/L diz em quantos anos o lucro paga o preço da ação. Aqui são cerca de 12,7 anos. É mais caro que o da Cemig (7,7) e que o da Alupar (10,1)."
       },
       {
         "nome": "P/VP (preço ÷ patrimônio por ação)",
-        "valor": "1,74x",
+        "valor": "1,74x (preço de fonte não oficial)",
         "fonte": "Cálculo da base: R$ 26,19 ÷ R$ 15,05. Patrimônio dos controladores R$ 21,32 bi em 30/09/2026 (CVM, ITR 3T26) ÷ 1.416,4 mi de ações",
         "frase": "Você paga R$ 1,74 para cada R$ 1,00 de patrimônio do acionista. Um prêmio alto para uma empresa que rende pouco mais que o custo de capital."
       },
       {
         "nome": "Dividendos declarados nos últimos 12 meses (DPA)",
-        "valor": "R$ 1,10 por ação (cerca de 4,2%)",
+        "valor": "R$ 1,10 por ação (cerca de 4,2%) (fonte não oficial)",
         "fonte": "BTG Content e Investidor10 (referência, não é fonte oficial): 0,4883 (maio) + 0,5442 (intercalar de 11/12/2026, pago em 05/02/2027) + 0,0724 (JCP com data-com de 17/12/2026, pago em 12/01/2027)",
         "frase": "É o que a empresa anunciou para os últimos 12 meses. O rendimento é de 4,2% sobre o preço. É bem menos que o da Cemig (cerca de 9%). A conferência no RAD da CVM ainda está pendente."
       },
@@ -80,19 +80,19 @@
         "frase": "A empresa promete pagar pelo menos 55 centavos de cada R$ 1,00 de lucro. O número de 2025 ficou em 53% pelo cálculo da CVM (proventos declarados sobre o lucro contábil). Não conferi sobre qual lucro a política de 55% é medida."
       }
     ],
-    "oQueFazer": "AGUARDAR EGIE3. O Comitê de hoje mantém a Engie com teto de 4,5% da carteira, sem pedir venda e sem nova ordem de compra. O motivo: o preço (P/VP 1,74, P/L 12,7, rendimento de 4,2%) paga de antemão uma recontratação de energia que ainda não aparece nos preços (o preço médio de venda caiu 4,7% e o curtailment subiu para 26%), a dívida está em 3,1 vezes o Ebitda, o ROE caiu para 13 a 14% e o lucro por ação foi diluído em 24% pela oferta de julho. O preço máximo do motor é R$ 12,19 (DCF de R$ 15,24 menos 20% de margem), e pela régua do especialista fica perto de R$ 13. O BTG tem alvo de R$ 37 para a ação, e é o ativo em que a régua da casa mais diverge do mercado. Não é caso de vender: a empresa é sólida e a posição é pequena. O teto cai para 4% se a dívida passar de 3,4 vezes o Ebitda. A leitura volta para compra se o preço chegar perto de R$ 13, ou se a dívida cair para 2,8 vezes o Ebitda com curtailment de 22% ou menos, ou se contratos de 2028 a 2030 forem fechados acima de R$ 220 por MWh."
+    "oQueFazer": "AGUARDAR EGIE3. O Comitê de hoje mantém a Engie com teto de 4,5% da carteira, sem pedir venda e sem nova ordem de compra. O motivo: o preço (P/VP 1,74, P/L 12,7, rendimento de 4,2%; preço e dividendos de fonte não oficial) paga de antemão uma recontratação de energia que ainda não aparece nos preços (o preço médio de venda caiu 4,7% e o curtailment subiu para 26%), a dívida está em 3,1 vezes o Ebitda, o ROE caiu para 13 a 14% e o lucro por ação foi diluído em 24% pela oferta de julho. O preço máximo do motor é R$ 12,19 (DCF de R$ 15,24 menos 20% de margem), e pela régua do especialista fica perto de R$ 13. O BTG tem alvo de R$ 37 para a ação (fonte não oficial), e é o ativo em que a régua da casa mais diverge do mercado. Não é caso de vender: a empresa é sólida e a posição é pequena. O teto cai para 4% se a dívida passar de 3,4 vezes o Ebitda. A leitura volta para compra se o preço chegar perto de R$ 13, ou se a dívida cair para 2,8 vezes o Ebitda com curtailment de 22% ou menos, ou se contratos de 2028 a 2030 forem fechados acima de R$ 220 por MWh."
   },
   "dcfSimples": {
     "frases": [
       "O DCF (fluxo de caixa descontado) pergunta: quanto dinheiro essa empresa deve gerar para o acionista nos próximos 10 anos, trazido a valor de hoje? O motor da casa faz essa conta com os números de carteira_dados.json.",
-      "O ponto de partida é o lucro ajustado de R$ 2,07 por ação. A conta supõe que a empresa reinvista parte do lucro (crescimento g de 3,5% ao ano dividido pelo ROE de 13,75%) e distribua o resto. O fluxo para o acionista é de R$ 1,53 por ação no primeiro ano e chega a R$ 2,25 no décimo, com crescimento inicial de 4% ao ano.",
+      "O ponto de partida é o lucro ajustado de R$ 2,07 por ação (4T25 de fonte não oficial). A conta supõe que a empresa reinvista parte do lucro (crescimento g de 3,5% ao ano dividido pelo ROE de 13,75%) e distribua o resto. O fluxo para o acionista é de R$ 1,53 por ação no primeiro ano e chega a R$ 2,25 no décimo, com crescimento inicial de 4% ao ano.",
       "Cada fluxo é descontado à taxa de 14% ao ano (o Ke, o retorno que a casa exige). Os 10 anos valem R$ 9,25 por ação hoje. Depois do décimo ano, a conta assume que a empresa continua gerando para sempre, crescendo 3,5% ao ano, o que soma R$ 5,99 (39% do total).",
-      "O resultado é um DCF de R$ 15,24 por ação. O preço de hoje é R$ 26,19, ou seja, 72% acima do valor da conta.",
+      "O resultado é um DCF de R$ 15,24 por ação. O preço de hoje é R$ 26,19 (fonte não oficial), ou seja, 72% acima do valor da conta.",
       "A casa exige margem de segurança de 20% para esta ação. O preço máximo de compra pelo motor é então R$ 15,24 × 0,80 = R$ 12,19. O preço está 2,1 vezes esse máximo.",
-      "Outras réguas da casa: o Bazin (dividendo de R$ 1,10 dividido por 6% de rendimento mínimo) dá R$ 18,33, e o Graham (conta que cruza lucro e patrimônio) dá R$ 26,48. O Graham fica quase igual ao preço, mas a regra da casa é usar o menor entre o Bazin e o DCF com margem, que é o R$ 12,19.",
+      "Outras réguas da casa: o Bazin (dividendo de R$ 1,10 (fonte não oficial) dividido por 6% de rendimento mínimo) dá R$ 18,33, e o Graham (conta que cruza lucro e patrimônio) dá R$ 26,48. O Graham fica quase igual ao preço, mas a regra da casa é usar o menor entre o Bazin e o DCF com margem, que é o R$ 12,19.",
       "O ROE de 13,75% fica abaixo do Ke de 14%. Isso é importante: se a empresa rende menos que o custo de capital, o valor justo fica abaixo do patrimônio. Pela régua do patrimônio, o valor justo é cerca de R$ 14,70 (patrimônio de R$ 15,05 × 13,8% ÷ 14%).",
-      "Contraponto: o BTG usa alvo de R$ 37 porque aceita um retorno exigido menor que 14% e supõe crescimento forte na recontratação. Se o Ke fosse 10%, por exemplo, o valor subiria bastante. A casa mantém 14%, e é essa a diferença entre a nossa conta e a do mercado.",
-      "O que faria o valor subir: contratos de 2028 a 2030 vendidos acima de R$ 220 por MWh, dívida baixando, curtailment caindo, juros em queda. O que faria o valor cair: preço de energia seguindo perto de R$ 100 por MWh, curtailment acima de 26%, mais ações novas ou dívida acima de 3,4x o Ebitda.",
+      "Contraponto: o BTG usa alvo de R$ 37 (fonte não oficial) porque aceita um retorno exigido menor que 14% e supõe crescimento forte na recontratação. Se o Ke fosse 10%, por exemplo, o valor subiria bastante. A casa mantém 14%, e é essa a diferença entre a nossa conta e a do mercado.",
+      "O que faria o valor subir: contratos de 2028 a 2030 vendidos acima de R$ 220 por MWh, dívida baixando, curtailment caindo, juros em queda. O que faria o valor cair: preço de energia seguindo perto de R$ 100 por MWh (fonte não oficial), curtailment acima de 26%, mais ações novas ou dívida acima de 3,4x o Ebitda.",
       "O motor marcou esse DCF como válido (dcfValido = verdadeiro). O patrimônio por ação (R$ 15,05) confere com a CVM. O lucro do 4T25 (R$ 727 mi) vem da imprensa, e a base marca isso como não confirmado."
     ],
     "numeros": {
@@ -135,7 +135,7 @@
     }
   ],
   "receitaPorPais": [],
-  "lucroXCotacao": "O lucro dos controladores foi de R$ 2,80 bilhões em 2020, chegou ao pico de R$ 4,28 bilhões em 2024 e caiu 40% em 2025, para R$ 2,58 bilhões; nos 12 meses até setembro de 2026 foi de R$ 3,94 bilhões (contábil, com itens pontuais) (CVM). O preço de fim de dezembro de 2020 era R$ 31,39 e hoje é R$ 26,19 (-17%); com os dividendos reinvestidos, a série ajustada do Yahoo mostra ganho de cerca de 16%. A ação subiu até R$ 35,31 em abril de 2026 e caiu cerca de 26% depois, com a oferta de julho e a piora do curtailment (cotacoes_longas.json e fundamentos/EGIE3.json).",
+  "lucroXCotacao": "O lucro dos controladores foi de R$ 2,80 bilhões em 2020, chegou ao pico de R$ 4,28 bilhões em 2024 e caiu 40% em 2025, para R$ 2,58 bilhões; nos 12 meses até setembro de 2026 foi de R$ 3,94 bilhões (contábil, com itens pontuais) (CVM). O preço de fim de dezembro de 2020 era R$ 31,39 e hoje é R$ 26,19 (-17%) (preços de Yahoo e BTG, fonte não oficial); com os dividendos reinvestidos, a série ajustada do Yahoo mostra ganho de cerca de 16%. A ação subiu até R$ 35,31 em abril de 2026 e caiu cerca de 26% depois, com a oferta de julho e a piora do curtailment (cotacoes_longas.json e fundamentos/EGIE3.json).",
   "fontes": [
     {
       "nome": "Engie Brasil Energia, Release de Resultados 3T26",
@@ -153,17 +153,17 @@
       "data": "2026-12-26"
     },
     {
-      "nome": "BTG Pactual Content, EGIE3 (preço, dividendos, alvo de R$ 37)",
+      "nome": "BTG Pactual Content, EGIE3 (preço, dividendos, alvo de R$ 37) (fonte não oficial)",
       "url": "https://content.btgpactual.com/research/ativo/EGIE3",
       "data": "2026-12-23"
     },
     {
-      "nome": "Investidor10, EGIE3 (só referência de proventos; não é fonte oficial)",
+      "nome": "Investidor10, EGIE3 (só referência de proventos; não é fonte oficial) (fonte não oficial)",
       "url": "https://investidor10.com.br/acoes/egie3/",
       "data": "2026-12-25"
     },
     {
-      "nome": "Yahoo Finance, EGIE3.SA (série mensal em cotacoes_longas.json)",
+      "nome": "Yahoo Finance, EGIE3.SA (série mensal em cotacoes_longas.json) (fonte não oficial)",
       "url": "https://finance.yahoo.com/quote/EGIE3.SA/",
       "data": "2026-12-26"
     }
@@ -176,6 +176,50 @@
     "O ROE médio de 5 anos (base 30,2%; meu cálculo da CVM 29,6%) é um número alto que depende do patrimônio pequeno de 2022 a 2024; o ROE oficial do release era 24,8% no 3T25",
     "A receita por país: a Engie Brasil opera no Brasil, mas não encontrei um percentual de receita por país em fonte primária (por isso receitaPorPais está vazio)",
     "A receita por negócio é de um trimestre (3T26), não de 12 meses; a parte de geração inclui R$ 160 mi de receita de construção",
-    "O fechamento oficial de 24/12/2026 (o preço de R$ 26,19 é o da BTG Content de 23/12/2026)"
+    "O fechamento oficial de 24/12/2026 (o preço de R$ 26,19 é o da BTG Content de 23/12/2026)",
+    "O release 3T26 da Engie NÃO foi lido inteiro em PDF: o site da empresa devolveu 403 (acesso negado) ao leitor automático e não contornei o bloqueio. Só conferi os números do quadro-resumo (Fact Sheet) que o resultado de busca trouxe: receita líquida R$ 3.670 mi, Ebitda ajustado R$ 1.948 mi, lucro ajustado R$ 716 mi (9M: R$ 2.199 mi), preço líquido médio R$ 201,77/MWh (-4,7%), dívida líquida R$ 25.286 mi e 3,1x. Os demais números do texto (curtailment, GSF, energia disponível, Jirau, transmissão) seguem da leitura anterior do release, sem nova conferência"
+  ],
+  "pdfsLidos": [
+    {
+      "documento": "Engie Brasil Energia, Release de Resultados 3T26 (10/11/2026)",
+      "url": "https://www.engie.com.br/wp-content/uploads/2026/11/261110-Release-de-Resultados-3T26.pdf",
+      "data": "2026-11-10",
+      "paginasLidas": "nenhuma página do PDF em partes (download bloqueado); só o quadro-resumo (Fact Sheet) conferido por trecho de busca",
+      "naoConseguiLer": [
+        "O download do PDF falhou duas vezes com HTTP 403 (Forbidden). O mesmo release também está no RAD da CVM, que tem verificação contra robô, e não foi tentado. Precisa do PDF salvo à mão pelo dono ou de outro link oficial para a leitura inteira."
+      ]
+    }
+  ],
+  "fontesNaoOficiais": [
+    {
+      "trecho": "Preço de R$ 26,19 (fechamento de 23/12/2026), e daí P/L 12,7x, P/VP 1,74x e a distância ao preço máximo de R$ 12,19",
+      "fonte": "BTG Content (EGIE3)",
+      "oQueFaltaNoOficial": "Cotação de fechamento no boletim da B3. Não sustenta sozinho: o preço está 2,1 vezes o máximo do motor, e uma diferença de 2% não muda a leitura"
+    },
+    {
+      "trecho": "Lucro do 4T25 (R$ 727 mi), um dos 4 trimestres do lucro ajustado de 12 meses (R$ 2.926 mi) e do LPA de R$ 2,07",
+      "fonte": "Imprensa",
+      "oQueFaltaNoOficial": "Release do 4T25 no RI da Engie, ou DFP 2025 menos o ITR de 9M25 na CVM. Um erro de 10% nesse trimestre mexe ~2,5% no LPA, sem mudar o AGUARDAR"
+    },
+    {
+      "trecho": "Dividendos de R$ 0,5442 (intercalar, data-com 11/12/2026) e R$ 0,0724 (JCP, data-com 17/12/2026), que levam o DPA a R$ 1,10 e o rendimento a 4,2%",
+      "fonte": "BTG Content e Investidor10",
+      "oQueFaltaNoOficial": "Comunicado/aviso aos acionistas no RAD e a ata do conselho de 15/12/2026 (listada em comunicados/EGIE3.json, ainda não lida). Citado em oQueFazer como rendimento; a recomendação se sustenta pelo P/VP, curtailment, preço médio de venda, dívida e diluição, que vêm de CVM e release"
+    },
+    {
+      "trecho": "Alvo de R$ 37 do BTG (em oQueFazer e na frase de contraponto do DCF)",
+      "fonte": "BTG Content",
+      "oQueFaltaNoOficial": "Não há equivalente oficial: alvo de casa de análise é opinião de terceiro. Não entra em nenhuma conta; só mostra a diferença entre a régua da casa e a do mercado"
+    },
+    {
+      "trecho": "Preço spot em torno de R$ 100/MWh (Sudeste e Sul)",
+      "fonte": "Não registrada no arquivo (provável imprensa ou casa de análise)",
+      "oQueFaltaNoOficial": "Boletim de PLD da CCEE. Está em preocupa e como gatilho de queda; não sustenta o AGUARDAR, que já se explica pelo preço e pela dívida"
+    },
+    {
+      "trecho": "Variação de preço de 2020 a 2026 (-17%) e série ajustada em lucroXCotacao",
+      "fonte": "Yahoo Finance (cotacoes_longas.json) e BTG Content",
+      "oQueFaltaNoOficial": "Série de cotações da B3. Contexto apenas"
+    }
   ]
 }

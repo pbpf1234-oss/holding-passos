@@ -777,7 +777,7 @@ summary.pa-h2 { cursor: pointer; margin-top: var(--s2); }
 .pa-check li { display: flex; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .pa-check li span { width: 18px; flex: none; font-weight: 700; text-align: center; }
 .pa-check li.ok span { color: var(--ok); } .pa-check li.bad span { color: var(--bad); } .pa-check li.nd span { color: var(--mut2); }
-.pa-bar { display: grid; grid-template-columns: minmax(0, 1fr) 90px 24px; gap: 8px; align-items: center; font-size: var(--t-sm); padding: 6px 0; }
+.pa-bar { display: grid; grid-template-columns: minmax(0, 1fr) 90px 46px; gap: 8px; align-items: center; font-size: var(--t-sm); padding: 6px 0; }
 .pa-bar > div { height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; }
 .pa-bar > div i { display: block; height: 100%; background: var(--bar); }
 .pa-bar > b { text-align: right; font-variant-numeric: tabular-nums; }
@@ -800,3 +800,20 @@ summary.pa-h2 { cursor: pointer; margin-top: var(--s2); }
 .pa-doc small { color: var(--mut); font-size: var(--t-xs); }
 .pa-doc b { font-size: var(--t-sm); font-weight: 600; overflow-wrap: anywhere; }
 .pa-doc .btn { flex: none; }
+.pa-kv { display: flex; justify-content: space-between; gap: var(--s3); padding: 8px 0; border-bottom: 1px solid var(--line); font-size: var(--t-sm); }
+.pa-kv > span { color: var(--mut); display: flex; align-items: center; gap: 4px; flex: none; max-width: 55%; }
+.pa-kv > b { text-align: right; font-weight: 600; }
+.pa-kvt { font-weight: 500 !important; overflow-wrap: anywhere; }
+.pa-im { cursor: pointer; }
+.pa-imp { font-weight: 700; font-size: var(--t-sm); flex: none; }
+.pa-seta { color: var(--mut2); flex: none; }
+.pa-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.pa-btns { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s3) 0; }
+.pa-tl { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--line2); }
+.pa-tl li { padding: 6px 0 10px 14px; position: relative; font-size: var(--t-sm); }
+.pa-tl li::before { content: ''; position: absolute; left: -6px; top: 11px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); }
+.pa-tl li small { color: var(--mut); }
+.pa-tl .pa-tl-ano { font-weight: 700; color: var(--mut); padding-top: 12px; }
+.pa-tl .pa-tl-ano::before { background: var(--mut2); }
+.pa-tab tr.pa-eu th, .pa-tab tr.pa-eu td { background: var(--card2); font-weight: 700; }
+.pa-nota { margin: 0 var(--s3) var(--s3); }

@@ -1,0 +1,829 @@
+{
+ "ticker": "XPML11",
+ "data": "2026-12-26",
+ "autor": "Vitrine (especialista de FIIs de shoppings)",
+ "conversa": {
+  "oQueFazer": "COMPRAR XPML11 com cautela, teto de exposição de 5% (consenso do Comitê de 26/12/2026): já fez o corte da distribuição (R$ 0,92 para R$ 0,80), tem reserva de R$ 2,53 por cota e a maior liquidez do segmento, a P/VP 0,86; única compra de shopping que não depende de notícia de janeiro. O recorrente de R$ 0,74 é piso de guidance, não número divulgado, e o preço está no limite. Estimativa própria do Vitrine: o recorrente de out/26 está perto de R$ 0,65–0,70, abaixo do piso; por isso o Vitrine sugere 4% em vez de 5%.",
+  "oQueTem": "O maior fundo de shoppings da bolsa: patrimônio líquido de R$ 7,06 bi, 795,6 mil cotistas e 67,9 milhões de cotas. Participações em 28 shoppings em operação mais o FL Shops em obras (o texto do relatório fala em 26), com ABL total de 1.253.968 m² e 306.678 m² de ABL própria. Administradores: Allos 24%, SYN 20%, Iguatemi 14%, Alqia 7%, JHSF 7%, Ancar 5%. Por região: Sudeste 74%, Nordeste 15%, Sul 9%, Norte 3%. Gestora: XP Vista Asset Management. É um fundo de tijolo, com 96,1% do ativo em imóveis.",
+  "comoVemORendimento": "Do aluguel dos lojistas (receita imobiliária de R$ 54,4 mi em out/26) e de lucros de venda de participações (R$ 84,4 mi em out/26, por causa da venda do Cidade Jardim), que não se repetem. A distribuição de nov/26 foi de R$ 0,80 por cota, dentro da faixa de guidance de R$ 0,74 a R$ 0,84 até jun/27. Em 2026 (10 meses) a distribuição média foi de R$ 0,91, ajudada por lucro imobiliário de R$ 150,9 mi.",
+  "caroOuBarato": "Barato sobre o patrimônio: cota de R$ 91,03 (23/12) contra patrimonial de R$ 103,99 pelo relatório (a base do Comitê usa R$ 105,27). Pelo Gordon do Comitê, o valor justo é de R$ 75,48 e o teto com margem de 20% é de R$ 60,38: o preço está acima dos dois. Preço máximo de compra do Vitrine: R$ 91,40, ou seja, o preço atual está no limite.",
+  "locatariosEContratos": "O relatório não informa lojistas, tipo de contrato, vencimentos, índice de reajuste nem prazo médio: o fundo não informa. O que traz: mais de 5.300 lojas, vacância física de 5,2%, inadimplência líquida de 3,6% (média do ano 2,5%), custo de ocupação de 12,2% das vendas e descontos de 3,1% do faturamento (out/26).",
+  "oQueEstaBom": [
+   "Reserva de R$ 171,9 mi (R$ 2,53 por cota) que cobre cerca de 19 meses de qualquer diferença entre o recorrente e o rendimento.",
+   "Liquidez de R$ 32,1 mi por dia, a maior do segmento.",
+   "Diversificação: 28 shoppings, 13 administradores e quatro regiões do país.",
+   "Venda integral do Cidade Jardim (parcelas antecipadas por R$ 170,5 mi, desconto de cerca de R$ 9,8 mi) e liquidação do CRI 166 (R$ 151,9 mi): reduz dívida.",
+   "Vendas por m² de R$ 1.536 e NOI de caixa por m² de R$ 130 (+1,5%) em out/26."
+  ],
+  "oQuePreocupa": [
+   "Recorrente abaixo do rendimento: o gestor dá faixa de R$ 0,74 a R$ 0,84 como guidance, mas o relatório não separa a despesa financeira não recorrente; a conta do Vitrine (estimativa própria) aponta recorrente de R$ 0,65–0,70 em out/26, cobertura de 81–88% dos R$ 0,80.",
+   "Parcelas a pagar em 2027: R$ 45,1 mi (Pátio Higienópolis, abr/27), R$ 65,1 mi (Portfólio Iguatemi, mar/27) e R$ 7,1 mi (Metrus, out/27); caixa de R$ 157 mi no fim de 2026 cairia para cerca de R$ 40 mi no fim de 2027.",
+   "Inadimplência líquida de 3,6% em out/26 (média do ano 2,5%) e vendas/m² de apenas +0,3%.",
+   "Retorno total de −8,86% em 2026 e −6,73% em 12 meses, contra CDI líquido de 94,41% desde o início contra 82,44% do fundo.",
+   "Lucro imobiliário de R$ 150,9 mi em 2026 inflou o rendimento do ano; não se repete."
+  ],
+  "indicadores": [
+   {
+    "nome": "Cota de mercado",
+    "valor": "R$ 90,16 (nov/26)",
+    "frase": "Valor de mercado de R$ 6.118,55 mi.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26)"
+   },
+   {
+    "nome": "Valor patrimonial por cota",
+    "valor": "R$ 103,99 (calculado do relatório)",
+    "frase": "PL de R$ 7.057.089.166 ÷ 67.863.252 cotas. A base do Comitê tem R$ 105,27: diferença a conferir.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26)"
+   },
+   {
+    "nome": "Distribuição (nov/26)",
+    "valor": "R$ 0,80 por cota",
+    "frase": "Guidance de R$ 0,74 a R$ 0,84 até jun/27.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26)"
+   },
+   {
+    "nome": "Resultado acumulado não distribuído",
+    "valor": "R$ 171,9 mi (R$ 2,53 por cota)",
+    "frase": "Reserva para sustentar o rendimento.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26)"
+   },
+   {
+    "nome": "Vacância física",
+    "valor": "5,2%",
+    "frase": "Out/26.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26)"
+   },
+   {
+    "nome": "Inadimplência líquida",
+    "valor": "3,6%",
+    "frase": "Média do ano: 2,5%.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26)"
+   },
+   {
+    "nome": "Custo de ocupação",
+    "valor": "12,2%",
+    "frase": "Parte das vendas que o lojista paga em aluguel e encargos.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26)"
+   },
+   {
+    "nome": "Vendas por m²",
+    "valor": "R$ 1.536",
+    "frase": "+0,3% sobre out/25.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26)"
+   },
+   {
+    "nome": "NOI de caixa por m²",
+    "valor": "R$ 130",
+    "frase": "+1,5% sobre out/25.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26)"
+   },
+   {
+    "nome": "Dívida (CRIs)",
+    "valor": "R$ 370,6 mi (cerca de 5,2% do PL)",
+    "frase": "Catarina IPCA+7,30%, Bahia IPCA+6,87% e CDI+2,75%.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26)"
+   },
+   {
+    "nome": "Liquidez diária",
+    "valor": "R$ 32,1 mi",
+    "frase": "Alta de 19,7%; volume do mês de R$ 611 mi.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26)"
+   }
+  ]
+ },
+ "gordonFrases": [
+  "Pelo método de Gordon do Comitê (custo de capital 14%, crescimento 2%), o valor justo da cota é R$ 75,48; com margem de 20%, o teto é R$ 60,38.",
+  "Em 23/12/2026 a cota estava em R$ 91,03: 21% acima do valor justo e 51% acima do teto. O desconto sobre o patrimônio (P/VP 0,86) não é margem de segurança pelo fluxo de caixa.",
+  "O dividend yield recorrente é de 9,8% e o pago é de 10,5%. O preço máximo do Vitrine é R$ 91,40 (menor entre P/VP 0,88 e o recorrente anual ÷ 10,5%): a compra só se justifica pela reserva e pela liquidez, com teto de 5% (4% pela conta própria do Vitrine)."
+ ],
+ "imoveis": [
+  {
+   "nome": "Shopping Cidade São Paulo",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 40%",
+   "administradora": "SYN",
+   "endereco": "Av. Paulista, 1.230 – São Paulo/SP",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)",
+   "abl": 16906,
+   "ablObs": "ABL total do shopping (não a parte do fundo)",
+   "numLojas": 147,
+   "inauguracao": 2015,
+   "pctReceita": 5.9,
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 1,
+    "arquivo": "p01_Image20.jpg",
+    "legenda": "Entrada do Shopping Cidade São Paulo, com a placa à vista (galeria da capa do relatório)"
+   }
+  },
+  {
+   "nome": "Tietê Plaza Shopping",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 45%",
+   "administradora": "SYN",
+   "endereco": "Av. Raimundo Pereira de Magalhães, 1465 – São Paulo/SP",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)",
+   "abl": 36914,
+   "ablObs": "ABL total do shopping (não a parte do fundo)",
+   "numLojas": 201,
+   "inauguracao": 2013,
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 14,
+    "arquivo": "p14_Image408.jpg",
+    "legenda": "Tietê Plaza Shopping, com o nome na fachada (ficha do shopping no relatório)"
+   }
+  },
+  {
+   "nome": "Shopping Plaza Sul",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 34,90%",
+   "administradora": "Allos",
+   "endereco": "Praça Leonor Kaupa, 100 – São Paulo/SP",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)",
+   "abl": 24375,
+   "ablObs": "ABL total do shopping (não a parte do fundo)",
+   "numLojas": 207,
+   "inauguracao": 1994,
+   "pctReceita": 3.4
+  },
+  {
+   "nome": "Metrô Boulevard Tatuapé",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 30%",
+   "administradora": "AD Shopping",
+   "endereco": "R. Gonçalves Crespo, 78 – São Paulo/SP",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)",
+   "abl": 19013,
+   "ablObs": "ABL total do shopping (não a parte do fundo)",
+   "numLojas": 300,
+   "inauguracao": 2007,
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 14,
+    "arquivo": "p14_Image417.jpg",
+    "legenda": "Placa do Shopping Metrô Boulevard Tatuapé (ficha do shopping no relatório)"
+   }
+  },
+  {
+   "nome": "Metrô Tatuapé",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 4,53%",
+   "administradora": "AD Shopping",
+   "endereco": "Rua Domingos Agostim, 91 – São Paulo/SP",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)",
+   "abl": 33363,
+   "ablObs": "ABL total do shopping (não a parte do fundo)",
+   "numLojas": 300,
+   "inauguracao": 1997,
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 14,
+    "arquivo": "p14_Image405.jpg",
+    "legenda": "Placa do Shopping Metrô Tatuapé (ficha do shopping no relatório)"
+   }
+  },
+  {
+   "nome": "Iguatemi Alphaville",
+   "cidade": "Barueri",
+   "uf": "SP",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 9%",
+   "administradora": "Iguatemi",
+   "endereco": "Al. Rio Negro, 111 – Barueri/SP",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)",
+   "abl": 30970,
+   "ablObs": "ABL total do shopping (não a parte do fundo)",
+   "numLojas": 187,
+   "inauguracao": 2011,
+   "pctReceita": 0.2
+  },
+  {
+   "nome": "Iguatemi São José do Rio Preto",
+   "cidade": "São José do Rio Preto",
+   "uf": "SP",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 18%",
+   "administradora": "Iguatemi",
+   "endereco": "Av. Pres. Juscelino K. de Oliveira, 5000 – São José do Rio Preto/SP",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)",
+   "abl": 46713,
+   "ablObs": "ABL total do shopping (não a parte do fundo)",
+   "numLojas": 185,
+   "inauguracao": 2014,
+   "pctReceita": 0.7
+  },
+  {
+   "nome": "Iguatemi Ribeirão Preto",
+   "cidade": "Ribeirão Preto",
+   "uf": "SP",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 23,96%",
+   "administradora": "Iguatemi",
+   "endereco": "Av. Luiz Eduardo Toledo Prado, 900 – Ribeirão Preto/SP",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)",
+   "abl": 43336,
+   "ablObs": "ABL total do shopping (não a parte do fundo)",
+   "numLojas": 196,
+   "inauguracao": 2013,
+   "pctReceita": 1.0
+  },
+  {
+   "nome": "Pátio Higienópolis",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 19,04%",
+   "administradora": "Iguatemi",
+   "endereco": "Av. Higienópolis, 618 – São Paulo/SP",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)",
+   "abl": 34099,
+   "ablObs": "ABL total do shopping (não a parte do fundo)",
+   "numLojas": 260,
+   "inauguracao": 1999,
+   "pctReceita": 2.9
+  },
+  {
+   "nome": "JundiaíShopping",
+   "cidade": "Jundiaí",
+   "uf": "SP",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 25%",
+   "administradora": "Multiplan",
+   "endereco": "Av. 9 de Julho, 3.333 – Jundiaí/SP",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)",
+   "abl": 36489,
+   "ablObs": "ABL total do shopping (não a parte do fundo)",
+   "numLojas": 225,
+   "inauguracao": 2012,
+   "pctReceita": 2.4
+  },
+  {
+   "nome": "Metrô Itaquera",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 5%",
+   "administradora": "Ancar Ivanhoe",
+   "endereco": "Av. José Pinheiro Borges, s/n – São Paulo/SP",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)",
+   "abl": 68470,
+   "ablObs": "ABL total do shopping (não a parte do fundo)",
+   "numLojas": 260,
+   "inauguracao": 2007
+  },
+  {
+   "nome": "FL Shops (em obras)",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 32,5% da Torre e 21,47% do Shopping",
+   "administradora": "JHSF",
+   "endereco": "Rua Leopoldo Couto de Magalhães, 912 – São Paulo/SP",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)"
+  },
+  {
+   "nome": "São Bernardo Plaza",
+   "cidade": "São Bernardo do Campo",
+   "uf": "SP",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 60%",
+   "administradora": "Allos",
+   "endereco": "Av. Rotary, 624 – São Bernardo do Campo/SP",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)",
+   "abl": 42954,
+   "ablObs": "ABL total do shopping (não a parte do fundo)",
+   "numLojas": 218,
+   "inauguracao": 2012
+  },
+  {
+   "nome": "Internacional Shopping Guarulhos",
+   "cidade": "Guarulhos",
+   "uf": "SP",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 15,09%",
+   "administradora": "Gazit",
+   "endereco": "Rod. Pres. Dutra, saída 225 – Guarulhos/SP",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)",
+   "abl": 75640,
+   "ablObs": "ABL total do shopping (não a parte do fundo)",
+   "numLojas": 390,
+   "inauguracao": 1998
+  },
+  {
+   "nome": "Grand Plaza Shopping",
+   "cidade": "Santo André",
+   "uf": "SP",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 31%",
+   "administradora": "SYN",
+   "endereco": "Av. Industrial, 600 – Santo André/SP",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)",
+   "abl": 69812,
+   "ablObs": "ABL total do shopping (não a parte do fundo)",
+   "numLojas": 300,
+   "inauguracao": 1997,
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 15,
+    "arquivo": "p15_Image471.jpg",
+    "legenda": "Entrada do Grand Plaza Shopping, com o nome à vista (ficha do shopping no relatório)"
+   }
+  },
+  {
+   "nome": "Via Parque Shopping",
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: por cotas de FII (27,72%)",
+   "administradora": "Alqia",
+   "endereco": "Av. Ayrton Senna, 3.000 – Rio de Janeiro/RJ",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)",
+   "abl": 57000,
+   "ablObs": "ABL total do shopping (não a parte do fundo)",
+   "numLojas": 211,
+   "inauguracao": 1993
+  },
+  {
+   "nome": "Catarina Fashion Outlet",
+   "cidade": "São Roque",
+   "uf": "SP",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 39,99%",
+   "administradora": "JHSF",
+   "endereco": "Rod. Castello Branco, km 60 – São Roque/SP",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)",
+   "abl": 50754,
+   "ablObs": "ABL total do shopping (não a parte do fundo)",
+   "numLojas": 265,
+   "inauguracao": 2014,
+   "pctReceita": 10.5
+  },
+  {
+   "nome": "Carioca Shopping",
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 20%",
+   "administradora": "Allos",
+   "endereco": "Av. Vicente de Carvalho, 909 – Rio de Janeiro/RJ",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)",
+   "abl": 36285,
+   "ablObs": "ABL total do shopping (não a parte do fundo)",
+   "numLojas": 212,
+   "inauguracao": 2001,
+   "pctReceita": 1.0
+  },
+  {
+   "nome": "Shopping Metropolitano Barra",
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 30%",
+   "administradora": "SYN",
+   "endereco": "Av. Embaixador Abelardo Bueno, 1.300 – Rio de Janeiro/RJ",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)",
+   "abl": 44035,
+   "ablObs": "ABL total do shopping (não a parte do fundo)",
+   "numLojas": 196,
+   "inauguracao": 2013
+  },
+  {
+   "nome": "Uberlândia Shopping",
+   "cidade": "Uberlândia",
+   "uf": "MG",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 40%",
+   "administradora": "Alqia",
+   "endereco": "Av. Paulo Gracindo, 15 – Uberlândia/MG",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)",
+   "abl": 53506,
+   "ablObs": "ABL total do shopping (não a parte do fundo)",
+   "numLojas": 196,
+   "inauguracao": 2012,
+   "pctReceita": 2.7,
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 15,
+    "arquivo": "p15_Image447.jpg",
+    "legenda": "Fachada do Uberlândia Shopping, com o nome à vista (ficha do shopping no relatório)"
+   }
+  },
+  {
+   "nome": "Shopping Tijuca",
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 10%",
+   "administradora": "Allos",
+   "endereco": "Av. Maracanã, 987 – Rio de Janeiro/RJ",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)",
+   "abl": 35476,
+   "ablObs": "ABL total do shopping (não a parte do fundo)",
+   "numLojas": 248,
+   "inauguracao": 1996,
+   "pctReceita": 0.4
+  },
+  {
+   "nome": "Natal Shopping",
+   "cidade": "Natal",
+   "uf": "RN",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 45%",
+   "administradora": "Ancar Ivanhoe",
+   "endereco": "Av. Sen. Salgado Filho, 2.234 – Natal/RN",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)",
+   "abl": 28363,
+   "ablObs": "ABL total do shopping (não a parte do fundo)",
+   "numLojas": 170,
+   "inauguracao": 1992,
+   "pctReceita": 3.6,
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 15,
+    "arquivo": "p15_Image467.jpg",
+    "legenda": "Fachada do Natal Shopping, com o nome à vista (ficha do shopping no relatório)"
+   }
+  },
+  {
+   "nome": "Shopping Estação BH",
+   "cidade": "Belo Horizonte",
+   "uf": "MG",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 40%",
+   "administradora": "Allos",
+   "endereco": "Av. Cristiano Machado, 11.833 – Belo Horizonte/MG",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)",
+   "abl": 35359,
+   "ablObs": "ABL total do shopping (não a parte do fundo)",
+   "numLojas": 239,
+   "inauguracao": 2012,
+   "pctReceita": 2.3
+  },
+  {
+   "nome": "Iguatemi Bosque",
+   "cidade": "Fortaleza",
+   "uf": "CE",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 5,5%",
+   "administradora": "JCC",
+   "endereco": "Av. Washington Soares, 85 – Fortaleza/CE",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)",
+   "abl": 90079,
+   "ablObs": "ABL total do shopping (não a parte do fundo)",
+   "numLojas": 480,
+   "inauguracao": 1982
+  },
+  {
+   "nome": "Shopping Bela Vista",
+   "cidade": "Salvador",
+   "uf": "BA",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 24,99%",
+   "administradora": "Bela Vista Administradora",
+   "endereco": "Alameda Euvaldo Luz, 92 – Salvador/BA",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)",
+   "abl": 51143,
+   "ablObs": "ABL total do shopping (não a parte do fundo)",
+   "numLojas": 191,
+   "inauguracao": 2012,
+   "pctReceita": 1.6,
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 16,
+    "arquivo": "p16_Image486.jpg",
+    "legenda": "Fachada do Shopping Bela Vista, com o nome à vista (ficha do shopping no relatório)"
+   }
+  },
+  {
+   "nome": "Shopping da Bahia",
+   "cidade": "Salvador",
+   "uf": "BA",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 18,10%",
+   "administradora": "Allos",
+   "endereco": "Av. Tancredo Neves, 148 – Salvador/BA",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)",
+   "abl": 71077,
+   "ablObs": "ABL total do shopping (não a parte do fundo)",
+   "numLojas": 418,
+   "inauguracao": 1975,
+   "pctReceita": 2.1,
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 1,
+    "arquivo": "p01_Image19.jpg",
+    "legenda": "Fachada do Shopping da Bahia, com o nome à vista (galeria da capa do relatório)"
+   }
+  },
+  {
+   "nome": "Shopping Ponta Negra",
+   "cidade": "Manaus",
+   "uf": "AM",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 22,01%",
+   "administradora": "HBF",
+   "endereco": "Av. Coronel Teixeira, 5.705 – Manaus/AM",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)",
+   "abl": 40451,
+   "ablObs": "ABL total do shopping (não a parte do fundo)",
+   "numLojas": 152,
+   "inauguracao": 2013,
+   "pctReceita": 0.7,
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 16,
+    "arquivo": "p16_Image494.jpg",
+    "legenda": "Fachada do Shopping Ponta Negra, com o nome à vista (ficha do shopping no relatório)"
+   }
+  },
+  {
+   "nome": "Estação Curitiba",
+   "cidade": "Curitiba",
+   "uf": "PR",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 35%",
+   "administradora": "Tacla",
+   "endereco": "Av. Sete de Setembro, 2.775 – Curitiba/PR",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)",
+   "abl": 30539,
+   "ablObs": "ABL total do shopping (não a parte do fundo)",
+   "numLojas": 149,
+   "inauguracao": 1997,
+   "pctReceita": 3.0
+  },
+  {
+   "nome": "Praia de Belas",
+   "cidade": "Porto Alegre",
+   "uf": "RS",
+   "tipo": "Shopping center",
+   "situacao": "participação do fundo: 30%",
+   "administradora": "Iguatemi",
+   "endereco": "Av. Praia de Belas, 1.481 – Porto Alegre/RS",
+   "fonteEndereco": "ficha do shopping no relatório gerencial (p. 14–16)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26) — fichas dos shoppings, p. 14 a 16",
+   "data": "2026-11",
+   "locatariosPorImovel": "o fundo não informa os lojistas por shopping (o relatório traz só o administrador e o número de lojas)",
+   "abl": 49115,
+   "ablObs": "ABL total do shopping (não a parte do fundo)",
+   "numLojas": 235,
+   "inauguracao": 1991,
+   "pctReceita": 1.1,
+   "foto": {
+    "relatorio": "rg_nov26",
+    "pagina": 16,
+    "arquivo": "p16_Image502.jpg",
+    "legenda": "Entrada do Praia de Belas, com o nome à vista (ficha do shopping no relatório)"
+   }
+  }
+ ],
+ "locatariosFundo": {
+  "situacao": "o fundo não informa",
+  "administradoresPctAbl": [
+   {
+    "nome": "Allos",
+    "pct": 24
+   },
+   {
+    "nome": "SYN",
+    "pct": 20
+   },
+   {
+    "nome": "Iguatemi",
+    "pct": 14
+   },
+   {
+    "nome": "Alqia",
+    "pct": 7
+   },
+   {
+    "nome": "JHSF",
+    "pct": 7
+   },
+   {
+    "nome": "Ancar",
+    "pct": 5
+   },
+   {
+    "nome": "Bela Vista",
+    "pct": 4
+   },
+   {
+    "nome": "Gazit",
+    "pct": 4
+   },
+   {
+    "nome": "Tacla",
+    "pct": 4
+   },
+   {
+    "nome": "Multiplan",
+    "pct": 3
+   },
+   {
+    "nome": "HBF",
+    "pct": 3
+   },
+   {
+    "nome": "AD Shopping",
+    "pct": 2
+   },
+   {
+    "nome": "JCC",
+    "pct": 2
+   }
+  ],
+  "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26)"
+ },
+ "contratos": {
+  "situacao": "o fundo não informa tipo, vencimentos, índice de reajuste nem prazo médio dos contratos"
+ },
+ "porRegiao": [
+  {
+   "regiao": "Sudeste",
+   "pct": 74
+  },
+  {
+   "regiao": "Nordeste",
+   "pct": 15
+  },
+  {
+   "regiao": "Sul",
+   "pct": 9
+  },
+  {
+   "regiao": "Norte",
+   "pct": 3
+  }
+ ],
+ "historicoImoveis": [
+  {
+   "data": "out/26",
+   "evento": "Compras: 60% do São Bernardo Plaza, 15% do Metrô Boulevard Tatuapé e 5% do Metrô Itaquera.",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26)"
+  },
+  {
+   "data": "nov/26",
+   "evento": "Venda integral dos 16,99% do Cidade Jardim com antecipação das parcelas por R$ 170,5 mi; CRI 166 liquidado (R$ 151,9 mi).",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26)"
+  }
+ ],
+ "dividas": [
+  {
+   "nome": "CRI Catarina",
+   "saldoMi": 142.2,
+   "taxa": "IPCA+7,30%",
+   "vencimento": "out/2033"
+  },
+  {
+   "nome": "CRI Shopping da Bahia (IPCA)",
+   "saldoMi": 174.8,
+   "taxa": "IPCA+6,87%",
+   "vencimento": "dez/2036"
+  },
+  {
+   "nome": "CRI Shopping da Bahia (CDI)",
+   "saldoMi": 53.6,
+   "taxa": "CDI+2,75%",
+   "vencimento": "dez/2036"
+  }
+ ],
+ "dadosFundo": {
+  "nome": "XP Malls FII (XPML11)",
+  "cnpj": "28.757.546/0001-00",
+  "gestora": "XP Vista Asset Management",
+  "administrador": "XP Investimentos CCTVM (a última página do relatório cita BTG Pactual DTVM: inconsistência do relatório)",
+  "taxaAdm": "0,75% a.a. + 20% do que exceder IPCA+6% a.a.",
+  "cotas": 67863252,
+  "cotistas": 795552,
+  "patrimonio": "R$ 7.057.089.166",
+  "vpCota": "R$ 103,99 (calculado)",
+  "inicio": "2017-12-28"
+ },
+ "fontes": [
+  {
+   "nome": "Relatório gerencial XPML11 – nov/2026 (XP Asset), Fundos.NET, id 1403671",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671",
+   "data": "2026-11"
+  },
+  {
+   "nome": "Informe trimestral CVM 3T26 (peso na receita de alguns imóveis)",
+   "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/inf_trimestral_fii_2026.zip",
+   "data": "2026-09-30"
+  }
+ ],
+ "naoConfirmado": [
+  "Recorrente: o relatório não divulga o número nem separa a despesa financeira não recorrente; a faixa de R$ 0,65–0,70 é estimativa própria do Vitrine, não dado do fundo.",
+  "Valor patrimonial por cota: R$ 103,99 pelo relatório contra R$ 105,27 na base do Comitê.",
+  "Número de shoppings: o texto fala em 26; as fichas somam 28 em operação mais o FL Shops. Iguatemi Alphaville consta nas fichas e não na lista da p. 3.",
+  "Administrador: o corpo do relatório cita XP Investimentos CCTVM e o aviso final cita BTG Pactual DTVM.",
+  "Informe da CVM: vacância 100% e ocupação 0 em 17 imóveis (campo não confiável) e áreas que diferem do relatório; por isso só usei dele o peso na receita.",
+  "Endereço de Iguatemi Alphaville: relatório diz Al. Rio Negro, 111; informe da CVM diz Alameda Xingu, 350.",
+  "Fotos não ligadas por falta de certeza do imóvel (tiles sem placa nas p. 14 e 15; p. 16 tile 3): Pátio Higienópolis, JundiaíShopping, Iguatemi, Catarina, Via Parque e outros.",
+  "Gráfico de NOI por shopping (p. 10) só parcialmente legível.",
+  "Lojistas, contratos, vencimentos, reajuste e prazo médio: o fundo não informa."
+ ],
+ "pdfsLidos": [
+  {
+   "documento": "Relatório gerencial XPML11 – nov/2026",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671",
+   "data": "2026-11",
+   "paginasLidas": "1–18 (texto; páginas 11–18 e fotos vistas como imagem)",
+   "naoConseguiLer": "Gráfico de barras de NOI por shopping (p. 10) parcialmente legível; páginas 1–10 lidas por texto."
+  }
+ ]
+}
