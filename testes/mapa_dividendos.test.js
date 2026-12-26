@@ -181,3 +181,65 @@ test('[DY-04] formato do Rigel com resumoPorAno: ano so com Yahoo (oficial:false
   h.ativos.W3.resumoPorAno[2025] = y(1, false);
   assert.equal(PC.mapa({ linhas: [] }, { hoje: HOJE, janela: 'ano', ano: 2026, ativos: at, historico: h, precos: pr }).linhas[0].dy12m, null);
 });
+
+// ───────── valor ajustado, aprovadoEm sem data-com, DIV+JCP (pedido do CEO, 26/12/2026) ─────────
+const evA = (t, tipo, valor, pg, x = {}) => ({ ticker: t, tipo, valor, dataCom: x.dataCom === undefined ? pg : x.dataCom, pagamento: pg, extraordinario: false, fonte: { nome: 'RI', oficial: true }, valorAjustado: valor, ...x });
+const rg = (t, eventos, anosOk, extra = {}, classe = 'acoes', ri) => ({ anoInicial: 2021, ri, ativos: { [t]: { ticker: t, classe, eventos, resumoPorAno: Object.fromEntries(anosOk.map(y => [y, { eventos: 1, oficial: true }])), anosSemDado: [], ...extra } } });
+
+test('[AJ-01] BBAS3 antes/depois do desdobramento: a media usa valorAjustado; ano com evento societario sem ajuste fica fora da media mas conta como pagou se o tipo esta confirmado', () => {
+  // desdobramento 1:2 em 2024-03: nominal 2021-2023 era R$ 1,00 (ajustado 0,50), 2024 e 2025 ja pos-split R$ 0,50. Maio de cada ano.
+  const ev = [evA('BB', 'JCP', 1.0, '2021-05-10', { valorAjustado: 0.5 }), evA('BB', 'JCP', 1.0, '2022-05-10', { valorAjustado: 0.5 }), evA('BB', 'JCP', 1.0, '2023-05-10', { valorAjustado: 0.5 }),
+              evA('BB', 'JCP', 0.5, '2024-05-10', { valorAjustado: 0.5 }), evA('BB', 'JCP', 0.5, '2025-05-10', { valorAjustado: 0.5 })];
+  const at = [{ ticker: 'BB', classe: 'acoes', qtd: 100, pm: 1 }];
+  const mapa = h => { const c = PC.mapa({ linhas: [] }, { hoje: HOJE, janela: 'ano', ano: 2026, ativos: at, historico: h }).linhas[0].celulas['2026-05']; return c ? c.est : null; };
+  const e = mapa(rg('BB', ev, [2021, 2022, 2023, 2024, 2025]));
+  assert.equal(e.brutoPorAcao, 0.5); assert.equal(e.valor, 41.25);               // 0,50 x (1 - 17,5%) x 100 ações
+  assert.equal(e.anos, 5); assert.equal(e.anosComPagamento, 5);
+  // sem o ajuste (nominal 1,00 em 2021-2023) a media seria 0,70: prova de que o ajustado e que manda
+  const nom = mapa(rg('BB', ev.map(x => { const y = { ...x }; delete y.valorAjustado; return y; }), [2021, 2022, 2023, 2024, 2025]));
+  assert.equal(nom, null);   // acao oficial SEM a chave valorAjustado = fora da media (nunca o nominal 1,00): nenhum ano com valor => sem estimativa
+  // 2021 e 2022: valorAjustado null (fator ainda nao levantado) -> fora da media, mas o tipo (JCP) esta confirmado: continua contando como "pagou"
+  const sem = ev.map((x, i) => (i < 2 ? { ...x, valorAjustado: null } : x));
+  const s2 = mapa(rg('BB', sem, [2021, 2022, 2023, 2024, 2025]));
+  assert.deepStrictEqual(s2.lista, [2023, 2024, 2025]); assert.equal(s2.anos, 3); assert.equal(s2.anosComPagamento, 5); assert.deepStrictEqual(s2.anosSemAjuste, [2021, 2022]);
+  assert.equal(s2.brutoPorAcao, 0.5);
+  // sem ajuste E sem tipo confirmado: nao conta nem como pagou -> 2 de 5 (< 3) => sem estimativa
+  const sT = ev.map((x, i) => (i < 3 ? { ...x, valorAjustado: null, tipo: null } : x));
+  assert.equal(mapa(rg('BB', sT, [2021, 2022, 2023, 2024, 2025])), null);
+  // evento societario sinalizado SEM a chave valorAjustado = fora da media; data de eventosSocietarios do papel faz o mesmo para o que veio antes
+  const sc = ev.map(x => { const y = { ...x }; delete y.valorAjustado; return y; });
+  // FII (sem evento societario) sem a chave usa o valor direto; ri.eventosSocietarios do papel marca o que veio antes da data como sem ajuste
+  const fii = mapa(rg('BB', sc, [2021, 2022, 2023, 2024, 2025], {}, 'fiis'));
+  assert.equal(fii.brutoPorAcao, 0.8);
+  const e3 = mapa(rg('BB', sc, [2021, 2022, 2023, 2024, 2025], {}, 'fiis', { eventosSocietarios: { BB: [{ data: '2024-03-15', tipo: 'desdobramento', fator: 2 }] } }));
+  assert.deepStrictEqual(e3.lista, [2024, 2025]); assert.equal(e3.brutoPorAcao, 0.5); assert.equal(e3.anosComPagamento, 5);
+  // acao: evento de 2026 sem a chave usa o valor direto
+  const a26 = [evA('BB', 'JCP', 0.5, '2026-02-10')].concat(ev.slice(0, 0));
+  assert.equal(PC.mapa({ linhas: [] }, { hoje: HOJE, janela: 'ano', ano: 2026, ativos: at, historico: rg('BB', a26.concat(ev), [2021, 2022, 2023, 2024, 2025, 2026]) }).linhas[0].celulas['2026-02'], undefined);
+});
+
+test('[AJ-02] evento so com aprovadoEm (sem data-com): o mes e o do pagamento; sem pagamento fica fora; DY do provento fica nulo sem data-com', () => {
+  const ev = [2021, 2022, 2023, 2024, 2025].map(y => evA('WW', 'DIV', 0.2, `${y}-03-10`, { dataCom: null, aprovadoEm: `${y}-02-23` })).concat([evA('WW', 'DIV', 0.9, null, { dataCom: null, aprovadoEm: '2025-06-01', pagamento: null })]);
+  const l = PC.mapa({ linhas: [] }, { hoje: HOJE, janela: 'ano', ano: 2026, ativos: [{ ticker: 'WW', classe: 'acoes', qtd: 10, pm: 1 }], historico: rg('WW', ev, [2021, 2022, 2023, 2024, 2025]) }).linhas[0];
+  assert.equal(l.celulas['2026-03'].est.valor, 2); assert.equal(l.celulas['2026-03'].est.brutoPorAcao, 0.2); assert.equal(l.celulas['2026-02'], undefined); assert.equal(l.celulas['2026-06'], undefined);
+});
+
+test('[AJ-03] BBSE3 DIV+JCP: sem separar, liquido estimado = null; so o bruto, marcado; fora da soma do mes', () => {
+  const ev = [2021, 2022, 2023, 2024, 2025].map(y => evA('BS', 'DIV+JCP', 0.5, `${y}-02-25`));
+  const m = PC.mapa({ linhas: [] }, { hoje: HOJE, janela: 'ano', ano: 2026, ativos: [{ ticker: 'BS', classe: 'acoes', qtd: 10, pm: 1 }], historico: rg('BS', ev, [2021, 2022, 2023, 2024, 2025]), precos: { dias: ['2026-06-12'], precos: { BS: [10] } } });
+  const e = m.linhas[0].celulas['2026-02'].est;
+  assert.equal(e.valor, null); assert.equal(e.liquidoIndisponivel, true); assert.equal(e.brutoPorAcao, 0.5); assert.equal(e.dyEst, 5); assert.equal(e.porAno, null);
+  assert.equal(m.meses['2026-02'].acoes.est, 0); assert.deepStrictEqual(m.meses['2026-02'].acoes.estSemLiquido, [{ papel: 'BS', brutoPorAcao: 0.5 }]);
+  // dividendo puro e JCP puro continuam com liquido
+  const ok = PC.mapa({ linhas: [] }, { hoje: HOJE, janela: 'ano', ano: 2026, ativos: [{ ticker: 'BS', classe: 'acoes', qtd: 10, pm: 1 }], historico: rg('BS', ev.map(x => ({ ...x, tipo: 'DIV' })), [2021, 2022, 2023, 2024, 2025]) }).linhas[0].celulas['2026-02'].est;
+  assert.equal(ok.valor, 5);
+});
+
+test('[AJ-04] dy12m usa valor ajustado e vira null se algum evento da janela esta sem ajuste', () => {
+  const ev = [evA('BB', 'JCP', 0.4, '2025-12-30', { valorAjustado: 0.2 }), evA('BB', 'JCP', 0.3, '2026-03-10', { valorAjustado: 0.3 })];
+  const h = rg('BB', ev, [2025, 2026]);
+  const run = hh => PC.mapa({ linhas: [] }, { hoje: HOJE, janela: 'ano', ano: 2026, ativos: [{ ticker: 'BB', classe: 'acoes', qtd: 10, pm: 1 }], historico: hh, precos: { dias: ['2026-06-12'], precos: { BB: [10] } } }).linhas[0];
+  assert.equal(run(h).dy12m, 5);                                                   // (0,20 + 0,30) / 10,00
+  const h2 = rg('BB', ev.map((x, i) => (i ? { ...x, valorAjustado: null } : x)), [2025, 2026]);
+  assert.equal(run(h2).dy12m, null);
+});

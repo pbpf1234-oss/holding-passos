@@ -70,6 +70,8 @@ Memória entre sessões. Cada entrada com data e fonte. Acrescentar, não apagar
 
 - 26/12/2026 (4ª rodada): DY no mapa (adendo 3); ano sem dado oficial não conta como "sem pagamento".
 
+- 26/12/2026 (5ª rodada): mapa usa valorAjustado; ano sem ajuste fora da média (conta como pagou só com tipo confirmado); DIV+JCP sem líquido (só bruto); só aprovadoEm = mês do pagamento. Nomes `eventoSocietario`/`eventosSocietarios` a confirmar com o Rigel.
+
 ## PENDÊNCIAS (aguardam o CEO / outras áreas)
 - `app.js`: passar `movimentos: S.dados.movimentos` em todas as chamadas de `PC.resumir` (sem isso VOO/SPHQ ficam fora do YoC); mostrar `yocParcial` ("12m parcial: N meses"); mostrar bruto/IR do período; centavos (Σ das linhas exibidas pode diferir 0,01 do total: usar maior resto ou mostrar a soma exibida).
 - Rodar `node --test testes/fechamento_contas.test.js` no robô antes do commit (`varredura_noturna.ps1`; não é arquivo meu).

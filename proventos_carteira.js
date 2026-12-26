@@ -217,19 +217,29 @@
       evs = []; const ini = +historico.anoInicial || null;
       for (const [t, a] of Object.entries(historico.ativos)) {
         const es = ((a && a.eventos) || []).filter(e => !(e && e.fonte && typeof e.fonte === 'object' && e.fonte.oficial === false));
-        for (const e of es) evs.push({ ...e, ticker: e.ticker || t });
+        for (const e of es) evs.push({ ...e, ticker: e.ticker || t, _classe: a.classe || null, _socDatas: [].concat(Array.isArray(a.eventosSocietarios) ? a.eventosSocietarios : [], (historico.ri && historico.ri.eventosSocietarios && historico.ri.eventosSocietarios[t]) || []).map(x => (x && x.data) || x).filter(ehDia) });
         // ano so conta como OBSERVADO se tem dado OFICIAL (resumoPorAno[ano].oficial) e nao esta em anosSemDado: ano so com Yahoo ou sem dado nao e "ano sem pagamento"
         const anosOk = a && a.resumoPorAno ? Object.keys(a.resumoPorAno).filter(y => a.resumoPorAno[y] && a.resumoPorAno[y].oficial === true && !((a.anosSemDado || []).map(String).includes(y))).map(Number) : null;
         if (es.length || anosOk) cobertura[t] = { desde: (a && ehDia(a.desde) ? a.desde : ini ? ini + '-01-01' : null), anosOk };
       }
     }
     const dataPg = e => (typeof e.pagamento === 'string' ? e.pagamento : e.pagamento && e.pagamento.data) || null;
-    const hist = {};
+    const hist = {}; let ajusteAusente = 0, ajusteNulo = 0;
+    // tipo CONFIRMADO do pagamento no historico: DIVIDENDO | JCP | MISTO (a fonte soma os dois, ex.: BBSE3 "DIV+JCP") | OUTRO | null (sem tipo)
+    const tipoH = t => { const u = String(t || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); if (!u) return null; const j = /JCP|JURO|JRS CAP|CAPITAL PROPRIO/.test(u), d = /DIV|RENDIMENTO/.test(u); return j && d ? 'MISTO' : j ? 'JCP' : d ? 'DIVIDENDO' : 'OUTRO'; };
     for (const e of evs || []) {
       if (!e || !e.ticker || !(+e.valor > 0)) continue;
       const tipo = tipoN(e.tipo); if (tipo === 'AMORTIZACAO' || FORA.has(e.situacao) || e.reserva) continue;
       const pg = dataPg(e); if (!ehDia(pg)) continue;
-      (hist[e.ticker] = hist[e.ticker] || []).push({ tipo, valor: +e.valor, pg, ano: +pg.slice(0, 4), mes: pg.slice(5, 7), extra: !!e.extraordinario || tipo === 'EXTRAORDINARIO' });
+      // VALOR AJUSTADO (desdobramento/bonificacao): com a chave `valorAjustado` no evento, ela manda (null = fora das medias); sem a chave, vale o nominal,
+      // salvo evento societario marcado (e.eventoSocietario) ou anterior a uma data de `eventosSocietarios` do papel: sem ajuste = fora das medias.
+      const temAj = Object.prototype.hasOwnProperty.call(e, 'valorAjustado'), dRef = e.dataCom || e.aprovadoEm || pg;
+      const soc = !!e.eventoSocietario || (e._socDatas || []).some(d => dRef < d);
+      // FALLBACK SEGURO (CEO, 26/12/2026): evento OFICIAL de ACAO sem a chave valorAjustado = null (fora da media), nunca o nominal; so FII e evento de 2026 usam o valor direto.
+      const acaoAntiga = e._classe === 'acoes' && +pg.slice(0, 4) < 2026;
+      const vUso = temAj ? (+e.valorAjustado > 0 ? +e.valorAjustado : null) : (soc || acaoAntiga ? null : +e.valor);
+      if (e._socDatas !== undefined && !temAj) ajusteAusente++; if (temAj && vUso == null) ajusteNulo++;
+      (hist[e.ticker] = hist[e.ticker] || []).push({ tipo, tipoC: tipoH(e.tipo), valor: +e.valor, vUso, pg, ano: +pg.slice(0, 4), mes: pg.slice(5, 7), extra: !!e.extraordinario || tipo === 'EXTRAORDINARIO' });
     }
     // anos fechados observados do papel: ate 5, terminando no ano anterior ao de referencia
     const anosObs = p => {
@@ -241,13 +251,21 @@
     const costuma = (pagou, obs) => (obs >= 5 ? pagou >= 3 : obs >= 2 && pagou >= Math.max(2, Math.ceil(obs * 0.6 - 1e-9)));
     const estDe = (p, mm) => {
       const obs = anosObs(p); if (obs.length < 2) return null;
-      const porAno = {}, porAnoB = {};
-      for (const x of hist[p]) if (!x.extra && x.mes === mm && obs.includes(x.ano)) { porAno[x.ano] = (porAno[x.ano] || 0) + x.valor * (x.tipo === 'JCP' ? 1 - aliquotaJcp : 1); porAnoB[x.ano] = (porAnoB[x.ano] || 0) + x.valor; }
-      const lista = Object.keys(porAno).map(Number).sort(), q = qtdHoje(p);
-      if (!costuma(lista.length, obs.length) || !(q > 0)) return null;
-      const media = lista.reduce((s, y) => s + porAno[y], 0) / lista.length;
-      const brutoPorAcao = lista.reduce((s, y) => s + porAnoB[y], 0) / lista.length;
-      return { valor: r2(media * q), brutoPorAcao: Math.round(brutoPorAcao * 1e6) / 1e6, anos: lista.length, de: obs.length, lista, porAno: Object.fromEntries(lista.map(y => [y, Math.round(porAno[y] * 1e6) / 1e6])), base: `média dos ${lista.length} anos em que pagou (líquido por ação; JCP a ${aliquotaJcp * 100}%) × quantidade de hoje`, qtd: q, estimativa: true };
+      const porAno = {}, porAnoB = {}, pagou = new Set(), misto = new Set(), semValor = new Set();
+      for (const x of hist[p]) {
+        if (x.extra || x.mes !== mm || !obs.includes(x.ano)) continue;
+        if (x.vUso == null) { semValor.add(x.ano); if (x.tipoC && x.tipoC !== 'OUTRO') pagou.add(x.ano); continue; }   // sem valor ajustado: so conta "pagou" se o tipo esta confirmado
+        pagou.add(x.ano); porAnoB[x.ano] = (porAnoB[x.ano] || 0) + x.vUso;
+        if (x.tipoC === 'MISTO') misto.add(x.ano); else porAno[x.ano] = (porAno[x.ano] || 0) + x.vUso * (x.tipo === 'JCP' ? 1 - aliquotaJcp : 1);
+      }
+      const lista = Object.keys(porAnoB).map(Number).filter(y => !semValor.has(y)).sort(), q = qtdHoje(p);   // ano com qualquer evento sem ajuste fica fora da media
+      if (!costuma(pagou.size, obs.length) || !(q > 0) || !lista.length) return null;
+      const bruto = lista.reduce((s2, y) => s2 + porAnoB[y], 0) / lista.length, semLiq = lista.some(y => misto.has(y));
+      const media = semLiq ? null : lista.reduce((s2, y) => s2 + porAno[y], 0) / lista.length;
+      return { valor: semLiq ? null : r2(media * q), brutoPorAcao: Math.round(bruto * 1e6) / 1e6, liquidoIndisponivel: semLiq, anos: lista.length, anosComPagamento: pagou.size, anosSemAjuste: [...semValor].sort(), de: obs.length, lista,
+        porAno: semLiq ? null : Object.fromEntries(lista.map(y => [y, Math.round(porAno[y] * 1e6) / 1e6])),
+        base: semLiq ? `só bruto: a fonte soma dividendo e JCP (sem separar); média dos ${lista.length} anos em valor ajustado × quantidade de hoje; líquido indisponível`
+          : `média dos ${lista.length} anos em que pagou (valor ajustado por ação, líquido; JCP a ${aliquotaJcp * 100}%) × quantidade de hoje`, qtd: q, estimativa: true };
     };
     const itemDe = l => {
       const porAcao = l.bruto != null && l.porUnidade > 0 ? l.porUnidade : null, f = porAcao != null && l.dataCom ? fechamentoEm(l.papel, l.dataCom) : null;
@@ -276,7 +294,7 @@
       for (const m of Object.keys(cel)) {
         const c = cel[m], T = tot[m][g], soma = a => a.reduce((s, x) => s + x.valor, 0);
         T.rec += soma(c.rec); T.anun += soma(c.anun); T.extra += soma(c.extra);
-        if (c.est && !c.rec.length && !c.anun.length) T.est += c.est.valor; // estimativa so conta onde nao ha recebido nem anunciado
+        if (c.est && !c.rec.length && !c.anun.length) { if (c.est.valor == null) (T.semLiq = T.semLiq || []).push({ papel: p, brutoPorAcao: c.est.brutoPorAcao }); else T.est += c.est.valor; } // estimativa so conta onde nao ha recebido nem anunciado; sem liquido (DIV+JCP) fica fora da soma
         if (!c.rec.length && !c.anun.length && !c.extra.length && !c.est) delete cel[m];
       }
       const semData = linhasL.filter(x => x.papel === p && !x.pagamento && !x.extraordinario && x.status !== 'recebido').map(itemDe);
@@ -288,9 +306,9 @@
       let cobre = cobAno != null && cobAno + '-01-01' <= lim12;
       if (anosOkP) { cobre = hp.length > 0; for (let y = +lim12.slice(0, 4); y <= +hoje.slice(0, 4); y++) if (!anosOkP.includes(y)) cobre = false; } // todo ano da janela precisa ter dado oficial
       if (ch && cobre) {
-        const jan = hp.filter(x => x.pg > lim12 && x.pg <= hoje), so = jan.filter(x => !x.extra).reduce((s2, x) => s2 + x.valor, 0), ex = jan.filter(x => x.extra).reduce((s2, x) => s2 + x.valor, 0);
-        dy12m = pct4(so / ch.preco); dy12mExtra = ex > 0 ? pct4(ex / ch.preco) : null;
-        dy12mBase = { somaBrutaPorAcao: Math.round(so * 1e6) / 1e6, extraordinarioPorAcao: Math.round(ex * 1e6) / 1e6, eventos: jan.length, de: lim12, ate: hoje, preco: ch.preco, data: ch.data, fonte: ch.fonte };
+        const jan = hp.filter(x => x.pg > lim12 && x.pg <= hoje), semAj = jan.some(x => x.vUso == null), so = jan.filter(x => !x.extra).reduce((s2, x) => s2 + (x.vUso || 0), 0), ex = jan.filter(x => x.extra).reduce((s2, x) => s2 + (x.vUso || 0), 0);
+        if (!semAj) dy12m = pct4(so / ch.preco); if (!semAj) dy12mExtra = ex > 0 ? pct4(ex / ch.preco) : null;
+        dy12mBase = semAj ? { semValorAjustado: true, eventos: jan.length, de: lim12, ate: hoje } : { somaBrutaPorAcao: Math.round(so * 1e6) / 1e6, extraordinarioPorAcao: Math.round(ex * 1e6) / 1e6, eventos: jan.length, de: lim12, ate: hoje, preco: ch.preco, data: ch.data, fonte: ch.fonte };
       }
       const rec12 = linhasL.filter(x => x.papel === p && x.status === 'recebido' && x.pagamento && x.pagamento > lim12).reduce((s2, x) => s2 + x.liquido, 0);
       const custoP = custoBRL(ativoDe[p], movimentos), primeiro = (movimentos || []).filter(m => m && m.papel === p && ehDia(m.data)).map(m => m.data).sort()[0] || null;
@@ -305,7 +323,7 @@
     const totMes = {}, mediaBase = [];
     for (const m of meses) {
       const o = {}; let marc = 0;
-      for (const g of ['acoes', 'fiis', 'outros']) { const T = tot[m][g]; o[g] = { rec: r2(T.rec), anun: r2(T.anun), est: r2(T.est), extra: r2(T.extra) }; marc += T.rec + T.anun + T.est; }
+      for (const g of ['acoes', 'fiis', 'outros']) { const T = tot[m][g]; o[g] = { rec: r2(T.rec), anun: r2(T.anun), est: r2(T.est), extra: r2(T.extra) }; if (T.semLiq) o[g].estSemLiquido = T.semLiq; marc += T.rec + T.anun + T.est; }
       const baseDy = dyBase.valorCarteira;   // total em R$ do mes (acoes + FIIs) / valor da carteira; realizado+anunciado e estimado ficam em campos separados
       o.dyMes = { recAnun: baseDy > 0 ? pct4((tot[m].acoes.rec + tot[m].acoes.anun + tot[m].fiis.rec + tot[m].fiis.anun) / baseDy) : null, est: baseDy > 0 ? pct4((tot[m].acoes.est + tot[m].fiis.est) / baseDy) : null };
       o.fraco = false; o.frase = null; totMes[m] = o; mediaBase.push(marc); o._marc = marc;
@@ -321,7 +339,7 @@
     const porCom = {};
     for (const l of linhasL.filter(x => x.status === 'anunciado' && !x.extraordinario)) (porCom[l.dataCom || ''] = porCom[l.dataCom || ''] || []).push(l);
     const vemAi = Object.keys(porCom).sort().map(d => ({ dataCom: d || null, itens: porCom[d].map(l => ({ papel: l.papel, tipo: l.tipo, valorLiquido: l.liquido, pagamento: l.pagamento })), subtotal: r2(porCom[d].reduce((s, l) => s + l.liquido, 0)) }));
-    return { janela: { de: meses[0], ate: meses[11], meses }, meses: totMes, linhas, extras, vemAi, mediaMensal: r2(media), dyBase,
+    return { janela: { de: meses[0], ate: meses[11], meses }, meses: totMes, linhas, extras, vemAi, mediaMensal: r2(media), dyBase, ajuste: { eventosSemCampoValorAjustado: ajusteAusente, eventosComValorAjustadoNulo: ajusteNulo },
       fonte: 'Anúncios oficiais (CVM/Fundos.NET/RI) e extrato B3 · quantidade na data-com pelo livro de proventos · histórico: proventos_historico.json',
       historicoDisponivel: !!(evs && evs.length), aviso: 'Recebido/anunciado e estimativa (costuma pagar) são campos separados e nunca são somados; o total do mês só serve ao marcador de mês fraco.' };
   }

@@ -178,4 +178,27 @@ Resultado na base de hoje (26/12, janela `prox`): valor da carteira de ações +
 2. Rigel: dados oficiais 2025 e 2026 completos das ações (RI/CVM) para liberar `dy12m` e a estimativa.
 3. Esquadro: conferir KNRI11 (8,4895%) e o `dyMes` de jan/2027 (R$ 0,45 ÷ R$ 3.467,87 = 0,013%) sem usar meu código.
 
+---
+
+# ADENDO 4 — mapa com valores ajustados (desdobramento/bonificação)
+
+Código em `PC.mapa`; testes `testes/mapa_dividendos.test.js` AJ-01 a AJ-04 (à mão, BBAS3 antes/depois do desdobramento). Suíte: 433 passam, 0 falham.
+
+1. **Valor ajustado.** Com a chave `valorAjustado` no evento, ela manda; `null` = o evento fica fora das médias. O ano em que qualquer evento do mês está sem ajuste sai da média de valor (`est.anosSemAjuste` lista os anos), mas **conta como "pagou" se o tipo do pagamento está confirmado** (DIVIDENDO, JCP ou DIV+JCP); sem tipo, não conta nem como pagou. Teste AJ-01: nominal 1,00 em 2021–2023 (ajustado 0,50) dá média 0,80 errada; ajustado dá 0,50.
+2. **Campos novos:** `est.anosComPagamento` (anos em que pagou, com ou sem valor), `est.anos` (anos com valor, os da média), `est.anosSemAjuste`, e `ajuste {eventosSemCampoValorAjustado, eventosComValorAjustadoNulo}` no topo do resultado, para a tela avisar.
+3. **Sem a chave no evento** (o arquivo de hoje ainda não a tem): vale o valor nominal, **a menos que** o evento tenha `eventoSocietario` verdadeiro ou o papel tenha `eventosSocietarios: [{data}]` com data posterior à do evento; aí fica fora. Escolhi esses dois nomes por falta de especificação: **Rigel, confirme ou me diga os nomes reais.** Enquanto o arquivo não trouxer o ajuste, **as estimativas das ações com desdobramento (BBAS3 e outras) usam valor nominal e podem estar erradas**; o `ajuste.eventosSemCampoValorAjustado` mostra quantos eventos estão nessa condição.
+4. **Só aprovadoEm (WEGE3, ABEV3, KLBN4, VALE3):** o mês é o do pagamento; sem pagamento fica fora (AJ-02). O DY desses eventos fica `null` (sem data-com não há fechamento).
+5. **BBSE3 (DIV+JCP):** sem separar, o líquido estimado é `null` (`est.valor = null`, `liquidoIndisponivel = true`, `porAno = null`) e a célula mostra só o bruto por ação; o `dyEst` continua calculado do bruto. A estimativa fica **fora do total do mês** e aparece em `meses[ym].acoes.estSemLiquido = [{papel, brutoPorAcao}]`. O app deve mostrar "só bruto (a fonte não separa dividendo e JCP)". Efeito: a regra de mês fraco passa a contar menos (BBSE3 vale 0).
+6. **DY 12 meses** usa o valor ajustado; se algum evento da janela está sem ajuste, `dy12m = null` (`dy12mBase.semValorAjustado = true`). O DY de cada provento já usava o fechamento da mesma época (sem ajuste de preço: o fechamento diário é o preço da época).
+
+---
+
+# ADENDO 5 — fallback seguro do valor ajustado (ordem do CEO)
+
+Nomes reais: por evento `valorAjustado` e `fatorAjuste`; no arquivo, `ri.eventosSocietarios = {TICKER: [{data, tipo, fator, fonte}]}`. Substitui o item 3 do adendo 4 (nomes `eventoSocietario`/`eventosSocietarios` do papel continuam aceitos, mas o oficial é `ri.eventosSocietarios`).
+- Evento oficial de **ação** sem a chave `valorAjustado` = fora da média (nunca o nominal), para pagamentos antes de 2026. FIIs e eventos de 2026 usam o valor direto.
+- Evento com data anterior a uma data de `ri.eventosSocietarios` do papel e sem `valorAjustado` = fora da média (vale também para FII).
+- Testes AJ-01 a AJ-04 ajustados (ação sem a chave → sem estimativa; FII sem a chave → valor direto; `ri.eventosSocietarios` → ano anterior sai). 433 passam, 0 falham.
+- Aviso anterior corrigido: o arquivo já traz `valorAjustado` (0 eventos sem a chave). Erro de dado do Rigel: VALE3 com eventos de R$ 2.142 e R$ 1.244 por ação (×1000) — o mapa não corrige fonte.
+
 ## FIM DO PARECER
