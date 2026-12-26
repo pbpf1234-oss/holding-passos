@@ -116,13 +116,15 @@ const nNorm = a => a.nota == null ? null : a.nota / (a.notaMax || 10) * 10;
 function resumo() {
   const classes = S.classes.map(c => ({ c, val: 0, pct: 0, st: '' }));
   const byId = Object.fromEntries(classes.map(x => [x.c.id, x]));
-  const setores = {}, det = { acoes: {}, fiis: {} }; let total = 0;
+  // mapas sem protótipo: setor chamado "constructor"/"__proto__" não herda nada; setor normalizado para texto uma vez
+  const setores = Object.create(null), det = { acoes: Object.create(null), fiis: Object.create(null) }; let total = 0;
   for (const a of S.ativos) {
     const v = vAt(a); total += v;
     if (byId[a.classe]) byId[a.classe].val += v;
-    if (a.setor && a.setor !== '—') setores[a.setor] = (setores[a.setor] || 0) + v;
-    if ((a.classe === 'acoes' || a.classe === 'fiis') && a.setor && a.setor !== '—' && v > 0) {   // detalhe por classe → setor → ativos (Ações e FIIs NUNCA misturados na exibição)
-      const g = det[a.classe][a.setor] || (det[a.classe][a.setor] = { val: 0, ativos: [] });
+    const st = grpOk(a.setor);
+    if (st) setores[st] = (setores[st] || 0) + v;
+    if ((a.classe === 'acoes' || a.classe === 'fiis') && st && v > 0) {   // detalhe por classe → setor → ativos (Ações e FIIs NUNCA misturados na exibição)
+      const g = det[a.classe][st] || (det[a.classe][st] = { val: 0, ativos: [] });
       g.val += v; g.ativos.push({ a, v });
     }
   }
@@ -1072,13 +1074,14 @@ function pAcoes(box) {
   const ats = S.ativos.filter(a => a.classe === 'acoes' && vAt(a) > 0).sort((a, b) => vAt(b) - vAt(a));
   let itens;
   if (patrAcV === 'setor') {
-    const g = {}; for (const a of ats) { const s = a.setor && a.setor !== '—' ? a.setor : 'Outros'; g[s] = (g[s] || 0) + vAt(a); }
-    itens = Object.entries(g).sort((p, q) => q[1] - p[1]).map(([s, v], i) => ({ k: 's:' + s, nome: s, val: v, cor: PAL_AT[i % PAL_AT.length], ic: 'acoes' }));
+    // setor normalizado uma vez (texto); Map evita herdar propriedades (__proto__, constructor); cada grupo leva os próprios ativos
+    const g = new Map(); for (const a of ats) { const s = grpOk(a.setor) || 'Outros', e = g.get(s) || { v: 0, ats: [] }; e.v += vAt(a); e.ats.push(a); g.set(s, e); }
+    itens = [...g].sort((p, q) => q[1].v - p[1].v).map(([s, e], i) => ({ k: 's:' + s, nome: s, val: e.v, ats: e.ats, cor: PAL_AT[i % PAL_AT.length], ic: 'acoes' }));
   } else itens = ats.map((a, i) => ({ k: a.id, nome: a.ticker, val: vAt(a), cor: PAL_AT[i % PAL_AT.length], logo: a.ticker }));
   box.innerHTML = `<div class="card"><h2>Ações</h2><div class="seg3 s2">${[['ativo', 'Por ativo'], ['setor', 'Por setor']].map(([k, n]) => `<button data-av="${k}" class="${k === patrAcV ? 'on' : ''}">${n}</button>`).join('')}</div><div id="dnAc"></div></div>`;
   const totAc = ats.reduce((s, a) => s + vAt(a), 0);
   // por setor: tocar no setor abre logo abaixo as ações dele, da maior para a menor (tocar de novo fecha)
-  const abre = patrAcV === 'setor' ? x => ats.filter(a => (a.setor && a.setor !== '—' ? a.setor : 'Outros') === x.nome).map(a => `<div class="dn-at">${logoHTML(a.ticker, 'sm')}<span class="dn-at-n"><b>${esc(a.ticker)}</b><span class="ext-bar" style="margin-top:3px"><i style="width:${(x.val ? vAt(a) / x.val * 100 : 0).toFixed(2)}%;background:${x.cor}"></i></span></span><span class="dn-at-v"><b>${pc(x.val ? vAt(a) / x.val * 100 : 0)} do setor</b><small>${pc(totAc ? vAt(a) / totAc * 100 : 0)} das ações · ${brl(vAt(a))}</small></span></div>`).join('') : null;
+  const abre = patrAcV === 'setor' ? x => (x.ats || []).map(a => `<div class="dn-at">${logoHTML(a.ticker, 'sm')}<span class="dn-at-n"><b>${esc(a.ticker)}</b><span class="ext-bar" style="margin-top:3px"><i style="width:${(x.val ? vAt(a) / x.val * 100 : 0).toFixed(2)}%;background:${x.cor}"></i></span></span><span class="dn-at-v"><b>${pc(x.val ? vAt(a) / x.val * 100 : 0)} do setor</b><small>${pc(totAc ? vAt(a) / totAc * 100 : 0)} das ações · ${brl(vAt(a))}</small></span></div>`).join('') : null;
   dnMontar('dnAc', itens, { titulo: 'Ações BR', abre });
   $$('[data-av]', box).forEach(b => b.onclick = () => { patrAcV = b.dataset.av; pAcoes(box); });
 }
@@ -1103,8 +1106,8 @@ function rfInfo(a) {
 }
 // lista de grupos -> itens da rosca (cores fixas na ordem); "sem classificação" sempre cinza e por último
 function grpItens(ats, chave, ic) {
-  const g = {}; for (const a of ats) { const k = chave(a); g[k] = (g[k] || 0) + vAt(a); }
-  return Object.entries(g).sort((p, q) => (p[0] === SEMCL) - (q[0] === SEMCL) || q[1] - p[1]).map(([k, v], i) => ({ k, nome: k, val: v, cor: k === SEMCL ? '#cbd2dc' : PAL_AT[i % PAL_AT.length], ic }));
+  const g = new Map(); for (const a of ats) { const k = String(chave(a)); g.set(k, (g.get(k) || 0) + vAt(a)); }
+  return [...g].sort((p, q) => (p[0] === SEMCL) - (q[0] === SEMCL) || q[1] - p[1]).map(([k, v], i) => ({ k, nome: k, val: v, cor: k === SEMCL ? '#cbd2dc' : PAL_AT[i % PAL_AT.length], ic }));
 }
 function dnAbrir(box, id, itens, fn) {   // mesmo toque da rosca do Exterior: fatia ou legenda abre o grupo
   $$('#' + id + ' [data-dk]', box).forEach(b => { const k = b.dataset.dk; b.onclick = () => fn(k); });
