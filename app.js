@@ -999,7 +999,7 @@ function dnMontar(id, itens, o = {}) {
   const sk = itens.some(x => x.k === dnSel[id]) ? dnSel[id] : null, sx = itens.find(x => x.k === sk);
   const cen = sx ? `<span>${esc(sx.nome)}</span><b>${brl(sx.val)}</b><small>${pc(tot ? sx.val / tot * 100 : 0)}${o.ideal ? ' ideal' : ''}</small>` : `<span>${esc(o.titulo || 'Total')}</span><b>${brl(tot)}</b>${o.sub ? `<small>${o.sub}</small>` : ''}`;
   const mx = Math.max(...itens.map(x => x.val), 0.01);
-  box.innerHTML = `<div class="aloc">${donutSVG(itens, cen, sk)}<div class="legs">${itens.map(x => `<button class="alr at dnl${x.k === sk ? ' on' : ''}" data-dk="${esc(x.k)}"><i style="background:${x.cor}"></i>${x.logo ? logoHTML(x.logo, 'sm') : clIco(x.ic || 'caixa', 'cp-ic')}<span class="alr-n"><b>${esc(x.nome)}</b><span class="mbar"><i style="width:${x.val / mx * 100}%;background:${x.cor}"></i></span></span><span class="alr-v"><b>${pc(tot ? x.val / tot * 100 : 0)}</b><small>${o.ideal ? 'ideal' : brl(x.val)}</small></span><span></span></button>`).join('')}</div></div>`;
+  box.innerHTML = `<div class="aloc">${donutSVG(itens, cen, sk)}<div class="legs">${itens.map(x => `<button class="alr at dnl${x.k === sk ? ' on' : ''}" data-dk="${esc(x.k)}"><i style="background:${x.cor}"></i>${x.logo ? logoHTML(x.logo, 'sm') : clIco(x.ic || 'caixa', 'cp-ic')}<span class="alr-n"><b>${esc(x.nome)}</b><span class="mbar"><i style="width:${x.val / mx * 100}%;background:${x.cor}"></i></span></span><span class="alr-v"><b>${pc(tot ? x.val / tot * 100 : 0)}</b><small>${o.ideal ? 'ideal' : brl(x.val)}</small></span><span></span></button>${o.abre && x.k === sk ? `<div class="dn-abre">${o.abre(x)}</div>` : ''}`).join('')}</div></div>`;
   const dn = $('[data-donut]', box);
   const sel = k => { dnSel[id] = dnSel[id] === k ? null : k; dnMontar(id, itens, o); };
   if (dn) dn.onclick = e => { const k = alocFatia(e, dn, itens); if (k) sel(k); };
@@ -1076,7 +1076,10 @@ function pAcoes(box) {
     itens = Object.entries(g).sort((p, q) => q[1] - p[1]).map(([s, v], i) => ({ k: 's:' + s, nome: s, val: v, cor: PAL_AT[i % PAL_AT.length], ic: 'acoes' }));
   } else itens = ats.map((a, i) => ({ k: a.id, nome: a.ticker, val: vAt(a), cor: PAL_AT[i % PAL_AT.length], logo: a.ticker }));
   box.innerHTML = `<div class="card"><h2>Ações</h2><div class="seg3 s2">${[['ativo', 'Por ativo'], ['setor', 'Por setor']].map(([k, n]) => `<button data-av="${k}" class="${k === patrAcV ? 'on' : ''}">${n}</button>`).join('')}</div><div id="dnAc"></div></div>`;
-  dnMontar('dnAc', itens, { titulo: 'Ações BR' });
+  const totAc = ats.reduce((s, a) => s + vAt(a), 0);
+  // por setor: tocar no setor abre logo abaixo as ações dele, da maior para a menor (tocar de novo fecha)
+  const abre = patrAcV === 'setor' ? x => ats.filter(a => (a.setor && a.setor !== '—' ? a.setor : 'Outros') === x.nome).map(a => `<div class="dn-at">${logoHTML(a.ticker, 'sm')}<span class="dn-at-n"><b>${esc(a.ticker)}</b><span class="ext-bar" style="margin-top:3px"><i style="width:${(x.val ? vAt(a) / x.val * 100 : 0).toFixed(2)}%;background:${x.cor}"></i></span></span><span class="dn-at-v"><b>${pc(x.val ? vAt(a) / x.val * 100 : 0)} do setor</b><small>${pc(totAc ? vAt(a) / totAc * 100 : 0)} das ações · ${brl(vAt(a))}</small></span></div>`).join('') : null;
+  dnMontar('dnAc', itens, { titulo: 'Ações BR', abre });
   $$('[data-av]', box).forEach(b => b.onclick = () => { patrAcV = b.dataset.av; pAcoes(box); });
 }
 

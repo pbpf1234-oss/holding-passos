@@ -703,3 +703,9 @@ body.addpg-on { overflow: hidden; }
 /* Breve relato do ativo (perfis.json) */
 .perf p { margin: 0 0 6px; line-height: 1.45; }
 .perf a { color: inherit; text-decoration: underline; }
+.dn-abre { margin: -2px 0 8px 14px; padding: 4px 0 4px 10px; border-left: 2px solid rgba(var(--fg-rgb), .12); }
+.dn-at { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; padding: 6px 0; }
+.dn-at-n { min-width: 0; display: flex; flex-direction: column; }
+.dn-at-v { display: flex; flex-direction: column; align-items: flex-end; }
+.dn-at-v b { font-size: var(--t-sm, .85rem); white-space: nowrap; }
+.dn-at-v small { font-size: var(--t-xs); color: var(--mut2); white-space: nowrap; }
