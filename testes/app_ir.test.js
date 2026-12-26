@@ -12,16 +12,20 @@ const APP = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8').replac
 const corta = (de, ate) => { const i = APP.indexOf(de), j = APP.indexOf(ate, i); assert.ok(i >= 0 && j > i, 'trecho nao encontrado: ' + de); return APP.slice(i, j); };
 const TRECHO = corta('let IR_CNPJ = null', 'const IR_SECS') + '\n' + corta('async function pDarf(box)', '// ── Agenda de dividendos');
 
-function monta({ ativos, movimentos, linhas = [], rede = false }) {
+// relógio fixo (pDarf consulta o ano atual e o anterior): o teste não pode quebrar em 2028
+const HOJE = '2026-12-26T12:00:00-03:00';
+class DataFixa extends Date { constructor(...a) { super(...(a.length ? a : [HOJE])); } static now() { return new Date(HOJE).getTime(); } }
+function monta({ ativos, movimentos, linhas = [], rede = false, cadastro = { ativos: {} } }) {
+  const estado = { rede };
   const S = { ativos, dados: { movimentos, dataBase: '2026-12-31' } };
   const env = {
     window: { ImpostoRenda: IR }, S,
     livroProv: () => ({ linhas }),
-    getJSON: async () => { if (!rede) throw new Error('sem rede'); return { ativos: {} }; },
+    getJSON: async () => { if (!estado.rede) throw new Error('sem rede'); return cadastro; }, Date: DataFixa,
     lerLS: () => ({}), esc: s => String(s), brl: x => 'R$ ' + x, mesRotA: m => m, console
   };
   const f = new Function(...Object.keys(env), TRECHO + '\nreturn { irDados, irCnpjs, pDarf, fmtCnpj };');
-  return f(...Object.values(env));
+  return { ...f(...Object.values(env)), estado };
 }
 
 test('[L19-infra] irDados repassa setor: CDII11 (FI-Infra cadastrado como fiis) fica sem 07/03 e o rendimento fora de Isentos', async () => {
@@ -35,12 +39,17 @@ test('[L19-infra] irDados repassa setor: CDII11 (FI-Infra cadastrado como fiis) 
   assert.ok(!R.secoes.isentos.some(x => x.ticker === 'CDII11'));
 });
 
-test('[L19-cnpj] sem rede: os 3 ETFs locais chegam ao motor pelo mapa devolvido (e a falha nao fica em cache)', async () => {
-  const ativos = [{ ticker: 'GPUS11', classe: 'etfs', moeda: 'BRL', qtd: 2, pm: 60 }];
-  const A = monta({ ativos, movimentos: [{ data: '2026-01-10', papel: 'GPUS11', qtd: 2, tipo: 'compra', preco: 60 }] });
-  const CN = await A.irCnpjs();
-  assert.equal(CN.GPUS11, '60.832.345/0001-33');
-  assert.equal(A.irDados(2026, CN).secoes.bens.find(x => x.ticker === 'GPUS11').cnpj, '60.832.345/0001-33');
+test('[L19-cnpj] sem rede: os 3 ETFs locais chegam ao motor pelo mapa devolvido; a falha nao fica em cache e a nova tentativa traz o cadastro', async () => {
+  const ETF = { GPUS11: '60.832.345/0001-33', GOLD11: '37.985.763/0001-49', MUND11: '69.122.962/0001-10' };
+  const ativos = Object.keys(ETF).map(t => ({ ticker: t, classe: 'etfs', moeda: 'BRL', qtd: 2, pm: 60 })).concat([{ ticker: 'BBAS3', classe: 'acoes', moeda: 'BRL', qtd: 1, pm: 20 }]);
+  const movimentos = ativos.map(a => ({ data: '2026-01-10', papel: a.ticker, qtd: a.qtd, tipo: 'compra', preco: a.pm }));
+  const A = monta({ ativos, movimentos, cadastro: { ativos: { BBAS3: { cnpj: '191' }, XXXX3: { cnpj: '19' } } } });
+  const CN = await A.irCnpjs(), R = A.irDados(2026, CN);
+  for (const [t, c] of Object.entries(ETF)) { assert.equal(CN[t], c); assert.equal(R.secoes.bens.find(x => x.ticker === t).cnpj, c); }
+  assert.equal(CN.BBAS3, undefined, 'offline: so os ETFs locais');
+  A.estado.rede = true; const CN2 = await A.irCnpjs();   // nova tentativa (a falha nao ficou em cache)
+  assert.equal(CN2.BBAS3, '00.000.000/0001-91'); assert.equal(CN2.XXXX3, undefined, 'CNPJ invalido fica de fora'); assert.equal(CN2.MUND11, ETF.MUND11);
+  assert.equal(await A.irCnpjs(), CN2, 'sucesso fica em cache');
   assert.equal(A.fmtCnpj('191'), '00.000.000/0001-91'); assert.equal(A.fmtCnpj('19'), null); assert.equal(A.fmtCnpj('192'), null);
 });
 

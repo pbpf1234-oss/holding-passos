@@ -1996,7 +1996,7 @@ async function pDarf(box) {
   const mot = Rs.map(R => R.darf && R.darf.motivo).filter(Boolean)[0];
   const topo = g === 'zero' ? '<p><b>Nenhum DARF a pagar</b> no período coberto: as vendas registradas não geram imposto.</p>'
     : g === 'indisponivel' ? `<p><b>Não dá para afirmar que não há DARF.</b> ${esc(mot || 'O histórico de movimentos não cobre o ano inteiro.')}</p>`
-    : g === 'pendente' ? '<p><b>Cálculo pendente:</b> há venda sem custo ou valor conhecido — o imposto do mês não foi calculado. Confira no extrato antes de concluir.</p>'
+    : g === 'pendente' ? '<p><b>Cálculo pendente:</b> há venda que este cálculo não fecha sozinho (custo ou valor desconhecido, ou ativo sem regra de apuração confirmada, como Bitcoin e Tesouro) — o imposto do mês não foi calculado. Confira no extrato antes de concluir.</p>'
     : '<p><b>Há DARF a pagar.</b></p>';
   box.innerHTML = `<div class="card"><h2>DARFs</h2>${topo}${ms.map(m => `<div class="row sp ir-c"><span><b>${esc(mesRotA(m.mes))}</b><small>${m.codigo ? `código ${esc(m.codigo)} · vence no último dia útil do mês seguinte` : 'sem código: venda sem regra de apuração confirmada (Bitcoin, Tesouro ou ativo sem cadastro) — confira antes de pagar'}</small></span><b>${m.status === 'pendente' || m.ir == null ? '<span class="ptag ar">pendente</span>' : brl(m.ir)}</b></div>`).join('')}
     <p class="sm mut">Calculado das vendas registradas (movimentos). Não compensa prejuízo de meses anteriores nem o IR retido na fonte: confira antes de pagar. Incorporação (LVBI11 → HGLG11) não é venda.</p></div>`;
