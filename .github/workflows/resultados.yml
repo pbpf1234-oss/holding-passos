@@ -45,12 +45,10 @@ jobs:
           RESULTADOS_SALVAR_CMD: bash resultados_salvar.sh
         run: node resultados.js
 
-      - name: Atualizar comunicados/<TICKER>.json (a cada 3 h; CVM IPE + Fundos.NET, sem chave nem secret)
+      - name: Atualizar comunicados/<TICKER>.json (toda rodada, de 30 em 30 min; dono 26/12/2026 "robozinho olhando o dia todo"; CVM IPE + Fundos.NET, sem chave nem secret)
         if: ${{ always() && github.event.inputs.simulacao != '1' }}
         continue-on-error: true
-        run: |
-          h=$(date -u +%H)
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ $((10#$h % 3)) -eq 0 ]; then node comunicados.js; else echo "comunicados: fora da janela de 3 h"; fi
+        run: node comunicados.js
 
       - name: Salvar estado (roda tambem se o robo falhou depois de reservar)
         if: ${{ always() && github.event.inputs.simulacao != '1' }}
