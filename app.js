@@ -513,15 +513,86 @@ function sheet(title, body, onSave) {
 const changed = () => { save(); renderTab(tab); refreshHeader(); pushAlertsToSW(); };
 
 // ───────────────────────── ABA 1 ─────────────────────────
-function donut(R) {
-  let off = 0, seg = '';
-  for (const x of R.classes) {
-    const p = R.total ? x.val / R.total * 100 : 0;
-    seg += `<circle r="15.9155" cx="21" cy="21" fill="none" stroke="${COR[x.c.id] || '#888'}" stroke-width="6" stroke-dasharray="${Math.max(0, p - .4)} ${100 - Math.max(0, p - .4)}" stroke-dashoffset="${-off}"/>`;
-    off += p;
+// ── Alocação interativa: geral (classes) ⇄ classe (ativos). Toque na fatia ou no nome abre a classe; "‹ Carteira" ou o voltar do celular retorna. ──
+// Só soma vAt() (o mesmo valor da lista de ativos); nada de valuation aqui.
+const PAL_AT = ['#3b6fd8', '#e08a1e', '#14a38b', '#d6558f', '#7c5cd6', '#c9a227', '#2a9fd6', '#d4553a', '#5aa63e', '#8c6d4f', '#b569c7', '#4c5a78', '#e2a46b', '#3fb3a5', '#9aa7c7', '#a8577a', '#6f8f2f', '#c77d3a', '#5d6fd8', '#b0466a'];
+let alocSel = null, alocAt = null;
+function donutSVG(segs, cen, selK) {
+  const tot = segs.reduce((s, x) => s + x.val, 0) || 1; let off = 0, seg = '';
+  for (const x of segs) {
+    const p = x.val / tot * 100, len = p > 1.2 ? p - .5 : Math.max(p * .6, .15);
+    seg += `<circle class="sg${x.k === selK ? ' on' : ''}" r="15.9155" cx="21" cy="21" fill="none" stroke="${x.cor}" stroke-width="6" stroke-dasharray="${len} ${100 - len}" stroke-dashoffset="${-off}"/>`;
+    x.ini = off; x.fim = off + p; off += p;
   }
-  return `<div class="donut"><svg viewBox="0 0 42 42"><circle r="15.9155" cx="21" cy="21" fill="none" style="stroke:var(--track)" stroke-width="6"/>${seg}</svg><div><span>Total</span><b>${brl(R.total)}</b></div></div>`;
+  return `<div class="donut" data-donut role="img" aria-label="Gráfico de alocação"><svg viewBox="0 0 42 42"${selK ? ' class="sel"' : ''}><circle r="15.9155" cx="21" cy="21" fill="none" style="stroke:var(--track)" stroke-width="6"/>${seg}</svg><div>${cen}</div></div>`;
 }
+function alocItens(R, id) {
+  const T = R.total || 0, cl = R.byId[id], tc = cl ? cl.val : 0;
+  const it = S.ativos.filter(a => a.classe === id && vAt(a) > 0).map(a => ({ a, k: a.id, val: vAt(a) })).sort((x, y) => y.val - x.val);
+  it.forEach((x, i) => { x.cor = PAL_AT[i % PAL_AT.length]; x.pCl = tc ? x.val / tc * 100 : 0; x.pT = T ? x.val / T * 100 : 0; });
+  return { it, tc, T, cl };
+}
+function alocHTML(R) {
+  if (alocSel && !(R.byId[alocSel] && alocItens(R, alocSel).it.length)) alocSel = null;
+  if (!alocSel) {
+    const cls = R.classes.filter(x => x.val > 0);
+    const segs = cls.map(x => ({ k: x.c.id, cor: COR[x.c.id] || '#888', val: x.val }));
+    const leg = cls.map(x => {
+      const st = x.c.id === 'caixa' ? '' : x.st, ic = st === 'acima' ? '▲' : st === 'abaixo' ? '▼' : st ? '●' : '';
+      const sub = x.c.id === 'caixa' ? 'munição do próximo aporte' : `meta ${x.c.meta}%${st ? ` · <span class="st-${stColor(st)}">${ic} ${stTxt(st)}</span>` : ''}`;
+      return `<button class="alr" data-cl="${x.c.id}"><i style="background:${COR[x.c.id]}"></i><span class="alr-n"><b>${esc(x.c.nome)}</b><small>${sub}</small></span><span class="alr-v"><b>${pc(x.pct)}</b><small>${brl(x.val)}</small></span><span class="alr-c">›</span></button>`;
+    }).join('');
+    return `<div class="al-h"><h2>Alocação</h2><span class="sm mut">toque numa classe</span></div>
+      <div class="aloc al-in">${donutSVG(segs, `<span>Total</span><b>${brl(R.total)}</b>`)}<div class="legs">${leg}</div></div>`;
+  }
+  const { it, tc, T, cl } = alocItens(R, alocSel);
+  if (!it.some(x => x.k === alocAt)) alocAt = null;
+  const sx = it.find(x => x.k === alocAt);
+  const cen = sx ? `<span>${esc(sx.a.ticker)}</span><b>${brl(sx.val)}</b><small>${pc(sx.pCl)} da classe</small>` : `<span>${esc(cl.c.nome)}</span><b>${brl(tc)}</b><small>${pc(T ? tc / T * 100 : 0)} da carteira</small>`;
+  const leg = it.map(x => `<button class="alr at${x.k === alocAt ? ' on' : ''}" data-at="${esc(x.k)}"><i style="background:${x.cor}"></i>${logoHTML(x.a.ticker, 'sm')}<span class="alr-n"><b>${esc(x.a.ticker)}</b><small>${brl(x.val)}</small></span><span class="alr-v"><b>${pc(x.pCl)}</b><small>${pc(x.pT)} da carteira</small></span><span class="alr-c">›</span></button>`).join('');
+  return `<div class="al-h"><button class="al-back" data-alback aria-label="Voltar para a carteira">‹ Carteira</button><span class="sm mut">${esc(cl.c.nome)} · ${it.length} ativo${it.length > 1 ? 's' : ''}</span></div>
+    <div class="aloc al-in">${donutSVG(it, cen, alocAt)}<div class="legs">${leg}</div></div>
+    <div class="al-ft"><span>Soma dos ${it.length} ativos</span><b>${brl(it.reduce((s, x) => s + x.val, 0))}</b></div>`;
+}
+// Qual fatia foi tocada: ângulo do toque a partir do topo, no sentido horário (independe de o traço tracejado ser clicável).
+function alocFatia(ev, el, segs) {
+  const r = el.getBoundingClientRect(), dx = ev.clientX - (r.left + r.width / 2), dy = ev.clientY - (r.top + r.height / 2), d = Math.hypot(dx, dy) / (r.width / 2);
+  if (d < .5 || d > 1.08) return null;
+  let a = Math.atan2(dx, -dy); if (a < 0) a += 2 * Math.PI;
+  const p = a / (2 * Math.PI) * 100, tot = segs.reduce((s, x) => s + x.val, 0) || 1; let off = 0;
+  for (const x of segs) { const q = x.val / tot * 100; if (p >= off && p < off + q) return x.k; off += q; }
+  return null;
+}
+function alocIr(id) {
+  if (id && !alocSel) { try { history.pushState({ hppAloc: 1 }, ''); } catch (e) { /* sem histórico */ } }
+  alocSel = id; alocAt = null; alocRender();
+}
+function alocVoltar() {
+  if (history.state && history.state.hppAloc) { history.back(); return; }   // o popstate faz o resto
+  alocSel = null; alocAt = null; alocRender();
+}
+function alocRender(anim = true) {
+  const box = $('#alocBox'); if (!box) return;
+  const R = resumo(); box.innerHTML = alocHTML(R);
+  if (!anim) $$('.al-in', box).forEach(e => e.classList.remove('al-in'));   // trocar só a fatia destacada não reanima o cartão
+  const bd = $('#alocBands'); if (bd) bd.hidden = !!alocSel;
+  alocBind(R);
+}
+function alocBind(R) {
+  const box = $('#alocBox'); if (!box) return;
+  const dn = $('[data-donut]', box);
+  if (!alocSel) {
+    const segs = R.classes.filter(x => x.val > 0).map(x => ({ k: x.c.id, val: x.val }));
+    $$('[data-cl]', box).forEach(b => b.onclick = () => alocIr(b.dataset.cl));
+    if (dn) dn.onclick = e => { const k = alocFatia(e, dn, segs); if (k) alocIr(k); };
+  } else {
+    const { it } = alocItens(R, alocSel);
+    $('[data-alback]', box).onclick = alocVoltar;
+    $$('[data-at]', box).forEach(b => b.onclick = () => abrirAtivo(b.dataset.at));
+    if (dn) dn.onclick = e => { const k = alocFatia(e, dn, it); if (!k) return; if (k === alocAt) return abrirAtivo(k); alocAt = k; alocRender(false); };
+  }
+}
+window.addEventListener('popstate', () => { if (alocSel) { alocSel = null; alocAt = null; alocRender(); } });
 // Exposição por setor, SEPARADA por classe (Ações × FIIs). Toque no setor para ver os ativos e as porcentagens.
 // Dois limites: teto do SETOR (capSetor, % do patrimônio total; a política soma Ações+FIIs do mesmo setor) e teto por ATIVO (capAtivo, % do patrimônio total).
 function setorCard(R, cls, titulo) {
@@ -585,11 +656,6 @@ function r1() {
   const res = valorInv - aplicado, resP = aplicado > 0 ? res / aplicado * 100 : 0;
   const cap = S.settings.capSetor, AX = 50;
   const over = Object.entries(R.setores).map(([s, v]) => [s, v / (T || 1) * 100]).filter(x => x[1] > cap).sort((a, b) => b[1] - a[1]);
-  const cls = R.classes.filter(x => x.c.id !== 'caixa' || x.val > 0);
-  const leg = cls.map(x => {
-    const st = x.c.id === 'caixa' ? '' : x.st;
-    return `<div class="lg"><i style="background:${COR[x.c.id]}"></i><span class="lg-n">${esc(x.c.nome)}</span><b>${pc(x.pct)}</b><span class="lg-m">${x.c.id === 'caixa' ? '' : 'meta ' + x.c.meta + '%'}</span><span class="st st-${st ? stColor(st) : 'nil'}" title="${st ? stTxt(st) : ''}">${st === 'acima' ? '▲' : st === 'abaixo' ? '▼' : st ? '●' : ''}</span></div>`;
-  }).join('');
   const bars = R.classes.filter(x => x.c.id !== 'caixa').map(x => {
     const col = stColor(x.st), c = x.c;
     return `<div class="bar"><div class="bh"><b>${esc(c.nome)}</b><span class="chip ${col}">${pc(x.pct)} · ${stTxt(x.st)}</span></div>
@@ -618,8 +684,8 @@ function r1() {
     </div>
     <p class="upd" id="qSt">${S.ultCot ? 'Cotações de ' + new Date(S.ultCot.ts).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : 'Cotações ainda não atualizadas'}${navigator.onLine === false ? ' · offline' : ''}</p>
   </div>
-  <div class="card"><h2>Alocação</h2><div class="aloc">${donut(R)}<div class="legs">${leg}</div></div>
-    <details class="more"><summary>Ver bandas de cada classe</summary>${bars}<div class="sm mut">Faixa clara = banda · traço branco = meta · ▼ abaixo (o aporte prioriza) · ▲ acima (segura)</div></details></div>
+  <div class="card"><div id="alocBox">${alocHTML(R)}</div>
+    <details class="more" id="alocBands"${alocSel ? ' hidden' : ''}><summary>Ver bandas de cada classe</summary>${bars}<div class="sm mut">Faixa clara = banda · traço branco = meta · ▼ abaixo (o aporte prioriza) · ▲ acima (segura)</div></details></div>
   <div class="card"><div class="row sp"><h2 style="margin:0">Meus ativos</h2><span class="mut sm">${inv.length} ativos</span></div>
     <div class="fil">${FIL.map(([id, n]) => `<button data-fil="${id}" class="${id === filtroCl ? 'on' : ''}">${n}</button>`).join('')}</div>
     <div class="ativos">${lin || '<p class="mut sm">Sem posições.</p>'}</div>
@@ -634,6 +700,7 @@ function r1() {
       <input type="file" id="fImp" accept="application/json,.json" hidden>
       <p class="sm mut">Dados ficam só neste aparelho (localStorage). Exporte o backup de vez em quando.</p></div>
   </details>`;
+  alocBind(R);
   $$('[data-fil]').forEach(b => b.onclick = () => { filtroCl = b.dataset.fil; r1(); });
   $$('#t1 .ativo[data-at]').forEach(d => { d.onclick = () => abrirAtivo(d.dataset.at); d.onkeydown = e => { if (e.key === 'Enter') abrirAtivo(d.dataset.at); }; });
   $$('[data-ed]').forEach(b => b.onclick = () => editClass(b.dataset.ed)); lancBind();
