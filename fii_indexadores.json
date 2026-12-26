@@ -1,0 +1,86 @@
+{
+ "versao": "2026-12-26",
+ "fundos": {
+  "HGCR11": {
+   "base": "carteira de CRI",
+   "composicao": {
+    "IPCA": 81.9,
+    "CDI": 15.6,
+    "Prefixado": 2.4,
+    "IGP-M": 0.2
+   },
+   "soma": 100.1,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407802&cvm=true",
+   "documento": "Relatório gerencial nov/2026 (Pátria Recebíveis Imobiliários, entregue no Fundos.NET em 10/12/2026)",
+   "data": "2026-11-30",
+   "naoConfirmado": "Texto do relatório: '42 CRI e 4 Operações Estruturadas, sendo 81,9% da carteira indexados ao IPCA, 15,6% ao CDI, 2,4% pré-fixada e 0,2% IGP-M'. Soma 100,1% por arredondamento do próprio documento. A base é a carteira de CRI e Operações Estruturadas (87,8% do PL); ficam fora desta composição, sem indexador informado: cotas de FII 6,7% do PL e caixa 5,5% do PL (tabela 'Portfólio'). O rodapé da página não define o '¹' de 'da carteira¹' (rodapé de outra página diz 'Considera CRI e Operações Estruturadas')."
+  },
+  "AFHI11": {
+   "base": "carteira de CRI",
+   "composicao": {
+    "IPCA": 72.88,
+    "CDI": 26.11,
+    "Prefixado": 1.01
+   },
+   "soma": 100,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1393357&cvm=true",
+   "documento": "Relatório gerencial out/2026 (AF Invest CRI, entregue no Fundos.NET em 26/11/2026); o de nov/2026 ainda não estava publicado no Fundos.NET em 26/12/2026",
+   "data": "2026-10-30",
+   "naoConfirmado": "Composição do gráfico 'Por indexador' (carteira de CRI). Em % do PL, a tabela 'Resumo da carteira' traz IPCA 67,19%, Pré 0,93%, CDI 24,07% e Caixa e Compromissadas 7,81% (89% do CDI); 'Por instrumento': CRI 92,19%, caixa 5,46%, compromissada 2,35%. A linha de 7,81% foi atribuída a Caixa e Compromissadas pela soma (5,46% + 2,35%), porque as colunas do PDF saem desalinhadas na extração. Dados de nov/2026 não confirmados."
+  },
+  "KNSC11": {
+   "base": "PL",
+   "composicao": {
+    "IPCA": 57.8,
+    "CDI": 35.2,
+    "Outros": 7
+   },
+   "soma": 100,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407678&cvm=true",
+   "documento": "Relatório gerencial nov/2026 (Kinea Securities, entregue no Fundos.NET em 10/12/2026)",
+   "data": "2026-11-30",
+   "naoConfirmado": "Tabela 'Resumo da Carteira' (% do PL): CRI IPCA ('Inflação + 9,87%') 57,8%; CRI CDI 33,6% + LCI a 95% do CDI 1,6% = CDI 35,2% (mesmo número do gráfico por indexador do relatório); Outros = caixa 7,0% (instrumentos de caixa remunerados a 100% do CDI)."
+  },
+  "KNCR11": {
+   "base": "PL",
+   "composicao": {
+    "CDI": 92.9,
+    "IPCA": 0.1,
+    "Prefixado": 0.2,
+    "Outros": 6.8
+   },
+   "soma": 100,
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407672&cvm=true",
+   "documento": "Relatório gerencial nov/2026 (Kinea Rendimentos Imobiliários, entregue no Fundos.NET em 10/12/2026)",
+   "data": "2026-11-30",
+   "naoConfirmado": "Tabela 'Resumo da Carteira' (% do PL): CRI CDI 91,4% + LCI a 95% do CDI 1,5% = CDI 92,9%; CRI 'Inflação + 5,10%' 0,1%; CRI prefixado 0,2%; Outros = caixa 6,8% (100% do CDI). Divergências de arredondamento no próprio relatório: o gráfico por indexador mostra CDI 92,9%, IPCA 0,2% e SELIC 6,7% (sem fatia de prefixado), e o texto fala em CRI CDI de 91,3% do PL. Foi usada a tabela."
+  },
+  "CDII11": {
+   "base": "PL",
+   "composicao": null,
+   "soma": null,
+   "fonte": "https://sparta.com.br/uploads/CDII11_RelatorioMensal_2026_11.pdf",
+   "documento": "Relatório mensal de gestão nov/2026 (Sparta Infra CDI FIC FI-Infra, CNPJ 48.973.783/0001-16, site da Sparta)",
+   "data": "2026-11-30",
+   "naoConfirmado": "O relatório não traz composição por indexador. O que ele informa: fundo de debêntures incentivadas (Lei 12.431) com 'hedge total e permanente do risco de mercado' e retorno atrelado ao CDI (meta CDI + 2,0% a.a.; carrego da carteira CDI + 1,5% a.a.). Por tipo (% do PL): debêntures 92%, caixa 8%. Na composição consolidada: caixa 8,6% e compromissadas reversas -10,8%; o comentário do gestor fala em caixa de 9%. Não confirmados: indexador original das debêntures (IPCA x CDI) e o tamanho do hedge."
+  },
+  "JURO11": {
+   "base": "PL",
+   "composicao": null,
+   "soma": null,
+   "fonte": "https://sparta.com.br/uploads/JURO11_RelatorioMensal_2026_11.pdf",
+   "documento": "Relatório mensal de gestão nov/2026 (Sparta Infra FIC FI-Infra, CNPJ 42.730.834/0001-00, site da Sparta)",
+   "data": "2026-11-30",
+   "naoConfirmado": "O relatório não traz composição por indexador. O que ele informa: fundo de debêntures incentivadas com meta IMA-B 5 + 2,0% a.a. e 'retorno atrelado à inflação' (carrego da carteira IPCA + 9,3% a.a.). Por tipo (% do PL): debêntures 93%, caixa 7%. Na composição consolidada: caixa 8,2% e compromissadas reversas -15,0%; o comentário do gestor fala em caixa de 8%. Não confirmados: parcela das debêntures em CDI ou pré e a exposição líquida depois dos derivativos."
+  },
+  "IFRI11": {
+   "base": "PL",
+   "composicao": null,
+   "soma": null,
+   "fonte": "https://assetfront.arquivosparceiros.cloud.itau.com.br/FND/IFRI11-carta-mensal.pdf",
+   "documento": "Carta do gestor nov/2026 (Itaú FIC FI-Infra CDI RF CP, CNPJ 53.556.099/0001-79, site da Itaú Asset; o link é fixo e recebe a carta do mês seguinte)",
+   "data": "2026-11-30",
+   "naoConfirmado": "A carta não traz composição por indexador. Todas as taxas da carteira aparecem em CDI+ e, para as debêntures incentivadas, 'já consideram o derivativo associado' (fundo 'hedgeado' contra a curva real de juros em relação ao CDI). Em % do PL em 30/11/2026: total em crédito 95,37%, caixa 3,79%, caixa em margem 1,93%, despesas provisionadas -1,09%. Não confirmados: indexador original das debêntures e quanto da carteira são papéis CDI não incentivados (em nov/2026 o fundo vendeu cerca de R$ 24,5 mi desses papéis)."
+  }
+ }
+}
