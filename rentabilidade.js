@@ -59,7 +59,7 @@
   // ─────────── calculo ───────────
   function calcular({ historico, movimentos, ativos, proventos }) {
     const H = historico || {}, dias = Array.isArray(H.dias) ? H.dias : [], n = dias.length, avisos = [];
-    const movs = (movimentos || []).filter(m => m && m.papel && m.data).map(m => ({ data: String(m.data).slice(0, 10), papel: m.papel, q: qtdSinal(m), tipo: m.tipo || 'compra' }))
+    const movs = (movimentos || []).filter(m => m && m.papel && m.data).map(m => ({ data: String(m.data).slice(0, 10), papel: m.papel, q: qtdSinal(m), tipo: m.tipo || 'compra', preco: Number(m.preco) || null, taxas: Number(m.taxas) || 0, total: Number(m.total) || null, cambio: Number(m.cambio) || null }))
       .filter(m => m.q !== 0).sort((a, b) => a.data.localeCompare(b.data));
     const ativoDe = {}; for (const a of ativos || []) if (a && a.ticker) ativoDe[a.ticker] = a;
     const vazio = { inicio: null, fim: null, dias: [], valor: [], investido: [], ganho: [], proventosAcum: [], cota: [], idx: { CDI: [], IPCA: [], IBOV: [] },
@@ -110,26 +110,32 @@
     const estimados = new Set(); // papeis cujo custo em R$ nao tem PM e foi avaliado pelo fechamento do dia (estimativa)
     for (const g of Object.values(grupos)) {
       const gs = g.filter(p => ok.has(p)); if (!gs.length) continue;
-      const compras = movIdx.filter(m => gs.includes(m.papel) && m.tipo !== 'incorporacao' && m.q > 0);
+      const todasCompras = movIdx.filter(m => gs.includes(m.papel) && m.tipo !== 'incorporacao' && m.q > 0);
       const vendas = movIdx.filter(m => gs.includes(m.papel) && m.tipo !== 'incorporacao' && m.q < 0);
+      // ativo em USD: custo em R$ POR MOVIMENTO = (preco x qtd + taxas) x cambio da compra (campo cambio do movimento, senao USDBRL do dia).
+      // Vale mesmo depois de zerar a posicao e a venda nunca reescala. PM so entra para movimento SEM preco (e o papel vai para "estimados").
+      const direto = new Map();
+      for (const m of todasCompras) {
+        if (!usd.has(m.papel)) continue;
+        const fx = m.cambio > 0 ? m.cambio : fxUSD[m.i], a = ativoDe[m.papel];
+        const us = m.preco > 0 ? m.preco * m.q + m.taxas : m.total > 0 ? m.total : null;
+        if (us != null) direto.set(m, us * fx);
+        else if (a && a.pm > 0) { direto.set(m, a.pm * m.q * fx); estimados.add(m.papel); }
+        else { estimados.add(m.papel); avisos.push(`${m.papel}: compra de ${m.data} sem preço nem preço médio; avaliada pelo fechamento do dia (estimativa).`); }
+      }
+      const compras = todasCompras.filter(m => !direto.has(m) && !(usd.has(m.papel)));
       const B = compras.reduce((s, m) => s + m.q * px[m.papel][m.i], 0);
       let T = 0, semPm = false;
       for (const p of gs) {
-        const a = ativoDe[p], q = a ? Number(a.qtd) || 0 : 0, cs = usd.has(p) ? compras.filter(m => m.papel === p) : [];
-        // ativo em USD: custo historico em R$ = PM (US$) x soma das compras x dolar do dia de CADA compra; vale mesmo depois de zerar a posicao
-        // (q = 0) e a venda nunca reescala o custo. Sem PM: nao ha custo confiavel, vale o fechamento do dia e o papel entra em "estimados".
-        if (usd.has(p) && cs.length) {
-          if (!(a && a.pm > 0)) { semPm = true; estimados.add(p); continue; }
-          T += a.pm * cs.reduce((x, m) => x + m.q * fxUSD[m.i], 0); continue;
-        }
+        if (usd.has(p)) continue;
+        const a = ativoDe[p], q = a ? Number(a.qtd) || 0 : 0;
         if (!(q > 0)) continue; if (!(a.pm > 0)) { semPm = true; estimados.add(p); continue; }
-        if (usd.has(p)) T += q * a.pm * fxUSD[n - 1];
-        else T += q * a.pm;
+        T += q * a.pm;
       }
-      for (const m of vendas) { if (usd.has(m.papel) && compras.some(c => c.papel === m.papel)) continue; const a = ativoDe[m.papel]; T += -m.q * (a && a.pm > 0 ? a.pm : px[m.papel][m.i]); }
+      for (const m of vendas) { if (usd.has(m.papel) && todasCompras.some(c => c.papel === m.papel)) continue; const a = ativoDe[m.papel]; if (usd.has(m.papel)) continue; T += -m.q * (a && a.pm > 0 ? a.pm : px[m.papel][m.i]); }
       const k = !semPm && B > 0 && T > 0 ? T / B : 1;
       if (semPm) avisos.push(`${gs.join(', ')}: sem preço médio; compras avaliadas pelo fechamento do dia (estimativa).`);
-      for (const m of compras) fluxoMov.set(m, m.q * px[m.papel][m.i] * k);
+      for (const m of todasCompras) fluxoMov.set(m, direto.has(m) ? direto.get(m) : m.q * px[m.papel][m.i] * (usd.has(m.papel) ? 1 : k));
       for (const m of vendas) fluxoMov.set(m, m.q * px[m.papel][m.i]);
     }
     const movsDia = Array.from({ length: n }, () => []); for (const m of movIdx) movsDia[m.i].push(m);

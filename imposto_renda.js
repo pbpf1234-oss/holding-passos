@@ -36,10 +36,17 @@
   const qtdTxt = q => String(Math.round(q * 1e8) / 1e8).replace('.', ',');
   const NOME_CLASSE = { acoes: 'acoes', fiis: 'cotas do FII', etfs: 'cotas do ETF', tesouro: 'titulo do Tesouro Direto', cripto: 'criptoativo' };
 
-  // valor (R$) de um movimento de compra, so se a fonte trouxe preco ou total; senao null (nada estimado)
-  function valorMov(mv) {
+  // COMPRA: custo = bruto + taxas. O "total" do extrato de compra ja inclui as taxas (conferido nos movimentos reais: SPHQ 84,8988 x 0,67138758 + 1 = 58).
+  function compraMov(mv) {
     if (num(mv.total) && mv.total > 0) return mv.total;
     if (num(mv.preco) && mv.preco > 0) return Math.abs(mv.qtd) * mv.preco + (num(mv.taxas) ? mv.taxas : 0);
+    return null;
+  }
+  // VENDA: bruto = preco x qtd (ou total, quando nao ha preco); liquido = bruto - taxas (ou total, que na venda e o valor liquido creditado).
+  function vendaMov(mv) {
+    const taxas = num(mv.taxas) ? mv.taxas : 0;
+    if (num(mv.preco) && mv.preco > 0) { const bruto = Math.abs(mv.qtd) * mv.preco; return { bruto, liquido: num(mv.total) && mv.total > 0 ? mv.total : bruto - taxas }; }
+    if (num(mv.total) && mv.total > 0) return { bruto: mv.total + taxas, liquido: mv.total };
     return null;
   }
   const cambioMov = mv => [mv.cambio, mv.dolar, mv.fx].find(v => num(v) && v > 0) || null;
@@ -59,7 +66,7 @@
       let q = 0, c = 0;
       for (const x of movs.filter(y => y.papel === a.ticker && y.data <= ate)) {
         if (x.tipo === 'compra') {
-          const v = valorMov(x); if (v == null) return null;
+          const v = compraMov(x); if (v == null) return null;
           if (a.moeda === 'USD') { const cb = cambioMov(x); if (cb == null) return null; c += v * cb; } else c += v;
           q += x.qtd;
         } else if (x.tipo === 'incorporacao') return null; // custo transferido: nao se calcula sem a fonte
@@ -141,17 +148,17 @@
     const mesesDe = (filtro, isento20k, aliq) => {
       const por = {};
       for (const v of vendas.filter(filtro)) {
-        const mes = v.data.slice(0, 7), x = por[mes] = por[mes] || { mes, vendas: 0, custo: 0, custoOk: true };
-        const vv = valorMov(v); if (vv == null) { x.vendas = null; } else if (x.vendas != null) x.vendas = r2(x.vendas + vv);
+        const mes = v.data.slice(0, 7), x = por[mes] = por[mes] || { mes, vendas: 0, liquido: 0, custo: 0, custoOk: true };
+        const vv = vendaMov(v); if (vv == null) { x.vendas = null; } else if (x.vendas != null) { x.vendas = r2(x.vendas + vv.bruto); x.liquido += vv.liquido; }
         const a = classeDe[v.papel]; let custo = null;
         const prev = movs.filter(y => y.papel === v.papel && y.data < v.data && y.tipo === 'compra');
-        if (prev.length && prev.every(y => valorMov(y) != null) && !movs.some(y => y.papel === v.papel && y.data < v.data && y.tipo !== 'compra')) {
-          const q = prev.reduce((s, y) => s + y.qtd, 0); custo = prev.reduce((s, y) => s + valorMov(y), 0) / q * Math.abs(v.qtd);
+        if (prev.length && prev.every(y => compraMov(y) != null) && !movs.some(y => y.papel === v.papel && y.data < v.data && y.tipo !== 'compra')) {
+          const q = prev.reduce((s, y) => s + y.qtd, 0); custo = prev.reduce((s, y) => s + compraMov(y), 0) / q * Math.abs(v.qtd);
         } else if (a) av(`${v.papel}: sem custo medio confiavel na venda de ${v.data} - lucro do mes nao calculado.`);
         if (custo == null) x.custoOk = false; else x.custo += custo;
       }
       return Object.values(por).sort((p, q) => p.mes.localeCompare(q.mes)).map(x => {
-        const lucro = x.vendas != null && x.custoOk ? r2(x.vendas - x.custo) : null;
+        const lucro = x.vendas != null && x.custoOk ? r2(x.liquido - x.custo) : null; // lucro = venda LIQUIDA de taxas - custo (compra + taxas)
         const iso = isento20k ? (x.vendas != null ? x.vendas <= LIMITE_ISENCAO_MES : null) : false;
         const ir = lucro == null || iso == null ? null : (lucro > 0 && !iso ? r2(lucro * aliq) : 0);
         return { mes: x.mes, vendas: x.vendas, lucro, isento20k: iso, ir, status: statusMes(ir) };
@@ -160,7 +167,8 @@
     const ehBR = v => classeDe[v.papel] && classeDe[v.papel].moeda !== 'USD';
     const operacoesComuns = { meses: mesesDe(v => ehBR(v) && classeDe[v.papel].classe === 'acoes', true, 0.15) };
     const fii = { meses: mesesDe(v => ehBR(v) && classeDe[v.papel].classe === 'fiis', false, 0.20) };
-    const exterior = vendas.filter(v => classeDe[v.papel] && classeDe[v.papel].moeda === 'USD').map(v => ({ data: v.data, papel: v.papel, qtd: Math.abs(v.qtd), valorUSD: num(v.total) ? v.total : null, ganho: null }));
+    const exteriorMovs = vendas.filter(v => classeDe[v.papel] && classeDe[v.papel].moeda === 'USD');
+    const exterior = exteriorMovs.map(v => ({ data: v.data, papel: v.papel, qtd: Math.abs(v.qtd), valorUSD: (() => { const vv = vendaMov(v); return vv ? r2(vv.bruto) : null; })(), ganho: null }));
     if (exterior.length) av('Venda de ativo no exterior: apuracao anual (Lei 14.754/2023) com dolar de compra e de venda; este modulo nao calcula o ganho (null).');
     const etfBR = vendas.filter(v => ehBR(v) && classeDe[v.papel].classe === 'etfs');
     if (etfBR.length) av('Venda de ETF na B3 (15% sem isencao de R$ 20 mil): nao calculada neste modulo - apure no programa/DARF.');
@@ -169,6 +177,11 @@
     const poe = (mes, ir) => { const x = porMesDarf[mes] = porMesDarf[mes] || { mes, irs: [] }; x.irs.push(ir); };
     for (const x of [...operacoesComuns.meses, ...fii.meses]) poe(x.mes, x.ir);
     for (const v of etfBR) poe(v.data.slice(0, 7), null); // ETF na B3: nao calculado aqui = pendente
+    // venda que nenhuma regra acima cobre (ticker fora de ativos, classe desconhecida, Tesouro, cripto...) nunca vira "zero": pendente
+    const cobertas = new Set([...vendas.filter(v => ehBR(v) && ['acoes', 'fiis', 'etfs'].includes(classeDe[v.papel].classe)), ...exteriorMovs]);
+    const naoClassificadas = vendas.filter(v => !cobertas.has(v));
+    for (const v of naoClassificadas) poe(v.data.slice(0, 7), null);
+    if (naoClassificadas.length) av(`Venda sem regra de apuracao neste modulo (${[...new Set(naoClassificadas.map(v => v.papel))].join(', ')}: ticker fora da carteira, classe desconhecida, Tesouro ou cripto): mes marcado como pendente.`);
     const darfMeses = Object.values(porMesDarf).sort((a, b) => a.mes.localeCompare(b.mes)).map(x => {
       const ir = x.irs.some(i => i == null) ? null : r2(x.irs.reduce((t, i) => t + i, 0));
       return { mes: x.mes, status: statusMes(ir), ir, codigo: '6015' };

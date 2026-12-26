@@ -195,6 +195,29 @@ function lerTesouro(arqPremissas) {
   catch (e) { return {}; }
 }
 
+// Correcoes (o.substitui = antecessora direta; o.cadeia = todas as antecessoras que podem ter saido do aparelho).
+// Regra unica para o canal automatico e para a copia manual:
+//  - alguma antecessora ja aplicada ou em conciliacao -> conciliar (nunca soma em cima da aplicada);
+//  - duas correcoes vivas da mesma antecessora (bifurcacao) -> as duas para conciliar;
+//  - descendente de quem foi para conciliar -> conciliar;
+//  - senao, so entra quando TODAS as antecessoras estao canceladas; antes disso espera.
+function decidirSubstituicoes(texto, ops) {
+  const P0 = JSON.parse(texto), S = k => new Set((P0[k] || []).map(String));
+  const apl0 = S('lancamentosAplicados'), canc0 = S('lancamentosCancelados'), conc0 = S('lancamentosConciliar');
+  const cad = o => [...new Set((Array.isArray(o.cadeia) ? o.cadeia : []).map(String).concat(o.substitui ? [String(o.substitui)] : []))];
+  const vivas = ops.filter(o => !canc0.has(String(o.id)));
+  // ancestral de outra viva: a correcao dela existe, o cancelamento ainda vai chegar -> nao aplica
+  const ancestrais = new Set(vivas.flatMap(o => cad(o)));
+  // bifurcacao: duas correcoes vivas da mesma raiz, nenhuma antecessora da outra
+  const porRaiz = {}; for (const o of vivas) if (o.substitui && !ancestrais.has(String(o.id))) (porRaiz[cad(o)[0]] = porRaiz[cad(o)[0]] || []).push(String(o.id));
+  const conc = new Set();
+  for (const o of vivas) if (conc0.has(String(o.id)) || (o.substitui && (cad(o).some(x => apl0.has(x) || conc0.has(x)) || (!ancestrais.has(String(o.id)) && porRaiz[cad(o)[0]].length > 1)))) conc.add(String(o.id));
+  for (let mudou = true; mudou;) { mudou = false; for (const o of vivas) if (!conc.has(String(o.id)) && cad(o).some(x => conc.has(x))) { conc.add(String(o.id)); mudou = true; } }
+  const resto = vivas.filter(o => !conc.has(String(o.id)) && !ancestrais.has(String(o.id)) && (!o.substitui || cad(o).every(x => canc0.has(x))));
+  const novosConc = [...conc].filter(x => !conc0.has(x));
+  if (novosConc.length) texto = gravarRaiz(texto, 'lancamentosConciliar', [...conc0, ...novosConc]);
+  return { texto, ops: resto, conciliar: novosConc.length, aguardando: vivas.length - resto.length - conc.size };
+}
 const assinatura = o => [String(o.ticker || o.papel).toUpperCase(), o.tipo, o.data, rnd(+o.qtd, 8), rnd(+o.preco, 4)].join('|');
 function aplicarNoTexto(texto, ops, { tesouro } = {}) {
   const P = JSON.parse(texto);
@@ -214,7 +237,7 @@ function aplicarNoTexto(texto, ops, { tesouro } = {}) {
   }
   const porTicker = {};
   for (const o of novos) {
-    const c = cadastrar(texto, o.ticker, tesouro); texto = c.texto; if (c.novo) cadastrados.push(c.ticker);
+    const c = cadastrar(texto, o.ticker, tesouro); texto = c.texto; if (c.novo) cadastrados.push(c.ticker); o.tickerCanon = c.ticker;
     (porTicker[c.ticker] = porTicker[c.ticker] || []).push(o);
   }
   for (const t of Object.keys(porTicker)) {
@@ -242,7 +265,7 @@ function aplicarNoTexto(texto, ops, { tesouro } = {}) {
   if (novos.length) {
     const mov = Array.isArray(P.movimentos) ? P.movimentos.slice() : [];
     for (const o of novos) if (o.tipo === 'compra' || o.tipo === 'venda')
-      mov.push({ data: o.data, papel: /^tesouro /i.test(String(o.ticker)) ? String(o.ticker) : String(o.ticker).toUpperCase(), qtd: rnd((o.tipo === 'venda' ? -1 : 1) * +o.qtd, 8), tipo: o.tipo, ...(+o.preco > 0 ? { preco: rnd(+o.preco, 8), taxas: rnd(+o.taxas || 0, 2) } : {}), ...(o.moeda === 'USD' ? { moeda: 'USD' } : {}), fonte: 'app (canal de lancamentos)', ref: String(o.id) });
+      mov.push({ data: o.data, papel: String(o.tickerCanon || (/^tesouro /i.test(String(o.ticker)) ? o.ticker : String(o.ticker).toUpperCase())), qtd: rnd((o.tipo === 'venda' ? -1 : 1) * +o.qtd, 8), tipo: o.tipo, ...(+o.preco > 0 ? { preco: rnd(+o.preco, 8), taxas: rnd(+o.taxas || 0, 2) } : {}), ...(o.moeda === 'USD' ? { moeda: 'USD' } : {}), fonte: 'app (canal de lancamentos)', ref: String(o.id) });
     texto = gravarRaiz(texto, 'movimentos', mov);
   }
   if (ids.length) {
@@ -270,7 +293,10 @@ function main(argv) {
     const j = JSON.parse(bloco.slice(bloco.search(/[{[]/)).trim());
     const can = registrarCancelados(orig, Array.isArray(j.cancelados) ? j.cancelados.map(String) : []);
     if (can.conciliar) console.log(`ATENCAO: ${can.conciliar} cancelamento(s) de lancamento ja aplicado: conciliar.`);
-    const r = aplicarNoTexto(can.texto, ops, { tesouro: lerTesouro(alvo) });
+    const ds = decidirSubstituicoes(can.texto, ops);
+    if (ds.conciliar) console.log(`ATENCAO: ${ds.conciliar} correcao(oes) de lancamento ja aplicado (ou bifurcada): foi para lancamentosConciliar.`);
+    if (ds.aguardando) console.log(`${ds.aguardando} correcao(oes) aguardando o cancelamento das antecessoras.`);
+    const r = aplicarNoTexto(ds.texto, ds.ops, { tesouro: lerTesouro(alvo) });
     for (const t of r.cadastrados) console.log('Cadastrado: ' + t);
     if (cx) {
       if (!caixaComOrigem(cx)) throw new Error('caixa sem a revisao de origem: atualize o app e copie de novo');
@@ -285,4 +311,4 @@ function main(argv) {
   } catch (e) { console.error('ERRO (nada foi gravado): ' + e.message); return 1; }
 }
 if (require.main === module) process.exit(main(process.argv));
-module.exports = { assinatura, aplica, lerOps, lerCaixa, aplicarCaixa, aplicarNoTexto, cadastrar, lerTesouro, lerRevCaixa, registrarCancelados, decidirCaixas, gravarRaiz, caixaComOrigem, rnd };
+module.exports = { decidirSubstituicoes, assinatura, aplica, lerOps, lerCaixa, aplicarCaixa, aplicarNoTexto, cadastrar, lerTesouro, lerRevCaixa, registrarCancelados, decidirCaixas, gravarRaiz, caixaComOrigem, rnd };

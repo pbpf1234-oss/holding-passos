@@ -632,13 +632,13 @@ function ativoLinha(a, T) {
 // forem conhecidos, a média ponderada com custos; senão "sem dado". Nada estimado.
 function detEventos(a) {
   const opId = {}; for (const o of S.ops) opId[o.id] = o;
-  const M = ((S.dados && S.dados.movimentos) || []).filter(m => m.papel === a.ticker).map(m => (m.ref && opId[m.ref] && !(m.preco > 0) && opId[m.ref].preco > 0 ? { ...m, preco: +opId[m.ref].preco, taxas: m.taxas != null ? m.taxas : (+opId[m.ref].taxas || 0) } : m)).map(m => ({
+  const M = ((S.dados && S.dados.movimentos) || []).filter(m => lancUp(m.papel) === lancUp(a.ticker)).map(m => (m.ref && opId[m.ref] && !(m.preco > 0) && opId[m.ref].preco > 0 ? { ...m, preco: +opId[m.ref].preco, taxas: m.taxas != null ? m.taxas : (+opId[m.ref].taxas || 0) } : m)).map(m => ({
     data: String(m.data).slice(0, 10), q: (m.tipo === 'venda' ? -Math.abs(+m.qtd || 0) : +m.qtd || 0), tipo: m.tipo === 'incorporacao' ? 'incorporacao' : (m.tipo === 'venda' || +m.qtd < 0 ? 'venda' : 'compra'),
     preco: m.preco > 0 ? +m.preco : (m.total > 0 && m.qtd ? m.total / Math.abs(m.qtd) : null), taxas: +m.taxas || 0, pmApos: m.pmApos > 0 ? +m.pmApos : null, fonte: m.fonte || '', fontePm: m.fontePm || '', oficial: true }));
   const man = {}; for (const x of (S.dados && S.dados.lancManuais) || []) if (x && x.ref) man[x.ref] = x;
   ((S.dados && S.dados.movimentos) || []).forEach((m, i) => { if (m.papel === a.ticker && m.ref && man[m.ref] && !(m.preco > 0)) { const e = M.find(x => x.data === String(m.data).slice(0, 10) && x.q === +m.qtd && !x.preco); if (e) e.preco = +man[m.ref].preco; } });
-  for (const o of S.ops) if (o.ticker === a.ticker && !o.aplicado && !o.cancelando) M.push({ data: o.data, q: o.tipo === 'venda' ? -Math.abs(+o.qtd) : Math.abs(+o.qtd), tipo: o.tipo, preco: o.preco, taxas: o.taxas || 0, pmApos: null, fonte: 'lançamento pendente deste aparelho', oficial: false });
-  M.sort((x, y) => x.data.localeCompare(y.data) || (x.tipo === 'venda') - (y.tipo === 'venda'));
+  for (const o of S.ops) if (lancUp(o.ticker) === lancUp(a.ticker) && !o.aplicado && !o.cancelando && !o.conciliar && !o.erro) M.push({ data: o.data, q: o.tipo === 'venda' ? -Math.abs(+o.qtd) : Math.abs(+o.qtd), tipo: o.tipo, preco: o.preco, taxas: o.taxas || 0, pmApos: null, fonte: 'lançamento pendente deste aparelho', oficial: false });
+  M.forEach((e, i) => { e.ord = i; }); M.sort((x, y) => x.data.localeCompare(y.data) || x.ord - y.ord);   // mesmo dia: ordem de execução (extrato / criação), nunca reordena venda × compra
   let qtd = 0, pm = 0, conhecido = true, inicio = null;
   for (const e of M) {
     const q0 = qtd;
@@ -674,8 +674,10 @@ function detPosicaoHTML(a, T) {
     const lim = addMonths(today(), -12); prov12 = LV.linhas.filter(l => l.papel === a.ticker && (l.pagamento || '') >= lim).sort((x, y) => (y.pagamento || '').localeCompare(x.pagamento || '')); } } catch (e) { /* sem livro */ }
   const E = detEventos(a), ult = E.ev.length ? E.ev[E.ev.length - 1].data : null;
   const dias = E.inicio ? Math.max(0, Math.round((Date.parse(today()) - Date.parse(E.inicio)) / 864e5)) : null;
-  let provPos = provTot; try { const LV = livroProv(); if (LV && E.inicio) provPos = LV.linhas.filter(l => l.papel === a.ticker && l.status === 'recebido' && (l.dataCom || l.pagamento || '') >= E.inicio).reduce((q, l) => q + (l.liquido || 0), 0); } catch (e) { /* sem livro */ }
-  const pmPv = a.qtd > 0 && a.pm > 0 ? (a.qtd * a.pm * fx - provPos) / (a.qtd * fx) : null;
+  let provPos = provTot, provIncerto = false; try { const LV = livroProv(); if (LV && E.inicio) { const ls = LV.linhas.filter(l => l.papel === a.ticker && l.status === 'recebido');
+    provPos = ls.filter(l => l.dataCom && l.dataCom >= E.inicio).reduce((q, l) => q + (l.liquido || 0), 0);
+    provIncerto = ls.some(l => !l.dataCom && (l.pagamento || '') >= E.inicio); } } catch (e) { /* sem livro */ }   // crédito sem data com depois do início: não dá para saber de qual posição é
+  const pmPv = a.qtd > 0 && a.pm > 0 && !provIncerto ? (a.qtd * a.pm * fx - provPos) / (a.qtd * fx) : null;
   const diaV = a.prev > 0 && px(a) > 0 ? a.qtd * (px(a) - a.prev) * fx : null, diaP = a.prev > 0 && px(a) > 0 ? (px(a) / a.prev - 1) * 100 : null, ib = detIbovDia();
   const liq = E.ev.filter(e => e.tipo === 'venda'), liqV = liq.length ? (liq.every(e => e.liq != null) ? liq.reduce((q, e) => q + e.liq * fx, 0) : null) : 0;
   const tot = liqV == null ? null : res + liqV + provTot;
@@ -684,7 +686,7 @@ function detPosicaoHTML(a, T) {
   const nEv = 5;
   return `<div class="pos-h"><div><span>Preço médio</span><b>${a.pm > 0 ? mo + nf(a.pm, 4) : 'sem dado'}</b></div><div><span>Preço médio c/ proventos</span><b>${pmPv != null ? mo + nf(pmPv, 4) : 'sem dado'}</b></div><div><span>Cotação</span><b>${mo}${nf(px(a) || 0, 2)}</b>${diaP != null ? `<small>${pcX(diaP)} hoje</small>` : '<small>sem variação do dia</small>'}</div></div>
     <h3>Investimento</h3><div class="dkp">${k('Saldo atual', brl(v), pc(T ? v / T * 100 : 0) + ' da carteira')}${k('Valor investido', brl(c), a.pm > 0 ? 'qtd × preço médio' : '')}${k('Quantidade', qf(a.qtd || 0))}${k('Última operação', ult ? dBR(ult) : 'sem dado')}${k('Tempo da posição', dias != null ? dias + ' dia' + (dias === 1 ? '' : 's') : 'sem dado', E.inicio ? 'desde ' + dBR(E.inicio) : '')}${k('Peso na carteira', pc(T ? v / T * 100 : 0))}</div>
-    <h3>Resultados da posição</h3><div class="dkp">${k('Resultado do dia', diaV != null ? brlS(diaV) : 'sem dado', diaP != null ? pcX(diaP) : 'sem cotação anterior')}${k('Ibovespa no dia', ib ? pcX(ib.pct) : 'sem dado', ib ? 'fechamento de ' + dBR(ib.dia) : '')}${k('Resultado aberto', brlS(res), pcX(rP))}${k('Proventos da posição', brl(provPos), E.inicio ? 'data com desde ' + dBR(E.inicio) : 'recebidos (livro de proventos)')}${k('Resultado com proventos', brlS(res + provPos), c > 0 ? pcX((res + provPos) / c * 100) : '')}</div>
+    <h3>Resultados da posição</h3><div class="dkp">${k('Resultado do dia', diaV != null ? brlS(diaV) : 'sem dado', diaP != null ? pcX(diaP) : 'sem cotação anterior')}${k('Ibovespa no dia', ib ? pcX(ib.pct) : 'sem dado', ib ? 'fechamento de ' + dBR(ib.dia) : '')}${k('Resultado aberto', brlS(res), pcX(rP))}${k('Proventos da posição', brl(provPos), provIncerto ? 'há crédito sem data com: confira no extrato' : E.inicio ? 'data com desde ' + dBR(E.inicio) : 'recebidos (livro de proventos)')}${k('Resultado com proventos', brlS(res + provPos), c > 0 ? pcX((res + provPos) / c * 100) : '')}</div>
     <h3>Resultados do ativo</h3><div class="pos-tot"><span>Resultado total</span><b>${tot != null ? brlS(tot) : 'sem dado'}</b></div>
     <div class="pos-l"><div><span>Aberto</span><b>${brlS(res)}</b></div><div><span>Liquidado (vendas)</span><b>${liqV == null ? 'sem dado' : brlS(liqV)}</b></div><div><span>Proventos</span><b>${brl(provTot)}</b></div></div>
     <h3>Dividendos (12 meses)</h3>${prov12.length ? `<div class="pos-dv">${prov12.map(l => `<div class="row sp"><span>${dBR(l.pagamento)} · ${esc(nomeTipo ? nomeTipo(l.tipo) : l.tipo)}${l.status === 'a_receber' ? ' <small class="lpend">a receber</small>' : ''}</span><b>${brl(l.liquido || 0)}</b></div>`).join('')}</div>` : '<p class="sm mut">Nenhum provento deste ativo nos últimos 12 meses.</p>'}
@@ -1543,7 +1545,9 @@ function addSalvar() {
   if (f.corrige && (!old || old.aplicado || old.cancelando || old.conciliar)) { toast('Esse lançamento já entrou na base oficial (ou está sendo cancelado): para corrigir, avise o Comitê.'); return; }
   const op = { id: 'op-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), ticker: f.ticker, tipo: f.tipo, data: f.data, qtd: lancRnd(r.qtd, 8), preco: r.preco, taxas: r.custos, criadoEm: new Date().toISOString() };
   if (f.novo) { op.classe = r.classe; op.moeda = r.moeda === 'USD' ? 'USD' : 'BRL'; }
-  if (old) { const saiu = !!(old.enviada || old.copiado || envPar()); if (saiu) { op.substitui = old.id; op.cadeia = [...(old.cadeia || (old.substitui ? [old.substitui] : [])), old.id]; } lancDesfazer(old, true); }   // no servidor a correção só entra com a antiga cancelada
+  if (old) { const saiu = !!(old.enviada || old.copiado || envPar()), ant = old.cadeia || (old.substitui ? [old.substitui] : []);
+    if (saiu) { op.substitui = old.id; op.cadeia = [...ant, old.id]; } else if (old.substitui) { op.substitui = old.substitui; op.cadeia = ant.slice(); }   // intermediária que nunca saiu: a nova substitui direto a última que saiu
+    lancDesfazer(old, true); }   // no servidor a correção só entra com a antiga cancelada
   S.ops.push(op); lancRefazer(); changed();
   toast((f.corrige ? 'Correção registrada' : f.tipo === 'venda' ? 'Venda registrada' : 'Compra registrada') + ' — carteira atualizada');
   envEnviar(); addSair();
@@ -1586,8 +1590,8 @@ function lancLinhas() {
   const M = (S.dados && S.dados.movimentos) || [], man = {}; for (const x of (S.dados && S.dados.lancManuais) || []) if (x && x.ref) man[x.ref] = x;
   const refs = new Set(M.map(m => m.ref).filter(Boolean));
   for (const r of [...refs]) if (man[r] && man[r].idApp) refs.add(String(man[r].idApp));   // operação do app absorvida por lançamento manual do Comitê: mesma linha
-  const clDe = t => { const a = S.ativos.find(k => k.ticker === t); return a ? a.classe : null; };
-  const moedaDe = t => { const a = S.ativos.find(k => k.ticker === t); return a && a.moeda === 'USD' ? 'USD' : 'BRL'; };
+  const clDe = t => { const a = S.ativos.find(k => lancUp(k.ticker) === lancUp(t)); return a ? a.classe : null; };
+  const moedaDe = t => { const a = S.ativos.find(k => lancUp(k.ticker) === lancUp(t)); return a && a.moeda === 'USD' ? 'USD' : 'BRL'; };
   const opPorId = {}; for (const o of S.ops) opPorId[o.id] = o;
   const L = M.map((m, i) => {
     if (m.ref && opPorId[m.ref] && !(m.preco > 0) && opPorId[m.ref].preco > 0) m = { ...m, preco: +opPorId[m.ref].preco, taxas: m.taxas != null ? m.taxas : (+opPorId[m.ref].taxas || 0) };
@@ -1879,7 +1883,7 @@ function pRank(box) {
     const dias = H.dias, fim = dias.length - 1, alvo = rkPer === '30d' ? new Date(Date.parse(dias[fim] + 'T12:00:00Z') - 30 * 864e5).toISOString().slice(0, 10) : addMonths(dias[fim], rkPer === '6m' ? -6 : -12);
     if (dias[0] > alvo) return null;
     let i = dias.findIndex(d => d >= alvo); let j = fim; while (j > 0 && !(s[j] > 0)) j--; while (i < j && !(s[i] > 0)) i++;
-    if (i < 0 || (Date.parse(dias[i]) - Date.parse(alvo)) / 864e5 > 7) return null;   // série não cobre o início do período: sem dado
+    if (i < 0 || i >= j || (Date.parse(dias[i]) - Date.parse(alvo)) / 864e5 > 7 || (Date.parse(dias[fim]) - Date.parse(dias[j])) / 864e5 > 7) return null;   // série não cobre o início do período: sem dado
     return s[i] > 0 && s[j] > 0 ? (s[j] / s[i] - 1) * 100 : null;
   };
   const L = S.ativos.filter(a => a.classe !== 'caixa' && a.qtd > 0).map(a => ({ a, v: varDe(a) })).filter(x => x.v != null).sort((x, y) => y.v - x.v);

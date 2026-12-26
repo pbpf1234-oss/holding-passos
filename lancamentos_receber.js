@@ -58,15 +58,7 @@ async function juntar(mensagens, chave) {
 // Aplica no texto do premissas.json. Com QUALQUER falha, o workflow nao publica nada deste lote.
 function aplicar(texto, { ops, cancelados, caixas, recusados = 0 }, tesouro, revCaixa = 0) {
   const can = AL.registrarCancelados(texto, [...cancelados]); texto = can.texto;
-  const P0 = JSON.parse(texto), apl0 = new Set((P0.lancamentosAplicados || []).map(String)), canc0 = new Set((P0.lancamentosCancelados || []).map(String));
-  // correcao de um lancamento (o.substitui = id antigo): so entra com a antiga cancelada; se a antiga ja foi aplicada, a correcao vai para conciliar (o Comite decide); sem decisao ainda, espera
-  const concNovos = [];
-  const conc0 = new Set((P0.lancamentosConciliar || []).map(String));
-  // cadeia inteira (A -> B -> C): se QUALQUER antecessora ja foi aplicada ou esta em conciliacao, a correcao vai para conciliar (nunca soma em cima da aplicada)
-  ops = ops.filter(o => { if (!o.substitui) return true; const s = String(o.substitui), cad = (Array.isArray(o.cadeia) ? o.cadeia : [s]).map(String).concat(s);
-    if (cad.some(x => apl0.has(x) || conc0.has(x) || concNovos.includes(x))) { if (!canc0.has(String(o.id))) concNovos.push(String(o.id)); return false; }
-    return canc0.has(s); });
-  if (concNovos.length) { const c = new Set([...(P0.lancamentosConciliar || []).map(String), ...concNovos]); texto = AL.gravarRaiz(texto, 'lancamentosConciliar', [...c]); }
+  const ds = AL.decidirSubstituicoes(texto, ops); texto = ds.texto; ops = ds.ops;
   const P = JSON.parse(texto);
   const ja = new Set([...(P.lancamentosAplicados || []), ...(P.lancamentosCancelados || [])].map(String));
   const porTicker = new Map();

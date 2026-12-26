@@ -139,3 +139,36 @@ test('[DARF-indisponivel] sem movimentos ou movimentos que comecam tarde (dados 
   assert.ok(real.avisos.some(a => /DARF indisponivel/.test(a)));
   assert.ok(!real.passos.some(p => /sem DARF comprovado/.test(p)), 'nao pode afirmar "sem DARF" sem base');
 });
+
+// ───────── rodada 3 ─────────
+test('[IR3-sem-cadastro] compra em janeiro e venda em fevereiro de ticker SEM cadastro em ativos (ou classe desconhecida/cripto): mes pendente e darf pendente, nunca "zero"', () => {
+  const mv = papel => [{ data: '2026-01-10', papel, qtd: 10, tipo: 'compra', preco: 10 }, { data: '2026-02-10', papel, qtd: -10, tipo: 'venda', preco: 12 }];
+  for (const ativos of [[], [{ ticker: 'XXXX3', classe: 'desconhecida', moeda: 'BRL', qtd: 0, pm: 10 }], [{ ticker: 'XXXX3', classe: 'cripto', moeda: 'BRL', qtd: 0, pm: 10 }]]) {
+    const r = IR.montar({ dados: { dataBase: '2026-12-31', ativos, movimentos: mv('XXXX3') }, anoBase: 2026 });
+    assert.equal(r.darf.status, 'pendente', JSON.stringify(ativos)); assert.deepEqual(r.darf.meses, [{ mes: '2026-02', status: 'pendente', ir: null, codigo: '6015' }]);
+    assert.ok(r.avisos.some(a => /Venda sem regra de apuracao/.test(a)));
+    assert.ok(!r.passos.some(p => /sem DARF comprovado/.test(p)));
+  }
+  // mes ja devido/zero de outro papel continua separado
+  const m = IR.montar({ dados: { dataBase: '2026-12-31', ativos: [A({ ticker: 'AAAA3', qtd: 0, pm: 10 })], movimentos: [...mv('XXXX3'), { data: '2026-01-10', papel: 'AAAA3', qtd: 10, tipo: 'compra', preco: 10 }, { data: '2026-03-10', papel: 'AAAA3', qtd: -10, tipo: 'venda', preco: 12 }] }, anoBase: 2026 });
+  assert.deepEqual(m.darf.meses.map(x => [x.mes, x.status]), [['2026-02', 'pendente'], ['2026-03', 'zero']]);
+});
+test('[IR3-taxas] compra 10 x 10 + taxa 2, venda 10 x 15 com taxa 3: lucro = (150 - 3) - (100 + 2) = 45 (e nao 51); a venda de limite de R$ 20 mil usa o bruto', () => {
+  const d = { dataBase: '2026-12-31', ativos: [A({ ticker: 'TAXA3', qtd: 0, pm: 10.2 })], movimentos: [
+    { data: '2026-01-10', papel: 'TAXA3', qtd: 10, tipo: 'compra', preco: 10, taxas: 2 }, { data: '2026-02-10', papel: 'TAXA3', qtd: -10, tipo: 'venda', preco: 15, taxas: 3 }] };
+  const [f] = IR.montar({ dados: d, anoBase: 2026 }).secoes.operacoesComuns.meses;
+  assert.equal(f.lucro, 45); assert.equal(f.vendas, 150);
+  // total de compra ja inclui taxas (como nos movimentos reais): nao soma de novo
+  d.movimentos[0] = { ...d.movimentos[0], total: 102 };
+  assert.equal(IR.montar({ dados: d, anoBase: 2026 }).secoes.operacoesComuns.meses[0].lucro, 45);
+  // FII: mesma regra, IR de 20% sobre o lucro liquido de taxas
+  const ff = IR.montar({ dados: { dataBase: '2026-12-31', ativos: [{ ticker: 'FFF11', classe: 'fiis', moeda: 'BRL', qtd: 0, pm: 10.2 }], movimentos: d.movimentos.map(m => ({ ...m, papel: 'FFF11' })) }, anoBase: 2026 }).secoes.fii.meses[0];
+  assert.equal(ff.lucro, 45); assert.equal(ff.ir, 9);
+});
+test('[IR3-exterior] venda de ativo USD com preco e qtd mas sem total: valorUSD derivado (preco x qtd), nao null', () => {
+  const d = { dataBase: '2026-12-31', ativos: [{ ticker: 'USX', classe: 'etfs', moeda: 'USD', qtd: 0, pm: 100 }], movimentos: [
+    { data: '2026-01-10', papel: 'USX', qtd: 2, tipo: 'compra', preco: 100, cambio: 5 }, { data: '2026-02-10', papel: 'USX', qtd: -1, tipo: 'venda', preco: 120 }] };
+  const r = IR.montar({ dados: d, anoBase: 2026 });
+  assert.equal(r.secoes.exterior[0].valorUSD, 120); assert.equal(r.secoes.exterior[0].qtd, 1);
+  assert.equal(r.darf.status, 'zero', 'venda no exterior nao gera DARF 6015 mensal (apuracao anual)');
+});

@@ -102,9 +102,9 @@ test('[RT-08] dados reais: investido dos papeis incluidos = soma de qtd x PM, se
   const h = ler('historico.json'), d = ler('carteira_dados.json');
   const r = R.calcular({ historico: h, movimentos: d.movimentos, ativos: d.ativos });
   assert.ok(r.incluidos.length > 0);
-  // ativo em dolar: custo = qtd x PM (US$) x dolar do dia da compra (historico.json -> USDBRL)
+  // ativo em dolar: custo por compra = (preco x qtd + taxas) x cambio do movimento (senao USDBRL do dia)
   const fxDia = data => { let i = h.dias.findIndex(x => x >= data); if (i < 0) i = h.dias.length - 1; for (let k = i; k >= 0; k--) if (h.precos.USDBRL[k] > 0) return h.precos.USDBRL[k]; return null; };
-  const custo = r.incluidos.reduce((s, p) => { const a = d.ativos.find(x => x.ticker === p); if (!(a && a.qtd > 0)) return s; if (a.moeda !== 'USD') return s + a.qtd * a.pm; const cs = d.movimentos.filter(m => m.papel === p && m.qtd > 0), qc = cs.reduce((x, m) => x + m.qtd, 0); return s + a.pm * cs.reduce((x, m) => x + m.qtd * fxDia(m.data), 0) * (a.qtd / qc); }, 0);
+  const custo = r.incluidos.reduce((s, p) => { const a = d.ativos.find(x => x.ticker === p); if (!(a && a.qtd > 0)) return s; if (a.moeda !== 'USD') return s + a.qtd * a.pm; return s + d.movimentos.filter(m => m.papel === p && m.qtd > 0).reduce((x, m) => x + ((m.preco * m.qtd) + (m.taxas || 0)) * (m.cambio > 0 ? m.cambio : fxDia(m.data)), 0); }, 0);
   perto(r.investido[r.investido.length - 1], Math.round(custo * 100) / 100, 0.011);
   const nums = JSON.stringify(r);
   assert.ok(!/NaN|Infinity/.test(nums));
@@ -124,7 +124,7 @@ test('[RT-09] ativo em dolar: preco x dolar do dia; custo = qtd x PM convertido 
 
 test('[RT-USD-ZERO] USD: compra de 2 a PM 100 (fechamento 110, dolar 5): vender 1 ou vender as 2 nao muda o custo historico (1000), nem retroativamente', () => {
   const h = { dias: ['2026-10-01', '2026-10-02', '2026-10-05'], precos: { VOO: [110, 110, 110], USDBRL: [5, 5, 5], IBOV: [1, 1, 1] }, cdi: {}, ipca: {} };
-  const compra = { data: '2026-10-02', papel: 'VOO', qtd: 2, tipo: 'compra' };
+  const compra = { data: '2026-10-02', papel: 'VOO', qtd: 2, tipo: 'compra', preco: 100 };
   const um = R.calcular({ historico: h, movimentos: [compra, { data: '2026-10-05', papel: 'VOO', qtd: -1, tipo: 'venda' }], ativos: [{ ticker: 'VOO', classe: 'etfs', moeda: 'USD', qtd: 1, pm: 100 }] });
   const dois = R.calcular({ historico: h, movimentos: [compra, { data: '2026-10-05', papel: 'VOO', qtd: -2, tipo: 'venda' }], ativos: [{ ticker: 'VOO', classe: 'etfs', moeda: 'USD', qtd: 0, pm: 100 }] });
   for (const r of [um, dois]) { assert.deepEqual(r.incluidos, ['VOO']); assert.deepEqual(r.estimados, []); }
@@ -142,4 +142,21 @@ test('[RT-USD-SEM-PM] USD zerado e SEM PM: custo vale o fechamento do dia e o pa
   perto(r.investido[r.dias.indexOf('2026-10-02')], 1100, 0.01);
   assert.ok(r.avisos.some(a => /VOO.*estimativa/.test(a)));
   assert.deepEqual(R.calcular({ historico: { dias: [] }, movimentos: [], ativos: [] }).estimados, []);
+});
+
+test('[RT-USD-DISTINTAS] 2 compras USD distintas (1 a US$ 100, dolar 5; 1 a US$ 200, dolar 6), PM 150: custo por movimento 500 e 1700 (nao 485,29 / 1650)', () => {
+  const h = { dias: ['2026-10-01', '2026-10-02', '2026-10-05'], precos: { VOO: [100, 100, 200], USDBRL: [5, 5, 6], IBOV: [1, 1, 1] }, cdi: {}, ipca: {} };
+  const r = R.calcular({ historico: h, movimentos: [{ data: '2026-10-02', papel: 'VOO', qtd: 1, tipo: 'compra', preco: 100 }, { data: '2026-10-05', papel: 'VOO', qtd: 1, tipo: 'compra', preco: 200 }],
+    ativos: [{ ticker: 'VOO', classe: 'etfs', moeda: 'USD', qtd: 2, pm: 150 }] });
+  assert.deepEqual(r.estimados, []);
+  perto(r.investido[r.dias.indexOf('2026-10-02')], 500, 0.01);
+  perto(r.investido[r.dias.indexOf('2026-10-05')], 1700, 0.01);
+  // taxas somam ao custo e o campo cambio do movimento manda sobre o dolar do dia
+  const t = R.calcular({ historico: h, movimentos: [{ data: '2026-10-02', papel: 'VOO', qtd: 1, tipo: 'compra', preco: 100, taxas: 1, cambio: 5.2 }], ativos: [{ ticker: 'VOO', classe: 'etfs', moeda: 'USD', qtd: 1, pm: 101 }] });
+  perto(t.investido[t.dias.indexOf('2026-10-02')], 101 * 5.2, 0.01);
+});
+test('[RT-USD-PM-SO-SEM-PRECO] movimento USD sem preco usa o PM e o papel entra em estimados', () => {
+  const h = { dias: ['2026-10-01', '2026-10-02'], precos: { VOO: [100, 100], USDBRL: [5, 5], IBOV: [1, 1] }, cdi: {}, ipca: {} };
+  const r = R.calcular({ historico: h, movimentos: [{ data: '2026-10-02', papel: 'VOO', qtd: 1, tipo: 'compra' }], ativos: [{ ticker: 'VOO', classe: 'etfs', moeda: 'USD', qtd: 1, pm: 90 }] });
+  assert.deepEqual(r.estimados, ['VOO']); perto(r.investido[r.investido.length - 1], 450, 0.01);
 });
