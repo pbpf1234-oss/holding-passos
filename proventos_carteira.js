@@ -53,7 +53,8 @@
     const movs = (movimentos || []).filter(m => m && m.papel && ehDia(m.data) && Number.isFinite(+m.qtd));
     const conc = conciliar(movs, (ativos || []).filter(a => a.classe === 'acoes' || a.classe === 'fiis'));
     const classeDe = {}; for (const a of ativos || []) classeDe[a.ticker] = a.classe;
-    const cred = (creditos || []).filter(c => c && c.papel && ehDia(c.data) && c.valor > 0).map(c => ({ ...c, usado: false }));
+    // origem do credito: extrato da B3 (padrao) ou informado pelo dono (ex.: dividendo da conta no exterior). So o da B3 ganha o selo "conferido na B3".
+    const cred = (creditos || []).filter(c => c && c.papel && ehDia(c.data) && c.valor > 0).map(c => ({ ...c, usado: false, ehB3: (c.origem || 'B3') === 'B3' }));
     const linhas = [], naoConfirmados = new Set();
     for (const ev of eventosValidos(eventos)) {
       const c = conc[ev.ticker];
@@ -73,14 +74,14 @@
         status: dataPg && dataPg <= hoje ? 'recebido' : 'a_receber', conferidoB3: false };
       // credito da B3: mesmo papel, ate 5 dias do pagamento e valor a 2 centavos (o extrato arredonda)
       const k = cred.find(x => !x.usado && x.papel === l.papel && dataPg && Math.abs(difDias(x.data, dataPg)) <= 5 && Math.abs(x.valor - (l.liquido || 0)) <= 0.02 + 0.005 * qtd);
-      if (k) { k.usado = true; l.conferidoB3 = true; l.creditoB3 = k.valor; l.liquido = k.valor; l.pagamento = k.data; l.status = k.data <= hoje ? 'recebido' : l.status; }
+      if (k) { k.usado = true; l.conferidoB3 = k.ehB3; l.origemCredito = k.origem || 'B3'; l.creditoB3 = k.ehB3 ? k.valor : null; l.liquido = k.valor; l.pagamento = k.data; l.status = k.data <= hoje ? 'recebido' : l.status; }
       if (!c.ok) naoConfirmados.add(ev.ticker);
       linhas.push(l);
     }
     // credito da B3 sem anuncio correspondente: entra pelo extrato (a fonte mais forte do que foi pago)
     for (const k of cred.filter(x => !x.usado)) linhas.push({ chave: null, papel: k.papel, classe: classeDe[k.papel] || null, tipo: tipoN(k.tipo), dataCom: null, pagamento: k.data,
       pagamentoTipo: 'pago', parcela: 1, parcelas: 1, qtd: k.qtd || null, porUnidade: k.qtd ? k.valor / k.qtd : null, bruto: null, liquido: k.valor, aliquota: null,
-      liquidoEstimado: false, amortizacao: false, qtdConfirmada: true, fonte: k.fonte, status: k.data <= hoje ? 'recebido' : 'a_receber', conferidoB3: true, creditoB3: k.valor, soNoExtrato: true });
+      liquidoEstimado: false, amortizacao: false, qtdConfirmada: true, fonte: k.fonte, status: k.data <= hoje ? 'recebido' : 'a_receber', conferidoB3: k.ehB3, origemCredito: k.origem || 'B3', creditoB3: k.ehB3 ? k.valor : null, soNoExtrato: true });
     linhas.sort((a, b) => (b.pagamento || '9999-99-99').localeCompare(a.pagamento || '9999-99-99') || a.papel.localeCompare(b.papel));
     return { linhas, conciliacao: conc, naoConfirmados: [...naoConfirmados].sort(), inicio: movs.length ? movs.map(m => m.data).sort()[0] : null };
   }

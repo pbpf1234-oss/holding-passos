@@ -1,0 +1,645 @@
+{
+ "geradoEm": "2026-12-26",
+ "regra": "Mesa monta com a regua da casa; o Advogado do Diabo contesta; o CEO consolida: RETIRAR sai (os pesos da mesa dos que ficam sao refeitos na mesma proporcao para somar 100%); REDUZIR fica como alerta no ativo, com o peso da mesa, para nao concentrar mais nos que sobraram. So para olhar: nao muda metas, plano de aporte nem carteira.",
+ "carteiras": [
+  {
+   "id": "acoes-buy-and-hold",
+   "titulo": "Ações Buy and Hold",
+   "tema": "Ações brasileiras de negócios fortes e duradouros para carregar 20+ anos, com qualidade acima de preço.",
+   "regua": "Cerrado confirmado >= 14/17 (fora da carteira: >= 7,0 sem item grave em aberto), nota Buffett >= 7,0 com moat Forte ou Médio, ROE médio de 5 anos > 15%, setor perene, sem 'o bicho pegou' (Regra Suprema). Peso por qualidade, não por dividendo; preço define o ritmo de entrada.",
+   "montadaPor": "Mesa 02 — Ações (qualitativo, Buffett e Cerrado)",
+   "contestadaPor": "Card 06 — Advogado do Diabo",
+   "data": "2026-12-26",
+   "notaCEO": "Retirado(s) por decisão do Advogado do Diabo, aceita: B3SA3; os demais pesos foram refeitos na mesma proporção. Alerta de \"reduzir\" do Advogado em WEGE3, ABEV3, PSSA3: o peso da mesa foi mantido para não concentrar mais nos que sobraram; numa compra de verdade, esses entram com menos.",
+   "itens": [
+    {
+     "ticker": "ITSA4",
+     "nome": "Itaúsa",
+     "peso": 25.9,
+     "motivo": "É o Itaú, o banco de maior retorno do país, comprado com desconto de holding, e o único com Cerrado completo (17/17). Dívida mínima e lucro recorrente recorde.",
+     "risco": "O desconto de holding pode nunca fechar e a Itaúsa aloca capital fora do banco (Aegea, NTS, Dexco), o que pode diluir o retorno.",
+     "nivelRisco": "baixo",
+     "numeros": "Preço R$ 12,82; P/L 7,6; P/VP 1,47; ROE 12m 19,3% e ROE 5a 18,3%; lucro recorrente 3T26 R$ 5,06 bi; dívida líquida R$ 901 mi; DCF R$ 16,26; preço máximo R$ 13,82; Cerrado 17/17; Buffett 8,0. DPA R$ 0,34 não conferido na fonte primária.",
+     "fonte": "carteira_dados.json (motor 25/12/2026); Fundamentus 23/12/2026; 3T26 via imprensa (Genial, Investidor10)",
+     "dataDado": "2026-12-23",
+     "pesoMesa": 22,
+     "decisaoAdvogado": "MANTER"
+    },
+    {
+     "ticker": "WEGE3",
+     "nome": "WEG",
+     "peso": 23.5,
+     "motivo": "O melhor negócio da lista: motores, automação e energia com ROIC acima de 23%, caixa líquido e quase dois terços da receita no exterior.",
+     "risco": "Preço: P/L de 31,6 já embute muito crescimento, e a eletrificação global (data centers) ou as tarifas dos EUA podem derrubar a ação mesmo com o negócio intacto.",
+     "nivelRisco": "baixo",
+     "numeros": "Preço R$ 47,09; P/L 31,6; P/VP 9,9; ROE 12m 31,4% e ROE 5a 31,2%; ROIC 23,5% (Fundamentus) e 33,2% (mesa 02); caixa líquido R$ 2,59 bi; DCF R$ 16,79; preço máximo R$ 14,27; Cerrado 14/17; Buffett 8,2. Release do 3T26 não acessado.",
+     "fonte": "carteira_dados.json (motor 25/12/2026); Fundamentus 23/12/2026; conhecimento/acoes-industria.md",
+     "dataDado": "2026-12-23",
+     "pesoMesa": 20,
+     "decisaoAdvogado": "REDUZIR"
+    },
+    {
+     "ticker": "ABEV3",
+     "nome": "Ambev",
+     "peso": 20,
+     "motivo": "Marca dominante em cerveja, caixa líquido de R$ 19,2 bi e recompra de ações: negócio simples e previsível que paga bem há décadas.",
+     "risco": "Volume de cerveja no Brasil parado (+0,5%), Imposto Seletivo de 2028 sem alíquota definida e preço já pagando a qualidade (cerca do dobro do máximo do motor).",
+     "nivelRisco": "baixo",
+     "numeros": "Preço R$ 14,99; P/L 14,7; P/VP 2,55; ROE 12m 17,4% e ROE 5a 16,7%; ROIC 20,7%; caixa líquido R$ 19,2 bi; DPA 2026 R$ 0,53; DCF R$ 8,96; preço máximo R$ 7,62; Cerrado 14/17; Buffett 8,0. Release do 3T26 não acessado pelo motor.",
+     "fonte": "carteira_dados.json (motor 25/12/2026); Fundamentus 23/12/2026; conhecimento/acoes-consumo.md",
+     "dataDado": "2026-12-23",
+     "pesoMesa": 17,
+     "decisaoAdvogado": "REDUZIR"
+    },
+    {
+     "ticker": "BBSE3",
+     "nome": "BB Seguridade",
+     "peso": 15.3,
+     "motivo": "Corretora e seguradora de balcão do Banco do Brasil, sem ativos pesados e com retorno altíssimo; distribui quase todo o lucro e o conselho aprovou 100% do lucro de 2026.",
+     "risco": "Depende do Banco do Brasil (estatal): contrato com o banco começa a vencer entre 2031 e 2033 e os prêmios da Brasilseg estão em queda (guidance cortado).",
+     "nivelRisco": "medio",
+     "numeros": "Preço R$ 36,26; P/L 7,7; ROE 12m 68,2% e ROE 5a 78,2% (asset-light); lucro 3T26 R$ 2,43 bi; DY 12,8% (DPA ~R$ 4,64, não reconfirmado); DCF R$ 41,44; preço máximo R$ 35,22; Cerrado 14/17; Buffett 7,7 (gestão 6/10). ROAE oficial 2021-25 não confirmado.",
+     "fonte": "carteira_dados.json (motor 25/12/2026); Fundamentus 23/12/2026; conhecimento/acoes-seguros.md",
+     "dataDado": "2026-12-23",
+     "pesoMesa": 13,
+     "decisaoAdvogado": "MANTER"
+    },
+    {
+     "ticker": "PSSA3",
+     "nome": "Porto",
+     "peso": 15.3,
+     "motivo": "Líder em seguro de carro, com ROAE perto de 32% nesse negócio, e boa pagadora de dividendos. A queda do lucro vem do plano de saúde e do crédito, não do seguro principal.",
+     "risco": "Saúde pressionada (sinistralidade de 82%; acima de 85% por dois trimestres muda a tese) e LPA de 12 meses 19% acima do ritmo do 3T26. Moat só médio.",
+     "nivelRisco": "medio",
+     "numeros": "Preço R$ 40,32; P/L 9,1; P/VP 1,56; ROE 12m 17,1% e ROE 5a 18,1%; lucro recorrente 3T26 R$ 712,7 mi (-14,3%) e ROAE 17,6%; DPA R$ 3,00 (conservador); DCF R$ 39,78; preço máximo R$ 33,81; Cerrado 15/17; Buffett 7,3. Recorrente do 4T25 não confirmado.",
+     "fonte": "carteira_dados.json (motor 25/12/2026); Fundamentus 23/12/2026; conhecimento/acoes-seguros.md",
+     "dataDado": "2026-12-23",
+     "pesoMesa": 13,
+     "decisaoAdvogado": "REDUZIR"
+    }
+   ],
+   "semNada": null,
+   "naoConfirmado": [
+    "Releases do 3T26 de WEGE3 e ABEV3 não foram abertos pelo motor",
+    "BBSE3: prêmios da Brasilseg, guidance e contrato de 2033 vêm da rodada anterior; ROAE oficial 2021-25 não confirmado",
+    "PSSA3: recorrente do 4T25 e sinistralidade do auto no 3T26 não confirmados",
+    "B3SA3: fundação há mais de 20 anos, liderança, segmento de listagem, histórico de 10 anos e nota Buffett não confirmados",
+    "ITSA4: soma do DPA de 2026 (R$ 0,34) não conferida na fonte primária",
+    "Impacto do fim da escala 6x1 em cada empresa não confirmado",
+    "CXSE3, RDOR3, ISAE4, SBSP3, ITUB4 e BPAC11 não tiveram os 6 pilares de Buffett rodados e ficaram fora"
+   ],
+   "advogado": {
+    "resumo": "Seis negocios de qualidade, mas 63% em financeiro/bolsa e tres deles (WEGE3, ABEV3, PSSA3) bem acima do preco maximo do motor; a B3SA3 entra sem a nota Buffett que a propria regua exige. Sem dividend trap; o problema e concentracao e preco, nao fundamento.",
+    "ataques": [
+     {
+      "ticker": "ITSA4",
+      "ataque": "Ancora mais bem fundamentada (Cerrado 17/17, ROE recorrente 21%), mas o DPA de R$ 0,34 nao foi conferido e a Itausa investe fora do banco.",
+      "decisao": "MANTER"
+     },
+     {
+      "ticker": "WEGE3",
+      "ataque": "Melhor negocio, mas preco 3,3x o preco maximo do motor e P/L 31,6; 20% de peso contradiz o proprio 'entrar em correcao'.",
+      "decisao": "REDUZIR"
+     },
+     {
+      "ticker": "ABEV3",
+      "ataque": "Preco 2,0x o maximo, volume parado e Imposto Seletivo sem aliquota; 17% do bloco passa do teto de exposicao de 5% do consenso.",
+      "decisao": "REDUZIR"
+     },
+     {
+      "ticker": "B3SA3",
+      "ataque": "Entra sem nota Buffett (exigida de todos pela regua), com Cerrado 7,1 por um fio, DCF nao oficial 32% abaixo do preco e CEO novo.",
+      "decisao": "RETIRAR"
+     },
+     {
+      "ticker": "BBSE3",
+      "ataque": "Payout de ~98% e modelo, nao trap; risco real e queda de premios, contrato com o BB vencendo em 2031-33 e DY de 12,8% nao reconfirmado.",
+      "decisao": "MANTER"
+     },
+     {
+      "ticker": "PSSA3",
+      "ataque": "Preco 19% acima do maximo e LPA de 12 meses (base do DCF) 19% acima do ritmo do 3T26, o que pode tornar o valor justo otimista; saude com sinistralidade de 82%.",
+      "decisao": "REDUZIR"
+     }
+    ]
+   }
+  },
+  {
+   "id": "acoes-dividendos",
+   "titulo": "Ações de Dividendos",
+   "tema": "Ações brasileiras que pagam dividendo recorrente e sustentável, com DY de 7% ou mais sobre o preço atual.",
+   "regua": "Régua da casa: dividendo recorrente (Bazin 6% para perenes), payout sustentável, DY sobre o preço de 23-25/12/2026 de pelo menos ~7%, qualidade pelo Cerrado/Nota Final do motor, sem dividend trap e histórico de 10 anos sem corte grave (este último item NÃO confirmado em fonte primária). Passaram 6 ativos.",
+   "montadaPor": "Mesa 03 — Ações (valuation e quant)",
+   "contestadaPor": "Card 06 — Advogado do Diabo",
+   "data": "2026-12-26",
+   "notaCEO": "Nenhum ativo retirado. Alerta de \"reduzir\" do Advogado em BBSE3, TAEE11, CPFE3, CMIG4: o peso da mesa foi mantido para não concentrar mais nos que sobraram; numa compra de verdade, esses entram com menos.",
+   "itens": [
+    {
+     "ticker": "BBSE3",
+     "nome": "BB Seguridade",
+     "peso": 20,
+     "motivo": "Seguradora que não precisa de capital para crescer e por isso distribui quase todo o lucro; o conselho aprovou 100% do lucro de 2026 em dividendos. O preço está abaixo do valor justo do motor.",
+     "risco": "O prêmio da Brasilseg cai (guidance de -15% a -11%) e o lucro de 2027 deve refletir isso, então o dividendo futuro tende a ser menor que o dos últimos 12 meses. O contrato com o BB vai até 2033.",
+     "nivelRisco": "medio",
+     "numeros": "Preço R$ 36,26; DPA 12m R$ 4,64; DY 12,8%; payout ~98% (DPA 4,64 / LPA 4,73); valor justo (DCF do motor) R$ 41,44; teto R$ 35,22; nota 8,2; P/L ~7,7. Lucro recorrente 9M26 R$ 6,804 bi (+0,1%). Payout de 96,7% em 2025 e 81,7% em 2024 (imprensa).",
+     "fonte": "carteira_dados.json (motor, 25/12/2026); Fundamentus 23/12/2026; MD&A 3T26 da BB Seguridade (04/11/2026); Fato Relevante 18/12/2026; Investidor10/Suno (payout 2024-25)",
+     "dataDado": "2026-12-25",
+     "pesoMesa": 20,
+     "decisaoAdvogado": "REDUZIR"
+    },
+    {
+     "ticker": "PSSA3",
+     "nome": "Porto Seguro",
+     "peso": 18,
+     "motivo": "Seguradora líder, com ROAE de 17,6% e dividendo equivalente a cerca de dois terços do lucro. A Nota Final é 8,8, a mais alta da lista.",
+     "risco": "O lucro recorrente caiu 14,3% no 3T26, a Saúde tem sinistralidade de 82% e o Bank teve guidance revisto para pior. O preço está acima do teto do motor.",
+     "nivelRisco": "medio",
+     "numeros": "Preço R$ 40,32; DPA 12m R$ 3,00; DY 7,4%; payout ~68% (3,00 / LPA 4,41); Bazin R$ 50,00; valor justo R$ 39,78; teto R$ 33,81 (preço 19% acima); nota 8,8. Lucro recorrente 3T26 R$ 712,7 mi, ROAE 17,6%.",
+     "fonte": "carteira_dados.json (motor, 25/12/2026); Fundamentus 23/12/2026; Investidor10/Visno Invest (3T26)",
+     "dataDado": "2026-12-25",
+     "pesoMesa": 18,
+     "decisaoAdvogado": "MANTER"
+    },
+    {
+     "ticker": "TAEE11",
+     "nome": "Taesa (unit)",
+     "peso": 18,
+     "motivo": "Transmissora de energia com receita regulada e margem de 85,6%; distribui 100% do lucro regulatório. É renda previsível e longa.",
+     "risco": "A dívida líquida subiu 19,7% no trimestre após a compra de R$ 2,4 bi em ativos, o lucro regulatório do 9M26 caiu 4,7% e o preço já embute um prêmio (P/VP 1,63). Fora do motor da casa.",
+     "nivelRisco": "medio",
+     "numeros": "Preço R$ 38,88; DY 12m 8,04%; P/L 8,14; P/VP 1,63; ROE 20,01%. Ebitda regulatório 9M26 R$ 1.826,5 mi (margem 85,6%); lucro regulatório 9M26 R$ 763,2 mi (-4,7%); dívida líquida R$ 12.472,7 mi. Dividendos 2026: R$ 0,90 (abril) e R$ 1,0561 por unit (data-com 16/11/2026).",
+     "fonte": "Release 3T26 da Taesa (11/11/2026) via conhecimento/acoes-eletricas.md; Investidor10 (agregador, 25/12/2026); Suno/MeusDividendos (proventos 2026)",
+     "dataDado": "2026-12-25",
+     "pesoMesa": 18,
+     "decisaoAdvogado": "REDUZIR"
+    },
+    {
+     "ticker": "CPFE3",
+     "nome": "CPFL Energia",
+     "peso": 18,
+     "motivo": "Elétrica com ROE de 24,7% e dívida controlada, que pagou 90% do lucro caixa de 2025 em dividendos. Boa pagadora de qualidade.",
+     "risco": "O preço está cheio (P/VP 2,04), o lucro do 3T26 caiu 6,4% por efeito contábil da renovação das concessões e não confirmei o dividendo por ação de 2026. Fora do motor da casa.",
+     "nivelRisco": "medio",
+     "numeros": "Preço R$ 42,37; DY 12m 8,81%; P/L 8,27; P/VP 2,04; ROE 24,70%. Lucro 3T26 R$ 1,289 bi (-6,4%); 9M26 R$ 4,6 bi (+11,0%); dívida líquida/Ebitda 2,46x (limite 3,75x). Dividendos de R$ 4,3 bi sobre o resultado de 2025 (90% do lucro caixa).",
+     "fonte": "Investidor10 (agregador, 25/12/2026); release 3T26 da CPFL via Cenário Energia (13/11/2026); BB Investalk (nov/2026)",
+     "dataDado": "2026-12-25",
+     "pesoMesa": 18,
+     "decisaoAdvogado": "REDUZIR"
+    },
+    {
+     "ticker": "BBDC3",
+     "nome": "Bradesco (ON)",
+     "peso": 14,
+     "motivo": "Banco em recuperação real, com ROAE acima de 15% por quatro trimestres seguidos e DY de 9%. O preço está abaixo do teto do motor.",
+     "risco": "A inadimplência acima de 90 dias é de 4,6% e as provisões subiram 24%. O aumento de capital de R$ 10 bi em out/2026 dilui o acionista.",
+     "nivelRisco": "medio",
+     "numeros": "Preço R$ 13,07; DPA 12m R$ 1,18; DY 9,0%; payout ~52% (1,18 / LPA 2,29); teto R$ 13,48; valor justo R$ 16,85; P/VP 0,78; nota 7,6. ROAE 3T26 16,1%; Basileia 16,0%; cobertura 142,6%.",
+     "fonte": "carteira_dados.json (motor, 25/12/2026); Fundamentus 23/12/2026; imprensa 3T26 (parecer 03 de 09/12/2026); meusdividendos/Seu Dinheiro (JCP, 25/12/2026)",
+     "dataDado": "2026-12-25",
+     "pesoMesa": 14,
+     "decisaoAdvogado": "MANTER"
+    },
+    {
+     "ticker": "CMIG4",
+     "nome": "Cemig (PN)",
+     "peso": 12,
+     "motivo": "Elétrica com DY de 7%, dívida em 2,43x e concessões de Emborcação e Nova Ponte prorrogadas por 30 anos. O peso é menor por prudência.",
+     "risco": "Controle estatal (risco político), lucro contábil inflado por itens únicos e preço acima do teto do motor. A regra de prorrogação das usinas ainda precisa ser confirmada.",
+     "nivelRisco": "medio",
+     "numeros": "Preço R$ 10,87; DPA 12m R$ 0,76; DY 7,0%; payout ~54% (0,76 / LPA recorrente 1,41); valor justo R$ 10,19; teto R$ 8,15 (preço 33% acima); nota 7,1; P/VP 1,01. Lucro ajustado 3T26 R$ 922,8 mi (+18,0%); dívida líquida/Ebitda 2,43x.",
+     "fonte": "carteira_dados.json (motor, 25/12/2026); Fundamentus 23/12/2026; release 3T26 da Cemig via conhecimento/acoes-eletricas.md",
+     "dataDado": "2026-12-25",
+     "pesoMesa": 12,
+     "decisaoAdvogado": "REDUZIR"
+    }
+   ],
+   "semNada": null,
+   "naoConfirmado": [
+    "Histórico de 10 anos de proventos sem corte grave: não confirmado em fonte primária para nenhum dos 6 ativos; para BBSE3 só vi 2023-2025.",
+    "TAEE11 e CPFE3 não passaram pelo motor da casa (DCF, margem de segurança, Cerrado): sem preço-teto oficial.",
+    "DY de TAEE11 e CPFE3 vêm de agregador (Investidor10, 25/12/2026); dividendo por ação de 2026 da CPFE3 não confirmado.",
+    "LPA recorrente do CMIG4 (1,41) e do PSSA3 (4,41, anualizado do 3T26) são estimativas do motor, ainda sem o release primário.",
+    "Corte de dividendos da PETR4 e da VALE3 em 2015-2016: histórico público, não reconferido nesta rodada.",
+    "ISAE4: payout contra lucro e DY (7,9% ou 6,6% conforme a fonte) não confirmados; fica de fora até ler o release."
+   ],
+   "advogado": {
+    "resumo": "Seis pagadoras sem 'bicho pegou', mas o DY de 12 meses de varias parece inflado pela corrida de dividendos de dez/2025 e o historico de 10 anos nao foi confirmado para nenhuma. TAEE11 e CPFE3 estao fora do motor e BBSE3 esta no pico de payout.",
+    "ataques": [
+     {
+      "ticker": "BBSE3",
+      "ataque": "Maior peso (20%) no pico do DY de 12,8% com lucro de 2027 em queda; passa do teto de exposicao de 5%.",
+      "decisao": "REDUZIR"
+     },
+     {
+      "ticker": "PSSA3",
+      "ataque": "Payout de ~68% bem coberto, DY 7,4% no limite da regua e preco 19% acima do maximo.",
+      "decisao": "MANTER"
+     },
+     {
+      "ticker": "TAEE11",
+      "ataque": "Paga 100% do lucro regulatorio com divida +19,7% e lucro -4,7%; DY 12m de 8,04% nao bate com os R$ 1,96 declarados em 2026 (~5,0%); fora do motor.",
+      "decisao": "REDUZIR"
+     },
+     {
+      "ticker": "CPFE3",
+      "ataque": "P/VP 2,04, lucro -6,4%, dividendo por acao de 2026 nao confirmado e DY de agregador sobre resultado de 2025; fora do motor.",
+      "decisao": "REDUZIR"
+     },
+     {
+      "ticker": "BBDC3",
+      "ataque": "Mais bem fundamentada do grupo (payout ~52%, P/VP 0,78, abaixo do teto); riscos reais sao inadimplencia de 4,6% e diluicao do aumento de capital.",
+      "decisao": "MANTER"
+     },
+     {
+      "ticker": "CMIG4",
+      "ataque": "Preco 33% acima do teto, lucro inflado por reversao de provisao, estatal, e DY de 7,0% exatamente no limite da regua.",
+      "decisao": "REDUZIR"
+     }
+    ]
+   }
+  },
+  {
+   "id": "small-caps",
+   "titulo": "Small Caps",
+   "tema": "Empresas brasileiras de menor valor de mercado (abaixo de R$ 10 bi) com retorno alto sobre o capital, dívida baixa e preço perto ou abaixo do teto da casa.",
+   "regua": "Valor de mercado abaixo de R$ 10 bi (PL x P/VP, Fundamentus 23/12/2026; conta minha), liquidez acima de R$ 10 mi por dia, ROE de 12 meses de pelo menos 15%, dívida baixa e desconto contra DCF (margem) e Bazin pela régua da casa. Passaram 5 ativos; nenhum passa de 7,6 no Cerrado com o que foi confirmado, por isso o peso é calibrado pelo risco.",
+   "montadaPor": "Mesa 03 — Ações (valuation e quant)",
+   "contestadaPor": "Card 06 — Advogado do Diabo",
+   "data": "2026-12-26",
+   "notaCEO": "Retirado(s) por decisão do Advogado do Diabo, aceita: POMO4; os demais pesos foram refeitos na mesma proporção. Alerta de \"reduzir\" do Advogado em CURY3, TGMA3, LEVE3, DIRR3: o peso da mesa foi mantido para não concentrar mais nos que sobraram; numa compra de verdade, esses entram com menos.",
+   "itens": [
+    {
+     "ticker": "CURY3",
+     "nome": "Cury Construtora",
+     "peso": 29.4,
+     "motivo": "Construtora de baixa renda com retorno altíssimo e caixa líquido, e o preço está abaixo do DCF com margem de segurança. É a de melhor qualidade da lista.",
+     "risco": "Os distratos (vendas desfeitas) subiram para 15% das vendas brutas no 3T26 e o setor depende do orçamento do FGTS/MCMV e da Selic. Acima de 20% de distratos é alerta.",
+     "nivelRisco": "medio",
+     "numeros": "Preço R$ 26,75; P/L 7,1; P/VP 4,6; ROE 65,1% (5a: 55,9%); ROIC 40,2%; margem líquida 17,6%; caixa líquido; DY 2026 8,4% (R$ 2,24). DCF indicativo R$ 34,81 (com margem R$ 27,84; com LPA médio de 3a R$ 21,96); Bazin R$ 28,00; Graham R$ 22,09. Lucro 3T26 R$ 313,9 mi (+23%). Valor de mercado ~R$ 8,24 bi.",
+     "fonte": "Fundamentus (23/12/2026); olheiro de ações (26/12/2026); Investidor10 (10/11/2026, resultado 3T26)",
+     "dataDado": "2026-12-23",
+     "pesoMesa": 25,
+     "decisaoAdvogado": "REDUZIR"
+    },
+    {
+     "ticker": "TGMA3",
+     "nome": "Tegma",
+     "peso": 25.9,
+     "motivo": "Logística de veículos novos, com caixa líquido, retorno alto e dividendo de 60% do lucro. Ótima empresa, só que o preço já passou do teto.",
+     "risco": "O negócio depende das vendas de veículos (cíclico), a margem EBITDA caiu 1,4 ponto no 3T26 e a empresa integrou duas aquisições (Transcopa e ABC Cargas) em novembro.",
+     "nivelRisco": "medio",
+     "numeros": "Preço R$ 30,97; P/L 7,0; P/VP 1,97; ROE 28,1% (5a: 23,1%); ROIC 27,8%; margem líquida 11,1%; caixa líquido; DY 2026 7,1% (R$ 2,21). DCF indicativo R$ 32,46 (com margem R$ 25,97, com LPA sem o crédito tributário); Bazin R$ 27,62; Graham R$ 37,45. Lucro 3T26 R$ 117 mi (+46,5%, com R$ 29 mi de crédito tributário). Valor de mercado ~R$ 2,04 bi.",
+     "fonte": "Fundamentus (23/12/2026); release 3T26 da Tegma (04/11/2026) via olheiro de ações (26/12/2026)",
+     "dataDado": "2026-12-23",
+     "pesoMesa": 22,
+     "decisaoAdvogado": "REDUZIR"
+    },
+    {
+     "ticker": "LEVE3",
+     "nome": "Mahle Metal Leve",
+     "peso": 23.5,
+     "motivo": "Autopeças de motor com retorno sobre o capital altíssimo, dívida baixa e dividendo alto. O preço está colado no teto.",
+     "risco": "Vive de motor a combustão: risco de longo prazo para quem tem horizonte de 20 anos ou mais. O peso da reposição na receita não foi confirmado.",
+     "nivelRisco": "medio",
+     "numeros": "Preço R$ 32,06; P/L 6,5; P/VP 3,9; ROE 59,9% (5a: 58,5%); ROIC 34,5%; margem líquida 12,5%; dívida líquida/EBITDA 0,8x; DY 2026 9,5% (R$ 3,05). DCF indicativo R$ 38,80 (com margem R$ 31,04); Bazin R$ 38,07; Graham R$ 30,17. Valor de mercado ~R$ 4,34 bi.",
+     "fonte": "Fundamentus (23/12/2026); olheiro de ações (26/12/2026); Investidor10 (histórico 2016-2025, 26/12/2026)",
+     "dataDado": "2026-12-23",
+     "pesoMesa": 20,
+     "decisaoAdvogado": "REDUZIR"
+    },
+    {
+     "ticker": "DIRR3",
+     "nome": "Direcional Engenharia",
+     "peso": 21.2,
+     "motivo": "Construtora de baixa renda com retorno alto e pouca dívida, e o preço está abaixo do DCF com margem. É a mais perto de virar compra pela régua.",
+     "risco": "O dividendo recorrente não está confirmado (R$ 2,64 em 2025 contra R$ 0,50 em 2026), o lucro caiu 12,6% no 3T26 e a compra de 30% da Pacaembu dá 10,5% da empresa aos sócios dela.",
+     "nivelRisco": "alto",
+     "numeros": "Preço R$ 9,38; P/L 5,9; P/VP 1,94; ROE 32,9% (5a: 23,7%); ROIC 10,2%; margem líquida 17,1%; dívida líquida/EBITDA 0,5x. DCF indicativo R$ 13,65 (com margem R$ 10,92); Bazin R$ 6,25; Graham R$ 13,15. Lucro 3T26 R$ 200,7 mi (-12,6% a/a). Valor de mercado ~R$ 4,87 bi.",
+     "fonte": "Fundamentus (23/12/2026); olheiro de ações (26/12/2026); Times Brasil e Investidor10 (3T26 e Pacaembu, 08/12/2026)",
+     "dataDado": "2026-12-23",
+     "pesoMesa": 18,
+     "decisaoAdvogado": "REDUZIR"
+    }
+   ],
+   "semNada": null,
+   "naoConfirmado": [
+    "Corte de R$ 10 bi: é escolha minha (a casa não define); o valor de mercado vem de PL x P/VP do Fundamentus, não do valor oficial.",
+    "Cerrado: itens de fundação há mais de 20 anos, liderança, segmento de listagem e histórico de 10 anos em aberto para as 5; a nota confirmada fica entre 5,9 e 6,5 (máxima 7,6 a 9,4).",
+    "DCF indicativo do olheiro, não o oficial da mesa 03; sem margem dinâmica do motor para estes ativos.",
+    "DIRR3: dividendo recorrente (R$ 2,64 em 2025, R$ 0,50 em 2026, data-com 28/12/2026) não confirmado.",
+    "LEVE3: peso da reposição na receita e segmento de listagem não confirmados.",
+    "TGMA3: identidade de quem vendeu a participação relevante (comunicado de 19/11/2026) não confirmada.",
+    "Efeito do fim da escala 6x1 sobre as cinco empresas: não confirmado.",
+    "JHSF3, WIZC3, RIAA3, VTRU3, MILS3, TFCO4, LAVV3 e PINE4 passam no filtro numérico, mas não foram estudadas pela casa."
+   ],
+   "advogado": {
+    "resumo": "Cinco ciclicas que nenhuma passa de 7,6 no Cerrado e que o olheiro marcou como AGUARDAR; 43% em habitacao popular e premissas de lucro de pico. Serve para olhar, nao para pesar: so a POMO4 sai, porque o lucro anualizado ja bateu no gatilho de saida da propria carteira.",
+    "ataques": [
+     {
+      "ticker": "CURY3",
+      "ataque": "Preco so fica abaixo do DCF com o lucro de pico; com o LPA medio de 3 anos fica 22% acima, e os distratos subiram a 15%.",
+      "decisao": "REDUZIR"
+     },
+     {
+      "ticker": "TGMA3",
+      "ataque": "Preco acima do DCF com margem e do Bazin, lucro com credito tributario de R$ 29 mi, duas aquisicoes integrando e venda de participacao sem identificacao.",
+      "decisao": "REDUZIR"
+     },
+     {
+      "ticker": "LEVE3",
+      "ataque": "Negocio de motor a combustao contradiz o horizonte de 20+ anos; peso da reposicao na receita nao confirmado e preco colado no teto.",
+      "decisao": "REDUZIR"
+     },
+     {
+      "ticker": "DIRR3",
+      "ataque": "Dividendo recorrente nao confirmado (R$ 2,64 em 2025 contra R$ 0,50 em 2026), ROIC 10,2% contra ROE 32,9% e mesmo risco FGTS/MCMV da CURY3.",
+      "decisao": "REDUZIR"
+     },
+     {
+      "ticker": "POMO4",
+      "ataque": "P/L de 3,7 usa lucro de pico; o 3T26 anualizado da ~R$ 0,60 por acao, o gatilho em que a propria carteira diz que a tese cai, com producao -25% e compra governamental cancelada.",
+      "decisao": "RETIRAR"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fiis",
+   "titulo": "Fundos Imobiliários",
+   "tema": "Renda mensal de FIIs de qualidade a desconto do valor patrimonial: tijolo como núcleo (62%) e papel/FI-Infra como renda com ciclo de juros (38%).",
+   "regua": "Cerrado FIIs >= 9/13; P/VP real <= 1,00 (papel e FI-Infra) ou <= 1,05 (tijolo); cobertura do recorrente >= 95% no papel e >= 85% no tijolo; sem quarentena; tijolo >= 60% e papel + FI-Infra <= 40%. Pelo preco-teto Gordon da casa (preco <= justo x 0,80) nenhum dos 20 FIIs passa hoje: carteira de Nivel 2 (qualidade plausivel), nao de Nivel 1. Passaram 12 de 20; entram 10. Nenhum Fiagro passou (melhores: KNCA11 e RZTR11, 8/13).",
+   "montadaPor": "Mesa 04 — FIIs (papel e tijolo)",
+   "contestadaPor": "Card 06 — Advogado do Diabo",
+   "data": "2026-12-26",
+   "notaCEO": "Retirado(s) por decisão do Advogado do Diabo, aceita: IFRI11; os demais pesos foram refeitos na mesma proporção. Alerta de \"reduzir\" do Advogado em HGLG11, KNRI11, JSRE11, HGCR11: o peso da mesa foi mantido para não concentrar mais nos que sobraram; numa compra de verdade, esses entram com menos.",
+   "itens": [
+    {
+     "ticker": "BTLG11",
+     "nome": "BTG Pactual Logística",
+     "peso": 16.7,
+     "motivo": "Galpões logísticos de primeira linha, a melhor combinação de nota, cobertura e liquidez entre os tijolos. Paga o que gera e negocia com desconto ao patrimônio.",
+     "risco": "Muitas compras a pagar (R$ 280,2 mi em 12 meses a IPCA+6% e AGE até 28/12 para mais R$ 798,5 mi) e Mercado Livre subindo de 12% para 19% da receita.",
+     "nivelRisco": "medio",
+     "numeros": "Cerrado 12/13; P/VP 0,92; cobertura 101% (recorrente 0,82 x pago 0,81, out/26; nov não confirmado); vacância financeira 1,2%; sem CRI localizado; liquidez R$ 22 mi/dia",
+     "fonte": "carteira_dados.json (base do Comitê) e informe mensal FundosNet out/26 (id 1384492)",
+     "dataDado": "2026-12-25",
+     "pesoMesa": 16,
+     "decisaoAdvogado": "MANTER"
+    },
+    {
+     "ticker": "HGCR11",
+     "nome": "Pátria Recebíveis Imobiliários",
+     "peso": 15.6,
+     "motivo": "Papel de CRI com carteira majoritariamente IPCA, que colhe quando os juros caírem, comprado abaixo do patrimônio e com rendimento coberto.",
+     "risco": "LTV, atrasos e concentração de devedores não estão confirmados; carteira é mista de CRI de maior risco (spread de 0,9% a.a. sobre o título público, relatório nov/26).",
+     "nivelRisco": "medio",
+     "numeros": "Cerrado 11/13; P/VP 0,90 (relatório nov/26: VP R$ 98,74, 0,93x a R$ 91,50); cobertura 96%; IPCA 81,9% (IPCA+9,4%), CDI 15,6%; reserva R$ 0,63 + correção monetária a distribuir R$ 1,07/cota; liquidez R$ 3,3 mi/dia",
+     "fonte": "carteira_dados.json (base do Comitê) e relatório gerencial nov/26 (FundosNet id 1407802)",
+     "dataDado": "2026-12-25",
+     "pesoMesa": 15,
+     "decisaoAdvogado": "REDUZIR"
+    },
+    {
+     "ticker": "HGLG11",
+     "nome": "Pátria Log (CSHG Logística)",
+     "peso": 14.6,
+     "motivo": "Maior fundo de galpões, agora com o LVBI11 incorporado (fusão concluída em 14/12/2026). Vacância baixa e desconto de 11% ao patrimônio.",
+     "risco": "Cobertura de 89% depende de reserva e de repasse de SPEs; 25% mais cotas para sustentar o rendimento de R$ 1,17 e novas incorporações sinalizadas para 2027.",
+     "nivelRisco": "medio",
+     "numeros": "Cerrado 11/13; P/VP 0,89; cobertura 89% (recorrente estimado 1,04, piso 0,84, x pago 1,17); vacância 2,9%; alavancagem 12,5% (13,8% com SPEs); CRIs R$ 502,9 mi a CDI+1,8%; reserva R$ 0,69/cota; liquidez R$ 14,6 mi/dia",
+     "fonte": "carteira_dados.json (base do Comitê) e informe mensal FundosNet out/26 (id 1385439)",
+     "dataDado": "2026-12-25",
+     "pesoMesa": 14,
+     "decisaoAdvogado": "REDUZIR"
+    },
+    {
+     "ticker": "KNSC11",
+     "nome": "Kinea Securities",
+     "peso": 12.5,
+     "motivo": "Papel de gestora de primeira linha, que mistura IPCA e CDI e gera mais do que paga (cobertura de ~109%). Boa nota de qualidade (12/13).",
+     "risco": "Desconto pequeno (P/VP 0,95) e parte da carteira em crédito estruturado e cotas seniores de FII DI+; LTV não confirmado.",
+     "nivelRisco": "baixo",
+     "numeros": "Cerrado 12/13; P/VP 0,95; cobertura ~109% (resultado nov R$ 21,3 mi x distribuição R$ 19,5 mi); CRI IPCA 57,8% (IPCA+9,87%, prazo 8,0 anos), CRI CDI 33,6% (CDI+2,95%); reserva R$ 0,05; liquidez R$ 7,9 mi/dia",
+     "fonte": "carteira_dados.json (base do Comitê) e relatório gerencial nov/26 (FundosNet id 1407678)",
+     "dataDado": "2026-12-25",
+     "pesoMesa": 12,
+     "decisaoAdvogado": "MANTER"
+    },
+    {
+     "ticker": "KNRI11",
+     "nome": "Kinea Renda Imobiliária",
+     "peso": 9.4,
+     "motivo": "Núcleo de segurança: lajes e galpões, gestão conservadora e quase sem dívida. Entra com peso moderado porque quase não tem desconto.",
+     "risco": "Paga R$ 1,10 com recorrente de cerca de R$ 0,94 (usa reserva) e negocia a 97% do patrimônio, com pouca margem de segurança.",
+     "nivelRisco": "baixo",
+     "numeros": "Cerrado 10/13; P/VP 0,97; cobertura 85% (rec 0,94 x pago 1,10, nov/26; pontual não confirmado); vacância física 1,73% (financeira 4,52%); CRI de R$ 55 mi (informe jun/26); liquidez R$ 6,4 mi/dia",
+     "fonte": "carteira_dados.json (base do Comitê) e informe mensal FundosNet nov/26 (id 1399896)",
+     "dataDado": "2026-12-25",
+     "pesoMesa": 9,
+     "decisaoAdvogado": "REDUZIR"
+    },
+    {
+     "ticker": "XPML11",
+     "nome": "XP Malls",
+     "peso": 8.3,
+     "motivo": "Shopping líder e muito líquido, com desconto ao patrimônio e dívida em queda (CRI liquidado em nov/26). Colhe quando o juro cair e o consumo voltar.",
+     "risco": "Rendimento caiu de R$ 0,92 para R$ 0,80; guidance de R$ 0,74–0,84 até jun/27, inadimplência subindo e recorrente exato não confirmado.",
+     "nivelRisco": "medio",
+     "numeros": "Cerrado 10/13; P/VP 0,86; cobertura 93%; vacância física 5,1%; guidance R$ 0,74–0,84/cota até jun/27; liquidez R$ 24,9 mi/dia",
+     "fonte": "carteira_dados.json (base do Comitê) e informe mensal FundosNet out/26 (id 1388178)",
+     "dataDado": "2026-12-25",
+     "pesoMesa": 8,
+     "decisaoAdvogado": "MANTER"
+    },
+    {
+     "ticker": "HGRE11",
+     "nome": "Pátria Escritórios",
+     "peso": 8.3,
+     "motivo": "Lajes corporativas com grande desconto ao patrimônio (P/VP 0,74) e rendimento coberto. Gestora ativa em compras e vendas com ganho.",
+     "risco": "Vacância física subiu para 7,9%, há R$ 363 mi a pagar pelas compras e a 10ª emissão captou abaixo do alvo (R$ 431,2 mi).",
+     "nivelRisco": "medio",
+     "numeros": "Cerrado 12/13; P/VP 0,74; cobertura 100% (rec 0,85 x pago 0,85); vacância física 7,9% / financeira 5,5%; Totvs 17% da receita; liquidez R$ 2,7 mi/dia",
+     "fonte": "carteira_dados.json (base do Comitê) e informe mensal FundosNet out/26 (id 1385438)",
+     "dataDado": "2026-12-25",
+     "pesoMesa": 8,
+     "decisaoAdvogado": "MANTER"
+    },
+    {
+     "ticker": "CDII11",
+     "nome": "Sparta Infra CDI (FI-Infra)",
+     "peso": 7.3,
+     "motivo": "FI-Infra de debêntures incentivadas atrelado ao CDI, que rende bem com juro alto e é uma proteção enquanto a Selic não cai.",
+     "risco": "A cota oscila com a marcação do crédito (−0,97% em nov) e a exposição atual a debêntures da Braskem (séries rebaixadas em jun/26) não está confirmada.",
+     "nivelRisco": "medio",
+     "numeros": "Cerrado 12/13; P/VP 0,93 (VP R$ 97,42 no relatório nov/26); cobertura 100%; carrego CDI + 1,5%, duration de crédito 5,4 anos; debêntures 92% e caixa 8%; liquidez R$ 8,7 mi/dia",
+     "fonte": "carteira_dados.json (base do Comitê) e relatório mensal Sparta nov/26 (site da gestora; FI-Infra não está no FundosNet)",
+     "dataDado": "2026-12-25",
+     "pesoMesa": 7,
+     "decisaoAdvogado": "MANTER"
+    },
+    {
+     "ticker": "JSRE11",
+     "nome": "JS Real Estate Multigestão",
+     "peso": 7.3,
+     "motivo": "Lajes AAA em São Paulo, sem dívida, negociando a pouco mais da metade do patrimônio (P/VP 0,58) e com rendimento coberto.",
+     "risco": "Parte do recorrente vem de cotas subordinadas (JSRI) e o laudo do patrimônio de lajes pode estar otimista; por isso o peso é pequeno apesar do desconto.",
+     "nivelRisco": "medio",
+     "numeros": "Cerrado 12/13; P/VP 0,58; cobertura 102% (rec 0,51 x pago 0,50, out/26; nov não confirmado); vacância física 2,9% (financeira 9,8%); sem dívida em CRI; liquidez R$ 4,4 mi/dia",
+     "fonte": "carteira_dados.json (base do Comitê) e informe mensal FundosNet out/26 (id 1384204)",
+     "dataDado": "2026-12-25",
+     "pesoMesa": 7,
+     "decisaoAdvogado": "REDUZIR"
+    }
+   ],
+   "semNada": null,
+   "naoConfirmado": [
+    "LTV, atrasos e concentração de devedores dos CRIs do HGCR11 e do KNSC11 e das debêntures do CDII11 e do IFRI11; percentual IPCA x CDI do CDII11 e do IFRI11 (não publicam).",
+    "Recorrente de nov/26 do XPML11 e do KNRI11 (a casa usa o resultado total) e recorrente real do HGLG11 pós-fusão (estimativa de R$ 1,00 a 1,04, piso de 0,84).",
+    "Informe mensal de nov/26 do CDII11 e do IFRI11 (VP vem do relatório do gestor e de agregador).",
+    "Resultado da AGE do BTLG11 (votos até 28/12/2026) e financiamento das compras do HGRE11.",
+    "Teto próprio para o conjunto FI-Infra + Fiagro (pendência do dono). Nenhum Fiagro entrou por não passar o Cerrado FIIs (melhores: KNCA11 8/13 e RZTR11 8/13).",
+    "Pelo preço-teto da casa (preço <= valor justo x 0,80) nenhum FII passa hoje; a carteira é de Nível 2 (qualidade plausível)."
+   ],
+   "advogado": {
+    "resumo": "Tijolo 62% e Papel 38% cumprem os limites, mas o Papel esta no extremo da banda sem o spread gordo que a politica exige; a trava P/VP > 1,00 foi respeitada, com VP de FI-Infra ainda nao oficial. A fusao LVBI11/HGLG11 foi concluida e o risco que sobra e renda acima do recorrente em KNRI11, HGLG11 e XPML11.",
+    "ataques": [
+     {
+      "ticker": "BTLG11",
+      "ataque": "Nota 12/13 e cobertura 101%, mas depende de AGE ate 28/12 de R$ 798,5 mi e de Mercado Livre em 19% da receita.",
+      "decisao": "MANTER"
+     },
+     {
+      "ticker": "HGLG11",
+      "ataque": "Cobertura de 89% usa recorrente estimado; no piso de R$ 0,84 cai a 72%, com ~25% mais cotas e CRIs a CDI+1,8%.",
+      "decisao": "REDUZIR"
+     },
+     {
+      "ticker": "KNRI11",
+      "ataque": "Entra na regua de 85% so com o recorrente mais favoravel (0,94 contra ~0,84 do parecer 04), pagando R$ 1,10 com reserva.",
+      "decisao": "REDUZIR"
+     },
+     {
+      "ticker": "XPML11",
+      "ataque": "Rendimento ja caiu de 0,92 para 0,80 e o guidance vai a 0,74; recorrente exato nao confirmado.",
+      "decisao": "MANTER"
+     },
+     {
+      "ticker": "HGRE11",
+      "ataque": "Cobertura 100%, mas vacancia fisica subiu para 7,9%, R$ 363 mi a pagar e laudo possivelmente otimista no P/VP 0,74.",
+      "decisao": "MANTER"
+     },
+     {
+      "ticker": "JSRE11",
+      "ataque": "R$ 0,13 dos R$ 0,51 de recorrente vem de cotas subordinadas; sem elas a cobertura cai de 102% para ~76%, abaixo da regua.",
+      "decisao": "REDUZIR"
+     },
+     {
+      "ticker": "HGCR11",
+      "ataque": "Maior peso do Papel com LTV, atrasos e concentracao nao confirmados, spread de 0,9% a.a. e parte do resultado ainda como correcao monetaria a distribuir.",
+      "decisao": "REDUZIR"
+     },
+     {
+      "ticker": "KNSC11",
+      "ataque": "Cobertura de ~109% confere e a gestora e de primeira linha; desconto pequeno (0,95) e LTV nao confirmado.",
+      "decisao": "MANTER"
+     },
+     {
+      "ticker": "CDII11",
+      "ataque": "Pago equivale ao CDI sem premio, cota oscilando e exposicao a Braskem nao confirmada; renda cai na virada do ciclo.",
+      "decisao": "MANTER"
+     },
+     {
+      "ticker": "IFRI11",
+      "ataque": "Fundo novo sem informe oficial, VP de carta do gestor, CCC+ na carteira e duplica o papel do CDII11.",
+      "decisao": "RETIRAR"
+     }
+    ]
+   }
+  },
+  {
+   "id": "internacional",
+   "titulo": "Internacional",
+   "tema": "Exposição ao exterior comprada na B3 (ETFs de acumulação via fundos irlandeses e ouro), só para olhar; não muda metas nem o plano de aporte do dono.",
+   "regua": "ETF/BDR sem valuation individual (02_PHILOSOPHY secao 7): so entra se (1) tem papel claro e nao duplica outro item, (2) estrutura de imposto sobre dividendos melhor (Irlanda 15% x EUA 30%), (3) custo total coerente, (4) liquidez e tamanho suficientes, (5) numeros confirmados com fonte e data. BDR de empresa exigiria Nota Final da casa (Buffett/Cerrado/DCF), inexistente para empresas de fora: nao avaliada. Passaram 3 de 12 candidatos.",
+   "montadaPor": "Mesa 05 — Macro e exterior",
+   "contestadaPor": "Card 06 — Advogado do Diabo",
+   "data": "2026-12-26",
+   "notaCEO": "Mantida 68/20/12 (divisão fixa do dono, não reaberta). Risco apontado pelo Advogado: o MUND11 é um fundo novo e pequeno.",
+   "itens": [
+    {
+     "ticker": "MUND11",
+     "nome": "Investo FTSE Global All Cap (mundo inteiro, via VALU na Irlanda)",
+     "peso": 68,
+     "motivo": "Compra mais de 7 mil empresas de 49 paises num fundo so (EUA 62%, outros desenvolvidos 25%, emergentes 12%): e o nucleo e dilui o excesso de EUA do resto da carteira. E ETF da B3, o mais barato dos globais, com imposto de 15% nos dividendos e acumulacao; nao ha BDR equivalente.",
+     "risco": "Fundo novo e pequeno (negocia desde 30/09/2026, patrimonio R$ 93,9 mi, sem 12 meses de historico): risco de encerramento ou incorporacao com o WRLD11, da mesma gestora e no mesmo indice.",
+     "nivelRisco": "medio",
+     "numeros": "Taxa total 0,26% (0,19% + 0,07% do VALU); liquidez R$ 2,70 mi/dia; 7.047 empresas; EUA 62,3%; P/L projetado do indice mundial parecido (ACWI IMI) 14,80 contra 17,68 dos EUA",
+     "fonte": "ETFs Brasil (comparador); Funds Society 30/09/2026; MSCI fichas 30/11/2026; Vanguard composicao do VALU 30/11/2026 (via conhecimento/etfs-exterior.md)",
+     "dataDado": "2026-12-26",
+     "pesoMesa": 68,
+     "decisaoAdvogado": "MANTER"
+    },
+    {
+     "ticker": "GPUS11",
+     "nome": "Investo S&P 500 (via VUAA na Irlanda)",
+     "peso": 20,
+     "motivo": "Traz as 500 maiores empresas dos EUA com lucro crescendo; o P/L projetado caiu para 16,9, abaixo das medias de 5 e 10 anos. ETF da B3 pelo imposto de 15% nos dividendos (o BDR do S&P 500 so empata, pois a taxa menor some no imposto de 30%).",
+     "risco": "Concentracao e lucro de pico: 10 maiores = 38,5% e Sete Magnificas = 32,6%; margem liquida esperada de 2027 (16,4%) e recorde; premio sobre a renda fixa de so 0,9 ponto. Sobrepoe com os 62% de EUA do MUND11.",
+     "nivelRisco": "medio",
+     "numeros": "Taxa total 0,25% (0,18% + 0,07%); patrimonio R$ 422,8 mi; liquidez R$ 2,89 mi/dia; 12 meses 9,85% contra 9,55% do IVVB11; P/L projetado S&P 16,9 (media 5 anos 19,7). Substituto equivalente: SPXI11 (mesmo VUAA)",
+     "fonte": "Lamina Investo GPUS11 30/11/2026; ETFs Brasil comparador (cotacao de 23/12/2026); FactSet Earnings Insight 18/12/2026",
+     "dataDado": "2026-12-18",
+     "pesoMesa": 20,
+     "decisaoAdvogado": "MANTER"
+    },
+    {
+     "ticker": "GOLD11",
+     "nome": "XP Gold (ouro fisico via IAU)",
+     "peso": 12,
+     "motivo": "Seguro de cauda (crise fiscal, guerra, desconfianca em moeda) que anda pouco junto com acoes e nao paga caixa; 12% do bloco e cerca de 3% do patrimonio, tamanho de seguro. ETF da B3: o BDR do IAU (BIAU39) pode custar menos, mas liquidez e custo nao estao confirmados.",
+     "risco": "O ouro pode ficar anos caindo ou de lado: em 2026 esta 31,4% abaixo da maxima em dolar (27,3% em reais), com juro real americano de 1,7% para 2,9% e o Fed voltando a subir; de 2011 a 2015 caiu 42% em 4 anos.",
+     "nivelRisco": "alto",
+     "numeros": "Custo total provavel 0,55% (0,30% + 0,25% do IAU), nao confirmado em lamina; patrimonio R$ 1,754 bi (CVM 22/12/2026); +13,27% ao ano desde 11/12/2020 contra CDI 11,37%; ouro US$ 3.646,70 em 24/12/2026; bancos centrais compraram 321 t no 3T26",
+     "fonte": "conhecimento/ouro.md (Quilate): WGC 03/11/2026, FRED DFII10, Yahoo GC=F e GOLD11.SA 24/12/2026, CVM 22/12/2026, ETFs Brasil 26/12/2026",
+     "dataDado": "2026-12-24",
+     "pesoMesa": 12,
+     "decisaoAdvogado": "MANTER"
+    }
+   ],
+   "semNada": null,
+   "naoConfirmado": [
+    "Custo total do GOLD11 em lamina oficial (0,55% e o mais provavel, nao confirmado)",
+    "Liquidez e custo do emissor do BIAU39 (BDR do ouro) e do BIVB39 (BDR do S&P 500)",
+    "Regra de IR sobre dividendo de BDR (as fontes divergem entre tabela progressiva e 15%)",
+    "Motivo da NTN-B e dos outros negativos na carteira do MUND11",
+    "Tamanho real do VALU (justETF EUR 6,5 bi contra Investo US$ 4,3 bi)",
+    "Taxa do SPXI11 (0,21% da Itau contra 0,24% do comparador)",
+    "CAPE de Shiller em fonte primaria (38,3 so em fonte secundaria)",
+    "Situacao e taxa do EURP11 e do EMEG11 (dados antigos e conflitantes; EMEG11 pode ter saido de negociacao em 04/11/2022)",
+    "Retorno de 12 meses do MUND11 (fundo novo)",
+    "Agio ou desagio da cota no dia da compra",
+    "Nota Final (Buffett, Cerrado, DCF) para BDRs de empresas: inexistente, nenhuma BDR de empresa foi avaliada"
+   ],
+   "advogado": {
+    "resumo": "Tres exposicoes com a divisao 68/20/12 que o dono ja fixou: nao reabro, mas a carteira conclui que 'coincide' com a decisao do dono, o que e ancoragem. O risco central e 68% num fundo de R$ 93,9 mi com tres meses de vida e composicao nao explicada.",
+    "ataques": [
+     {
+      "ticker": "MUND11",
+      "ataque": "68% do bloco num fundo novo de R$ 93,9 mi, liquidez de R$ 2,7 mi/dia, NTN-B e 'outros' negativos sem explicacao e risco de incorporacao com o WRLD11.",
+      "decisao": "MANTER"
+     },
+     {
+      "ticker": "GPUS11",
+      "ataque": "P/L de 16,9 assume margem de lucro recorde em 2027 e premio de so 0,9 ponto sobre a renda fixa; sobrepoe os 62% de EUA do MUND11.",
+      "decisao": "MANTER"
+     },
+     {
+      "ticker": "GOLD11",
+      "ataque": "Ouro 31,4% abaixo da maxima com juro real subindo e custo de 0,55% nao confirmado; peso de seguro de ~3% do patrimonio e razoavel.",
+      "decisao": "MANTER"
+     }
+    ]
+   }
+  }
+ ]
+}

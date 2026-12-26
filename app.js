@@ -1897,7 +1897,8 @@ let CR_SEL = null;
 async function pCarteiras(box) {
   box.innerHTML = '<div class="card"><p class="sm mut">Carregando…</p></div>';
   let J = null; try { J = await getJSON('carteiras_recomendadas.json', 15000); } catch (e) { J = null; }
-  const L = J && Array.isArray(J.carteiras) ? J.carteiras.filter(c => c && c.id && c.titulo) : null;
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x);   // Lince 23: item/ataque nulo ou fora do formato fica de fora, sem travar a tela
+  const L = J && Array.isArray(J.carteiras) ? J.carteiras.filter(c => obj(c) && c.id != null && String(c.id) !== '' && c.titulo).map(c => ({ ...c, id: String(c.id), itens: (Array.isArray(c.itens) ? c.itens : []).filter(x => obj(x) && x.ticker), advogado: obj(c.advogado) ? { ...c.advogado, ataques: (Array.isArray(c.advogado.ataques) ? c.advogado.ataques : []).filter(obj) } : {} })) : null;
   if (!L) { box.innerHTML = '<div class="card"><h2>Carteiras recomendadas</h2><p class="sm mut">Não deu para carregar as carteiras agora (sem internet ou ainda não publicadas).</p><button class="btn sm" data-crre>Tentar de novo</button></div>'; const b = $('[data-crre]', box); if (b) b.onclick = () => pCarteiras(box); return; }
   if (!L.length) { box.innerHTML = '<div class="card"><h2>Carteiras recomendadas</h2><p class="sm mut">Ainda não montadas.</p></div>'; return; }
   const tem = tk => S.ativos.some(a => a.ticker === tk && a.qtd > 0);
@@ -1905,17 +1906,18 @@ async function pCarteiras(box) {
   const nv = { baixo: 'pg', medio: 'ar', médio: 'ar', alto: 'bad' };
   const pinta = () => {
     if (!L.some(c => c.id === CR_SEL)) CR_SEL = L[0].id;
-    const c = L.find(x => x.id === CR_SEL), its = Array.isArray(c.itens) ? c.itens : [], adv = c.advogado || {}, at = Array.isArray(adv.ataques) ? adv.ataques : [];
-    const soma = its.reduce((s, x) => s + (+x.peso || 0), 0);
+    const c = L.find(x => x.id === CR_SEL), its = c.itens, adv = c.advogado, at = adv.ataques || [];
+    const temPeso = x => typeof x.peso === 'number' && Number.isFinite(x.peso);   // ausente ≠ zero
+    const soma = its.reduce((s, x) => s + (temPeso(x) ? x.peso : 0), 0), algumSemPeso = its.some(x => !temPeso(x));
     box.innerHTML = `<div class="cpills">${L.map(x => `<button data-crs="${esc(x.id)}" class="${x.id === CR_SEL ? 'on' : ''}">${esc(x.titulo)}</button>`).join('')}</div>
-      <div class="card"><h2>${esc(c.titulo)}</h2>${c.tema ? `<p class="sm">${esc(c.tema)}</p>` : ''}
+      <div class="card"><h2>${esc(c.titulo)}</h2>${c.tema ? `<p class="sm">${esc(c.tema)}</p>` : ''}${c.notaCEO ? `<p class="sm"><b>Decisão do CEO:</b> ${esc(c.notaCEO)}</p>` : ''}
         <p class="sm mut">Régua: ${esc(c.regua || 'sem dado')}</p>
         <p class="sm mut">Montada por ${esc(c.montadaPor || 'sem dado')} · contestada por ${esc(c.contestadaPor || 'ainda não contestada')} · ${dS(c.data)}</p>
-        ${!its.length ? `<p><b>Nenhum ativo passou na régua da casa.</b> ${esc(c.semNada || '')}</p>` : its.map(x => `<div class="ir-b"><div class="row sp"><span>${logoHTML(x.ticker, 'sm')} <b>${esc(x.ticker)}</b> <small class="mut">${esc(x.nome || '')}</small></span><b>${Number.isFinite(+x.peso) ? nf(+x.peso, 1) + '%' : 'sem dado'}</b></div>
-          <div class="row" style="gap:6px;margin:4px 0;flex-wrap:wrap">${tem(x.ticker) ? '<span class="ptag pg">você tem</span>' : '<span class="ptag">você não tem</span>'}${x.nivelRisco ? `<span class="ptag ${nv[String(x.nivelRisco).toLowerCase()] || ''}">risco ${esc(x.nivelRisco)}</span>` : ''}</div>
+        ${!its.length ? `<p><b>Nenhum ativo passou na régua da casa.</b> ${esc(c.semNada || '')}</p>` : its.map(x => `<div class="ir-b"><div class="row sp"><span>${logoHTML(x.ticker, 'sm')} <b>${esc(x.ticker)}</b> <small class="mut">${esc(x.nome || '')}</small></span><b>${temPeso(x) ? nf(x.peso, 1) + '%' : 'peso sem dado'}</b></div>
+          <div class="row" style="gap:6px;margin:4px 0;flex-wrap:wrap">${tem(x.ticker) ? '<span class="ptag pg">você tem</span>' : '<span class="ptag">você não tem</span>'}${x.nivelRisco ? `<span class="ptag ${nv[String(x.nivelRisco).toLowerCase()] || ''}">risco ${esc(x.nivelRisco)}</span>` : ''}${x.decisaoAdvogado ? `<span class="ptag ${x.decisaoAdvogado === 'MANTER' ? 'pg' : 'ar'}">Advogado: ${esc(String(x.decisaoAdvogado).toLowerCase())}</span>` : ''}</div>
           <p class="sm">${esc(x.motivo || 'sem dado')}</p><p class="sm"><b>Risco:</b> ${esc(x.risco || 'sem dado')}</p>
           ${x.numeros ? `<p class="sm mut">${esc(x.numeros)}</p>` : ''}<p class="sm mut">Fonte: ${esc(x.fonte || 'sem fonte')} · dado de ${dS(x.dataDado)}</p></div>`).join('')}
-        ${its.length && Math.abs(soma - 100) > 0.5 ? `<p class="sm mut">Os pesos somam ${nf(soma, 1)}% (deveriam somar 100%).</p>` : ''}
+        ${algumSemPeso ? '<p class="sm mut">Há ativo sem peso informado: a soma não fecha.</p>' : its.length && Math.abs(soma - 100) > 0.5 ? `<p class="sm mut">Os pesos somam ${nf(soma, 1)}% (deveriam somar 100%).</p>` : ''}
         ${Array.isArray(c.naoConfirmado) && c.naoConfirmado.filter(Boolean).length ? `<p class="sm mut"><b>Não confirmado:</b> ${c.naoConfirmado.filter(Boolean).map(s => esc(String(s))).join(' · ')}</p>` : ''}</div>
       ${adv.resumo || at.length ? `<div class="card"><h2>Advogado do Diabo</h2>${adv.resumo ? `<p class="sm">${esc(adv.resumo)}</p>` : ''}${at.map(a => `<p class="sm"><b>${esc(a.ticker || '')}</b>: ${esc(a.ataque || '')}${a.decisao ? ` <span class="mut">— decisão: ${esc(a.decisao)}</span>` : ''}</p>`).join('')}</div>` : ''}
       <p class="sm mut" style="margin:4px 4px 16px">Só para olhar: não muda suas metas, o plano de aporte nem a carteira, e não é ordem de compra. Análise das mesas da Holding com a régua da casa${J.geradoEm ? ' · publicada em ' + dS(J.geradoEm) : ''}.</p>`;
@@ -2546,7 +2548,7 @@ function provBarrasBind(X) {
 function provLinha(l, aRec) {
   const qtd = l.qtd != null ? fin(l.qtd, l.qtd % 1 ? 2 : 0) + ' × R$ ' + valPorUn(l.porUnidade) : '';
   const ir = l.tipo === 'JCP' && l.aliquota ? ` · IR ${nf(l.aliquota * 100, 1)}%` : '';
-  return `<div class="ativo"${l.chave ? ` data-evk="${esc(l.chave)}"` : ''}>${logoHTML(l.papel, 'sm')}<div class="at-l"><div class="at-t"><b>${esc(l.papel)}</b><span class="at-p">${esc(nomeTipo(l.tipo))}</span>${l.conferidoB3 ? '<span class="chip ok" title="Crédito conferido no extrato da B3">B3 ✓</span>' : ''}${l.parcelas > 1 ? `<span class="at-p">parcela ${l.parcela}/${l.parcelas}</span>` : ''}</div>
+  return `<div class="ativo"${l.chave ? ` data-evk="${esc(l.chave)}"` : ''}>${logoHTML(l.papel, 'sm')}<div class="at-l"><div class="at-t"><b>${esc(l.papel)}</b><span class="at-p">${esc(nomeTipo(l.tipo))}</span>${l.conferidoB3 ? '<span class="chip ok" title="Crédito conferido no extrato da B3">B3 ✓</span>' : l.origemCredito === 'dono' ? '<span class="chip" title="Crédito informado por você (fora da B3)">informado por você</span>' : ''}${l.parcelas > 1 ? `<span class="at-p">parcela ${l.parcela}/${l.parcelas}</span>` : ''}</div>
     <div class="at-s">${aRec ? 'Pagamento ' + pagRot(l) : 'Pago em ' + dBR(l.pagamento)}${l.dataCom ? ' · data-com ' + dBR(l.dataCom) : ''}</div><div class="at-s">${qtd}${ir}</div></div>
     <div class="at-r"><b${aRec ? ' style="color:var(--gold)"' : ''}>${brl(l.liquido)}</b><span class="sm mut">${l.tipo === 'JCP' ? 'líquido' : 'isento'}</span></div></div>`;
 }
