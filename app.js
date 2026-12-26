@@ -3305,8 +3305,9 @@ function envConfigGH() {
 }
 async function envDesligarGH() {
   if (!confirm('Tirar a chave do GitHub deste aparelho?')) return;
-  try { await cofre('readwrite', st => st.delete('gh')); } catch (e) {}
-  envGHon = false; toast('Chave do GitHub removida'); renderTab(tab);
+  let ok = false;
+  try { await cofre('readwrite', st => st.delete('gh')); ok = !(await cofre('readonly', st => st.get('gh'))); } catch (e) {}
+  envGHon = !ok; toast(ok ? 'Chave do GitHub removida deste aparelho. Apague também no GitHub (Settings → Developer settings → Tokens).' : 'Não consegui apagar a chave deste aparelho: tente de novo e apague também no GitHub.'); renderTab(tab);
 }
 async function envDesconectar() {
   if (!confirm('Desligar o envio automático neste aparelho?')) return;
