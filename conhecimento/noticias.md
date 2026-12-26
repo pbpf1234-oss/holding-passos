@@ -1,3 +1,50 @@
 # Memória do Arauto (varredor de notícias)
 
 Criado em 26/12/2026 (ordem do dono: um só busca, os especialistas analisam). Registrar aqui, por data, o que já foi visto e repassado (ativo, fato, fonte), para não repassar duas vezes.
+
+## Auditoria de acesso aos sites de RI e gestoras (26/12/2026, ordem do dono)
+Teste feito com User-Agent honesto `HoldingPP-leitor-pdf/1.0`, só leitura, sem contornar nada. "ok" = a página abriu (200) e, onde marcado, o PDF oficial baixou. Reexecutar antes de confiar: bloqueio de robô muda.
+
+| Ticker | Site de RI / gestora | Página de documentos (resultados/comunicados) | Acesso | Obs. |
+|---|---|---|---|---|
+| KLBN4 | ri.klabin.com.br | /divulgacoes-e-resultados/central-de-resultados/ e /aviso-comunicados-e-fatos-relevantes/ | ok | transcrição oficial das teleconferências em PDF (ver "Entrevistas") |
+| CMIG4 | ri.cemig.com.br | /divulgacao-e-resultados/central-de-resultados e /avisos-comunicados-e-fatos-relevantes | ok (PDF do release baixou) | o caminho /informacoes-financeiras/... dá 404 (caminho errado, não é bloqueio) |
+| BBAS3 | ri.bb.com.br | /informacoes-financeiras/central-de-resultados/ | ok com curl; **Python urllib falha no certificado** | ver alerta abaixo |
+| WEGE3 | ri.weg.net | /informacoes-financeiras/central-de-resultados/ | ok | |
+| ITSA4 | ri.itausa.com.br | /informacoes-financeiras/central-de-resultados/ | ok com curl; **Python urllib falha no certificado** | ver alerta abaixo |
+| ABEV3 | ri.ambev.com.br | /informacoes-aos-acionistas/ (a página de resultados não foi localizada: /informacoes-financeiras/... dá 404) | ok (home e acionistas) | achar o caminho dos resultados na navegação do site |
+| BBDC3 | www.bradescori.com.br | /informacoes-ao-mercado/central-de-resultados/ | ok | |
+| VALE3 | vale.com/pt/investidores | /pt/comunicados-resultados-apresentacoes-e-relatorios | ok | |
+| EGIE3 | www.engie.com.br/investidores (ri.engie.com.br não existe) | página e PDF do release (/wp-content/uploads/...Release-de-Resultados-3T26.pdf) | **recusado (403)** | home, /investidores e o PDF; não contornado. Pedir o PDF ao dono ou usar a CVM |
+| FLRY3 | ri.fleury.com.br | /informacoes-financeiras-e-apresentacoes/central-de-resultados/ | ok | |
+| PSSA3 | ri.portoseguro.com.br | /informacoes-aos-acionistas/central-de-resultados/ e /atas-assembleias-e-comunicados/ | ok | |
+| PETR4 | www.investidorpetrobras.com.br | /resultados-e-comunicados/central-de-resultados/ | ok | |
+| BBSE3 | www.bbseguridaderi.com.br | /informacoes-ao-mercado/central-de-resultados e /comunicados-e-fatos-relevantes | ok (PDF baixou) | |
+| SAPR4 | ri.sanepar.com.br | /informacoes-financeiras/central-de-resultados/ (tem "Apresentações – Transcrição") | ok (PDF baixou) | |
+| ALUP4 | ri.alupar.com.br | /pt/info-financeira/central-de-resultados | ok | muitos caminhos redirecionam; use o link da navegação |
+| RBVA11 | riobravo.com.br (Rio Bravo) | /fundos/fii-rio-bravo-renda-varejo/ | ok | |
+| KNRI11, KNSC11, KNCR11 | kinea.com.br | /fundos/fundo-imobiliario-kinea-<fundo>/ | ok | |
+| HGLG11, HGRE11, HGRU11, PMLL11, HGCR11 | realestate.patria.com | /tijolo/<fundo>/ e /papel/hgcr11/ | ok | |
+| JSRE11 | safra.com.br (Safra Asset) | /safra-asset/fundo-imobiliario/js-real-estate.htm | ok | jsre.com.br e js.com.br não existem |
+| LVBI11 | sem site da gestora que abra (vbi.com.br está à venda; lvbi11.com.br e vbirealestate.com não resolvem) | só Fundos.NET | n/d | fundo em incorporação pelo HGLG11; último relatório gerencial 10/12/2026 segundo agregador (confirmar no Fundos.NET) |
+| BTLG11 | btgpactual.com | página do fundo não localizada | **recusado (403)** em btgpactual.com e /asset-management | usar Fundos.NET |
+| HSLG11 | hslg.hsifii.com -> www.hsinvest.com.br/fundos-listados/hsi-logistica/ | mesma página | ok | hsi.com.br tem certificado vencido (problema do site deles) |
+| HGBS11 | hedgeinvest.com.br | /fundos/hgbs/ | ok | |
+| ALZR11 | alzr11.alianza.com.br | página do fundo | ok | |
+| XPML11 | xpasset.com.br (XP Asset) | página do fundo não localizada | **instável**: abriu na 1ª tentativa, depois 403 "Acesso Bloqueado" | usar Fundos.NET |
+| AFHI11 | afhi11.com.br | /documentos (relatórios gerenciais em PDF) | ok | |
+| CDII11, JURO11 | sparta.com.br | /sparta-cdii11/ e /sparta-fi-infra/ | ok | |
+| IFRI11 | Itaú Asset (carta mensal em assetfront.arquivosparceiros.cloud.itau.com.br/FND/IFRI11-carta-mensal.pdf) | idem | ok (PDF) | itau.com.br/asset-management dá 404 |
+| GPUS11, MUND11 | investoetf.com (Investo) | /etf/gpus11/ e /etf/mund11/ | ok | |
+| GOLD11 | gestora não confirmada por mim (nota da B3 em b3.com.br/pt_br/noticias/negociacao-...) | idem | ok (B3) | a especialista de ouro confirma a gestora |
+| SPHQ | invesco.com/us (ficha do ETF) | idem | ok | |
+| VOO | investor.vanguard.com + fund-docs.vanguard.com (PDFs) | idem | ok | |
+| Todos | CVM RAD (rad.cvm.gov.br) e Fundos.NET (fnet.bmfbovespa.com.br) | consulta pública | abrem (200) | download no RAD pode pedir verificação (regra do `pdf_oficial.py`: não contorna) |
+| Tesouro | tesourotransparente.gov.br | | 503 "em manutenção" em 26/12 | tentar de novo |
+
+**Alerta técnico (para o CEO):** o `pdf_oficial.py` usa `urllib` do Python, que **não valida a cadeia de certificado de ri.bb.com.br e ri.itausa.com.br** (erro SSL), embora o Windows/curl abram os dois normalmente. Não desliguei a verificação de certificado (seria contornar). Opções que dependem do CEO/dono: usar `curl` (já no PC) para baixar esses dois PDFs ou pedir o PDF ao dono.
+
+## Entrevistas, teleconferências e legenda de vídeo (26/12/2026)
+- **Texto oficial das teleconferências existe e baixa:** a Klabin publica a transcrição em PDF de cada call no RI (arquivos em api.mziq.com, abriram com o UA honesto): 1T26 (07/05/2026, 17 págs.), 2T26 (06/08/2026, 19 págs.), 3T25 e 3T24. A do **3T26 (call de 29/10/2026) não apareceu nas buscas**: o especialista de papel e celulose procura na Central de Resultados da Klabin. Sanepar, Cemig e BB Seguridade também têm bloco "Transcrição" nas centrais de resultados. É a melhor fonte para "o que o CEO falou", porque é oficial e já vem em texto.
+- **Podcast do CEO da Klabin citado pelo dono: não localizei** (busca por texto, nada de dezembro/2026). Achei: página oficial de podcasts da Klabin (klabin.com.br/reputacao/centro-de-midia/podcasts), entrevista à CNN Brasil sobre o 2T26 (citada em post do CEO no LinkedIn; imprensa, confirmar no oficial) e entrevistas antigas à Exame (COP26, 2021). Peço ao dono o nome do programa ou o link.
+- **Legenda de vídeo do YouTube neste PC, sem instalar nada:** a página do vídeo abre e **lista as faixas de legenda** (testei num vídeo público: pt-BR, en e legenda automática existem), mas o endereço do texto da legenda (`/api/timedtext`) **devolve vazio** com requisição simples: o YouTube hoje exige uma prova de navegador (token) para entregar a fala. Não insisti nem tentei burlar. **Conclusão: não consigo obter a fala em texto do YouTube daqui.** O que falta, nesta ordem: (1) o dono colar a **transcrição do próprio YouTube** (menu "..." do vídeo > "Mostrar transcrição") num arquivo, ou o link de um site que já publique o texto; (2) ou autorizar instalar `yt-dlp` (gratuito, código aberto, roda local, não manda dado para fora) e, para vídeo sem legenda, um transcritor de áudio como `whisper` (gratuito, roda local, baixa modelo de ~150 MB a 1,5 GB) mais `ffmpeg`; hoje não há `yt-dlp`, `ffmpeg` nem `youtube_transcript_api` instalados (`pypdf` e Python 3.12 sim). Mesmo com yt-dlp, o YouTube pode recusar sem login; se recusar, não contornamos.

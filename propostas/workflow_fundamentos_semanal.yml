@@ -1,0 +1,53 @@
+# PROPOSTA (nao ativa). Para ativar: copiar para .github/workflows/fundamentos.yml (quem integra e o CEO 01).
+# Roda fundamentos.js (15 acoes + cotacoes_longas.json) e fundamentos_fii.js (20 FIIs + bloco fiis{}) 1x por semana.
+# Sem secret novo: so GITHUB_TOKEN padrao (contents: write) e fontes publicas (CVM dados abertos, Yahoo, BCB).
+name: Fundamentos (CVM -> fundamentos/*.json e cotacoes_longas.json)
+
+on:
+  schedule:
+    # domingo 09:00 UTC (06:00 BRT): ninguem esta operando e os robos de dias uteis (cotacoes, resultados, historico) estao parados
+    - cron: "0 9 * * 0"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fundamentos
+  cancel-in-progress: false
+
+jobs:
+  fundamentos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      # ~250 MB de zips da CVM (acoes) + ~40 MB (FIIs) baixados a cada rodada (sem cache entre rodadas: simples e sempre o dado mais novo); os dois passos dividem a pasta temporaria
+      - name: Acoes (DFP/ITR da CVM) e cotacoes longas
+        env:
+          FUND_CACHE: ${{ runner.temp }}/cvm
+        run: node fundamentos.js
+
+      # ordem importa: fundamentos.js regrava cotacoes_longas.json (preservando fiis/ifix); depois o dos FIIs acrescenta o bloco fiis{}
+      - name: FIIs (informe mensal e trimestral da CVM)
+        env:
+          FUND_CACHE: ${{ runner.temp }}/cvm
+        run: node fundamentos_fii.js
+
+      # se algum teste falhar (ex.: dado da CVM fora do padrao), NADA e publicado
+      - name: Testes
+        run: node --test testes/fundamentos.test.js
+
+      - name: Salvar fundamentos e cotacoes
+        run: |
+          git config user.name "fundamentos-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fundamentos cotacoes_longas.json
+          if git diff --cached --quiet; then echo "fundamentos inalterados"; exit 0; fi
+          git commit -m "Fundamentos: $(date -u +%Y-%m-%dT%H:%MZ)"
+          ok=0; for i in 1 2 3; do if git pull --rebase && git push; then ok=1; break; fi; sleep 5; done; [ "$ok" = 1 ] || { echo "push falhou 3x"; exit 1; }

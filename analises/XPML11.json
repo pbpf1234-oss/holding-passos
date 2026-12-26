@@ -4,12 +4,12 @@
  "autor": "Vitrine (especialista de FIIs de shoppings)",
  "conversa": {
   "oQueFazer": "COMPRAR XPML11 com cautela, teto de exposição de 5% (consenso do Comitê de 26/12/2026): já fez o corte da distribuição (R$ 0,92 para R$ 0,80), tem reserva de R$ 2,53 por cota e a maior liquidez do segmento, a P/VP 0,86; única compra de shopping que não depende de notícia de janeiro. O recorrente de R$ 0,74 é piso de guidance, não número divulgado, e o preço está no limite. Estimativa própria do Vitrine: o recorrente de out/26 está perto de R$ 0,65–0,70, abaixo do piso; por isso o Vitrine sugere 4% em vez de 5%.",
-  "oQueTem": "O maior fundo de shoppings da bolsa: patrimônio líquido de R$ 7,06 bi, 795,6 mil cotistas e 67,9 milhões de cotas. Participações em 28 shoppings em operação mais o FL Shops em obras (o texto do relatório fala em 26), com ABL total de 1.253.968 m² e 306.678 m² de ABL própria. Administradores: Allos 24%, SYN 20%, Iguatemi 14%, Alqia 7%, JHSF 7%, Ancar 5%. Por região: Sudeste 74%, Nordeste 15%, Sul 9%, Norte 3%. Gestora: XP Vista Asset Management. É um fundo de tijolo, com 96,1% do ativo em imóveis.",
+  "oQueTem": "O maior fundo de shoppings da bolsa: patrimônio líquido de R$ 7,06 bi, 795,6 mil cotistas e 67,9 milhões de cotas. 26 shoppings no gráfico de NOI do relatório (o Complexo Tatuapé + Itaquera conta como um) e 28 fichas em operação mais o FL Shops em obras, com ABL total de 1.253.968 m² e 306.678 m² de ABL própria. Administradores: Allos 24%, SYN 20%, Iguatemi 14%, Alqia 7%, JHSF 7%, Ancar 5%. Por região: Sudeste 74%, Nordeste 15%, Sul 9%, Norte 3%. Gestora: XP Vista Asset Management. É um fundo de tijolo, com 96,1% do ativo em imóveis.",
   "comoVemORendimento": "Do aluguel dos lojistas (receita imobiliária de R$ 54,4 mi em out/26) e de lucros de venda de participações (R$ 84,4 mi em out/26, por causa da venda do Cidade Jardim), que não se repetem. A distribuição de nov/26 foi de R$ 0,80 por cota, dentro da faixa de guidance de R$ 0,74 a R$ 0,84 até jun/27. Em 2026 (10 meses) a distribuição média foi de R$ 0,91, ajudada por lucro imobiliário de R$ 150,9 mi.",
-  "caroOuBarato": "Barato sobre o patrimônio: cota de R$ 91,03 (23/12) contra patrimonial de R$ 103,99 pelo relatório (a base do Comitê usa R$ 105,27). Pelo Gordon do Comitê, o valor justo é de R$ 75,48 e o teto com margem de 20% é de R$ 60,38: o preço está acima dos dois. Preço máximo de compra do Vitrine: R$ 91,40, ou seja, o preço atual está no limite.",
+  "caroOuBarato": "Barato sobre o patrimônio: cota de R$ 91,03 (23/12) contra patrimonial de R$ 105,27 (informe mensal de nov/26 da CVM: PL de R$ 7.144,3 mi ÷ 67.863.252 cotas), P/VP 0,86. Pelo Gordon do Comitê, o valor justo é de R$ 75,48 e o teto com margem de 20% é de R$ 60,38: o preço está acima dos dois. Preço máximo de compra do Vitrine: R$ 91,40, ou seja, o preço atual está no limite.",
   "locatariosEContratos": "O relatório não informa lojistas, tipo de contrato, vencimentos, índice de reajuste nem prazo médio: o fundo não informa. O que traz: mais de 5.300 lojas, vacância física de 5,2%, inadimplência líquida de 3,6% (média do ano 2,5%), custo de ocupação de 12,2% das vendas e descontos de 3,1% do faturamento (out/26).",
   "oQueEstaBom": [
-   "Reserva de R$ 171,9 mi (R$ 2,53 por cota) que cobre cerca de 19 meses de qualquer diferença entre o recorrente e o rendimento.",
+   "Reserva de resultado de R$ 171,9 mi (R$ 2,53 por cota) que cobre cerca de 19 meses da diferença entre o recorrente e o rendimento. Cuidado: ela estava em R$ 0,95 em set/26 e só subiu porque o lucro da venda do Cidade Jardim entrou em out/26.",
    "Liquidez de R$ 32,1 mi por dia, a maior do segmento.",
    "Diversificação: 28 shoppings, 13 administradores e quatro regiões do país.",
    "Venda integral do Cidade Jardim (parcelas antecipadas por R$ 170,5 mi, desconto de cerca de R$ 9,8 mi) e liquidação do CRI 166 (R$ 151,9 mi): reduz dívida.",
@@ -31,9 +31,9 @@
    },
    {
     "nome": "Valor patrimonial por cota",
-    "valor": "R$ 103,99 (calculado do relatório)",
-    "frase": "PL de R$ 7.057.089.166 ÷ 67.863.252 cotas. A base do Comitê tem R$ 105,27: diferença a conferir.",
-    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 (relatório gerencial nov/26, XP Asset; operacional de out/26)"
+    "valor": "R$ 105,27 (informe mensal CVM, nov/26)",
+    "frase": "PL de R$ 7.144,3 mi ÷ 67.863.252 cotas. O relatório gerencial mostra R$ 7.057 mi de PL (outra data-base), o que daria R$ 103,99.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1419361"
    },
    {
     "nome": "Distribuição (nov/26)",
@@ -119,7 +119,9 @@
     "pagina": 1,
     "arquivo": "p01_Image20.jpg",
     "legenda": "Entrada do Shopping Cidade São Paulo, com a placa à vista (galeria da capa do relatório)"
-   }
+   },
+   "pctNoiFundo": 7,
+   "pctNoiFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 p. 10 (contribuição ao NOI, out/26)"
   },
   {
    "nome": "Tietê Plaza Shopping",
@@ -142,7 +144,9 @@
     "pagina": 14,
     "arquivo": "p14_Image408.jpg",
     "legenda": "Tietê Plaza Shopping, com o nome na fachada (ficha do shopping no relatório)"
-   }
+   },
+   "pctNoiFundo": 6,
+   "pctNoiFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 p. 10 (contribuição ao NOI, out/26)"
   },
   {
    "nome": "Shopping Plaza Sul",
@@ -160,7 +164,9 @@
    "ablObs": "ABL total do shopping (não a parte do fundo)",
    "numLojas": 207,
    "inauguracao": 1994,
-   "pctReceita": 3.4
+   "pctReceita": 3.4,
+   "pctNoiFundo": 4,
+   "pctNoiFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 p. 10 (contribuição ao NOI, out/26)"
   },
   {
    "nome": "Metrô Boulevard Tatuapé",
@@ -183,7 +189,8 @@
     "pagina": 14,
     "arquivo": "p14_Image417.jpg",
     "legenda": "Placa do Shopping Metrô Boulevard Tatuapé (ficha do shopping no relatório)"
-   }
+   },
+   "pctNoiObs": "Entram juntos como “Complexo Tatuapé + Itaquera” no gráfico (2% do NOI)."
   },
   {
    "nome": "Metrô Tatuapé",
@@ -206,7 +213,8 @@
     "pagina": 14,
     "arquivo": "p14_Image405.jpg",
     "legenda": "Placa do Shopping Metrô Tatuapé (ficha do shopping no relatório)"
-   }
+   },
+   "pctNoiObs": "Entram juntos como “Complexo Tatuapé + Itaquera” no gráfico (2% do NOI)."
   },
   {
    "nome": "Iguatemi Alphaville",
@@ -224,7 +232,10 @@
    "ablObs": "ABL total do shopping (não a parte do fundo)",
    "numLojas": 187,
    "inauguracao": 2011,
-   "pctReceita": 0.2
+   "pctReceita": 0.2,
+   "pctNoiFundo": 1,
+   "pctNoiFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 p. 10 (contribuição ao NOI, out/26)",
+   "observacao": "Entrou em 13/03/2026 no portfólio de 5 ativos Iguatemi (R$ 608,7 mi; Fato Relevante id 1137563)."
   },
   {
    "nome": "Iguatemi São José do Rio Preto",
@@ -242,7 +253,9 @@
    "ablObs": "ABL total do shopping (não a parte do fundo)",
    "numLojas": 185,
    "inauguracao": 2014,
-   "pctReceita": 0.7
+   "pctReceita": 0.7,
+   "pctNoiFundo": 2,
+   "pctNoiFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 p. 10 (contribuição ao NOI, out/26)"
   },
   {
    "nome": "Iguatemi Ribeirão Preto",
@@ -260,7 +273,9 @@
    "ablObs": "ABL total do shopping (não a parte do fundo)",
    "numLojas": 196,
    "inauguracao": 2013,
-   "pctReceita": 1.0
+   "pctReceita": 1.0,
+   "pctNoiFundo": 2,
+   "pctNoiFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 p. 10 (contribuição ao NOI, out/26)"
   },
   {
    "nome": "Pátio Higienópolis",
@@ -278,7 +293,9 @@
    "ablObs": "ABL total do shopping (não a parte do fundo)",
    "numLojas": 260,
    "inauguracao": 1999,
-   "pctReceita": 2.9
+   "pctReceita": 2.9,
+   "pctNoiFundo": 6,
+   "pctNoiFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 p. 10 (contribuição ao NOI, out/26)"
   },
   {
    "nome": "JundiaíShopping",
@@ -296,7 +313,9 @@
    "ablObs": "ABL total do shopping (não a parte do fundo)",
    "numLojas": 225,
    "inauguracao": 2012,
-   "pctReceita": 2.4
+   "pctReceita": 2.4,
+   "pctNoiFundo": 4,
+   "pctNoiFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 p. 10 (contribuição ao NOI, out/26)"
   },
   {
    "nome": "Metrô Itaquera",
@@ -313,7 +332,8 @@
    "abl": 68470,
    "ablObs": "ABL total do shopping (não a parte do fundo)",
    "numLojas": 260,
-   "inauguracao": 2007
+   "inauguracao": 2007,
+   "pctNoiObs": "Entram juntos como “Complexo Tatuapé + Itaquera” no gráfico (2% do NOI)."
   },
   {
    "nome": "FL Shops (em obras)",
@@ -343,7 +363,9 @@
    "abl": 42954,
    "ablObs": "ABL total do shopping (não a parte do fundo)",
    "numLojas": 218,
-   "inauguracao": 2012
+   "inauguracao": 2012,
+   "pctNoiFundo": 5,
+   "pctNoiFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 p. 10 (contribuição ao NOI, out/26)"
   },
   {
    "nome": "Internacional Shopping Guarulhos",
@@ -360,7 +382,9 @@
    "abl": 75640,
    "ablObs": "ABL total do shopping (não a parte do fundo)",
    "numLojas": 390,
-   "inauguracao": 1998
+   "inauguracao": 1998,
+   "pctNoiFundo": 4,
+   "pctNoiFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 p. 10 (contribuição ao NOI, out/26)"
   },
   {
    "nome": "Grand Plaza Shopping",
@@ -383,7 +407,9 @@
     "pagina": 15,
     "arquivo": "p15_Image471.jpg",
     "legenda": "Entrada do Grand Plaza Shopping, com o nome à vista (ficha do shopping no relatório)"
-   }
+   },
+   "pctNoiFundo": 6,
+   "pctNoiFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 p. 10 (contribuição ao NOI, out/26)"
   },
   {
    "nome": "Via Parque Shopping",
@@ -418,7 +444,9 @@
    "ablObs": "ABL total do shopping (não a parte do fundo)",
    "numLojas": 265,
    "inauguracao": 2014,
-   "pctReceita": 10.5
+   "pctReceita": 10.5,
+   "pctNoiFundo": 12,
+   "pctNoiFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 p. 10 (contribuição ao NOI, out/26)"
   },
   {
    "nome": "Carioca Shopping",
@@ -436,7 +464,9 @@
    "ablObs": "ABL total do shopping (não a parte do fundo)",
    "numLojas": 212,
    "inauguracao": 2001,
-   "pctReceita": 1.0
+   "pctReceita": 1.0,
+   "pctNoiFundo": 2,
+   "pctNoiFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 p. 10 (contribuição ao NOI, out/26)"
   },
   {
    "nome": "Shopping Metropolitano Barra",
@@ -453,7 +483,9 @@
    "abl": 44035,
    "ablObs": "ABL total do shopping (não a parte do fundo)",
    "numLojas": 196,
-   "inauguracao": 2013
+   "inauguracao": 2013,
+   "pctNoiFundo": 2,
+   "pctNoiFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 p. 10 (contribuição ao NOI, out/26)"
   },
   {
    "nome": "Uberlândia Shopping",
@@ -477,7 +509,9 @@
     "pagina": 15,
     "arquivo": "p15_Image447.jpg",
     "legenda": "Fachada do Uberlândia Shopping, com o nome à vista (ficha do shopping no relatório)"
-   }
+   },
+   "pctNoiFundo": 3,
+   "pctNoiFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 p. 10 (contribuição ao NOI, out/26)"
   },
   {
    "nome": "Shopping Tijuca",
@@ -495,7 +529,9 @@
    "ablObs": "ABL total do shopping (não a parte do fundo)",
    "numLojas": 248,
    "inauguracao": 1996,
-   "pctReceita": 0.4
+   "pctReceita": 0.4,
+   "pctNoiFundo": 2,
+   "pctNoiFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 p. 10 (contribuição ao NOI, out/26)"
   },
   {
    "nome": "Natal Shopping",
@@ -519,7 +555,9 @@
     "pagina": 15,
     "arquivo": "p15_Image467.jpg",
     "legenda": "Fachada do Natal Shopping, com o nome à vista (ficha do shopping no relatório)"
-   }
+   },
+   "pctNoiFundo": 3,
+   "pctNoiFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 p. 10 (contribuição ao NOI, out/26)"
   },
   {
    "nome": "Shopping Estação BH",
@@ -537,7 +575,9 @@
    "ablObs": "ABL total do shopping (não a parte do fundo)",
    "numLojas": 239,
    "inauguracao": 2012,
-   "pctReceita": 2.3
+   "pctReceita": 2.3,
+   "pctNoiFundo": 4,
+   "pctNoiFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 p. 10 (contribuição ao NOI, out/26)"
   },
   {
    "nome": "Iguatemi Bosque",
@@ -554,7 +594,9 @@
    "abl": 90079,
    "ablObs": "ABL total do shopping (não a parte do fundo)",
    "numLojas": 480,
-   "inauguracao": 1982
+   "inauguracao": 1982,
+   "pctNoiFundo": 2,
+   "pctNoiFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 p. 10 (contribuição ao NOI, out/26)"
   },
   {
    "nome": "Shopping Bela Vista",
@@ -578,7 +620,9 @@
     "pagina": 16,
     "arquivo": "p16_Image486.jpg",
     "legenda": "Fachada do Shopping Bela Vista, com o nome à vista (ficha do shopping no relatório)"
-   }
+   },
+   "pctNoiFundo": 3,
+   "pctNoiFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 p. 10 (contribuição ao NOI, out/26)"
   },
   {
    "nome": "Shopping da Bahia",
@@ -602,7 +646,9 @@
     "pagina": 1,
     "arquivo": "p01_Image19.jpg",
     "legenda": "Fachada do Shopping da Bahia, com o nome à vista (galeria da capa do relatório)"
-   }
+   },
+   "pctNoiFundo": 4,
+   "pctNoiFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 p. 10 (contribuição ao NOI, out/26)"
   },
   {
    "nome": "Shopping Ponta Negra",
@@ -626,7 +672,9 @@
     "pagina": 16,
     "arquivo": "p16_Image494.jpg",
     "legenda": "Fachada do Shopping Ponta Negra, com o nome à vista (ficha do shopping no relatório)"
-   }
+   },
+   "pctNoiFundo": 2,
+   "pctNoiFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 p. 10 (contribuição ao NOI, out/26)"
   },
   {
    "nome": "Estação Curitiba",
@@ -644,7 +692,9 @@
    "ablObs": "ABL total do shopping (não a parte do fundo)",
    "numLojas": 149,
    "inauguracao": 1997,
-   "pctReceita": 3.0
+   "pctReceita": 3.0,
+   "pctNoiFundo": 4,
+   "pctNoiFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 p. 10 (contribuição ao NOI, out/26)"
   },
   {
    "nome": "Praia de Belas",
@@ -668,7 +718,17 @@
     "pagina": 16,
     "arquivo": "p16_Image502.jpg",
     "legenda": "Entrada do Praia de Belas, com o nome à vista (ficha do shopping no relatório)"
-   }
+   },
+   "pctNoiFundo": 3,
+   "pctNoiFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 p. 10 (contribuição ao NOI, out/26)"
+  },
+  {
+   "nome": "Shopping Cidade Jardim (vendido)",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "situacao": "participação de 16,99% vendida: fechamento em 26/10/2026 para o JHSF Capital SCJ FII por R$ 456,3 mi (R$ 454 mi corrigidos pelo IPCA); parcelas a prazo antecipadas em nov/26 por R$ 170,5 mi. Ainda aparece no gráfico de NOI de out/26 (6%).",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1358969; https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1353649",
+   "data": "2026-10"
   }
  ],
  "locatariosFundo": {
@@ -786,13 +846,14 @@
   "nome": "XP Malls FII (XPML11)",
   "cnpj": "28.757.546/0001-00",
   "gestora": "XP Vista Asset Management",
-  "administrador": "XP Investimentos CCTVM (a última página do relatório cita BTG Pactual DTVM: inconsistência do relatório)",
+  "administrador": "XP Investimentos CCTVM S.A. (CNPJ 02.332.886/0001-04), confirmado na ata de 16/11/2026, nos Fatos Relevantes e no informe mensal; a menção a BTG Pactual DTVM no aviso final do relatório é erro do relatório.",
   "taxaAdm": "0,75% a.a. + 20% do que exceder IPCA+6% a.a.",
   "cotas": 67863252,
-  "cotistas": 795552,
-  "patrimonio": "R$ 7.057.089.166",
-  "vpCota": "R$ 103,99 (calculado)",
-  "inicio": "2017-12-28"
+  "cotistas": 794495,
+  "patrimonio": "R$ 7.144.272.262 (informe mensal CVM, nov/26)",
+  "vpCota": "R$ 105,27 (informe mensal CVM, nov/26)",
+  "inicio": "2017-12-28",
+  "fonteInformeMensal": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1419361"
  },
  "fontes": [
   {
@@ -807,23 +868,184 @@
   }
  ],
  "naoConfirmado": [
-  "Recorrente: o relatório não divulga o número nem separa a despesa financeira não recorrente; a faixa de R$ 0,65–0,70 é estimativa própria do Vitrine, não dado do fundo.",
-  "Valor patrimonial por cota: R$ 103,99 pelo relatório contra R$ 105,27 na base do Comitê.",
-  "Número de shoppings: o texto fala em 26; as fichas somam 28 em operação mais o FL Shops. Iguatemi Alphaville consta nas fichas e não na lista da p. 3.",
-  "Administrador: o corpo do relatório cita XP Investimentos CCTVM e o aviso final cita BTG Pactual DTVM.",
-  "Informe da CVM: vacância 100% e ocupação 0 em 17 imóveis (campo não confiável) e áreas que diferem do relatório; por isso só usei dele o peso na receita.",
-  "Endereço de Iguatemi Alphaville: relatório diz Al. Rio Negro, 111; informe da CVM diz Alameda Xingu, 350.",
-  "Fotos não ligadas por falta de certeza do imóvel (tiles sem placa nas p. 14 e 15; p. 16 tile 3): Pátio Higienópolis, JundiaíShopping, Iguatemi, Catarina, Via Parque e outros.",
-  "Gráfico de NOI por shopping (p. 10) só parcialmente legível.",
-  "Lojistas, contratos, vencimentos, reajuste e prazo médio: o fundo não informa."
+  "Recorrente de out/26 em R$ 0,65–0,70 por cota: estimativa própria do Vitrine (receita imobiliária + renda fixa + FII − despesas operacionais − despesa financeira recorrente estimada); não é número do fundo. A reserva por cota caiu de R$ 4,12 (jan/26) para R$ 0,95 (set/26) pagando R$ 0,92 por mês, o que é compatível com um recorrente abaixo de R$ 0,92, mas não prova o valor.",
+  "Resultado do próximo relatório (dez/26): o recebimento antecipado do Cidade Jardim ainda não foi contabilizado."
  ],
  "pdfsLidos": [
   {
    "documento": "Relatório gerencial XPML11 – nov/2026",
    "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671",
    "data": "2026-11",
-   "paginasLidas": "1–18 (texto; páginas 11–18 e fotos vistas como imagem)",
-   "naoConseguiLer": "Gráfico de barras de NOI por shopping (p. 10) parcialmente legível; páginas 1–10 lidas por texto."
+   "paginasLidas": "1–18, todas vistas como texto e imagem (p. 1–10 vistas em 26/12/2026 à tarde)",
+   "naoConseguiLer": "Nenhum trecho ilegível."
+  },
+  {
+   "documento": "Fatos Relevantes, ata, DF 30/06/2026 (em inglês), informes e ofertas de 2026 do XPML11 (19 documentos)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1393161",
+   "data": "2026-12-26",
+   "paginasLidas": "inteiros (texto extraído)",
+   "naoConseguiLer": "Nota 20 “Related parties” do DF em inglês só traz o título no texto extraído; os valores não apareceram."
   }
- ]
+ ],
+ "resolvidoNaProcura": [
+  {
+   "item": "Valor patrimonial por cota (R$ 103,99 pelo relatório × R$ 105,27 na base)",
+   "resposta": "R$ 105,27: o informe mensal oficial de nov/26 traz PL de R$ 7.144.272.261,67 e 67.863.252 cotas. O PL de R$ 7.057 mi do relatório é de outra data-base. A base do Comitê estava certa.",
+   "documento": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1419361"
+  },
+  {
+   "item": "Quem é o administrador (XP CCTVM × BTG DTVM)",
+   "resposta": "XP Investimentos CCTVM S.A. A ata de 16/11/2026, os Fatos Relevantes e o informe mensal dizem isso; o BTG Pactual aparece no DF só como contraparte de operações compromissadas com CRIs (R$ 101,5 mi em 30/06/2026). A menção a BTG DTVM no aviso final do relatório é erro do relatório.",
+   "documento": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1387178; https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1393161"
+  },
+  {
+   "item": "Quantos shoppings: 26 × 28 fichas",
+   "resposta": "O gráfico de NOI da p. 10 tem 26 entradas: junta Metrô Tatuapé, Metrô Boulevard Tatuapé e Itaquera num só item, inclui o Cidade Jardim (vendido em out/26) e Iguatemi Alphaville e deixa de fora o FL Shops (em obras) e o Via Parque (por cotas de FII). Alphaville entrou em 13/03/2026.",
+   "documento": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 p. 10, 14–16; https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1137563"
+  },
+  {
+   "item": "Gráfico de NOI por shopping (p. 10)",
+   "resposta": "Lido: Catarina 12%, Cidade SP 7%, Pátio 6%, Grand Plaza 6%, Cidade Jardim 6%, Tietê 6%, São Bernardo 5%, Bahia/Estação BH/Jundiaí/Estação Curitiba/Plaza Sul/Internacional 4% cada, Natal/Bela Vista/Uberlândia/Praia de Belas 3%, os demais 2% ou 1%.",
+   "documento": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671 p. 10"
+  },
+  {
+   "item": "Endereço de Iguatemi Alphaville",
+   "resposta": "O relatório (p. 14) diz Al. Rio Negro, 111; o informe trimestral da CVM diz Alameda Xingu, 350. O fundo não explica; mantive o do relatório.",
+   "documento": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671"
+  },
+  {
+   "item": "Auditor e parecer",
+   "resposta": "PricewaterhouseCoopers; contas do exercício de 30/06/2026 aprovadas sem ressalvas na AGO de 16/11/2026.",
+   "documento": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1387178"
+  }
+ ],
+ "fundoNaoInforma": [
+  "Recorrente por cota: o relatório não divulga o resultado recorrente nem separa a despesa financeira não recorrente do CRI 166 (procurado em: relatório nov/26, comentário do gestor, DF de 30/06/2026, Fatos Relevantes).",
+  "Lojistas por shopping, tipo de contrato, vencimentos, índice de reajuste e prazo médio: o fundo não informa (procurado nos mesmos documentos e na ata/informe).",
+  "Identidade de quem subscreveu os 2.278.678 cotas da 15ª emissão em “demais pessoas jurídicas” (3 investidores): o anúncio só traz a classe; o Fato Relevante de 13/08/2026 diz que a Allos pagou R$ 231,8 mi do preço em cotas.",
+  "Por que a vacância/ocupação do informe trimestral da CVM mostra 100%/0 em 17 imóveis: o fundo não explica (campo do informe, não do relatório).",
+  "Número de contratos, WAULT e carteira de inquilinos: o fundo não informa.",
+  "Conselho: FII sem conselho; diretor responsável não consta nos documentos lidos (o DF de 30/06/2026 é assinado por Lizandro Sommer Arnoni, diretor, e Igor de Carvalho Pimenta, contador)."
+ ],
+ "dossie": {
+  "data": "2026-12-26",
+  "fontes": [
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1387178",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1393161",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1359127",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1139060",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1289959",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1137563",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1353649",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1353654",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1358969",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1419361"
+  ],
+  "quemManda": {
+   "gestora": "XP Vista Asset Management Ltda. (CNPJ 16.789.525/0001-98)",
+   "administradora": "XP Investimentos CCTVM S.A. (CNPJ 02.332.886/0001-04). Mesa da AGO de 16/11/2026: Artur Machado (presidente) e Igor Nogueira (secretário), da administradora. DF de 30/06/2026 assinado por Lizandro Sommer Arnoni, diretor.",
+   "trocasRecentes": "Nenhuma troca de gestora ou administradora encontrada nos 152 documentos de 12 meses."
+  },
+  "negociacoes": {
+   "observacao": "FII não tem o formulário mensal de valores mobiliários da diretoria; o que há é o encerramento das ofertas e as compras pagas em cotas.",
+   "itens": [
+    {
+     "quando": "jan–mar/2026",
+     "o_que": "14ª emissão: 5.748.200 cotas (3.698.225 da oferta + 2.049.975 de lote adicional). Os vendedores do portfólio Iguatemi/BBIG subscreveram R$ 308,6 mi por compensação (aquisição de 5 ativos por R$ 608,7 mi).",
+     "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1139060; https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1137563"
+    },
+    {
+     "quando": "set–out/2026",
+     "o_que": "15ª emissão: 3.555.197 cotas a R$ 110,11 (a cota fechou nov/26 em R$ 90,16); 3 pessoas jurídicas subscreveram 2.278.678 cotas. A Allos pagou R$ 231,8 mi do preço do São Bernardo Plaza (60%, R$ 331,1 mi) em cotas: por conta do Vitrine (R$ 231,8 mi ÷ R$ 110,11) são ≈ 2,1 milhões de cotas, ≈ 3% do fundo (estimativa).",
+     "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1359127; https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1289959"
+    }
+   ]
+  },
+  "atas": [
+   {
+    "data": "16/11/2026",
+    "o_que": "AGO por consulta formal: contas do exercício de 30/06/2026 aprovadas sem ressalvas, com parecer da PwC.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1387178"
+   },
+   {
+    "data": "18/02/2026 e 18/03/2026",
+    "o_que": "Atos do administrador alteram o regulamento e rerratificam a 14ª emissão (sem votação).",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1117697"
+   }
+  ],
+  "partesRelacionadas": [
+   {
+    "quem": "XP (administradora e coordenadora das ofertas)",
+    "o_que": "A administradora é parte das ofertas do próprio fundo; taxa de administração de 0,75% a.a. (R$ 47,6 mi no exercício de 30/06/2026) mais taxa de performance de R$ 0,7 mi.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1393161"
+   },
+   {
+    "quem": "Omni Malls e Neomall",
+    "o_que": "FIIs acessórios 100% do XPML11; as compras do Metrô Boulevard Tatuapé e Itaquera foram feitas pelo Omni Malls.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1353654"
+   },
+   {
+    "quem": "JHSF",
+    "o_que": "Comprou o Cidade Jardim por R$ 456,3 mi e os 30% do Shops Jardins (R$ 20 mi) e é administradora do Catarina (12% do NOI do XPML11) e sócia no FL Shops: contraparte comercial relevante.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1358969; https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1179371"
+   },
+   {
+    "quem": "Allos, Iguatemi/BBIG",
+    "o_que": "Vendedores que receberam cotas do fundo como pagamento (ver negociações); Allos também administra Plaza Sul, Carioca, Tijuca e outros shoppings do fundo.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1289959"
+   }
+  ],
+  "auditor": {
+   "nome": "PricewaterhouseCoopers Auditores Independentes Ltda. (exercício de 30/06/2026)",
+   "parecer": "Opinião sem ressalva.",
+   "troca": "Nenhuma encontrada.",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1393161"
+  },
+  "processos": {
+   "resposta": "Nenhum processo, multa ou acordo da CVM encontrado nos 152 documentos listados em comunicados/XPML11.json. Passivo de compromissadas com CRIs com o BTG Pactual de R$ 101,5 mi (30/06/2026), no DF.",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1393161"
+  },
+  "politica": "Não se aplica.",
+  "entrevistas": [
+   {
+    "evento": "Teleconferência de resultados do 3T26 (XP Asset)",
+    "data": "17/11/2026 10h",
+    "pontos": "Convocada pelo comunicado de 03/11/2026 (id 1367708); gravação e transcrição não estão no FNET e não foram acessadas. Os pontos oficiais estão no comentário do gestor do relatório: varejo −4,0% (Cielo) em out/26, Selic 13,75%, IPCA 2026 de 5,6%.",
+    "promessa": "PROMESSA: guidance de R$ 0,74 a R$ 0,84 por cota por mês até jun/27, “preservando flexibilidade para ajustes”. Cobrar em jan/27.",
+    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1367708"
+   }
+  ],
+  "sinais": [
+   {
+    "sinal": "Distribuição cortada de R$ 0,92 para R$ 0,80 em out/26 e guidance de piso R$ 0,74; reserva de R$ 2,53 por cota inflada pelo lucro do Cidade Jardim (era R$ 0,95 em set/26).",
+    "gravidade": "media",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671",
+    "data": "2026-12-07"
+   },
+   {
+    "sinal": "Pagamentos em cotas a vendedores (Iguatemi R$ 308,6 mi; Allos ≈ R$ 231,8 mi) a R$ 110,11 enquanto a cota está perto de R$ 91: pressão potencial de venda e diluição; não é fato que venderão.",
+    "gravidade": "media",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1359127",
+    "data": "2026-10-27"
+   },
+   {
+    "sinal": "Parcelas de R$ 117 mi a pagar em 2027 (Pátio R$ 45,1 mi, Iguatemi R$ 65,1 mi, Metrus R$ 7,1 mi) com caixa de R$ 157 mi no fim de 2026; Allos já adiou a 2ª parcela por um ano (CDI+1,5%).",
+    "gravidade": "media",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671",
+    "data": "2026-12-07"
+   },
+   {
+    "sinal": "Inadimplência líquida de 3,6% e vendas/m² de +0,3% em out/26 com varejo em queda por 17 meses.",
+    "gravidade": "media",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671",
+    "data": "2026-12-07"
+   },
+   {
+    "sinal": "O relatório cita BTG Pactual DTVM como administrador no aviso final (erro corrigido pelas fontes oficiais); falha de revisão do documento.",
+    "gravidade": "baixa",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671",
+    "data": "2026-12-07"
+   }
+  ]
+ }
 }

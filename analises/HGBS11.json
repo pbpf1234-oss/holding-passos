@@ -108,7 +108,8 @@
     "pagina": 22,
     "arquivo": "p22_Im2.jpg",
     "legenda": "Fachada do Jardim Sul (foto da página do shopping no relatório; crédito do relatório: Maurício Moreno)"
-   }
+   },
+   "observacao": "O fundo vendeu 19% à PMLL11 em 10/09/2026 por R$ 135,4 mi (cap rate no Fato Relevante id 1315141) e ficou com 61%; recebeu 620.798 cotas do PMLL11."
   },
   {
    "nome": "Shopping Penha",
@@ -376,7 +377,7 @@
    "uf": "SP",
    "abl": 21100,
    "tipo": "Shopping center",
-   "situacao": "participação do fundo: 100% (o cadastro da CVM mostra 25%)",
+   "situacao": "participação de 100% (25% antigos + 75% comprados em 01/10/2026 por R$ 216,3 mi, cap rate de 9,0%; Fato Relevante id 1338192)",
    "operadora": "WE9 + Hedge",
    "inauguracao": 2001,
    "numOperacoes": 118,
@@ -394,7 +395,8 @@
     "pagina": 44,
     "arquivo": "p44_Im6.jpg",
     "legenda": "Fachada do Shopping Jaraguá (página do shopping no relatório)"
-   }
+   },
+   "observacao": "O cadastro da CVM ainda mostra 25% (informe trimestral de 30/09/2026, antes do fechamento)."
   },
   {
    "nome": "Santana Parque Shopping",
@@ -572,13 +574,13 @@
  ],
  "imoveisEmAquisicao": [
   {
-   "nome": "Shopping Sinop",
+   "nome": "Shopping Sinop (45,3%)",
    "cidade": "Sinop",
    "uf": "MT",
-   "situacao": "compra de 45,3% por R$ 83,4 mi + R$ 10,6 mi em dinheiro (cap rate de 10,3% sobre o NOI de 2027)",
-   "dadosShopping": "23 mil m²; 133 operações; vacância de 6,1%; vendas de 12 meses de R$ 304 mi; NOI de 2026 de R$ 17,6 mi (+9,3% a.a. de 2027 a 2032)",
-   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398 (relatório gerencial nov/26, Hedge Investments; operacional de out/26) (comentário do gestor)",
-   "observacao": "o relatório não tem página nem foto do Sinop"
+   "situacao": "recebido em 14/12/2026 como pagamento do resgate antecipado dos CRIs das séries 262ª e 544ª (Opea): R$ 83,4 mi em 45,3% do shopping (cap rate de 10,3% sobre o NOI orçado de 2027, 4,9% abaixo do laudo CBRE de nov/26) + R$ 10,6 mi em dinheiro em 16/12/2026; lucro não recorrente de ≈ R$ 1,02 mi.",
+   "dadosShopping": "23 mil m²; 133 operações; administrador AD; inaugurado em out/2021; vacância 6,1%; vendas de 12 meses R$ 304 mi; NOI 2026 R$ 17,6 mi; NOI +9,3% a.a. em 2027–32 (laudo).",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1411326 (Fato Relevante e apresentação); laudo CBRE https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1411325",
+   "observacao": "O relatório de nov/26 não tem página nem foto do Sinop."
   }
  ],
  "locatariosFundo": {
@@ -711,13 +713,8 @@
   }
  ],
  "naoConfirmado": [
-  "Alinhamento das colunas da tabela de CRIs (taxa × vencimento × saldo): lido do texto extraído; conferir antes de usar.",
-  "Participação em Araraquara: o relatório diz 100%, o informe da CVM diz 25% no nome do imóvel; usei o relatório.",
-  "Participação em West Plaza: o relatório diz 89,9% (4% direto + 1% via WPLZ11); o cadastro da CVM diz 70%.",
-  "NOI por shopping, vendas e inadimplência por shopping existem nas páginas de cada shopping, mas não foram transcritos aqui (só vacância).",
-  "Lojistas com peso, contratos, vencimentos, índice de reajuste e prazo médio: o fundo não informa.",
-  "Foto do Grand Plaza é imagem de projeto, não do prédio atual. Sinop sem foto.",
-  "Parte das fotos do relatório traz só o crédito “Maurício Moreno” sem legenda por foto; a identificação do shopping vem do cabeçalho da página."
+  "Guidance de rendimentos de 2027: não divulgado.",
+  "Recorrente depois da entrada do Sinop e do pagamento das parcelas de Jardim Sul e Novo Hamburgo: previsão, não publicada."
  ],
  "pdfsLidos": [
   {
@@ -726,6 +723,190 @@
    "data": "2026-11",
    "paginasLidas": "1–58 (texto; páginas de abertura de cada shopping também vistas como imagem)",
    "naoConseguiLer": "Séries dos gráficos das p. 8, 9, 15 e 17 lidas apenas por rótulos; mapa/gráficos de composição não detalhados."
+  },
+  {
+   "documento": "Fatos Relevantes, ofício B3, atas, DF 2025, ofertas e regulamento de 2026 do HGBS11 (17 documentos) + laudo CBRE do Sinop (lido só as primeiras páginas)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1411326",
+   "data": "2026-12-26",
+   "paginasLidas": "inteiros, exceto o laudo (id 1411325, 111 mil caracteres, só abertura e conclusão)",
+   "naoConseguiLer": "Laudo do Sinop: tabela de inquilinos não localizada na abertura."
   }
- ]
+ ],
+ "historicoImoveis": [
+  {
+   "data": "jan/26",
+   "evento": "Pagamento de 35% da Vértico (Boulevard Shopping Bauru) via CRI de R$ 118,8 mi (CDI+1,75%, 12 anos); venda do Suzano.",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1071364 e DF 2025 nota 23 (id 1151328)"
+  },
+  {
+   "data": "mai/26",
+   "evento": "Venda de 18,375% do I Fashion Outlet Novo Hamburgo por R$ 63,4 mi (29,4% acima do laudo, cap 7,7%): lucro de ≈ R$ 48 mi (R$ 0,332 por cota), em parcelas até 1S27.",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1199519 e https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1127041"
+  },
+  {
+   "data": "abr/26",
+   "evento": "Compra de 14,4% indiretos do Parque Dom Pedro (cotas de HPDP11 e PQDP11) por R$ 401,7 mi; participação indireta passa a 21,7% (depois 23,6% no relatório).",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1177713"
+  },
+  {
+   "data": "10/09/2026",
+   "evento": "Venda de 19% do Jardim Sul à PMLL11 por R$ 135,4 mi (R$ 72,8 mi por 620.798 cotas do PMLL11, R$ 12,5 mi à vista e duas parcelas de R$ 25,1 mi em 12 e 18 meses, IPCA).",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1315141"
+  },
+  {
+   "data": "01/10/2026",
+   "evento": "Compra de 75% do Shopping Jaraguá Araraquara por R$ 216,3 mi, pagos com CRI B.Sec de R$ 216 mi (CDI+1,50%, 15 anos, carência de 36 meses).",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1338192"
+  },
+  {
+   "data": "14/12/2026",
+   "evento": "Resgate antecipado dos CRIs Opea 262ª/544ª, recebendo 45,3% do Shopping Sinop.",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1411326"
+  }
+ ],
+ "resolvidoNaProcura": [
+  {
+   "item": "Participação em Araraquara (relatório 100% × CVM 25%)",
+   "resposta": "100%: os 25% antigos mais 75% comprados em 01/10/2026; o informe da CVM é de 30/09/2026.",
+   "documento": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1338192"
+  },
+  {
+   "item": "Alinhamento da tabela de CRIs (parcial)",
+   "resposta": "Confirmados nos Fatos Relevantes: CRI da compra de Araraquara (B.Sec 1ª e 2ª séries, R$ 216 mi, CDI+1,50%, 15 anos, mesmo que Jaraguá I/II na tabela) e CRI PSC (Província, R$ 118,8 mi em jan/26, CDI+1,75%, 12 anos). Os demais (HGBS I e II, Bauru I e II, Habitasec) só aparecem na tabela do relatório (p. 17): conferir os valores com a administradora.",
+   "documento": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1338192; https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1071364"
+  },
+  {
+   "item": "Quem administra e quem gere",
+   "resposta": "Administradora: Hedge Investments DTVM (CNPJ 07.253.654/0001-76), que também é escrituradora e coordenadora líder das ofertas. Gestora: Hedge Investments Real Estate Gestão de Recursos Ltda. (CNPJ 26.843.225/0001-01), mesmo endereço (Av. Brigadeiro Faria Lima, 3.600). Sem troca nos últimos 12 meses.",
+   "documento": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1111759"
+  },
+  {
+   "item": "Fatos que explicam a queda de 3,23% em 11/05/2026",
+   "resposta": "A B3 pediu esclarecimentos (ofício 115/2026); a administradora respondeu em 12/05 que não conhecia fato relevante não divulgado. Em 19/05 saiu o fechamento da venda de Novo Hamburgo.",
+   "documento": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1186707; https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1199519"
+  }
+ ],
+ "fundoNaoInforma": [
+  "Lojistas por shopping com peso, tipo de contrato, vencimentos, índice de reajuste e prazo médio: o fundo não informa (procurado em: relatório gerencial nov/26, DF 2025, Fatos Relevantes de 2026, informe mensal e trimestral).",
+  "Participação exata no West Plaza (relatório 89,9% × cadastro CVM 70%): o fundo não explica a diferença nos documentos lidos.",
+  "Identidade dos 5 investidores pessoa jurídica que subscreveram 99,8% da 12ª emissão: o anúncio de encerramento traz só a classe (“demais pessoas jurídicas”).",
+  "Se HPDP11, PQDP11, FLRP11, ABCP11, FVPQ11 e WPLZ11 são geridos por outras gestoras ou pela Hedge: o relatório e os Fatos Relevantes não dizem (o nome HPDP11 indica Hedge).",
+  "Diretor responsável e conselho: nenhum documento lido nomeia; o cadastro aberto da CVM não retornou o fundo."
+ ],
+ "dossie": {
+  "data": "2026-12-26",
+  "fontes": [
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1111759",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1173632",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1339169",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1186707",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1183670",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1315141",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1338192",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1411326",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1151328",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1205565"
+  ],
+  "quemManda": {
+   "administradora": "Hedge Investments Distribuidora de Títulos e Valores Mobiliários Ltda. (CNPJ 07.253.654/0001-76), também escrituradora e coordenadora líder das ofertas.",
+   "gestora": "Hedge Investments Real Estate Gestão de Recursos Ltda. (CNPJ 26.843.225/0001-01). Os documentos lidos não nomeiam diretores; o fundo não informa.",
+   "trocasRecentes": "Nenhuma troca de administrador ou gestor nos últimos 12 meses."
+  },
+  "negociacoes": {
+   "observacao": "FII não tem o formulário mensal de negociação da diretoria; o que há é o anúncio de encerramento de cada oferta.",
+   "itens": [
+    {
+     "quando": "mar–abr/2026",
+     "o_que": "11ª emissão: 15.222.716 cotas, 2.522 subscritores; fundos de investimento 12.775.819 cotas (12); sócios, administradores, empregados, prepostos e pessoas ligadas ao fundo e ao consórcio: 645.853 cotas (5 subscritores, ≈ 4,2% da oferta); pessoas naturais 1.537.601 cotas.",
+     "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1173632"
+    },
+    {
+     "quando": "jul–out/2026",
+     "o_que": "12ª emissão, só para investidores profissionais, a R$ 20,30 por cota (a cota fechou nov/26 em R$ 17,88): 10.570.384 cotas, R$ 214,6 mi; 5 pessoas jurídicas ficaram com 10.551.058 cotas (99,8%) e 901 pessoas naturais com 19.326. A própria administradora foi coordenadora líder.",
+     "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1339169"
+    }
+   ]
+  },
+  "atas": [
+   {
+    "data": "08/05/2026",
+    "o_que": "AGO por consulta formal: contas de 2025 aprovadas (10,10% das cotas; 10,616% a favor, 0,164% abstenção, 0,008% contra); cotistas vinculados ou conflitados não votaram.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1183670"
+   },
+   {
+    "data": "27/05/2026",
+    "o_que": "Ato do administrador altera o item 5.1.1 do regulamento (segregação da taxa global, regra da ANBIMA); sem votação.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1205565"
+   }
+  ],
+  "partesRelacionadas": [
+   {
+    "quem": "Hedge (administradora/gestora)",
+    "o_que": "A administradora recebe a taxa global de 0,60% a.a. (inclui gestão, sem performance) e coordena as ofertas do próprio fundo. No DF 2025 o fundo declara não ter outras partes relacionadas além da taxa de administração (nota 18).",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1151328"
+   },
+   {
+    "quem": "PMLL11 (Patria)",
+    "o_que": "Contraparte na venda de 19% do Jardim Sul; o HGBS11 agora detém 620.798 cotas do PMLL11.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1315141"
+   },
+   {
+    "quem": "HPDP11, PQDP11, FLRP11, ABCP11, FVPQ11, WPLZ11",
+    "o_que": "FIIs em que o HGBS11 tem cotas (22% do ativo). Quem gere cada um: o fundo não informa.",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398"
+   }
+  ],
+  "auditor": {
+   "nome": "Grant Thornton Auditores Independentes (DF de 31/12/2025)",
+   "parecer": "Opinião sem ressalva (“adequadamente, em todos os aspectos relevantes”).",
+   "troca": "Nenhuma encontrada.",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1151328"
+  },
+  "processos": {
+   "resposta": "Nenhum processo, multa ou acordo da CVM encontrado nos 187 documentos listados em comunicados/HGBS11.json. Houve ofício da B3 em 12/05/2026 sobre a queda da cota; a administradora respondeu que não havia fato relevante não divulgado.",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1186707"
+  },
+  "politica": "Não se aplica.",
+  "entrevistas": [
+   {
+    "evento": "Apresentação de resultados / teleconferência do HGBS11",
+    "data": "não localizada",
+    "pontos": "Nenhum registro de call, podcast ou entrevista publicado no FNET (procurado nos 187 documentos). O relatório gerencial e a apresentação do Sinop (14/12/2026) são as falas oficiais da gestora.",
+    "promessa": "PROMESSA: guidance de R$ 0,17 por cota até dez/2026 (repetido no Fato Relevante de 14/12/2026). Para cobrar em jan/27.",
+    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1411326"
+   }
+  ],
+  "sinais": [
+   {
+    "sinal": "Recorrente de R$ 0,123 cobre 72% do rendimento de R$ 0,17 e a reserva caiu de R$ 0,134 para R$ 0,040 em dois meses.",
+    "gravidade": "alta",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416398",
+    "data": "2026-12-18"
+   },
+   {
+    "sinal": "12ª emissão fechada a R$ 20,30 (acima da cota de hoje) com 99,8% em cinco pessoas jurídicas não identificadas, coordenada pela própria administradora.",
+    "gravidade": "media",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1339169",
+    "data": "2026-10-02"
+   },
+   {
+    "sinal": "Queda de 3,23% em um dia (11/05/2026) com ofício da B3; resposta oficial: sem fato relevante não divulgado.",
+    "gravidade": "baixa",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1186707",
+    "data": "2026-05-12"
+   },
+   {
+    "sinal": "Troca de ativos entre fundos de gestoras diferentes (Jardim Sul para a PMLL11; cotas da PMLL11 para o HGBS11) e entrada em CRI CDI+1,50% para pagar compra: custo financeiro maior com CDI alto.",
+    "gravidade": "media",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1338192",
+    "data": "2026-10-01"
+   },
+   {
+    "sinal": "Ganhos não recorrentes de Novo Hamburgo (R$ 0,332 por cota) em parcelas até 1S27 sustentam o rendimento de 2026, mas não se repetem.",
+    "gravidade": "media",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1199519",
+    "data": "2026-05-19"
+   }
+  ]
+ }
 }

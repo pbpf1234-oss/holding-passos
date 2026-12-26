@@ -104,3 +104,9 @@ _Primeiro estudo, 26/12/2026._
 - PMLL11: relatório sem fotos de shopping e sem lojistas/contratos ("o fundo não informa"). HGBS11: 19 fotos ligadas (Grand Plaza é render; Sinop sem foto). XPML11: 11 fotos ligadas só onde havia placa legível.
 - XPML11: VP/cota do relatório R$ 103,99 vs R$ 105,27 na base; recorrente estimado por mim em R$ 0,65–0,70 (estimativa própria, não dado do fundo) → sugeri teto 4%.
 - Lição: o informe CVM de FII de shopping tem vacância/ocupação não confiável; usar só endereço e peso na receita.
+
+## 2026-12-26 (tarde) — Procura em todo o oficial + dossiê de gestão (PMLL11, HGBS11, XPML11)
+- Li 60+ documentos do FNET (Fatos Relevantes, atas, anúncios de oferta, DFs, informes mensais, decks). Gravei em analises/<T>.json: dossie, resolvidoNaProcura, fundoNaoInforma, naoConfirmado (só previsão/estimativa).
+- CORREÇÕES MINHAS: (1) PMLL11 porEstado estava com SP e RJ trocados (certo: SP 41,3%, RJ 28,8%). (2) XPML11 VP/cota certo é R$ 105,27 (informe mensal CVM nov/26); o R$ 103,99 vinha de PL de outra data do relatório. (3) XPML11 administrador é XP CCTVM; a menção a BTG DTVM é erro do relatório. Lição: conferir PL/VP no informe mensal da CVM antes de calcular a partir do relatório.
+- Achados: PMLL11 mudou de administrador duas vezes em 2026 (Genial → Genial CCVM → Apex/BRL Trust) e vai vender o Tacaruna (R$ 45 mi, memorando de 11/11); gestora Patria comprou RBR Malls (R$ 385 mi) de fundo do próprio grupo; assembleia de 21/10 liberou ativos conflitados. HGBS11 virou cotista do PMLL11 (620.798 cotas) e fechou 12ª emissão a R$ 20,30 com 99,8% em 5 PJs. XPML11 pagou São Bernardo/Iguatemi em cotas a R$ 110,11 (cota hoje ~R$ 91); reserva de R$ 2,53 inflada pelo Cidade Jardim (era R$ 0,95 em set).
+- Onde procurar: lista comunicados/<T>.json → FNET downloadDocumento?id=. cadastro CVM aberto (cad_fi/registro_fundo) não retornou os FIIs: diretor responsável "o fundo não informa".

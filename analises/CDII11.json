@@ -103,6 +103,12 @@
     "valor": "cerca de R$ 9,4 milhões por dia",
     "frase": "20 pregões até 23/12/2026. (fonte não oficial)",
     "fonte": "Yahoo Finance (cálculo do Ponte)"
+   },
+   {
+    "nome": "Cota patrimonial mais recente (CVM)",
+    "valor": "R$ 98.49 em 22/12/2026",
+    "frase": "Informe diário oficial; contra R$ 97.42 em 30/11. P/VP com esse VP e o preço de 90.53 (fonte não oficial): 0.919.",
+    "fonte": "Informe diário da CVM, dezembro/2026"
    }
   ],
   "gordonFrases": [
@@ -794,7 +800,11 @@
   "investeEm": "99% em cotas dos fundos Sparta Infra CDI Master I (48.970.212/0001-28), IV (53.766.005/0001-96), V (57.110.842/0001-13) e VI (63.359.425/0001-01)",
   "politica": "mínimo de 95% em cotas de fundos que cumprem o art. 3º da Lei 12.431; esses fundos aplicam ao menos 85% em ativos de infraestrutura (art. 2º)",
   "alavancagem": "compromissadas reversas de −10,8% do patrimônio; caixa 8,6%",
-  "dataBase": "2026-11-30"
+  "dataBase": "2026-11-30",
+  "auditor": "Ernst & Young Auditores Independentes S/S Ltda.",
+  "diretorResponsavel": "Gustavo Cotta Piersanti (cadastro da CVM)",
+  "publicoAlvo": "Público Geral (cadastro da CVM)",
+  "cnpjConferidoCvm": true
  },
  "fontes": [
   {
@@ -816,6 +826,11 @@
    "nome": "Lei 15.588/2026 (5% de IR sobre CRI/CRA/LCI/LCA novos; não alcança debêntures incentivadas)",
    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/L15588.htm",
    "data": "2026-12-26"
+  },
+  {
+   "nome": "Cadastro de fundos da CVM e informe diário (dados abertos)",
+   "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202612.zip",
+   "data": "2026-12-26"
   }
  ],
  "pdfsLidos": [
@@ -828,13 +843,15 @@
   }
  ],
  "naoConfirmado": [
-  "CNPJ no Fundos.NET: o CNPJ foi lido no relatório da gestora, mas o Fundos.NET não traz o fundo na listagem (FI-Infra não entrega informe de FII na CVM); fonte oficial é o relatório da gestora.",
-  "Valor patrimonial, distribuição e spreads de dezembro (o relatório de dezembro sai em janeiro).",
   "Perspectiva de distribuições do 1º semestre de 2027.",
   "Vencimento, garantias e covenants de cada debênture: o relatório mensal não traz.",
   "Finalidade das compromissadas reversas.",
   "Exposição à Braskem: 4 séries, de 0,0% a 0,1% cada (soma de 0,2% a 0,3% por arredondamento).",
   "Notícias sobre a CSN (rebaixamento da Fitch em 22/12/2026) vêm de imprensa, fonte secundária.",
+  "A empresa/o fundo não informa isso (procurado em: relatório mensal nov/26, cadastro e informe diário da CVM, site da gestora): compras e vendas de cotas pela gestora e partes ligadas.",
+  "A gestora não informa o vencimento, as garantias e os covenants por debênture no relatório mensal (procurado nas 24/25 páginas). Escrituras ficam nos documentos de cada emissão (CVM/B3), não lidos.",
+  "Distribuição e valor patrimonial FINAL de dezembro: saem no relatório de janeiro; o informe diário da CVM já traz a cota até 22/12 (resolvido em parte).",
+  "Fundos.NET: a busca por CNPJ devolveu zero documentos; nenhuma ata, regulamento ou fato relevante lido. O dono pode salvar a lista de documentos do fundo no portal da B3.",
   "Fotos: nenhuma (FI-Infra não tem imóvel)."
  ],
  "fontesNaoOficiais": [
@@ -853,5 +870,87 @@
    "fonte": "Imprensa (Seu Dinheiro, ago/2026: Fitch rebaixou para RD em 14/08/2026)",
    "oQueFaltaNoOficial": "Comunicado ou fato relevante da Braskem e relatório de agência de rating. O relatório da Sparta mostra só rating C e spread de 28,7% a 45,8% das séries. A exposição (0,2% a 0,3% do PL) é oficial e pequena; a recomendação não depende do rótulo."
   }
- ]
+ ],
+ "dossie": {
+  "quemManda": "Gestora: Sparta Administradora de Recursos Ltda. (CNPJ 72.745.714/0001-30; cadastro da CVM). Administradora: BTG Pactual Serviços Financeiros S.A. DTVM (CNPJ 59.281.253/0001-23). Diretor responsável do fundo perante a CVM: Gustavo Cotta Piersanti (cadastro da CVM). Equipe publicada no site da gestora: CEO Ulisses Nehmi; diretor de gestão Felipe Vidal; diretor de operações e compliance Vitor Nagata; gestores Victor Nehmi, Artur Nehmi, Caio Palma e Márcio Takaya; 38 profissionais, 13 deles sócios (texto de 15/06/2026). Trocas recentes: nenhuma publicada nas fontes que li; o site afirma 'baixíssima rotatividade'. Não comparei com versões antigas da equipe.",
+  "negociacoes": "O formulário mensal 'Valores Mobiliários negociados e detidos' é de companhia aberta e não existe para fundo de investimento. Procurei: cadastro da CVM, informe diário (traz só cotas, patrimônio, cotistas, captação e resgate) e relatório mensal da gestora. Nenhum deles informa compras ou vendas de cotas pela gestora, sócios ou partes ligadas. O fundo não informa isso. Dado oficial adicional existente e não lido: o informe mensal e a composição da carteira (CDA) na CVM, que mostram se a gestora detém cotas; o CDA não foi baixado nesta rodada.",
+  "atas": "Fundo não tem Conselho de Administração. As decisões do cotista vão em assembleia de cotistas, publicada na página do fundo na B3 (Fundos.NET). A busca por CNPJ no Fundos.NET devolveu zero documentos nesta rodada, embora a B3 liste o fundo; não li nenhuma ata nem regulamento. O dono pode salvar a lista de documentos do fundo no portal da B3 para eu ler.",
+  "partesRelacionadas": "Fundo investe em cotas de fundos Master da mesma gestora (mesmo administrador, mesmo auditor): a camada extra de custo é a taxa de 1,0% informada pelo relatório; não há taxa de performance. Conflito de interesse por gestora ligada a emissores: o relatório não informa; procurei na lista de devedores e não vi emissor ligado à gestora (não é prova).",
+  "auditor": "Auditor das classes Sparta: Ernst & Young Auditores Independentes S/S Ltda. (CNPJ 61.366.936/0001-25), conforme o cadastro da CVM. Não li as demonstrações financeiras do fundo; ressalva e troca de auditor: não verificadas (as demonstrações estão no Fundos.NET, que não devolveu documentos).",
+  "processos": "Procurei processo sancionador da CVM contra a Sparta Administradora de Recursos em busca na web e na lista de relatórios sancionadores: não achei nenhum. Isso não é certeza: a busca na base oficial de processos sancionadores da CVM não foi feita nesta rodada.",
+  "politica": "Não se aplica: fundo privado de gestão independente, sem controle estatal.",
+  "entrevistas": [
+   {
+    "titulo": "Wealth Point #52 (NeoFeed): Ulisses Nehmi, da Sparta, com Paulo Bokel, da Absolute",
+    "url": "https://neofeed.com.br/podcasts/wealth-point-52-ulisses-nehmi-da-sparta-e-paulo-bokel-da-absolute-investimentos/",
+    "data": "não confirmada",
+    "fonte": "(fonte não oficial) NeoFeed",
+    "pontos": "Não ouvi o episódio; o título trata de crédito e infraestrutura. Nenhum número falado foi usado em recomendação.",
+    "promessas": []
+   },
+   {
+    "titulo": "Outliers (InfoMoney/XP): CEO da Sparta fala sobre fundos isentos",
+    "url": "https://www.infomoney.com.br/?p=2931115",
+    "data": "não confirmada",
+    "fonte": "(fonte não oficial) InfoMoney",
+    "pontos": "Título: 'Última chamada aos fundos isentos? CEO da Sparta alerta para janela de oportunidade'. Não li o conteúdo; o RI da gestora precisa confirmar qualquer número.",
+    "promessas": []
+   },
+   {
+    "titulo": "Declaração de gestor da Sparta: 'JURO11 e CDII11 vêm entregando indexador + 4% a 5% ao ano, bem acima da meta'",
+    "url": "https://bpmoney.com.br/mercado/sparta-destaca-alta-liquidez-em-fundos-listados/",
+    "data": "não confirmada",
+    "fonte": "(fonte não oficial) BP Money",
+    "pontos": "Promessa/afirmação do gestor, NÃO bate com o relatório oficial: em 12 meses o CDII11 entregou 50% do CDI e o JURO11 ficou 7,01 pontos abaixo do IMA-B 5. Não sustenta nada.",
+    "promessas": [
+     "gestor diz entregar indexador + 4% a 5% ao ano (não confirmado no oficial)"
+    ]
+   }
+  ],
+  "sinais": [
+   {
+    "sinal": "Crédito estressado na carteira: CEEE G (CCC+), Braskem (rating C), CSN Mineração (BBB) e fibra óptica (Vero, evo) aparecem nos relatórios de nov/26.",
+    "gravidade": "media",
+    "fonte": "Relatório mensal Sparta nov/26, tabela de ativos",
+    "data": "2026-11-30"
+   },
+   {
+    "sinal": "Resgates altos nos fundos abertos da gestora (cerca de R$ 14 bilhões segundo o relatório) abrem o spread de crédito e derrubam a cota marcada a mercado; o fundo listado compra o papel barato, mas a cota patrimonial sofre.",
+    "gravidade": "media",
+    "fonte": "Relatório mensal Sparta nov/26, comentário do gestor",
+    "data": "2026-11-30"
+   },
+   {
+    "sinal": "A página de governança do site da gestora devolveu bloqueio de robô (HTTP 406): não li o código de ética, a política de investimentos pessoais e a de conflitos de interesse.",
+    "gravidade": "baixa",
+    "fonte": "https://www.sparta.com.br/governanca/",
+    "data": "2026-12-26"
+   },
+   {
+    "sinal": "Cota patrimonial subiu de R$ 97,41 (01/12) para R$ 98,49 (22/12): +1,1% em três semanas, com spreads fechando em dezembro. O P/VP com o VP de 22/12 cai de 0,929 para 0,919.",
+    "gravidade": "baixa",
+    "fonte": "Informe diário da CVM, dezembro/2026",
+    "data": "2026-12-22"
+   },
+   {
+    "sinal": "Informe diário (CVM): cota patrimonial 98.49 e P/VP 0.919 com o preço de 90.53 (fonte não oficial) contra 97.42 em 30/11.",
+    "gravidade": "baixa",
+    "fonte": "Informe diário da CVM",
+    "data": "2026-12-22"
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Cadastro de fundos e classes da CVM (dados abertos)",
+    "url": "https://dados.cvm.gov.br/dados/FI/CAD/DADOS/registro_fundo_classe.zip",
+    "data": "2026-12-26"
+   },
+   {
+    "nome": "Informe diário de fundos da CVM, dezembro/2026",
+    "url": "https://dados.cvm.gov.br/dados/FI/DOC/INF_DIARIO/DADOS/inf_diario_fi_202612.zip",
+    "data": "2026-12-26"
+   }
+  ],
+  "data": "2026-12-26"
+ }
 }

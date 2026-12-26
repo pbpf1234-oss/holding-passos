@@ -237,16 +237,15 @@
     }
   ],
   "naoConfirmado": [
-    "LPA recorrente de 12 meses: o release traz só 9M26 (R$ 127,45 bi, R$ 9,89 por ação) e 3T26/2T26; o 4T25 sem eventos não está neste PDF.",
-    "LPA normalizado de R$ 7,91: é a média 2024-25 que a base informa; não refiz a média.",
-    "ROE médio de 5 anos (a base diz 30%). ROIC: a Petrobras divulga ROCE de 10,5%, que é outra conta; Status Invest (11,7%) e Fundamentus (21,4%) seguem divergentes e não foram reconciliados.",
-    "Defasagem do diesel de R$ 2,28 por litro e o texto da decisão de 22/12/2026 (vi só título e trechos).",
-    "DPA de 12 meses vem do Status Invest (fonte secundária); comunicados da CVM de cada data-com não foram abertos.",
-    "Premissa de Brent do plano 2027-31 (US$ 74 em 2027, US$ 70 depois): fonte secundária (Poder360), PDF não aberto.",
-    "Valor do DCF do motor: li de carteira_dados.json; não refiz o cálculo.",
-    "Receita por país: o release só separa Brasil (65,8%) e exterior (34,2%); a divisão do exterior por país está nas notas do ITR, que não abri.",
-    "A regra de 45% do caixa livre e o imposto de exportação de 12%: o release confirma o valor pago (R$ 4,459 bi no 3T26) e que o R$ 15,3 bi é 45% do caixa livre pela minha conta, mas não descreve a política nem a alíquota.",
-    "Produção de 3,512 milhões de barris por dia: o release diz 3,512; o texto da agência diz 3,51. Vendas de derivados: release 1.855 mil barris por dia, agência 1.854."
+    "LPA recorrente de 12 meses: o release traz só 9M26 (R$ 127,45 bi, R$ 9,89 por ação); o 4T25 sem eventos não está no release. O DFP 2025 está no RAD (bloqueado): o dono precisa salvar o DFP 2025 e o ITR 3T26 se quiser o LPA recorrente 12m oficial.",
+    "ROE médio de 5 anos (a base diz 30%): não aparece nos PDFs de RI lidos; depende dos DFPs 2021-2025 (RAD bloqueado). ROIC: a Petrobras divulga ROCE de 10,5%, outra conta; Status Invest (11,7%) e Fundamentus (21,4%) não reconciliados.",
+    "DPA de 12 meses vem do Status Invest (fonte não oficial); os comunicados de cada data-com estão no RAD (bloqueado). Oficial já lido: AGO 16/04/2026 fixou duas parcelas de R$ 0,32626409 (20/05 e 22/06/2026) e o extraordinário foi de R$ 1,21 por ação.",
+    "Receita do exterior por país: a Petrobras só abre Brasil (65,8%) e exterior (34,2%) no release; a divisão por país está nas notas do ITR (RAD bloqueado).",
+    "Produção 3,512 mi bpd (release) contra 3,51 (nota da agência) e vendas de derivados 1.855 contra 1.854 mil bpd: diferença é arredondamento entre dois documentos oficiais; vale o release.",
+    "Negociações de administradores e tesouraria, partes relacionadas, auditor e processos: PDFs do RAD não lidos (ver dossie.negociacoes e dossie.auditor).",
+    "Não informa: a defasagem do diesel de R$ 2,28 por litro NÃO consta no comunicado oficial de 22/12/2026 (procurado em: nota da Agência Petrobras de 22/12/2026, webcast do PN, release 3T26, resumo do PN); o número citado vem de fonte não oficial e não sustenta a recomendação.",
+    "Não informa: a alíquota de 12% do imposto de exportação e a regra de prorrogação não aparecem no release do 3T26, no resumo executivo do PN nem na transcrição do webcast (procurado em: texto completo do release, resumo executivo, transcrição págs. 1-18; o release traz só o valor pago, R$ 4,459 bi no 3T26).",
+    "Valor do DCF do motor: li de carteira_dados.json; não refiz o cálculo (é do motor da casa)."
   ],
   "pdfsLidos": [
     {
@@ -313,5 +312,200 @@
       "fonte": "verificação do Abismo, 26/12/2026",
       "oQueFaltaNoOficial": "Nenhum dos pontos acima sustenta a recomendação sozinho: AGUARDAR/teto de 2% se apoia em produção, custo, dívida, caixa, subvenções, imposto de exportação pago, Brent médio e dividendos aprovados do relatório oficial 3T26 e no consenso do Comitê. Preço de R$ 41,04 só define a distância de 0,8% do preço máximo, que não muda o veredito."
     }
+  ],
+  "dossie": {
+    "data": "2026-12-26",
+    "quemManda": {
+      "controlador": "União (voto da União define a remuneração dos administradores, seguindo orientação da SEST) — AGO de 16/04/2026.",
+      "ceo": "Magda Maria de Regina Chambriard (Presidente; também eleita conselheira na AGO de 16/04/2026). Diretor Financeiro e de RI: Fernando Melgarejo (webcast 24/11/2026). Diretora de Logística, Comercialização e Mercados: Angélica Laureano, desde 07/04/2026, mandato até abril de 2027.",
+      "conselho": "11 membros eleitos na AGO de 16/04/2026: 8 por voto múltiplo (Fábio Henrique Bittes Terra, Guilherme Santos Mello, José Fernando Coura, José João Abdalla Filho, Magda Chambriard, Marcelo Gasparino da Silva, Marcelo Weick Pogliese, Renato Campos Galuppo), 1 dos minoritários ordinaristas (Francisco Petros Oliveira Lima Papathanasiadis), 1 dos preferencialistas (Rachel de Oliveira Maia) e 1 dos empregados (Rosangela Buzanelli Torres). Presidente do Conselho: Guilherme Santos Mello. Independentes declarados: Coura, Abdalla Filho, Gasparino da Silva e Galuppo (4 de 11). Conselho Fiscal: 5 titulares (3 do controlador, 1 minoritário ON, 1 PN).",
+      "trocasRecentes": [
+        "20/08/2025: Pietro Adamo Sampaio Mendes renunciou à presidência e ao assento no Conselho 'em razão de novos desafios profissionais'; a própria Petrobras publicou que ele foi indicado a uma diretoria da ANP (Agência Petrobras, 20/08/2025).",
+        "06/04/2026: o Conselho encerrou antecipadamente o mandato do Diretor de Logística, Comercialização e Mercados, Claudio Romeo Schlosser, e nomeou Angélica Laureano a partir de 07/04/2026. A nota não traz o motivo (motivo não publicado).",
+        "16/04/2026: Guilherme Santos Mello eleito Presidente do Conselho pela AGO."
+      ]
+    },
+    "negociacoes": {
+      "leitura": "não lida",
+      "oQueSei": "A B3 lista 30 entregas do formulário 'Valores Mobiliários Negociados e Detidos' da Petrobras em 2026 (posição individual e consolidada, quase sempre duas por mês; a mais recente é de 10/12/2026). Só consegui ver título e data: o conteúdo (quem comprou ou vendeu, quanto) está no RAD da CVM, que devolve página de verificação para robô e não foi contornada.",
+      "pedidoAoDono": "Salvar o PDF 'Posição Individual - Cia, Controladas e Coligadas' de 10/12/2026 (protocolo 1599717 no RAD) e os de 2026 do controlador/conselho/diretoria em %LOCALAPPDATA%/HoldingPP/pdfs/PETR4/. Sem isso, o quadro de compras e vendas de administradores e da tesouraria dos últimos 12 meses fica sem leitura.",
+      "fonteLista": "B3, entregas CVM categoria 8, ano 2026 (30 registros)"
+    },
+    "atas": [
+      {
+        "data": "2026-04-16",
+        "documento": "AGO (Agência Petrobras, 16/04/2026)",
+        "decidiu": "Aprovou contas de 2025, orçamento de capital 2026, remuneração complementar em duas parcelas de R$ 0,32626409 por ação (20/05 e 22/06/2026), 11 conselheiros, Presidente do Conselho, 5 fiscais e teto de remuneração dos administradores de abril/2026 a março/2027 (R$ 57,22 mi administradores; R$ 1,46 mi fiscal).",
+        "oQueMuda": "Continuidade do controle da União; conselho com 4 independentes de 11; dividendo complementar já pago."
+      },
+      {
+        "data": "2026-11-23",
+        "documento": "Fato Relevante e nota do PN 2027-31 (Agência Petrobras; resumo executivo lido inteiro)",
+        "decidiu": "Conselho aprovou o Plano de Negócios 2027-31: capex US$ 122 bi, dívida bruta teto US$ 75 bi, caixa mínimo US$ 6 bi, dividendos ordinários US$ 55-60 bi no quinquênio e remuneração extraordinária de R$ 15,6 bi (R$ 1,21 por ação).",
+        "oQueMuda": "Mais capex e mais dividendo ordinário que o plano anterior; o dividendo extraordinário foi um evento, não promessa."
+      },
+      {
+        "data": "2026-12-22",
+        "documento": "Comunicado da Diretoria Executiva (Agência Petrobras, 22/12/2026)",
+        "decidiu": "Estendeu por até 6 meses (limite 30/06/2027) o período de apuração da Estratégia Comercial de diesel e gasolina, com verificação mensal e possibilidade de encerrar antes por derivado. A nota diz que os fundamentos (CAC e Valor Marginal) continuam.",
+        "oQueMuda": "Dá mais tempo para a Petrobras segurar preço abaixo do parâmetro de comparação sem 'estourar' o ano; reduz a chance de reajuste imediato e mantém o risco político/de margem."
+      }
+    ],
+    "partesRelacionadas": "Lista oficial tem 42 'Transação entre Partes Relacionadas' (comunicados/PETR4.json), mas o conteúdo está no RAD e não foi lido. Pelas fontes oficiais lidas: Braskem (acordo de acionistas e novos contratos comerciais, FR de 2025-12-18 e 2026-02-12) e o FIP/EIG (FR 2025-03-07) são os temas citados nos títulos; sem leitura do documento não afirmo valores.",
+    "auditor": "não confirmado: o parecer do auditor sobre 2025 foi votado na AGO de 16/04/2026 ('Relatório dos Auditores Independentes'), mas o nome do auditor, ressalvas e troca estão no DFP/Formulário de Referência (RAD bloqueado). Pedido ao dono: salvar o DFP 2025 e o Formulário de Referência 2026.",
+    "processos": [
+      "18/12/2026: a Petrobras recebeu a 3ª sentença arbitral final favorável na Câmara de Arbitragem do Mercado da B3, em arbitragem de acionistas minoritários que pediam indenização por supostas falhas de informação; as demais seguem em curso e são confidenciais (Agência Petrobras, 18/12/2026).",
+      "Multas da CVM, acordos e demais processos: não lidos (Formulário de Referência, seção 4 e 11, está no RAD)."
+    ],
+    "politica": [
+      "Preço de combustíveis: no webcast de 24/11/2026 a diretora Angélica Laureano disse que a política 'permanece adequada' e que qualquer mudança seria 'pontual e conjuntural'; a Presidente disse que perseguir preços internacionais quase todo dia, no passado, 'levou a perda de valor' e a '10% de perda de market share'. Em 22/12/2026 a Diretoria estendeu o período de apuração da Estratégia Comercial até 30/06/2027.",
+      "Dividendos: a política de 45% do fluxo de caixa livre foi mantida no PN 2027-31 (resumo executivo, p.4).",
+      "Distribuição de combustíveis: a Petrobras tem cláusula de não concorrência no varejo até meados de 2029; a Presidente disse que pode entrar em distribuição depois e que hoje avança em vendas B2B (webcast 24/11/2026).",
+      "Subvenções do governo: R$ 15,6 bi registrados no 3T26 (release 3T26, lido inteiro) — contribuem para o resultado e dependem de decisão do governo."
+    ],
+    "entrevistas": [
+      {
+        "data": "2026-11-24",
+        "veiculo": "Webcast do Plano de Negócios 2027-31 (transcrição oficial, 22 págs, RI Petrobras)",
+        "quem": "Magda Chambriard, Fernando Melgarejo, Sylvia Anjos, Renata Baruzzi, Angélica Laureano, William Nozaki e outros",
+        "pontos": [
+          "Produção de óleo de 2,9 mi bpd até 2031 é 'compromisso'; upside de 200 a 300 mil bpd não foi incluído no guidance.",
+          "Capex de US$ 122 bi; quatro projetos migraram de 'em avaliação' para 'em implantação' e somaram cerca de US$ 10 bi; primeiro óleo depois de 2032 (Renata Baruzzi).",
+          "Brent de resiliência dos projetos US$ 50, plano com Brent US$ 74 em 2027 e US$ 70 depois; crack do diesel US$ 27 em 2027 e US$ 20-21 depois.",
+          "Dividendo extraordinário foi surpresa até para a Presidente ('a nossa surpresa foi igual à de vocês'); a CFO explicou que a avaliação é feita na confecção do plano."
+        ],
+        "promessas": [
+          "PROMESSA/INTENÇÃO: 'excesso de caixa' de US$ 20-25 bi no quinquênio, que pode ir para novos projetos, dívida ou dividendo extraordinário; a diretoria disse que dividendo extraordinário 'como promessa é dívida, nós não estamos prometendo'.",
+          "PROMESSA: dívida bruta abaixo de US$ 75 bi e caixa mínimo de US$ 6 bi.",
+          "PROMESSA: entregar 2,9 mi bpd; qualquer produção acima é 'não podemos garantir'."
+        ],
+        "numerosFaladosQueBatem": "Brent do plano, capex US$ 122 bi, dívida US$ 75 bi, caixa US$ 6 bi e dividendos extraordinários de R$ 15,6 bi/R$ 1,21 por ação batem com o resumo executivo e o release. Não conferi nas partes ainda não lidas (págs. 18-22 da transcrição)."
+      },
+      {
+        "data": "2026-11-11",
+        "veiculo": "Webcast do 3T26 (PDF oficial baixado)",
+        "quem": "Diretoria",
+        "pontos": [
+          "PDF baixado, mas não li esta transcrição/apresentação por inteiro nesta rodada; os números do 3T26 usados na análise vêm do release lido inteiro."
+        ],
+        "promessas": [],
+        "numerosFaladosQueBatem": "não aplicável"
+      }
+    ],
+    "sinais": [
+      {
+        "sinal": "Decisão de adiar a verificação da estratégia de preços de diesel e gasolina até 30/06/2027: reduz previsibilidade da regra e aumenta o risco de preço defasado ou de reajuste concentrado depois.",
+        "gravidade": "media",
+        "fonte": "Agência Petrobras, 22/12/2026 (documento oficial)",
+        "data": "2026-12-22"
+      },
+      {
+        "sinal": "A própria Presidente reconhece que seguir preço internacional no passado custou participação de mercado; a empresa prefere 'cautela' em reajustes, mesmo com Brent acima do plano.",
+        "gravidade": "media",
+        "fonte": "Webcast do PN 2027-31, transcrição oficial, p.14",
+        "data": "2026-11-24"
+      },
+      {
+        "sinal": "Capex do plano sobe de US$ 109 bi para US$ 122 bi (US$ 116 bi só corrigindo inflação e câmbio, segundo a Presidente); US$ 9 bi vêm de 'melhoria na execução' após anos em que a empresa executava 70-80% do prometido.",
+        "gravidade": "media",
+        "fonte": "Webcast PN 2027-31, págs. 9 e 15; Resumo Executivo",
+        "data": "2026-11-24"
+      },
+      {
+        "sinal": "Mudança de metodologia da TIR dos projetos de E&P (agora só projetos com primeiro óleo a partir de 2027 e retorno nominal), o que dificulta comparar com planos anteriores.",
+        "gravidade": "baixa",
+        "fonte": "Webcast PN 2027-31, p.8; apresentação do PN, p.45",
+        "data": "2026-11-24"
+      },
+      {
+        "sinal": "Dividendo extraordinário de R$ 1,21 por ação não é recorrente: a diretoria disse que não promete novo.",
+        "gravidade": "media",
+        "fonte": "Webcast PN 2027-31, p.6 e 12-13",
+        "data": "2026-11-24"
+      },
+      {
+        "sinal": "Saída antecipada do diretor de Logística, Comercialização e Mercados em 06/04/2026 sem motivo publicado, justo na área que define preço de combustível.",
+        "gravidade": "media",
+        "fonte": "Agência Petrobras, 06/04/2026 (nota oficial)",
+        "data": "2026-04-06"
+      },
+      {
+        "sinal": "Renúncia do Presidente do Conselho em 20/08/2025 para ir a diretoria da ANP, órgão regulador do setor; motivo publicado: novos desafios profissionais.",
+        "gravidade": "baixa",
+        "fonte": "Agência Petrobras, 20/08/2025",
+        "data": "2025-08-20"
+      },
+      {
+        "sinal": "Controlador estatal define remuneração e elege 3 de 5 fiscais; conselho tem 4 independentes em 11.",
+        "gravidade": "baixa",
+        "fonte": "AGO de 16/04/2026 (Agência Petrobras)",
+        "data": "2026-04-16"
+      },
+      {
+        "sinal": "Arbitragens de minoritários ainda em curso (3 sentenças favoráveis até 18/12/2026; demais confidenciais).",
+        "gravidade": "baixa",
+        "fonte": "Agência Petrobras, 18/12/2026",
+        "data": "2026-12-18"
+      },
+      {
+        "sinal": "Cenário externo de 2026 (Ormuz, Brent até US$ 144 em abril, crack acima do Brent) inflou lucro; a Presidente disse que não sabe se o preço volta ao patamar de 2025.",
+        "gravidade": "alta",
+        "fonte": "Webcast PN 2027-31, p.12 e 14",
+        "data": "2026-11-24"
+      }
+    ],
+    "fontes": [
+      {
+        "nome": "Resumo Executivo do PN 2027-31 (PDF RI, lido inteiro)",
+        "data": "2026-11-23"
+      },
+      {
+        "nome": "Transcrição do webcast do PN 2027-31 (PDF RI; lidas págs. 1-18 de 22)",
+        "data": "2026-11-24"
+      },
+      {
+        "nome": "Release 3T26 (PDF RI, lido inteiro)",
+        "data": "2026-11-10"
+      },
+      {
+        "nome": "Agência Petrobras: AGO",
+        "url": "https://agencia.petrobras.com.br/w/institucional/petrobras-informa-sobre-as-delibera%C3%A7%C3%B5es-da-assembleia-geral-ordin%C3%A1ria",
+        "data": "2026-04-16"
+      },
+      {
+        "nome": "Agência Petrobras: renúncia do Presidente do Conselho",
+        "url": "https://agencia.petrobras.com.br/w/presidente-do-conselho-de-administra%C3%A7%C3%A3o-da-petrobras-renuncia-ao-cargo",
+        "data": "2025-08-20"
+      },
+      {
+        "nome": "Agência Petrobras: alterações na Diretoria Executiva",
+        "url": "https://agencia.petrobras.com.br/w/institucional/petrobras-informa-sobre-altera%C3%A7%C3%B5es-na-diretoria-executiva",
+        "data": "2026-04-06"
+      },
+      {
+        "nome": "Agência Petrobras: extensão da apuração da Estratégia Comercial",
+        "url": "https://agencia.petrobras.com.br/w/negocio/petrobras-aprova-extens%C3%A3o-tempor%C3%A1ria-do-per%C3%ADodo-de-apura%C3%A7%C3%A3o-da-estrat%C3%A9gia-comercial-para-diesel-e-gasolina",
+        "data": "2026-12-22"
+      },
+      {
+        "nome": "Agência Petrobras: sentença na Câmara de Arbitragem da B3",
+        "url": "https://agencia.petrobras.com.br/w/negocio/petrobras-obt%C3%A9m-senten%C3%A7a-favor%C3%A1vel-na-c%C3%A2mara-de-arbitragem-do-mercado-da-b3",
+        "data": "2026-12-18"
+      },
+      {
+        "nome": "B3: lista de entregas CVM 'Valores Mobiliários Negociados e Detidos' (só títulos)",
+        "data": "2026-12-26"
+      },
+      {
+        "nome": "comunicados/PETR4.json (lista oficial de documentos)",
+        "data": "2026-12-26"
+      }
+    ]
+  },
+  "resolvidosNestaRodada": [
+    "Brent do plano 2027-31 (US$ 74 em 2027, US$ 70 depois; robustez US$ 50): confirmado no resumo executivo (p.3 e 5) e no webcast (Fernando Melgarejo).",
+    "Regra de 45% do caixa livre: confirmada como 'Fórmula mantida: 45% x FCL' no resumo executivo (p.4) e na apresentação do PN (slide 'a política de dividendos').",
+    "Texto da decisão de 22/12/2026: lido na íntegra na Agência Petrobras (período de apuração estendido até 30/06/2027).",
+    "Premissa de plano (dívida bruta < US$ 75 bi, caixa mínimo US$ 6 bi, Brent de equilíbrio US$ 80 em 2027 e média US$ 53 em 2028-31): resumo executivo p.13 e apresentação do PN, slide 32."
   ]
 }

@@ -830,16 +830,56 @@
    "nome": "Site do fundo (Kinea)",
    "url": "https://www.kinea.com.br/fundos/fundo-imobiliario-kinea-renda-knri11/",
    "data": "2026-12-26"
+  },
+  {
+   "nome": "Demonstrações financeiras do exercício findo em 30/06/2026 com parecer da PwC (balanço, notas 5, 7, 18, 20, 21, 22)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1331654",
+   "data": "2026-09-28"
+  },
+  {
+   "nome": "Regulamento consolidado (27/05/2026), capítulo de remuneração",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1205468",
+   "data": "2026-05-27"
+  },
+  {
+   "nome": "Informe anual 2026 (diretor responsável, gestor, cotistas)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1330417",
+   "data": "2026-09-28"
+  },
+  {
+   "nome": "Ata da AGO (assembleia de 15/12/2026)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416462",
+   "data": "2026-12-18"
+  },
+  {
+   "nome": "Edital de consulta formal (AGO)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1377135",
+   "data": "2026-11-11"
+  },
+  {
+   "nome": "Ata da assembleia de 27/11/2025",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1049012",
+   "data": "2025-11-27"
+  },
+  {
+   "nome": "Fato Relevante da pré-locação da Biosquare",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=865148",
+   "data": "2025-03-26"
+  },
+  {
+   "nome": "Esclarecimento de oscilação atípica (B3)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=863647",
+   "data": "2025-03-24"
   }
  ],
  "naoConfirmado": [
-  "Inquilino, valor do aluguel e data de início da receita da Biosquare (só imprensa; o PDF não informa).",
-  "Fim da carência de juros do financiamento Bradesco e fim da renda mínima garantida da Torre Crystal.",
-  "Lista completa de inquilinos por imóvel: o PDF traz só uma amostra dos principais; nome do inquilino do CD Pouso Alegre ('empresa do setor de consumo').",
-  "Endereco do Botafogo Trade Center diverge entre gerencial e informe trimestral.",
-  "Extraordinario de dezembro/26 e calendário da 2a parcela do Athenas.",
-  "Motivo da alta de 8,1% da cota entre 18 e 23/12/2026.",
-  "Informe anual: não lido nesta rodada; locatário por imóvel além da amostra do relatório não foi obtido."
+  "O fundo não informa o inquilino, o valor do aluguel e o início da receita da Biosquare (procurado em: Fato Relevante 865148, gerencial nov/26 p.5, DF 06/2026, informe trimestral 3T26, regulamento).",
+  "O fundo não informa a data de término da obra da Biosquare, logo a data do fim da carência de juros do Bradesco não é publicada (procurado em: gerencial, Fato Relevante 865148, DF 06/2026).",
+  "O fundo não informa o motivo da alta da cota de 18 a 23/12/2026 (nenhum comunicado no período; procurado em: lista do Fundos.NET).",
+  "O fundo não informa o nome do inquilino do CD Pouso Alegre ('empresa do setor de consumo') nem a lista de inquilinos além de uma amostra por imóvel (procurado em: gerencial p.5-6, informe trimestral 3T26, DF 06/2026).",
+  "O fundo não informa o grupo do devedor NK 089 Empreendimentos e Participações S.A. (CRI Vert de R$ 250 mi) além de 'lastro em debêntures, alienação fiduciária de imóvel e de ações' (procurado em: DF 06/2026, nota 5).",
+  "O fundo não informa o endereço correto da Biosquare: o Fato Relevante diz Rua Capitão Antônio Rosa, 422; o gerencial diz Rua dos Pinheiros, 701 (divergência entre documentos oficiais). E o Botafogo Trade Center: gerencial Rua Prof. Álvaro Rodrigues, 352; informe trimestral Rua Voluntários da Pátria, 113.",
+  "Previsão (estimativa, não documento): RMG da Torre Crystal até cerca de ago/2030; 2ª parcela do Athenas por volta de dez/2026 e 3ª por volta de dez/2027; extraordinário de dez/26 possível, não anunciado."
  ],
  "naoConfirmadoImovel": "O relatório gerencial traz só uma amostra dos principais inquilinos por imóvel; o que o fundo não informa fica como 'o fundo não informa'. Fotos: nenhuma ligada (ver fotosOficiais).",
  "pdfsLidos": [
@@ -849,6 +889,34 @@
    "data": "2026-12-02",
    "paginasLidas": "1 a 16, todas com texto e imagem (as duas partes, de 10 e 6 páginas, lidas sem o parâmetro pages)",
    "naoConseguiLer": "Nada ficou ilegível. Fotos extraídas pela versão nova do pdf_oficial.py (30 arquivos; 18 são imóveis)."
+  },
+  {
+   "documento": "Demonstrações financeiras 06/2026 (58 páginas)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1331654",
+   "data": "2026-09-28",
+   "paginasLidas": "texto das 58 páginas, com leitura integral do parecer do auditor, balanço, notas 5, 7, 18, 20, 21 e 22",
+   "naoConseguiLer": "Imagem das páginas não renderizada nesta passada (texto extraído com a biblioteca do leitor)"
+  },
+  {
+   "documento": "Regulamento consolidado (45 páginas)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1205468",
+   "data": "2026-05-27",
+   "paginasLidas": "texto das 45 páginas; lidos na íntegra o capítulo de remuneração, conflitos de interesse e anexo descritivo",
+   "naoConseguiLer": "Imagem das páginas não renderizada"
+  },
+  {
+   "documento": "Ata AGO 15/12/2026; edital; ata 27/11/2025; Fato Relevante 26/03/2025; esclarecimento 24/03/2025",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416462",
+   "data": "2026-12-18",
+   "paginasLidas": "todas, texto e imagem",
+   "naoConseguiLer": "nada"
+  },
+  {
+   "documento": "Informe anual 2026 (XML)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1330417",
+   "data": "2026-09-28",
+   "paginasLidas": "campos de governança, gestor, diretor responsável e distribuição de cotistas",
+   "naoConseguiLer": "nada"
   }
  ],
  "fontesNaoOficiais": [
@@ -883,5 +951,194 @@
    "oQueFaltaNoOficial": "Faltam os gerenciais dos pares lidos inteiros para sustentar a comparação."
   }
  ],
- "fontesNaoOficiaisNota": "Nenhum desses pontos sustenta a recomendação: AGUARDAR vem da cobertura de 82% (gerencial oficial, FNET 1399896, páginas 7 e 8) e do P/VP calculado com o VP oficial."
+ "fontesNaoOficiaisNota": "Nenhum desses pontos sustenta a recomendação: AGUARDAR vem da cobertura de 82% (gerencial oficial, FNET 1399896, páginas 7 e 8) e do P/VP calculado com o VP oficial.",
+ "resolvidosDoNaoConfirmado": [
+  {
+   "item": "Lastro das séries de CRI da Vert no ativo (R$ 392,4 mi em nov/26)",
+   "achado": "No balanço de 30/06/2026 a carteira de CRI é de R$ 324,0 mi: Vert 43ª emissão, 1ª série, R$ 250,0 mi, juros de 8,50% a.a. (sem correção), vence 06/05/2031, devedor NK 089 Empreendimentos e Participações S.A., lastro em debêntures da companhia e garantias de alienação fiduciária de imóvel e de ações, sem classificação de risco; mais duas séries (3ª e 4ª) da 9ª emissão da Vert, R$ 37,0 mi cada, IPCA + 6% a.a., devedor Lojas Renner S.A., vencimento 17/03/2036 (é a estrutura do CD Cabreúva). A compromissada de R$ 53,5 mi de nov/26 não está nesse balanço (em jun/26 a compromissada em NTN era de R$ 108,5 mi).",
+   "documento": "Demonstrações financeiras 06/2026 (PwC), nota 5 (CRI), FNET 1331654",
+   "pagina": "34-35 do PDF (nota 5, composição da carteira de CRI)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1331654"
+  },
+  {
+   "item": "Natureza dos R$ 106,7 mi de 'outros valores a pagar' (informe 11/2026)",
+   "achado": "Parcialmente resolvido. No balanço de 30/06/2026 o passivo circulante traz Renda Mínima Garantida a pagar da Torre Crystal R$ 79,5 mi, corretagem a pagar da Torre Crystal R$ 7,4 mi, caução e outras garantias R$ 12,0 mi, aumento de capital a integralizar na RT 105 SPE R$ 4,6 mi, taxa global a pagar R$ 4,0 mi e antecipação de aluguéis R$ 11,2 mi. A composição exata de 30/11/2026 não é publicada no gerencial.",
+   "documento": "Demonstrações financeiras 06/2026, balanço patrimonial",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1331654",
+   "pagina": "6"
+  },
+  {
+   "item": "Fim da renda mínima garantida (RMG) da Torre Crystal",
+   "achado": "A RMG é de R$ 70.338 mil e vale por 72 meses contados da data de lavratura da escritura. A Torre Crystal foi comprada em ago/2024 (57%) e jan/2026 (+13%). Se a escritura é de ago/2024, o fim cai perto de ago/2030 (estimativa; a data exata da escritura não está nos documentos lidos). O saldo de R$ 79,5 mi é passivo ('RMG a pagar', 1,73% do PL), não ativo.",
+   "documento": "Demonstrações financeiras 06/2026, nota 7.a e 7.b (xviii)",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1331654",
+   "pagina": "40-41 e 46 do PDF"
+  },
+  {
+   "item": "Calendário da 2ª parcela do Athenas",
+   "achado": "Venda de R$ 95 mi: 40% à vista, 40% em 12 meses e 20% em 24 meses contados do recebimento da primeira parcela (comunicado de 06/11/2025; à vista recebida em dez/25 segundo o gerencial). Logo a 2ª parcela cai por volta de dez/2026 e a 3ª por volta de dez/2027 (estimativa de datas). Saldo a receber do Athenas em 30/06/2026: R$ 59,5 mi.",
+   "documento": "Demonstrações financeiras 06/2026, nota 7.c e notas finais; comunicado FNET 1029050",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1331654",
+   "pagina": "43 e 56 do PDF"
+  },
+  {
+   "item": "Vendas a receber (nova informação)",
+   "achado": "R$ 303,7 mi em 30/06/2026 (6,6% do PL): CD Bandeirantes R$ 140,4 mi, Jundiaí Industrial Park R$ 103,9 mi e Athenas R$ 59,5 mi, atualizados monetariamente. O CD Bandeirantes não constava nas minhas notas anteriores.",
+   "documento": "Demonstrações financeiras 06/2026, nota 7.c",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1331654",
+   "pagina": "43"
+  },
+  {
+   "item": "Saldo da reserva em R$/cota",
+   "achado": "O gerencial só mostra o uso mensal de reserva (R$ 0,16 em nov/26). No balanço de 30/06/2026, lucros acumulados menos distribuições somam R$ 646,3 mi (R$ 22,91/cota), mas esse número inclui ganhos de valor justo e não é caixa; o fundo não separa a reserva de caixa. O saldo de caixa em 30/11/2026 é R$ 117,6 mi (R$ 4,17/cota).",
+   "documento": "DF 06/2026, balanço; gerencial nov/26 p.8",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1331654 ; https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1399896",
+   "pagina": "6 / 8"
+  },
+  {
+   "item": "Inquilino, valor do aluguel e data de início da receita da Biosquare",
+   "achado": "O fundo não informa. O Fato Relevante de 26/03/2025 diz 'determinada empresa multinacional', locação de toda a torre (7º ao 25º andar, 39.229,18 m² BOMA), conclusão da obra prevista para o 1º trimestre de 2026, carências de aluguel e regras de confidencialidade contratuais, e que não afeta o rendimento no curto prazo. O gerencial de nov/26 não traz inquilino, valor nem início.",
+   "documento": "Fato Relevante FNET 865148 (p.1); gerencial nov/26 p.5",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=865148",
+   "pagina": "1",
+   "procuradoEm": "fato relevante, gerencial nov/26, DF 06/2026 (sem menção a Biosquare), informe trimestral 3T26, regulamento"
+  },
+  {
+   "item": "Fim da carência de juros do financiamento Bradesco",
+   "achado": "O gerencial diz 18 meses após o término da obra e 133 meses de amortização, mas o fundo não informa a data de término da obra (o Fato Relevante previa 1T2026). O financiamento não aparece no balanço de 06/2026 (sem menção a Bradesco nas notas).",
+   "documento": "Gerencial nov/26 p.5; FNET 865148",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1399896",
+   "pagina": "5",
+   "procuradoEm": "gerencial, fato relevante, DF 06/2026"
+  },
+  {
+   "item": "Extraordinário de dez/26",
+   "achado": "Ainda não anunciado (o aviso de rendimentos de dez costuma sair no último dia útil; nenhum documento novo no Fundos.NET até 26/12). Previsão: possível por conta da 2ª parcela do Athenas, sem confirmação.",
+   "documento": "comunicados/KNRI11.json (lista até 26/12/2026)",
+   "fonte": "comunicados/KNRI11.json",
+   "pagina": "-"
+  },
+  {
+   "item": "Motivo da alta de 8,1% entre 18 e 23/12/2026",
+   "achado": "O fundo não informa: nenhum fato relevante ou comunicado entre 18 e 26/12/2026 (único documento do período é a ata da AGO de 15/12, que só aprova demonstrações financeiras). Na ocasião anterior de oscilação atípica (mar/2025) a administradora e a gestora responderam à B3 que não havia fato que justificasse (FNET 863647).",
+   "documento": "comunicados/KNRI11.json; FNET 1416462; FNET 863647",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416462",
+   "pagina": "1",
+   "procuradoEm": "lista de comunicados do Fundos.NET até 26/12/2026"
+  }
+ ],
+ "dossie": {
+  "data": "2026-12-26",
+  "fontes": [
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1331654",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1205468",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1330417",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416462",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1377135",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1049012",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=865148",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=863647",
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1399896"
+  ],
+  "quemManda": {
+   "gestora": "Kinea Investimentos Ltda. (CNPJ 08.604.187/0001-44), do grupo Itaú Unibanco; o informe anual e as demonstrações financeiras não nomeiam o gestor responsável pessoa física (procurado em: informe anual 2026, regulamento, DF 06/2026, gerencial nov/26).",
+   "administradora": "Intrag Distribuidora de Títulos e Valores Mobiliários Ltda. (CNPJ 62.418.140/0001-31), do grupo Itaú",
+   "diretoraResponsavel": "Roberta Anchieta Silva (Diretora Responsável da administradora), na função desde 17/02/2021; no Itaú desde 2005, superintendente de administração fiduciária desde 2017 (informe anual 2026, competência 06/2026)",
+   "custodiante": "Itaú Unibanco S.A.; escriturador: Itaú Corretora de Valores (DF 06/2026)",
+   "auditor": "PwC no exercício encerrado em 06/2026",
+   "trocasRecentes": "Auditor: o exercício anterior foi auditado por outro auditor (nome não consta); motivo não publicado nos documentos lidos. Diretora responsável: sem troca desde 2021. O regulamento foi alterado em 27/05/2026 só para incluir a ferramenta de transparência de taxas da ANBIMA, sem mudar as características do fundo (FNET 1205464/1205468)."
+  },
+  "negociacoes": {
+   "diretoraResponsavel": "Informe anual 2026: 0 cotas detidas, 0 compradas e 0 vendidas pela diretora responsável.",
+   "gestoraEPartesLigadas": "O fundo não informa cotas detidas pela gestora ou por partes ligadas (procurado em: informe anual 2026, DF 06/2026 nota 20, gerencial nov/26, regulamento). A nota 20 diz que o fundo não fez transações com títulos e instrumentos com partes relacionadas no exercício, exceto conta corrente e liquidação no Itaú Unibanco (R$ 348 mil).",
+   "cotistas": "Informe anual 2026: 313.581 cotistas, nenhum acima de 5% das cotas; 94% das cotas com pessoas físicas e 6% com pessoas jurídicas.",
+   "observacao": "O formulário mensal 'Valores Mobiliários negociados e detidos' é de companhias abertas e não se aplica a FII."
+  },
+  "atas": [
+   {
+    "data": "2026-12-15",
+    "documento": "Ata da AGO (registrada no Fundos.NET em 18/12/2026), FNET 1416462",
+    "decidiu": "Aprovou as demonstrações contábeis e o relatório dos auditores do exercício encerrado em 30/06/2026. Nada mais foi deliberado.",
+    "oQueMuda": "Nada na gestão ou na política do fundo."
+   },
+   {
+    "data": "2026-11-11",
+    "documento": "Edital de consulta formal eletrônica, FNET 1377135",
+    "decidiu": "Convocou cotistas para aprovar as demonstrações financeiras até 14/12/2026.",
+    "oQueMuda": "Nada."
+   },
+   {
+    "data": "2025-11-27",
+    "documento": "Ata da assembleia de 27/11/2025, FNET 1049012 (a lista do Fundos.NET a rotula AGO, a ata diz Extraordinária)",
+    "decidiu": "Aprovou as demonstrações do exercício de 06/2025.",
+    "oQueMuda": "Nada."
+   }
+  ],
+  "partesRelacionadas": "DF 06/2026, nota 20: conta corrente de R$ 348 mil no Itaú Unibanco, que liquida as operações como custodiante; serviços de administração, gestão, custódia, escrituração e distribuição prestados por empresas relacionadas à administradora e à gestora; sem transações com títulos ou derivativos com partes relacionadas. O regulamento (item 5.10) permite contratar instituição do mesmo conglomerado para consultoria e coordenação de ofertas e comprar ativos estruturados por partes ligadas, com comissão 'de acordo com a prática de mercado' (FNET 1205468, p.12-13).",
+  "auditor": {
+   "atual": "PricewaterhouseCoopers Auditores Independentes Ltda., exercício 06/2026, opinião sem ressalvas; principal assunto de auditoria: existência e mensuração das propriedades para investimento (valor justo por laudos externos).",
+   "anterior": "Outro auditor, relatório de 24/09/2025 sem ressalvas; nome não consta no parecer.",
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1331654 (p.2-3)"
+  },
+  "processos": "CVM: o informe anual não registra condenação criminal nem administrativa da CVM para a diretora responsável (campos n/a). Fundo: processos cíveis e tributários, risco 'possível', valor não divulgado (DF nota 18). Nenhuma multa ou acordo da CVM aparece nos documentos lidos.",
+  "politica": "Não se aplica (FII privado, sem concessão ou controle estatal).",
+  "entrevistas": [
+   {
+    "quem": "Gestora Kinea (InfoMoney, 05/04/2025)",
+    "link": "https://www.infomoney.com.br/onde-investir/faria-lima-esta-escassa-e-pinheiros-virou-opcao-estrategica-diz-gestor-da-kinea/amp/",
+    "pontos": "Gestor fala em pré-locação de torre inteira em Pinheiros como um dos maiores contratos do mercado em cerca de 20 anos (fonte não oficial); o Fato Relevante oficial confirma a locação da torre inteira, sem nome ou valor (FNET 865148).",
+    "promessa": "Nenhuma com prazo; o Relatório Anual 2024 diz que o preço no secundário 'não reflete a qualidade da carteira' (opinião do gestor, FNET 845710)."
+   }
+  ],
+  "sinais": [
+   {
+    "sinal": "Exposição a CRI sem classificação de risco: R$ 250,0 mi (5,4% do PL) da Vert 43ª emissão/1ª série, 8,50% a.a. prefixado, devedor NK 089 Empreendimentos e Participações S.A., com garantias de imóvel e ações; fonte diz que os CRI não foram classificados por agência",
+    "gravidade": "media",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1331654 (nota 5, p.34-35)",
+    "data": "2026-06-30"
+   },
+   {
+    "sinal": "R$ 303,7 mi de vendas de imóveis a receber (6,6% do PL; CD Bandeirantes 140,4, Jundiaí 103,9, Athenas 59,5): parte do rendimento e do caixa depende de compradores pagarem parcelas futuras",
+    "gravidade": "media",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1331654 (nota 7.c)",
+    "data": "2026-06-30"
+   },
+   {
+    "sinal": "Renda mínima garantida da Torre Crystal: passivo de R$ 79,5 mi (1,73% do PL); o fundo informa consumo zero em nov/26, mas a torre é 13,6% da receita e a garantia tem prazo de 72 meses",
+    "gravidade": "media",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1331654 (nota 7.a) e https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1399896 (p.7)",
+    "data": "2026-11-30"
+   },
+   {
+    "sinal": "Biosquare: contrato com 'empresa multinacional' sem nome, valor ou data de início, com carências e confidencialidade; endereço difere entre Fato Relevante e gerencial",
+    "gravidade": "media",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=865148 e https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1399896",
+    "data": "2026-11-30"
+   },
+   {
+    "sinal": "Troca de auditor: o exercício de 06/2025 foi auditado por outro auditor (nome não consta no parecer, sem ressalvas); o de 06/2026 pela PwC, sem ressalvas, com foco em valor justo dos imóveis",
+    "gravidade": "baixa",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1331654 (p.2-3)",
+    "data": "2026-09-28"
+   },
+   {
+    "sinal": "Processos: o fundo é parte em processos cíveis e tributários, risco 'possível'; valor e número não informados",
+    "gravidade": "baixa",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1331654 (nota 18)",
+    "data": "2026-06-30"
+   },
+   {
+    "sinal": "Sem representantes de cotistas eleitos (campos em branco no informe anual); assembleia anual por consulta formal eletrônica que só aprova as demonstrações financeiras",
+    "gravidade": "baixa",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1330417 e https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1377135",
+    "data": "2026-12-15"
+   },
+   {
+    "sinal": "Taxa global de 1,11% a.a. sobre o valor de mercado (mínimo R$ 125 mil/mês) sobe com a cota; despesa de administração de R$ 48,1 mi no exercício 06/2026",
+    "gravidade": "baixa",
+    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1205468 (cap. 9) e https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1331654 (nota 14)",
+    "data": "2026-05-27"
+   }
+  ]
+ }
 }

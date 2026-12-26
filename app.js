@@ -400,7 +400,7 @@ function gerarAlertas() {
     else if (a.status === ST[1]) out.push({ id: 'q-' + a.id, n: 'warn', t: `${a.ticker} em Quarentena`, d: 'Bloqueio total: risco real (quebra, fraude, prejuízo crônico ou governança terminal) até o Comitê revisar.' });
     if (tetoEf(a) && a.preco > tetoEf(a)) out.push({ id: 't-' + a.id, n: 'warn', t: `${a.ticker} acima do preço-teto`, d: `Preço ${nf(a.preco)} > teto ${nf(tetoEf(a))}. Não comprar.` });
     if (isFII(a) && a.qtd > 0 && descoberto(a)) out.push({ id: 'c-' + a.id, n: 'warn', t: `${a.ticker}: dividendo não coberto pelo recorrente (${nf(cobertura(a) * 100, 0)}%)`, d: 'Parte do rendimento é não recorrente (ganho de capital/giro de CRI).' });
-    if (a.nota == null && (a.qtd > 0 && (a.classe === 'acoes' || a.classe === 'fiis'))) out.push({ id: 'n-' + a.id, n: 'info', t: `${a.ticker}: sem Nota do Cerrado`, d: 'Preencha na aba Cerrado para entrar no ranking.' });
+    if (a.nota == null && (a.qtd > 0 && (a.classe === 'acoes' || a.classe === 'fiis'))) out.push({ id: 'n-' + a.id, n: 'info', t: `${a.ticker}: sem Nota do Cerrado`, d: 'Preencha na aba Análise para entrar no ranking.' });
   }
   const PV = provCalc();
   // Proventos: anúncio NÃO vira alerta nem notificação do sistema aqui (o push é do servidor, ntfy); fica na Central (aba 2).
@@ -429,7 +429,7 @@ const TABS = [
   ['Carteira', 'M4 20V10M10 20V4M16 20v-8M22 20H2'],
   ['Proventos', 'M12 3v18M16 7.5c0-1.7-1.8-2.5-4-2.5s-4 1-4 2.8 1.8 2.4 4 3 4 1.3 4 3.2-1.8 2.9-4 2.9-4-.9-4-2.5'],
   ['Aporte', 'M12 5v14M5 12h14'],
-  ['Cerrado', 'M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6'],
+  ['Análise', 'M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6'],
   ['Alertas', 'M6 9a6 6 0 0 1 12 0c0 6 3 7 3 7H3s3-1 3-7M10 20a2 2 0 0 0 4 0']];
 let tab = 0;
 // ── Apresentação: ícones SVG (traço) e cartões de alerta com manchete em linguagem simples. Nada aqui calcula ou decide. ──
@@ -453,11 +453,11 @@ function manchete(a) {
     ['a-', () => ({ eb: 'Excesso na classe', h: `${cl(id.slice(2))} acima do limite: segure novos aportes aqui`, go: 2, gl: 'Ver aporte' })],
     ['s-', () => a.n === 'danger' ? { eb: 'Concentração', h: `Setor ${id.slice(2)} pesado demais: não aporte mais nele` } : { eb: 'Para saber', h: `Setor ${id.slice(2)} chegando perto do limite` }],
     ['ca-', () => a.n === 'danger' ? { eb: 'Concentração', h: `${at(id.slice(3))} já pesa demais na carteira: não compre mais` } : { eb: 'Para saber', h: `${at(id.slice(3))} chegando perto do limite por ativo` }],
-    ['f-', () => ({ eb: 'Risco · fundamentos', h: `${at(id.slice(2))}: os fundamentos pioraram — avaliar venda com o Comitê`, go: 3, gl: 'Abrir Cerrado' })],
-    ['q-', () => ({ eb: 'Quarentena', h: `${at(id.slice(2))} em quarentena: compras suspensas até o Comitê revisar`, go: 3, gl: 'Abrir Cerrado' })],
+    ['f-', () => ({ eb: 'Risco · fundamentos', h: `${at(id.slice(2))}: os fundamentos pioraram — avaliar venda com o Comitê`, go: 3, gl: 'Abrir Análise' })],
+    ['q-', () => ({ eb: 'Quarentena', h: `${at(id.slice(2))} em quarentena: compras suspensas até o Comitê revisar`, go: 3, gl: 'Abrir Análise' })],
     ['t-', () => ({ eb: 'Preço esticado', h: `${at(id.slice(2))} está caro agora: não compre acima do preço-teto` })],
     ['c-', () => ({ eb: 'Atenção', h: `${at(id.slice(2))}: parte do rendimento não se repete todo mês` })],
-    ['n-', () => ({ eb: 'Pendência', h: `${at(id.slice(2))} ainda sem nota do Cerrado`, go: 3, gl: 'Abrir Cerrado' })],
+    ['n-', () => ({ eb: 'Pendência', h: `${at(id.slice(2))} ainda sem nota do Cerrado`, go: 3, gl: 'Abrir Análise' })],
     ['pg:', () => ({ eb: 'Boa notícia', h: `Provento confirmado: ${tkT} vai pagar`, go: 1, gl: 'Abrir Proventos' })],
     ['mon-', () => ({ eb: 'Monitoramento', h: 'O robô de proventos está com problema', go: 1, gl: 'Ver painel' })],
     ['pnl', () => ({ eb: 'Novidades', h: 'Há novidades de proventos para você ler', go: 1, gl: 'Abrir Central' })],
@@ -727,9 +727,9 @@ function abrirAtivo(id) {
     val = `<h3>Valuation do Comitê</h3><div class="dkp">${k('Nota', f.nota)}${k('Preço-teto', f.teto, 'preço-base ' + f.preco)}${isAcao(a) ? k('DCF (justo)', f.dcf, 'máx. compra ' + f.max) + k('P/L · P/VP', f.pl + ' · ' + f.pvp) + k('Bazin', f.bazin, 'DY 12m ' + f.dy) + k('Graham', f.graham, 'ROE 12m ' + f.roe12) : k('P/VP real', f.pvp, 'VP/cota ' + f.vp) + k('Valor justo', f.dcf, 'máx. compra ' + f.max) + k('Yield recorrente', f.dyRec, 'pago ' + f.dyPago) + k('Cobertura', f.cob, 'vacância ' + f.vac)}</div>`;
   }
   const body = `<div class="dh">${logoHTML(a.ticker, 'lg')}<div><b>${esc(a.ticker)}</b><small>${esc(nomeCl)}${a.setor && a.setor !== '—' ? ' · ' + esc(a.setor) : ''}</small></div><div style="margin-left:auto">${badgeHTML(a)}</div></div>
+    ${isAcao(a) ? `<button class="btn pa-abrir" data-pagacao>Página completa da ação · gráficos e análise ›</button>` : a.classe === 'fiis' ? `<button class="btn pa-abrir" data-pagacao>Página completa do fundo · imóveis, contratos e análise ›</button>` : ''}
     ${perfilHTML(a.ticker)}
     ${detPosicaoHTML(a, T)}
-    ${isAcao(a) ? `<button class="btn pa-abrir" data-pagacao>Página completa da ação · gráficos e análise ›</button>` : a.classe === 'fiis' ? `<button class="btn pa-abrir" data-pagacao>Página completa do fundo · imóveis, contratos e análise ›</button>` : ''}
     ${pesosHTML(a)}${val}${valHTML(a)}`;
   const sh = sheet('Detalhes da posição', body, null); detBind(sh, a);
   const bp = $('[data-pagacao]', sh); if (bp) bp.onclick = () => abrirPaginaAcao(a);
@@ -946,9 +946,9 @@ function rTabela(el) {
 }
 function menuAtivo(id) {
   const a = S.ativos.find(k => k.id === id); if (!a) return;
-  sheet(a.ticker, `<div class="mnl"><button data-m="det">${svgI('info')} Ver detalhe completo</button><button data-m="lanc">${svgI('plus')} Lançar compra/venda de ${esc(a.ticker)}</button>${isAcao(a) || isFII(a) ? `<button data-m="cer">${svgI('ok')} Abrir análise no Cerrado</button>` : ''}</div>`, null);
+  sheet(a.ticker, `<div class="mnl"><button data-m="det">${svgI('info')} Ver detalhe completo</button><button data-m="lanc">${svgI('plus')} Lançar compra/venda de ${esc(a.ticker)}</button>${isAcao(a) || isFII(a) ? `<button data-m="pag">${svgI('ok')} Página completa · gráficos e análise</button>` : ''}</div>`, null);
   const sh = $('#sheet'), fecha = () => { const x = $('[data-x]', sh); if (x) x.click(); };
-  $$('[data-m]', sh).forEach(b => b.onclick = () => { const m = b.dataset.m; fecha(); setTimeout(() => m === 'det' ? abrirAtivo(id) : m === 'lanc' ? lancSheet(a.ticker) : go(3), 230); });
+  $$('[data-m]', sh).forEach(b => b.onclick = () => { const m = b.dataset.m; fecha(); setTimeout(() => m === 'det' ? abrirAtivo(id) : m === 'lanc' ? lancSheet(a.ticker) : m === 'pag' ? abrirPaginaAcao(a) : go(3), 230); });
 }
 function tbInfo() {
   const R = resumo(), x = R.byId[posCl], ats = S.ativos.filter(a => a.classe === posCl && a.qtd > 0), c = ats.reduce((s, a) => s + custoAt(a), 0), v = ats.reduce((s, a) => s + vAt(a), 0), RT = rentRes();
@@ -2271,7 +2271,7 @@ function aplicarCompras() {
 let fq = '', fc = '';
 function r3() {
   const opts = S.ativos.map(a => `<option>${esc(a.ticker)}</option>`).join('');
-  $('#t4').innerHTML = `<div class="card"><h2>Comitê & Diagrama do Cerrado</h2><div class="g2"><input id="q" type="search" placeholder="Buscar ticker, setor, status…" value="${esc(fq)}"><select id="qc"><option value="">Todas as classes</option>${S.classes.map(c => `<option value="${c.id}" ${fc === c.id ? 'selected' : ''}>${esc(c.nome)}</option>`).join('')}</select></div></div>
+  $('#t4').innerHTML = `<div class="card"><h2>Análise dos ativos</h2><p class="sm mut" style="margin:-6px 0 10px">Toque numa ação ou num FII para abrir a página completa (gráficos, indicadores, portfólio, comunicados e a conversa do analista).</p><div class="g2"><input id="q" type="search" placeholder="Buscar ticker, setor, status…" value="${esc(fq)}"><select id="qc"><option value="">Todas as classes</option>${S.classes.map(c => `<option value="${c.id}" ${fc === c.id ? 'selected' : ''}>${esc(c.nome)}</option>`).join('')}</select></div></div>
     <div id="list"></div>
     <div class="card"><h2>Pareceres Bull vs. Bear</h2>
     <div class="g2"><label>Ativo<select id="pT"><option>Geral / Carteira</option>${opts}</select></label><label>Conclusão<input id="pC" placeholder="Comprar / Manter / Evitar…"></label></div>
@@ -2334,6 +2334,7 @@ function lista() {
     return `<div class="acard ${stCls(a.status)} ${over ? 'over' : ''}" data-id="${esc(a.id)}"><details${abertosCerr.has(a.id) ? ' open' : ''}><summary class="ac-s">${logoHTML(a.ticker)}<div class="ac-m"><b>${esc(a.ticker)}</b><small>${a.setor !== '—' ? esc(a.setor) : esc(cn(a.classe))}${a.qtd ? ' · ' + brl(vAt(a)) : ' · radar'}</small></div><div class="ac-r"><b>${a.nota != null ? 'Nota ' + nf(a.nota, 1) : ''}</b>${ver}</div></summary>
     <div class="ac-b"><div style="margin:0 0 6px">${badgeHTML(a)}</div>${pesosHTML(a)}${body}${info ? `<div class="sm mut" style="margin:6px 0">${info}</div>` : ''}${over ? '<div class="sm" style="color:var(--warn);margin:2px 0 6px"><i class="dot warn"></i>Preço acima do teto: aguardar</div>' : ''}${valHTML(a)}</div></details></div>`;
   }).join('') || '<p class="mut">Nada encontrado.</p>';
+  $$('#list .acard > details > summary').forEach(s => s.onclick = e => { const a = S.ativos.find(k => k.id === s.closest('.acard').dataset.id); if (a && (isAcao(a) || isFII(a))) { e.preventDefault(); abrirPaginaAcao(a); } });
   $$('#list .acard > details').forEach(d => d.ontoggle = () => { const id = d.parentElement.dataset.id; if (d.open) abertosCerr.add(id); else abertosCerr.delete(id); });
   $$('#list [data-f]').forEach(inp => inp.onchange = () => {
     const a = S.ativos.find(k => k.id === inp.closest('.acard').dataset.id), f = inp.dataset.f;

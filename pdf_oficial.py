@@ -16,7 +16,7 @@ Leia as partes com a ferramenta Read SEM o parametro pages (assim ela ve texto e
   desafio), sai com erro e o especialista usa o PDF do site de RI oficial.
 Nada aqui vai para o git. Fotos so entram no app com autorizacao do dono.
 """
-import sys, os, re, json, datetime, urllib.request
+import sys, os, re, json, datetime, urllib.request, urllib.error
 import pypdf, zlib, struct
 
 def png(w, h, canais, px):
@@ -50,8 +50,19 @@ def main():
                 sys.exit(0)
     if re.match(r'^https://', fonte):
         req = urllib.request.Request(fonte, headers={'User-Agent': 'HoldingPP-leitor-pdf/1.0'})
-        with urllib.request.urlopen(req, timeout=120) as r:
-            dados = r.read(); tipo = r.headers.get('Content-Type', '')
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                dados = r.read(); tipo = r.headers.get('Content-Type', '')
+        except urllib.error.URLError as e:
+            # Alguns RIs (ri.bb.com.br, ri.itausa.com.br) mandam a cadeia de certificado incompleta: o Python nao completa,
+            # o curl do Windows completa pelo repositorio do sistema. A verificacao continua LIGADA nos dois (nunca -k).
+            if 'CERTIFICATE_VERIFY_FAILED' not in str(e): raise
+            import subprocess, tempfile
+            tmp = tempfile.NamedTemporaryFile(delete=False, suffix='.pdf'); tmp.close()
+            p = subprocess.run(['curl', '-sS', '-L', '--fail', '--max-time', '120', '-A', 'HoldingPP-leitor-pdf/1.0', '-o', tmp.name, '-w', '%{content_type}', fonte], capture_output=True, text=True)
+            if p.returncode != 0: print('ERRO: certificado nao confere nem pelo curl:', p.stderr.strip()); sys.exit(4)
+            dados = open(tmp.name, 'rb').read(); tipo = p.stdout.strip(); os.remove(tmp.name)
+            print('aviso: baixado pelo curl (cadeia de certificado do site incompleta para o Python; verificacao ligada).')
         if not dados.startswith(b'%PDF'):
             print(f'ERRO: a fonte nao devolveu PDF (Content-Type {tipo!r}). Se for pagina de verificacao, NAO contorne: use o PDF do site de RI oficial.')
             sys.exit(3)
@@ -63,17 +74,22 @@ def main():
         if not dados.startswith(b'%PDF'): print('ERRO: arquivo nao e PDF.'); sys.exit(3)
         open(arq, 'wb').write(dados)
     r = pypdf.PdfReader(arq); n = len(r.pages)
-    partes = []; falhas = []
-    def gravar(ini, fim):
+    partes = []; falhas = []; semLinks = 0
+    def gravar(ini, fim, semLinks=False):
         w = pypdf.PdfWriter()
-        for k in range(ini, fim): w.add_page(r.pages[k])
+        for k in range(ini, fim):
+            pg = r.pages[k]
+            if semLinks and '/Annots' in pg: del pg['/Annots']   # anotacao de link malformada (ex.: /A = numero, ITR da Porto) derruba o add_page; link nao faz falta para leitura
+            w.add_page(pg)
         p = os.path.join(dest, f'{rot}_p{ini+1:02d}-{fim:02d}.pdf'); w.write(p); return p
     for ini in range(0, n, 10):
         fim = min(ini + 10, n)
         try: partes.append(gravar(ini, fim))
-        except Exception as e:
-            for k in range(ini, fim):
-                try: partes.append(gravar(k, k + 1))
+        except Exception:
+            try: partes.append(gravar(ini, fim, True)); semLinks += 1; continue   # mesmo corte de 10 paginas, so sem os links defeituosos
+            except Exception: pass
+            for k in range(ini, fim):                                              # ultimo recurso: pagina a pagina
+                try: partes.append(gravar(k, k + 1, True)); semLinks += 1
                 except Exception as e2: falhas.append({'pagina': k + 1, 'erro': str(e2)[:200]})
     fdir = os.path.join(dest, rot + '_fotos'); os.makedirs(fdir, exist_ok=True)
     fotos = []
@@ -107,10 +123,10 @@ def main():
                 continue
             fotos.append({'pagina': i + 1, 'arquivo': fn, 'nome': os.path.basename(fn), 'indiceAntigo': ant, 'largura': w, 'altura': h, 'bytes': len(raw)})
     ind = {'ticker': t, 'rotulo': rot, 'origem': fonte, 'baixadoEm': datetime.datetime.now().isoformat(timespec='seconds'),
-           'pdf': arq, 'paginas': n, 'partes': partes, 'paginasQueNaoCortaram': falhas, 'fotos': fotos,
+           'pdf': arq, 'paginas': n, 'partes': partes, 'paginasQueNaoCortaram': falhas, 'partesSemLinks': semLinks, 'fotos': fotos,
            'aviso': 'Arquivos locais (fora do git). Leia cada parte com a ferramenta Read. Fotos so vao para o app com autorizacao do dono.'}
     json.dump(ind, open(os.path.join(dest, rot + '_indice.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print(f'OK {t} {rot}: {n} paginas, {len(partes)} partes, {len(fotos)} fotos' + (f', {len(falhas)} paginas nao cortaram (ver indice; leia o PDF inteiro pelo caminho em pdf)' if falhas else ''))
+    print(f'OK {t} {rot}: {n} paginas, {len(partes)} partes, {len(fotos)} fotos' + (f' ({semLinks} parte(s) cortada(s) sem os links do PDF, que eram defeituosos)' if semLinks else '') + (f', {len(falhas)} paginas nao cortaram (ver indice; leia o PDF inteiro pelo caminho em pdf)' if falhas else ''))
     for p in partes: print('  parte', p)
     print('  indice', os.path.join(dest, rot + '_indice.json'))
 
