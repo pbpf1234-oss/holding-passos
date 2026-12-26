@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-26T02:41:23.200Z",
+ "geradoEm": "2026-12-26T03:58:52.291Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
@@ -8,34 +8,34 @@
  "saude": {
   "status": "atualizado",
   "rotulo": "Atualizado nas fontes monitoradas",
-  "ultimaExecucao": "2026-12-26T02:41:23.200Z",
-  "ultimaExecucaoOk": "2026-12-26T02:41:23.200Z",
-  "proximaExecucaoPrevista": "2026-12-26T03:15:00.000Z",
+  "ultimaExecucao": "2026-12-26T03:58:52.291Z",
+  "ultimaExecucaoOk": "2026-12-26T03:58:52.291Z",
+  "proximaExecucaoPrevista": "2026-12-26T12:15:00.000Z",
   "ativosMonitorados": 25,
   "fontes": {
    "b3": {
     "ok": true,
     "chamadas": 25,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-26T02:41:53.767Z",
+    "ultimaConsultaOk": "2026-12-26T03:59:23.992Z",
     "ultimoErro": null,
-    "msTotal": 5369
+    "msTotal": 6217
    },
    "cvm_rad": {
     "ok": true,
     "chamadas": 15,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-26T02:41:39.003Z",
+    "ultimaConsultaOk": "2026-12-26T03:59:08.945Z",
     "ultimoErro": null,
-    "msTotal": 2360
+    "msTotal": 2620
    },
    "fundosnet": {
     "ok": true,
     "chamadas": 10,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-26T02:41:53.230Z",
+    "ultimaConsultaOk": "2026-12-26T03:59:23.459Z",
     "ultimoErro": null,
-    "msTotal": 5663
+    "msTotal": 5674
    },
    "yahoo": {
     "ok": null,
@@ -135,6 +135,16 @@
     "avisosEnviados": 0,
     "falhas": 0,
     "execucoes": 18
+   },
+   "2026-12-26": {
+    "novos": 0,
+    "atrasados": 0,
+    "semDataOficial": 0,
+    "atualizacoes": 0,
+    "historicos": 0,
+    "avisosEnviados": 0,
+    "falhas": 0,
+    "execucoes": 1
    }
   },
   "hoje": {
@@ -145,7 +155,7 @@
    "historicos": 0,
    "avisosEnviados": 0,
    "falhas": 0,
-   "execucoes": 18
+   "execucoes": 1
   },
   "ontem": {
    "novos": 0,
@@ -155,7 +165,7 @@
    "historicos": 0,
    "avisosEnviados": 0,
    "falhas": 0,
-   "execucoes": 16
+   "execucoes": 18
   },
   "tempoMedioDeteccaoMin": 11683,
   "avisosIncertos": 0,
