@@ -2795,8 +2795,9 @@ function aplicarDados(j) {
     for (const k of ['graham', 'pvpAuto', 'dy', 'd12', 'justo', 'bazin', 'pvp', 'radar']) delete a[k]; // 'radar' sai quando o ativo ganha posição
     Object.assign(a, u, { id }); a.qtdBase = a.qtd ?? 0; a.pmBase = a.pm ?? null;
     if (!(a.precoVivoEm && Date.parse(a.precoVivoEm) > tPreco)) { const tv = Date.parse(a.precoVivoEm); a.vivoPiso = Math.max(Number.isFinite(tv) ? tv : 0, Number.isFinite(tPreco) ? tPreco : 0, +a.vivoPiso || 0) || null; a.precoVivo = null; a.precoVivoEm = null; }   // a base prevalece sobre o que é mais velho que o preço dela; piso inclui o instante do preço-base // cotação ao vivo mais velha que a base sai; a mais nova fica
-    a.divs = u.divs || keep.divs || []; a.prev = keep.prev ?? null;
-    if (a.ticker === 'BTC') { const tb = tRef(u.precoEm); if (keep.precoEm > tb && keep.preco > 0) { a.preco = keep.preco; a.precoEm = keep.precoEm; } else a.precoEm = Number.isFinite(tb) ? tb : null; }   // BTC ao vivo mais novo que o preço da base fica
+    a.divs = u.divs || keep.divs || []; let vivoFica = a.precoVivo != null;
+    if (a.ticker === 'BTC') { const tb = tRef(u.precoEm); if (keep.precoEm > tb && keep.preco > 0) { a.preco = keep.preco; a.precoEm = keep.precoEm; vivoFica = true; } else a.precoEm = Number.isFinite(tb) ? tb : null; }
+    a.prev = vivoFica ? (keep.prev ?? null) : null;   // Lince 21: o fechamento anterior só vale junto da cotação ao vivo da mesma referência; base nova sem vivo = sem "Hoje"   // BTC ao vivo mais novo que o preço da base fica
   }
   S.ativos = S.ativos.filter(a => ids.has(a.id) || (a.alvo && !(a.qtd > 0))); // posições fora do arquivo saem; lista-alvo fica
   const arr = x => Array.isArray(x) ? x : x ? [x] : [];

@@ -109,6 +109,7 @@ button { font: inherit; }
 .btn.ghost { background: rgb(var(--fg-rgb) / .045); color: var(--tx); border: 1px solid var(--line2); box-shadow: none; }
 .btn.ghost:hover { background: rgb(var(--fg-rgb) / .08); filter: none; }
 .btn.warn { background: var(--warn); color: #fff; }
+:root[data-theme=dark] .btn.warn { color: #1a1205; }   /* amarelo claro do tema escuro: texto escuro (contraste > 9:1) */
 .btn.bad { background: transparent; color: var(--bad); border: 1px solid rgb(var(--bad-rgb) / .45); box-shadow: none; }
 .btn.sm { min-height: 34px; padding: 6px 12px; font-size: var(--t-sm); border-radius: var(--r-sm); font-weight: 600; }
 .btn.sm svg { width: 15px; height: 15px; }
@@ -612,7 +613,7 @@ details.res-it a { color: var(--em); }
 
 /* ── Adicionar ativo (tela cheia) + aba Lançamentos ── */
 body.addpg-on { overflow: hidden; }
-.addpg { position: fixed; inset: 0; z-index: 40; background: var(--bg); overflow-y: auto; -webkit-overflow-scrolling: touch; animation: addIn .2s var(--ease); }
+.addpg { position: fixed; inset: 0; z-index: 40; background: var(--bg); overflow-y: auto; overflow-x: hidden; overscroll-behavior-x: none; -webkit-overflow-scrolling: touch; animation: addIn .2s var(--ease); }
 @keyframes addIn { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .addpg { animation: none; } }
 .add-top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 8px; padding: calc(10px + var(--safe-t)) 12px 10px; background: var(--bg); border-bottom: 1px solid var(--line); }
@@ -660,7 +661,9 @@ body.addpg-on { overflow: hidden; }
 .tb tr[data-lr] { cursor: pointer; }
 
 /* ── Mais (IR, DARF, agenda, notificações, metas, rankings, calculadora) + Detalhes da posição ── */
-.pg-body { max-width: 720px; margin: 0 auto; padding: 12px 12px calc(28px + var(--safe-b)); }
+.pg-body { max-width: 720px; margin: 0 auto; padding: 12px 12px calc(28px + var(--safe-b)); overflow-wrap: break-word; }
+/* tela cheia (Mais): faixas de pílulas/filtros sangram só os 12px do respiro da página, não os 16px da aba (a tela corria para o lado) */
+.pg-body .cpills, .pg-body .fil { margin-left: -12px; margin-right: -12px; padding-left: 12px; padding-right: 12px; }
 .mais-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 8px; }
 @media (min-width: 640px) { .mais-g { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .mais-c { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; margin: 0; padding: 14px; border: 0; font: inherit; color: var(--fg); cursor: pointer; min-height: 118px; }
