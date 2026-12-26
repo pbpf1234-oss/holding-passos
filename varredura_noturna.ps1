@@ -6,7 +6,7 @@
 # Duas etapas (revisao do Lince, 26/12/2026): o LANCADOR (esta copia, na pasta do dono) nunca mexe nos arquivos do dono; ele so
 # faz git fetch, prepara uma WORKTREE EXCLUSIVA do robo ($env:LOCALAPPDATA\HoldingPP\robo) no estado exato do GitHub e chama a
 # copia do script que esta nela (-NaWorktree). A rodada inteira (Claude, validador, descarte, commit, push) acontece so na worktree.
-param([ValidateSet('auto', 'diario', 'mensal')][string]$Modo = 'auto', [switch]$SemPush, [switch]$NaWorktree, [string]$LogFile = '', [string]$Token = '')
+param([ValidateSet('auto', 'diario', 'mensal')][string]$Modo = 'auto', [switch]$SemPush, [switch]$NaWorktree, [string]$LogFile = '', [string]$Token = '', [string]$Comum = '')
 
 $ErrorActionPreference = 'Continue'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -81,11 +81,12 @@ function Teste-Worktree([string]$dir, [string]$comumEsperado) {
 # se o rebase der conflito ou se o validador nao der ZERO no resultado combinado
 function Encaixar-E-Validar([string]$dir, [bool]$comRelatorio) {
   git -C $dir fetch origin 2>&1 | ForEach-Object { Log ('git: ' + $_) }; if ($LASTEXITCODE -ne 0) { return 'git fetch falhou' }
-  $mb = @(git -C $dir merge-base HEAD origin/main 2>$null)[0]; if ($LASTEXITCODE -ne 0 -or -not $mb) { return 'merge-base falhou' }
-  $mud = @(git -C $dir diff --name-only $mb origin/main 2>$null); if ($LASTEXITCODE -ne 0) { return 'git diff falhou' }
+  $rem = @(git -C $dir rev-parse origin/main 2>$null)[0]; if ($LASTEXITCODE -ne 0 -or -not ([string]$rem -match '^[0-9a-f]{40}$')) { return 'rev-parse origin/main falhou' }   # revisao conferida fica fixa (fetch concorrente nao troca)
+  $mb = @(git -C $dir merge-base HEAD $rem 2>$null)[0]; if ($LASTEXITCODE -ne 0 -or -not $mb) { return 'merge-base falhou' }
+  $mud = @(git -C $dir diff --name-only $mb $rem 2>$null); if ($LASTEXITCODE -ne 0) { return 'git diff falhou' }
   $crit = @($mud | Where-Object { @('premissas.json', 'carteira_dados.json', 'relatorio_aporte_mensal.md', 'valuation.ps1') -contains $_ -or $_ -like 'conhecimento/*' -or $_ -like 'pareceres/especialistas/*' })
   if ($crit) { return ('o GitHub mudou arquivos da rodada durante a execucao: ' + ($crit -join ', ')) }
-  git -C $dir rebase origin/main 2>&1 | ForEach-Object { Log ('git: ' + $_) }
+  git -C $dir rebase $rem 2>&1 | ForEach-Object { Log ('git: ' + $_) }
   if ($LASTEXITCODE -ne 0) { git -C $dir rebase --abort 2>&1 | Out-Null; return 'conflito no rebase' }
   $va = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $dir 'validar_dados.ps1')); if (-not $comRelatorio) { $va += '-SemRelatorio' }
   $vo = & powershell @va 2>&1 | Out-String; $vr = $LASTEXITCODE; Add-Content -Path $log -Value $vo -Encoding UTF8
@@ -119,13 +120,17 @@ if (-not $NaWorktree) {
   if ([int]$aheadTxt -gt 0) {
     if ($SemPush) { Falha-Lancador "Ha $aheadTxt commit(s) do robo pendentes e -SemPush nao envia nada; a worktree ficou como estava." }
     Log "$aheadTxt commit(s) do robo ainda nao enviados - encaixando e revalidando"
-    git -C $wt branch -f backup-robo HEAD 2>&1 | Out-Null
+    $shaPend = @(git -C $wt rev-parse HEAD 2>$null)[0]
+    $bk = 'backup-robo-' + (Get-Date).ToString('yyyyMMdd-HHmmss')
+    git -C $wt branch $bk HEAD 2>&1 | ForEach-Object { Log ('git: ' + $_) }
+    $shaBk = @(git -C $wt rev-parse --verify -q $bk 2>$null)[0]
+    if (-not $shaPend -or $shaBk -ne $shaPend) { Falha-Lancador "Nao consegui guardar a copia do commit pendente do robo ($bk); nada foi limpo." }
     $msgPend = (@(git -C $wt log -1 --format=%s 2>$null)[0])
     $erroEnc = Encaixar-E-Validar $wt ([string]$msgPend -match 'Comite Mensal')
     if ($erroEnc) {
       # dado velho que nao encaixa nao e publicado; a copia fica no ramo backup-robo e a rodada de hoje recomeca do GitHub
       Log "Commit pendente descartado: $erroEnc"
-      Send-Ntfy 'Holding PP - commit antigo do robo descartado' ("Um commit de rodada anterior nao foi enviado ($erroEnc). Copia no ramo backup-robo; a rodada de hoje recomeca do GitHub.") 3 @('warning')
+      Send-Ntfy 'Holding PP - commit antigo do robo descartado' ("Um commit de rodada anterior nao foi enviado ($erroEnc). Copia no ramo $bk; a rodada de hoje recomeca do GitHub.") 3 @('warning')
     } else {
       git -C $wt push origin HEAD:main 2>&1 | ForEach-Object { Log ('git: ' + $_) }
       if ($LASTEXITCODE -ne 0) { Falha-Lancador "Ha $aheadTxt commit(s) do robo nao enviados e o push falhou (credenciais?)." }
@@ -140,11 +145,38 @@ if (-not $NaWorktree) {
   $tok = [guid]::NewGuid().ToString('N'); $tokArq = Join-Path (Split-Path $wt -Parent) 'rodada.token'
   [IO.File]::WriteAllText($tokArq, $tok)
   $filho = Join-Path $wt 'varredura_noturna.ps1'
-  $args2 = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $filho, '-Modo', $Modo, '-NaWorktree', '-LogFile', $log, '-Token', $tok)
+  $args2 = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $filho, '-Modo', $Modo, '-NaWorktree', '-LogFile', $log, '-Token', $tok, '-Comum', $comum)
   if ($SemPush) { $args2 += '-SemPush' }
+  # o filho e TUDO o que ele abrir (Claude, node, git) ficam num Job do Windows que morre junto com este lancador:
+  # se o lancador cair, a rodada cai inteira e a trava liberada nunca deixa uma segunda rodada limpar a primeira em andamento
+  try {
+    Add-Type -ErrorAction Stop -TypeDefinition @'
+using System; using System.Runtime.InteropServices;
+public static class JobRobo {
+  [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)] static extern IntPtr CreateJobObject(IntPtr a, string n);
+  [DllImport("kernel32.dll", SetLastError = true)] static extern bool SetInformationJobObject(IntPtr h, int c, IntPtr i, uint l);
+  [DllImport("kernel32.dll", SetLastError = true)] static extern bool AssignProcessToJobObject(IntPtr j, IntPtr p);
+  [StructLayout(LayoutKind.Sequential)] struct BASIC { public long a; public long b; public uint LimitFlags; public UIntPtr c; public UIntPtr d; public uint e; public UIntPtr f; public uint g; public uint h; }
+  [StructLayout(LayoutKind.Sequential)] struct IOC { public ulong a, b, c, d, e, f; }
+  [StructLayout(LayoutKind.Sequential)] struct EXT { public BASIC B; public IOC I; public UIntPtr p1, p2, p3, p4; }
+  public static IntPtr Criar() {
+    IntPtr j = CreateJobObject(IntPtr.Zero, null); if (j == IntPtr.Zero) return IntPtr.Zero;
+    EXT x = new EXT(); x.B.LimitFlags = 0x2000; int n = Marshal.SizeOf(typeof(EXT)); IntPtr p = Marshal.AllocHGlobal(n);
+    try { Marshal.StructureToPtr(x, p, false); if (!SetInformationJobObject(j, 9, p, (uint)n)) return IntPtr.Zero; } finally { Marshal.FreeHGlobal(p); }
+    return j;
+  }
+  public static bool Vincular(IntPtr j, IntPtr proc) { return AssignProcessToJobObject(j, proc); }
+}
+'@
+  } catch { Falha-Lancador ('Nao consegui preparar o vinculo do robo com o lancador (Add-Type): ' + $_.Exception.Message) }
+  $job = [JobRobo]::Criar()
+  if ($job -eq [IntPtr]::Zero) { Falha-Lancador 'Nao consegui criar o Job do Windows para a rodada.' }
+  $argTxt = ($args2 | ForEach-Object { if ($_ -match '[\s"]' -or $_ -eq '') { '"' + ($_ -replace '"', '\"') + '"' } else { $_ } }) -join ' '
   Log "Rodada na worktree exclusiva: $wt"
-  & powershell @args2
-  $rcFilho = $LASTEXITCODE
+  $proc = Start-Process -FilePath 'powershell.exe' -ArgumentList $argTxt -NoNewWindow -PassThru
+  if (-not [JobRobo]::Vincular($job, $proc.Handle)) { try { $proc.Kill() } catch { }; Falha-Lancador 'Nao consegui vincular a rodada ao lancador; rodada interrompida antes de comecar.' }
+  $proc.WaitForExit()
+  $rcFilho = $proc.ExitCode
   Remove-Item -LiteralPath $tokArq -Force -ErrorAction SilentlyContinue
   try { $trava.ReleaseMutex() } catch { }
   exit $rcFilho
@@ -157,7 +189,8 @@ if ($livre) { try { $trava.ReleaseMutex() } catch { }; Log 'Rodada chamada sem o
 $tokArq = Join-Path (Split-Path $root -Parent) 'rodada.token'
 $tokOk = $false; try { $tokOk = $Token -and ((Test-Path $tokArq) -and ([IO.File]::ReadAllText($tokArq).Trim() -eq $Token)) } catch { $tokOk = $false }
 if (-not $tokOk) { Log 'Rodada sem o codigo do lancador atual - abortando'; Send-Ntfy 'Holding PP - robo falhou' 'A rodada so roda chamada pelo lancador em andamento. Nada foi alterado.' 4 @('warning'); exit 1 }
-$erroWt = Teste-Worktree $root ''
+if (-not $Comum) { Log 'Rodada sem o repositorio esperado - abortando'; exit 1 }
+$erroWt = Teste-Worktree $root $Comum
 if ($erroWt) { Log "Rodada fora da worktree exclusiva ($erroWt) - abortando"; Send-Ntfy 'Holding PP - robo falhou' 'A rodada so roda na worktree exclusiva do robo. Nada foi alterado.' 4 @('warning'); exit 1 }
 # worktree exclusiva: ninguem mais escreve aqui, entao descartar = voltar tudo ao commit do inicio
 function Descartar-Rodada {
