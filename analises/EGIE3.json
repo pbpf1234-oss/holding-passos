@@ -20,7 +20,7 @@
       "A oferta de ações de julho de 2026 aumentou o número de ações em 24% (de 1.142 milhões para 1.416 milhões). Cada ação passou a ter uma fatia menor do lucro. A oferta foi feita a R$ 30,50, mas a ação vale R$ 26,19 hoje (fonte não oficial), ou seja, quem subscreveu está perdendo 14%.",
       "O retorno sobre o patrimônio caiu. O release traz ROE ajustado de 18,1%, mas a conta da casa (lucro por ação ÷ patrimônio por ação, já com as ações novas) dá 13,8%, abaixo dos 14% que a casa exige de retorno.",
       "O curtailment subiu para 26%. É a energia de usinas eólicas e solares que não pôde ser entregue à rede por limite de transmissão ou de demanda. Esse risco vale também para as usinas novas.",
-      "O preço da energia nova está baixo. O preço spot (à vista) no Sudeste e Sul está em torno de R$ 100/MWh (fonte não oficial), bem abaixo dos R$ 201,77 que a empresa recebe hoje. Se os contratos de 2028 a 2030 forem fechados perto desse valor, o lucro cai.",
+      "O preço da energia nova está baixo. O preço spot (à vista) no Sudeste e Sul está em torno de R$ 129/MWh na média do 3T26 (PLD médio do release 3T26, contra R$ 240 a R$ 253 no 3T25); cotações de dezembro perto de R$ 100/MWh vêm de fonte não oficial, bem abaixo dos R$ 201,77 que a empresa recebe hoje. Se os contratos de 2028 a 2030 forem fechados perto desse valor, o lucro cai.",
       "A dívida líquida é de R$ 25,3 bilhões (3,1x o Ebitda). O retorno sobre o capital investido (ROIC) caiu de 15,1% para 12,9%.",
       "O lucro por ação ficou mais baixo: R$ 2,07 por ação em 12 meses (ajustado), contra R$ 2,78 que a CVM calcula com o lucro contábil dividido pelas ações novas. A diferença não foi aberta item a item."
     ],
@@ -92,7 +92,7 @@
       "Outras réguas da casa: o Bazin (dividendo de R$ 1,10 (fonte não oficial) dividido por 6% de rendimento mínimo) dá R$ 18,33, e o Graham (conta que cruza lucro e patrimônio) dá R$ 26,48. O Graham fica quase igual ao preço, mas a regra da casa é usar o menor entre o Bazin e o DCF com margem, que é o R$ 12,19.",
       "O ROE de 13,75% fica abaixo do Ke de 14%. Isso é importante: se a empresa rende menos que o custo de capital, o valor justo fica abaixo do patrimônio. Pela régua do patrimônio, o valor justo é cerca de R$ 14,70 (patrimônio de R$ 15,05 × 13,8% ÷ 14%).",
       "Contraponto: o BTG usa alvo de R$ 37 (fonte não oficial) porque aceita um retorno exigido menor que 14% e supõe crescimento forte na recontratação. Se o Ke fosse 10%, por exemplo, o valor subiria bastante. A casa mantém 14%, e é essa a diferença entre a nossa conta e a do mercado.",
-      "O que faria o valor subir: contratos de 2028 a 2030 vendidos acima de R$ 220 por MWh, dívida baixando, curtailment caindo, juros em queda. O que faria o valor cair: preço de energia seguindo perto de R$ 100 por MWh (fonte não oficial), curtailment acima de 26%, mais ações novas ou dívida acima de 3,4x o Ebitda.",
+      "O que faria o valor subir: contratos de 2028 a 2030 vendidos acima de R$ 220 por MWh, dívida baixando, curtailment caindo, juros em queda. O que faria o valor cair: preço de energia seguindo perto de R$ 100 por MWh (cotação de dezembro, fonte não oficial; o PLD médio oficial do 3T26 foi R$ 129), curtailment acima de 26%, mais ações novas ou dívida acima de 3,4x o Ebitda.",
       "O motor marcou esse DCF como válido (dcfValido = verdadeiro). O patrimônio por ação (R$ 15,05) confere com a CVM. O lucro do 4T25 (R$ 727 mi) vem da imprensa, e a base marca isso como não confirmado."
     ],
     "numeros": {
@@ -170,23 +170,23 @@
   ],
   "naoConfirmado": [
     "Os dividendos de dezembro/2026 e fevereiro/2027 (R$ 0,5442 e R$ 0,0724) no RAD da CVM e a data-com do intercalar: a fonte é BTG e Investidor10",
-    "O lucro do 4T25 (R$ 727 mi) veio da imprensa; os outros três trimestres do LPA ajustado vêm dos releases. Procurado: não achei o 4T25 em documento oficial lido; falta o release do 4T25 ou a DFP 2025 menos o ITR 9M25",
+    "O lucro do 4T25 (R$ 727 mi) veio da imprensa; os outros três trimestres do LPA ajustado vêm dos releases. Procurado: não achei o 4T25 em documento oficial lido; falta o release do 4T25 ou a DFP 2025 menos o ITR 9M25 (o release 3T26 só traz 3T e 9M; o 4T25 está no release do 4T25 ou na DFP 2025)",
     "O que explica a diferença entre o lucro contábil de 12 meses (R$ 3,94 bi, CVM) e o ajustado (R$ 2,93 bi): não abri os itens pontuais um a um",
     "O patrimônio por ação sem minoritários em fonte da empresa: o R$ 15,05 vem da CVM (controladores R$ 21,32 bi); o release traz o patrimônio total de R$ 22.455 mi (R$ 15,85 por ação, com minoritários)",
     "O ROE médio de 5 anos (base 30,2%; meu cálculo da CVM 29,6%) é um número alto que depende do patrimônio pequeno de 2022 a 2024; o ROE oficial do release era 24,8% no 3T25",
     "A receita por país: a Engie Brasil opera no Brasil, mas não encontrei um percentual de receita por país em fonte primária (por isso receitaPorPais está vazio)",
     "A receita por negócio é de um trimestre (3T26), não de 12 meses; a parte de geração inclui R$ 160 mi de receita de construção",
     "O fechamento oficial de 24/12/2026 (o preço de R$ 26,19 é o da BTG Content de 23/12/2026)",
-    "O release 3T26 da Engie NÃO foi lido inteiro em PDF: o site da empresa devolveu 403 (acesso negado) ao leitor automático e não contornei o bloqueio. Só conferi os números do quadro-resumo (Fact Sheet) que o resultado de busca trouxe: receita líquida R$ 3.670 mi, Ebitda ajustado R$ 1.948 mi, lucro ajustado R$ 716 mi (9M: R$ 2.199 mi), preço líquido médio R$ 201,77/MWh (-4,7%), dívida líquida R$ 25.286 mi e 3,1x. Os demais números do texto (curtailment, GSF, energia disponível, Jirau, transmissão) seguem da leitura anterior do release, sem nova conferência"
+    "RESOLVIDO em 26/12/2026: o release 3T26 foi lido pelo link do RAD da CVM (96 páginas, protocolo 1587470); o site da Engie segue 403, sem contornar. Conferido no texto do release: curtailment total 26% no 3T26 contra 23% no 3T25 (eólico 22%, solar 36%); GSF de 64,9% para 77,1%; energia disponível de 198, 542, 1.270 e 1.458 MWm (2027 a 2030); ROE ajustado 18,1% e ROIC 12,9%; dívida líquida R$ 25.286 mi; liquidação da transferência de 40% de Jirau em 17/07; concessão de Jirau estendida até 16/08/2047 (Resolução Homologatória Aneel 3.598, de 14/07/2026); compromisso de payout mínimo de 55%; PLD médio do 3T26 de R$ 128 a 130/MWh. Lucro líquido contábil de 9M26 R$ 3.465 mi contra R$ 2.132 mi (inclui itens pontuais). Ainda não aberto: o ITR com notas"
   ],
   "pdfsLidos": [
     {
       "documento": "Engie Brasil Energia, Release de Resultados 3T26 (10/11/2026)",
-      "url": "https://www.engie.com.br/wp-content/uploads/2026/11/261110-Release-de-Resultados-3T26.pdf",
+      "url": "https://www.rad.cvm.gov.br/ENETWeb/frmDownloadDocumento.aspx?Tela=ext&numProtocolo=1587470&descTipo=IPE&CodigoInstituicao=1",
       "data": "2026-11-10",
-      "paginasLidas": "nenhuma página do PDF em partes (download bloqueado); só o quadro-resumo (Fact Sheet) conferido por trecho de busca",
+      "paginasLidas": "1 a 96 do release lido pelo link do RAD da CVM (texto extraído das 96 páginas; as 68 fotos não foram vistas)",
       "naoConseguiLer": [
-        "O download do PDF falhou duas vezes com HTTP 403 (Forbidden). O mesmo release também está no RAD da CVM, que tem verificação contra robô, e não foi tentado. Precisa do PDF salvo à mão pelo dono ou de outro link oficial para a leitura inteira."
+        "Link do site da Engie segue HTTP 403 (não contornado); a leitura foi feita pela cópia do mesmo release no RAD da CVM"
       ]
     },
     {
@@ -214,6 +214,20 @@
         "Formulários mensais de valores mobiliários (09/03 a 04/12/2026)",
         "Release 3T26 no site da Engie continua 403 (HTTP 403)"
       ]
+    },
+    {
+      "documento": "Dados abertos da CVM, VLMO 2026 (negociações de administradores, art. 11; janeiro a novembro/2026)",
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/VLMO/DADOS/vlmo_cia_aberta_2026.zip",
+      "data": "2026-12-26",
+      "paginasLidas": "arquivo consolidado inteiro, linhas da empresa",
+      "naoConseguiLer": []
+    },
+    {
+      "documento": "Dados abertos da CVM, FRE 2026 (versão com data de referência 31/12/2026): posição acionária e auditor",
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FRE/DADOS/fre_cia_aberta_2026.zip",
+      "data": "2026-12-26",
+      "paginasLidas": "tabelas posição acionária e auditor, linhas da empresa",
+      "naoConseguiLer": []
     }
   ],
   "fontesNaoOficiais": [
@@ -238,9 +252,9 @@
       "oQueFaltaNoOficial": "Não há equivalente oficial: alvo de casa de análise é opinião de terceiro. Não entra em nenhuma conta; só mostra a diferença entre a régua da casa e a do mercado"
     },
     {
-      "trecho": "Preço spot em torno de R$ 100/MWh (Sudeste e Sul)",
+      "trecho": "Preço spot de dezembro em torno de R$ 100/MWh (o PLD médio do 3T26, R$ 128 a 130, já está no release oficial)",
       "fonte": "Não registrada no arquivo (provável imprensa ou casa de análise)",
-      "oQueFaltaNoOficial": "Boletim de PLD da CCEE. Está em preocupa e como gatilho de queda; não sustenta o AGUARDAR, que já se explica pelo preço e pela dívida"
+      "oQueFaltaNoOficial": "Boletim de PLD da CCEE de dezembro/2026. Está em preocupa e como gatilho de queda; não sustenta o AGUARDAR"
     },
     {
       "trecho": "Variação de preço de 2020 a 2026 (-17%) e série ajustada em lucroXCotacao",
@@ -256,12 +270,12 @@
       "comunicados/EGIE3.json (lista oficial, só títulos dos não lidos)"
     ],
     "quemManda": {
-      "controlador": "ENGIE Brasil Participações Ltda. (EBP), 'controladora da Companhia' (fato relevante 10/06/2026); percentual não escrito no documento.",
+      "controlador": "ENGIE Brasil Participações Ltda. (EBP), controladora, com 68,712% do capital em circulação no FRE 2026 (dados abertos CVM, versão 8); cadeia de controle informada: International Power S.A., GDF SUEZ IP Luxembourg, International Power (Zebra), ENGIE UK e ENGIE S.A. (todas marcadas como controladoras). Outros acionistas grandes: República da França (23,64%, via cadeia do grupo, conforme listado no FRE) e Banco Clássico S.A. (7,949%).",
       "diretoria": "Eduardo Antonio Gori Sattamini (Diretor-Presidente) e Pierre Auguste Gratien Leblanc (Diretor Financeiro e de RI), signatários do fato relevante de 10/06/2026. Troca recente de diretoria: não encontrada nos títulos da lista oficial de 2026.",
       "conselhoFiscal": "Carla Carvalho de Carvalho (presidente, eleita por aclamação em 07/05/2026), Marcelo Cardoso Malta e Anderson Paiva Martins; suplentes Paulo de Resende Salgado, Manoel Eduardo Bouzan de Almeida e Alexandre Holanda Barbosa (ata 111ª).",
       "conselhoAdministracao": "Composição não lida. A lista oficial traz 'Renúncia de membro titular do Conselho de Administração' em 30/06/2026 e 'Nova composição do Comitê de Auditoria Estatutário' em 30/04/2026; os textos não foram lidos."
     },
-    "negociacoes": "Não lido. Há 13 formulários mensais 'Valores Mobiliários negociados e detidos' na lista oficial de 2026, mas o RAD devolveu página vazia ao leitor automático. Sem eles não dá para dizer se controladora, Conselho ou Diretoria compraram ou venderam. A controladora pôde subscrever a oferta de julho entregando ações de Jirau (ver partesRelacionadas).",
+    "negociacoes": "Lido nos dados abertos da CVM (VLMO, janeiro a novembro/2026): nenhuma venda de ações por controlador, Conselho ou Diretoria. Controladora: em 14/07/2026 recebeu 188.327.869 ações ON a R$ 30,50, no total de R$ 5,744 bi, pelo exercício do bônus de subscrição na oferta (a entrega das ações de Jirau; bate com o fato relevante de 10/06). Conselho: 12.643 ON a R$ 30,50 (R$ 385,6 mil) em 17/07 pelo exercício na oferta, compra de 94 debêntures (R$ 130,1 mil) em 10/02 e posse de 28 ON em 24/04. Diretoria: venda de 181 debêntures da 7ª emissão (R$ 183,5 mil) em 03/09. Conselho Fiscal: baixa de 20 ações em 'outras saídas'. Dezembro/2026 ainda não saiu.",
     "atas": [
       {
         "data": "2026-05-07",
@@ -270,7 +284,7 @@
       }
     ],
     "partesRelacionadas": "Jirau: a controladora EBP pode pagar suas ações da oferta entregando 40% de Jirau (3.750 MW, rio Madeira). Laudo da Apsis (base 31/12/2025): valor justo entre R$ 5,394 bi e R$ 5,933 bi, ponto médio R$ 5,656 bi; valor de referência R$ 5,373 bi (ponto médio com desconto de 5%, abaixo do piso do intervalo); valor usado na integralização R$ 5,744 bi, atualizado pelo CDI até 30/06/2026 (locked box). Esse valor fica 6,9% acima do valor de referência e 1,6% acima do ponto médio. Proteções escritas: Comitê Especial Independente para Transações com Partes Relacionadas analisou, a EBP se abstém na votação do laudo e os demais acionistas têm direito de prioridade para manter a participação. A administração diz que Jirau amplia a capacidade 'sem financiamento ou endividamento adicional' (fato relevante 10/06/2026).",
-    "auditor": "KPMG (relatório do 1T26 citado na ata do Conselho Fiscal). A lista oficial traz uma 'Mudança de Auditor' em 25/02/2026 que não consegui abrir: não sei se foi para KPMG ou saindo dela. Ressalva: não verificada.",
+    "auditor": "KPMG Auditores Independentes, contratada em 14/04/2026 (serviço desde 01/01/2026), no lugar da Ernst & Young (contratada em 2022). Justificativa publicada no FRE: 'capturar sinergias operacionais e técnicas nos processos de auditoria dentro do Grupo ENGIE'; a EY concordou com a mudança. Ressalva do parecer: não verificada (ITR/DFP não lidos).",
     "processos": "Não procurados no site da CVM nesta rodada.",
     "politica": "Não é estatal; é regulada pela Aneel. O novo marco regulatório (Lei 15.269/2025) foi tema do Conselho Fiscal, sem detalhe na ata.",
     "entrevistas": "Nenhuma lida. Existem na lista oficial a apresentação do Engie Day (17/09/2026) e a apresentação do 3T26, não lidas.",
@@ -288,11 +302,31 @@
         "data": "2026-06-10"
       },
       {
-        "sinal": "Mudança de auditor comunicada em 25/02/2026 e renúncia de conselheiro em 30/06/2026: só os títulos na lista oficial, textos não lidos",
+        "sinal": "Troca de auditor de EY para KPMG em 2026, com motivo publicado de sinergia dentro do grupo ENGIE (EY concordou); renúncia de um conselheiro em 30/06/2026 (título na lista oficial, texto não lido)",
         "gravidade": "baixa",
-        "fonte": "comunicados/EGIE3.json",
+        "fonte": "FRE 2026 (dados abertos CVM) e comunicados/EGIE3.json",
         "data": "2026-06-30"
       }
     ]
-  }
+  },
+  "pdfsParaODono": [
+    {
+      "documento": "Release de resultados do 4T25 (ou DFP 2025 com a ata do Conselho de 05/03/2026)",
+      "data": "2026-02-25",
+      "ondeFica": "engie.com.br/investidores > Informações financeiras > Releases e apresentações de resultados (site devolve 403 ao leitor automático); cópia no RAD da CVM, categoria Dados Econômico-Financeiros",
+      "porQue": "o lucro ajustado do 4T25 (R$ 727 mi) entra no LPA de 12 meses e só vem de imprensa"
+    },
+    {
+      "documento": "Aviso aos Acionistas de 11/12/2026 (crédito de JCP) e ata do Conselho de 15/12/2026 sobre os proventos",
+      "data": "2026-12-15",
+      "ondeFica": "RAD da CVM, categorias Aviso aos Acionistas e Reunião da Administração, Engie Brasil Energia",
+      "porQue": "os dividendos de R$ 0,5442 e R$ 0,0724 vêm de BTG e Investidor10; o aviso oficial fixa valor, data-com e pagamento"
+    },
+    {
+      "documento": "Comunicado de renúncia de membro titular do Conselho de Administração",
+      "data": "2026-06-30",
+      "ondeFica": "RAD da CVM, categoria Comunicado ao Mercado, Engie Brasil Energia (ou engie.com.br/investidores > Últimos arquivos)",
+      "porQue": "é a única troca de conselheiro em 2026 e o motivo não foi lido"
+    }
+  ]
 }

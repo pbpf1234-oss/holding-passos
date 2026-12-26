@@ -243,6 +243,20 @@
         "Formulários mensais de valores mobiliários (08/01 a 10/12/2026)",
         "Comunicado de rating de 15/12/2026; Formulário de Referência não aberto"
       ]
+    },
+    {
+      "documento": "Dados abertos da CVM, VLMO 2026 (negociações de administradores, art. 11; janeiro a novembro/2026)",
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/VLMO/DADOS/vlmo_cia_aberta_2026.zip",
+      "data": "2026-12-26",
+      "paginasLidas": "arquivo consolidado inteiro, linhas da empresa",
+      "naoConseguiLer": []
+    },
+    {
+      "documento": "Dados abertos da CVM, FRE 2026 (versão com data de referência 31/12/2026): posição acionária e auditor",
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FRE/DADOS/fre_cia_aberta_2026.zip",
+      "data": "2026-12-26",
+      "paginasLidas": "tabelas posição acionária e auditor, linhas da empresa",
+      "naoConseguiLer": []
     }
   ],
   "fontesNaoOficiais": [
@@ -281,11 +295,11 @@
       "comunicados/ALUP4.json (lista oficial, só títulos dos não lidos)"
     ],
     "quemManda": {
-      "controlador": "Não confirmado: o release 3T26 (51 páginas) e os dois documentos do dossiê não nomeiam o controlador nem o percentual. Procurado em: release inteiro, fato relevante 27/11 e comunicado 13/10. Formulário de Referência (item 15) não aberto.",
+      "controlador": "Guarupart Participações Ltda., controladora, com 74,712% das ON, 0,595% das PN e 50,924% do total de ações (FRE 2026, dados abertos CVM). A cadeia de controle informada tem também NGP Participações (74,5%), Cambesa Investimentos (63,968%), JLMPG Participações e CIME Administração, todas marcadas como controladoras; nenhum acordo de acionistas informado. Acionistas grandes de fora: Opportunity HDF Participações (10,215% do total; 21,217% das PN) e BlackRock (5,195% das PN).",
       "ri": "Luiz Eduardo Muniz Coimbra, Diretor de Relações com Investidores (assina o fato relevante 27/11/2026 e o comunicado de 13/10/2026).",
       "conselhoEDiretoria": "Composição e trocas recentes: não lidas. Nenhum fato relevante de troca de administradores aparece nos títulos da lista oficial de 2026; a lista traz a ata de 14/12/2026 sobre Política de GRC, não lida."
     },
-    "negociacoes": "Insiders: não lido (formulários mensais de 08/01 a 10/12/2026 existem na lista oficial; o RAD devolveu página vazia). Acionista relevante: a BlackRock comunicou em 12/10/2026 (art. 12) que em 08/10 chegou a 16.488.242 ações PN, cerca de 5,195% das PN, mais 52.768 derivativos (0,017%), com objetivo 'estritamente de investimento'. Outros 6 comunicados do art. 12 de 2026 (02/02, 18/05, 15/07, 19/10, 30/10 e 12/11) não foram lidos.",
+    "negociacoes": "Lido nos dados abertos da CVM (VLMO, janeiro a novembro/2026): uma única operação de administradores no ano, a venda à vista de 63.900 units (1 ON + 2 PN) a R$ 39,90, no total de R$ 2,55 milhões, por conselheiro ou vinculado em 09/10/2026. Nenhuma compra de insiders e nada do controlador no arquivo. Acionista relevante: a BlackRock comunicou 5,195% das PN em 08/10/2026 (comunicado de 13/10). Dezembro/2026 ainda não saiu.",
     "atas": [
       {
         "data": "2026-11-27",
@@ -294,7 +308,7 @@
       }
     ],
     "partesRelacionadas": "A AXIA Energia é a contraparte do descruzamento; o fato relevante não a classifica como parte relacionada da Alupar. Outras transações com partes relacionadas: não lidas (notas do ITR/DFP e Formulário de Referência).",
-    "auditor": "O release não traz o auditor. Troca ou ressalva: não verificado.",
+    "auditor": "KPMG Auditores Independentes, contratada em 02/01/2024, sem substituição; remuneração de R$ 2.686 mil em 2025 (FRE 2026, dados abertos CVM). Ressalva no parecer: não verificada.",
     "processos": "Não procurados no site da CVM nesta rodada.",
     "politica": "Companhia privada com ativos regulados pela Aneel; nenhum peso político aparece nos documentos lidos.",
     "entrevistas": "Nenhuma lida. A apresentação de resultados 3T26 (06/11/2026) existe na lista oficial; o release de 51 páginas já foi lido.",
@@ -310,7 +324,27 @@
         "gravidade": "baixa",
         "fonte": "Comunicado ao Mercado 13/10/2026",
         "data": "2026-10-13"
+      },
+      {
+        "sinal": "Venda de 63.900 units (R$ 2,55 mi) por conselheiro ou vinculado em 09/10/2026, única operação de administrador no ano; um mês antes do resultado do 3T26",
+        "gravidade": "baixa",
+        "fonte": "VLMO 2026, dados abertos da CVM",
+        "data": "2026-10-09"
       }
     ]
-  }
+  },
+  "pdfsParaODono": [
+    {
+      "documento": "Fato relevante de 04/12/2026, 'Vitória de projeto no Leilão Aneel 06/2026'",
+      "data": "2026-12-04",
+      "ondeFica": "ri.alupar.com.br (Comunicados e fatos relevantes) ou RAD da CVM, Alupar, categoria Fato Relevante",
+      "porQue": "diz qual leilão deu o projeto TESP e o investimento; só há notícia de imprensa (fonte não oficial) sobre baterias no Ceará, que pode ser outro leilão"
+    },
+    {
+      "documento": "Comunicados do art. 12 de 19/10, 30/10 e 12/11/2026",
+      "data": "2026-11-12",
+      "ondeFica": "RAD da CVM, categoria Comunicado ao Mercado, Alupar",
+      "porQue": "mostram quem mexeu em participação relevante (acima ou abaixo de 5%) logo antes do resultado"
+    }
+  ]
 }

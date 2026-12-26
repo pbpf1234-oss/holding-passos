@@ -34,8 +34,8 @@
       },
       {
         "nome": "Lucro por ação (LPA) 12 meses, recorrente",
-        "valor": "R$ 1,41 (o lucro do 1T26, 1 dos 4 trimestres, é fonte não oficial)",
-        "fonte": "Releases da Cemig 4T25, 2T26 e 3T26 (RI Cemig); 1T26 por imprensa. Cálculo do especialista: lucro recorrente de 12 meses R$ 4.041 mi ÷ 2.861,8 mi de ações",
+        "valor": "R$ 1,41",
+        "fonte": "Releases da Cemig 4T25, 2T26 e 3T26 (RI Cemig); 1T26 do release e do ITR do 1T26 no RI da Cemig (lucro de R$ 979 mi). Cálculo do especialista: lucro recorrente de 12 meses R$ 4.041 mi ÷ 2.861,8 mi de ações",
         "frase": "É o lucro de 12 meses sem os ganhos pontuais, dividido pelo número de ações. O lucro contábil da CVM no mesmo período é maior (R$ 1,93 por ação, R$ 5,52 bilhões) porque inclui ganhos que não se repetem, como a devolução de R$ 774,6 milhões da provisão de INSS no 3T26."
       },
       {
@@ -92,13 +92,13 @@
   "dcfSimples": {
     "frases": [
       "O DCF (fluxo de caixa descontado) pergunta: quanto dinheiro essa empresa deve gerar para o acionista nos próximos 10 anos, trazido a valor de hoje? O motor da casa faz essa conta com os números de carteira_dados.json.",
-      "O ponto de partida é o lucro recorrente de R$ 1,41 por ação (1T26 de fonte não oficial). A conta supõe que a empresa fique com a parte do lucro que reinveste (g ÷ ROE, com ROE de 13,14% e crescimento g de 3% ao ano) e distribua o resto. Sai um fluxo para o acionista de R$ 1,12 por ação no primeiro ano, crescendo até R$ 1,46 no décimo.",
+      "O ponto de partida é o lucro recorrente de R$ 1,41 por ação. A conta supõe que a empresa fique com a parte do lucro que reinveste (g ÷ ROE, com ROE de 13,14% e crescimento g de 3% ao ano) e distribua o resto. Sai um fluxo para o acionista de R$ 1,12 por ação no primeiro ano, crescendo até R$ 1,46 no décimo.",
       "Cada fluxo é descontado à taxa de 14% ao ano (o retorno que a casa exige, chamado de Ke). Os 10 anos valem R$ 6,50 por ação hoje. Depois do décimo ano, a conta assume que a empresa continua gerando para sempre, crescendo 3% ao ano, o que vale mais R$ 3,69 (36% do total).",
       "O resultado é um DCF de R$ 10,19 por ação. O preço de hoje é R$ 10,87 (fonte não oficial), ou seja, 6,7% acima do valor da conta. A ação não está barata por essa régua.",
       "A casa exige margem de segurança de 20% para esta ação. O preço máximo de compra pelo motor é então R$ 10,19 × 0,80 = R$ 8,15 por ação. Hoje o preço está 33% acima desse máximo.",
       "Outras réguas da casa: o Bazin (dividendo de R$ 0,98 dividido por 6% de rendimento mínimo) dá R$ 16,33, e o Graham (conta que cruza lucro e patrimônio) dá R$ 18,45. Ambas ficam acima do preço, mas a regra é usar o menor entre o Bazin e o DCF com margem, que é o R$ 8,15. As duas réguas mais altas assumem que o dividendo de R$ 0,98 se repete, e parte dele vem de dívida.",
       "O que faria o valor subir: dívida baixando, covenant confirmado com folga, e o regime de cotas das usinas se mostrando neutro ou melhor que o preço de mercado. O que faria o valor cair: a dívida continuar subindo mais rápido que o Ebitda, o lucro recorrente voltar ao nível de 2025 (R$ 4,9 bilhões em vez de R$ 5,5 bilhões nos 12 meses), ou o governo de Minas mexer na política de dividendos.",
-      "O motor marcou esse DCF como válido (dcfValido = verdadeiro). Os números do LPA e do VPA vêm de fonte primária, mas o lucro de 1 trimestre (1T26) veio da imprensa, e a base marca isso como não confirmado."
+      "O motor marcou esse DCF como válido (dcfValido = verdadeiro). Os números do LPA e do VPA vêm de fonte primária, e o lucro do 1T26 (R$ 979 mi) foi conferido no release e no ITR do 1T26 do RI da Cemig."
     ],
     "numeros": {
       "precoMercado": 10.87,
@@ -201,8 +201,8 @@
     "O valor em reais da troca de regime de Emborcação e Nova Ponte, a tarifa que a Aneel fixará e o nome exato do regime: o fato relevante de 21/12/2026 diz só 'alteração do regime' com base no art. 1º da Lei 12.783 e não traz números. Procurado em: fato relevante de 21/12/2026 e release 3T26 (p. 41, que ainda mostra as concessões vencendo em mai/27 e ago/27). Falta o Sétimo Termo Aditivo e a tarifa da Aneel",
     "A natureza contábil dos R$ 329,5 milhões do acordo com Minas Gerais (despesa, provisão ou reversão): o fato relevante de 17/12/2026 diz só que o efeito entra no 4T26; o pagamento em dinheiro até 18/12/2026 está no documento. Procurado em: fato relevante de 17/12/2026 e release 3T26",
     "O limite do covenant: o release informa só que a alavancagem medida para covenants é 2,14x (p. 4, nota 3) e que os limites são compatíveis com os projetos (p. 34); o valor do limite não aparece",
-    "O lucro do 1T26 (R$ 979 mi) veio da imprensa; os outros três trimestres do cálculo do LPA recorrente vêm dos releases (o release 3T26 traz o 3T26, o 3T25 e o 2T26, mas não o 1T26)",
-    "A percentagem do capital votante do Estado de Minas Gerais: o Estado é o 'acionista controlador' (fato relevante de 28/08/2026), mas o release 3T26 (45 páginas) e os fatos relevantes lidos não trazem o percentual. O Formulário de Referência 2026 (item 15) não foi aberto: o link do RI devolveu 404; o dono pode salvar o PDF",
+    "RESOLVIDO em 26/12/2026: o lucro do 1T26 é R$ 979 mi (release 1T26 e ITR 1T26 no RI da Cemig, trecho lido; o ITR diz 'lucro líquido de R$ 978.979 mil' contra R$ 1.038.740 mil no 1T25). O release 3T26 não traz o 1T26, mas o do 1T26 sim",
+    "RESOLVIDO em 26/12/2026: o Formulário de Referência 2026 nos dados abertos da CVM mostra o Estado de Minas Gerais (Casa Civil), acionista controlador, com 50,966% das ações ON, 0,001% das PN e 17,037% do total de ações; BlackRock com 10,006% das PN (6,661% do total); FIA Dinâmica Energia com 17,632% do total",
     "A Cemig não informa receita por país no release 3T26 (procurado nas 45 páginas): todo o consumo faturado é de Minas Gerais e Roraima; a receita por negócio está na p. 8",
     "O fechamento oficial de 24/12/2026 (o preço de R$ 10,87 é o da BTG Content de 23/12/2026)",
     "O ROE médio de 5 anos da base (22%) não bate exatamente com o meu cálculo da CVM (20,9%): os dois métodos usam dados diferentes (recorrente versus contábil)",
@@ -300,6 +300,27 @@
         "Fato relevante de 27/05/2026 (RBSE/TRF1)",
         "Formulário de Referência 2026: link do site de RI devolveu 404"
       ]
+    },
+    {
+      "documento": "Dados abertos da CVM, VLMO 2026 (negociações de administradores, art. 11; janeiro a novembro/2026)",
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/VLMO/DADOS/vlmo_cia_aberta_2026.zip",
+      "data": "2026-12-26",
+      "paginasLidas": "arquivo consolidado inteiro, linhas da empresa",
+      "naoConseguiLer": []
+    },
+    {
+      "documento": "Dados abertos da CVM, FRE 2026 (versão com data de referência 31/12/2026): posição acionária e auditor",
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FRE/DADOS/fre_cia_aberta_2026.zip",
+      "data": "2026-12-26",
+      "paginasLidas": "tabelas posição acionária e auditor, linhas da empresa",
+      "naoConseguiLer": []
+    },
+    {
+      "documento": "Release 1T26 e ITR 1T26 da Cemig no RI (só trechos que a busca devolveu, não os PDFs inteiros)",
+      "url": "https://ri.cemig.com.br/docs/Press-release-Cemig-2026-03-31-9TztM76c.pdf",
+      "data": "2026-05-21",
+      "paginasLidas": "trechos",
+      "naoConseguiLer": []
     }
   ],
   "fontesNaoOficiais": [
@@ -307,11 +328,6 @@
       "trecho": "Preço de R$ 10,87 (fechamento de 23/12/2026), e daí P/L 7,7x, P/VP 1,01x, rendimento de cerca de 9% e a distância ao preço máximo",
       "fonte": "BTG Content (CMIG4)",
       "oQueFaltaNoOficial": "Cotação de fechamento no boletim da B3 (documento oficial de negociação). Não sustenta a recomendação sozinho: o preço máximo de R$ 8,15 vem do DCF; o preço teria de cair mais de 25% para mudar a leitura"
-    },
-    {
-      "trecho": "Lucro do 1T26 (R$ 979 mi), um dos 4 trimestres do lucro recorrente de 12 meses (R$ 4.041 mi) e do LPA de R$ 1,41",
-      "fonte": "Imprensa",
-      "oQueFaltaNoOficial": "Release do 1T26 no RI da Cemig, lido em PDF. Efeito pequeno: errar 10% nesse trimestre mexe ~2,4% no lucro de 12 meses, e o preço máximo continua perto de R$ 8, abaixo dos R$ 10,87"
     },
     {
       "trecho": "Variação de preço de 2020 a 2026 (+41%) e série ajustada ×3 em lucroXCotacao; alvo BTG de R$ 15,30 listado em fontes",
@@ -327,13 +343,13 @@
       "comunicados/CMIG4.json (lista oficial, só títulos dos não lidos)"
     ],
     "quemManda": {
-      "controlador": "Estado de Minas Gerais, 'acionista controlador' (fato relevante 28/08/2026); percentual do capital não informado nos documentos lidos.",
+      "controlador": "Estado de Minas Gerais (Casa Civil), acionista controlador (fato relevante 28/08/2026), com 50,966% das ON, 0,001% das PN e 17,037% do total (FRE 2026, dados abertos CVM). Outros acionistas grandes: FIA Dinâmica Energia (17,632% do total) e BlackRock (10,006% das PN, 6,661% do total).",
       "presidencia": "3 presidentes executivos em 8 meses. 07/05/2026: Alexandre Ramos Peixoto assume no lugar de Reynaldo Passanezi Filho (o fato relevante agradece e não dá motivo). 28/08: o Estado indica Márcio Augusto Vasconcelos Nunes para presidente, Peixoto para presidente do Conselho e Sérgio Pessoa de Paula Castro para conselheiro. 11/09: o Conselho elege Marco Aurélio Martins da Costa Vasconcelos (ex-Copasa) presidente e Peixoto presidente do Conselho (o documento não cita o nome indicado em 28/08). 30/11: o Conselho elege Otto Alexandre Levy Reis (CIO da CSN Mineração, ex-secretário de Estado de Planejamento e Gestão de MG), com efeito em 06/01/2027. Motivo das trocas: não publicado nos fatos relevantes lidos; a ata de 03/12 ('Substituição do Presidente') não foi lida.",
       "financasRI": "VP de Finanças e RI: Andrea Marques de Almeida assinava em 07/05; Leonardo George Magalhães nomeado em 11/06/2026 (foi VP de 2020 a 2024 e presidente da Forluz de 2024 a 2026); Sérgio Lopes Cabral assinou em 11/09 como 'em exercício'; Leonardo volta a assinar em 30/11, 11/12 e 17/12.",
       "diretoriaJun2026": "Fato relevante 12/06/2026: Peixoto (presidente), Leonardo Magalhães (Finanças e RI), Sérgio Castro (Jurídico), Ernando Braga (Distribuição), Demétrio Ferreira (Geração e Transmissão), Sérgio Cabral (Comercialização), Luis Cláudio Villani (TI), Marcos Montes (Relações Institucionais).",
       "conselho": "Ata da 985ª reunião (10/12/2026): Alexandre Ramos Peixoto (presidente), Aloísio Macário Ferreira de Souza, Anderson Rodrigues, Daniel Alves Ferreira, Maria do Socorro Gama da Silva, Márcio Pereira Zimmermann, Roger Daniel Versieux, Sérgio Pessoa de Paula Castro e Victor Benigno Porto (9 conselheiros); secretária Virginia Kirchmeyer Vieira."
     },
-    "negociacoes": "Não lido. O formulário mensal 'Valores Mobiliários negociados e detidos' (art. 11) existe na lista oficial (8 documentos entre 10/06 e 03/12/2026), mas o RAD devolveu página vazia ao leitor automático e não contornei. Também não li os 3 comunicados do art. 12 (20/05, 26/06 e 14/07/2026). O dono pode salvar esses PDFs. Sem eles não há como dizer quem do controlador, Conselho ou Diretoria comprou ou vendeu.",
+    "negociacoes": "Lido nos dados abertos da CVM (VLMO, janeiro a novembro/2026): quase nada. Conselho ou vinculado: 1 venda de 1.550 ações PN em 06/04/2026 a R$ 12,83 (R$ 19,9 mil; aparece duas vezes no arquivo) e uma 'posse' de 25.000 PN a R$ 12,54 (R$ 313,5 mil) em 30/04, que é a declaração de posição de quem assume o cargo, não compra no mercado. Diretoria: baixas por desligamento em 11/05/2026 (19.429 ON e 32.094 PN, listadas duas vezes) e uma 'posse' de 124 PN em 11/05; debêntures baixadas por desligamento em 06/2026. Nenhuma compra ou venda relevante de controlador, Conselho ou Diretoria e nada da empresa. Dezembro/2026 ainda não saiu. A saída em 11/05 coincide com a troca de presidente de 07/05.",
     "atas": [
       {
         "data": "2026-12-10",
@@ -347,7 +363,7 @@
       }
     ],
     "partesRelacionadas": "Acordo de 16/12/2026 com o Estado de Minas Gerais (controlador): R$ 329,49 mi + Selic, em dinheiro, até 18/12/2026, sobre encargos do AFAC e um crédito de obras de distribuição; efeito no 4T26 (fato relevante 17/12/2026). Forluz (fundação de previdência): Leonardo Magalhães a presidiu de 2024 a 2026 (fato relevante 12/06/2026).",
-    "auditor": "KPMG aparece como auditor externo na pauta do Comitê de Auditoria de 28/07/2026 (título da ata). Troca ou ressalva: não verificado (relatórios do ITR/DFP não lidos).",
+    "auditor": "KPMG Auditores Independentes, contratada em 27/04/2022 e sem substituição (FRE 2026, dados abertos CVM; vale para Cemig, Cemig GT e Cemig D). Ressalva no parecer: não verificada (relatório do ITR/DFP não lido).",
     "processos": "INSS sobre PLR (risco passou de provável para possível, release p. 24) e RBSE no TRF1 (fato relevante de 27/05/2026, não lido). Multas ou acordos na CVM: não procurados no site da CVM nesta rodada.",
     "politica": "Estatal de controle estadual: o controlador indica o presidente e o Conselho (fato relevante 28/08). Em 8 meses a empresa terá o 3º presidente, e o acordo de dezembro tem o próprio controlador do outro lado da mesa.",
     "entrevistas": "Nenhuma entrevista, teleconferência ou evento de CEO/CFO/RI foi lido nesta rodada (a apresentação do 3T26, de 13/11/2026, existe na lista oficial e não foi lida).",
@@ -383,5 +399,25 @@
         "data": "2026-07-28"
       }
     ]
-  }
+  },
+  "pdfsParaODono": [
+    {
+      "documento": "Ata do Conselho de Administração de 03/12/2026 ('Substituição do Presidente da Companhia')",
+      "data": "2026-12-03",
+      "ondeFica": "RAD da CVM, categoria Reunião da Administração, Cemig (protocolo 1596581); o RI da Cemig não a listou na busca",
+      "porQue": "é o único documento que pode dizer o motivo da troca de presidente; os fatos relevantes de 07/05, 11/09 e 30/11 não dão motivo"
+    },
+    {
+      "documento": "Fato relevante de 27/05/2026, julgamento do TRF1 sobre a RBSE",
+      "data": "2026-05-27",
+      "ondeFica": "ri.cemig.com.br, Fatos Relevantes (ou RAD protocolo 1527534)",
+      "porQue": "RBSE é receita de transmissão a receber; o efeito em reais não foi lido"
+    },
+    {
+      "documento": "Comunicados do art. 12 de 20/05, 26/06 e 14/07/2026 (aquisição e alienação de participação relevante)",
+      "data": "2026-07-14",
+      "ondeFica": "RAD da CVM, categoria Comunicado ao Mercado, Cemig",
+      "porQue": "dizem quem passou de 5% ou saiu de 5% das ações PN; a lista de grandes acionistas já veio do FRE, mas não o movimento"
+    }
+  ]
 }
