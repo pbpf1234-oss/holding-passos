@@ -512,7 +512,7 @@
     let h = '';
     // 1. Fotos: só arquivos publicados no app (fotos/<TICKER>/...) ou imagem do site oficial (https); sem foto = botão para o relatório
     const fotos = (Array.isArray(fi.fotos) ? fi.fotos : []).filter(x => x && (/^fotos\/[A-Z0-9]+\/[\w.-]+\.(jpe?g|png|webp)$/i.test(x.src || '') || /^https:\/\//.test(x.url || '')));
-    if (fotos.length) h += `<div class="pa-fotos">${fotos.map(x => `<figure><img src="${esc(x.src || x.url)}" alt="${esc(x.legenda || im.nome || '')}" loading="lazy" onerror="this.closest('figure').remove()">${x.legenda ? `<figcaption>${esc(x.legenda)}</figcaption>` : ''}</figure>`).join('')}</div>`;
+    if (fotos.length) h += `<div class="pa-fotos">${fotos.map(x => `<figure><img src="${esc(x.src || x.url)}" alt="${esc(x.legenda || im.nome || '')}" loading="lazy" onerror="this.closest('figure').remove()">${x.legenda || x.credito ? `<figcaption>${esc(x.legenda || '')}${x.credito ? `<small>${esc(x.credito)}</small>` : ''}</figcaption>` : ''}</figure>`).join('')}</div>`;
     // 2. Sobre (texto do especialista; sem ele, frase montada só com os números do relatório)
     if (!papel) {
       const vac = pctN(im.vacanciaPct != null ? im.vacanciaPct : im.vacanciaFinanceiraPct), rec = pctN(im.pctReceita != null ? im.pctReceita : im.pctReceitaFundo);
@@ -567,7 +567,8 @@
       const pula = /^(n|nome|fonte|data|foto|ficha)$|fonte|cvm|casamento|pagina|observ|diverg|nota/i;
       h += Object.entries(im).filter(([k, x]) => !pula.test(k) && x != null && x !== '' && typeof x !== 'object').map(([k, x]) => `<div class="pa-kv"><span>${esc(NOME_CRI[k] || rotK(k))}</span><b class="pa-kvt">${typeof x === 'number' ? nf(x, /pct|ltv/i.test(k) ? 1 : 2) + (/pct|ltv/i.test(k) ? '%' : '') : esc(x)}</b></div>`).join('');
     } else if (end) h += `<p class="sm" style="margin-top:12px"><b>Endereço:</b> ${esc(end)}</p>`;
-    h += `<div class="pa-btns">${mapa ? `<a class="btn" href="${esc(mapa)}" target="_blank" rel="noopener noreferrer">Ver no mapa</a>` : ''}${rel ? `<a class="btn ghost" href="${esc(rel.url + (fp && fp.pagina ? '#page=' + fp.pagina : rel.pagina ? '#page=' + rel.pagina : ''))}" target="_blank" rel="noopener noreferrer">${papel ? 'Ver no relatório' : fotos.length ? 'Relatório' : 'Ver fotos no relatório'}</a>` : ''}</div>`;
+    if (!papel && !fotos.length) h += '<p class="sm mut">O fundo não publicou foto deste imóvel.</p>';
+    if (mapa) h += `<div class="pa-btns"><a class="btn" href="${esc(mapa)}" target="_blank" rel="noopener noreferrer">Ver no mapa</a></div>`;
     const el = sheet((im.nome || im.devedor || im.codigo || 'Ativo') + (im.cidade ? ' · ' + im.cidade + (im.uf ? '/' + im.uf : '') : ''), h, null);
     const tk = sheet.tok, aberta = () => !el.hidden && sheet.tok === tk;
     if (navPush) navPush(() => { if (aberta()) { const b = el.querySelector('[data-x]'); if (b) b.click(); } }, aberta);

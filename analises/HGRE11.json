@@ -131,7 +131,7 @@
       "classe": "A (padrão Buildings)",
       "pctFundo": 100,
       "ablDetidaM2": 22810,
-      "vacanciaFisicaPct": 0.0,
+      "vacanciaFisicaPct": 0,
       "waleAnos": 4.6,
       "pctVPimoveis": 15.8,
       "endereco": "Av. Dr. Chucri Zaidan, 2460, São Paulo, SP",
@@ -159,7 +159,14 @@
         ],
         "contrato": {
           "tipo": "típico"
-        }
+        },
+        "fotos": [
+          {
+            "src": "fotos/HGRE11/rg_2026-11_p19_Image226.jpg",
+            "legenda": "Chucri Zaidan (p. 19 do relatório)",
+            "credito": "Foto: relatório oficial do HGRE11, p. 19"
+          }
+        ]
       }
     },
     {
@@ -201,7 +208,14 @@
         ],
         "contrato": {
           "tipo": "típico"
-        }
+        },
+        "fotos": [
+          {
+            "src": "fotos/HGRE11/rg_2026-11_p19_Image227.jpg",
+            "legenda": "Martiniano (p. 19 do relatório)",
+            "credito": "Foto: relatório oficial do HGRE11, p. 19"
+          }
+        ]
       }
     },
     {
@@ -243,7 +257,14 @@
         ],
         "contrato": {
           "tipo": "típico"
-        }
+        },
+        "fotos": [
+          {
+            "src": "fotos/HGRE11/rg_2026-11_p19_Image225.jpg",
+            "legenda": "Sêneca (p. 19 do relatório)",
+            "credito": "Foto: relatório oficial do HGRE11, p. 19"
+          }
+        ]
       }
     },
     {
@@ -253,9 +274,9 @@
       "classe": "A (padrão Buildings)",
       "pctFundo": 100,
       "ablDetidaM2": 13702,
-      "vacanciaFisicaPct": 0.0,
+      "vacanciaFisicaPct": 0,
       "waleAnos": 0.3,
-      "pctVPimoveis": 9.0,
+      "pctVPimoveis": 9,
       "endereco": "Alameda Campinas, 1.070, São Paulo, SP",
       "enderecoFonte": "fundamentos/HGRE11.json (informe trimestral CVM, ref. 30/09/2026, entregue em 13/11/2026)",
       "locatarios": "Viagens 100% (informe CVM); nome: o fundo não informa. WALE de 0,3 ano: contrato perto do vencimento",
@@ -282,7 +303,14 @@
         "contrato": {
           "tipo": "típico",
           "leitura": "Prazo médio de 0,3 ano: renovação ou saída muda o resultado do prédio em breve."
-        }
+        },
+        "fotos": [
+          {
+            "src": "fotos/HGRE11/rg_2026-11_p19_Image228.jpg",
+            "legenda": "Paulista Star (p. 19 do relatório)",
+            "credito": "Foto: relatório oficial do HGRE11, p. 19"
+          }
+        ]
       }
     },
     {
@@ -292,7 +320,7 @@
       "classe": "A (padrão Buildings)",
       "pctFundo": 100,
       "ablDetidaM2": 5769,
-      "vacanciaFisicaPct": 100.0,
+      "vacanciaFisicaPct": 100,
       "waleAnos": 0.9,
       "pctVPimoveis": 8.2,
       "endereco": "Rua Joaquim Floriano, Itaim Bibi, São Paulo, SP (número: o fundo não informa) — endereço pelo texto do relatório, p. 5",
@@ -317,7 +345,14 @@
           "tipo": "típico",
           "aluguelM2": 205,
           "leitura": "O aluguel de R$ 205 por m² é a renda mínima garantida por 12 meses, não aluguel de inquilino; depois disso depende da locação."
-        }
+        },
+        "fotos": [
+          {
+            "src": "fotos/HGRE11/rg_2026-11_p20_Image259.jpg",
+            "legenda": "IPO (p. 20 do relatório; imagem tem aspecto de projeção/render, não de foto)",
+            "credito": "Foto: relatório oficial do HGRE11, p. 20"
+          }
+        ]
       }
     },
     {
@@ -327,7 +362,7 @@
       "classe": "A (padrão Buildings)",
       "pctFundo": 100,
       "ablDetidaM2": 7600,
-      "vacanciaFisicaPct": 0.0,
+      "vacanciaFisicaPct": 0,
       "waleAnos": 4.8,
       "pctVPimoveis": 8.2,
       "endereco": "o fundo não informa (o informe trimestral da CVM de 09/2026 é anterior à compra)",
@@ -400,7 +435,14 @@
           "vencimento": "contratos entre 2030 e 2035",
           "aluguelM2": 179,
           "leitura": "Aluguel de R$ 179 por m². O gestor informa que 73% da receita vence a partir de 2031, o que dá previsibilidade; o aluguel está abaixo dos R$ 205 do IPO, ao lado."
-        }
+        },
+        "fotos": [
+          {
+            "src": "fotos/HGRE11/rg_2026-11_p20_Image257.jpg",
+            "legenda": "JMA (p. 20 do relatório)",
+            "credito": "Foto: relatório oficial do HGRE11, p. 20"
+          }
+        ]
       }
     },
     {
@@ -410,7 +452,7 @@
       "classe": "AA (padrão Buildings)",
       "pctFundo": 21,
       "ablDetidaM2": 6007,
-      "vacanciaFisicaPct": 0.0,
+      "vacanciaFisicaPct": 0,
       "waleAnos": 1.8,
       "pctVPimoveis": 5.4,
       "endereco": "Avenida Eng. Carlos Berrini, 105, São Paulo, SP",
@@ -454,7 +496,14 @@
         ],
         "contrato": {
           "tipo": "típico"
-        }
+        },
+        "fotos": [
+          {
+            "src": "fotos/HGRE11/rg_2026-11_p20_Image256.jpg",
+            "legenda": "Berrini One (p. 20 do relatório)",
+            "credito": "Foto: relatório oficial do HGRE11, p. 20"
+          }
+        ]
       }
     },
     {
@@ -464,7 +513,7 @@
       "classe": "B (padrão Buildings)",
       "pctFundo": 100,
       "ablDetidaM2": 2547,
-      "vacanciaFisicaPct": 0.0,
+      "vacanciaFisicaPct": 0,
       "waleAnos": 3.6,
       "pctVPimoveis": 4.7,
       "endereco": "o fundo não informa (o informe trimestral da CVM de 09/2026 é anterior à compra)",
@@ -520,7 +569,7 @@
       "classe": "A (padrão Buildings)",
       "pctFundo": 68,
       "ablDetidaM2": 5444,
-      "vacanciaFisicaPct": 0.0,
+      "vacanciaFisicaPct": 0,
       "waleAnos": 3.8,
       "pctVPimoveis": 4.7,
       "endereco": "o fundo não informa (o informe trimestral da CVM de 09/2026 é anterior à compra)",
@@ -551,7 +600,14 @@
           "vencimento": "2030",
           "aluguelM2": 136,
           "leitura": "Aluguel de R$ 136 por m², bem abaixo dos R$ 179 a R$ 215 dos prédios vizinhos comprados pelo fundo: pode haver espaço na revisão."
-        }
+        },
+        "fotos": [
+          {
+            "src": "fotos/HGRE11/rg_2026-11_p20_Image258.jpg",
+            "legenda": "Módulo Rebouças (p. 20 do relatório)",
+            "credito": "Foto: relatório oficial do HGRE11, p. 20"
+          }
+        ]
       }
     },
     {
@@ -583,7 +639,7 @@
           },
           {
             "setor": "Assessoria",
-            "pct": 12.0
+            "pct": 12
           },
           {
             "setor": "Marketing",
@@ -610,8 +666,8 @@
       "classe": "AAA (padrão Buildings)",
       "pctFundo": 14,
       "ablDetidaM2": 0,
-      "vacanciaFisicaPct": 0.0,
-      "waleAnos": 0.0,
+      "vacanciaFisicaPct": 0,
+      "waleAnos": 0,
       "pctVPimoveis": 4.2,
       "endereco": "o fundo não informa (o informe trimestral da CVM de 09/2026 é anterior à compra)",
       "locatarios": "Em construção (entrega out/28); permuta física de 2 unidades (7º e 8º andares, lajes de 1.880 m²); aluguel negociado ~R$ 215/m²; sem locatário ainda",
@@ -638,7 +694,7 @@
       "classe": "B (padrão Buildings)",
       "pctFundo": 84,
       "ablDetidaM2": 3831,
-      "vacanciaFisicaPct": 0.0,
+      "vacanciaFisicaPct": 0,
       "waleAnos": 11.6,
       "pctVPimoveis": 3.4,
       "endereco": "o fundo não informa (o informe trimestral da CVM de 09/2026 é anterior à compra)",
@@ -718,7 +774,7 @@
       "classe": "BB (padrão Buildings)",
       "pctFundo": 100,
       "ablDetidaM2": 16488,
-      "vacanciaFisicaPct": 0.0,
+      "vacanciaFisicaPct": 0,
       "waleAnos": 4.3,
       "pctVPimoveis": 1.9,
       "endereco": "Rua José Lari e Rua Pedro Mari, lotes 13 a 23, Taboão da Serra, SP",
@@ -750,7 +806,7 @@
       "classe": "BB (padrão Buildings)",
       "pctFundo": 40,
       "ablDetidaM2": 3520,
-      "vacanciaFisicaPct": 0.0,
+      "vacanciaFisicaPct": 0,
       "waleAnos": 1.7,
       "pctVPimoveis": 1.4,
       "endereco": "Rua Flórida, 1.595, São Paulo, SP",
@@ -826,7 +882,7 @@
       "classe": "BB (padrão Buildings)",
       "pctFundo": 1,
       "ablDetidaM2": 3070,
-      "vacanciaFisicaPct": 0.0,
+      "vacanciaFisicaPct": 0,
       "waleAnos": 3.8,
       "pctVPimoveis": 0.4,
       "endereco": "Av. Maria Coelho Aguiar, 215, São Paulo, SP",
@@ -858,7 +914,7 @@
       "classe": "BB (padrão Buildings)",
       "pctFundo": 5,
       "ablDetidaM2": 1052,
-      "vacanciaFisicaPct": 50.0,
+      "vacanciaFisicaPct": 50,
       "waleAnos": 0.8,
       "pctVPimoveis": 0.2,
       "endereco": "Rua Verbo Divino, 1.488, São Paulo, SP",
@@ -890,9 +946,9 @@
       "classe": "C (padrão Buildings)",
       "pctFundo": 100,
       "ablDetidaM2": 0,
-      "vacanciaFisicaPct": 0.0,
-      "waleAnos": 0.0,
-      "pctVPimoveis": 0.0,
+      "vacanciaFisicaPct": 0,
+      "waleAnos": 0,
+      "pctVPimoveis": 0,
       "endereco": "o fundo não informa",
       "locatarios": "Ativo vendido: permanece na carteira até serem superadas as condições do negócio (nota da p. 20); R$ 5,5 mi + R$ 110,0 mi a receber",
       "locatariosFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407805 (página 19) e https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407805 (página 20); fundamentos/HGRE11.json (informe trimestral CVM, ref. 30/09/2026, entregue em 13/11/2026)",
@@ -928,11 +984,11 @@
       "2030+": 69
     },
     "revisionalPct": {
-      "emAberto": 35,
       "2026": 11,
       "2027": 26,
       "2028": 10,
       "2029": 14,
+      "emAberto": 35,
       "2030+": 4
     },
     "mesReajustePct": {
@@ -1065,18 +1121,18 @@
     "aReceberMi": {
       "Curitiba (até 12 meses)": 8.3,
       "Alegria (até 12 meses)": 5.5,
-      "Alegria (mais de 12 meses)": 110.0
+      "Alegria (mais de 12 meses)": 110
     },
     "aPagarMi": {
       "CRI Chucri Zaidan (até 12 meses)": 13.4,
       "One Eleven": 22.3,
-      "Spot Leblon": 46.0,
+      "Spot Leblon": 46,
       "Módulo Rebouças": 48.4,
-      "JMA": 107.0,
+      "JMA": 107,
       "IPO": 92.4,
       "Pátio São Paulo": 46.5,
-      "total até 12 meses": 376.0,
-      "CRI Chucri Zaidan (mais de 12 meses)": 20.0
+      "total até 12 meses": 376,
+      "CRI Chucri Zaidan (mais de 12 meses)": 20
     },
     "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407805 (página 14)"
   },

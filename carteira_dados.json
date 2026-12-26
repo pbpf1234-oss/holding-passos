@@ -7697,12 +7697,38 @@
                        "multiplos":  "Taxa 0,25% (só IAU) contra 0,55% | 12m −18,00% contra −18,21% | queda máxima −30,34% contra −28,90%",
                        "cerrado":  "n/a (ETF)",
                        "fontes":  [
-                           "https://www.etfsbrasil.com.br/comparador/gold11/biau39/gldx11",
-                           "https://www.ishares.com/us/products/239561/ishares-gold-trust-fund",
-                           "https://finservices.b3.com.br/documents/823983/1006460/Programa_BRBIAUBDR008.pdf",
-                           "analises/GOLD11.json"
-                       ],
+                                      "https://www.etfsbrasil.com.br/comparador/gold11/biau39/gldx11",
+                                      "https://www.ishares.com/us/products/239561/ishares-gold-trust-fund",
+                                      "https://finservices.b3.com.br/documents/823983/1006460/Programa_BRBIAUBDR008.pdf",
+                                      "analises/GOLD11.json"
+                                  ],
                        "advogado":  "Dica de acompanhamento, nunca ordem de troca: a vantagem some se o custo do BDR passar de 0,05% e a liquidez do dia comum é menor; o dono decide."
+                   },
+                   {
+                       "id":  "ideia-comparacao-KLBN4-RANI3-2026-12-26",
+                       "tipo":  "comparacao",
+                       "data":  "2026-12-26",
+                       "ticker":  "RANI3",
+                       "ativoDoDono":  "KLBN4",
+                       "classe":  "acoes",
+                       "setor":  "Papel e Celulose",
+                       "olheiro":  "Farol",
+                       "oQue":  "Irani (RANI3): papelão ondulado e papel para embalagem, quase todo vendido no Brasil. Negócio diferente do da Klabin (que mistura celulose de exportação com papel e embalagens); a comparação é de números, não de troca.",
+                       "porQueAgora":  "Primeira comparação mensal (regra de 26/12/2026), 12 meses até 30/09/2026, dados da CVM tratados pelo Fundamentus e preços de 23/12/2026: a Irani é melhor que a Klabin em 6 de 6 testes da regra. ROE 9,8% contra 4,8% (+5,0 p.p.); ROIC 12,4% contra 4,6% (+7,8 p.p.); dívida líquida/EBITDA 1,67x contra 3,63x (1,96x menor); margem líquida 8,4% contra 2,3% (+6,1 p.p.); P/VP 1,11 contra 1,77 (37% mais barata) e P/L 11,4 contra 36,8; lucro de 2025 sobre 2022 (DFP da CVM): Irani −36%, Klabin −64%. A Suzano (SUZB3) também supera a Klabin em 5 dos 6 testes (ROE 16,1%, margem líquida 15,9%, P/L 7,4, P/VP 1,18 e lucro 2025/2022 de −43%), mas tem dívida líquida/EBITDA parecida (3,87x) e ROIC menor (4,4%).",
+                       "melhoraFrente":  "Mais lucro por real investido, bem menos dívida e preço mais perto do patrimônio. A análise lado a lado com a Irani, linha a linha e com a leitura do Eucalipto, está em analises/KLBN4.json → comparacao.",
+                       "risco":  "Klabin pós-Puma II está no pico de investimento (colheita futura, conforme a Regra Suprema): o lucro de 12 meses é de fundo de ciclo e a comparação de hoje pega o pior momento dela. A Irani é pequena (receita ~12 vezes menor), com pouca liquidez. O ROE de 12 meses da Klabin é 4,8% na base consolidada do Fundamentus e ~0,7% na base do controlador usada pelo Eucalipto (diferença de SPEs). Nunca é ordem de troca: trocar gera IR sobre o ganho e o dono decide.",
+                       "preco":  7.13,
+                       "dataPreco":  "2026-12-23",
+                       "multiplos":  "RANI3: P/L 11,4 | P/VP 1,11 | ROE 12m 9,8% | ROIC 12,4% | dív.líq./EBITDA 1,67x | margem líq. 8,4% — KLBN4: P/L 36,8 | P/VP 1,77 | ROE 4,8% | ROIC 4,6% | 3,63x | 2,3%",
+                       "cerrado":  "não calculado nesta rodada",
+                       "fontes":  [
+                                      "https://www.fundamentus.com.br/detalhes.php?papel=RANI3",
+                                      "https://www.fundamentus.com.br/detalhes.php?papel=KLBN4",
+                                      "https://www.fundamentus.com.br/detalhes.php?papel=SUZB3",
+                                      "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip",
+                                      "analises/KLBN4.json"
+                                  ],
+                       "advogado":  "Dica de acompanhamento, nunca ordem de troca: Klabin e Irani são negócios diferentes e a Klabin está no pico de capex; o dono decide."
                    }
                ]
 }

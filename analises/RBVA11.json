@@ -119,6 +119,10 @@
      "Vago"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo vazio de 2.582 m² em Fortaleza (CE). Hoje não gera aluguel e o relatório não diz se será alugado de novo ou vendido.",
+    "locatarios": []
    }
   },
   {
@@ -145,6 +149,10 @@
      "Bancário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo vazio de 2.374 m² em Fortaleza (CE). Hoje não gera aluguel e o relatório não diz se será alugado de novo ou vendido.",
+    "locatarios": []
    }
   },
   {
@@ -171,6 +179,22 @@
      "Alimentício"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 2.601 m² em Brasília (DF), alugado para GPA (Pão de Açúcar), respondendo por cerca de 0,65% da receita do fundo; contrato atípico até dez/2029. Ponto de atenção: prazo curto. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "GPA (Pão de Açúcar)",
+      "setor": "Supermercado",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "dez/2029",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -197,6 +221,22 @@
      "Educacional"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Prédio educacional de 26.182 m² em São Luís (MA), alugado para Cogna, respondendo por cerca de 5,08% da receita do fundo; contrato atípico até mar/2029. Ponto de atenção: prazo curto. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Cogna",
+      "setor": "Educação",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "mar/2029",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -223,6 +263,21 @@
      "Alimentício"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 4.114 m² em Belo Horizonte (MG), alugado para Super Nosso, respondendo por cerca de 1,53% da receita do fundo; contrato típico até mar/2034. Ponto forte: prazo longo. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Super Nosso",
+      "setor": "Supermercado",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "típico",
+     "vencimento": "mar/2034",
+     "leitura": "Contrato típico: o aluguel pode ser revisto a cada 3 anos, o que abre espaço para subir se estiver abaixo da região (ou para o inquilino pedir desconto). O fundo não publica o aluguel por imóvel nem a data da próxima revisão."
+    }
    }
   },
   {
@@ -249,6 +304,22 @@
      "Educacional"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Prédio educacional de 5.501 m² em Belo Horizonte (MG), alugado para Cogna, respondendo por cerca de 2,02% da receita do fundo; contrato atípico até dez/2029. Ponto de atenção: prazo curto. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Cogna",
+      "setor": "Educação",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "dez/2029",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -275,6 +346,22 @@
      "Educacional"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Prédio educacional de 26.083 m² em Betim (MG), alugado para Cogna, respondendo por cerca de 6,95% da receita do fundo; contrato atípico até dez/2029. Ponto de atenção: prazo curto. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Cogna",
+      "setor": "Educação",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "dez/2029",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -301,6 +388,22 @@
      "Educacional"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Prédio educacional de 14.556 m² em Cuiabá (MT), alugado para Cogna, respondendo por cerca de 3,84% da receita do fundo; contrato atípico até mar/2029. Ponto de atenção: prazo curto. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Cogna",
+      "setor": "Educação",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "mar/2029",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -327,6 +430,22 @@
      "Alimentício"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 4.513 m² em Recife (PE), alugado para GPA (Pão de Açúcar), respondendo por cerca de 1,03% da receita do fundo; contrato atípico até dez/2029. Ponto de atenção: prazo curto. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "GPA (Pão de Açúcar)",
+      "setor": "Supermercado",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "dez/2029",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -353,6 +472,10 @@
      "Vago"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo vazio de 2.343 m² em Recife (PE). Hoje não gera aluguel e o relatório não diz se será alugado de novo ou vendido.",
+    "locatarios": []
    }
   },
   {
@@ -379,6 +502,21 @@
      "Corporativo"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 1.188 m² em Curitiba (PR), alugado para Confialtiva, num prédio de Curitiba que, inteiro, responde por cerca de 0,15% da receita do fundo; contrato típico até out/2030. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Confialtiva",
+      "setor": "Serviços corporativos",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "típico",
+     "vencimento": "out/2030",
+     "leitura": "Contrato típico: o aluguel pode ser revisto a cada 3 anos, o que abre espaço para subir se estiver abaixo da região (ou para o inquilino pedir desconto). O fundo não publica o aluguel por imóvel nem a data da próxima revisão."
+    }
    }
   },
   {
@@ -405,6 +543,10 @@
      "Corporativo"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo vazio de 150 m² em Curitiba (PR). Hoje não gera aluguel e o relatório não diz se será alugado de novo ou vendido.",
+    "locatarios": []
    }
   },
   {
@@ -431,6 +573,21 @@
      "Corporativo"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 871 m² em Curitiba (PR), alugado para Panvel, num prédio de Curitiba que, inteiro, responde por cerca de 0,15% da receita do fundo; contrato típico até fev/2036. Ponto forte: prazo longo. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Panvel",
+      "setor": "Farmácia",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "típico",
+     "vencimento": "fev/2036",
+     "leitura": "Contrato típico: o aluguel pode ser revisto a cada 3 anos, o que abre espaço para subir se estiver abaixo da região (ou para o inquilino pedir desconto). O fundo não publica o aluguel por imóvel nem a data da próxima revisão."
+    }
    }
   },
   {
@@ -457,6 +614,22 @@
      "Vestuário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 1.930 m² em Curitiba (PR), alugado para Pernambucanas, respondendo por cerca de 0,59% da receita do fundo; contrato atípico até out/2031. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "out/2031",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -483,6 +656,22 @@
      "Bancário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 576 m² em Rio de Janeiro (RJ), alugado para Caixa Econômica Federal, respondendo por cerca de 0,97% da receita do fundo; contrato atípico até nov/2028. Ponto de atenção: prazo curto. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Caixa Econômica Federal",
+      "setor": "Banco",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "nov/2028",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -509,6 +698,21 @@
      "Bancário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 2.616 m² em Nova Iguaçu (RJ), alugado para Caixa Econômica Federal, respondendo por cerca de 1,66% da receita do fundo; contrato típico até nov/2032. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Caixa Econômica Federal",
+      "setor": "Banco",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "típico",
+     "vencimento": "nov/2032",
+     "leitura": "Contrato típico: o aluguel pode ser revisto a cada 3 anos, o que abre espaço para subir se estiver abaixo da região (ou para o inquilino pedir desconto). O fundo não publica o aluguel por imóvel nem a data da próxima revisão."
+    }
    }
   },
   {
@@ -535,6 +739,22 @@
      "Educacional"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Prédio educacional de 16.208 m² em Rio de Janeiro (RJ), alugado para Estácio, respondendo por cerca de 4,94% da receita do fundo; contrato atípico até mar/2032. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Estácio",
+      "setor": "Educação",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "mar/2032",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -561,6 +781,21 @@
      "Bancário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 1.082 m² em Rio de Janeiro (RJ), alugado para Caixa Econômica Federal, respondendo por cerca de 2,52% da receita do fundo; contrato típico até nov/2032. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Caixa Econômica Federal",
+      "setor": "Banco",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "típico",
+     "vencimento": "nov/2032",
+     "leitura": "Contrato típico: o aluguel pode ser revisto a cada 3 anos, o que abre espaço para subir se estiver abaixo da região (ou para o inquilino pedir desconto). O fundo não publica o aluguel por imóvel nem a data da próxima revisão."
+    }
    }
   },
   {
@@ -587,6 +822,21 @@
      "Bancário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 642 m² em Rio de Janeiro (RJ), alugado para Caixa Econômica Federal, respondendo por cerca de 1,62% da receita do fundo; contrato típico até nov/2032. Ponto fraco: depende de um único inquilino. O gestor classifica o imóvel como Triple A (localização de primeira linha).",
+    "locatarios": [
+     {
+      "nome": "Caixa Econômica Federal",
+      "setor": "Banco",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "típico",
+     "vencimento": "nov/2032",
+     "leitura": "Contrato típico: o aluguel pode ser revisto a cada 3 anos, o que abre espaço para subir se estiver abaixo da região (ou para o inquilino pedir desconto). O fundo não publica o aluguel por imóvel nem a data da próxima revisão."
+    }
    }
   },
   {
@@ -613,6 +863,21 @@
      "Bancário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 787 m² em Rio de Janeiro (RJ), alugado para Caixa Econômica Federal, respondendo por cerca de 1,4% da receita do fundo; contrato típico até nov/2032. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Caixa Econômica Federal",
+      "setor": "Banco",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "típico",
+     "vencimento": "nov/2032",
+     "leitura": "Contrato típico: o aluguel pode ser revisto a cada 3 anos, o que abre espaço para subir se estiver abaixo da região (ou para o inquilino pedir desconto). O fundo não publica o aluguel por imóvel nem a data da próxima revisão."
+    }
    }
   },
   {
@@ -639,6 +904,21 @@
      "Bancário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 1.260 m² em Rio de Janeiro (RJ), alugado para Caixa Econômica Federal, respondendo por cerca de 1,31% da receita do fundo; contrato típico até nov/2032. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Caixa Econômica Federal",
+      "setor": "Banco",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "típico",
+     "vencimento": "nov/2032",
+     "leitura": "Contrato típico: o aluguel pode ser revisto a cada 3 anos, o que abre espaço para subir se estiver abaixo da região (ou para o inquilino pedir desconto). O fundo não publica o aluguel por imóvel nem a data da próxima revisão."
+    }
    }
   },
   {
@@ -665,6 +945,21 @@
      "Bancário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 762 m² em Rio de Janeiro (RJ), alugado para Caixa Econômica Federal, respondendo por cerca de 1,24% da receita do fundo; contrato típico até nov/2032. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Caixa Econômica Federal",
+      "setor": "Banco",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "típico",
+     "vencimento": "nov/2032",
+     "leitura": "Contrato típico: o aluguel pode ser revisto a cada 3 anos, o que abre espaço para subir se estiver abaixo da região (ou para o inquilino pedir desconto). O fundo não publica o aluguel por imóvel nem a data da próxima revisão."
+    }
    }
   },
   {
@@ -691,6 +986,21 @@
      "Bancário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 1.320 m² em Rio de Janeiro (RJ), alugado para Caixa Econômica Federal, respondendo por cerca de 1,16% da receita do fundo; contrato típico até nov/2032. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Caixa Econômica Federal",
+      "setor": "Banco",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "típico",
+     "vencimento": "nov/2032",
+     "leitura": "Contrato típico: o aluguel pode ser revisto a cada 3 anos, o que abre espaço para subir se estiver abaixo da região (ou para o inquilino pedir desconto). O fundo não publica o aluguel por imóvel nem a data da próxima revisão."
+    }
    }
   },
   {
@@ -717,6 +1027,10 @@
      "Vago"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo vazio de 1.343 m² em Rio de Janeiro (RJ). Hoje não gera aluguel e o relatório não diz se será alugado de novo ou vendido.",
+    "locatarios": []
    }
   },
   {
@@ -743,6 +1057,10 @@
      "Vago"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo vazio de 1.066 m² em Rio de Janeiro (RJ). Hoje não gera aluguel e o relatório não diz se será alugado de novo ou vendido.",
+    "locatarios": []
    }
   },
   {
@@ -769,6 +1087,10 @@
      "Vago"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo vazio de 1.964 m² em Rio de Janeiro (RJ). Hoje não gera aluguel e o relatório não diz se será alugado de novo ou vendido.",
+    "locatarios": []
    }
   },
   {
@@ -795,6 +1117,10 @@
      "Vago"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo vazio de 1.797 m² em Rio de Janeiro (RJ). Hoje não gera aluguel e o relatório não diz se será alugado de novo ou vendido.",
+    "locatarios": []
    }
   },
   {
@@ -821,6 +1147,21 @@
      "Bancário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 864 m² em Rio de Janeiro (RJ), alugado para Itaú, respondendo por cerca de 1,26% da receita do fundo; contrato típico até mai/2029. Ponto de atenção: prazo curto. Ponto fraco: depende de um único inquilino. O gestor classifica o imóvel como Triple A (localização de primeira linha).",
+    "locatarios": [
+     {
+      "nome": "Itaú",
+      "setor": "Banco",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "típico",
+     "vencimento": "mai/2029",
+     "leitura": "Contrato típico: o aluguel pode ser revisto a cada 3 anos, o que abre espaço para subir se estiver abaixo da região (ou para o inquilino pedir desconto). O fundo não publica o aluguel por imóvel nem a data da próxima revisão."
+    }
    }
   },
   {
@@ -847,6 +1188,10 @@
      "Vago"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo vazio de 743 m² em Rio de Janeiro (RJ). Hoje não gera aluguel e o relatório não diz se será alugado de novo ou vendido.",
+    "locatarios": []
    }
   },
   {
@@ -873,6 +1218,22 @@
      "Bancário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 1.941 m² em Rio de Janeiro (RJ), alugado para Caixa Econômica Federal, respondendo por cerca de 0,73% da receita do fundo; contrato atípico até nov/2027. Ponto de atenção: prazo curto. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Caixa Econômica Federal",
+      "setor": "Banco",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "nov/2027",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -899,6 +1260,21 @@
      "Bancário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 2.566 m² em Volta Redonda (RJ), alugado para Santander, respondendo por cerca de 0,72% da receita do fundo; contrato típico até dez/2027. Ponto de atenção: prazo curto. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Santander",
+      "setor": "Banco",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "típico",
+     "vencimento": "dez/2027",
+     "leitura": "Contrato típico: o aluguel pode ser revisto a cada 3 anos, o que abre espaço para subir se estiver abaixo da região (ou para o inquilino pedir desconto). O fundo não publica o aluguel por imóvel nem a data da próxima revisão."
+    }
    }
   },
   {
@@ -925,6 +1301,10 @@
      "Vago"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo vazio de 2.224 m² em Porto Alegre (RS). Hoje não gera aluguel e o relatório não diz se será alugado de novo ou vendido.",
+    "locatarios": []
    }
   },
   {
@@ -951,6 +1331,22 @@
      "Alimentício"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 3.368 m² em Campinas (SP), alugado para GPA (Pão de Açúcar), respondendo por cerca de 0,87% da receita do fundo; contrato atípico até dez/2029. Ponto de atenção: prazo curto. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "GPA (Pão de Açúcar)",
+      "setor": "Supermercado",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "dez/2029",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -977,6 +1373,21 @@
      "Bancário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 549 m² em Embu-Guaçu (SP), alugado para Caixa Econômica Federal, respondendo por cerca de 0,07% da receita do fundo; contrato típico até ago/2030. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Caixa Econômica Federal",
+      "setor": "Banco",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "típico",
+     "vencimento": "ago/2030",
+     "leitura": "Contrato típico: o aluguel pode ser revisto a cada 3 anos, o que abre espaço para subir se estiver abaixo da região (ou para o inquilino pedir desconto). O fundo não publica o aluguel por imóvel nem a data da próxima revisão."
+    }
    }
   },
   {
@@ -1003,6 +1414,22 @@
      "Alimentício"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 2.490 m² em Guarujá (SP), alugado para GPA (Pão de Açúcar), respondendo por cerca de 0,76% da receita do fundo; contrato atípico até dez/2029. Ponto de atenção: prazo curto. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "GPA (Pão de Açúcar)",
+      "setor": "Supermercado",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "dez/2029",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -1029,6 +1456,22 @@
      "Alimentício"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 20.952 m² em Guarulhos (SP), alugado para Assaí, respondendo por cerca de 4,88% da receita do fundo; contrato atípico até dez/2029. Ponto de atenção: prazo curto. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Assaí",
+      "setor": "Atacarejo",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "dez/2029",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -1055,6 +1498,21 @@
      "Bancário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 2.653 m² em Jundiaí (SP), alugado para Geo Cosméticos, respondendo por cerca de 1,46% da receita do fundo; contrato típico até jul/2036. Ponto forte: prazo longo. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Geo Cosméticos",
+      "setor": "Cosméticos",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "típico",
+     "vencimento": "jul/2036",
+     "leitura": "Contrato típico: o aluguel pode ser revisto a cada 3 anos, o que abre espaço para subir se estiver abaixo da região (ou para o inquilino pedir desconto). O fundo não publica o aluguel por imóvel nem a data da próxima revisão."
+    }
    }
   },
   {
@@ -1081,6 +1539,10 @@
      "Vago"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo vazio de 2.770 m² em Jundiaí (SP). Hoje não gera aluguel e o relatório não diz se será alugado de novo ou vendido.",
+    "locatarios": []
    }
   },
   {
@@ -1107,6 +1569,10 @@
      "Vago"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo vazio de 831 m² em Osasco (SP). Hoje não gera aluguel e o relatório não diz se será alugado de novo ou vendido.",
+    "locatarios": []
    }
   },
   {
@@ -1133,6 +1599,10 @@
      "Bancário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo vazio de 6.085 m² em Santo André (SP). Hoje não gera aluguel e o relatório não diz se será alugado de novo ou vendido.",
+    "locatarios": []
    }
   },
   {
@@ -1159,6 +1629,22 @@
      "Educacional"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Prédio educacional de 7.628 m² em Santo André (SP), alugado para Cogna, respondendo por cerca de 3,33% da receita do fundo; contrato atípico até jun/2027. Ponto de atenção: prazo curto. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Cogna",
+      "setor": "Educação",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "jun/2027",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -1185,6 +1671,21 @@
      "Outros"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 2.439 m² em Santos (SP), alugado para M3 Storage; contrato típico até jun/2031. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "M3 Storage",
+      "setor": "Armazenagem",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "típico",
+     "vencimento": "jun/2031",
+     "leitura": "Contrato típico: o aluguel pode ser revisto a cada 3 anos, o que abre espaço para subir se estiver abaixo da região (ou para o inquilino pedir desconto). O fundo não publica o aluguel por imóvel nem a data da próxima revisão."
+    }
    }
   },
   {
@@ -1211,6 +1712,22 @@
      "Alimentício"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 2.365 m² em São Bernardo do Campo (SP), alugado para GPA (Pão de Açúcar), respondendo por cerca de 0,65% da receita do fundo; contrato atípico até dez/2029. Ponto de atenção: prazo curto. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "GPA (Pão de Açúcar)",
+      "setor": "Supermercado",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "dez/2029",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -1237,6 +1754,21 @@
      "Outros"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 1.491 m² em São Bernardo do Campo (SP), alugado para Plano&Plano, respondendo por cerca de 0,57% da receita do fundo; contrato típico até abr/2027. Ponto de atenção: prazo curto. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Plano&Plano",
+      "setor": "Construção civil",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "típico",
+     "vencimento": "abr/2027",
+     "leitura": "Contrato típico: o aluguel pode ser revisto a cada 3 anos, o que abre espaço para subir se estiver abaixo da região (ou para o inquilino pedir desconto). O fundo não publica o aluguel por imóvel nem a data da próxima revisão."
+    }
    }
   },
   {
@@ -1263,6 +1795,22 @@
      "Educacional"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Prédio educacional de 24.270 m² em São Bernardo do Campo (SP), alugado para Cogna, respondendo por cerca de 4,94% da receita do fundo; contrato atípico até out/2034. Ponto forte: prazo longo. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Cogna",
+      "setor": "Educação",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "out/2034",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -1289,6 +1837,22 @@
      "Alimentício"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 32.286 m² em São José dos Campos (SP), alugado para Assaí, respondendo por cerca de 5,32% da receita do fundo; contrato atípico até dez/2035. Ponto forte: prazo longo. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Assaí",
+      "setor": "Atacarejo",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "dez/2035",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -1315,6 +1879,22 @@
      "Alimentício"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 3.820 m² em São Paulo (SP), alugado para GPA (Pão de Açúcar), respondendo por cerca de 1,3% da receita do fundo; contrato atípico até dez/2029. Ponto de atenção: prazo curto. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "GPA (Pão de Açúcar)",
+      "setor": "Supermercado",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "dez/2029",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -1341,6 +1921,22 @@
      "Educacional"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Prédio educacional de 569 m² em São Paulo (SP), alugado para Ânima, respondendo por cerca de 0,29% da receita do fundo; contrato atípico até out/2029. Ponto de atenção: prazo curto. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Ânima",
+      "setor": "Educação",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "out/2029",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -1367,6 +1963,21 @@
      "Academia"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 1.032 m² em São Paulo (SP), alugado para Grupo Ultra, respondendo por cerca de 0,22% da receita do fundo; contrato típico até set/2034. Ponto forte: prazo longo. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Grupo Ultra",
+      "setor": "Academia",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "típico",
+     "vencimento": "set/2034",
+     "leitura": "Contrato típico: o aluguel pode ser revisto a cada 3 anos, o que abre espaço para subir se estiver abaixo da região (ou para o inquilino pedir desconto). O fundo não publica o aluguel por imóvel nem a data da próxima revisão."
+    }
    }
   },
   {
@@ -1393,6 +2004,21 @@
      "Alimentício"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 701 m² em São Paulo (SP), alugado para Fan Food; contrato típico até out/2035. Ponto forte: prazo longo. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Fan Food",
+      "setor": "Restaurante",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "típico",
+     "vencimento": "out/2035",
+     "leitura": "Contrato típico: o aluguel pode ser revisto a cada 3 anos, o que abre espaço para subir se estiver abaixo da região (ou para o inquilino pedir desconto). O fundo não publica o aluguel por imóvel nem a data da próxima revisão."
+    }
    }
   },
   {
@@ -1419,6 +2045,22 @@
      "Bancário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 1.313 m² em São Paulo (SP), alugado para Caixa Econômica Federal, respondendo por cerca de 0,63% da receita do fundo; contrato atípico até nov/2027. Ponto de atenção: prazo curto. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Caixa Econômica Federal",
+      "setor": "Banco",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "nov/2027",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -1445,6 +2087,22 @@
      "Bancário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 1.836 m² em São Paulo (SP), alugado para Caixa Econômica Federal, respondendo por cerca de 0,82% da receita do fundo; contrato atípico até nov/2027. Ponto de atenção: prazo curto. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Caixa Econômica Federal",
+      "setor": "Banco",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "nov/2027",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -1471,6 +2129,22 @@
      "Bancário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 1.025 m² em São Paulo (SP), alugado para Caixa Econômica Federal, respondendo por cerca de 0,5% da receita do fundo; contrato por prazo indeterminado (pode ser encerrado com aviso). Ponto de atenção: sem prazo fixo. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Caixa Econômica Federal",
+      "setor": "Banco",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "prazo indeterminado",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -1497,6 +2171,21 @@
      "Academia"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 2.310 m² em São Paulo (SP), alugado para Grupo Ultra; contrato típico até mai/2046. Ponto forte: prazo longo. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Grupo Ultra",
+      "setor": "Academia",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "típico",
+     "vencimento": "mai/2046",
+     "leitura": "Contrato típico: o aluguel pode ser revisto a cada 3 anos, o que abre espaço para subir se estiver abaixo da região (ou para o inquilino pedir desconto). O fundo não publica o aluguel por imóvel nem a data da próxima revisão."
+    }
    }
   },
   {
@@ -1523,6 +2212,21 @@
      "Bancário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 5.033 m² em São Paulo (SP), alugado para Santander, respondendo por cerca de 2,26% da receita do fundo; contrato típico até dez/2032. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Santander",
+      "setor": "Banco",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "típico",
+     "vencimento": "dez/2032",
+     "leitura": "Contrato típico: o aluguel pode ser revisto a cada 3 anos, o que abre espaço para subir se estiver abaixo da região (ou para o inquilino pedir desconto). O fundo não publica o aluguel por imóvel nem a data da próxima revisão."
+    }
    }
   },
   {
@@ -1549,6 +2253,10 @@
      "Vago"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo vazio de 2.048 m² em São Paulo (SP). Hoje não gera aluguel e o relatório não diz se será alugado de novo ou vendido.",
+    "locatarios": []
    }
   },
   {
@@ -1575,6 +2283,21 @@
      "Esportivo"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 2.551 m² em São Paulo (SP), alugado para Centauro, respondendo por cerca de 5,53% da receita do fundo; contrato típico até jul/2041. Ponto forte: prazo longo. Ponto fraco: depende de um único inquilino. O gestor classifica o imóvel como Triple A (localização de primeira linha).",
+    "locatarios": [
+     {
+      "nome": "Centauro",
+      "setor": "Varejo esportivo",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "típico",
+     "vencimento": "jul/2041",
+     "leitura": "Contrato típico: o aluguel pode ser revisto a cada 3 anos, o que abre espaço para subir se estiver abaixo da região (ou para o inquilino pedir desconto). O fundo não publica o aluguel por imóvel nem a data da próxima revisão."
+    }
    }
   },
   {
@@ -1601,6 +2324,21 @@
      "Academia"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 2.857 m² em São Paulo (SP), alugado para Grupo Ultra; contrato típico até mai/2046. Ponto forte: prazo longo. Ponto fraco: depende de um único inquilino. O gestor classifica o imóvel como Triple A (localização de primeira linha).",
+    "locatarios": [
+     {
+      "nome": "Grupo Ultra",
+      "setor": "Academia",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "típico",
+     "vencimento": "mai/2046",
+     "leitura": "Contrato típico: o aluguel pode ser revisto a cada 3 anos, o que abre espaço para subir se estiver abaixo da região (ou para o inquilino pedir desconto). O fundo não publica o aluguel por imóvel nem a data da próxima revisão."
+    }
    }
   },
   {
@@ -1627,6 +2365,21 @@
      "Outros"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 693 m² em São Paulo (SP), alugado para M3 Storage, respondendo por cerca de 0,23% da receita do fundo; contrato típico até fev/2027. Ponto de atenção: prazo curto. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "M3 Storage",
+      "setor": "Armazenagem",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "típico",
+     "vencimento": "fev/2027",
+     "leitura": "Contrato típico: o aluguel pode ser revisto a cada 3 anos, o que abre espaço para subir se estiver abaixo da região (ou para o inquilino pedir desconto). O fundo não publica o aluguel por imóvel nem a data da próxima revisão."
+    }
    }
   },
   {
@@ -1653,6 +2406,22 @@
      "Bancário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 753 m² em São Paulo (SP), alugado para Caixa Econômica Federal, respondendo por cerca de 0,49% da receita do fundo; contrato atípico até mai/2030. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Caixa Econômica Federal",
+      "setor": "Banco",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "mai/2030",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -1679,6 +2448,21 @@
      "Academia"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 618 m² em São Paulo (SP), alugado para Goodbe; contrato típico até set/2034. Ponto forte: prazo longo. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Goodbe",
+      "setor": "Academia",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "típico",
+     "vencimento": "set/2034",
+     "leitura": "Contrato típico: o aluguel pode ser revisto a cada 3 anos, o que abre espaço para subir se estiver abaixo da região (ou para o inquilino pedir desconto). O fundo não publica o aluguel por imóvel nem a data da próxima revisão."
+    }
    }
   },
   {
@@ -1705,6 +2489,22 @@
      "Bancário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 576 m² em Suzano (SP), alugado para Caixa Econômica Federal, respondendo por cerca de 0,38% da receita do fundo; contrato atípico até dez/2029. Ponto de atenção: prazo curto. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Caixa Econômica Federal",
+      "setor": "Banco",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "dez/2029",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -1731,6 +2531,22 @@
      "Vestuário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 2.267 m² em Assis (SP), alugado para Pernambucanas, respondendo por cerca de 0,67% da receita do fundo; contrato atípico até out/2035. Ponto forte: prazo longo. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "out/2035",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -1757,6 +2573,22 @@
      "Bancário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 1.335 m² em São Paulo (SP), alugado para Caixa Econômica Federal, respondendo por cerca de 0,77% da receita do fundo; contrato por prazo indeterminado (pode ser encerrado com aviso). Ponto de atenção: sem prazo fixo. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Caixa Econômica Federal",
+      "setor": "Banco",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "prazo indeterminado",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -1783,6 +2615,22 @@
      "Bancário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 1.221 m² em São Paulo (SP), alugado para Caixa Econômica Federal, respondendo por cerca de 0,9% da receita do fundo; contrato atípico até nov/2029. Ponto de atenção: prazo curto. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Caixa Econômica Federal",
+      "setor": "Banco",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "nov/2029",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -1809,6 +2657,21 @@
      "Outros"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 521 m² em São Paulo (SP), alugado para M3 Storage; contrato típico até jun/2031. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "M3 Storage",
+      "setor": "Armazenagem",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "típico",
+     "vencimento": "jun/2031",
+     "leitura": "Contrato típico: o aluguel pode ser revisto a cada 3 anos, o que abre espaço para subir se estiver abaixo da região (ou para o inquilino pedir desconto). O fundo não publica o aluguel por imóvel nem a data da próxima revisão."
+    }
    }
   },
   {
@@ -1835,6 +2698,10 @@
      "Vago"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo vazio de 910 m² em São Paulo (SP). Hoje não gera aluguel e o relatório não diz se será alugado de novo ou vendido.",
+    "locatarios": []
    }
   },
   {
@@ -1861,6 +2728,22 @@
      "Bancário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 814 m² em São Paulo (SP), alugado para Caixa Econômica Federal, respondendo por cerca de 0,8% da receita do fundo; contrato atípico até nov/2029. Ponto de atenção: prazo curto. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Caixa Econômica Federal",
+      "setor": "Banco",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "nov/2029",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -1887,6 +2770,22 @@
      "Alimentício"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 2.667 m² em São Paulo (SP), alugado para GPA (Pão de Açúcar), respondendo por cerca de 0,81% da receita do fundo; contrato atípico até dez/2035. Ponto forte: prazo longo. Ponto fraco: depende de um único inquilino. O gestor classifica o imóvel como Triple A (localização de primeira linha).",
+    "locatarios": [
+     {
+      "nome": "GPA (Pão de Açúcar)",
+      "setor": "Supermercado",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "dez/2035",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -1913,6 +2812,22 @@
      "Vestuário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 4.360 m² em Franca (SP), alugado para Pernambucanas, respondendo por cerca de 1,43% da receita do fundo; contrato atípico até out/2037. Ponto forte: prazo longo. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "out/2037",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -1939,6 +2854,21 @@
      "Vestuário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 2.045 m² em São Paulo (SP), alugado para Renner, respondendo por cerca de 3,49% da receita do fundo; contrato típico até out/2033. Ponto fraco: depende de um único inquilino. O gestor classifica o imóvel como Triple A (localização de primeira linha).",
+    "locatarios": [
+     {
+      "nome": "Renner",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "típico",
+     "vencimento": "out/2033",
+     "leitura": "Contrato típico: o aluguel pode ser revisto a cada 3 anos, o que abre espaço para subir se estiver abaixo da região (ou para o inquilino pedir desconto). O fundo não publica o aluguel por imóvel nem a data da próxima revisão."
+    }
    }
   },
   {
@@ -1965,6 +2895,22 @@
      "Alimentício"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 5.161 m² em São Paulo (SP), alugado para GPA (Pão de Açúcar), respondendo por cerca de 1,8% da receita do fundo; contrato atípico até dez/2035. Ponto forte: prazo longo. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "GPA (Pão de Açúcar)",
+      "setor": "Supermercado",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "dez/2035",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -1991,6 +2937,22 @@
      "Vestuário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 1.020 m² em Santa Fé do Sul (SP), alugado para Pernambucanas, respondendo por cerca de 0,29% da receita do fundo; contrato atípico até out/2031. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "out/2031",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -2017,6 +2979,22 @@
      "Vestuário"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 1.000 m² em São Paulo (SP), alugado para Pernambucanas, respondendo por cerca de 0,62% da receita do fundo; contrato atípico até out/2031. Ponto fraco: depende de um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "out/2031",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -2043,6 +3021,22 @@
      "Casa e Construção"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 1.645 m² em São Paulo (SP), alugado para Portobello, respondendo por cerca de 3,04% da receita do fundo; contrato atípico até fev/2046. Ponto forte: prazo longo. Ponto fraco: depende de um único inquilino. O gestor classifica o imóvel como Triple A (localização de primeira linha).",
+    "locatarios": [
+     {
+      "nome": "Portobello",
+      "setor": "Casa e construção",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "fev/2046",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -2069,6 +3063,22 @@
      "Outros"
     ],
     "fonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/RBVA11.json"
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 455 m² em São Paulo (SP), alugado para PBKids, respondendo por cerca de 0,24% da receita do fundo; contrato atípico até dez/2027. Ponto de atenção: prazo curto. Ponto fraco: depende de um único inquilino. O gestor classifica o imóvel como Triple A (localização de primeira linha).",
+    "locatarios": [
+     {
+      "nome": "PBKids",
+      "setor": "Varejo infantil",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "dez/2027",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: o aluguel só sobe pelo índice, sem revisão, e quem sai antes paga multa. O fundo não publica o aluguel por imóvel, então não dá para comparar com a região."
+    }
    }
   },
   {
@@ -2102,6 +3112,28 @@
     "arquivo": "p25_Image570.jpg",
     "legenda": "Pátio Maria Antônia: o ativo do fundo RBVA11 em Higienópolis (01/07/2026)",
     "observacao": "É a miniatura do vídeo \"Pátio Maria Antônia\" que o relatório traz na p. 25; mostra o prédio com Subway, Smart Fit e McDonald's. Única foto do relatório que se liga com certeza a um imóvel."
+   },
+   "ficha": {
+    "sobre": "Imóvel de varejo de 1.820 m² em São Paulo (SP), alugado para vários lojistas, respondendo por cerca de 1,36% da receita do fundo; contrato típico até nov/2034. Ponto forte: prazo longo. Ponto fraco: depende de um único inquilino. O gestor classifica o imóvel como Triple A (localização de primeira linha).",
+    "locatarios": [
+     {
+      "nome": null,
+      "setor": "Vários lojistas",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "típico",
+     "vencimento": "nov/2034",
+     "leitura": "Contrato típico: o aluguel pode ser revisto a cada 3 anos, o que abre espaço para subir se estiver abaixo da região (ou para o inquilino pedir desconto). O fundo não publica o aluguel por imóvel nem a data da próxima revisão."
+    },
+    "fotos": [
+     {
+      "src": "fotos/RBVA11/gerencial_nov26_p25_Image570.jpg",
+      "legenda": "Pátio Maria Antônia: o ativo do fundo RBVA11 em Higienópolis (01/07/2026)",
+      "credito": "Foto: relatório oficial do RBVA11, p. 25"
+     }
+    ]
    }
   }
  ],
@@ -2185,7 +3217,7 @@
   },
   {
    "nome": "Outros",
-   "pctReceita": 4.0,
+   "pctReceita": 4,
    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814 (p. 18, receita por locatário)"
   }
  ],

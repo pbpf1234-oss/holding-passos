@@ -93,7 +93,7 @@
    "numero": 1,
    "setor": "Educacional",
    "abl": 8040,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 2.4,
    "vpPctImoveis": 4.34,
    "locatario": "Ibmec (YDUQS)",
@@ -108,6 +108,42 @@
     "setorInquilinoCvm": [
      "Educação"
     ]
+   },
+   "ficha": {
+    "sobre": "Unidade educacional de 8.040 m² (Av. Armando Lombardi, 940, Barra da Tijuca, RJ). Inquilino: Ibmec (YDUQS). Prazo médio restante dos contratos: 2,4 anos. Responde por cerca de 5,55% da receita do fundo. Ponto de atenção: contrato perto do fim.",
+    "locatarios": [
+     {
+      "nome": "Ibmec (YDUQS)",
+      "setor": "Educação",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 2,4 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    },
+    "fotos": [
+     {
+      "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/AnyConv.com__2-1-IBMEC-RJ-scaled.webp",
+      "legenda": "IBMEC Barra da Tijuca (RJ), vista do entorno"
+     },
+     {
+      "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/AnyConv.com__1-1-IBMEC-RJ-scaled.webp",
+      "legenda": "IBMEC Barra da Tijuca (RJ)"
+     },
+     {
+      "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/AnyConv.com__3-1-IBMEC-RJ-scaled.webp",
+      "legenda": "IBMEC Barra da Tijuca (RJ)"
+     },
+     {
+      "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/AnyConv.com__4-1-IBMEC-RJ-scaled.webp",
+      "legenda": "IBMEC Barra da Tijuca (RJ)"
+     },
+     {
+      "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/AnyConv.com__5-IBMEC-RJ-scaled.webp",
+      "legenda": "IBMEC Barra da Tijuca (RJ)"
+     }
+    ]
    }
   },
   {
@@ -115,7 +151,7 @@
    "numero": 2,
    "setor": "Educacional",
    "abl": 32808,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 2.1,
    "vpPctImoveis": 3.92,
    "locatario": "Estácio (YDUQS)",
@@ -130,6 +166,20 @@
     "setorInquilinoCvm": [
      "Educação"
     ]
+   },
+   "ficha": {
+    "sobre": "Unidade educacional de 32.808 m² (Rua Xingu, 179, Stiep, BA). Inquilino: Estácio (YDUQS). Prazo médio restante dos contratos: 2,1 anos. Responde por cerca de 4,44% da receita do fundo. Ponto de atenção: contrato perto do fim.",
+    "locatarios": [
+     {
+      "nome": "Estácio (YDUQS)",
+      "setor": "Educação",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 2,1 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -137,7 +187,7 @@
    "numero": 3,
    "setor": "Varejo Alimentício",
    "abl": 24292,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 7.9,
    "vpPctImoveis": 3.82,
    "locatario": "Sam's Club",
@@ -152,6 +202,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 24.292 m² (Av. Professor Francisco Morato, 2585, Butantã, SP). Inquilino: Sam's Club. Prazo médio restante dos contratos: 7,9 anos. Responde por cerca de 3,28% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Sam's Club",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 7,9 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -159,7 +223,7 @@
    "numero": 4,
    "setor": "Varejo Alimentício",
    "abl": 15776,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 7.9,
    "vpPctImoveis": 3.67,
    "locatario": "Sam's Club",
@@ -174,6 +238,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 15.776 m² (Rod. Dom Pedro I, km 132, Parque Imperador, SP). Inquilino: Sam's Club. Prazo médio restante dos contratos: 7,9 anos. Responde por cerca de 3,21% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Sam's Club",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 7,9 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -181,7 +259,7 @@
    "numero": 5,
    "setor": "Educacional",
    "abl": 23298,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 5.6,
    "vpPctImoveis": 3.57,
    "locatario": "Cruzeiro do Sul",
@@ -196,6 +274,20 @@
     "setorInquilinoCvm": [
      "Educação"
     ]
+   },
+   "ficha": {
+    "sobre": "Unidade educacional de 23.298 m² (Av. Imperatriz Leopoldina, 550, Vila Leopoldina, São Paulo, SP). Inquilino: Cruzeiro do Sul. Prazo médio restante dos contratos: 5,6 anos. Responde por cerca de 2,78% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Cruzeiro do Sul",
+      "setor": "Educação",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 5,6 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -203,7 +295,7 @@
    "numero": 6,
    "setor": "Varejo Alimentício",
    "abl": 24345,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 7.9,
    "vpPctImoveis": 3.27,
    "locatario": "Atacadão",
@@ -218,6 +310,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 24.345 m² (Av. Jabaquara, 2979, Mirandópolis, SP). Inquilino: Atacadão. Prazo médio restante dos contratos: 7,9 anos. Responde por cerca de 2,29% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Atacadão",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 7,9 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -225,8 +331,8 @@
    "numero": 7,
    "setor": "Educacional",
    "abl": 6089,
-   "vacanciaPct": 0.0,
-   "waleAnos": 5.0,
+   "vacanciaPct": 0,
+   "waleAnos": 5,
    "vpPctImoveis": 3.22,
    "locatario": "o fundo não informa (setor educacional)",
    "locatarioFonte": null,
@@ -240,6 +346,20 @@
     "setorInquilinoCvm": [
      "Educação"
     ]
+   },
+   "ficha": {
+    "sobre": "Unidade educacional de 6.089 m² (Avenida Paulista, 1.998/2.000, São Paulo, SP). O fundo não publica o nome do inquilino (setor educação). Prazo médio restante dos contratos: 5 anos. Responde por cerca de 2,23% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": null,
+      "setor": "Educação",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 5 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -257,16 +377,30 @@
    "endereco": null,
    "enderecoFonte": "o fundo não informa (sem linha correspondente no informe trimestral da CVM de 30/09/2026)",
    "pctReceita": null,
-   "observacao": "Único ativo com vacância relevante: 22,7% de 21.482 m² (cerca de 4,9 mil m², que explicam os 0,8% de vacância física do fundo)."
+   "observacao": "Único ativo com vacância relevante: 22,7% de 21.482 m² (cerca de 4,9 mil m², que explicam os 0,8% de vacância física do fundo).",
+   "ficha": {
+    "sobre": "Centro de varejo com vários lojistas de 21.482 m². O fundo não publica o nome do inquilino (setor varejo). Prazo médio restante dos contratos: 11,5 anos. Hoje 22,7% da área está vaga.",
+    "locatarios": [
+     {
+      "nome": null,
+      "setor": "Varejo",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 11,5 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
+   }
   },
   {
    "nome": "Loja Assaí Curitiba",
    "numero": 9,
    "setor": "Varejo Alimentício",
    "abl": 12880,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 13.1,
-   "vpPctImoveis": 3.0,
+   "vpPctImoveis": 3,
    "locatario": "Assaí",
    "locatarioFonte": "nome do ativo no relatório",
    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 16)",
@@ -279,6 +413,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 12.880 m² (Av. Juscelino Kubitschek de Oliveira, 2511). Inquilino: Assaí. Prazo médio restante dos contratos: 13,1 anos. Responde por cerca de 2,45% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "Assaí",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 13,1 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -286,7 +434,7 @@
    "numero": 10,
    "setor": "Varejo Alimentício",
    "abl": 29640,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 7.9,
    "vpPctImoveis": 2.95,
    "locatario": "Atacadão",
@@ -301,6 +449,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 29.640 m² (Av. Joaquina Ramalho, 340, Vila Guilherme, SP). Inquilino: Atacadão. Prazo médio restante dos contratos: 7,9 anos. Responde por cerca de 2,38% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Atacadão",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 7,9 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -308,7 +470,7 @@
    "numero": 11,
    "setor": "Varejo Alimentício",
    "abl": 14415,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 14.8,
    "vpPctImoveis": 2.68,
    "locatario": "Assaí",
@@ -323,6 +485,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 14.415 m² (Av. Bandeirantes, nº 4.335). Inquilino: Assaí. Prazo médio restante dos contratos: 14,8 anos. Responde por cerca de 2,22% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "Assaí",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 14,8 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -330,7 +506,7 @@
    "numero": 12,
    "setor": "Varejo Alimentício",
    "abl": 14196,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 13.6,
    "vpPctImoveis": 2.64,
    "locatario": "Assaí",
@@ -345,6 +521,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 14.196 m² (Estrada União e Indústria, 870). Inquilino: Assaí. Prazo médio restante dos contratos: 13,6 anos. Responde por cerca de 2,2% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "Assaí",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 13,6 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -352,7 +542,7 @@
    "numero": 13,
    "setor": "Varejo Alimentício",
    "abl": 10131,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 7.9,
    "vpPctImoveis": 2.57,
    "locatario": "Sam's Club",
@@ -367,6 +557,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 10.131 m² (Estrada do Ribeira, 144, Atuba, PR). Inquilino: Sam's Club. Prazo médio restante dos contratos: 7,9 anos. Responde por cerca de 2,11% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Sam's Club",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 7,9 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -374,7 +578,7 @@
    "numero": 14,
    "setor": "Varejo Alimentício",
    "abl": 14051,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 7.9,
    "vpPctImoveis": 2.46,
    "locatario": "Sam's Club",
@@ -389,6 +593,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 14.051 m² (Rua Padre Adelino, 685, Belém, SP). Inquilino: Sam's Club. Prazo médio restante dos contratos: 7,9 anos. Responde por cerca de 1,99% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Sam's Club",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 7,9 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -396,7 +614,7 @@
    "numero": 15,
    "setor": "Varejo Alimentício",
    "abl": 12950,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 13.1,
    "vpPctImoveis": 2.33,
    "locatario": "Assaí",
@@ -411,6 +629,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 12.950 m² (Av. Dom Pedro I, E-630). Inquilino: Assaí. Prazo médio restante dos contratos: 13,1 anos. Responde por cerca de 1,93% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "Assaí",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 13,1 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -418,7 +650,7 @@
    "numero": 16,
    "setor": "Varejo Alimentício",
    "abl": 15789,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 13.1,
    "vpPctImoveis": 2.23,
    "locatario": "Assaí",
@@ -433,6 +665,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 15.789 m² (Av. Joaquim Teotônio Segurado, s/n). Inquilino: Assaí. Prazo médio restante dos contratos: 13,1 anos. Responde por cerca de 1,86% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "Assaí",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 13,1 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -440,7 +686,7 @@
    "numero": 17,
    "setor": "Varejo Alimentício",
    "abl": 12732,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 13.1,
    "vpPctImoveis": 2.17,
    "locatario": "Assaí",
@@ -455,6 +701,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 12.732 m² (Av. Jorge Amado, s/n). Inquilino: Assaí. Prazo médio restante dos contratos: 13,1 anos. Responde por cerca de 1,8% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "Assaí",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 13,1 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -462,7 +722,7 @@
    "numero": 18,
    "setor": "Varejo Alimentício",
    "abl": 13565,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 7.9,
    "vpPctImoveis": 2.08,
    "locatario": "Sam's Club",
@@ -477,6 +737,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 13.565 m² (Rod. Curitiba Ponta Grossa, km 65, Barigui, PR). Inquilino: Sam's Club. Prazo médio restante dos contratos: 7,9 anos. Responde por cerca de 1,84% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Sam's Club",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 7,9 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -484,7 +758,7 @@
    "numero": 19,
    "setor": "Varejo Alimentício",
    "abl": 11503,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 13.1,
    "vpPctImoveis": 1.93,
    "locatario": "Assaí",
@@ -499,6 +773,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 11.503 m² (Rua Maria Genusir Soares, nº 308). Inquilino: Assaí. Prazo médio restante dos contratos: 13,1 anos. Responde por cerca de 1,58% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "Assaí",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 13,1 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -506,7 +794,7 @@
    "numero": 20,
    "setor": "Varejo Alimentício",
    "abl": 7549,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 7.9,
    "vpPctImoveis": 1.92,
    "locatario": "Sam's Club",
@@ -521,6 +809,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 7.549 m² (Av. Cassiano Ricardo, 1993, Jardim Alvorada, SP). Inquilino: Sam's Club. Prazo médio restante dos contratos: 7,9 anos. Responde por cerca de 1,64% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Sam's Club",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 7,9 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -528,7 +830,7 @@
    "numero": 21,
    "setor": "Educacional",
    "abl": 9738,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 3.4,
    "vpPctImoveis": 1.78,
    "locatario": "Una (Ânima)",
@@ -543,6 +845,20 @@
     "setorInquilinoCvm": [
      "Educação"
     ]
+   },
+   "ficha": {
+    "sobre": "Unidade educacional de 9.738 m² (Rua dos Aimorés, 1451). Inquilino: Una (Ânima). Prazo médio restante dos contratos: 3,4 anos. Responde por cerca de 1,81% da receita do fundo. Ponto de atenção: contrato perto do fim.",
+    "locatarios": [
+     {
+      "nome": "Una (Ânima)",
+      "setor": "Educação",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 3,4 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -550,7 +866,7 @@
    "numero": 22,
    "setor": "Varejo Alimentício",
    "abl": 24235,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 7.9,
    "vpPctImoveis": 1.72,
    "locatario": "Sam's Club",
@@ -565,6 +881,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 24.235 m² (Rod. Raposo Tavares, 23.033, Granja Viana, SP). Inquilino: Sam's Club. Prazo médio restante dos contratos: 7,9 anos. Responde por cerca de 1,14% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Sam's Club",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 7,9 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -572,7 +902,7 @@
    "numero": 23,
    "setor": "Educacional",
    "abl": 10543,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 2.7,
    "vpPctImoveis": 1.7,
    "locatario": "São Judas (Ânima)",
@@ -581,14 +911,28 @@
    "data": "2026-11",
    "endereco": null,
    "enderecoFonte": "o fundo não informa (sem linha correspondente no informe trimestral da CVM de 30/09/2026)",
-   "pctReceita": null
+   "pctReceita": null,
+   "ficha": {
+    "sobre": "Unidade educacional de 10.543 m². Inquilino: São Judas (Ânima). Prazo médio restante dos contratos: 2,7 anos. Ponto de atenção: contrato perto do fim.",
+    "locatarios": [
+     {
+      "nome": "São Judas (Ânima)",
+      "setor": "Educação",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 2,7 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
+   }
   },
   {
    "nome": "Loja Assaí Iguatú",
    "numero": 24,
    "setor": "Varejo Alimentício",
    "abl": 11257,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 13.6,
    "vpPctImoveis": 1.59,
    "locatario": "Assaí",
@@ -603,6 +947,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 11.257 m² (Av. Carlos Roberto Costa, 180). Inquilino: Assaí. Prazo médio restante dos contratos: 13,6 anos. Responde por cerca de 1,37% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "Assaí",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 13,6 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -610,7 +968,7 @@
    "numero": 25,
    "setor": "Varejo Alimentício",
    "abl": 10806,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 13.1,
    "vpPctImoveis": 1.51,
    "locatario": "Assaí",
@@ -625,6 +983,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 10.806 m² (Estrada Lagoa Patos (BR 030), km 6). Inquilino: Assaí. Prazo médio restante dos contratos: 13,1 anos. Responde por cerca de 1,3% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "Assaí",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 13,1 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -632,7 +1004,7 @@
    "numero": 26,
    "setor": "Varejo Alimentício",
    "abl": 11070,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 13.1,
    "vpPctImoveis": 1.51,
    "locatario": "Assaí",
@@ -647,6 +1019,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 11.070 m² (Av. Presidente Vargas, 5600). Inquilino: Assaí. Prazo médio restante dos contratos: 13,1 anos. Responde por cerca de 1,25% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "Assaí",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 13,1 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -654,7 +1040,7 @@
    "numero": 27,
    "setor": "Varejo",
    "abl": 1496,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 4.7,
    "vpPctImoveis": 1.45,
    "locatario": "o fundo não informa (setor varejo)",
@@ -663,14 +1049,28 @@
    "data": "2026-11",
    "endereco": null,
    "enderecoFonte": "o fundo não informa (sem linha correspondente no informe trimestral da CVM de 30/09/2026)",
-   "pctReceita": null
+   "pctReceita": null,
+   "ficha": {
+    "sobre": "Loja de 1.496 m². O fundo não publica o nome do inquilino (setor varejo). Prazo médio restante dos contratos: 4,7 anos.",
+    "locatarios": [
+     {
+      "nome": null,
+      "setor": "Varejo",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 4,7 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
+   }
   },
   {
    "nome": "Escola Parque",
    "numero": 28,
    "setor": "Educacional",
    "abl": 5588,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 3.7,
    "vpPctImoveis": 1.39,
    "locatario": "o fundo não informa (setor educacional)",
@@ -685,6 +1085,20 @@
     "setorInquilinoCvm": [
      "Educação"
     ]
+   },
+   "ficha": {
+    "sobre": "Unidade educacional de 5.588 m² (Rua Pedra de Itauna, 111). O fundo não publica o nome do inquilino (setor educação). Prazo médio restante dos contratos: 3,7 anos. Responde por cerca de 1,04% da receita do fundo. Ponto de atenção: contrato perto do fim.",
+    "locatarios": [
+     {
+      "nome": null,
+      "setor": "Educação",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 3,7 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -692,7 +1106,7 @@
    "numero": 29,
    "setor": "Educacional",
    "abl": 4849,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 11.2,
    "vpPctImoveis": 1.37,
    "locatario": "São Judas (Ânima)",
@@ -707,6 +1121,20 @@
     "setorInquilinoCvm": [
      "Educação"
     ]
+   },
+   "ficha": {
+    "sobre": "Unidade educacional de 4.849 m² (Av. Angélica, 2563, Bela Vista, SP). Inquilino: São Judas (Ânima). Prazo médio restante dos contratos: 11,2 anos. Responde por cerca de 1,19% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "São Judas (Ânima)",
+      "setor": "Educação",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 11,2 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -714,7 +1142,7 @@
    "numero": 30,
    "setor": "Varejo Alimentício",
    "abl": 15740,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 12.4,
    "vpPctImoveis": 1.14,
    "locatario": "DMA (rede Mineirão)",
@@ -729,6 +1157,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 15.740 m² (Rod. Fernão Dias, 3700 - Km 3,5, Riacho Pedras, Contagem, MG). Inquilino: DMA (rede Mineirão). Prazo médio restante dos contratos: 12,4 anos. Responde por cerca de 1,09% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "DMA (rede Mineirão)",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 12,4 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -736,8 +1178,8 @@
    "numero": 31,
    "setor": "Varejo Vestuário",
    "abl": 4888,
-   "vacanciaPct": 0.0,
-   "waleAnos": 8.0,
+   "vacanciaPct": 0,
+   "waleAnos": 8,
    "vpPctImoveis": 1.08,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -751,6 +1193,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 4.888 m² (Rua Teodoro Sampaio, 2.160 - Pinheiros). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 8 anos. Responde por cerca de 0,78% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 8 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -758,7 +1214,7 @@
    "numero": 32,
    "setor": "Varejo",
    "abl": 1108,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 5.6,
    "vpPctImoveis": 0.98,
    "locatario": "o fundo não informa (setor varejo)",
@@ -767,15 +1223,29 @@
    "data": "2026-11",
    "endereco": null,
    "enderecoFonte": "o fundo não informa (sem linha correspondente no informe trimestral da CVM de 30/09/2026)",
-   "pctReceita": null
+   "pctReceita": null,
+   "ficha": {
+    "sobre": "Loja de 1.108 m². O fundo não publica o nome do inquilino (setor varejo). Prazo médio restante dos contratos: 5,6 anos.",
+    "locatarios": [
+     {
+      "nome": null,
+      "setor": "Varejo",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 5,6 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
+   }
   },
   {
    "nome": "Pernambucanas BH - Centro",
    "numero": 33,
    "setor": "Varejo Vestuário",
    "abl": 4909,
-   "vacanciaPct": 0.0,
-   "waleAnos": 10.0,
+   "vacanciaPct": 0,
+   "waleAnos": 10,
    "vpPctImoveis": 0.98,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -789,6 +1259,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 4.909 m² (R. São Paulo, 540/546/552 e 566, Belo Horizonte, MG). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 10 anos. Responde por cerca de 0,73% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 10 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -796,7 +1280,7 @@
    "numero": 34,
    "setor": "Varejo Alimentício",
    "abl": 7868,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 15.1,
    "vpPctImoveis": 0.95,
    "locatario": "Assaí",
@@ -811,6 +1295,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 7.868 m² (Av. Jerônimo de Albuquerque, 260). Inquilino: Assaí. Prazo médio restante dos contratos: 15,1 anos. Responde por cerca de 0,8% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "Assaí",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 15,1 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -818,8 +1316,8 @@
    "numero": 35,
    "setor": "Varejo Vestuário",
    "abl": 6305,
-   "vacanciaPct": 0.0,
-   "waleAnos": 10.0,
+   "vacanciaPct": 0,
+   "waleAnos": 10,
    "vpPctImoveis": 0.93,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -833,6 +1331,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 6.305 m² (R. General Osório, 323, Ribeirão Preto, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 10 anos. Responde por cerca de 0,68% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 10 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -840,7 +1352,7 @@
    "numero": 36,
    "setor": "Varejo Alimentício",
    "abl": 8613,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 13.4,
    "vpPctImoveis": 0.88,
    "locatario": "DMA (rede Mineirão)",
@@ -855,6 +1367,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 8.613 m² (Rua Lúcia Viveiros, 4511, Neópolis, Natal, RN). Inquilino: DMA (rede Mineirão). Prazo médio restante dos contratos: 13,4 anos. Responde por cerca de 0,84% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "DMA (rede Mineirão)",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 13,4 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -862,8 +1388,8 @@
    "numero": 37,
    "setor": "Varejo Vestuário",
    "abl": 2611,
-   "vacanciaPct": 0.0,
-   "waleAnos": 8.0,
+   "vacanciaPct": 0,
+   "waleAnos": 8,
    "vpPctImoveis": 0.83,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -877,6 +1403,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 2.611 m² (Rua Direita, 226 - Centro). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 8 anos. Responde por cerca de 0,6% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 8 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -884,7 +1424,7 @@
    "numero": 38,
    "setor": "Varejo Alimentício",
    "abl": 6983,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 15.7,
    "vpPctImoveis": 0.78,
    "locatario": "Sendas (Assaí)",
@@ -899,6 +1439,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 6.983 m² (Av. Paraná, 4195, Conjunto A, Foz do Iguaçu, PR). Inquilino: Sendas (Assaí). Prazo médio restante dos contratos: 15,7 anos. Responde por cerca de 0,63% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "Sendas (Assaí)",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 15,7 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -906,7 +1460,7 @@
    "numero": 39,
    "setor": "Varejo Alimentício",
    "abl": 8336,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 11.5,
    "vpPctImoveis": 0.76,
    "locatario": "Atacadão",
@@ -921,6 +1475,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 8.336 m² (Rua Miguel Petroni, 5.170, D.F. Embare Cabeceira do Can Can, São Carlos, SP). Inquilino: Atacadão. Prazo médio restante dos contratos: 11,5 anos. Responde por cerca de 0,61% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Atacadão",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 11,5 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -928,7 +1496,7 @@
    "numero": 40,
    "setor": "Varejo Alimentício",
    "abl": 6585,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 33.2,
    "vpPctImoveis": 0.66,
    "locatario": "Atacadão",
@@ -943,6 +1511,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 6.585 m² (Rod. Melo Peixoto, 1314 - BR 369 - Km.159, Pq.Maracanã, Cambé, PR). Inquilino: Atacadão. Prazo médio restante dos contratos: 33,2 anos. Responde por cerca de 0,54% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "Atacadão",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 33,2 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -950,7 +1532,7 @@
    "numero": 41,
    "setor": "Varejo Alimentício",
    "abl": 8508,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 13.4,
    "vpPctImoveis": 0.64,
    "locatario": "DMA (rede Mineirão)",
@@ -965,6 +1547,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 8.508 m² (Rod. BR 230 - Km. 27, s/nº , Esplanada, João Pessoa, PB). Inquilino: DMA (rede Mineirão). Prazo médio restante dos contratos: 13,4 anos. Responde por cerca de 0,71% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "DMA (rede Mineirão)",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 13,4 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -972,7 +1568,7 @@
    "numero": 42,
    "setor": "Varejo Alimentício",
    "abl": 7972,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 13.3,
    "vpPctImoveis": 0.63,
    "locatario": "DMA (rede Mineirão)",
@@ -987,6 +1583,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 7.972 m² (Av. Coronel Cacildo Arantes, 50, Parque Hiléia, Uberaba, MG). Inquilino: DMA (rede Mineirão). Prazo médio restante dos contratos: 13,3 anos. Responde por cerca de 0,59% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "DMA (rede Mineirão)",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 13,3 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -994,7 +1604,7 @@
    "numero": 43,
    "setor": "Varejo Alimentício",
    "abl": 6698,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 13.3,
    "vpPctImoveis": 0.63,
    "locatario": "DMA (rede Mineirão)",
@@ -1009,6 +1619,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 6.698 m² (Rod. BR 050 Km 73, nº 7085, Fazenda Buriti, Uberlândia, MG). Inquilino: DMA (rede Mineirão). Prazo médio restante dos contratos: 13,3 anos. Responde por cerca de 0,65% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "DMA (rede Mineirão)",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 13,3 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1016,8 +1640,8 @@
    "numero": 44,
    "setor": "Varejo Vestuário",
    "abl": 1057,
-   "vacanciaPct": 0.0,
-   "waleAnos": 8.0,
+   "vacanciaPct": 0,
+   "waleAnos": 8,
    "vpPctImoveis": 0.61,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1031,6 +1655,26 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 1.057 m² (Rua Joaquim Nabuco, 112/126 - Brooklin). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 8 anos. Responde por cerca de 0,44% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 8 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    },
+    "fotos": [
+     {
+      "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/AnyConv.com__Pernambucanas-BROOKLIN.webp",
+      "legenda": "Casas Pernambucanas, Brooklin (São Paulo)"
+     }
+    ]
    }
   },
   {
@@ -1038,7 +1682,7 @@
    "numero": 45,
    "setor": "Varejo Alimentício",
    "abl": 7692,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 12.4,
    "vpPctImoveis": 0.6,
    "locatario": "DMA (rede Mineirão)",
@@ -1053,6 +1697,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 7.692 m² (Av.Garcia Rodrigues Paes(Acesso Norte),s/n-Área C4, Joquei Clube II, Juiz de Fora, MG). Inquilino: DMA (rede Mineirão). Prazo médio restante dos contratos: 12,4 anos. Responde por cerca de 0,67% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "DMA (rede Mineirão)",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 12,4 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1060,7 +1718,7 @@
    "numero": 46,
    "setor": "Varejo Alimentício",
    "abl": 7710,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 14.3,
    "vpPctImoveis": 0.58,
    "locatario": "DMA (rede Mineirão)",
@@ -1075,6 +1733,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de varejo alimentício (atacarejo/supermercado) de 7.710 m² (Rua São João, 2500, Floresta). Inquilino: DMA (rede Mineirão). Prazo médio restante dos contratos: 14,3 anos. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "DMA (rede Mineirão)",
+      "setor": "Varejo alimentício",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 14,3 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1082,8 +1754,8 @@
    "numero": 47,
    "setor": "Varejo Vestuário",
    "abl": 1564,
-   "vacanciaPct": 0.0,
-   "waleAnos": 10.0,
+   "vacanciaPct": 0,
+   "waleAnos": 10,
    "vpPctImoveis": 0.56,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1097,6 +1769,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 1.564 m² (Av. Rui Barbosa, 447, Carapicuíba, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 10 anos. Responde por cerca de 0,41% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 10 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1104,8 +1790,8 @@
    "numero": 48,
    "setor": "Varejo Vestuário",
    "abl": 2000,
-   "vacanciaPct": 0.0,
-   "waleAnos": 10.0,
+   "vacanciaPct": 0,
+   "waleAnos": 10,
    "vpPctImoveis": 0.53,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1119,6 +1805,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 2.000 m² (R. Deputado Claro César, 200, Pindamonhangaba, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 10 anos. Responde por cerca de 0,4% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 10 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1126,8 +1826,8 @@
    "numero": 49,
    "setor": "Varejo Vestuário",
    "abl": 2028,
-   "vacanciaPct": 0.0,
-   "waleAnos": 10.0,
+   "vacanciaPct": 0,
+   "waleAnos": 10,
    "vpPctImoveis": 0.52,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1141,6 +1841,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 2.028 m² (Praça Da Matriz, 106, Tatuí, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 10 anos. Responde por cerca de 0,3% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 10 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1148,7 +1862,7 @@
    "numero": 50,
    "setor": "Educacional",
    "abl": 4226,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 4.3,
    "vpPctImoveis": 0.47,
    "locatario": "o fundo não informa (setor educacional)",
@@ -1163,6 +1877,26 @@
     "setorInquilinoCvm": [
      "Educação"
     ]
+   },
+   "ficha": {
+    "sobre": "Unidade educacional de 4.226 m² (Praça Padre Aleixo Monteiro Mafra, 18). O fundo não publica o nome do inquilino (setor educação). Prazo médio restante dos contratos: 4,3 anos. Responde por cerca de 0,41% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": null,
+      "setor": "Educação",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 4,3 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    },
+    "fotos": [
+     {
+      "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/AnyConv.com__1Colegio-POP.webp",
+      "legenda": "Colégio POP"
+     }
+    ]
    }
   },
   {
@@ -1170,8 +1904,8 @@
    "numero": 51,
    "setor": "Varejo Vestuário",
    "abl": 1517,
-   "vacanciaPct": 0.0,
-   "waleAnos": 10.0,
+   "vacanciaPct": 0,
+   "waleAnos": 10,
    "vpPctImoveis": 0.46,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1185,6 +1919,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 1.517 m² (R. Vinte, 776, Barretos, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 10 anos. Responde por cerca de 0,35% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 10 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1192,8 +1940,8 @@
    "numero": 52,
    "setor": "Varejo Vestuário",
    "abl": 3802,
-   "vacanciaPct": 0.0,
-   "waleAnos": 14.0,
+   "vacanciaPct": 0,
+   "waleAnos": 14,
    "vpPctImoveis": 0.43,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1207,6 +1955,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 3.802 m² (Rua XV de Novembro, 7.795 - Centro). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 14 anos. Responde por cerca de 0,33% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 14 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1214,8 +1976,8 @@
    "numero": 53,
    "setor": "Varejo Vestuário",
    "abl": 2750,
-   "vacanciaPct": 0.0,
-   "waleAnos": 10.0,
+   "vacanciaPct": 0,
+   "waleAnos": 10,
    "vpPctImoveis": 0.43,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1229,6 +1991,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 2.750 m² (Av. Tucuruvi, 400 - Tucuruvi). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 10 anos. Responde por cerca de 0,31% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 10 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1236,8 +2012,8 @@
    "numero": 54,
    "setor": "Varejo Vestuário",
    "abl": 2550,
-   "vacanciaPct": 0.0,
-   "waleAnos": 10.0,
+   "vacanciaPct": 0,
+   "waleAnos": 10,
    "vpPctImoveis": 0.42,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1251,6 +2027,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 2.550 m² (Praça Dr. Cândido Mota, 145 - Centro). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 10 anos. Responde por cerca de 0,32% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 10 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1258,8 +2048,8 @@
    "numero": 55,
    "setor": "Varejo Vestuário",
    "abl": 2331,
-   "vacanciaPct": 0.0,
-   "waleAnos": 14.0,
+   "vacanciaPct": 0,
+   "waleAnos": 14,
    "vpPctImoveis": 0.41,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1273,6 +2063,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 2.331 m² (Av. da Saudade, 1.119/1.129 - Centro). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 14 anos. Responde por cerca de 0,3% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 14 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1280,8 +2084,8 @@
    "numero": 56,
    "setor": "Varejo Vestuário",
    "abl": 3021,
-   "vacanciaPct": 0.0,
-   "waleAnos": 10.0,
+   "vacanciaPct": 0,
+   "waleAnos": 10,
    "vpPctImoveis": 0.4,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1295,6 +2099,26 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 3.021 m² (Av. Prof. Jonas Banks Leite, 497 - Centro). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 10 anos. Responde por cerca de 0,31% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 10 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    },
+    "fotos": [
+     {
+      "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/AnyConv.com__Pernambucanas-REGISTRO.webp",
+      "legenda": "Casas Pernambucanas, Registro (SP)"
+     }
+    ]
    }
   },
   {
@@ -1302,7 +2126,7 @@
    "numero": 57,
    "setor": "Varejo",
    "abl": 569,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 7.7,
    "vpPctImoveis": 0.39,
    "locatario": "o fundo não informa (setor varejo)",
@@ -1311,15 +2135,29 @@
    "data": "2026-11",
    "endereco": null,
    "enderecoFonte": "o fundo não informa (sem linha correspondente no informe trimestral da CVM de 30/09/2026)",
-   "pctReceita": null
+   "pctReceita": null,
+   "ficha": {
+    "sobre": "Loja de 569 m². O fundo não publica o nome do inquilino (setor varejo). Prazo médio restante dos contratos: 7,7 anos.",
+    "locatarios": [
+     {
+      "nome": null,
+      "setor": "Varejo",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 7,7 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
+   }
   },
   {
    "nome": "Pernambucanas Jundiaí",
    "numero": 58,
    "setor": "Varejo Vestuário",
    "abl": 1505,
-   "vacanciaPct": 0.0,
-   "waleAnos": 10.0,
+   "vacanciaPct": 0,
+   "waleAnos": 10,
    "vpPctImoveis": 0.39,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1333,6 +2171,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 1.505 m² (R. Barão De Jundiai, 736, 740 e 744, Jundiaí, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 10 anos. Responde por cerca de 0,28% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 10 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1340,8 +2192,8 @@
    "numero": 59,
    "setor": "Varejo",
    "abl": 569,
-   "vacanciaPct": 0.0,
-   "waleAnos": 8.0,
+   "vacanciaPct": 0,
+   "waleAnos": 8,
    "vpPctImoveis": 0.38,
    "locatario": "o fundo não informa (setor varejo)",
    "locatarioFonte": null,
@@ -1349,15 +2201,29 @@
    "data": "2026-11",
    "endereco": null,
    "enderecoFonte": "o fundo não informa (sem linha correspondente no informe trimestral da CVM de 30/09/2026)",
-   "pctReceita": null
+   "pctReceita": null,
+   "ficha": {
+    "sobre": "Loja de 569 m². O fundo não publica o nome do inquilino (setor varejo). Prazo médio restante dos contratos: 8 anos.",
+    "locatarios": [
+     {
+      "nome": null,
+      "setor": "Varejo",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 8 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
+   }
   },
   {
    "nome": "Pernambucanas Paranaguá",
    "numero": 60,
    "setor": "Varejo Vestuário",
    "abl": 2410,
-   "vacanciaPct": 0.0,
-   "waleAnos": 10.0,
+   "vacanciaPct": 0,
+   "waleAnos": 10,
    "vpPctImoveis": 0.36,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1371,6 +2237,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 2.410 m² (R. Xv De Novembro, 0352, Paranaguá, PR). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 10 anos. Responde por cerca de 0,28% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 10 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1378,8 +2258,8 @@
    "numero": 61,
    "setor": "Varejo Vestuário",
    "abl": 1462,
-   "vacanciaPct": 0.0,
-   "waleAnos": 10.0,
+   "vacanciaPct": 0,
+   "waleAnos": 10,
    "vpPctImoveis": 0.35,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1393,6 +2273,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 1.462 m² (Av. Condessa D'Vimieiros, 17, Itanhaém, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 10 anos. Responde por cerca de 0,12% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 10 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1400,8 +2294,8 @@
    "numero": 62,
    "setor": "Varejo Vestuário",
    "abl": 1826,
-   "vacanciaPct": 0.0,
-   "waleAnos": 10.0,
+   "vacanciaPct": 0,
+   "waleAnos": 10,
    "vpPctImoveis": 0.35,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1415,6 +2309,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 1.826 m² (R. Campos Sales, 703, Itapetininga, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 10 anos. Responde por cerca de 0,27% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 10 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1422,8 +2330,8 @@
    "numero": 63,
    "setor": "Varejo Vestuário",
    "abl": 1959,
-   "vacanciaPct": 0.0,
-   "waleAnos": 10.0,
+   "vacanciaPct": 0,
+   "waleAnos": 10,
    "vpPctImoveis": 0.34,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1437,6 +2345,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 1.959 m² (R. Dr. Pinheiro, 294/312, Itapeva, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 10 anos. Responde por cerca de 0,26% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 10 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1444,8 +2366,8 @@
    "numero": 64,
    "setor": "Varejo Vestuário",
    "abl": 2422,
-   "vacanciaPct": 0.0,
-   "waleAnos": 14.0,
+   "vacanciaPct": 0,
+   "waleAnos": 14,
    "vpPctImoveis": 0.33,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1459,6 +2381,26 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 2.422 m² (Rua Amando de Barros, 470 - Centro). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 14 anos. Responde por cerca de 0,25% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 14 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    },
+    "fotos": [
+     {
+      "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/AnyConv.com__Pernambucanas-BOTUCATU-1.webp",
+      "legenda": "Casas Pernambucanas, Botucatu (SP)"
+     }
+    ]
    }
   },
   {
@@ -1466,8 +2408,8 @@
    "numero": 65,
    "setor": "Varejo Vestuário",
    "abl": 3525,
-   "vacanciaPct": 0.0,
-   "waleAnos": 10.0,
+   "vacanciaPct": 0,
+   "waleAnos": 10,
    "vpPctImoveis": 0.31,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1481,6 +2423,26 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 3.525 m² (Av. Brasil, 1.015 - Centro). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 10 anos. Responde por cerca de 0,23% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 10 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    },
+    "fotos": [
+     {
+      "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/AnyConv.com__Pernambucanas-FOZ.webp",
+      "legenda": "Casas Pernambucanas, Foz do Iguaçu (PR)"
+     }
+    ]
    }
   },
   {
@@ -1488,8 +2450,8 @@
    "numero": 66,
    "setor": "Varejo Vestuário",
    "abl": 1552,
-   "vacanciaPct": 0.0,
-   "waleAnos": 10.0,
+   "vacanciaPct": 0,
+   "waleAnos": 10,
    "vpPctImoveis": 0.3,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1503,6 +2465,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 1.552 m² (R. Floriano Peixoto, 963, 967, 971 e 975, Itu, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 10 anos. Responde por cerca de 0,23% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 10 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1510,8 +2486,8 @@
    "numero": 67,
    "setor": "Varejo Vestuário",
    "abl": 1355,
-   "vacanciaPct": 0.0,
-   "waleAnos": 4.0,
+   "vacanciaPct": 0,
+   "waleAnos": 4,
    "vpPctImoveis": 0.3,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1525,6 +2501,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 1.355 m² (Av. Barão De Mauá, 74, Mauá, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 4 anos. Responde por cerca de 0,2% da receita do fundo. Ponto de atenção: contrato perto do fim.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 4 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1532,8 +2522,8 @@
    "numero": 68,
    "setor": "Varejo Vestuário",
    "abl": 1194,
-   "vacanciaPct": 0.0,
-   "waleAnos": 10.0,
+   "vacanciaPct": 0,
+   "waleAnos": 10,
    "vpPctImoveis": 0.29,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1547,6 +2537,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 1.194 m² (Av. Horácio Klabin, 205 e 215, Telêmaco Borba , PR). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 10 anos. Responde por cerca de 0,13% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 10 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1554,8 +2558,8 @@
    "numero": 69,
    "setor": "Varejo Vestuário",
    "abl": 1210,
-   "vacanciaPct": 0.0,
-   "waleAnos": 8.0,
+   "vacanciaPct": 0,
+   "waleAnos": 8,
    "vpPctImoveis": 0.28,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1569,6 +2573,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 1.210 m² (Praça Rui Barbosa, 157, Olímpia, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 8 anos. Responde por cerca de 0,21% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 8 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1576,8 +2594,8 @@
    "numero": 70,
    "setor": "Varejo Vestuário",
    "abl": 1450,
-   "vacanciaPct": 0.0,
-   "waleAnos": 10.0,
+   "vacanciaPct": 0,
+   "waleAnos": 10,
    "vpPctImoveis": 0.27,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1591,6 +2609,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 1.450 m² (Ladeira Capitão Moraes, 49, Itapecerica da Serra, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 10 anos. Responde por cerca de 0,2% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 10 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1598,7 +2630,7 @@
    "numero": 71,
    "setor": "Varejo",
    "abl": 397,
-   "vacanciaPct": 0.0,
+   "vacanciaPct": 0,
    "waleAnos": 8.2,
    "vpPctImoveis": 0.26,
    "locatario": "o fundo não informa (setor varejo)",
@@ -1607,15 +2639,29 @@
    "data": "2026-11",
    "endereco": null,
    "enderecoFonte": "o fundo não informa (sem linha correspondente no informe trimestral da CVM de 30/09/2026)",
-   "pctReceita": null
+   "pctReceita": null,
+   "ficha": {
+    "sobre": "Loja de 397 m². O fundo não publica o nome do inquilino (setor varejo). Prazo médio restante dos contratos: 8,2 anos.",
+    "locatarios": [
+     {
+      "nome": null,
+      "setor": "Varejo",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 8,2 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
+   }
   },
   {
    "nome": "Pernambucanas Lins",
    "numero": 72,
    "setor": "Varejo Vestuário",
    "abl": 1197,
-   "vacanciaPct": 0.0,
-   "waleAnos": 8.0,
+   "vacanciaPct": 0,
+   "waleAnos": 8,
    "vpPctImoveis": 0.26,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1629,6 +2675,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 1.197 m² (R. Vinte E Um De Abril, 162, Lins, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 8 anos. Responde por cerca de 0,2% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 8 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1636,8 +2696,8 @@
    "numero": 73,
    "setor": "Varejo Vestuário",
    "abl": 1561,
-   "vacanciaPct": 0.0,
-   "waleAnos": 12.0,
+   "vacanciaPct": 0,
+   "waleAnos": 12,
    "vpPctImoveis": 0.25,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1651,6 +2711,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 1.561 m² (Rua Barão do Rio Branco, 665 - Centro). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 12 anos. Responde por cerca de 0,19% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 12 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1658,8 +2732,8 @@
    "numero": 74,
    "setor": "Varejo Vestuário",
    "abl": 985,
-   "vacanciaPct": 0.0,
-   "waleAnos": 10.0,
+   "vacanciaPct": 0,
+   "waleAnos": 10,
    "vpPctImoveis": 0.24,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1673,6 +2747,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 985 m² (R. Presidente Antonio Carlos, 160, Passos, MG). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 10 anos. Responde por cerca de 0,19% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 10 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1680,8 +2768,8 @@
    "numero": 75,
    "setor": "Varejo Vestuário",
    "abl": 990,
-   "vacanciaPct": 0.0,
-   "waleAnos": 8.0,
+   "vacanciaPct": 0,
+   "waleAnos": 8,
    "vpPctImoveis": 0.22,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1695,6 +2783,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 990 m² (R. Um De Março, 129, Barra Bonita, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 8 anos. Responde por cerca de 0,17% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 8 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1702,8 +2804,8 @@
    "numero": 76,
    "setor": "Varejo Vestuário",
    "abl": 830,
-   "vacanciaPct": 0.0,
-   "waleAnos": 10.0,
+   "vacanciaPct": 0,
+   "waleAnos": 10,
    "vpPctImoveis": 0.22,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1717,6 +2819,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 830 m² (R. Treze De Maio, 0186, Amparo, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 10 anos. Responde por cerca de 0,16% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 10 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1724,8 +2840,8 @@
    "numero": 77,
    "setor": "Varejo Vestuário",
    "abl": 761,
-   "vacanciaPct": 0.0,
-   "waleAnos": 10.0,
+   "vacanciaPct": 0,
+   "waleAnos": 10,
    "vpPctImoveis": 0.22,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1739,6 +2855,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 761 m² (R. São Luiz, 693, Marília, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 10 anos. Responde por cerca de 0,16% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 10 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1746,8 +2876,8 @@
    "numero": 78,
    "setor": "Varejo Vestuário",
    "abl": 1445,
-   "vacanciaPct": 0.0,
-   "waleAnos": 12.0,
+   "vacanciaPct": 0,
+   "waleAnos": 12,
    "vpPctImoveis": 0.22,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1761,6 +2891,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 1.445 m² (Rua Duque de Caxias, 1.412 - Centro). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 12 anos. Responde por cerca de 0,16% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 12 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1768,8 +2912,8 @@
    "numero": 79,
    "setor": "Varejo Vestuário",
    "abl": 1216,
-   "vacanciaPct": 0.0,
-   "waleAnos": 6.0,
+   "vacanciaPct": 0,
+   "waleAnos": 6,
    "vpPctImoveis": 0.2,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1783,6 +2927,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 1.216 m² (Av. Presidente Roosevelt, 902, Dracena, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 6 anos. Responde por cerca de 0,23% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 6 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1790,8 +2948,8 @@
    "numero": 80,
    "setor": "Varejo Vestuário",
    "abl": 1161,
-   "vacanciaPct": 0.0,
-   "waleAnos": 6.0,
+   "vacanciaPct": 0,
+   "waleAnos": 6,
    "vpPctImoveis": 0.2,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1805,6 +2963,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 1.161 m² (Rua Amazonas Ribas, 402 e R. São Pedro, 1213, Itararé, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 6 anos. Responde por cerca de 0,2% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 6 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1812,8 +2984,8 @@
    "numero": 81,
    "setor": "Varejo Vestuário",
    "abl": 1099,
-   "vacanciaPct": 0.0,
-   "waleAnos": 6.0,
+   "vacanciaPct": 0,
+   "waleAnos": 6,
    "vpPctImoveis": 0.2,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1827,6 +2999,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 1.099 m² (Av. Dr. Soares De Oliveira, 280 e 272, 282 e 284 e Rua Dr. Getúlio Vargas, 305, Ituverava, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 6 anos. Responde por cerca de 0,22% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 6 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1834,8 +3020,8 @@
    "numero": 82,
    "setor": "Varejo Vestuário",
    "abl": 1161,
-   "vacanciaPct": 0.0,
-   "waleAnos": 12.0,
+   "vacanciaPct": 0,
+   "waleAnos": 12,
    "vpPctImoveis": 0.18,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1849,6 +3035,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 1.161 m² (Rua Prudente de Moraes, 485 - Centro). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 12 anos. Responde por cerca de 0,14% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 12 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1856,8 +3056,8 @@
    "numero": 83,
    "setor": "Varejo Vestuário",
    "abl": 1724,
-   "vacanciaPct": 0.0,
-   "waleAnos": 6.0,
+   "vacanciaPct": 0,
+   "waleAnos": 6,
    "vpPctImoveis": 0.17,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1871,6 +3071,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 1.724 m² (Av. Dr. Jorge Tibiriça, 565, Cruzeiro, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 6 anos. Responde por cerca de 0,14% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 6 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1878,8 +3092,8 @@
    "numero": 84,
    "setor": "Varejo Vestuário",
    "abl": 1824,
-   "vacanciaPct": 0.0,
-   "waleAnos": 12.0,
+   "vacanciaPct": 0,
+   "waleAnos": 12,
    "vpPctImoveis": 0.16,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1893,6 +3107,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 1.824 m² (Rua Coronel Carlos, 1.595 - Centro). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 12 anos. Responde por cerca de 0,12% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 12 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1900,8 +3128,8 @@
    "numero": 85,
    "setor": "Varejo Vestuário",
    "abl": 992,
-   "vacanciaPct": 0.0,
-   "waleAnos": 6.0,
+   "vacanciaPct": 0,
+   "waleAnos": 6,
    "vpPctImoveis": 0.15,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1915,6 +3143,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 992 m² (R. José Bonifácio, 48, Itapira, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 6 anos. Responde por cerca de 0,16% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 6 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1922,8 +3164,8 @@
    "numero": 86,
    "setor": "Varejo Vestuário",
    "abl": 791,
-   "vacanciaPct": 0.0,
-   "waleAnos": 14.0,
+   "vacanciaPct": 0,
+   "waleAnos": 14,
    "vpPctImoveis": 0.15,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1937,6 +3179,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 791 m² (Av. Dr. Américo Luz, 172 - Centro). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 14 anos. Responde por cerca de 0,11% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 14 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1944,8 +3200,8 @@
    "numero": 87,
    "setor": "Varejo Vestuário",
    "abl": 719,
-   "vacanciaPct": 0.0,
-   "waleAnos": 10.0,
+   "vacanciaPct": 0,
+   "waleAnos": 10,
    "vpPctImoveis": 0.14,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1959,6 +3215,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 719 m² (R. Floriano Peixoto, 575, Capão Bonito, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 10 anos. Responde por cerca de 0,11% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 10 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1966,8 +3236,8 @@
    "numero": 88,
    "setor": "Varejo Vestuário",
    "abl": 1059,
-   "vacanciaPct": 0.0,
-   "waleAnos": 6.0,
+   "vacanciaPct": 0,
+   "waleAnos": 6,
    "vpPctImoveis": 0.14,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -1981,6 +3251,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 1.059 m² (Rua Sete de Setembro, 608 e 617, Piraju, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 6 anos. Responde por cerca de 0,18% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 6 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -1988,8 +3272,8 @@
    "numero": 89,
    "setor": "Varejo Vestuário",
    "abl": 1335,
-   "vacanciaPct": 0.0,
-   "waleAnos": 4.0,
+   "vacanciaPct": 0,
+   "waleAnos": 4,
    "vpPctImoveis": 0.14,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -2003,6 +3287,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 1.335 m² (Av. Mate Laranjeiras, 496, Guaíra - PR, PR). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 4 anos. Responde por cerca de 0,11% da receita do fundo. Ponto de atenção: contrato perto do fim.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 4 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -2010,8 +3308,8 @@
    "numero": 90,
    "setor": "Varejo Vestuário",
    "abl": 1837,
-   "vacanciaPct": 0.0,
-   "waleAnos": 14.0,
+   "vacanciaPct": 0,
+   "waleAnos": 14,
    "vpPctImoveis": 0.14,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -2025,6 +3323,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 1.837 m² (Rua Sete de Setembro, 585 - Centro). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 14 anos. Responde por cerca de 0,11% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 14 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -2032,8 +3344,8 @@
    "numero": 91,
    "setor": "Varejo Vestuário",
    "abl": 909,
-   "vacanciaPct": 0.0,
-   "waleAnos": 4.0,
+   "vacanciaPct": 0,
+   "waleAnos": 4,
    "vpPctImoveis": 0.14,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -2047,6 +3359,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 909 m² (R. Dez, 482, Guaíra, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 4 anos. Responde por cerca de 0,18% da receita do fundo. Ponto de atenção: contrato perto do fim.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 4 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -2054,8 +3380,8 @@
    "numero": 92,
    "setor": "Varejo Vestuário",
    "abl": 771,
-   "vacanciaPct": 0.0,
-   "waleAnos": 6.0,
+   "vacanciaPct": 0,
+   "waleAnos": 6,
    "vpPctImoveis": 0.13,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -2069,6 +3395,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 771 m² (Av. Rio Branco, 511, Adamantina, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 6 anos. Responde por cerca de 0,14% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 6 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -2076,8 +3416,8 @@
    "numero": 93,
    "setor": "Varejo Vestuário",
    "abl": 893,
-   "vacanciaPct": 0.0,
-   "waleAnos": 4.0,
+   "vacanciaPct": 0,
+   "waleAnos": 4,
    "vpPctImoveis": 0.12,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -2091,6 +3431,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 893 m² (Praça Bom Jesus, 154, Palmas, PR). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 4 anos. Responde por cerca de 0,11% da receita do fundo. Ponto de atenção: contrato perto do fim.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 4 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -2098,8 +3452,8 @@
    "numero": 94,
    "setor": "Varejo Vestuário",
    "abl": 806,
-   "vacanciaPct": 0.0,
-   "waleAnos": 10.0,
+   "vacanciaPct": 0,
+   "waleAnos": 10,
    "vpPctImoveis": 0.12,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -2113,6 +3467,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 806 m² (Rua Vinte e Dois, 798 - Centro). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 10 anos. Responde por cerca de 0,1% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 10 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -2120,8 +3488,8 @@
    "numero": 95,
    "setor": "Varejo Vestuário",
    "abl": 1218,
-   "vacanciaPct": 0.0,
-   "waleAnos": 14.0,
+   "vacanciaPct": 0,
+   "waleAnos": 14,
    "vpPctImoveis": 0.12,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -2135,6 +3503,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 1.218 m² (R. Paraná, 889 - Centro). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 14 anos. Responde por cerca de 0,09% da receita do fundo. Ponto forte: contrato muito longo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 14 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -2142,8 +3524,8 @@
    "numero": 96,
    "setor": "Varejo Vestuário",
    "abl": 783,
-   "vacanciaPct": 0.0,
-   "waleAnos": 4.0,
+   "vacanciaPct": 0,
+   "waleAnos": 4,
    "vpPctImoveis": 0.12,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -2157,6 +3539,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 783 m² (Av. Brasil, 1168, Pereira Barreto, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 4 anos. Responde por cerca de 0,14% da receita do fundo. Ponto de atenção: contrato perto do fim.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 4 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -2164,8 +3560,8 @@
    "numero": 97,
    "setor": "Varejo Vestuário",
    "abl": 791,
-   "vacanciaPct": 0.0,
-   "waleAnos": 4.0,
+   "vacanciaPct": 0,
+   "waleAnos": 4,
    "vpPctImoveis": 0.12,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -2179,6 +3575,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 791 m² (R. Dr. Gabriel Rib. Dos Santos, 40, Apiaí, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 4 anos. Responde por cerca de 0,16% da receita do fundo. Ponto de atenção: contrato perto do fim.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 4 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -2186,8 +3596,8 @@
    "numero": 98,
    "setor": "Varejo Vestuário",
    "abl": 641,
-   "vacanciaPct": 0.0,
-   "waleAnos": 4.0,
+   "vacanciaPct": 0,
+   "waleAnos": 4,
    "vpPctImoveis": 0.11,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -2201,6 +3611,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 641 m² (R. Nove De Julho, 1223, Mirandópolis, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 4 anos. Responde por cerca de 0,12% da receita do fundo. Ponto de atenção: contrato perto do fim.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 4 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -2208,8 +3632,8 @@
    "numero": 99,
    "setor": "Varejo Vestuário",
    "abl": 1068,
-   "vacanciaPct": 0.0,
-   "waleAnos": 4.0,
+   "vacanciaPct": 0,
+   "waleAnos": 4,
    "vpPctImoveis": 0.1,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -2223,6 +3647,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 1.068 m² (Av. Bandeirantes, 892, Bandeirantes, PR). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 4 anos. Responde por cerca de 0,09% da receita do fundo. Ponto de atenção: contrato perto do fim.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 4 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -2230,8 +3668,8 @@
    "numero": 100,
    "setor": "Varejo Vestuário",
    "abl": 872,
-   "vacanciaPct": 0.0,
-   "waleAnos": 4.0,
+   "vacanciaPct": 0,
+   "waleAnos": 4,
    "vpPctImoveis": 0.1,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -2245,6 +3683,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 872 m² (Av. Presidente Vargas, 670, Presidente Epitácio, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 4 anos. Responde por cerca de 0,14% da receita do fundo. Ponto de atenção: contrato perto do fim.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 4 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -2252,8 +3704,8 @@
    "numero": 101,
    "setor": "Varejo Vestuário",
    "abl": 510,
-   "vacanciaPct": 0.0,
-   "waleAnos": 4.0,
+   "vacanciaPct": 0,
+   "waleAnos": 4,
    "vpPctImoveis": 0.09,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -2267,6 +3719,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 510 m² (R. Dr. Ataliba Leonel, 671, Taquarituba, SP). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 4 anos. Responde por cerca de 0,09% da receita do fundo. Ponto de atenção: contrato perto do fim.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 4 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -2274,8 +3740,8 @@
    "numero": 102,
    "setor": "Varejo Vestuário",
    "abl": 867,
-   "vacanciaPct": 0.0,
-   "waleAnos": 10.0,
+   "vacanciaPct": 0,
+   "waleAnos": 10,
    "vpPctImoveis": 0.08,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
@@ -2289,6 +3755,20 @@
     "setorInquilinoCvm": [
      "Varejo"
     ]
+   },
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas de 867 m² (Av. Duque de Caxias, 436 - Centro). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 10 anos. Responde por cerca de 0,06% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 10 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
    }
   },
   {
@@ -2296,9 +3776,9 @@
    "numero": 103,
    "setor": "Varejo Vestuário",
    "abl": 0,
-   "vacanciaPct": 0.0,
-   "waleAnos": 10.0,
-   "vpPctImoveis": 0.0,
+   "vacanciaPct": 0,
+   "waleAnos": 10,
+   "vpPctImoveis": 0,
    "locatario": "Pernambucanas",
    "locatarioFonte": "nome do ativo no relatório",
    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407807 (página 20)",
@@ -2312,7 +3792,21 @@
      "Varejo"
     ]
    },
-   "observacao": "ABL zerada no relatório (0 m²); o informe da CVM lista o imóvel."
+   "observacao": "ABL zerada no relatório (0 m²); o informe da CVM lista o imóvel.",
+   "ficha": {
+    "sobre": "Loja de rua das Casas Pernambucanas (R. Rui Barbosa, 0226, Araguari, MG). Inquilino: Pernambucanas. Prazo médio restante dos contratos: 10 anos. Responde por cerca de 0,22% da receita do fundo.",
+    "locatarios": [
+     {
+      "nome": "Pernambucanas",
+      "setor": "Varejo de vestuário",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "reajuste": "IPCA (99% da receita do fundo)",
+     "leitura": "Prazo médio restante 10 anos. O relatório do fundo mostra a revisão de aluguel só em conjunto (9% da receita em 2026, 4% em 2027, 7% em 2028, 8% em 2029 e 72% de 2030 em diante), não por imóvel; o aluguel por m² também não é publicado."
+    }
+   }
   }
  ],
  "fotosOficiais": {

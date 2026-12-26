@@ -130,7 +130,7 @@
       "situacao": "próprio: 38% direto + 62% via cotas subordinadas do JSRI (100% do edifício)",
       "abl": 56447.68,
       "ablFonte": "Área BOMA total, https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062 (página 9)",
-      "vacanciaFisicaPct": 0.0,
+      "vacanciaFisicaPct": 0,
       "pctPLdireto": 20.01,
       "pctPLdiretoFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062 (página 5)",
       "pctPLdoJSRI": 36.04,
@@ -194,7 +194,19 @@
         ],
         "contrato": {
           "leitura": "O fundo não publica vencimento, revisional nem aluguel por m² deste prédio; no fundo todo, 37% da ABL tem revisional em 2026 e há negociação em ~40 mil m²."
-        }
+        },
+        "fotos": [
+          {
+            "src": "fotos/JSRE11/rg_2026-11_p09_Image83.jpg",
+            "legenda": "Ed. Tower Bridge (vista aérea, p. 9 do relatório)",
+            "credito": "Foto: relatório oficial do JSRE11, p. 9"
+          },
+          {
+            "src": "fotos/JSRE11/rg_2026-11_p09_Image82.jpg",
+            "legenda": "Ed. Tower Bridge: recepção (p. 9 do relatório)",
+            "credito": "Foto: relatório oficial do JSRE11, p. 9"
+          }
+        ]
       }
     },
     {
@@ -278,12 +290,12 @@
           },
           {
             "setor": "Marble: Tecnologia",
-            "pct": 15.0,
+            "pct": 15,
             "pctBase": "receita da torre Marble"
           },
           {
             "setor": "Ebony: Financeiro",
-            "pct": 46.0,
+            "pct": 46,
             "pctBase": "receita da torre Ebony"
           },
           {
@@ -294,7 +306,19 @@
         ],
         "contrato": {
           "leitura": "O fundo não publica vencimento, revisional nem aluguel por m² deste complexo; vale o quadro do fundo todo (37% da ABL em revisional em 2026)."
-        }
+        },
+        "fotos": [
+          {
+            "src": "fotos/JSRE11/rg_2026-11_p10_Image86.jpg",
+            "legenda": "Torres Marble e Ebony, placa Rochaverá Corporate Towers (p. 10 do relatório)",
+            "credito": "Foto: relatório oficial do JSRE11, p. 10"
+          },
+          {
+            "src": "fotos/JSRE11/rg_2026-11_p10_Image87.jpg",
+            "legenda": "Torres Marble e Ebony, vista aérea (p. 10 do relatório)",
+            "credito": "Foto: relatório oficial do JSRE11, p. 10"
+          }
+        ]
       }
     },
     {
@@ -304,9 +328,9 @@
       "regiao": "Avenida Paulista",
       "classe": "AA (retrofit em 2012, LEED Gold; integra o Shopping Center 3)",
       "situacao": "próprio direto: 100%",
-      "abl": 26206.0,
+      "abl": 26206,
       "ablFonte": "Área BOMA total, https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062 (página 11)",
-      "vacanciaFisicaPct": 0.0,
+      "vacanciaFisicaPct": 0,
       "pctPLdireto": 22.07,
       "pctPLdiretoFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062 (página 5)",
       "pctABLcarteiraPropria": 31,
@@ -353,7 +377,7 @@
           },
           {
             "setor": "Energia",
-            "pct": 11.0
+            "pct": 11
           },
           {
             "setor": "Demais setores",
@@ -364,7 +388,14 @@
           "vencimento": "1º andar: renovado por 5 anos; 10º andar: renovado por 10 anos (nov/2026)",
           "revisional": "renovações já feitas em nov/2026",
           "leitura": "ISCP renovou com cerca de +17% no aluguel e Arthrex com +76% sobre o valor anterior: sinal de que o aluguel antigo estava bem abaixo do mercado e há espaço para subir nas próximas revisões."
-        }
+        },
+        "fotos": [
+          {
+            "src": "fotos/JSRE11/rg_2026-11_p11_Image91.jpg",
+            "legenda": "Ed. Paulista (p. 11 do relatório)",
+            "credito": "Foto: relatório oficial do JSRE11, p. 11"
+          }
+        ]
       }
     },
     {
@@ -374,9 +405,9 @@
       "regiao": "Marginal Pinheiros (Estação Pinheiros)",
       "classe": "AAA (construído em 2013, LEED Platinum)",
       "situacao": "próprio direto: 64,3%",
-      "abl": 15867.0,
+      "abl": 15867,
       "ablFonte": "Área BOMA, https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062 (página 11)",
-      "vacanciaFisicaPct": 0.0,
+      "vacanciaFisicaPct": 0,
       "pctPLdireto": 15.22,
       "pctPLdiretoFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062 (página 5)",
       "pctABLcarteiraPropria": 19,
@@ -424,9 +455,9 @@
       "regiao": "Botafogo (RJ)",
       "classe": "não informada",
       "situacao": "próprio direto (<1% do PL)",
-      "abl": 717.0,
+      "abl": 717,
       "ablFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062 (página 15)",
-      "vacanciaFisicaPct": 0.0,
+      "vacanciaFisicaPct": 0,
       "pctPLdireto": 0.37,
       "pctPLdiretoFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062 (página 5)",
       "pctABLcarteiraPropria": 1,
@@ -466,7 +497,7 @@
       "regiao": "Chucri Zaidan / Marginal Pinheiros",
       "classe": "AAA pela Buildings (inaugurado em dezembro de 2015, LEED Silver)",
       "situacao": "indireto: 75% do ativo está no JSRI (o JSRE11 tem 100% das cotas subordinadas do JSRI)",
-      "abl": 35114.0,
+      "abl": 35114,
       "ablFonte": "Área BOMA, https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062 (página 12)",
       "vacanciaFisicaPct": 14.5,
       "pctABLconsolidada": "18% (maior imóvel do fundo consolidado)",
@@ -517,7 +548,19 @@
         ],
         "contrato": {
           "leitura": "Há ~3.000 m² em negociação avançada que podem baixar a vacância de 14,5% para cerca de 8,1%. O aluguel por m² e a data de revisional não são publicados; o gestor informa só cap rate de compra de 10,7%."
-        }
+        },
+        "fotos": [
+          {
+            "src": "fotos/JSRE11/rg_2026-11_p12_Image94.jpg",
+            "legenda": "WT Morumbi Ala B (p. 12 do relatório; a mesma imagem é a capa do anexo do JSRI, p. 16)",
+            "credito": "Foto: relatório oficial do JSRE11, p. 12"
+          },
+          {
+            "src": "fotos/JSRE11/rg_2026-11_p12_Image95.jpg",
+            "legenda": "WT Morumbi, área de convivência/acesso (p. 12 do relatório)",
+            "credito": "Foto: relatório oficial do JSRE11, p. 12"
+          }
+        ]
       }
     },
     {
@@ -527,9 +570,9 @@
       "regiao": "Entorno da Avenida Paulista",
       "classe": "A pela Buildings (inaugurado em novembro de 2016)",
       "situacao": "indireto: 100% no JSRI",
-      "abl": 4657.0,
+      "abl": 4657,
       "ablFonte": "Área BOMA, https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062 (página 13)",
-      "vacanciaFisicaPct": 0.0,
+      "vacanciaFisicaPct": 0,
       "pctPLdoJSRI": 4.16,
       "pctPLdoJSRIFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062 (página 19)",
       "pctABLconsolidada": "2%",
@@ -555,7 +598,14 @@
         "locatarios": [],
         "contrato": {
           "leitura": "O gestor informa cap rate de compra de 10,4% e preço de R$ 13.000 por m². Vencimento e revisional não são publicados."
-        }
+        },
+        "fotos": [
+          {
+            "src": "fotos/JSRE11/rg_2026-11_p13_Image99.jpg",
+            "legenda": "Work Bela Cintra (p. 13 do relatório)",
+            "credito": "Foto: relatório oficial do JSRE11, p. 13"
+          }
+        ]
       }
     },
     {
@@ -565,9 +615,9 @@
       "regiao": "Marginal Pinheiros (Metrô Linha 4, CPTM Linha 9)",
       "classe": "AA pela Buildings (LEED Platinum)",
       "situacao": "indireto: 100% no JSRI",
-      "abl": 38356.0,
+      "abl": 38356,
       "ablFonte": "Área BOMA, https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062 (página 14)",
-      "vacanciaFisicaPct": 0.0,
+      "vacanciaFisicaPct": 0,
       "pctPLdoJSRI": 32.5,
       "pctPLdoJSRIFonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062 (página 19)",
       "pctABLconsolidada": "11% (NU I) + 8% (NU II)",
@@ -616,7 +666,19 @@
           "aluguelMercadoM2": 168,
           "mercadoEstimado": false,
           "leitura": "Foram compradas com aluguel inicial de R$ 84 por m², metade da média de R$ 168 de Pinheiros que o gestor cita: a compra aposta na alta do aluguel quando os contratos forem revistos. Datas de revisional não são publicadas."
-        }
+        },
+        "fotos": [
+          {
+            "src": "fotos/JSRE11/rg_2026-11_p14_Image107.jpg",
+            "legenda": "WT Nações Unidas I e II (p. 14 do relatório)",
+            "credito": "Foto: relatório oficial do JSRE11, p. 14"
+          },
+          {
+            "src": "fotos/JSRE11/rg_2026-11_p14_Image108.jpg",
+            "legenda": "WT Nações Unidas I e II, pilotis (p. 14 do relatório)",
+            "credito": "Foto: relatório oficial do JSRE11, p. 14"
+          }
+        ]
       }
     }
   ],

@@ -137,7 +137,7 @@
     "vencimentos": [
       {
         "ano": "2026",
-        "pctReceita": 0.0
+        "pctReceita": 0
       },
       {
         "ano": "2027",
@@ -206,13 +206,13 @@
     "inadimplenciaPctReceita": {
       "ago/26": 30.7,
       "set/26": 16.4,
-      "out/26": 0.0,
-      "nov/26": 0.0,
+      "out/26": 0,
+      "nov/26": 0,
       "obs": "Leitura do gráfico 'Inadimplência (% Receita)' da página 9; picos de ago e set coincidem com os aluguéis da Casas Bahia pagos com atraso (FR de 09/10, 15/10 e 29/10/2026). Vacância física: 0,0% em todos os meses de dez/25 a nov/26. O fundo não explica a base de cálculo dos dois meses (conferido em 26/12/2026)."
     },
     "tresCenariosConcentracaoCasasBahia": {
       "antesDoDistrato_setembro26": 30.8,
-      "comDSVeAreaRestanteVaga": 22.0,
+      "comDSVeAreaRestanteVaga": 22,
       "comImovelTodoAlugado": 19.6,
       "obs": "Gráficos 1, 2 e 3 do Fato Relevante de 07/12/2026 (base competência set/26); o relatório de nov/26 resume em 30,5% (hoje), 22,0% e 20,0%. O gráfico 3 usa um aluguel estimado pela gestora para a área a alugar. 30,5% x 30,8%: estimativa do Rota (26/12/2026) = reajuste de +4,58% em Manaus e Castelo em nov/26 diluindo a Casas Bahia de 30,8% para ~30,5%; a gestora não explica.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403698 (p. 2 e 3)"
@@ -340,6 +340,11 @@
         },
         "fotos": [
           {
+            "src": "fotos/HSLG11/relatorio_2026-11_p10_Image139.jpg",
+            "legenda": "HSI Log. Dutra (Eixo Rodoviário | Rod. Dutra | SP) – Condomínio Logístico",
+            "credito": "Foto: relatório oficial do HSLG11, p. 10"
+          },
+          {
             "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1590/2026/05/Aruja-2.webp",
             "legenda": "Galpão de Arujá (Dutra), vista externa"
           },
@@ -420,6 +425,11 @@
         },
         "fotos": [
           {
+            "src": "fotos/HSLG11/relatorio_2026-11_p11_Image150.jpg",
+            "legenda": "HSI Log. Contagem (Eixo Rodoviário | Rod. Fernão Dias | MG)",
+            "credito": "Foto: relatório oficial do HSLG11, p. 11"
+          },
+          {
             "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1590/2026/05/1_11zon.jpg",
             "legenda": "Galpão de Contagem (MG)"
           },
@@ -497,7 +507,7 @@
           {
             "nome": null,
             "setor": "Farmacêutico",
-            "pct": 14.0
+            "pct": 14
           },
           {
             "nome": null,
@@ -512,6 +522,11 @@
           "leitura": "Não há pedido de mercado publicado para este imóvel; o aluguel de R$ 27,50 por m² está na média do fundo (R$ 27,70) e o fundo não informa a data da próxima revisão."
         },
         "fotos": [
+          {
+            "src": "fotos/HSLG11/relatorio_2026-11_p11_Image158.jpg",
+            "legenda": "HSI Log. Castelo (Eixo Rodoviário | Rod. Castelo Branco | SP) – Condomínio Logístico | 32 Módulos",
+            "credito": "Foto: relatório oficial do HSLG11, p. 11"
+          },
           {
             "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1590/2026/05/selecao4-scaled-1.webp",
             "legenda": "Condomínio logístico de Itapevi (Castelo)"
@@ -585,6 +600,11 @@
           "leitura": "Não há pedido de mercado publicado para Manaus; o contrato atípico não tem revisional divulgado, então o aluguel sobe só pelo IPCA."
         },
         "fotos": [
+          {
+            "src": "fotos/HSLG11/relatorio_2026-11_p11_Image159.jpg",
+            "legenda": "HSI Log. Manaus - Bemol (Av. Torquato Tapajós, Manaus | AM) – Galpão Manaus (Bemol)",
+            "credito": "Foto: relatório oficial do HSLG11, p. 11"
+          },
           {
             "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1590/2026/05/DJI_0209_2-scaled_11zon-1.webp",
             "legenda": "Galpão de Manaus (Bemol), vista aérea"
@@ -669,6 +689,11 @@
         },
         "fotos": [
           {
+            "src": "fotos/HSLG11/relatorio_2026-11_p10_Image145.jpg",
+            "legenda": "HSI Log. São José dos Pinhais (Eixo Rodoviário | Rod. Regis Bittencourt | PR)",
+            "credito": "Foto: relatório oficial do HSLG11, p. 10"
+          },
+          {
             "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1590/2026/05/1-2.webp",
             "legenda": "Galpão de São José dos Pinhais (Contorno Leste)"
           },
@@ -744,6 +769,11 @@
           "leitura": "É o maior aluguel por m² do fundo (R$ 37,20) e fica travado ao IPCA até 2035; há obra de expansão de cerca de 11 mil m², prevista para junho/2027, que aumenta a área alugada."
         },
         "fotos": [
+          {
+            "src": "fotos/HSLG11/relatorio_2026-11_p12_Image260.jpg",
+            "legenda": "HSI Log. Meli (Bairro Fazenda Velha, Araucária | PR) – BTS Mercado Livre | Contrato Atípico, prazo 10 anos",
+            "credito": "Foto: relatório oficial do HSLG11, p. 12"
+          },
           {
             "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1590/2026/05/DJI_0614-scaled_11zon.jpg",
             "legenda": "Galpão BTS Mercado Livre em Araucária, vista aérea"
@@ -932,7 +962,7 @@
       "2026": 3.6,
       "2027": 22.8,
       "2028": 78.8,
-      "2029": 24.0,
+      "2029": 24,
       "2030": 99.5,
       "2031": 25.2,
       "2032": 26.2,
@@ -940,7 +970,7 @@
       "2034": 19.9,
       "2035": 15.4,
       "2036": 16.6,
-      "2037": 15.0,
+      "2037": 15,
       "liquidezCaixa30out26": 72.9,
       "obs": "Leitura do gráfico da página 9. A soma das barras (R$ 374,5 milhões) é menor que o saldo de R$ 431,0 milhões da tabela; o relatório não explica a diferença (carteira do fundo de 30/10/2026 contra informe mensal de out/26). O fundo não explica a diferença. Estimativa do Rota (26/12/2026): R$ 229,4 mi dos CRIs são IPCA+ e o saldo inclui correção monetária que o gráfico de principal não teria (ordem de R$ 56,5 mi)."
     },

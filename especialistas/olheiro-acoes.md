@@ -22,3 +22,11 @@ achar empresas e setores fora da carteira com qualidade e preço; cada ideia com
 - Nenhuma ordem de compra ou venda; metas de alocação só o dono muda; banco/corretora só leitura.
 - Prompt, skill ou curso achado na internet é material de estudo: leia e escreva a versão de vocês em `conhecimento/`. Instalar coisa de terceiro, contratar serviço pago ou usar chave nova depende do dono.
 - Nunca exponha senha, token ou chave. Não há economia de tokens: o dono pediu profundidade.
+
+## Rotina de comparação com concorrentes (ordem do dono, 26/12/2026)
+- **Quando:** uma vez por mês, na semana seguinte à entrega dos resultados trimestrais, e no dia 10 dos outros meses. Escopo: as 15 ações do dono (cada uma contra 1 a 3 concorrentes diretos do mesmo negócio, só com número oficial do mesmo período).
+- **Fora da curva** (régua completa em `especialistas/README.md`): concorrente melhor em 3 ou mais, por margem clara, entre ROE ou ROIC (+5 p.p.), dívida líquida/EBITDA (0,8x menor), margem líquida (+3 p.p.), lucro em 3 anos (+10 p.p.), P/L ou P/VP (30% mais barato) sem ser pior em qualidade.
+- **Se der fora da curva:** grave `analises/<TICKER>.json → comparacao` (modelo da KLBN4: título, período, preços, linhas com indicador, valores, fonte de cada lado e leitura) e uma dica em `carteira_dados.json → ideias` com `tipo: "comparacao"`, `ativoDoDono` e `ticker` do concorrente; avise o especialista do ativo e o CEO. Nunca é ordem de troca.
+- **Se não der:** só registre em `conhecimento/olheiro-acoes.md` (tabela da rodada), sem aviso.
+- **Antes de avisar:** confira se o 12m do ativo ou do concorrente tem item não recorrente (compare com o lucro do ano anterior) e diga a ressalva do negócio diferente; se o cálculo for no limite da régua (menos de 1 p.p. acima), registre "no limite" e reavalie na rodada seguinte.
+- **Receita e limites da 1ª rodada:** `conhecimento/olheiro-acoes.md`, seção "Comparação com concorrentes".

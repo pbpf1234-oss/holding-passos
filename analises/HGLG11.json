@@ -149,7 +149,7 @@
       "classe": "AAA",
       "tipo": "Galpão logístico, classe AAA (classificação do próprio relatório)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "wale": 3.9,
       "vpPctImoveis": 6.84,
       "pctReceitaContratada": 5.9,
@@ -213,11 +213,11 @@
       "classe": "AA",
       "tipo": "Galpão logístico, classe AA (classificação do próprio relatório)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "wale": 3.8,
       "vpPctImoveis": 6.22,
       "pctReceitaContratada": 6.1,
-      "areaCvm": 90484.0,
+      "areaCvm": 90484,
       "endereco": "Avenida Piracema, nº 155, quadra 5, lotes 9 a 16 e 17 (parte), Tamboré, Barueri",
       "enderecoFonte": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026): inf_trimestral_fii_2026.zip > inf_trimestral_fii_imovel_2026.csv · imóvel 'DCB' no informe; casado por nome, cidade e área (diferença de 0.0%)",
       "vacanciaCvmPct": 0,
@@ -265,6 +265,11 @@
         },
         "fotos": [
           {
+            "src": "fotos/HGLG11/relatorio_2026-11_p17_Image285.jpg",
+            "legenda": "DCB",
+            "credito": "Foto: relatório oficial do HGLG11, p. 17"
+          },
+          {
             "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/1-3-1-1-scaled-1.webp",
             "legenda": "DCB"
           }
@@ -280,8 +285,8 @@
       "classe": "AA",
       "tipo": "Galpão logístico, classe AA (classificação do próprio relatório)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
-      "wale": 7.0,
+      "vacanciaPct": 0,
+      "wale": 7,
       "vpPctImoveis": 5.4,
       "pctReceitaContratada": 5.8,
       "areaCvm": 132352.7,
@@ -311,7 +316,7 @@
           }
         ],
         "contrato": {
-          "waleAnos": 7.0,
+          "waleAnos": 7,
           "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
         },
         "fotos": [
@@ -331,10 +336,10 @@
       "classe": "AA",
       "tipo": "Galpão logístico, classe AA (classificação do próprio relatório)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "wale": 3.4,
       "vpPctImoveis": 5.15,
-      "pctReceitaContratada": 5.0,
+      "pctReceitaContratada": 5,
       "areaCvm": 102708.3,
       "endereco": "Rodovia Anhanguera, km 31.775, Cidade de Cajamar",
       "enderecoFonte": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026): inf_trimestral_fii_2026.zip > inf_trimestral_fii_imovel_2026.csv · imóvel 'DCC' no informe; casado por nome, cidade e área (diferença de 0.0%)",
@@ -344,12 +349,12 @@
       "inquilinosPorSetor": [
         {
           "setor": "Gestão Empresarial",
-          "pctReceitaImovel": 11.0,
+          "pctReceitaImovel": 11,
           "pctReceitasFii": 0.49
         },
         {
           "setor": "E-commerce",
-          "pctReceitaImovel": 63.0,
+          "pctReceitaImovel": 63,
           "pctReceitasFii": 2.81
         },
         {
@@ -368,12 +373,12 @@
           {
             "nome": null,
             "setor": "Gestão Empresarial",
-            "pct": 11.0
+            "pct": 11
           },
           {
             "nome": null,
             "setor": "E-commerce",
-            "pct": 63.0
+            "pct": 63
           },
           {
             "nome": null,
@@ -402,7 +407,7 @@
       "classe": "AAA",
       "tipo": "Galpão logístico, classe AAA (classificação do próprio relatório)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "wale": 10.6,
       "vpPctImoveis": 4.91,
       "pctReceitaContratada": 5.2,
@@ -422,7 +427,14 @@
         "contrato": {
           "waleAnos": 10.6,
           "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
-        }
+        },
+        "fotos": [
+          {
+            "src": "fotos/HGLG11/relatorio_2026-11_p17_Image283.jpg",
+            "legenda": "SIMÕES FILHO G100",
+            "credito": "Foto: relatório oficial do HGLG11, p. 17"
+          }
+        ]
       }
     },
     {
@@ -447,12 +459,12 @@
       "inquilinosPorSetor": [
         {
           "setor": "E-commerce",
-          "pctReceitaImovel": 83.0,
+          "pctReceitaImovel": 83,
           "pctReceitasFii": 2.56
         },
         {
           "setor": "Logística",
-          "pctReceitaImovel": 17.0,
+          "pctReceitaImovel": 17,
           "pctReceitasFii": 0.52
         }
       ],
@@ -466,12 +478,12 @@
           {
             "nome": null,
             "setor": "E-commerce",
-            "pct": 83.0
+            "pct": 83
           },
           {
             "nome": null,
             "setor": "Logística",
-            "pct": 17.0
+            "pct": 17
           }
         ],
         "contrato": {
@@ -495,7 +507,7 @@
       "classe": "AAA",
       "tipo": "Galpão logístico, classe AAA (classificação do próprio relatório)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "wale": 5.7,
       "vpPctImoveis": 3.95,
       "pctReceitaContratada": 3.1,
@@ -614,7 +626,7 @@
         },
         {
           "nome": "Fast Shop",
-          "pctReceitaContratada": 4.0
+          "pctReceitaContratada": 4
         }
       ],
       "locatariosFonte": "Tese de Investimento Portfólio I (Porto Canoa LOG, Av. Civit I), https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1047408 (peso na receita contratada na data da aquisição, nov/2025; pode ter mudado)",
@@ -645,7 +657,7 @@
           },
           {
             "nome": "Fast Shop",
-            "pct": 4.0
+            "pct": 4
           }
         ],
         "contrato": {
@@ -665,11 +677,11 @@
       "classe": "AAA",
       "tipo": "Galpão logístico, classe AAA (classificação do próprio relatório)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "wale": 5.6,
       "vpPctImoveis": 3.53,
       "pctReceitaContratada": 3.4,
-      "areaCvm": 89976.0,
+      "areaCvm": 89976,
       "endereco": "Estrada Joaquim Bueno Neto, 9835, Itupeva, SP",
       "enderecoFonte": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026): inf_trimestral_fii_2026.zip > inf_trimestral_fii_imovel_2026.csv · imóvel 'Itupeva G200' no informe; casado por nome, cidade e área (diferença de 0.0%)",
       "vacanciaCvmPct": 0,
@@ -717,6 +729,11 @@
         },
         "fotos": [
           {
+            "src": "fotos/HGLG11/relatorio_2026-11_p17_Image287.jpg",
+            "legenda": "ITUPEVA G200",
+            "credito": "Foto: relatório oficial do HGLG11, p. 17"
+          },
+          {
             "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/1-3_-1.webp",
             "legenda": "HGLG Itupeva G200"
           }
@@ -750,7 +767,7 @@
         },
         {
           "setor": "E-commerce",
-          "pctReceitaImovel": 18.0,
+          "pctReceitaImovel": 18,
           "pctReceitasFii": 0.41
         },
         {
@@ -779,7 +796,7 @@
           {
             "nome": null,
             "setor": "E-commerce",
-            "pct": 18.0
+            "pct": 18
           },
           {
             "nome": null,
@@ -878,6 +895,11 @@
         },
         "fotos": [
           {
+            "src": "fotos/HGLG11/relatorio_2026-11_p17_Image284.jpg",
+            "legenda": "GOIÂNIA",
+            "credito": "Foto: relatório oficial do HGLG11, p. 17"
+          },
+          {
             "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/1-2-1_1-1.webp",
             "legenda": "HGLG Goiânia"
           }
@@ -893,7 +915,7 @@
       "classe": "AAA",
       "tipo": "Galpão logístico, classe AAA (classificação do próprio relatório)",
       "situacao": "fração: o fundo detém 48% do ativo (ABL e % do fundo, relatório)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "wale": 2.3,
       "vpPctImoveis": 3.13,
       "areaCvm": 66403.8,
@@ -981,7 +1003,7 @@
       "classe": "AAA",
       "tipo": "Galpão logístico, classe AAA (classificação do próprio relatório)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "wale": 0.7,
       "vpPctImoveis": 2.99,
       "areaCvm": 79642.2,
@@ -1031,7 +1053,7 @@
       "classe": "AAA",
       "tipo": "Galpão logístico, classe AAA (classificação do próprio relatório)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "wale": 5.9,
       "vpPctImoveis": 2.96,
       "areaCvm": 69743.6,
@@ -1085,7 +1107,7 @@
       "classe": "AA",
       "tipo": "Galpão logístico, classe AA (classificação do próprio relatório)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "wale": 1.5,
       "vpPctImoveis": 2.68,
       "areaCvm": 59871.9,
@@ -1225,7 +1247,7 @@
       "classe": "AAA",
       "tipo": "Galpão logístico, classe AAA (classificação do próprio relatório)",
       "situacao": "fração: o fundo detém 82% do ativo (ABL e % do fundo, relatório)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "wale": 7.4,
       "vpPctImoveis": 2.55,
       "areaCvm": 58932.4,
@@ -1263,7 +1285,14 @@
         "contrato": {
           "waleAnos": 7.4,
           "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
-        }
+        },
+        "fotos": [
+          {
+            "src": "fotos/HGLG11/relatorio_2026-11_p18_Image297.jpg",
+            "legenda": "CONE MM2",
+            "credito": "Foto: relatório oficial do HGLG11, p. 18"
+          }
+        ]
       }
     },
     {
@@ -1272,8 +1301,8 @@
       "classe": "AAA",
       "tipo": "Galpão logístico, classe AAA (classificação do próprio relatório)",
       "situacao": "fração: o fundo detém 50% do ativo (ABL e % do fundo, relatório)",
-      "vacanciaPct": 0.0,
-      "wale": 7.0,
+      "vacanciaPct": 0,
+      "wale": 7,
       "vpPctImoveis": 2.54,
       "areaCvm": 48964.1,
       "locatarios_nota": "Lista da data da aquisição (nov/2025); não é a posição de nov/26. O fundo não publica atualização imóvel a imóvel (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes).",
@@ -1295,11 +1324,11 @@
         },
         {
           "nome": "Suzano",
-          "pctReceitaContratada": 8.0
+          "pctReceitaContratada": 8
         },
         {
           "nome": "Renda mínima garantida (RMG)",
-          "pctReceitaContratada": 14.0
+          "pctReceitaContratada": 14
         }
       ],
       "locatariosFonte": "Tese de Investimento CLCR, p. 11 a 14, https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1027847 (peso na receita contratada na data da aquisição, nov/2025; pode ter mudado)",
@@ -1318,16 +1347,16 @@
           },
           {
             "nome": "Suzano",
-            "pct": 8.0
+            "pct": 8
           },
           {
             "nome": "Renda mínima garantida (RMG)",
             "setor": "parte ainda não locada",
-            "pct": 14.0
+            "pct": 14
           }
         ],
         "contrato": {
-          "waleAnos": 7.0,
+          "waleAnos": 7,
           "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
         }
       }
@@ -1341,7 +1370,7 @@
       "classe": "AAA",
       "tipo": "Galpão logístico, classe AAA (classificação do próprio relatório)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "wale": 4.4,
       "vpPctImoveis": 2.48,
       "areaCvm": 62587.4,
@@ -1459,7 +1488,7 @@
       "classe": "AA",
       "tipo": "Galpão logístico, classe AA (classificação do próprio relatório)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "wale": 4.2,
       "vpPctImoveis": 2.22,
       "areaCvm": 58671.5,
@@ -1520,6 +1549,11 @@
         },
         "fotos": [
           {
+            "src": "fotos/HGLG11/relatorio_2026-11_p18_Image295.jpg",
+            "legenda": "ITUPEVA G100",
+            "credito": "Foto: relatório oficial do HGLG11, p. 18"
+          },
+          {
             "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/1-25-1.webp",
             "legenda": "HGLG Itupeva G100"
           }
@@ -1535,7 +1569,7 @@
       "classe": "AA",
       "tipo": "Galpão logístico, classe AA (classificação do próprio relatório)",
       "situacao": "fração: o fundo detém 90% do ativo (ABL e % do fundo, relatório)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "wale": 3.1,
       "vpPctImoveis": 2.16,
       "areaCvm": 55201.5,
@@ -1576,6 +1610,11 @@
         },
         "fotos": [
           {
+            "src": "fotos/HGLG11/relatorio_2026-11_p18_Image298.jpg",
+            "legenda": "LOUVEIRA",
+            "credito": "Foto: relatório oficial do HGLG11, p. 18"
+          },
+          {
             "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/1-28-1.webp",
             "legenda": "HGLG Louveira"
           }
@@ -1591,7 +1630,7 @@
       "classe": "AAA",
       "tipo": "Galpão logístico, classe AAA (classificação do próprio relatório)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "wale": 2.6,
       "vpPctImoveis": 2.02,
       "areaCvm": 39475,
@@ -1626,7 +1665,7 @@
         },
         {
           "nome": "Kingstar",
-          "pctReceitaContratada": 36.0
+          "pctReceitaContratada": 36
         }
       ],
       "locatariosFonte": "Tese de Investimento Portfólio II, p. 7, https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1049033 (peso na receita contratada na data da aquisição, nov/2025; pode ter mudado)",
@@ -1649,7 +1688,7 @@
           },
           {
             "nome": "Kingstar",
-            "pct": 36.0
+            "pct": 36
           }
         ],
         "contrato": {
@@ -1669,8 +1708,8 @@
       "classe": "C",
       "tipo": "Galpão logístico, classe C (classificação do próprio relatório)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
-      "wale": 8.0,
+      "vacanciaPct": 0,
+      "wale": 8,
       "vpPctImoveis": 2.02,
       "areaCvm": 65824.8,
       "endereco": "Rua Iguaçu, 291/383, Blumenau, SC",
@@ -1699,7 +1738,7 @@
           }
         ],
         "contrato": {
-          "waleAnos": 8.0,
+          "waleAnos": 8,
           "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
         },
         "fotos": [
@@ -1753,7 +1792,7 @@
       "tipo": "Galpão logístico, classe A (classificação do próprio relatório)",
       "situacao": "próprio (100%)",
       "vacanciaPct": 9.1,
-      "wale": 5.0,
+      "wale": 5,
       "vpPctImoveis": 1.78,
       "movimentacoesLocatarios": [
         {
@@ -1777,9 +1816,16 @@
       "ficha": {
         "sobre": "Ativo logístico em Itatiaia/RJ, com 103.486 m² de área locável e classificação A pelo relatório do fundo. Tem 9,1% de vacância, com prazo médio dos contratos de 5,0 anos. Ponto forte: contratos longos, DSV entrou em nov/26. Ponto fraco: vacância de 9,1%.",
         "contrato": {
-          "waleAnos": 5.0,
+          "waleAnos": 5,
           "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
-        }
+        },
+        "fotos": [
+          {
+            "src": "fotos/HGLG11/relatorio_2026-11_p18_Image296.jpg",
+            "legenda": "ITATIAIA",
+            "credito": "Foto: relatório oficial do HGLG11, p. 18"
+          }
+        ]
       }
     },
     {
@@ -1791,7 +1837,7 @@
       "classe": "A e AA",
       "tipo": "Galpão logístico, classe A e AA (classificação do próprio relatório)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "wale": 3.8,
       "vpPctImoveis": 1.56,
       "areaCvm": 34100.6,
@@ -1835,7 +1881,7 @@
       "classe": "AAA",
       "tipo": "Galpão logístico, classe AAA (classificação do próprio relatório)",
       "situacao": "fração: o fundo detém 72% do ativo (ABL e % do fundo, relatório)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "wale": 1.3,
       "vpPctImoveis": 1.39,
       "areaCvm": 35331.2,
@@ -1905,8 +1951,8 @@
       "classe": "B",
       "tipo": "Galpão logístico, classe B (classificação do próprio relatório)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
-      "wale": 5.0,
+      "vacanciaPct": 0,
+      "wale": 5,
       "vpPctImoveis": 1.32,
       "areaCvm": 34297,
       "endereco": "Rua Soldado Hamilton Silva Costa, 58, Parque Novo Mundo, São Paulo/SP, CEP 02190-010 (24.377 m²) + pátio na Rua Sargento Rodoval Cabral Trindade, S/N (9.960 m²) = 34.337 m²",
@@ -1937,7 +1983,7 @@
       "locatarios": [
         {
           "nome": "Mira Transportes",
-          "pctReceitaContratada": 100.0
+          "pctReceitaContratada": 100
         }
       ],
       "locatariosFonte": "Tese de Investimento Portfólio II, p. 2, https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1049033 (peso na receita contratada na data da aquisição, nov/2025; pode ter mudado)",
@@ -1947,15 +1993,22 @@
         "locatarios": [
           {
             "nome": "Mira Transportes",
-            "pct": 100.0
+            "pct": 100
           }
         ],
         "contrato": {
           "tipo": "atipico",
           "vencimento": "dez/2031",
-          "waleAnos": 5.0,
+          "waleAnos": 5,
           "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
-        }
+        },
+        "fotos": [
+          {
+            "src": "fotos/HGLG11/relatorio_2026-11_p19_Image306.jpg",
+            "legenda": "PARQUE NOVO MUNDO",
+            "credito": "Foto: relatório oficial do HGLG11, p. 19"
+          }
+        ]
       }
     },
     {
@@ -1967,7 +2020,7 @@
       "classe": "AAA",
       "tipo": "Galpão logístico, classe AAA (classificação do próprio relatório)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "wale": 0.8,
       "vpPctImoveis": 1.22,
       "areaCvm": 26773.5,
@@ -1996,7 +2049,7 @@
       "locatarios": [
         {
           "nome": "Privalia",
-          "pctReceitaContratada": 100.0
+          "pctReceitaContratada": 100
         }
       ],
       "locatariosFonte": "Tese de Investimento Portfólio I, https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1047408 (peso na receita contratada na data da aquisição, nov/2025; pode ter mudado)",
@@ -2007,7 +2060,7 @@
         "locatarios": [
           {
             "nome": "Privalia",
-            "pct": 100.0
+            "pct": 100
           }
         ],
         "contrato": {
@@ -2015,7 +2068,14 @@
           "aluguelM2": 29.17,
           "waleAnos": 0.8,
           "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
-        }
+        },
+        "fotos": [
+          {
+            "src": "fotos/HGLG11/relatorio_2026-11_p19_Image305.jpg",
+            "legenda": "EXTREMA III",
+            "credito": "Foto: relatório oficial do HGLG11, p. 19"
+          }
+        ]
       }
     },
     {
@@ -2161,7 +2221,7 @@
       "inquilinosPorSetor": [
         {
           "setor": "Concessionária de Água e Esgoto",
-          "pctReceitaImovel": 20.0,
+          "pctReceitaImovel": 20,
           "pctReceitasFii": 0.13
         },
         {
@@ -2198,7 +2258,7 @@
           {
             "nome": null,
             "setor": "Concessionária de Água e Esgoto",
-            "pct": 20.0
+            "pct": 20
           },
           {
             "nome": null,
@@ -2237,7 +2297,7 @@
       "classe": "AA",
       "tipo": "Galpão logístico, classe AA (classificação do próprio relatório)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "wale": 0.4,
       "vpPctImoveis": 0.93,
       "areaCvm": 24696.4,
@@ -2287,7 +2347,7 @@
       "classe": "B",
       "tipo": "Galpão logístico, classe B (classificação do próprio relatório)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "wale": 7.8,
       "vpPctImoveis": 0.92,
       "areaCvm": 16532,
@@ -2337,7 +2397,7 @@
       "classe": "A",
       "tipo": "Galpão logístico, classe A (classificação do próprio relatório)",
       "situacao": "fração: o fundo detém 51% do ativo (ABL e % do fundo, relatório)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "wale": 3.3,
       "vpPctImoveis": 0.82,
       "areaCvm": 24501.5,
@@ -2419,7 +2479,7 @@
         },
         {
           "setor": "Armazém",
-          "pctReceitaImovel": 22.0,
+          "pctReceitaImovel": 22,
           "pctReceitasFii": 0.11
         }
       ],
@@ -2457,7 +2517,7 @@
           {
             "nome": null,
             "setor": "Armazém",
-            "pct": 22.0
+            "pct": 22
           }
         ],
         "contrato": {
@@ -2465,6 +2525,11 @@
           "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
         },
         "fotos": [
+          {
+            "src": "fotos/HGLG11/relatorio_2026-11_p19_Image307.jpg",
+            "legenda": "CONE G06",
+            "credito": "Foto: relatório oficial do HGLG11, p. 19"
+          },
           {
             "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/1-20-1.webp",
             "legenda": "HGLG Cone G06"
@@ -2481,7 +2546,7 @@
       "classe": "C",
       "tipo": "Galpão logístico, classe C (classificação do próprio relatório)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "wale": 1.7,
       "vpPctImoveis": 0.49,
       "areaCvm": 8760.4,
@@ -2551,7 +2616,7 @@
       "classe": "A",
       "tipo": "Galpão logístico, classe A (classificação do próprio relatório)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "wale": 3.8,
       "vpPctImoveis": 0.35,
       "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
@@ -2570,7 +2635,14 @@
         "contrato": {
           "waleAnos": 3.8,
           "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
-        }
+        },
+        "fotos": [
+          {
+            "src": "fotos/HGLG11/relatorio_2026-11_p19_Image308.jpg",
+            "legenda": "JUNDIAÍ I e II",
+            "credito": "Foto: relatório oficial do HGLG11, p. 19"
+          }
+        ]
       }
     },
     {
@@ -2582,7 +2654,7 @@
       "classe": "C",
       "tipo": "Galpão logístico, classe C (classificação do próprio relatório)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "wale": 5.7,
       "vpPctImoveis": 0.33,
       "areaCvm": 11491.6,
@@ -2632,7 +2704,7 @@
       "classe": "A",
       "tipo": "Galpão logístico, classe A (classificação do próprio relatório)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "wale": 5.1,
       "vpPctImoveis": 0.32,
       "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
@@ -2651,7 +2723,14 @@
         "contrato": {
           "waleAnos": 5.1,
           "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
-        }
+        },
+        "fotos": [
+          {
+            "src": "fotos/HGLG11/relatorio_2026-11_p19_Image308.jpg",
+            "legenda": "JUNDIAÍ I e II",
+            "credito": "Foto: relatório oficial do HGLG11, p. 19"
+          }
+        ]
       }
     }
   ],
@@ -2698,7 +2777,7 @@
       "imoveisDoLvbiNoInformeCvm": [
         {
           "nome": "VBI Log Extrema - Galpao G07",
-          "abl": 33462.0,
+          "abl": 33462,
           "endereco": "Km 947.5 Rodovia Fernao Dias,, 947, Minas Gerais, , Extrema/MG, Brasil, 00037-640",
           "vacanciaCvmPct": 0.09,
           "pctReceitasDoLvbi": 12.27,
@@ -2708,7 +2787,7 @@
         },
         {
           "nome": "Galpao Betim",
-          "abl": 33502.0,
+          "abl": 33502,
           "endereco": "Avenida Juiz Marco Tulio Isaac, 7001, Sem Complemento, Riacho Da Areia, Betim/MG, Brasil, 32671-072",
           "vacanciaCvmPct": 0,
           "pctReceitasDoLvbi": 9.53,
@@ -2718,7 +2797,7 @@
         },
         {
           "nome": "Galpao Jandira",
-          "abl": 188561.0,
+          "abl": 188561,
           "endereco": "Estrada Dos Alpes, 320, , Jandira, Barueri/SP, Brasil, 00006-423",
           "vacanciaCvmPct": 0,
           "pctReceitasDoLvbi": 8.79,
@@ -2738,7 +2817,7 @@
         },
         {
           "nome": "VBI Log Extrema - Galpao G20",
-          "abl": 51622.0,
+          "abl": 51622,
           "endereco": "947.5 Da Rodovia Fernao Dias,, S/n, Extrema, Minas Gerais, , Extrema/MG, Brasil, 37640-000",
           "vacanciaCvmPct": 0,
           "pctReceitasDoLvbi": 5.21,
@@ -2758,7 +2837,7 @@
         },
         {
           "nome": "Galpao 300 - Cajamar",
-          "abl": 45245.0,
+          "abl": 45245,
           "endereco": "Rodovia Anhanguera, Km 43+420, Fazenda Dos Cristais, Gleba 03, Remanescente 01-a, S/n, Sem Complemento, Empresarial Paoletti (jordanésia), Cajamar/SP, Brasil, 07784-845",
           "vacanciaCvmPct": 0,
           "pctReceitasDoLvbi": 5.12,
@@ -2768,7 +2847,7 @@
         },
         {
           "nome": "GALPAO EXTREMA 20-A",
-          "abl": 15153.0,
+          "abl": 15153,
           "endereco": "Km 947,5, S/n, Sem Complemento, , Extrema/MG, Brasil, 37640-000",
           "vacanciaCvmPct": 0,
           "pctReceitasDoLvbi": 4.15,
@@ -2788,7 +2867,7 @@
         },
         {
           "nome": "VBI Log Extrema - Galpao G20A",
-          "abl": 15153.0,
+          "abl": 15153,
           "endereco": "Rodovia Fernao Dias, S/n, Km 947,5, Centro, Extrema/MG, Brasil, 37640-001",
           "vacanciaCvmPct": 1,
           "pctReceitasDoLvbi": 0,
@@ -3165,7 +3244,7 @@
       },
       {
         "nome": "CRI MELI 48",
-        "saldoMi": 50.0,
+        "saldoMi": 50,
         "indexador": "IPCA",
         "taxa": "6,25%",
         "inicio": "set-22",
@@ -3229,11 +3308,11 @@
       "2026": 5.1,
       "2027": 62.3,
       "2028": 59.5,
-      "2029": 63.0,
+      "2029": 63,
       "2030": 65.4,
       "2031": 566.3,
       "2032": 45.8,
-      "2033": 33.0,
+      "2033": 33,
       "2034": 34.9,
       "2035": 36.8
     },

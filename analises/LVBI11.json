@@ -305,14 +305,14 @@
       "classe": "A",
       "tipo": "Galpão logístico, classe A (classificação do gestor; tipo por imóvel não aberto)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "pctReceita": 24.9,
-      "pctValorPatrimonial": 23.0,
+      "pctValorPatrimonial": 23,
       "waleAnos": 2.1,
       "avaliacaoNov26": {
         "valorRMilhoes": 420.3,
         "rsPorM2": 3434,
-        "variacaoVsOut26Pct": 0.0
+        "variacaoVsOut26Pct": 0
       },
       "locatariosCitados": [
         {
@@ -347,7 +347,14 @@
         "contrato": {
           "vencimento": "prazo médio de 2,1 anos (sem data de vencimento publicada por imóvel)",
           "leitura": "Prazo médio de 2,1 anos: o imóvel entra em renovações nos próximos anos; a saída da ArcelorMittal em fev/27 é o ponto a acompanhar."
-        }
+        },
+        "fotos": [
+          {
+            "src": "fotos/LVBI11/relatorio_2026-11_p15_Image195.jpg",
+            "legenda": "EXTREMA",
+            "credito": "Foto: relatório oficial do LVBI11, p. 15"
+          }
+        ]
       }
     },
     {
@@ -358,8 +365,8 @@
       "classe": "A",
       "tipo": "Galpão logístico, classe A (classificação do gestor; tipo por imóvel não aberto)",
       "situacao": "próprio (100%), mas detido por meio de cotas de um FII (o relatório diz que o fundo detém o ativo SBC através de um FII, sem dizer qual)",
-      "vacanciaPct": 0.0,
-      "pctReceita": 15.0,
+      "vacanciaPct": 0,
+      "pctReceita": 15,
       "pctValorPatrimonial": 15.7,
       "waleAnos": 9.1,
       "foto": {
@@ -379,7 +386,14 @@
         "contrato": {
           "vencimento": "prazo médio de 9,1 anos (sem data de vencimento publicada por imóvel)",
           "leitura": "Prazo médio de 9,1 anos: renda travada por muito tempo, com pouca chance de revisão do aluguel no curto prazo."
-        }
+        },
+        "fotos": [
+          {
+            "src": "fotos/LVBI11/relatorio_2026-11_p15_Image192.jpg",
+            "legenda": "SBC",
+            "credito": "Foto: relatório oficial do LVBI11, p. 15"
+          }
+        ]
       }
     },
     {
@@ -388,7 +402,7 @@
       "classe": "A",
       "tipo": "Galpão logístico, classe A (classificação do gestor; tipo por imóvel não aberto)",
       "situacao": "fração de 70% do imóvel (ABL detido pelo fundo: 71.697 m²)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "pctReceita": 12.8,
       "pctValorPatrimonial": 13.8,
       "waleAnos": 3.1,
@@ -429,7 +443,14 @@
         "contrato": {
           "vencimento": "prazo médio de 3,1 anos (sem data de vencimento publicada por imóvel)",
           "leitura": "Avaliação subiu 6,7% em nov/26 citando potencial de alta nos preços de locação da região; prazo médio de 3,1 anos."
-        }
+        },
+        "fotos": [
+          {
+            "src": "fotos/LVBI11/relatorio_2026-11_p15_Image193.jpg",
+            "legenda": "ARATU",
+            "credito": "Foto: relatório oficial do LVBI11, p. 15"
+          }
+        ]
       }
     },
     {
@@ -440,13 +461,13 @@
       "classe": "A",
       "tipo": "Galpão logístico, classe A (classificação do gestor; tipo por imóvel não aberto)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
-      "pctReceita": 11.0,
+      "vacanciaPct": 0,
+      "pctReceita": 11,
       "pctValorPatrimonial": 10.8,
       "waleAnos": 0.2,
       "alerta": "Prazo médio de apenas 0,2 ano: os contratos deste galpão estão perto do fim (renovação pendente; o relatório não diz a data exata).",
       "avaliacaoNov26": {
-        "valorRMilhoes": 198.0,
+        "valorRMilhoes": 198,
         "rsPorM2": 4346,
         "variacaoVsOut26Pct": 3.8
       },
@@ -484,6 +505,13 @@
             "setor": "Logística",
             "pct": 100
           }
+        ],
+        "fotos": [
+          {
+            "src": "fotos/LVBI11/relatorio_2026-11_p15_Image194.jpg",
+            "legenda": "JANDIRA",
+            "credito": "Foto: relatório oficial do LVBI11, p. 15"
+          }
         ]
       }
     },
@@ -495,9 +523,9 @@
       "classe": "A",
       "tipo": "Galpão logístico, classe A (classificação do gestor; tipo por imóvel não aberto)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "pctReceita": 10.9,
-      "pctValorPatrimonial": 10.0,
+      "pctValorPatrimonial": 10,
       "waleAnos": 3.6,
       "avaliacaoNov26": {
         "valorRMilhoes": 183.3,
@@ -542,7 +570,7 @@
       "classe": "A",
       "tipo": "Galpão logístico, classe A (classificação do gestor; tipo por imóvel não aberto)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "pctReceita": 9.2,
       "pctValorPatrimonial": 8.8,
       "waleAnos": 0.4,
@@ -597,14 +625,14 @@
       "classe": "A",
       "tipo": "Galpão logístico, classe A (relatório); 'Direito de propriedade' (informe CVM)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "pctReceita": 6.2,
-      "pctValorPatrimonial": 7.0,
-      "waleAnos": 4.0,
+      "pctValorPatrimonial": 7,
+      "waleAnos": 4,
       "inquilinosPorSetor": [
         {
           "setor": "Alimentício",
-          "pctReceitaImovel": 100.0,
+          "pctReceitaImovel": 100,
           "pctReceitasFii": 5.14
         }
       ],
@@ -649,14 +677,14 @@
       "classe": "A",
       "tipo": "Galpão logístico, classe A (classificação do gestor; tipo por imóvel não aberto)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "pctReceita": 6.1,
       "pctValorPatrimonial": 6.8,
       "waleAnos": 5.6,
       "avaliacaoNov26": {
         "valorRMilhoes": 123.6,
         "rsPorM2": 3624,
-        "variacaoVsOut26Pct": 3.0
+        "variacaoVsOut26Pct": 3
       },
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407883 (relatório gerencial de nov/2026, página 15, Carteira de Ativos 4/4; avaliação na página 6)",
       "data": "2026-11",
@@ -713,14 +741,14 @@
       "classe": "A",
       "tipo": "Galpão logístico, classe A (relatório); 'Direito de propriedade' (informe CVM)",
       "situacao": "próprio (100%)",
-      "vacanciaPct": 0.0,
+      "vacanciaPct": 0,
       "pctReceita": 3.8,
       "pctValorPatrimonial": 4.1,
       "waleAnos": 4.2,
       "inquilinosPorSetor": [
         {
           "setor": "Bens de Capital",
-          "pctReceitaImovel": 100.0,
+          "pctReceitaImovel": 100,
           "pctReceitasFii": 3.33
         }
       ],
@@ -908,7 +936,7 @@
       "uf": "PR",
       "qtd": 1,
       "ablM2": 48488,
-      "ablPct": 10.0,
+      "ablPct": 10,
       "receitaPctRelatorio": 9,
       "imoveis": "Araucária"
     },

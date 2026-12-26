@@ -118,7 +118,32 @@
    "pctReceitaCvm": 1.93,
    "setorInquilinoCvm": [
     "Serviços Diversos"
-   ]
+   ],
+   "ficha": {
+    "sobre": "Prédio comercial inteiro alugado para a Atento (call center), no Del Castilho, Rio. Ponto de atenção: o valor justo do imóvel caiu 28,25% no informe de 30/06/2026 e a taxa de desconto do laudo subiu de 10,25% para 10,75% ao ano. Ponto forte: carta fiança de R$ 14 mi.",
+    "locatarios": [
+     {
+      "nome": "Atento",
+      "setor": "Call center",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "jul/2031",
+     "reajuste": "IPCA, março",
+     "revisional": "não tem (contrato atípico)",
+     "aluguelM2": 42.8,
+     "leitura": "Aluguel de R$ 42,8/m² por mês (aluguel mensal ÷ área, do relatório). Contrato atípico: sem revisional, só reajuste pelo índice; o fundo não publica o aluguel de mercado da região, então não dá para dizer se há folga para subir. A tabela do relatório diz atípico, mas a nota diz que o contrato foi renovado como típico até jul/2031 (não confirmado qual vale)."
+    },
+    "fotos": [
+     {
+      "src": "fotos/ALZR11/gerencial_nov26_p17_Image183.jpg",
+      "legenda": "Atento – Del Castilho (card do relatório, p. 17)",
+      "credito": "Foto: relatório oficial do ALZR11, p. 17"
+     }
+    ]
+   }
   },
   {
    "nome": "Air Liquide – Vila Carioca",
@@ -151,7 +176,32 @@
    "pctReceitaCvm": 2.69,
    "setorInquilinoCvm": [
     "Outros"
-   ]
+   ],
+   "ficha": {
+    "sobre": "Galpão industrial na Vila Carioca, São Paulo, alugado para a Air Liquide (gases industriais), com fiança bancária de R$ 25,25 mi. Ponto de atenção: o contrato vence em fev/2030.",
+    "locatarios": [
+     {
+      "nome": "Air Liquide",
+      "setor": "Gases industriais",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "fev/2030",
+     "reajuste": "IPCA, janeiro",
+     "revisional": "não tem (contrato atípico)",
+     "aluguelM2": 97.4,
+     "leitura": "Aluguel de R$ 97,4/m² por mês (aluguel mensal ÷ área, do relatório). Contrato atípico: sem revisional, só reajuste pelo índice; o fundo não publica o aluguel de mercado da região, então não dá para dizer se há folga para subir."
+    },
+    "fotos": [
+     {
+      "src": "fotos/ALZR11/gerencial_nov26_p17_Image179.jpg",
+      "legenda": "Air Liquide – Vila Carioca (card do relatório, p. 17)",
+      "credito": "Foto: relatório oficial do ALZR11, p. 17"
+     }
+    ]
+   }
   },
   {
    "nome": "BRF Bauru",
@@ -184,7 +234,25 @@
    "pctReceitaCvm": 0.97,
    "setorInquilinoCvm": [
     "Alimentos Processados"
-   ]
+   ],
+   "ficha": {
+    "sobre": "Galpão refrigerado em Bauru (SP) alugado para a BRF, empresa de alimentos. Ponto de atenção: contrato vence em ago/2029 e o relatório não informa garantia.",
+    "locatarios": [
+     {
+      "nome": "BRF",
+      "setor": "Alimentos",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "ago/2029",
+     "reajuste": "IPCA",
+     "revisional": "não tem (contrato atípico)",
+     "aluguelM2": 46.2,
+     "leitura": "Aluguel de R$ 46,2/m² por mês (aluguel mensal ÷ área, do relatório). Contrato atípico: sem revisional, só reajuste pelo índice; o fundo não publica o aluguel de mercado da região, então não dá para dizer se há folga para subir."
+    }
+   }
   },
   {
    "nome": "BRF Guarulhos",
@@ -217,7 +285,32 @@
    "pctReceitaCvm": 0.86,
    "setorInquilinoCvm": [
     "Alimentos Processados"
-   ]
+   ],
+   "ficha": {
+    "sobre": "Galpão refrigerado em Guarulhos (SP) alugado para a BRF, empresa de alimentos. Ponto de atenção: contrato vence em ago/2029 e o relatório não informa garantia.",
+    "locatarios": [
+     {
+      "nome": "BRF",
+      "setor": "Alimentos",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "ago/2029",
+     "reajuste": "IPCA",
+     "revisional": "não tem (contrato atípico)",
+     "aluguelM2": 42,
+     "leitura": "Aluguel de R$ 42,0/m² por mês (aluguel mensal ÷ área, do relatório). Contrato atípico: sem revisional, só reajuste pelo índice; o fundo não publica o aluguel de mercado da região, então não dá para dizer se há folga para subir."
+    },
+    "fotos": [
+     {
+      "src": "fotos/ALZR11/gerencial_nov26_p18_Image193.jpg",
+      "legenda": "BRF Guarulhos (card do relatório, p. 18)",
+      "credito": "Foto: relatório oficial do ALZR11, p. 18"
+     }
+    ]
+   }
   },
   {
    "nome": "Santillana",
@@ -250,7 +343,31 @@
    "pctReceitaCvm": 2.65,
    "setorInquilinoCvm": [
     "Comércio"
-   ]
+   ],
+   "ficha": {
+    "sobre": "Prédio comercial em São Paulo alugado para a Santillana (Editora Moderna). O fundo já vendeu o imóvel a prazo: a escritura só sai depois da 30ª parcela e, até lá, ele continua recebendo as parcelas. Seguro fiança de R$ 5,5 mi.",
+    "locatarios": [
+     {
+      "nome": "Santillana (Editora Moderna)",
+      "setor": "Editora",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "dez/2029",
+     "reajuste": "IPCA",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: sem revisional, só reajuste pelo índice."
+    },
+    "fotos": [
+     {
+      "src": "fotos/ALZR11/gerencial_nov26_p19_Image204.jpg",
+      "legenda": "Santillana (card do relatório, p. 19)",
+      "credito": "Foto: relatório oficial do ALZR11, p. 19"
+     }
+    ]
+   }
   },
   {
    "nome": "Coca-Cola FEMSA",
@@ -283,7 +400,31 @@
    "pctReceitaCvm": 5.12,
    "setorInquilinoCvm": [
     "Bebidas"
-   ]
+   ],
+   "ficha": {
+    "sobre": "Centro de distribuição da Coca-Cola FEMSA em Santo André. Foi vendido em 16/12/2026 por R$ 140 mi, então o fundo deixa de receber esse aluguel (cerca de 6% da receita).",
+    "locatarios": [
+     {
+      "nome": "Coca-Cola FEMSA",
+      "setor": "Bebidas",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "out/2033",
+     "reajuste": "IPCA",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: sem revisional, só reajuste pelo índice."
+    },
+    "fotos": [
+     {
+      "src": "fotos/ALZR11/gerencial_nov26_p19_Image202.jpg",
+      "legenda": "Coca-Cola FEMSA (card do relatório, p. 19)",
+      "credito": "Foto: relatório oficial do ALZR11, p. 19"
+     }
+    ]
+   }
   },
   {
    "nome": "DASA – Ascendino Reis",
@@ -317,7 +458,32 @@
    "setorInquilinoCvm": [
     "Análises e Diagnósticos"
    ],
-   "observacao": "3% é a soma dos dois imóveis DASA"
+   "observacao": "3% é a soma dos dois imóveis DASA",
+   "ficha": {
+    "sobre": "Laboratório da DASA (diagnósticos) na Av. Ascendino Reis, São Paulo, com contrato longo até dez/2035 e seguro fiança de R$ 2,9 mi. Ponto fraco: um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "DASA",
+      "setor": "Saúde (diagnósticos)",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "dez/2035",
+     "reajuste": "IPCA",
+     "revisional": "não tem (contrato atípico)",
+     "aluguelM2": 82.4,
+     "leitura": "Aluguel de R$ 82,4/m² por mês (aluguel mensal ÷ área, do relatório). Contrato atípico: sem revisional, só reajuste pelo índice; o fundo não publica o aluguel de mercado da região, então não dá para dizer se há folga para subir."
+    },
+    "fotos": [
+     {
+      "src": "fotos/ALZR11/gerencial_nov26_p20_Image222.jpg",
+      "legenda": "DASA – Ascendino Reis (card do relatório, p. 20)",
+      "credito": "Foto: relatório oficial do ALZR11, p. 20"
+     }
+    ]
+   }
   },
   {
    "nome": "DASA – Sumaré",
@@ -351,7 +517,32 @@
    "setorInquilinoCvm": [
     "Análises e Diagnósticos"
    ],
-   "observacao": "3% é a soma dos dois imóveis DASA"
+   "observacao": "3% é a soma dos dois imóveis DASA",
+   "ficha": {
+    "sobre": "Laboratório da DASA no Sumaré, São Paulo, com contrato longo até dez/2035 e seguro fiança de R$ 8,4 mi. Ponto fraco: um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "DASA",
+      "setor": "Saúde (diagnósticos)",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "dez/2035",
+     "reajuste": "IPCA",
+     "revisional": "não tem (contrato atípico)",
+     "aluguelM2": 96.5,
+     "leitura": "Aluguel de R$ 96,5/m² por mês (aluguel mensal ÷ área, do relatório). Contrato atípico: sem revisional, só reajuste pelo índice; o fundo não publica o aluguel de mercado da região, então não dá para dizer se há folga para subir."
+    },
+    "fotos": [
+     {
+      "src": "fotos/ALZR11/gerencial_nov26_p20_Image220.jpg",
+      "legenda": "DASA – Sumaré (card do relatório, p. 20)",
+      "credito": "Foto: relatório oficial do ALZR11, p. 20"
+     }
+    ]
+   }
   },
   {
    "nome": "Decathlon – Morumbi",
@@ -384,7 +575,32 @@
    "pctReceitaCvm": 1.89,
    "setorInquilinoCvm": [
     "Comércio"
-   ]
+   ],
+   "ficha": {
+    "sobre": "Loja da Decathlon no Morumbi, São Paulo, com contrato até dez/2050. Falta pagar R$ 24,15 mi, devidos em até 12 meses depois da aprovação do projeto de expansão. Ponto forte: prazo muito longo.",
+    "locatarios": [
+     {
+      "nome": "Decathlon",
+      "setor": "Varejo esportivo",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "dez/2050",
+     "reajuste": "IPCA, janeiro",
+     "revisional": "não tem (contrato atípico)",
+     "aluguelM2": 39,
+     "leitura": "Aluguel de R$ 39,0/m² por mês (aluguel mensal ÷ área, do relatório). Contrato atípico: sem revisional, só reajuste pelo índice; o fundo não publica o aluguel de mercado da região, então não dá para dizer se há folga para subir. O relatório diz que o contrato é atípico até dez/2030; o prazo final é dez/2050."
+    },
+    "fotos": [
+     {
+      "src": "fotos/ALZR11/gerencial_nov26_p21_Image231.jpg",
+      "legenda": "Decathlon – Morumbi (card do relatório, p. 21)",
+      "credito": "Foto: relatório oficial do ALZR11, p. 21"
+     }
+    ]
+   }
   },
   {
    "nome": "Globo – Jardim Botânico",
@@ -417,7 +633,32 @@
    "pctReceitaCvm": 1.84,
    "setorInquilinoCvm": [
     "Mídia"
-   ]
+   ],
+   "ficha": {
+    "sobre": "Edifício comercial no Jardim Botânico, Rio, alugado para a Globo. Ponto de atenção: contrato vence em jan/2031 e o relatório não informa garantia.",
+    "locatarios": [
+     {
+      "nome": "Globo",
+      "setor": "Mídia",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "jan/2031",
+     "reajuste": "IPCA",
+     "revisional": "não tem (contrato atípico)",
+     "aluguelM2": 85.8,
+     "leitura": "Aluguel de R$ 85,8/m² por mês (aluguel mensal ÷ área, do relatório). Contrato atípico: sem revisional, só reajuste pelo índice; o fundo não publica o aluguel de mercado da região, então não dá para dizer se há folga para subir."
+    },
+    "fotos": [
+     {
+      "src": "fotos/ALZR11/gerencial_nov26_p21_Image229.jpg",
+      "legenda": "Globo – Jardim Botânico (card do relatório, p. 21)",
+      "credito": "Foto: relatório oficial do ALZR11, p. 21"
+     }
+    ]
+   }
   },
   {
    "nome": "Sky – Tamboré (data center)",
@@ -446,7 +687,31 @@
    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
    "data": "2026-11",
    "endereco": null,
-   "enderecoFonte": "não consta do informe trimestral da CVM de 30/09/2026 (ativo comprado depois ou detido via outro FII)"
+   "enderecoFonte": "não consta do informe trimestral da CVM de 30/09/2026 (ativo comprado depois ou detido via outro FII)",
+   "ficha": {
+    "sobre": "Data center da Sky em Tamboré (Santana de Parnaíba), que o ALZR11 detém por meio do fundo Alianza Digital Realty. Contrato até mar/2036 e fiança bancária de R$ 13,5 mi.",
+    "locatarios": [
+     {
+      "nome": "Sky",
+      "setor": "TV por assinatura",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "mar/2036",
+     "reajuste": "IPCA",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: sem revisional, só reajuste pelo índice."
+    },
+    "fotos": [
+     {
+      "src": "fotos/ALZR11/gerencial_nov26_p22_Image240.jpg",
+      "legenda": "Sky – Tamboré (data center) (card do relatório, p. 22)",
+      "credito": "Foto: relatório oficial do ALZR11, p. 22"
+     }
+    ]
+   }
   },
   {
    "nome": "Pandurata (Bauducco) – Guarulhos",
@@ -479,7 +744,32 @@
    "pctReceitaCvm": 3.09,
    "setorInquilinoCvm": [
     "Alimentos Processados"
-   ]
+   ],
+   "ficha": {
+    "sobre": "Edifício em Guarulhos alugado para a Pandurata (Bauducco), com contrato longo até jun/2036. Ponto fraco: um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "Pandurata (Bauducco)",
+      "setor": "Alimentos",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "jun/2036",
+     "reajuste": "IPCA, junho",
+     "revisional": "não tem (contrato atípico)",
+     "aluguelM2": 47.2,
+     "leitura": "Aluguel de R$ 47,2/m² por mês (aluguel mensal ÷ área, do relatório). Contrato atípico: sem revisional, só reajuste pelo índice; o fundo não publica o aluguel de mercado da região, então não dá para dizer se há folga para subir."
+    },
+    "fotos": [
+     {
+      "src": "fotos/ALZR11/gerencial_nov26_p22_Image238.jpg",
+      "legenda": "Pandurata (Bauducco) – Guarulhos (card do relatório, p. 22)",
+      "credito": "Foto: relatório oficial do ALZR11, p. 22"
+     }
+    ]
+   }
   },
   {
    "nome": "DuPont – Alphaville (TSER11)",
@@ -508,7 +798,31 @@
    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
    "data": "2026-11",
    "endereco": null,
-   "enderecoFonte": "não consta do informe trimestral da CVM de 30/09/2026 (ativo comprado depois ou detido via outro FII)"
+   "enderecoFonte": "não consta do informe trimestral da CVM de 30/09/2026 (ativo comprado depois ou detido via outro FII)",
+   "ficha": {
+    "sobre": "Edifício corporativo em Alphaville (Barueri), alugado para a DuPont. O fundo detém quase 100% por meio do TSER11. É o maior contribuinte de receita (cerca de 14%) e o contrato vai até set/2035. Ponto fraco: concentração em um único inquilino.",
+    "locatarios": [
+     {
+      "nome": "DuPont",
+      "setor": "Química e materiais",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "set/2035",
+     "reajuste": "IPCA, outubro",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: sem revisional, só reajuste pelo índice."
+    },
+    "fotos": [
+     {
+      "src": "fotos/ALZR11/gerencial_nov26_p23_Image254.jpg",
+      "legenda": "DuPont – Alphaville (TSER11) (card do relatório, p. 23)",
+      "credito": "Foto: relatório oficial do ALZR11, p. 23"
+     }
+    ]
+   }
   },
   {
    "nome": "Pueri Domus",
@@ -541,7 +855,32 @@
    "pctReceitaCvm": 4.3,
    "setorInquilinoCvm": [
     "Outros"
-   ]
+   ],
+   "ficha": {
+    "sobre": "Edifício da escola Pueri Domus em São Paulo, com contrato até set/2033 e fiança de R$ 8,8 mi. Ponto fraco: prédio feito para escola, mais difícil de alugar para outro uso se o inquilino sair.",
+    "locatarios": [
+     {
+      "nome": "Pueri Domus",
+      "setor": "Educação",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "set/2033",
+     "reajuste": "IPCA",
+     "revisional": "não tem (contrato atípico)",
+     "aluguelM2": 99.7,
+     "leitura": "Aluguel de R$ 99,7/m² por mês (aluguel mensal ÷ área, do relatório). Contrato atípico: sem revisional, só reajuste pelo índice; o fundo não publica o aluguel de mercado da região, então não dá para dizer se há folga para subir."
+    },
+    "fotos": [
+     {
+      "src": "fotos/ALZR11/gerencial_nov26_p23_Image252.jpg",
+      "legenda": "Pueri Domus (card do relatório, p. 23)",
+      "credito": "Foto: relatório oficial do ALZR11, p. 23"
+     }
+    ]
+   }
   },
   {
    "nome": "Oba Hortifruti – São José do Rio Preto",
@@ -575,7 +914,32 @@
    "setorInquilinoCvm": [
     "Outros",
     "Comércio e Distribuição"
-   ]
+   ],
+   "ficha": {
+    "sobre": "Loja de hortifruti Oba em São José do Rio Preto, com contrato até jun/2039 e seguro fiança de R$ 6,4 mi.",
+    "locatarios": [
+     {
+      "nome": "Oba Hortifruti",
+      "setor": "Varejo (hortifruti)",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "jun/2039",
+     "reajuste": "IPCA, julho",
+     "revisional": "não tem (contrato atípico)",
+     "aluguelM2": 72,
+     "leitura": "Aluguel de R$ 72,0/m² por mês (aluguel mensal ÷ área, do relatório). Contrato atípico: sem revisional, só reajuste pelo índice; o fundo não publica o aluguel de mercado da região, então não dá para dizer se há folga para subir."
+    },
+    "fotos": [
+     {
+      "src": "fotos/ALZR11/gerencial_nov26_p24_Image261.jpg",
+      "legenda": "Oba Hortifruti – São José do Rio Preto (card do relatório, p. 24)",
+      "credito": "Foto: relatório oficial do ALZR11, p. 24"
+     }
+    ]
+   }
   },
   {
    "nome": "Oba Hortifruti – São Bernardo do Campo",
@@ -608,7 +972,32 @@
    "pctReceitaCvm": 0.79,
    "setorInquilinoCvm": [
     "Comércio e Distribuição"
-   ]
+   ],
+   "ficha": {
+    "sobre": "Loja de hortifruti Oba em São Bernardo do Campo, com contrato até jun/2039 e seguro fiança de R$ 4,7 mi.",
+    "locatarios": [
+     {
+      "nome": "Oba Hortifruti",
+      "setor": "Varejo (hortifruti)",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "jun/2039",
+     "reajuste": "IPCA, julho",
+     "revisional": "não tem (contrato atípico)",
+     "aluguelM2": 32.4,
+     "leitura": "Aluguel de R$ 32,4/m² por mês (aluguel mensal ÷ área, do relatório). Contrato atípico: sem revisional, só reajuste pelo índice; o fundo não publica o aluguel de mercado da região, então não dá para dizer se há folga para subir."
+    },
+    "fotos": [
+     {
+      "src": "fotos/ALZR11/gerencial_nov26_p24_Image263.jpg",
+      "legenda": "Oba Hortifruti – São Bernardo do Campo (card do relatório, p. 24)",
+      "credito": "Foto: relatório oficial do ALZR11, p. 24"
+     }
+    ]
+   }
   },
   {
    "nome": "CD Oba – Sumaré",
@@ -641,7 +1030,32 @@
    "pctReceitaCvm": 5.04,
    "setorInquilinoCvm": [
     "Comércio e Distribuição"
-   ]
+   ],
+   "ficha": {
+    "sobre": "Centro de distribuição da Oba em Sumaré (SP), de 33.795 m² com expansão de até 14.116 m². Contrato até jul/2039 e seguro fiança de R$ 30 mi; responde por cerca de 6% da receita.",
+    "locatarios": [
+     {
+      "nome": "Oba Hortifruti",
+      "setor": "Varejo (hortifruti)",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "jul/2039",
+     "reajuste": "IPCA",
+     "revisional": "não tem (contrato atípico)",
+     "aluguelM2": 27.2,
+     "leitura": "Aluguel de R$ 27,2/m² por mês (aluguel mensal ÷ área, do relatório). Contrato atípico: sem revisional, só reajuste pelo índice; o fundo não publica o aluguel de mercado da região, então não dá para dizer se há folga para subir."
+    },
+    "fotos": [
+     {
+      "src": "fotos/ALZR11/gerencial_nov26_p25_Image272.jpg",
+      "legenda": "CD Oba – Sumaré (card do relatório, p. 25)",
+      "credito": "Foto: relatório oficial do ALZR11, p. 25"
+     }
+    ]
+   }
   },
   {
    "nome": "CD Mercado Livre",
@@ -675,7 +1089,32 @@
    "setorInquilinoCvm": [
     "Comércio e Distribuição"
    ],
-   "observacao": "O informe da CVM dá o endereço em Cravinhos/SP (Rod. Anhanguera, 28); o relatório diz Ribeirão Preto. Cidades vizinhas; não confirmado qual está correta."
+   "observacao": "O informe da CVM dá o endereço em Cravinhos/SP (Rod. Anhanguera, 28); o relatório diz Ribeirão Preto. Cidades vizinhas; não confirmado qual está correta.",
+   "ficha": {
+    "sobre": "Centro de distribuição do Mercado Livre (Ribeirão Preto, segundo o relatório), o maior imóvel da carteira em área, com contrato até nov/2036; cerca de 7% da receita. Ponto fraco: o relatório não informa garantia.",
+    "locatarios": [
+     {
+      "nome": "Mercado Livre",
+      "setor": "E-commerce",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "nov/2036",
+     "reajuste": "IPCA, agosto",
+     "revisional": "não tem (contrato atípico)",
+     "aluguelM2": 28.9,
+     "leitura": "Aluguel de R$ 28,9/m² por mês (aluguel mensal ÷ área, do relatório). Contrato atípico: sem revisional, só reajuste pelo índice; o fundo não publica o aluguel de mercado da região, então não dá para dizer se há folga para subir."
+    },
+    "fotos": [
+     {
+      "src": "fotos/ALZR11/gerencial_nov26_p25_Image270.jpg",
+      "legenda": "CD Mercado Livre (card do relatório, p. 25)",
+      "credito": "Foto: relatório oficial do ALZR11, p. 25"
+     }
+    ]
+   }
   },
   {
    "nome": "CDB – Ana Rosa",
@@ -708,7 +1147,32 @@
    "pctReceitaCvm": 0.63,
    "setorInquilinoCvm": [
     "Análises e Diagnósticos"
-   ]
+   ],
+   "ficha": {
+    "sobre": "Clínica de diagnóstico da CDB (Centro de Diagnósticos Brasil) na Ana Rosa, São Paulo, com contrato até jan/2034.",
+    "locatarios": [
+     {
+      "nome": "CDB",
+      "setor": "Saúde (diagnósticos)",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "jan/2034",
+     "reajuste": "IPCA, julho",
+     "revisional": "não tem (contrato atípico)",
+     "aluguelM2": 71.7,
+     "leitura": "Aluguel de R$ 71,7/m² por mês (aluguel mensal ÷ área, do relatório). Contrato atípico: sem revisional, só reajuste pelo índice; o fundo não publica o aluguel de mercado da região, então não dá para dizer se há folga para subir."
+    },
+    "fotos": [
+     {
+      "src": "fotos/ALZR11/gerencial_nov26_p26_Image279.jpg",
+      "legenda": "CDB – Ana Rosa (card do relatório, p. 26)",
+      "credito": "Foto: relatório oficial do ALZR11, p. 26"
+     }
+    ]
+   }
   },
   {
    "nome": "CDB – Morumbi",
@@ -738,10 +1202,35 @@
    "data": "2026-11",
    "endereco": "Rua Pasquale Gallupi, 7, Sem Complemento, Paraisópolis, São Paulo/SP, Brasil, 05660-000",
    "enderecoFonte": "CVM, informe trimestral de FII (dados abertos), Data_Referencia 2026-09-30, via fundamentos/ALZR11.json",
-   "pctReceitaCvm": 2.0,
+   "pctReceitaCvm": 2,
    "setorInquilinoCvm": [
     "Análises e Diagnósticos"
-   ]
+   ],
+   "ficha": {
+    "sobre": "Clínica de diagnóstico da CDB no Morumbi, São Paulo, com contrato até jan/2034; cerca de 2% da receita.",
+    "locatarios": [
+     {
+      "nome": "CDB",
+      "setor": "Saúde (diagnósticos)",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "jan/2034",
+     "reajuste": "IPCA, julho",
+     "revisional": "não tem (contrato atípico)",
+     "aluguelM2": 65,
+     "leitura": "Aluguel de R$ 65,0/m² por mês (aluguel mensal ÷ área, do relatório). Contrato atípico: sem revisional, só reajuste pelo índice; o fundo não publica o aluguel de mercado da região, então não dá para dizer se há folga para subir."
+    },
+    "fotos": [
+     {
+      "src": "fotos/ALZR11/gerencial_nov26_p26_Image281.jpg",
+      "legenda": "CDB – Morumbi (card do relatório, p. 26)",
+      "credito": "Foto: relatório oficial do ALZR11, p. 26"
+     }
+    ]
+   }
   },
   {
    "nome": "Scala Data Center – Porto Alegre",
@@ -770,7 +1259,31 @@
    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
    "data": "2026-11",
    "endereco": null,
-   "enderecoFonte": "não consta do informe trimestral da CVM de 30/09/2026 (ativo comprado depois ou detido via outro FII)"
+   "enderecoFonte": "não consta do informe trimestral da CVM de 30/09/2026 (ativo comprado depois ou detido via outro FII)",
+   "ficha": {
+    "sobre": "Data center da Scala em Porto Alegre, que o ALZR11 detém por meio do fundo Alianza Digital Realty. É o segundo maior contribuinte de receita (cerca de 9%), com contrato até nov/2039 e carta fiança de R$ 11,2 mi.",
+    "locatarios": [
+     {
+      "nome": "Scala Data Centers",
+      "setor": "Data center",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "nov/2039",
+     "reajuste": "IPCA, novembro (aplicado em nov)",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: sem revisional, só reajuste pelo índice."
+    },
+    "fotos": [
+     {
+      "src": "fotos/ALZR11/gerencial_nov26_p27_Image290.jpg",
+      "legenda": "Scala Data Center – Porto Alegre (card do relatório, p. 27)",
+      "credito": "Foto: relatório oficial do ALZR11, p. 27"
+     }
+    ]
+   }
   },
   {
    "nome": "Assaí – Guarujá",
@@ -799,7 +1312,30 @@
    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
    "data": "2026-11",
    "endereco": null,
-   "enderecoFonte": "não consta do informe trimestral da CVM de 30/09/2026 (ativo comprado depois ou detido via outro FII)"
+   "enderecoFonte": "não consta do informe trimestral da CVM de 30/09/2026 (ativo comprado depois ou detido via outro FII)",
+   "ficha": {
+    "sobre": "Loja do Assaí no Guarujá que o fundo AINDA NÃO comprou: o relatório diz \"fase final de diligência\", com R$ 18,7 mi no fechamento e até R$ 21 mi depois. O contrato previsto vai até dez/2044.",
+    "locatarios": [
+     {
+      "nome": "Assaí",
+      "setor": "Supermercado (atacarejo)",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "dez/2044",
+     "revisional": "não tem (contrato atípico)",
+     "leitura": "Contrato atípico: sem revisional, só reajuste pelo índice."
+    },
+    "fotos": [
+     {
+      "src": "fotos/ALZR11/gerencial_nov26_p27_Image288.jpg",
+      "legenda": "Assaí – Guarujá (card do relatório, p. 27)",
+      "credito": "Foto: relatório oficial do ALZR11, p. 27"
+     }
+    ]
+   }
   },
   {
    "nome": "Assaí – Rio de Janeiro (Bangu)",
@@ -833,7 +1369,32 @@
    "setorInquilinoCvm": [
     "Comércio"
    ],
-   "observacao": "Aluguel de R$ 611.353 é valor bruto; o CRI Assaí RJ (Bari 21ª) financia o ativo."
+   "observacao": "Aluguel de R$ 611.353 é valor bruto; o CRI Assaí RJ (Bari 21ª) financia o ativo.",
+   "ficha": {
+    "sobre": "Loja do Assaí em Bangu, Rio de Janeiro, com contrato longo até dez/2043; cerca de 4% da receita.",
+    "locatarios": [
+     {
+      "nome": "Assaí",
+      "setor": "Supermercado (atacarejo)",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "dez/2043",
+     "reajuste": "IPCA, outubro",
+     "revisional": "não tem (contrato atípico)",
+     "aluguelM2": 50.4,
+     "leitura": "Aluguel de R$ 50,4/m² por mês (aluguel mensal ÷ área, do relatório). Contrato atípico: sem revisional, só reajuste pelo índice; o fundo não publica o aluguel de mercado da região, então não dá para dizer se há folga para subir."
+    },
+    "fotos": [
+     {
+      "src": "fotos/ALZR11/gerencial_nov26_p28_Image300.jpg",
+      "legenda": "Assaí – Rio de Janeiro (Bangu) (card do relatório, p. 28)",
+      "credito": "Foto: relatório oficial do ALZR11, p. 28"
+     }
+    ]
+   }
   },
   {
    "nome": "Fleury – Campinas",
@@ -862,7 +1423,32 @@
    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416339 (cards p. 17-29)",
    "data": "2026-11",
    "endereco": null,
-   "enderecoFonte": "não consta do informe trimestral da CVM de 30/09/2026 (ativo comprado depois ou detido via outro FII)"
+   "enderecoFonte": "não consta do informe trimestral da CVM de 30/09/2026 (ativo comprado depois ou detido via outro FII)",
+   "ficha": {
+    "sobre": "Laboratório do Fleury em Campinas, com contrato até jul/2040. O fundo pagou R$ 29,5 mi e deve até R$ 7,5 mi de complemento por desempenho (earn-out), pago em novembro.",
+    "locatarios": [
+     {
+      "nome": "Fleury",
+      "setor": "Saúde (diagnósticos)",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "jul/2040",
+     "reajuste": "IPCA, julho",
+     "revisional": "não tem (contrato atípico)",
+     "aluguelM2": 63.2,
+     "leitura": "Aluguel de R$ 63,2/m² por mês (aluguel mensal ÷ área, do relatório). Contrato atípico: sem revisional, só reajuste pelo índice; o fundo não publica o aluguel de mercado da região, então não dá para dizer se há folga para subir."
+    },
+    "fotos": [
+     {
+      "src": "fotos/ALZR11/gerencial_nov26_p28_Image298.jpg",
+      "legenda": "Fleury – Campinas (card do relatório, p. 28)",
+      "credito": "Foto: relatório oficial do ALZR11, p. 28"
+     }
+    ]
+   }
   },
   {
    "nome": "Oscar Freire Office (TSER11)",
@@ -892,7 +1478,30 @@
    "data": "2026-11",
    "endereco": null,
    "enderecoFonte": "não consta do informe trimestral da CVM de 30/09/2026 (ativo comprado depois ou detido via outro FII)",
-   "observacao": "O relatório e o informe não trazem o locatário: o fundo não informa."
+   "observacao": "O relatório e o informe não trazem o locatário: o fundo não informa.",
+   "ficha": {
+    "sobre": "Edifício corporativo nos Jardins (Oscar Freire), São Paulo, que o ALZR11 detém por meio do TSER11. O inquilino é a BAT (Souza Cruz), em contrato típico até abr/2032.",
+    "locatarios": [
+     {
+      "nome": "BAT (Souza Cruz)",
+      "setor": "Tabaco",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "típico",
+     "vencimento": "abr/2032",
+     "reajuste": "IPCA, abril",
+     "leitura": "Contrato típico: o aluguel pode ser revisto a cada 3 anos; o fundo não informa a data da próxima revisão."
+    },
+    "fotos": [
+     {
+      "src": "fotos/ALZR11/gerencial_nov26_p29_Image307.jpg",
+      "legenda": "Oscar Freire Office (TSER11) (card do relatório, p. 29)",
+      "credito": "Foto: relatório oficial do ALZR11, p. 29"
+     }
+    ]
+   }
   },
   {
    "nome": "CD Shopee – Ibitinga",
@@ -925,7 +1534,32 @@
    "pctReceitaCvm": 4.29,
    "setorInquilinoCvm": [
     "Comércio e Distribuição"
-   ]
+   ],
+   "ficha": {
+    "sobre": "Centro de distribuição da Shopee em Ibitinga (SP), de 29.545 m². O fundo pagou R$ 125 mi e pode pagar até R$ 20 mi de earn-out em jul/2027. Contrato até mar/2036; cerca de 8% da receita.",
+    "locatarios": [
+     {
+      "nome": "Shopee",
+      "setor": "E-commerce",
+      "pct": 100
+     }
+    ],
+    "contrato": {
+     "tipo": "atípico",
+     "vencimento": "mar/2036",
+     "reajuste": "IPCA, março",
+     "revisional": "não tem (contrato atípico)",
+     "aluguelM2": 39.5,
+     "leitura": "Aluguel de R$ 39,5/m² por mês (aluguel mensal ÷ área, do relatório). Contrato atípico: sem revisional, só reajuste pelo índice; o fundo não publica o aluguel de mercado da região, então não dá para dizer se há folga para subir."
+    },
+    "fotos": [
+     {
+      "src": "fotos/ALZR11/gerencial_nov26_p29_Image306.jpg",
+      "legenda": "CD Shopee – Ibitinga (card do relatório, p. 29)",
+      "credito": "Foto: relatório oficial do ALZR11, p. 29"
+     }
+    ]
+   }
   }
  ],
  "fotosOficiais": {
