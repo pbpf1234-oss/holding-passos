@@ -73,6 +73,8 @@ jobs:
             if ($LASTEXITCODE -ne 0 -or -not ($val -ccontains 'RESULTADO: ZERO DIVERGENCIAS')) {
               Falhar "validador reprovou ($(@($val | Where-Object { $_ -match '^  - ' }).Count) divergencia(s)): nada foi publicado"
             }
+            node --test testes/fechamento_contas.test.js | Out-Null
+            if ($LASTEXITCODE -ne 0) { Falhar 'soma dos ativos nao fecha com a classe ou com a carteira: nada foi publicado' }
             git add premissas.json carteira_dados.json; Conferir 'git add falhou'
             $prontos = @(git diff --cached --name-only); Conferir 'git diff falhou'
             if ($prontos -notcontains 'premissas.json' -or @($prontos | Where-Object { $_ -notin 'premissas.json', 'carteira_dados.json' }).Count) { Falhar 'arquivos preparados inesperados' }

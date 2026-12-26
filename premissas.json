@@ -541,8 +541,135 @@
                             "cambio":  5.6568,
                             "fonteCambio":  "BCB PTAX venda de 23/12/2026 (olinda.bcb.gov.br)",
                             "fonte":  "informado pelo dono em 26/12/2026 (conta internacional): dividendo do VOO pago em 23/12/2026, US$ 0,06 liquido; R$ = US$ 0,06 x PTAX 5,6568"
+                        },
+                        {
+                            "data":  "2026-10-23",
+                            "papel":  "ALZR11",
+                            "tipo":  "RENDIMENTO",
+                            "qtd":  4,
+                            "valor":  0.33,
+                            "origem":  "B3",
+                            "fonte":  "app B3 print 26/12/2026 (Proventos recebidos, BTG)"
+                        },
+                        {
+                            "data":  "2026-10-23",
+                            "papel":  "BTLG11",
+                            "tipo":  "RENDIMENTO",
+                            "qtd":  1,
+                            "valor":  0.81,
+                            "origem":  "B3",
+                            "fonte":  "app B3 print 26/12/2026 (Proventos recebidos, BTG)"
+                        },
+                        {
+                            "data":  "2026-11-09",
+                            "papel":  "LVBI11",
+                            "tipo":  "RENDIMENTO",
+                            "qtd":  1,
+                            "valor":  0.8,
+                            "origem":  "B3",
+                            "fonte":  "app B3 print 26/12/2026 (Proventos recebidos, BTG)"
+                        },
+                        {
+                            "data":  "2026-11-13",
+                            "papel":  "RBVA11",
+                            "tipo":  "RENDIMENTO",
+                            "qtd":  20,
+                            "valor":  1.8,
+                            "origem":  "B3",
+                            "fonte":  "app B3 print 26/12/2026 (Proventos recebidos, BTG)"
+                        },
+                        {
+                            "data":  "2026-11-16",
+                            "papel":  "HGBS11",
+                            "tipo":  "RENDIMENTO",
+                            "qtd":  4,
+                            "valor":  0.68,
+                            "origem":  "B3",
+                            "fonte":  "app B3 print 26/12/2026 (Proventos recebidos, BTG)"
+                        },
+                        {
+                            "data":  "2026-11-16",
+                            "papel":  "HGLG11",
+                            "tipo":  "RENDIMENTO",
+                            "qtd":  1,
+                            "valor":  1.17,
+                            "origem":  "B3",
+                            "fonte":  "app B3 print 26/12/2026 (Proventos recebidos, BTG)"
+                        },
+                        {
+                            "data":  "2026-11-16",
+                            "papel":  "HGRE11",
+                            "tipo":  "RENDIMENTO",
+                            "qtd":  1,
+                            "valor":  0.85,
+                            "origem":  "B3",
+                            "fonte":  "app B3 print 26/12/2026 (Proventos recebidos, BTG)"
+                        },
+                        {
+                            "data":  "2026-11-16",
+                            "papel":  "HSLG11",
+                            "tipo":  "RENDIMENTO",
+                            "qtd":  1,
+                            "valor":  0.65,
+                            "origem":  "B3",
+                            "fonte":  "app B3 print 26/12/2026 (Proventos recebidos, BTG)"
+                        },
+                        {
+                            "data":  "2026-11-16",
+                            "papel":  "JSRE11",
+                            "tipo":  "RENDIMENTO",
+                            "qtd":  2,
+                            "valor":  1,
+                            "origem":  "B3",
+                            "fonte":  "app B3 print 26/12/2026 (Proventos recebidos, BTG)"
+                        },
+                        {
+                            "data":  "2026-11-16",
+                            "papel":  "KNRI11",
+                            "tipo":  "RENDIMENTO",
+                            "qtd":  1,
+                            "valor":  1.1,
+                            "origem":  "B3",
+                            "fonte":  "app B3 print 26/12/2026 (Proventos recebidos, BTG)"
+                        },
+                        {
+                            "data":  "2026-11-16",
+                            "papel":  "PMLL11",
+                            "tipo":  "RENDIMENTO",
+                            "qtd":  1,
+                            "valor":  1,
+                            "origem":  "B3",
+                            "fonte":  "app B3 print 26/12/2026 (Proventos recebidos, BTG)"
+                        },
+                        {
+                            "data":  "2026-12-23",
+                            "papel":  "ALZR11",
+                            "tipo":  "RENDIMENTO",
+                            "qtd":  4,
+                            "valor":  0.34,
+                            "origem":  "B3",
+                            "fonte":  "app B3 print 26/12/2026 (Proventos recebidos, BTG)"
+                        },
+                        {
+                            "data":  "2026-12-23",
+                            "papel":  "BTLG11",
+                            "tipo":  "RENDIMENTO",
+                            "qtd":  1,
+                            "valor":  0.81,
+                            "origem":  "B3",
+                            "fonte":  "app B3 print 26/12/2026 (Proventos recebidos, BTG)"
+                        },
+                        {
+                            "data":  "2026-12-23",
+                            "papel":  "PETR4",
+                            "tipo":  "DIVIDENDO",
+                            "qtd":  1,
+                            "valor":  1.21,
+                            "origem":  "B3",
+                            "fonte":  "app B3 print 26/12/2026 (Proventos recebidos, BTG)"
                         }
                     ],
+    "proventosB3AReceber":  {"data":"2026-12-26","fonte":"app B3 print 26/12/2026 (Proventos a receber)","linhas":[{"papel":"ABEV3","tipo":"DIVIDENDO","pagamento":"2026-12-30","valor":0.94},{"papel":"ABEV3","tipo":"JCP","pagamento":"2026-12-30","valor":0.94},{"papel":"BBDC3","tipo":"JCP","pagamento":"2027-01-04","valor":0.07},{"papel":"ITSA4","tipo":"JCP","pagamento":"2027-01-04","valor":0.12},{"papel":"ALUP4","tipo":"DIVIDENDO","pagamento":"2027-01-05","valor":0.14},{"papel":"EGIE3","tipo":"JCP","pagamento":"2027-01-12","valor":0.12},{"papel":"PETR4","tipo":"JCP","pagamento":"2027-02-22","valor":0.49},{"papel":"WEGE3","tipo":"JCP","pagamento":"2027-03-10","valor":0.43},{"papel":"PETR4","tipo":"DIVIDENDO","pagamento":"2027-03-22","valor":0.36},{"papel":"PETR4","tipo":"JCP","pagamento":"2027-03-22","valor":0.19},{"papel":"FLRY3","tipo":"JCP","pagamento":"2027-03-31","valor":0.53},{"papel":"BBDC3","tipo":"JCP","pagamento":"2027-04-30","valor":1.33},{"papel":"PSSA3","tipo":"JCP","pagamento":"2027-04-30","valor":0.44}]},
     "lancamentosManuais":  [
                                {
                                    "ref":  "manual-20261221-KLBN4",

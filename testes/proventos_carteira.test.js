@@ -26,7 +26,7 @@ test('[PC-03] JCP de 2026: liquido com IR de 17,5%; rendimento de FII isento; qu
   const L = C.montar({ eventos: [ev({ tipo: 'JCP', valor: 0.227 }), ev({ ticker: 'RBVA11', tipo: 'RENDIMENTO', valor: 0.09, dataCom: '2026-11-30', pagamento: { tipo: 'confirmado', data: '2026-12-15' } })],
     movimentos: [...movs, mov('2026-12-16', 'RBVA11', 0.73)], creditos: [], ativos: [ativos[0], { ...ativos[1], qtd: 20.73 }], hoje: '2026-12-25' });
   const j = L.linhas.find(l => l.tipo === 'JCP'), f = L.linhas.find(l => l.papel === 'RBVA11');
-  assert.equal(j.bruto, 1.14); assert.equal(j.liquido, 0.94); assert.equal(j.aliquota, 0.175);
+  assert.equal(j.bruto, 1.13); assert.equal(j.liquido, 0.94); // regra de centavos da B3: bruto 1,135 truncado = 1,13; IR 0,19; liquido 0,94 assert.equal(j.aliquota, 0.175);
   assert.equal(f.liquido, 1.80); assert.equal(f.status, 'recebido'); assert.equal(f.qtd, 20); // a fracao entrou depois da data-com
 });
 

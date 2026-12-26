@@ -80,7 +80,7 @@ test('[CONF-07] cadastrar(): grava o aviso oficial uma vez (idempotente), com a 
   assert.equal(ev.length, 1); assert.equal(ev[0].chave, 'id:BRBBDCACNOR1|JRS CAP PROPRIO|2026-12-16|2026-12-28|1'); assert.equal(ev[0].tipo, 'JCP');
   assert.deepEqual([ev[0].classe, ev[0].avisos.length, ev[0].origem], ['historico', 0, 'aviso_oficial']);
   const L = PC.montar({ eventos: ev, movimentos: [{ data: '2026-10-02', papel: 'BBDC3', qtd: 5, tipo: 'compra' }], creditos: [], ativos: [{ ticker: 'BBDC3', classe: 'acoes', qtd: 5, pm: 15 }], hoje: '2026-12-26' });
-  assert.equal(L.linhas.length, 1); assert.equal(L.linhas[0].status, 'a_receber'); assert.equal(L.linhas[0].bruto, 1.66); assert.equal(L.linhas[0].liquido, 1.37);
+  assert.equal(L.linhas.length, 1); assert.equal(L.linhas[0].status, 'anunciado'); /* data-com 28/12 ainda e futura em 26/12: so vira a_receber depois da data-com (regra do dono, 26/12/2026) */ assert.equal(L.linhas[0].bruto, 1.66); assert.equal(L.linhas[0].liquido, 1.37);
 });
 
 test('[CONF-08] os 2 avisos oficiais do repositorio estao cadastrados e o conjunto de explicacoes tem fonte', () => {

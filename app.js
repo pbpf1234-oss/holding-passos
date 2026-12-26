@@ -2525,7 +2525,7 @@ const PC = (typeof window !== 'undefined' && window.ProvCarteira) || null;
 const provFil = { cl: 'todos', per: '12m', hist: 12, mes: null };
 function livroProv() {
   if (!PC || !S.dados || !S.dados.movimentos || !S.dados.movimentos.length) return null;
-  return PC.montar({ eventos: PEst === 'ok' ? eventosPE() : [], movimentos: S.dados.movimentos, creditos: S.dados.proventosB3 || [], ativos: S.dados.posOficial || [], hoje: PR ? PR.hojeBR() : today() });
+  return PC.montar({ eventos: PEst === 'ok' ? eventosPE() : [], movimentos: S.dados.movimentos, creditos: S.dados.proventosB3 || [], ativos: S.dados.posOficial || [], hoje: PR ? PR.hojeBR() : today(), aReceberB3: S.dados.proventosB3AReceber ? S.dados.proventosB3AReceber.linhas : undefined });
 }
 function chavesMinhas() { const LV = livroProv(); return LV ? new Set(LV.linhas.filter(l => l.chave).map(l => l.chave)) : null; }
 const MES3 = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
@@ -2569,7 +2569,7 @@ function provLinha(l, aRec) {
   const qtd = l.qtd != null ? fin(l.qtd, l.qtd % 1 ? 2 : 0) + ' × R$ ' + valPorUn(l.porUnidade) : '';
   const ir = l.tipo === 'JCP' && l.aliquota ? ` · IR ${nf(l.aliquota * 100, 1)}%` : '';
   return `<div class="ativo"${l.chave ? ` data-evk="${esc(l.chave)}"` : ''}>${logoHTML(l.papel, 'sm')}<div class="at-l"><div class="at-t"><b>${esc(l.papel)}</b><span class="at-p">${esc(nomeTipo(l.tipo))}</span>${l.conferidoB3 ? '<span class="chip ok" title="Crédito conferido no extrato da B3">B3 ✓</span>' : l.origemCredito === 'dono' ? '<span class="chip" title="Crédito informado por você (fora da B3)">informado por você</span>' : ''}${l.parcelas > 1 ? `<span class="at-p">parcela ${l.parcela}/${l.parcelas}</span>` : ''}</div>
-    <div class="at-s">${aRec ? 'Pagamento ' + pagRot(l) : 'Pago em ' + dBR(l.pagamento)}${l.dataCom ? ' · data-com ' + dBR(l.dataCom) : ''}</div><div class="at-s">${qtd}${ir}</div></div>
+    <div class="at-s">${aRec ? 'Pagamento ' + pagRot(l) : 'Pago em ' + dBR(l.pagamento)}${l.dataCom ? ' · data-com ' + dBR(l.dataCom) : ''}</div><div class="at-s">${qtd}${ir}${aRec && l.aindaNaoNaB3 ? ' · <span class="chip warn" title="Aviso oficial da empresa conferido; o app da B3 ainda não lista este pagamento">ainda não aparece na B3</span>' : aRec && l.naB3 ? ' · <span class="chip ok" title="Igual à lista Proventos a receber do app da B3">na B3 ✓</span>' : ''}</div></div>
     <div class="at-r"><b${aRec ? ' style="color:var(--gold)"' : ''}>${brl(l.liquido)}</b><span class="sm mut">${l.tipo === 'JCP' ? 'líquido' : 'isento'}</span></div></div>`;
 }
 // ── Proventos: filtros por tipo e período, tabela "Meus proventos" (Pago / A receber) ordenável e histórico mensal/anual ──
@@ -2655,6 +2655,9 @@ function rProv() {
     ${(() => { const br = Math.round(X.aReceberLista.reduce((s, l) => s + (l.bruto != null ? l.bruto : l.liquido || 0), 0) * 100) / 100, ir = Math.round((br - X.aReceber) * 100) / 100; return ir > 0.005 ? `<div class="kv-row sm" style="display:flex;gap:12px;flex-wrap:wrap;margin:4px 0 8px"><span>Bruto <b>${brl(br)}</b></span><span>IR do JCP (17,5%) <b>− ${brl(ir)}</b></span><span>Cai na conta <b style="color:var(--gold)">${brl(X.aReceber)}</b></span></div>` : ''; })()}
     <div class="ativos">${X.aReceberLista.map(l => provLinha(l, true)).join('') || '<p class="mut sm">Nenhum provento a receber agora.</p>'}</div>
     <p class="sm mut">Só entram proventos com data-com em que você já tinha o ativo. "Até" = prazo máximo da empresa, não data certa.</p></div>
+  ${(X.anunciadoLista || []).length ? `<div class="card"><div class="row sp"><h2 style="margin:0">Vem aí</h2><b class="mut">${brl(X.anunciado)}</b></div>
+    <p class="sm" style="margin:4px 0 8px">Anunciados, mas <b>ainda não garantidos</b>: para receber, tenha as ações no fim do dia da data-com. Valor pela quantidade de hoje; fica fora do total a receber.</p>
+    <div class="ativos">${X.anunciadoLista.map(l => provLinha(l, true).replace('<div class="at-s">Pagamento', `<div class="at-s"><b>Tenha as ações no fim do dia ${dBR(l.dataCom)}</b> · Pagamento`)).join('')}</div></div>` : ''}
   <div class="card"><h2>Por ativo</h2>${X.porAtivo.some(a => a.recebido > 0) ? '<div id="dnProv"></div>' : '<p class="mut sm">Nada recebido neste período.</p>'}</div>
   <div class="card" id="ptCard">${provTabelaHTML(LV, t)}</div>
   <div class="card"><div class="row sp"><h2 style="margin:0">Histórico</h2><span class="mut sm">${hist.length} pagamento(s)</span></div>
@@ -2939,7 +2942,7 @@ function aplicarDados(j) {
   if (j.boletim && j.boletim.itens) j.boletim.itens = arr(j.boletim.itens);
   j.aReceber = arr(j.aReceber);
   S.dados = { versao: j.versao, dataBase: j.dataBase, aviso: j.aviso, politicaRF: j.politicaRF, aReceber: j.aReceber, boletim: j.boletim, resumo: j.resumo, contas: j.contas,
-    ideias: arr(j.ideias), movimentos: arr(j.movimentos), proventosB3: arr(j.proventosB3), lancManuais: arr(j.lancamentosManuais), posOficial: arr(j.ativos).map(a => ({ ticker: a.ticker, classe: a.classe, moeda: a.moeda || 'BRL', qtd: +a.qtd || 0, pm: +a.pm || 0 })) };
+    ideias: arr(j.ideias), movimentos: arr(j.movimentos), proventosB3: arr(j.proventosB3), proventosB3AReceber: j.proventosB3AReceber && Array.isArray(j.proventosB3AReceber.linhas) ? j.proventosB3AReceber : null, lancManuais: arr(j.lancamentosManuais), posOficial: arr(j.ativos).map(a => ({ ticker: a.ticker, classe: a.classe, moeda: a.moeda || 'BRL', qtd: +a.qtd || 0, pm: +a.pm || 0 })) };
   S.dadosV = j.versao;
   changedAuto();
 }

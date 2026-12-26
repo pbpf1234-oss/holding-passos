@@ -275,6 +275,7 @@ $dados = [ordered]@{
   lancamentosManuais = @(if ($P.lancamentosManuais) { $P.lancamentosManuais })
   movimentos = @(if ($P.movimentos) { $P.movimentos })
   proventosB3 = @(if ($P.proventosB3) { $P.proventosB3 })
+  proventosB3AReceber = $P.proventosB3AReceber
   caixaRev = $cxRev; caixaValor = $cxVal; caixaDecididos = $(if ($P.caixaDecididos) { $P.caixaDecididos } else { @{} })
   resumo = [ordered]@{ total = (Rnd $tot); totalUSD = $P.contas.offshore.totalUSD; classes = $cls; setores = $sets; fiis = $fiisSplit }
   ativos = $ativos

@@ -1,0 +1,65 @@
+# Conhecimento — Matemático das Contas da Carteira (Prumo)
+
+Memória entre sessões. Cada entrada com data e fonte. Acrescentar, não apagar. Dono: `rentabilidade.js`, `proventos_carteira.js`, `historico.js` e os testes `testes/rentabilidade.test.js`, `testes/proventos_carteira.test.js`, `testes/contas_matematico.test.js`, `testes/fechamento_contas.test.js`.
+
+## Regras que valem para toda conta
+- Sem fonte = "sem dado". Nunca estimar; nunca ajustar número para igualar a outro app (Investidor10 etc.): explicar a diferença (bruto × líquido, data-base, janela).
+- Arredondamento único: centavo "para longe do zero" (`r2`). Soma de parcelas já arredondadas pode diferir do total em até 0,005 por parcela; isso é arredondamento, não erro. Acima disso o teste de fechamento reprova.
+- Datas: ISO `AAAA-MM-DD`, fuso de Brasília. Compra/venda: data do pregão. Provento: quantidade na data-com.
+
+## DEFINIÇÕES (26/12/2026)
+
+### 1. Preço médio (PM) e custo
+- **PM da posição** = campo `pm` de cada posição em `premissas.json` (blocos `acoes`, `fiis`, `outros`; R$, e US$ para ativo em dólar). Fonte: PM do BTG/extrato da B3; os `movimentos` com `preco` conferem (qtd × PM ≈ Σ preço × qtd + taxas; folga de 1%, porque corretagem/emolumentos entram no PM da corretora e não nos lançamentos). O teste `fechamento_contas` reprova PM fora dessa folga.
+- **Custo da posição (R$)** = qtd atual × PM. Ativo em US$: Σ (preço US$ × qtd + taxas, ou `total` em US$) × `cambio` do movimento (PTAX de venda do dia da compra, campo `cambio`/`fonteCambio`). Falta preço ou câmbio de algum lançamento = custo "sem dado" (fora do yield on cost).
+- **Compra:** aumenta o custo. **Venda:** sai pelo PM (não muda o PM). **Incorporação** (LVBI11 → HGLG11, 16/12/2026): não é compra nem venda; o custo do papel incorporado passa para o novo papel e o PM do novo = (custo de ambos) ÷ nova quantidade. Conferido: (147,11 + 97,01) ÷ 1,73 = 141,11 contra PM 141,17 da base (6 centavos de taxas do BTG).
+
+### 2. Rentabilidade por cota (carteira, classe, ativo)
+- Valor do dia `V_t` = Σ qtd_t × fechamento_t (fechamento ausente = último conhecido; ativo em US$ × dólar do mesmo dia; Tesouro = PU de venda oficial; BTC = série BTCBRL).
+- Fluxo `F_t` = compras − vendas do dia, em R$, **pelo preço do próprio movimento**: (1) `preco` do extrato (+ `taxas`); (2) senão `total ÷ qtd` em R$ (BTC); (3) senão o fechamento do dia. Para papel em R$ os fluxos de cada papel são escalados por `k = (qtd × PM + vendas ao PM) ÷ Σ fluxos` para o custo total fechar com qtd × PM (k ≈ 1,000; com preço de extrato em todas as compras fica entre 1,000 e 1,004). Ativo em US$: fluxo direto = (preço × qtd + taxas) × câmbio da compra, sem escala.
+- `D_t` = proventos **líquidos** recebidos no dia (linha `recebido` do livro, data = pagamento).
+- **Retorno do dia** `r_t = (V_t + D_t − F_t) ÷ V_{t−1} − 1`; **cota** `c_t = c_{t−1} × (1 + r_t)`, `c = 1` no 1º dia com posição. Aporte grande ou pequeno não muda a cota. Rentabilidade do período = `c_fim ÷ c_ini − 1`.
+- **Com e sem proventos:** a cota da tela já soma os proventos recebidos. "Sem proventos" = mesma conta com `D_t = 0` (só preço); ganho em R$ = V + proventos acumulados − investido.
+- **Por classe / por ativo:** a mesma conta no conjunto de papéis da classe (ou de 1 papel). Rentabilidade por ativo na tabela = (valor + proventos − investido) ÷ investido (simples, sobre o custo), não cota.
+- Índices na mesma base (1 no 1º dia): CDI composto dia a dia (BCB 12); IPCA mensal (BCB 433) distribuído geometricamente pelos pregões do mês, mês sem IPCA divulgado fica parado e avisa; IBOV fechamento/fechamento.
+- Só entra papel cujo histórico de movimentos fecha com a quantidade atual; senão vai para `fora` com o motivo. `estimados` = papel com compras em MAIS DE UMA data e alguma sem preço nem total (a distribuição entre datas usa o fechamento). Com uma data só, o custo é exatamente qtd × PM e não é estimativa.
+- Limite conhecido: no dia da compra, `V_t` usa o fechamento e `F_t` o preço executado; a diferença (derrapagem) aparece como retorno daquele dia. É real, não erro.
+
+### 3. Proventos (livro)
+- Linha = valor por ação/cota do anúncio oficial × **quantidade na data-com** (Σ movimentos com data ≤ data-com; compra na própria data-com conta, venda na própria data-com tira o direito).
+- **Regra de centavos (B3, deduzida e testada em 26/12/2026 contra 39 linhas do app da B3, 100%):** bruto = trunc(qtd × valor por ação, centavos); IR = trunc(bruto × alíquota, centavos); líquido = bruto − IR. Arredondar erra (BBDC3 30/04: 1,3359 → B3 mostra 1,33).
+- **Status:** `anunciado` (data-com ≥ hoje; quantidade de hoje só previsão; fora do total a receber) → `a_receber` (data-com passou, pagamento futuro ou sem data) → `recebido` (pagamento ≤ hoje). `aindaNaoNaB3` = linha a receber que a lista "a receber" do app da B3 ainda não mostra (confronto por papel + data de pagamento + tipo).
+- **Bruto** = qtd × valor do anúncio. **IR do JCP**: 15% até 2025, **17,5% desde 2026** (LC 224/2025; JCP aprovado em 2025 e pago em 2026 = pior caso 17,5% marcado "estimado" até o aviso da empresa). Dividendo e rendimento de FII: isentos. **Líquido** = bruto − IR. **IR (campo `ir`) = bruto − líquido**, então bruto − IR = líquido ao centavo em cada linha.
+- Fonte que informa **só o líquido** (`valorBase: 'liquido'`): bruto = `null` (desconhecido), nunca igual ao líquido. Crédito só do extrato (sem anúncio): bruto `null`.
+- Crédito do extrato da B3 (`proventosB3`) prevalece sobre o cálculo e marca "B3 ✓" (mesmo papel, até 5 dias do pagamento, valor a 2 centavos).
+- Amortização não é renda (reduz o custo da cota): fora dos totais.
+- Papel/ETF cujo histórico não fecha com a posição: "quantidade não confirmada", fora dos totais. Classes conferidas: ações, FIIs e **ETFs da B3** (corrigido em 26/12/2026).
+- **Recebido** = pagamento ≤ hoje; **a receber** = pagamento futuro ou sem data. Média mensal = recebido 12m ÷ meses com posição (máx. 12), sem anualizar.
+- **Yield on cost (YoC)** = proventos líquidos dos últimos 12 meses ÷ custo atual em R$ (qtd × PM), **no mesmo conjunto de ativos** (ações, FIIs e ETFs com custo em R$ conhecido; Tesouro e BTC não pagam provento). Ativo sem custo conhecido fica fora do numerador e do denominador. `yocParcial = true` enquanto a posição tem menos de 12 meses (hoje: 3 meses): o YoC é o realizado, não o anualizado.
+- Troca LVBI11 → HGLG11: os proventos recebidos como LVBI11 continuam no LVBI11 (YoC "sem dado", posição zerada); o custo e os próximos proventos são do HGLG11.
+
+### 4. Dólar (SPHQ, VOO)
+- Compra: custo R$ = (preço US$ × qtd + taxas) × PTAX de venda do dia da compra (campo `cambio`). Valor atual = qtd × cotação US$ × dólar do dia. O ganho em R$ mistura preço e câmbio, e a PTAX × dólar de mercado do dia gera uma pequena diferença no primeiro dia (real).
+- Dividendo do exterior: crédito informado pelo dono em R$ (`origem` ≠ B3); nunca vai a "Isentos" no IR (Lei 14.754).
+
+### 5. Fechamento (ativos → classe → carteira)
+- **Patrimônio:** Σ(qtd × preço × dólar) dos ativos = valor da classe do `resumo`; Σ classes (incluindo caixa) = `resumo.total`.
+- **Rentabilidade:** Σ ativos = Σ classes = carteira em valor, investido, proventos e ganho; Σ aportes do mês = investido final; valor refeito do zero (qtd × fechamento do histórico) = valor da carteira; investido por papel = custo da base.
+- **Proventos:** Σ linhas = Σ ativos = Σ classes = total (recebido e a receber); bruto − IR = líquido.
+- Tolerância: 0,005 × nº de parcelas somadas. Teste: `testes/fechamento_contas.test.js` (reprova se estragar um número, com prova no próprio teste).
+
+## NÚMEROS DE REFERÊNCIA (26/12/2026, base `carteira_dados.json` de 26/12 16:01, histórico até 23/12) — para o Esquadro conferir
+- Rentabilidade da carteira 02/10 → 23/12: −5,21% (CDI +2,83%, IPCA +0,49%, IBOV −13,08%), sem proventos na série; investido R$ 5.824,97; valor R$ 5.582,19; ganho −R$ 242,79 (sem proventos).
+- Por classe (rentabilidade por cota, sem proventos): ações −11,15% · FIIs −1,70% · ETFs +5,05% · Tesouro +3,90% · BTC −40,18%.
+- Proventos (hoje 26/12): recebido R$ 23,37; a receber R$ 13,47 (R$ 0,37 sem data de pagamento); YoC 0,465% (custo R$ 4.565,64; parcial, 3 meses); VOO YoC 0,23%.
+- Movimentos: 46 (39 de compra com preço do extrato; 2 de BTC sem preço mas com total em R$; 2 de incorporação; 3 de ETF da B3 de 21/12 sem preço).
+
+## HISTÓRICO DE MUDANÇAS
+- 26/12/2026 (2ª rodada, proventos × B3): status `anunciado`; regra de centavos por truncamento; confronto `aReceberB3`; CMIG4 conferida no RI da Cemig (2 × R$ 0,1136/ação, data-com 22/12, 30/06 e 30/12/2027); lista dos prints em `saida/proventosB3_print_2026-12-26.json`. Livro a receber R$ 11,72 = B3 6,10 + CMIG4 5,62; recebido 23,02 = B3 23,02.
+- 26/12/2026 (1ª rodada): custo por preço do movimento (antes: fechamento do dia escalado); BTC pelo `total`; bruto de fonte só-líquido = null; ETF da B3 conciliado; `ir` por linha; YoC em R$ para ativo em US$ e mesmo conjunto no numerador e denominador; `yocParcial`, `brutoPeriodo`, `irPeriodo`; testes `contas_matematico` e `fechamento_contas`. Parecer: `pareceres/especialistas/matematico_2026-12-26.md`.
+
+## PENDÊNCIAS (aguardam o CEO / outras áreas)
+- `app.js`: passar `movimentos: S.dados.movimentos` em todas as chamadas de `PC.resumir` (sem isso VOO/SPHQ ficam fora do YoC); mostrar `yocParcial` ("12m parcial: N meses"); mostrar bruto/IR do período; centavos (Σ das linhas exibidas pode diferir 0,01 do total: usar maior resto ou mostrar a soma exibida).
+- Rodar `node --test testes/fechamento_contas.test.js` no robô antes do commit (`varredura_noturna.ps1`; não é arquivo meu).
+- Dois números com o mesmo nome: "Rentabilidade" na tabela de Posições (resultado sobre o custo, sem proventos) × aba Rentabilidade (por cota, com proventos). Nomear diferente.
+- Eventos de provento (Sentinela/Lince): CMIG4 JCP data-com 22/12 aparece em 2 parcelas de mesmo valor (pag. 30/06/2027 e 30/12/2027); conferir se são mesmo 2 parcelas.

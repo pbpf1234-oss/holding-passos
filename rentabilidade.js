@@ -125,7 +125,11 @@
         else { estimados.add(m.papel); avisos.push(`${m.papel}: compra de ${m.data} sem preço nem preço médio; avaliada pelo fechamento do dia (estimativa).`); }
       }
       const compras = todasCompras.filter(m => !direto.has(m) && !(usd.has(m.papel)));
-      const B = compras.reduce((s, m) => s + m.q * px[m.papel][m.i], 0);
+      // preco unitario de cada movimento em R$: o preco da compra/venda quando a fonte tem (extrato da B3, campo preco), senao total/qtd
+      // (ex.: BTC), senao o fechamento do dia (estimativa de DATA; o total do papel continua fechando com qtd x PM pela escala k).
+      const semPreco = new Set();
+      const unit = m => (m.preco > 0 ? m.preco : m.total > 0 && m.q > 0 ? m.total / m.q : (semPreco.add(m.papel), px[m.papel][m.i]));
+      const B = compras.reduce((s, m) => s + m.q * unit(m), 0);
       let T = 0, semPm = false;
       for (const p of gs) {
         if (usd.has(p)) continue;
@@ -136,8 +140,10 @@
       for (const m of vendas) { if (usd.has(m.papel) && todasCompras.some(c => c.papel === m.papel)) continue; const a = ativoDe[m.papel]; if (usd.has(m.papel)) continue; T += -m.q * (a && a.pm > 0 ? a.pm : px[m.papel][m.i]); }
       const k = !semPm && B > 0 && T > 0 ? T / B : 1;
       if (semPm) avisos.push(`${gs.join(', ')}: sem preço médio; compras avaliadas pelo fechamento do dia (estimativa).`);
-      for (const m of todasCompras) fluxoMov.set(m, direto.has(m) ? direto.get(m) : m.q * px[m.papel][m.i] * (usd.has(m.papel) ? 1 : k));
-      for (const m of vendas) fluxoMov.set(m, m.q * px[m.papel][m.i]);
+      for (const m of todasCompras) fluxoMov.set(m, direto.has(m) ? direto.get(m) : m.q * unit(m) * (usd.has(m.papel) ? 1 : k));
+      for (const m of vendas) fluxoMov.set(m, m.q * unit(m));
+      // so e estimativa quando o papel tem compras em mais de uma data e alguma sem preco (com 1 data o custo e exatamente qtd x PM)
+      for (const p of semPreco) if (new Set(movIdx.filter(m => m.papel === p && m.q > 0 && m.tipo !== 'incorporacao').map(m => m.data)).size > 1) estimados.add(p);
     }
     const movsDia = Array.from({ length: n }, () => []); for (const m of movIdx) movsDia[m.i].push(m);
     const provDia = Array.from({ length: n }, () => []);

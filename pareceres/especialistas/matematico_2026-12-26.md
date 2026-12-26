@@ -1,0 +1,122 @@
+# Parecer do Matemático das Contas (Prumo) — 26/12/2026
+
+Escopo: definição escrita de cada conta, conferência de `rentabilidade.js` e `proventos_carteira.js` contra a base (`premissas.json`/`carteira_dados.json` de 26/12 16:01, `historico.json` até 23/12, `proventos_eventos.json` só lido), teste de fechamento. Não mexi em `proventos_eventos.json`, `app.js`, base nem git.
+
+## 1. Definições
+Todas em `conhecimento/matematico.md` (preço médio e custo, rentabilidade por cota da carteira/classe/ativo com e sem proventos, YoC, proventos bruto/IR/líquido, dólar pela PTAX da compra, troca LVBI11 → HGLG11, fechamento).
+
+## 2. A falta de preço afeta preço médio, yield on cost ou rentabilidade?
+Contagem real hoje: **46 movimentos, 39 de compra com preço do extrato**. Sem preço são 7: 2 de BTC (têm o `total` em R$), 2 de incorporação (não têm preço por natureza) e 3 compras de ETF da B3 de 21/12 (GPUS11, GOLD11, MUND11).
+
+| Ponto | Afeta? | Por quê |
+|---|---|---|
+| Preço médio | **Não** | O PM mostrado é o campo `pm` da base, não é recalculado do preço de cada compra. BTC: 97,03 ÷ 0,0002158 = R$ 449.629,28, igual ao PM da base. Troca LVBI11 → HGLG11: (147,11 + 97,01) ÷ 1,73 = 141,11 contra 141,17 da base (6 centavos de taxas do BTG). Os 3 ETFs: uma compra só, PM = preço do lançamento do dono. Só a **linha do tempo do PM** (cálculo por média) fica "sem dado" para esses 3 e a incorporação. |
+| Yield on cost | **Só o denominador, dos 3 ETFs** | Ninguém recebeu provento deles ainda. O custo deles (R$ 856,15 = 126,35 + 106,70 + 623,10) vem do PM do lançamento manual (print do app), não do extrato da B3. Se o PM digitado estiver errado, o YoC futuro deles herda o erro. |
+| Rentabilidade | **Só o nível, não a data** | Cada ETF tem **uma data de compra** (21/12): com uma data só, o custo é exatamente qtd × PM e não depende de preço. O que não está verificado é o PM de R$ 856,15 (14,7% do investido). BTC deixou de depender de fechamento (ver abaixo). |
+
+**O que o dono precisa mandar para fechar:** o extrato de negociação da B3 de 21/12 (preço e taxas dos 3 ETFs). Com ele o PM dos 3 ETFs passa de "lançamento do dono" a "extrato da B3".
+
+## 3. Antes × depois (o que estava errado)
+
+| # | Antes | Depois | Efeito na base real |
+|---|---|---|---|
+| 1 | Rentabilidade avaliava cada compra pelo **fechamento do dia**, escalado para fechar com qtd × PM, mesmo com o preço do extrato disponível (comentário do arquivo ainda dizia "extratos não trazem o preço"). | Usa o **preço do próprio movimento** (extrato), senão `total ÷ qtd` em R$, senão o fechamento. O total continua fechando com qtd × PM. | Carteira −5,15% → **−5,21%**; ações −10,70% → **−11,15%**; FIIs −1,73% → −1,70%; BTC −40,41% → −40,18%. Investido (R$ 5.824,97) e ganho em R$ (−242,79) **não mudaram**: só a distribuição no tempo. |
+| 2 | BTC (2 compras, sem preço) usava o fechamento, embora o lançamento do dono tenha o total em R$ (77,23 e 19,80). | Usa o total do lançamento. | Custo por data exato (soma 97,03). |
+| 3 | `estimados` só avisava para ativo em US$ ou sem PM. | Também avisa papel com compras em 2+ datas e alguma sem preço nem total. Uma data só não é estimativa. | Hoje a lista é vazia (nenhum papel nessa condição). |
+| 4 | Fonte que informa só o **líquido** (`valorBase: 'liquido'`) virava bruto = líquido (bruto inventado). | `bruto = null`, `ir = null`; totais de bruto e IR só das linhas com bruto conhecido. | Hoje 0 eventos assim, mas a regra do `proventos_regras.js` os prevê. |
+| 5 | **ETF da B3 (MUND11, GPUS11, GOLD11) não era conferido**: o histórico só era comparado para ações e FIIs, então qualquer provento de ETF cairia em "quantidade não confirmada" e fora dos totais. | ETFs entram na conciliação. | Ainda sem evento de ETF; era bug latente. |
+| 6 | **YoC do VOO misturava moedas**: R$ 0,34 de provento ÷ custo em US$ (28) = 1,21%. O YoC total somava o provento do VOO no numerador mas não o custo dos ETFs no denominador. | Custo em R$ (preço × qtd × PTAX da compra) para US$; numerador e denominador do mesmo conjunto (ações, FIIs, ETFs com custo conhecido). | VOO 1,21% → **0,23%**. YoC total 0,63% → **0,465%** (custo R$ 4.565,64, parcial de 3 meses). |
+| 7 | Não havia bruto, IR e líquido na mesma linha, nem YoC marcado como parcial. | Campo `ir` por linha (bruto − IR = líquido ao centavo); `brutoPeriodo`, `irPeriodo`, `liquidoComBruto`, `linhasSemBruto`, `yocParcial`, `custoYoc`. | Recebido R$ 23,37: bruto R$ 23,05, IR R$ 0,02 e líquido R$ 23,03 nas linhas com bruto; 1 linha sem bruto (VOO, só o crédito). |
+
+Conferido sem erro: quantidade na data-com (compra na própria data conta), IR do JCP 17,5% desde 2026, rendimento de FII e dividendo isentos, crédito da B3 prevalece, amortização fora, incorporação como transferência de custo, dólar da compra pela PTAX (`cambio`).
+
+## 4. Teste de fechamento
+`testes/fechamento_contas.test.js` (3 testes) e `testes/contas_matematico.test.js` (8 casos feitos à mão). Rodar: `node --test testes/fechamento_contas.test.js`. Verifica na base real:
+- Patrimônio: Σ ativos = classe; Σ classes (com caixa) = total.
+- Proventos: Σ linhas = Σ ativos = Σ classes = total (recebido e a receber); bruto − IR = líquido por linha e no resumo.
+- Rentabilidade: Σ ativos = Σ classes = carteira (valor, investido, proventos, ganho); aportes do mês = investido final; **valor refeito do zero** (qtd × fechamento, sem usar `rentabilidade.js`) = valor da carteira; investido por papel = custo da base; **PM da base × lançamentos com preço** (folga de 1%); todo ativo com posição aparece em "incluídos" ou "fora".
+- O teste FC-02 prova que reprova quando se estraga o total, o valor de uma classe, um PM ou se um papel some.
+Tolerância: 0,005 por parcela somada (só arredondamento). Resultado hoje: **fecha**. Suíte inteira: 397 passam, 0 falham.
+
+## 5. Divergências e pontos abertos (decisão do CEO)
+1. **Centavo na tela.** Soma das classes do `resumo` = R$ 5.841,52 contra total R$ 5.841,51; soma dos ativos na rentabilidade = R$ 5.582,20 contra R$ 5.582,19. É arredondamento de parcelas, dentro da tolerância; se o dono quer "ao centavo" na soma visível, o app usa maior resto ou mostra a soma das parcelas exibidas.
+2. **Datas-base diferentes entre telas, não é erro.** Patrimônio usa o preço-base e o dólar de 5,6487 (R$ 5.563,39 sem caixa); Rentabilidade usa o último fechamento do histórico (23/12; R$ 5.582,19). Cada tela deve mostrar a data.
+3. **Dois "rentabilidade" com definições diferentes:** tabela de Posições = (valor ÷ custo − 1), sem proventos; aba Rentabilidade = por cota, com proventos. Nomear diferente.
+4. **Pedidos ao `app.js` (não é meu):** passar `movimentos: S.dados.movimentos` a todas as chamadas de `PC.resumir` (linhas 802, 875, 2255, 2626), senão VOO e SPHQ ficam fora do YoC (fora dos dois lados, sem distorção); exibir `yocParcial`, `brutoPeriodo`, `irPeriodo`.
+5. **Robô:** rodar `node --test testes/fechamento_contas.test.js` antes do commit em `varredura_noturna.ps1` (não é arquivo meu; hoje só o workflow `proventos.yml` roda `testes/*.test.js`).
+6. **Para Sentinela e Lince:** CMIG4 JCP com data-com 22/12 aparece em 2 linhas de mesmo valor (pagamento 30/06/2027 e 30/12/2027); confirmar que são 2 parcelas oficiais. Vários JCP vêm com pagamento em 2027 e IR 17,5% "estimado".
+7. **Esquadro (Codex):** números de referência para a refazer sem meu código estão no fim do bloco "Números de referência" de `conhecimento/matematico.md`. Divergência fica aberta até o CEO decidir; nada publicado com divergência.
+
+## 6. Arquivos alterados
+`rentabilidade.js`, `proventos_carteira.js`, `testes/contas_matematico.test.js` (novo), `testes/fechamento_contas.test.js` (novo), `conhecimento/matematico.md` (novo), este parecer. Sem commit.
+
+---
+
+# ADENDO — Proventos × app da B3 (prints do dono, 26/12/2026 16h12–16h13)
+
+## A. Resultado em uma linha
+**A receber do livro = R$ 11,72 = R$ 6,10 que a B3 mostra (13 linhas, centavo por centavo) + R$ 5,62 da CMIG4 (2 parcelas) que a B3 ainda não lista.** Recebido: 26 créditos da B3 = R$ 23,02 e o livro agora dá R$ 23,02 (antes R$ 23,03). Mais R$ 1,74 "anunciado" (BBDC3 complementar e SAPR4), que não entra em "a receber".
+
+## B. Bug 1 — data-com futura entrava em "a receber" (corrigido)
+Regra do dono: só é "a receber" **depois** da data-com. Agora `status = 'anunciado'` quando `dataCom >= hoje` (no próprio dia da data-com ainda não há direito garantido), com `qtdPrevisao = true` (quantidade de hoje, só previsão). `resumir` separa: `aReceber` (sem anunciado), `anunciado` e `anunciadoLista`; o anunciado não entra em `porMes`; `porAtivo` ganha `anunciado`. Quando a data-com passa, a mesma linha vira "a receber" sozinha (teste B3-03).
+
+| Linha | Antes | Depois |
+|---|---|---|
+| BBDC3 JCP complementar, data-com 28/12 (pag. até 30/07/2027) | a receber R$ 1,37 | anunciado R$ 1,37 |
+| SAPR4 JCP, data-com 30/12 (pag. a definir em AGO 29/04/2027) | a receber R$ 0,37 | anunciado R$ 0,37 |
+| A receber total | R$ 13,47 | **R$ 11,72** |
+
+Obs.: o `app.js` só conhece `recebido`/`a_receber` (linhas 2580, 2590, 2594, 2087 e `provLinha`); para o dono ver o "vem aí" o app precisa mostrar `anunciadoLista` (pedido ao CEO). Sem mexer no app, as linhas anunciadas somem da tela de proventos (filtro por status).
+
+## C. Bug 2 — CMIG4 (2 × R$ 2,81 que a B3 não mostra)
+Conferido na fonte oficial: **página de Dividendos do RI da Cemig** (ri.cemig.com.br/informacoes-financeiras/dividendos, atualizada em 11/12/2026): JCP declarado em 10/12/2026, **data-com 22/12/2026**, data-ex 23/12, **2 parcelas** (30/06/2027 e 30/12/2027) de **R$ 0,11360 por ação cada**, total R$ 649.929 mil (= R$ 0,2272 por ação; R$ 649,9 mi ÷ R$ 0,2272 ≈ 2,86 bi ações, compatível). O PDF do aviso na CVM (protocolo 1599589) está atrás do bloqueio de robô (não contornado); a página do RI é a fonte oficial lida. **Fonte não oficial divergente:** o SpaceMoney escreve "R$ 0,22719373 por parcela" (R$ 0,45 no total); isso contradiz a página do RI e o total declarado: não usar.
+- Quantidade na data-com: **30** (compra de 30/10/2026; nenhum movimento depois).
+- Conta: 30 × 0,11359686721 = bruto R$ 3,40; IR 17,5% = R$ 0,59; líquido R$ 2,81 por parcela (estimado: pagamento em 2027, alíquota pela regra atual). Livro está certo: **2 linhas de R$ 2,81 = R$ 5,62**.
+- Motivo provável de a B3 não listar: as duas datas são "pagamento até" (não confirmadas). É hipótese, não achei texto da B3 que diga isso.
+- Marcação: campo novo `aindaNaoNaB3 = true` (e `naB3 = false`) nas 2 linhas, valor intacto; `resumir` expõe `aReceberAindaNaoNaB3 = 5,62` e `aReceberNaB3 = 6,10`. O campo só existe quando se passa a lista da B3 a `montar({ ..., aReceberB3 })`; a lista está pronta em `saida/proventosB3_print_2026-12-26.json` (chave `aReceber`). O `app.js` precisa passá-la (hoje não existe campo na base).
+
+## D. Bug 3 — centavos (regra deduzida e aplicada)
+Testei 148 variantes (liquido exato arredondado/truncado/teto; bruto e IR truncados/arredondados/teto, sobre bruto exato ou truncado; liquido, IR e bruto por ação com 2 a 8 casas) contra as linhas da B3. **Só 4 fecham todas**; as duas mais naturais são a mesma ideia: **truncar o bruto em centavos e truncar o IR em centavos**. Aplicada: `bruto = trunc(qtd × valor)`, `IR = trunc(bruto × 17,5%)`, `líquido = bruto − IR` (dividendo e FII: bruto truncado). Arredondar (regra antiga) errava BBDC3 (1,3359 → 1,34 contra 1,33 da B3) e os recebidos ALZR11 23/10 (0,336 → 0,34 contra 0,33).
+- Conferência contra **todas as 39 linhas** (26 recebidas, 13 a receber; 25 combinações distintas de papel/tipo/valor): **39/39 batem**, sem override do extrato (cálculo puro). Teste `testes/proventos_b3_centavos.test.js` (B3-01) e a checagem de fechamento.
+- Limite honesto: com as linhas de hoje, duas variantes de "IR truncado" (sobre bruto exato ou sobre bruto truncado) não se distinguem; usei sobre o bruto truncado (o bruto que a linha mostra). Se aparecer linha que as diferencie, troco. Os 2 outros ajustes fechando (IR por ação em teto de 3 casas; bruto por ação truncado em 3 casas) são exóticos e não adotei.
+- Efeito colateral: o **bruto** exibido de ABEV3 JCP passa de 1,14 para 1,13 (1,135 truncado); líquido continua 0,94. Teste PC-03 atualizado.
+- Os 12 créditos da B3 que já estão em `proventosB3` continuam prevalecendo; hoje o cálculo puro e o extrato coincidem em todos.
+
+## E. Tabela livro × B3 (depois)
+A receber (13 linhas B3; todas casadas por papel + data de pagamento + tipo, diferença R$ 0,00):
+
+| Pagamento | Papel | Tipo | Livro | B3 | Dif. |
+|---|---|---|---|---|---|
+| 30/12/2026 | ABEV3 | Dividendo | 0,94 | 0,94 | 0,00 |
+| 30/12/2026 | ABEV3 | JCP | 0,94 | 0,94 | 0,00 |
+| 04/01/2027 | BBDC3 | JCP | 0,07 | 0,07 | 0,00 |
+| 04/01/2027 | ITSA4 | JCP | 0,12 | 0,12 | 0,00 |
+| 05/01/2027 | ALUP4 | Dividendo | 0,14 | 0,14 | 0,00 |
+| 12/01/2027 | EGIE3 | JCP | 0,12 | 0,12 | 0,00 |
+| 22/02/2027 | PETR4 | JCP | 0,49 | 0,49 | 0,00 |
+| 10/03/2027 | WEGE3 | JCP | 0,43 | 0,43 | 0,00 |
+| 22/03/2027 | PETR4 | Dividendo | 0,36 | 0,36 | 0,00 |
+| 22/03/2027 | PETR4 | JCP | 0,19 | 0,19 | 0,00 |
+| 31/03/2027 | FLRY3 | JCP | 0,53 | 0,53 | 0,00 |
+| 30/04/2027 | BBDC3 | JCP | **1,33** (antes 1,34) | 1,33 | 0,00 |
+| 30/04/2027 | PSSA3 | JCP | 0,44 | 0,44 | 0,00 |
+| **Total casado** | | | **6,10** | **6,10** | **0,00** |
+| 30/06/2027 | CMIG4 | JCP 1ª parcela | 2,81 | — (ainda não aparece na B3) | 2,81 |
+| 30/12/2027 | CMIG4 | JCP 2ª parcela | 2,81 | — (ainda não aparece na B3) | 2,81 |
+| **A receber do livro** | | | **11,72** | 6,10 | 5,62 (CMIG4) |
+| Fora do total (anunciado) | BBDC3 compl. 1,37 · SAPR4 0,37 | | 1,74 | não aparece (data-com futura) | — |
+
+Recebidos (26 créditos): livro **23,02** = B3 **23,02**; os 26 batem linha a linha (antes 23,03: ALZR11 23/10 0,34 × 0,33). O livro total de "recebido" na tela é R$ 23,36 porque inclui os R$ 0,34 de dividendo do VOO (conta no exterior, fora da B3).
+
+## F. Lista pronta para transcrever
+`saida/proventosB3_print_2026-12-26.json` (não mexi em `premissas.json`): `creditos` = 26 créditos no formato de `proventosB3` (papel, data, tipo, qtd, valor, fonte) e `aReceber` = 13 linhas para o confronto. **Desvio da sua instrução, de propósito:** gravei `origem: "B3"` (e a descrição "app B3 print 26/12/2026" em `fonte`), porque o livro só dá o selo "B3 ✓" quando `origem` é "B3"; com outro texto o crédito entraria como "informado pelo dono". Se preferir o texto na `origem`, é trocar uma palavra, mas o selo some. Fora da lista, como você pediu: KLBN11 na XP em 12/11 (data-com de 2025).
+
+## G. Testes
+`testes/proventos_b3_centavos.test.js` (4 casos novos: regra de centavos 25 linhas, BBDC3 à mão, status anunciado, confronto com a B3). `fechamento_contas.test.js` agora também fecha o "anunciado" e reprova linha de data-com futura em "a receber". Ajustei 2 testes que cravavam o comportamento antigo: PC-03 (bruto 1,13) e CONF-07 em `proventos_conferencia.test.js` linha 83 (BBDC3 data-com 28/12 agora "anunciado"). Suíte inteira: 401 passam, 0 falham.
+
+## H. Pedidos ao CEO
+1. `app.js`: mostrar `anunciadoLista` ("vem aí"); passar `aReceberB3` a `PC.montar` e `movimentos` a `PC.resumir`; exibir "ainda não aparece na B3" nas linhas com `aindaNaoNaB3`.
+2. Autorizar a transcrição dos 26 créditos em `proventosB3` e criar um campo de base para a lista "a receber" da B3 (hoje só existe no arquivo de saída).
+3. Esquadro (Codex): refazer a regra de centavos sem meu código com as 39 linhas acima; qualquer linha que diverja reabre a regra.
+
+## FIM DO PARECER
