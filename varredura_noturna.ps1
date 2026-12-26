@@ -6,7 +6,7 @@
 # Duas etapas (revisao do Lince, 26/12/2026): o LANCADOR (esta copia, na pasta do dono) nunca mexe nos arquivos do dono; ele so
 # faz git fetch, prepara uma WORKTREE EXCLUSIVA do robo ($env:LOCALAPPDATA\HoldingPP\robo) no estado exato do GitHub e chama a
 # copia do script que esta nela (-NaWorktree). A rodada inteira (Claude, validador, descarte, commit, push) acontece so na worktree.
-param([ValidateSet('auto', 'diario', 'mensal')][string]$Modo = 'auto', [switch]$SemPush, [switch]$NaWorktree, [string]$LogFile = '')
+param([ValidateSet('auto', 'diario', 'mensal')][string]$Modo = 'auto', [switch]$SemPush, [switch]$NaWorktree, [string]$LogFile = '', [string]$Token = '')
 
 $ErrorActionPreference = 'Continue'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -63,45 +63,102 @@ if (-not (Get-Command git -ErrorAction SilentlyContinue)) { Log 'git nao encontr
 $claude = Join-Path $env:USERPROFILE '.local\bin\claude.exe'
 if (-not (Test-Path $claude)) { $c = Get-Command claude -ErrorAction SilentlyContinue; if ($c) { $claude = $c.Source } else { Log 'claude nao encontrado'; Send-Ntfy 'Holding PP - robo falhou' 'Claude Code nao encontrado no PATH.' 4 @('warning'); exit 1 } }
 
+# ---------- utilitarios das duas etapas ----------
+function Caminho([string]$p, [string]$base) { if (-not $p) { return '' }; if (-not [IO.Path]::IsPathRooted($p)) { $p = Join-Path $base $p }; return [IO.Path]::GetFullPath($p).TrimEnd('\', '/').ToLowerInvariant() }
+# confere que $dir e a worktree exclusiva: raiz = $dir, mesmo repositorio do dono (git-common-dir) e HEAD destacado
+function Teste-Worktree([string]$dir, [string]$comumEsperado) {
+  $top = @(git -C $dir rev-parse --show-toplevel 2>$null)[0]; if ($LASTEXITCODE -ne 0) { return 'rev-parse --show-toplevel falhou' }
+  $cd = @(git -C $dir rev-parse --git-common-dir 2>$null)[0]; if ($LASTEXITCODE -ne 0) { return 'rev-parse --git-common-dir falhou' }
+  $gd = @(git -C $dir rev-parse --git-dir 2>$null)[0]; if ($LASTEXITCODE -ne 0) { return 'rev-parse --git-dir falhou' }
+  git -C $dir symbolic-ref -q HEAD 2>$null | Out-Null; $presa = ($LASTEXITCODE -eq 0)
+  if ((Caminho $top $dir) -ne (Caminho $dir '')) { return "raiz inesperada ($top)" }
+  if ($comumEsperado -and (Caminho $cd $dir) -ne $comumEsperado) { return "repositorio inesperado ($cd)" }
+  if ((Caminho $gd $dir) -notmatch '[\\/]worktrees[\\/]') { return 'nao e uma worktree' }
+  if ($presa) { return 'HEAD nao esta destacado' }
+  return $null
+}
+# encaixa o commit local sobre o GitHub e REVALIDA antes de enviar: recusa se o GitHub mudou arquivos da rodada no meio,
+# se o rebase der conflito ou se o validador nao der ZERO no resultado combinado
+function Encaixar-E-Validar([string]$dir, [bool]$comRelatorio) {
+  git -C $dir fetch origin 2>&1 | ForEach-Object { Log ('git: ' + $_) }; if ($LASTEXITCODE -ne 0) { return 'git fetch falhou' }
+  $mb = @(git -C $dir merge-base HEAD origin/main 2>$null)[0]; if ($LASTEXITCODE -ne 0 -or -not $mb) { return 'merge-base falhou' }
+  $mud = @(git -C $dir diff --name-only $mb origin/main 2>$null); if ($LASTEXITCODE -ne 0) { return 'git diff falhou' }
+  $crit = @($mud | Where-Object { @('premissas.json', 'carteira_dados.json', 'relatorio_aporte_mensal.md', 'valuation.ps1') -contains $_ -or $_ -like 'conhecimento/*' -or $_ -like 'pareceres/especialistas/*' })
+  if ($crit) { return ('o GitHub mudou arquivos da rodada durante a execucao: ' + ($crit -join ', ')) }
+  git -C $dir rebase origin/main 2>&1 | ForEach-Object { Log ('git: ' + $_) }
+  if ($LASTEXITCODE -ne 0) { git -C $dir rebase --abort 2>&1 | Out-Null; return 'conflito no rebase' }
+  $va = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $dir 'validar_dados.ps1')); if (-not $comRelatorio) { $va += '-SemRelatorio' }
+  $vo = & powershell @va 2>&1 | Out-String; $vr = $LASTEXITCODE; Add-Content -Path $log -Value $vo -Encoding UTF8
+  if ($vr -ne 0) { return 'o validador reprovou o resultado depois do encaixe' }
+  return $null
+}
+
 # ---------- etapa 1 (LANCADOR): worktree exclusiva do robo ----------
 if (-not $NaWorktree) {
   $wt = Join-Path $env:LOCALAPPDATA 'HoldingPP\robo'
   function Falha-Lancador([string]$m) { Log $m; Send-Ntfy 'Holding PP - robo falhou' ($m + ' Nada foi alterado na pasta do dono.') 4 @('warning'); exit 1 }
+  # uma rodada por vez: a trava fica com o lancador ate o filho terminar (processo encerrado = trava liberada)
+  $trava = New-Object System.Threading.Mutex($false, 'Global\HoldingPP-Robo')
+  $temTrava = $false; try { $temTrava = $trava.WaitOne(0) } catch [System.Threading.AbandonedMutexException] { $temTrava = $true }
+  if (-not $temTrava) { Log 'Outra rodada do robo em andamento - saindo sem mexer em nada'; Send-Ntfy 'Holding PP - robo ja rodando' 'Ja existe uma rodada do robo em andamento; esta chamada saiu sem alterar nada.' 3 @('hourglass'); exit 7 }
   git -C $root fetch origin 2>&1 | ForEach-Object { Log ('git: ' + $_) }
   if ($LASTEXITCODE -ne 0) { Falha-Lancador 'git fetch origin falhou (rede ou credenciais).' }
-  if (-not (Test-Path (Join-Path $wt '.git'))) {
+  $cdRoot = @(git -C $root rev-parse --git-common-dir 2>$null)[0]; if ($LASTEXITCODE -ne 0 -or -not $cdRoot) { Falha-Lancador 'Nao consegui localizar o repositorio do dono.' }
+  $comum = Caminho $cdRoot $root
+  if (-not (Test-Path $wt)) {
     git -C $root worktree prune 2>&1 | Out-Null
     New-Item -ItemType Directory -Force (Split-Path $wt -Parent) | Out-Null
     git -C $root worktree add --detach $wt origin/main 2>&1 | ForEach-Object { Log ('git: ' + $_) }
     if ($LASTEXITCODE -ne 0) { Falha-Lancador 'Nao consegui criar a worktree do robo.' }
   }
-  # commit de rodada anterior que nao subiu: tenta enviar (rebase sobre o GitHub) antes de zerar a worktree
+  $erroWt = Teste-Worktree $wt $comum
+  if ($erroWt) { Falha-Lancador ("A pasta $wt nao e a worktree exclusiva do robo ($erroWt); nao vou limpar nada. Apague a pasta para o robo recria-la.") }
+  # commit de rodada anterior que nao subiu: encaixa no GitHub, revalida e so entao envia
   $aheadTxt = @(git -C $wt rev-list --count origin/main..HEAD 2>$null)[0]
   if ($LASTEXITCODE -ne 0 -or -not ([string]$aheadTxt -match '^\d+$')) { Falha-Lancador 'git rev-list falhou na worktree do robo.' }
   if ([int]$aheadTxt -gt 0) {
-    Log "$aheadTxt commit(s) do robo ainda nao enviados - tentando enviar"
+    if ($SemPush) { Falha-Lancador "Ha $aheadTxt commit(s) do robo pendentes e -SemPush nao envia nada; a worktree ficou como estava." }
+    Log "$aheadTxt commit(s) do robo ainda nao enviados - encaixando e revalidando"
     git -C $wt branch -f backup-robo HEAD 2>&1 | Out-Null
-    git -C $wt rebase origin/main 2>&1 | ForEach-Object { Log ('git: ' + $_) }
-    if ($LASTEXITCODE -ne 0) { git -C $wt rebase --abort 2>&1 | Out-Null; Falha-Lancador "Ha $aheadTxt commit(s) do robo que nao encaixam no GitHub (conflito); copia no ramo backup-robo." }
-    git -C $wt push origin HEAD:main 2>&1 | ForEach-Object { Log ('git: ' + $_) }
-    if ($LASTEXITCODE -ne 0) { Falha-Lancador "Ha $aheadTxt commit(s) do robo nao enviados e o push falhou (credenciais?)." }
+    $msgPend = (@(git -C $wt log -1 --format=%s 2>$null)[0])
+    $erroEnc = Encaixar-E-Validar $wt ([string]$msgPend -match 'Comite Mensal')
+    if ($erroEnc) {
+      # dado velho que nao encaixa nao e publicado; a copia fica no ramo backup-robo e a rodada de hoje recomeca do GitHub
+      Log "Commit pendente descartado: $erroEnc"
+      Send-Ntfy 'Holding PP - commit antigo do robo descartado' ("Um commit de rodada anterior nao foi enviado ($erroEnc). Copia no ramo backup-robo; a rodada de hoje recomeca do GitHub.") 3 @('warning')
+    } else {
+      git -C $wt push origin HEAD:main 2>&1 | ForEach-Object { Log ('git: ' + $_) }
+      if ($LASTEXITCODE -ne 0) { Falha-Lancador "Ha $aheadTxt commit(s) do robo nao enviados e o push falhou (credenciais?)." }
+    }
     git -C $root fetch origin 2>&1 | Out-Null
   }
   git -C $wt reset --hard origin/main 2>&1 | ForEach-Object { Log ('git: ' + $_) }
   if ($LASTEXITCODE -ne 0) { Falha-Lancador 'git reset --hard na worktree do robo falhou.' }
   git -C $wt clean -fdq 2>&1 | ForEach-Object { Log ('git: ' + $_) }
   if ($LASTEXITCODE -ne 0) { Falha-Lancador 'git clean na worktree do robo falhou.' }
+  # codigo unico desta rodada (arquivo fora da worktree): so o filho chamado por ESTE lancador o conhece
+  $tok = [guid]::NewGuid().ToString('N'); $tokArq = Join-Path (Split-Path $wt -Parent) 'rodada.token'
+  [IO.File]::WriteAllText($tokArq, $tok)
   $filho = Join-Path $wt 'varredura_noturna.ps1'
-  $args2 = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $filho, '-Modo', $Modo, '-NaWorktree', '-LogFile', $log)
+  $args2 = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $filho, '-Modo', $Modo, '-NaWorktree', '-LogFile', $log, '-Token', $tok)
   if ($SemPush) { $args2 += '-SemPush' }
   Log "Rodada na worktree exclusiva: $wt"
   & powershell @args2
-  exit $LASTEXITCODE
+  $rcFilho = $LASTEXITCODE
+  Remove-Item -LiteralPath $tokArq -Force -ErrorAction SilentlyContinue
+  try { $trava.ReleaseMutex() } catch { }
+  exit $rcFilho
 }
 
-# ---------- etapa 2 (RODADA): so dentro da worktree exclusiva ----------
-$gd = @(git rev-parse --git-dir 2>$null)[0]
-if ($LASTEXITCODE -ne 0 -or ([string]$gd -notmatch 'worktrees')) { Log 'Rodada fora da worktree exclusiva - abortando'; Send-Ntfy 'Holding PP - robo falhou' 'A rodada so roda na worktree exclusiva do robo. Nada foi alterado.' 4 @('warning'); exit 1 }
+# ---------- etapa 2 (RODADA): so dentro da worktree exclusiva, so com a trava do lancador ativa ----------
+$trava = New-Object System.Threading.Mutex($false, 'Global\HoldingPP-Robo')
+$livre = $false; try { $livre = $trava.WaitOne(0) } catch [System.Threading.AbandonedMutexException] { $livre = $true }
+if ($livre) { try { $trava.ReleaseMutex() } catch { }; Log 'Rodada chamada sem o lancador - abortando'; Send-Ntfy 'Holding PP - robo falhou' 'A rodada so roda chamada pelo lancador (varredura_noturna.ps1 na pasta do repositorio). Nada foi alterado.' 4 @('warning'); exit 1 }
+$tokArq = Join-Path (Split-Path $root -Parent) 'rodada.token'
+$tokOk = $false; try { $tokOk = $Token -and ((Test-Path $tokArq) -and ([IO.File]::ReadAllText($tokArq).Trim() -eq $Token)) } catch { $tokOk = $false }
+if (-not $tokOk) { Log 'Rodada sem o codigo do lancador atual - abortando'; Send-Ntfy 'Holding PP - robo falhou' 'A rodada so roda chamada pelo lancador em andamento. Nada foi alterado.' 4 @('warning'); exit 1 }
+$erroWt = Teste-Worktree $root ''
+if ($erroWt) { Log "Rodada fora da worktree exclusiva ($erroWt) - abortando"; Send-Ntfy 'Holding PP - robo falhou' 'A rodada so roda na worktree exclusiva do robo. Nada foi alterado.' 4 @('warning'); exit 1 }
 # worktree exclusiva: ninguem mais escreve aqui, entao descartar = voltar tudo ao commit do inicio
 function Descartar-Rodada {
   git reset --hard HEAD 2>&1 | ForEach-Object { Log ('git: ' + $_) }; $a = $LASTEXITCODE
@@ -186,9 +243,8 @@ if (-not $SemPush) {
     if ($LASTEXITCODE -ne 0) { Falha-Publicar 'git commit falhou.' }
     git push origin HEAD:main 2>&1 | ForEach-Object { Log ('git: ' + $_) }
     if ($LASTEXITCODE -ne 0) {
-      git fetch origin 2>&1 | Out-Null
-      git rebase origin/main 2>&1 | ForEach-Object { Log ('git: ' + $_) }
-      if ($LASTEXITCODE -ne 0) { git rebase --abort 2>&1 | Out-Null; Falha-Publicar 'O GitHub mudou durante a rodada e o commit do robo nao encaixa (conflito); ficou na worktree do robo.' }
+      $erroEnc = Encaixar-E-Validar $root ($Modo -eq 'mensal')
+      if ($erroEnc) { Falha-Publicar ("O GitHub mudou durante a rodada e o commit nao foi enviado: $erroEnc. Ficou na worktree do robo; a proxima rodada tenta de novo.") }
       git push origin HEAD:main 2>&1 | ForEach-Object { Log ('git: ' + $_) }
     }
     if ($LASTEXITCODE -ne 0) { Falha-Publicar 'A analise foi feita, mas o git push falhou (rede ou credenciais): o app nao recebeu. O commit ficou na worktree do robo; a proxima rodada tenta enviar.' }

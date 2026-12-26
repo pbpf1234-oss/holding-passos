@@ -2485,7 +2485,7 @@ function r4() {
   const bol = `<div class="card"><div class="row sp"><h2>Boletim do Robô CIO</h2><button class="btn ghost sm" id="dRe">${svgI('refresh')} Recarregar</button></div>
     ${B ? `<div class="sm mut">${esc(B.tipo === 'mensal' ? 'Comitê Mensal' : B.tipo === 'diario' ? 'Cobertura diária 18:30' : 'Boletim')} · ${esc(B.data || '')}</div><div style="white-space:pre-wrap;margin-top:6px">${esc(B.texto || '')}</div>${lis('Destaques', B.itens)}` : '<p class="mut sm">Nenhum boletim ainda — o robô das 18:30 publica aqui.</p>'}
     ${RF ? `<div class="alert info" style="margin-top:8px"><div><b>Renda Fixa anticíclica: IPCA+ ${nf(RF.ipcaLongoAtual, 2)}% a.a.</b><span>${esc(RF.regraAtual || '')}</span></div></div>` : ''}
-    <p class="sm mut">${D.versao ? 'Dados do Comitê: ' + esc(D.versao.replace('T', ' ')) + (D.aviso ? ' — ' + esc(D.aviso) : '') : 'carteira_dados.json ainda não carregado.'}</p></div>`;
+    <p class="sm mut">${D.versao ? 'Dados do Comitê: ' + esc(String(D.versao).slice(0, 16).replace('T', ' ')) + (D.aviso ? ' — ' + esc(D.aviso) : '') : 'carteira_dados.json ainda não carregado.'}</p></div>`;
   $('#t5').innerHTML = `<div class="card"><h2>Alertas</h2><p class="sm mut" style="margin:-6px 0 10px">Cada aviso começa pelo que aconteceu, em linguagem simples; o detalhe técnico vem logo abaixo.</p>${feed || `<div class="al-empty"><i>${svgI('check', '')}</i><b>Tudo em ordem</b><span class="sm">Nenhum alerta agora.</span></div>`}</div>${resultadosCard()}${bol}
   <div class="card"><h2>Calendário de balanços & webcasts</h2>${evH || '<p class="mut sm">Nenhum evento. Cadastre abaixo ou o Maestri envia em <code>eventos</code>.</p>'}
     <div class="g2" style="margin-top:8px"><label>Ticker<select id="eT">${S.ativos.map(a => `<option>${esc(a.ticker)}</option>`).join('')}</select></label><label>Data<input type="date" id="eD" value="${today()}"></label></div>
@@ -2588,7 +2588,7 @@ async function carregarDados0(manual) {
     const j = await getJSON('carteira_dados.json?t=' + Date.now(), 12000);
     if (!j || !Array.isArray(j.ativos)) throw new Error('formato inválido');
     if (!manual && S.dadosV === j.versao) return;
-    aplicarDados(j); if (manual) toast('Dados do Comitê aplicados (' + String(j.versao).replace('T', ' ') + ')');
+    aplicarDados(j); if (manual) toast('Dados do Comitê aplicados (' + String(j.versao).slice(0, 16).replace('T', ' ') + ')');
     if (S.ultCot) setTimeout(() => atualizarPrecos(false), 500);   // base nova: busca as cotações de novo (vão para a fila)
   } catch (e) { if (manual) toast('Falha ao carregar carteira_dados.json: ' + e.message); }
 }
@@ -2607,7 +2607,7 @@ function aplicarDados(j) {
     // Campos legados (Brapi) nunca sobrevivem: o JSON do Comitê é a única fonte dos números de valuation.
     for (const k of ['graham', 'pvpAuto', 'dy', 'd12', 'justo', 'bazin', 'pvp', 'radar']) delete a[k]; // 'radar' sai quando o ativo ganha posição
     Object.assign(a, u, { id }); a.qtdBase = a.qtd ?? 0; a.pmBase = a.pm ?? null;
-    if (!(a.precoVivoEm && Date.parse(a.precoVivoEm) > Date.parse(j.versao))) { a.precoVivo = null; a.precoVivoEm = null; } // cotação ao vivo mais velha que a base sai; a mais nova fica
+    if (!(a.precoVivoEm && Date.parse(a.precoVivoEm) > tBase)) { const tv = Date.parse(a.precoVivoEm); if (Number.isFinite(tv)) a.vivoPiso = Math.max(tv, +a.vivoPiso || 0); else if (a.precoVivo > 0 && Number.isFinite(tBase)) a.vivoPiso = tBase; a.precoVivo = null; a.precoVivoEm = null; } // cotação ao vivo mais velha que a base sai; a mais nova fica
     a.divs = u.divs || keep.divs || []; a.prev = keep.prev ?? null;
     if (a.ticker === 'BTC') { if (keep.precoEm > tBase && keep.preco > 0) { a.preco = keep.preco; a.precoEm = keep.precoEm; } else a.precoEm = Number.isFinite(tBase) ? tBase : null; }   // BTC ao vivo mais novo que a base fica
   }
@@ -2758,7 +2758,13 @@ function aplicarQuote(a, q) {
 }
 // horário de mercado → ISO (aceita ISO ou epoch em segundos); inválido = null
 // Cotação ao vivo só entra se tiver data e não for mais velha que a que já está no aparelho (vale para todas as fontes)
-function vivoNovo(a, em) { const tn = Date.parse(em); if (!Number.isFinite(tn)) return !a.precoVivoEm; return !a.precoVivoEm || !(Date.parse(a.precoVivoEm) > tn); }
+// piso: instante da cotação ao vivo que a base do Comitê já superou (a mesma cotação velha não volta na busca seguinte)
+function vivoNovo(a, em) {
+  const tn = Date.parse(em), piso = +a.vivoPiso > 0 ? +a.vivoPiso : null;
+  if (!Number.isFinite(tn)) return !a.precoVivoEm && piso == null;
+  if (piso != null && !(tn > piso)) return false;
+  return !a.precoVivoEm || !(Date.parse(a.precoVivoEm) > tn);
+}
 function instISO(x) {
   if (x == null || x === '') return null;
   const d = typeof x === 'number' ? new Date(x < 1e12 ? x * 1000 : x) : new Date(x);
@@ -2831,7 +2837,7 @@ async function atualizarPrecos0(manual) {
         const lote = list.slice(i, i + 10);
         try {
           const res = await brapiBatch(lote.map(a => a.ticker), tok), by = {}; res.forEach(q => by[String(q.symbol).toUpperCase()] = q);
-          for (const a of lote) { const q = by[a.ticker.toUpperCase()]; try { if (!q) throw 0; if (cobertos.has(a.ticker)) { const pv0 = a.precoVivo, pe0 = a.precoVivoEm, pr0 = a.prev; aplicarQuote(a, q); a.precoVivo = pv0; a.precoVivoEm = pe0; a.prev = pr0; } else { const pv0 = a.precoVivo, pe0 = a.precoVivoEm, pr0 = a.prev; aplicarQuote(a, q); if (!vivoNovo({ precoVivoEm: pe0 }, a.precoVivoEm)) { a.precoVivo = pv0; a.precoVivoEm = pe0; a.prev = pr0; } ok.push(a.ticker); } } catch (e) { fail.push(a.ticker); } }
+          for (const a of lote) { const q = by[a.ticker.toUpperCase()]; try { if (!q) throw 0; if (cobertos.has(a.ticker)) { const pv0 = a.precoVivo, pe0 = a.precoVivoEm, pr0 = a.prev; aplicarQuote(a, q); a.precoVivo = pv0; a.precoVivoEm = pe0; a.prev = pr0; } else { const pv0 = a.precoVivo, pe0 = a.precoVivoEm, pr0 = a.prev; aplicarQuote(a, q); if (!vivoNovo({ precoVivoEm: pe0, vivoPiso: a.vivoPiso }, a.precoVivoEm)) { a.precoVivo = pv0; a.precoVivoEm = pe0; a.prev = pr0; } ok.push(a.ticker); } } catch (e) { fail.push(a.ticker); } }
         } catch (e) { if (e.message === 'limite' || e.message === 'token') stop = e.message; else lote.forEach(a => fail.push(a.ticker)); }
       }
       if (stop === 'limite') fail.push('limite da Brapi atingido — tente depois');
