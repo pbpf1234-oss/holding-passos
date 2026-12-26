@@ -119,3 +119,15 @@ A cada auditoria, repetir as medições com a mesma ferramenta (viewport 360×78
   - Achados principais: valores cortados; 74 alertas no contador; verde de alta com 3,39:1; Aporte com 11 mil px; selos sem rótulo no Cerrado; "Hoje R$ 0,00" sem dado; 3 abas escondidas.
   - Saída: parecer em `pareceres/especialistas/design-app_2026-12-26.md` com 24 itens.
   - Fontes: WCAG 2.2 Understanding 2.5.8 (w3.org, consultado em 26/12/2026); Apple developer design tips (consultado em 26/12/2026); medições próprias (commit 601e1ba).
+
+## 26/12/2026 (2): especificação da página da ação (pedido do dono)
+- Entregue `pareceres/design_pagina_acao_2026-12-26.md`: 10 abas (Visão geral, Indicadores, Checklist, Proventos, Resultados, Receitas, Comparadores, Lucro×Cotação, Sobre/Comunicados, Conversa do analista), contrato de dados por bloco, padrão único de "sem dado" (5 estados).
+- Achados medidos nos dados (carteira_dados.json, 26/12/2026): KLBN4 tem DCF R$ 0,02 e margem −12.978% (artefato do motor, LPA 0,011): a página deve ocultar e explicar, não exibir. Regra proposta: `val.dcfValido`/|margem|>100 só decide mostrar ou não.
+- `historico.json` só tem ~61 dias (início 25/09/2026): gráficos de 5A/10A exigem `cotacoes_longas.json` (série semanal) que ainda não existe. Fundamentos anuais também não estão em JSON por ano.
+- Erro a evitar: radar de Buffett com pilar faltando engana; trocar por barras.
+- Referência visual do Investidor10 é só layout; nenhum texto/número/marca entra no repo.
+
+## 26/12/2026 (3): especificação da página do FII
+- Entregue `pareceres/design_pagina_fii_2026-12-26.md`: herda a spec da ação; abas Visão geral, Indicadores, Proventos, Comparadores, Portfólio (tijolo) / Carteira de CRIs (papel), Histórico, Sobre/Comunicados, Checklist (Cerrado 13), Conversa (Gordon em frases).
+- Medido em `pagina_acao.js` (316 linhas, ABAS fixas de ação) e `cotacoes_longas.json`: só tem `acoes`, `ibov`, `cdi`, `ipca`; FIIs e IFIX não existem. Dados reais do BTLG11 não lidos: spec define contrato, não preenche.
+- Regras do dono: foto de imóvel nunca no repositório (só link para a página do PDF oficial); Maps só com endereço oficial completo, sem endereço = sem botão.

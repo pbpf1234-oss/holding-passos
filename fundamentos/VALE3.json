@@ -1,0 +1,2907 @@
+{
+ "ticker": "VALE3",
+ "empresa": "VALE S.A.",
+ "cnpj": "33.592.510/0001-54",
+ "cdCvm": "004170",
+ "tipo": "industrial",
+ "geradoEm": "2026-12-26T17:13:59.501Z",
+ "moeda": "BRL",
+ "unidade": "R$ (unidade, nao em milhares); acoes em unidades",
+ "fonte": {
+  "site": "dados.cvm.gov.br/dados/CIA_ABERTA/DOC (DFP e ITR, demonstracoes consolidadas)",
+  "arquivos": [
+   {
+    "arquivo": "dfp_cia_aberta_2016.zip",
+    "baixadoEm": "2026-12-26T16:59:10.325Z"
+   },
+   {
+    "arquivo": "dfp_cia_aberta_2017.zip",
+    "baixadoEm": "2026-12-26T16:59:11.386Z"
+   },
+   {
+    "arquivo": "dfp_cia_aberta_2018.zip",
+    "baixadoEm": "2026-12-26T16:59:12.732Z"
+   },
+   {
+    "arquivo": "dfp_cia_aberta_2019.zip",
+    "baixadoEm": "2026-12-26T16:59:13.875Z"
+   },
+   {
+    "arquivo": "dfp_cia_aberta_2020.zip",
+    "baixadoEm": "2026-12-26T16:59:14.985Z"
+   },
+   {
+    "arquivo": "dfp_cia_aberta_2021.zip",
+    "baixadoEm": "2026-12-26T16:59:16.244Z"
+   },
+   {
+    "arquivo": "dfp_cia_aberta_2022.zip",
+    "baixadoEm": "2026-12-26T16:59:17.961Z"
+   },
+   {
+    "arquivo": "dfp_cia_aberta_2023.zip",
+    "baixadoEm": "2026-12-26T16:59:19.830Z"
+   },
+   {
+    "arquivo": "dfp_cia_aberta_2024.zip",
+    "baixadoEm": "2026-12-26T16:59:21.532Z"
+   },
+   {
+    "arquivo": "dfp_cia_aberta_2025.zip",
+    "baixadoEm": "2026-12-26T16:59:09.035Z"
+   },
+   {
+    "arquivo": "itr_cia_aberta_2025.zip",
+    "baixadoEm": "2026-12-26T16:59:09.098Z"
+   },
+   {
+    "arquivo": "itr_cia_aberta_2026.zip",
+    "baixadoEm": "2026-12-26T16:59:09.159Z"
+   }
+  ]
+ },
+ "notas": [],
+ "anos": [
+  {
+   "ano": 2016,
+   "dtFim": "2016-12-31",
+   "receita": {
+    "v": 94633264000,
+    "f": "dfp_cia_aberta_2016.zip > dfp_cia_aberta_DRE_con_2016.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2016-01-01 a 2016-12-31 · versao 1 · entregue em 2017-02-23"
+   },
+   "custo": {
+    "v": -61143430000,
+    "f": "dfp_cia_aberta_2016.zip > dfp_cia_aberta_DRE_con_2016.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2016-01-01 a 2016-12-31 · versao 1 · entregue em 2017-02-23"
+   },
+   "lucroBruto": {
+    "v": 33489834000,
+    "f": "dfp_cia_aberta_2016.zip > dfp_cia_aberta_DRE_con_2016.csv · conta 3.03 (Resultado Bruto) · 2016-01-01 a 2016-12-31 · versao 1 · entregue em 2017-02-23"
+   },
+   "ebit": {
+    "v": 25072734000,
+    "f": "dfp_cia_aberta_2016.zip > dfp_cia_aberta_DRE_con_2016.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2016-01-01 a 2016-12-31 · versao 1 · entregue em 2017-02-23"
+   },
+   "resultadoFinanceiro": {
+    "v": 1949222000,
+    "f": "dfp_cia_aberta_2016.zip > dfp_cia_aberta_DRE_con_2016.csv · conta 3.06 (Resultado Financeiro) · 2016-01-01 a 2016-12-31 · versao 1 · entregue em 2017-02-23"
+   },
+   "lair": {
+    "v": 27021956000,
+    "f": "dfp_cia_aberta_2016.zip > dfp_cia_aberta_DRE_con_2016.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2016-01-01 a 2016-12-31 · versao 1 · entregue em 2017-02-23"
+   },
+   "ir": {
+    "v": -9566080000,
+    "f": "dfp_cia_aberta_2016.zip > dfp_cia_aberta_DRE_con_2016.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2016-01-01 a 2016-12-31 · versao 1 · entregue em 2017-02-23"
+   },
+   "lucroConsolidado": {
+    "v": 13296496000,
+    "f": "dfp_cia_aberta_2016.zip > dfp_cia_aberta_DRE_con_2016.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2016-01-01 a 2016-12-31 · versao 1 · entregue em 2017-02-23"
+   },
+   "lucroControladores": {
+    "v": 13311455000,
+    "f": "dfp_cia_aberta_2016.zip > dfp_cia_aberta_DRE_con_2016.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2016-01-01 a 2016-12-31 · versao 1 · entregue em 2017-02-23"
+   },
+   "lucroNaoControladores": {
+    "v": -14959000,
+    "f": "dfp_cia_aberta_2016.zip > dfp_cia_aberta_DRE_con_2016.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2016-01-01 a 2016-12-31 · versao 1 · entregue em 2017-02-23"
+   },
+   "lpaReportado": {
+    "on": {
+     "v": 2.58,
+     "f": "dfp_cia_aberta_2016.zip > dfp_cia_aberta_DRE_con_2016.csv · conta 3.99.01.01 (PNA) · 2016-01-01 a 2016-12-31 · versao 1 · entregue em 2017-02-23"
+    },
+    "pn": {
+     "v": 2.58,
+     "f": "dfp_cia_aberta_2016.zip > dfp_cia_aberta_DRE_con_2016.csv · conta 3.99.01.02 (ON) · 2016-01-01 a 2016-12-31 · versao 1 · entregue em 2017-02-23"
+    }
+   },
+   "da": {
+    "v": 12106862000,
+    "f": "dfp_cia_aberta_2016.zip > dfp_cia_aberta_DFC_MI_con_2016.csv · contas 6.01.01.06 Depreciação, amortização e exaustão · 2016-01-01 a 2016-12-31 · versao 1 · entregue em 2017-02-23"
+   },
+   "exaustaoBiologica": null,
+   "vjAtivosBiologicos": null,
+   "proventosDeclarados": {
+    "v": 0,
+    "f": "dfp_cia_aberta_2016.zip > dfp_cia_aberta_DVA_con_2016.csv · DVA contas 7.08.04.01 (Juros sobre o Capital Próprio: 0) + 7.08.04.02 (Dividendos: 0) · 2016-01-01 a 2016-12-31 · versao 1 · entregue em 2017-02-23 · proventos atribuidos ao resultado do exercicio (como publicado na DVA; a DVA fecha: itens = 7.08.04)"
+   },
+   "dividendosPagos": {
+    "v": 1829400000,
+    "f": "dfp_cia_aberta_2016.zip > dfp_cia_aberta_DFC_MI_con_2016.csv · DFC 6.03.04 Dividendos/JCP Pagos a Acionistas · 2016-01-01 a 2016-12-31 · versao 1 · entregue em 2017-02-23 · dinheiro pago no ano (inclui dividendos declarados antes e pagos a nao controladores)"
+   },
+   "ativoTotal": {
+    "v": 322696154000,
+    "f": "dfp_cia_aberta_2016.zip > dfp_cia_aberta_BPA_con_2016.csv · conta 1 (Ativo Total) · em 2016-12-31 · versao 1 · entregue em 2017-02-23"
+   },
+   "patrimonioConsolidado": {
+    "v": 133701739000,
+    "f": "dfp_cia_aberta_2016.zip > dfp_cia_aberta_BPP_con_2016.csv · conta 2.03 (Patrimônio Líquido Consolidado) · em 2016-12-31 · versao 1 · entregue em 2017-02-23"
+   },
+   "patrimonioNaoControladores": {
+    "v": 6461216000,
+    "f": "dfp_cia_aberta_2016.zip > dfp_cia_aberta_BPP_con_2016.csv · conta 2.03.09 (Participação dos Acionistas Não Controladores) · em 2016-12-31 · versao 1 · entregue em 2017-02-23"
+   },
+   "patrimonioControladores": {
+    "v": 127240523000,
+    "f": "calculado: patrimonio consolidado (dfp_cia_aberta_2016.zip > dfp_cia_aberta_BPP_con_2016.csv · conta 2.03 (Patrimônio Líquido Consolidado) · em 2016-12-31 · versao 1 · entregue em 2017-02-23) - participacao dos nao controladores (dfp_cia_aberta_2016.zip > dfp_cia_aberta_BPP_con_2016.csv · conta 2.03.09 (Participação dos Acionistas Não Controladores) · em 2016-12-31 · versao 1 · entregue em 2017-02-23)"
+   },
+   "dividaBruta": {
+    "v": 95563458000,
+    "f": "dfp_cia_aberta_2016.zip > dfp_cia_aberta_BPP_con_2016.csv · contas 2.01.04 + 2.02.01 (Empréstimos e Financiamentos, circulante + nao circulante; inclui debentures e arrendamento quando a empresa os lanca ai) · em 2016-12-31 · versao 1 · entregue em 2017-02-23"
+   },
+   "dividaComponentes": [
+    {
+     "conta": "2.01.04.01",
+     "nome": "Empréstimos e Financiamentos",
+     "v": 0
+    },
+    {
+     "conta": "2.01.04.02",
+     "nome": "Debêntures",
+     "v": 0
+    },
+    {
+     "conta": "2.01.04.03",
+     "nome": "Financiamento por Arrendamento Financeiro",
+     "v": 0
+    },
+    {
+     "conta": "2.02.01.01",
+     "nome": "Empréstimos e Financiamentos",
+     "v": 0
+    },
+    {
+     "conta": "2.02.01.02",
+     "nome": "Debêntures",
+     "v": 0
+    },
+    {
+     "conta": "2.02.01.03",
+     "nome": "Financiamento por Arrendamento Financeiro",
+     "v": 0
+    }
+   ],
+   "caixa": {
+    "v": 13890591000,
+    "f": "dfp_cia_aberta_2016.zip > dfp_cia_aberta_BPA_con_2016.csv · contas 1.01.01 (Caixa e Equivalentes de Caixa) + 1.01.02 (Aplicações Financeiras) · em 2016-12-31 · versao 1 · entregue em 2017-02-23"
+   },
+   "dividaLiquida": {
+    "v": 81672867000,
+    "f": "calculado: divida bruta - caixa e aplicacoes financeiras circulantes"
+   },
+   "ebitda": {
+    "v": 37179596000,
+    "f": "calculado: EBIT (DRE 3.05) + depreciacao e amortizacao (DFC)"
+   },
+   "ebitdaAjustado": null,
+   "margens": {
+    "bruta": {
+     "v": 0.353891,
+     "f": "calculado: lucro bruto / receita"
+    },
+    "ebit": {
+     "v": 0.264946,
+     "f": "calculado: EBIT / receita"
+    },
+    "ebitda": {
+     "v": 0.392881,
+     "f": "calculado: EBITDA / receita"
+    },
+    "liquida": {
+     "v": 0.140506,
+     "f": "calculado: lucro liquido consolidado / receita"
+    },
+    "liquidaControladores": {
+     "v": 0.140664,
+     "f": "calculado: lucro dos controladores / receita"
+    }
+   },
+   "acoes": null,
+   "lpa": null,
+   "vpa": null,
+   "roe": {
+    "v": 0.104616,
+    "f": "calculado: lucro dos controladores / patrimonio dos controladores no fim do periodo"
+   },
+   "divLiqEbitda": {
+    "v": 2.196712,
+    "f": "calculado: divida liquida 81672867000 (divida bruta - caixa e aplicacoes financeiras circulantes) / EBITDA estrito (EBIT + D&A) 37179596000"
+   },
+   "payout": {
+    "v": 0,
+    "f": "calculado: proventos declarados / lucro dos controladores (dfp_cia_aberta_2016.zip > dfp_cia_aberta_DRE_con_2016.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2016-01-01 a 2016-12-31 · versao 1 · entregue em 2017-02-23)"
+   },
+   "roic": {
+    "v": 0.076834,
+    "f": "calculado: EBIT x (1 - 34% aliquota nominal IRPJ+CSLL) / (patrimonio consolidado + divida liquida) no fim do periodo"
+   }
+  },
+  {
+   "ano": 2017,
+   "dtFim": "2017-12-31",
+   "receita": {
+    "v": 108532022000,
+    "f": "dfp_cia_aberta_2017.zip > dfp_cia_aberta_DRE_con_2017.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2017-01-01 a 2017-12-31 · versao 1 · entregue em 2018-02-27"
+   },
+   "custo": {
+    "v": -67257311000,
+    "f": "dfp_cia_aberta_2017.zip > dfp_cia_aberta_DRE_con_2017.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2017-01-01 a 2017-12-31 · versao 1 · entregue em 2018-02-27"
+   },
+   "lucroBruto": {
+    "v": 41274711000,
+    "f": "dfp_cia_aberta_2017.zip > dfp_cia_aberta_DRE_con_2017.csv · conta 3.03 (Resultado Bruto) · 2017-01-01 a 2017-12-31 · versao 1 · entregue em 2018-02-27"
+   },
+   "ebit": {
+    "v": 34533678000,
+    "f": "dfp_cia_aberta_2017.zip > dfp_cia_aberta_DRE_con_2017.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2017-01-01 a 2017-12-31 · versao 1 · entregue em 2018-02-27"
+   },
+   "resultadoFinanceiro": {
+    "v": -9649530000,
+    "f": "dfp_cia_aberta_2017.zip > dfp_cia_aberta_DRE_con_2017.csv · conta 3.06 (Resultado Financeiro) · 2017-01-01 a 2017-12-31 · versao 1 · entregue em 2018-02-27"
+   },
+   "lair": {
+    "v": 24884148000,
+    "f": "dfp_cia_aberta_2017.zip > dfp_cia_aberta_DRE_con_2017.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2017-01-01 a 2017-12-31 · versao 1 · entregue em 2018-02-27"
+   },
+   "ir": {
+    "v": -4606567000,
+    "f": "dfp_cia_aberta_2017.zip > dfp_cia_aberta_DRE_con_2017.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2017-01-01 a 2017-12-31 · versao 1 · entregue em 2018-02-27"
+   },
+   "lucroConsolidado": {
+    "v": 17669992000,
+    "f": "dfp_cia_aberta_2017.zip > dfp_cia_aberta_DRE_con_2017.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2017-01-01 a 2017-12-31 · versao 1 · entregue em 2018-02-27"
+   },
+   "lucroControladores": {
+    "v": 17627201000,
+    "f": "dfp_cia_aberta_2017.zip > dfp_cia_aberta_DRE_con_2017.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2017-01-01 a 2017-12-31 · versao 1 · entregue em 2018-02-27"
+   },
+   "lucroNaoControladores": {
+    "v": 42791000,
+    "f": "dfp_cia_aberta_2017.zip > dfp_cia_aberta_DRE_con_2017.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2017-01-01 a 2017-12-31 · versao 1 · entregue em 2018-02-27"
+   },
+   "lpaReportado": {
+    "on": {
+     "v": 3.39,
+     "f": "dfp_cia_aberta_2017.zip > dfp_cia_aberta_DRE_con_2017.csv · conta 3.99.01.01 (PNA) · 2017-01-01 a 2017-12-31 · versao 1 · entregue em 2018-02-27"
+    },
+    "pn": {
+     "v": 3.39,
+     "f": "dfp_cia_aberta_2017.zip > dfp_cia_aberta_DRE_con_2017.csv · conta 3.99.01.02 (ON) · 2017-01-01 a 2017-12-31 · versao 1 · entregue em 2018-02-27"
+    }
+   },
+   "da": {
+    "v": 11842358000,
+    "f": "dfp_cia_aberta_2017.zip > dfp_cia_aberta_DFC_MI_con_2017.csv · contas 6.01.01.06 Depreciação, amortização e exaustão · 2017-01-01 a 2017-12-31 · versao 1 · entregue em 2018-02-27"
+   },
+   "exaustaoBiologica": null,
+   "vjAtivosBiologicos": null,
+   "proventosDeclarados": {
+    "v": 0,
+    "f": "dfp_cia_aberta_2017.zip > dfp_cia_aberta_DVA_con_2017.csv · DVA contas 7.08.04.01 (Juros sobre o Capital Próprio: 0) + 7.08.04.02 (Dividendos: 0) · 2017-01-01 a 2017-12-31 · versao 1 · entregue em 2018-02-27 · proventos atribuidos ao resultado do exercicio (como publicado na DVA; a DVA fecha: itens = 7.08.04)"
+   },
+   "dividendosPagos": {
+    "v": 4667210000,
+    "f": "dfp_cia_aberta_2017.zip > dfp_cia_aberta_DFC_MI_con_2017.csv · DFC 6.03.04 Dividendos/JCP Pagos a Acionistas · 2017-01-01 a 2017-12-31 · versao 1 · entregue em 2018-02-27 · dinheiro pago no ano (inclui dividendos declarados antes e pagos a nao controladores)"
+   },
+   "ativoTotal": {
+    "v": 328096703000,
+    "f": "dfp_cia_aberta_2017.zip > dfp_cia_aberta_BPA_con_2017.csv · conta 1 (Ativo Total) · em 2017-12-31 · versao 1 · entregue em 2018-02-27"
+   },
+   "patrimonioConsolidado": {
+    "v": 148105642000,
+    "f": "dfp_cia_aberta_2017.zip > dfp_cia_aberta_BPP_con_2017.csv · conta 2.03 (Patrimônio Líquido Consolidado) · em 2017-12-31 · versao 1 · entregue em 2018-02-27"
+   },
+   "patrimonioNaoControladores": {
+    "v": 4348108000,
+    "f": "dfp_cia_aberta_2017.zip > dfp_cia_aberta_BPP_con_2017.csv · conta 2.03.09 (Participação dos Acionistas Não Controladores) · em 2017-12-31 · versao 1 · entregue em 2018-02-27"
+   },
+   "patrimonioControladores": {
+    "v": 143757534000,
+    "f": "calculado: patrimonio consolidado (dfp_cia_aberta_2017.zip > dfp_cia_aberta_BPP_con_2017.csv · conta 2.03 (Patrimônio Líquido Consolidado) · em 2017-12-31 · versao 1 · entregue em 2018-02-27) - participacao dos nao controladores (dfp_cia_aberta_2017.zip > dfp_cia_aberta_BPP_con_2017.csv · conta 2.03.09 (Participação dos Acionistas Não Controladores) · em 2017-12-31 · versao 1 · entregue em 2018-02-27)"
+   },
+   "dividaBruta": {
+    "v": 74392247000,
+    "f": "dfp_cia_aberta_2017.zip > dfp_cia_aberta_BPP_con_2017.csv · contas 2.01.04 + 2.02.01 (Empréstimos e Financiamentos, circulante + nao circulante; inclui debentures e arrendamento quando a empresa os lanca ai) · em 2017-12-31 · versao 1 · entregue em 2018-02-27"
+   },
+   "dividaComponentes": [
+    {
+     "conta": "2.01.04.01",
+     "nome": "Empréstimos e Financiamentos",
+     "v": 0
+    },
+    {
+     "conta": "2.01.04.02",
+     "nome": "Debêntures",
+     "v": 0
+    },
+    {
+     "conta": "2.01.04.03",
+     "nome": "Financiamento por Arrendamento Financeiro",
+     "v": 0
+    },
+    {
+     "conta": "2.02.01.01",
+     "nome": "Empréstimos e Financiamentos",
+     "v": 0
+    },
+    {
+     "conta": "2.02.01.02",
+     "nome": "Debêntures",
+     "v": 0
+    },
+    {
+     "conta": "2.02.01.03",
+     "nome": "Financiamento por Arrendamento Financeiro",
+     "v": 0
+    }
+   ],
+   "caixa": {
+    "v": 14317520000,
+    "f": "dfp_cia_aberta_2017.zip > dfp_cia_aberta_BPA_con_2017.csv · contas 1.01.01 (Caixa e Equivalentes de Caixa) + 1.01.02 (Aplicações Financeiras) · em 2017-12-31 · versao 1 · entregue em 2018-02-27"
+   },
+   "dividaLiquida": {
+    "v": 60074727000,
+    "f": "calculado: divida bruta - caixa e aplicacoes financeiras circulantes"
+   },
+   "ebitda": {
+    "v": 46376036000,
+    "f": "calculado: EBIT (DRE 3.05) + depreciacao e amortizacao (DFC)"
+   },
+   "ebitdaAjustado": null,
+   "margens": {
+    "bruta": {
+     "v": 0.3803,
+     "f": "calculado: lucro bruto / receita"
+    },
+    "ebit": {
+     "v": 0.318189,
+     "f": "calculado: EBIT / receita"
+    },
+    "ebitda": {
+     "v": 0.427303,
+     "f": "calculado: EBITDA / receita"
+    },
+    "liquida": {
+     "v": 0.162809,
+     "f": "calculado: lucro liquido consolidado / receita"
+    },
+    "liquidaControladores": {
+     "v": 0.162415,
+     "f": "calculado: lucro dos controladores / receita"
+    }
+   },
+   "acoes": null,
+   "lpa": null,
+   "vpa": null,
+   "roe": {
+    "v": 0.122618,
+    "f": "calculado: lucro dos controladores / patrimonio dos controladores no fim do periodo"
+   },
+   "divLiqEbitda": {
+    "v": 1.295383,
+    "f": "calculado: divida liquida 60074727000 (divida bruta - caixa e aplicacoes financeiras circulantes) / EBITDA estrito (EBIT + D&A) 46376036000"
+   },
+   "payout": {
+    "v": 0,
+    "f": "calculado: proventos declarados / lucro dos controladores (dfp_cia_aberta_2017.zip > dfp_cia_aberta_DRE_con_2017.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2017-01-01 a 2017-12-31 · versao 1 · entregue em 2018-02-27)"
+   },
+   "roic": {
+    "v": 0.109483,
+    "f": "calculado: EBIT x (1 - 34% aliquota nominal IRPJ+CSLL) / (patrimonio consolidado + divida liquida) no fim do periodo"
+   }
+  },
+  {
+   "ano": 2018,
+   "dtFim": "2018-12-31",
+   "receita": {
+    "v": 134483126000,
+    "f": "dfp_cia_aberta_2018.zip > dfp_cia_aberta_DRE_con_2018.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2018-01-01 a 2018-12-31 · versao 2 · entregue em 2019-04-18"
+   },
+   "custo": {
+    "v": -81200904000,
+    "f": "dfp_cia_aberta_2018.zip > dfp_cia_aberta_DRE_con_2018.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2018-01-01 a 2018-12-31 · versao 2 · entregue em 2019-04-18"
+   },
+   "lucroBruto": {
+    "v": 53282222000,
+    "f": "dfp_cia_aberta_2018.zip > dfp_cia_aberta_DRE_con_2018.csv · conta 3.03 (Resultado Bruto) · 2018-01-01 a 2018-12-31 · versao 2 · entregue em 2019-04-18"
+   },
+   "ebit": {
+    "v": 43175744000,
+    "f": "dfp_cia_aberta_2018.zip > dfp_cia_aberta_DRE_con_2018.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2018-01-01 a 2018-12-31 · versao 2 · entregue em 2019-04-18"
+   },
+   "resultadoFinanceiro": {
+    "v": -18057519000,
+    "f": "dfp_cia_aberta_2018.zip > dfp_cia_aberta_DRE_con_2018.csv · conta 3.06 (Resultado Financeiro) · 2018-01-01 a 2018-12-31 · versao 2 · entregue em 2019-04-18"
+   },
+   "lair": {
+    "v": 25118225000,
+    "f": "dfp_cia_aberta_2018.zip > dfp_cia_aberta_DRE_con_2018.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2018-01-01 a 2018-12-31 · versao 2 · entregue em 2019-04-18"
+   },
+   "ir": {
+    "v": 965980000,
+    "f": "dfp_cia_aberta_2018.zip > dfp_cia_aberta_DRE_con_2018.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2018-01-01 a 2018-12-31 · versao 2 · entregue em 2019-04-18"
+   },
+   "lucroConsolidado": {
+    "v": 25773768000,
+    "f": "dfp_cia_aberta_2018.zip > dfp_cia_aberta_DRE_con_2018.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2018-01-01 a 2018-12-31 · versao 2 · entregue em 2019-04-18"
+   },
+   "lucroControladores": {
+    "v": 25656526000,
+    "f": "dfp_cia_aberta_2018.zip > dfp_cia_aberta_DRE_con_2018.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2018-01-01 a 2018-12-31 · versao 2 · entregue em 2019-04-18"
+   },
+   "lucroNaoControladores": {
+    "v": 117242000,
+    "f": "dfp_cia_aberta_2018.zip > dfp_cia_aberta_DRE_con_2018.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2018-01-01 a 2018-12-31 · versao 2 · entregue em 2019-04-18"
+   },
+   "lpaReportado": {
+    "on": null,
+    "pn": {
+     "v": 4.95,
+     "f": "dfp_cia_aberta_2018.zip > dfp_cia_aberta_DRE_con_2018.csv · conta 3.99.01.02 (ON) · 2018-01-01 a 2018-12-31 · versao 2 · entregue em 2019-04-18"
+    }
+   },
+   "da": {
+    "v": 12238935000,
+    "f": "dfp_cia_aberta_2018.zip > dfp_cia_aberta_DFC_MI_con_2018.csv · contas 6.01.01.06 Depreciação, amortização e exaustão · 2018-01-01 a 2018-12-31 · versao 2 · entregue em 2019-04-18"
+   },
+   "exaustaoBiologica": null,
+   "vjAtivosBiologicos": null,
+   "proventosDeclarados": {
+    "v": 0,
+    "f": "dfp_cia_aberta_2018.zip > dfp_cia_aberta_DVA_con_2018.csv · DVA contas 7.08.04.01 (Juros sobre o Capital Próprio: 0) + 7.08.04.02 (Dividendos: 0) · 2018-01-01 a 2018-12-31 · versao 2 · entregue em 2019-04-18 · proventos atribuidos ao resultado do exercicio (como publicado na DVA; a DVA fecha: itens = 7.08.04)"
+   },
+   "dividendosPagos": {
+    "v": 13050573000,
+    "f": "dfp_cia_aberta_2018.zip > dfp_cia_aberta_DFC_MI_con_2018.csv · DFC 6.03.04 Dividendos/JCP Pagos a Acionistas · 2018-01-01 a 2018-12-31 · versao 2 · entregue em 2019-04-18 · dinheiro pago no ano (inclui dividendos declarados antes e pagos a nao controladores)"
+   },
+   "ativoTotal": {
+    "v": 341714838000,
+    "f": "dfp_cia_aberta_2018.zip > dfp_cia_aberta_BPA_con_2018.csv · conta 1 (Ativo Total) · em 2018-12-31 · versao 2 · entregue em 2019-04-18"
+   },
+   "patrimonioConsolidado": {
+    "v": 173682178000,
+    "f": "dfp_cia_aberta_2018.zip > dfp_cia_aberta_BPP_con_2018.csv · conta 2.03 (Patrimônio Líquido Consolidado) · em 2018-12-31 · versao 2 · entregue em 2019-04-18"
+   },
+   "patrimonioNaoControladores": {
+    "v": 3279552000,
+    "f": "dfp_cia_aberta_2018.zip > dfp_cia_aberta_BPP_con_2018.csv · conta 2.03.09 (Participação dos Acionistas Não Controladores) · em 2018-12-31 · versao 2 · entregue em 2019-04-18"
+   },
+   "patrimonioControladores": {
+    "v": 170402626000,
+    "f": "calculado: patrimonio consolidado (dfp_cia_aberta_2018.zip > dfp_cia_aberta_BPP_con_2018.csv · conta 2.03 (Patrimônio Líquido Consolidado) · em 2018-12-31 · versao 2 · entregue em 2019-04-18) - participacao dos nao controladores (dfp_cia_aberta_2018.zip > dfp_cia_aberta_BPP_con_2018.csv · conta 2.03.09 (Participação dos Acionistas Não Controladores) · em 2018-12-31 · versao 2 · entregue em 2019-04-18)"
+   },
+   "dividaBruta": {
+    "v": 59927954000,
+    "f": "dfp_cia_aberta_2018.zip > dfp_cia_aberta_BPP_con_2018.csv · contas 2.01.04 + 2.02.01 (Empréstimos e Financiamentos, circulante + nao circulante; inclui debentures e arrendamento quando a empresa os lanca ai) · em 2018-12-31 · versao 2 · entregue em 2019-04-18"
+   },
+   "dividaComponentes": [
+    {
+     "conta": "2.01.04.01",
+     "nome": "Empréstimos e Financiamentos",
+     "v": 0
+    },
+    {
+     "conta": "2.01.04.02",
+     "nome": "Debêntures",
+     "v": 0
+    },
+    {
+     "conta": "2.01.04.03",
+     "nome": "Financiamento por Arrendamento Financeiro",
+     "v": 0
+    },
+    {
+     "conta": "2.02.01.01",
+     "nome": "Empréstimos e Financiamentos",
+     "v": 0
+    },
+    {
+     "conta": "2.02.01.02",
+     "nome": "Debêntures",
+     "v": 0
+    },
+    {
+     "conta": "2.02.01.03",
+     "nome": "Financiamento por Arrendamento Financeiro",
+     "v": 0
+    }
+   ],
+   "caixa": {
+    "v": 22412547000,
+    "f": "dfp_cia_aberta_2018.zip > dfp_cia_aberta_BPA_con_2018.csv · contas 1.01.01 (Caixa e Equivalentes de Caixa) + 1.01.02 (Aplicações Financeiras) · em 2018-12-31 · versao 2 · entregue em 2019-04-18"
+   },
+   "dividaLiquida": {
+    "v": 37515407000,
+    "f": "calculado: divida bruta - caixa e aplicacoes financeiras circulantes"
+   },
+   "ebitda": {
+    "v": 55414679000,
+    "f": "calculado: EBIT (DRE 3.05) + depreciacao e amortizacao (DFC)"
+   },
+   "ebitdaAjustado": null,
+   "margens": {
+    "bruta": {
+     "v": 0.3962,
+     "f": "calculado: lucro bruto / receita"
+    },
+    "ebit": {
+     "v": 0.32105,
+     "f": "calculado: EBIT / receita"
+    },
+    "ebitda": {
+     "v": 0.412057,
+     "f": "calculado: EBITDA / receita"
+    },
+    "liquida": {
+     "v": 0.191651,
+     "f": "calculado: lucro liquido consolidado / receita"
+    },
+    "liquidaControladores": {
+     "v": 0.190779,
+     "f": "calculado: lucro dos controladores / receita"
+    }
+   },
+   "acoes": null,
+   "lpa": null,
+   "vpa": null,
+   "roe": {
+    "v": 0.150564,
+    "f": "calculado: lucro dos controladores / patrimonio dos controladores no fim do periodo"
+   },
+   "divLiqEbitda": {
+    "v": 0.676994,
+    "f": "calculado: divida liquida 37515407000 (divida bruta - caixa e aplicacoes financeiras circulantes) / EBITDA estrito (EBIT + D&A) 55414679000"
+   },
+   "payout": {
+    "v": 0,
+    "f": "calculado: proventos declarados / lucro dos controladores (dfp_cia_aberta_2018.zip > dfp_cia_aberta_DRE_con_2018.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2018-01-01 a 2018-12-31 · versao 2 · entregue em 2019-04-18)"
+   },
+   "roic": {
+    "v": 0.134926,
+    "f": "calculado: EBIT x (1 - 34% aliquota nominal IRPJ+CSLL) / (patrimonio consolidado + divida liquida) no fim do periodo"
+   }
+  },
+  {
+   "ano": 2019,
+   "dtFim": "2019-12-31",
+   "receita": {
+    "v": 148639921000,
+    "f": "dfp_cia_aberta_2019.zip > dfp_cia_aberta_DRE_con_2019.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2019-01-01 a 2019-12-31 · versao 2 · entregue em 2020-03-02"
+   },
+   "custo": {
+    "v": -83835563000,
+    "f": "dfp_cia_aberta_2019.zip > dfp_cia_aberta_DRE_con_2019.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2019-01-01 a 2019-12-31 · versao 2 · entregue em 2020-03-02"
+   },
+   "lucroBruto": {
+    "v": 64804358000,
+    "f": "dfp_cia_aberta_2019.zip > dfp_cia_aberta_DRE_con_2019.csv · conta 3.03 (Resultado Bruto) · 2019-01-01 a 2019-12-31 · versao 2 · entregue em 2020-03-02"
+   },
+   "ebit": {
+    "v": 2239775000,
+    "f": "dfp_cia_aberta_2019.zip > dfp_cia_aberta_DRE_con_2019.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2019-01-01 a 2019-12-31 · versao 2 · entregue em 2020-03-02"
+   },
+   "resultadoFinanceiro": {
+    "v": -13444786000,
+    "f": "dfp_cia_aberta_2019.zip > dfp_cia_aberta_DRE_con_2019.csv · conta 3.06 (Resultado Financeiro) · 2019-01-01 a 2019-12-31 · versao 2 · entregue em 2020-03-02"
+   },
+   "lair": {
+    "v": -11205011000,
+    "f": "dfp_cia_aberta_2019.zip > dfp_cia_aberta_DRE_con_2019.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2019-01-01 a 2019-12-31 · versao 2 · entregue em 2020-03-02"
+   },
+   "ir": {
+    "v": 2508971000,
+    "f": "dfp_cia_aberta_2019.zip > dfp_cia_aberta_DRE_con_2019.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2019-01-01 a 2019-12-31 · versao 2 · entregue em 2020-03-02"
+   },
+   "lucroConsolidado": {
+    "v": -8696040000,
+    "f": "dfp_cia_aberta_2019.zip > dfp_cia_aberta_DRE_con_2019.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2019-01-01 a 2019-12-31 · versao 2 · entregue em 2020-03-02"
+   },
+   "lucroControladores": {
+    "v": -6671445000,
+    "f": "dfp_cia_aberta_2019.zip > dfp_cia_aberta_DRE_con_2019.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2019-01-01 a 2019-12-31 · versao 2 · entregue em 2020-03-02"
+   },
+   "lucroNaoControladores": {
+    "v": -2024595000,
+    "f": "dfp_cia_aberta_2019.zip > dfp_cia_aberta_DRE_con_2019.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2019-01-01 a 2019-12-31 · versao 2 · entregue em 2020-03-02"
+   },
+   "lpaReportado": {
+    "on": null,
+    "pn": {
+     "v": -1.29,
+     "f": "dfp_cia_aberta_2019.zip > dfp_cia_aberta_DRE_con_2019.csv · conta 3.99.01.02 (ON) · 2019-01-01 a 2019-12-31 · versao 2 · entregue em 2020-03-02"
+    }
+   },
+   "da": {
+    "v": 14750733000,
+    "f": "dfp_cia_aberta_2019.zip > dfp_cia_aberta_DFC_MI_con_2019.csv · contas 6.01.01.06 Depreciação, amortização e exaustão · 2019-01-01 a 2019-12-31 · versao 2 · entregue em 2020-03-02"
+   },
+   "exaustaoBiologica": null,
+   "vjAtivosBiologicos": null,
+   "proventosDeclarados": {
+    "v": 0,
+    "f": "dfp_cia_aberta_2019.zip > dfp_cia_aberta_DVA_con_2019.csv · DVA contas 7.08.04.01 (Juros sobre o Capital Próprio: 0) + 7.08.04.02 (Dividendos: 0) · 2019-01-01 a 2019-12-31 · versao 2 · entregue em 2020-03-02 · proventos atribuidos ao resultado do exercicio (como publicado na DVA; a DVA fecha: itens = 7.08.04)"
+   },
+   "dividendosPagos": {
+    "v": 695071000,
+    "f": "dfp_cia_aberta_2019.zip > dfp_cia_aberta_DFC_MI_con_2019.csv · DFC 6.03.04 Dividendos/JCP Pagos a Acionistas · 2019-01-01 a 2019-12-31 · versao 2 · entregue em 2020-03-02 · dinheiro pago no ano (inclui dividendos declarados antes e pagos a nao controladores)"
+   },
+   "ativoTotal": {
+    "v": 369670328000,
+    "f": "dfp_cia_aberta_2019.zip > dfp_cia_aberta_BPA_con_2019.csv · conta 1 (Ativo Total) · em 2019-12-31 · versao 2 · entregue em 2020-03-02"
+   },
+   "patrimonioConsolidado": {
+    "v": 157149353000,
+    "f": "dfp_cia_aberta_2019.zip > dfp_cia_aberta_BPP_con_2019.csv · conta 2.03 (Patrimônio Líquido Consolidado) · em 2019-12-31 · versao 2 · entregue em 2020-03-02"
+   },
+   "patrimonioNaoControladores": {
+    "v": -4330947000,
+    "f": "dfp_cia_aberta_2019.zip > dfp_cia_aberta_BPP_con_2019.csv · conta 2.03.09 (Participação dos Acionistas Não Controladores) · em 2019-12-31 · versao 2 · entregue em 2020-03-02"
+   },
+   "patrimonioControladores": {
+    "v": 161480300000,
+    "f": "calculado: patrimonio consolidado (dfp_cia_aberta_2019.zip > dfp_cia_aberta_BPP_con_2019.csv · conta 2.03 (Patrimônio Líquido Consolidado) · em 2019-12-31 · versao 2 · entregue em 2020-03-02) - participacao dos nao controladores (dfp_cia_aberta_2019.zip > dfp_cia_aberta_BPP_con_2019.csv · conta 2.03.09 (Participação dos Acionistas Não Controladores) · em 2019-12-31 · versao 2 · entregue em 2020-03-02)"
+   },
+   "dividaBruta": {
+    "v": 59842730000,
+    "f": "dfp_cia_aberta_2019.zip > dfp_cia_aberta_BPP_con_2019.csv · contas 2.01.04 + 2.02.01 (Empréstimos e Financiamentos, circulante + nao circulante; inclui debentures e arrendamento quando a empresa os lanca ai) · em 2019-12-31 · versao 2 · entregue em 2020-03-02"
+   },
+   "dividaComponentes": [
+    {
+     "conta": "2.01.04.01",
+     "nome": "Empréstimos e Financiamentos",
+     "v": 4895031000
+    },
+    {
+     "conta": "2.01.04.02",
+     "nome": "Debêntures",
+     "v": 0
+    },
+    {
+     "conta": "2.01.04.03",
+     "nome": "Financiamento por Arrendamento",
+     "v": 909770000
+    },
+    {
+     "conta": "2.02.01.01",
+     "nome": "Empréstimos e Financiamentos",
+     "v": 47729603000
+    },
+    {
+     "conta": "2.02.01.02",
+     "nome": "Debêntures",
+     "v": 0
+    },
+    {
+     "conta": "2.02.01.03",
+     "nome": "Financiamento por Arrendamento",
+     "v": 6308326000
+    }
+   ],
+   "caixa": {
+    "v": 29627092000,
+    "f": "dfp_cia_aberta_2019.zip > dfp_cia_aberta_BPA_con_2019.csv · contas 1.01.01 (Caixa e Equivalentes de Caixa) + 1.01.02 (Aplicações Financeiras) · em 2019-12-31 · versao 2 · entregue em 2020-03-02"
+   },
+   "dividaLiquida": {
+    "v": 30215638000,
+    "f": "calculado: divida bruta - caixa e aplicacoes financeiras circulantes"
+   },
+   "ebitda": {
+    "v": 16990508000,
+    "f": "calculado: EBIT (DRE 3.05) + depreciacao e amortizacao (DFC)"
+   },
+   "ebitdaAjustado": null,
+   "margens": {
+    "bruta": {
+     "v": 0.435982,
+     "f": "calculado: lucro bruto / receita"
+    },
+    "ebit": {
+     "v": 0.015068,
+     "f": "calculado: EBIT / receita"
+    },
+    "ebitda": {
+     "v": 0.114306,
+     "f": "calculado: EBITDA / receita"
+    },
+    "liquida": {
+     "v": -0.058504,
+     "f": "calculado: lucro liquido consolidado / receita"
+    },
+    "liquidaControladores": {
+     "v": -0.044883,
+     "f": "calculado: lucro dos controladores / receita"
+    }
+   },
+   "acoes": null,
+   "lpa": null,
+   "vpa": null,
+   "roe": {
+    "v": -0.041314,
+    "f": "calculado: lucro dos controladores / patrimonio dos controladores no fim do periodo"
+   },
+   "divLiqEbitda": {
+    "v": 1.778383,
+    "f": "calculado: divida liquida 30215638000 (divida bruta - caixa e aplicacoes financeiras circulantes) / EBITDA estrito (EBIT + D&A) 16990508000"
+   },
+   "roic": {
+    "v": 0.00789,
+    "f": "calculado: EBIT x (1 - 34% aliquota nominal IRPJ+CSLL) / (patrimonio consolidado + divida liquida) no fim do periodo"
+   }
+  },
+  {
+   "ano": 2020,
+   "dtFim": "2020-12-31",
+   "receita": {
+    "v": 208528759000,
+    "f": "dfp_cia_aberta_2020.zip > dfp_cia_aberta_DRE_con_2020.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2020-01-01 a 2020-12-31 · versao 1 · entregue em 2021-02-25"
+   },
+   "custo": {
+    "v": -98567494000,
+    "f": "dfp_cia_aberta_2020.zip > dfp_cia_aberta_DRE_con_2020.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2020-01-01 a 2020-12-31 · versao 1 · entregue em 2021-02-25"
+   },
+   "lucroBruto": {
+    "v": 109961265000,
+    "f": "dfp_cia_aberta_2020.zip > dfp_cia_aberta_DRE_con_2020.csv · conta 3.03 (Resultado Bruto) · 2020-01-01 a 2020-12-31 · versao 1 · entregue em 2021-02-25"
+   },
+   "ebit": {
+    "v": 52067618000,
+    "f": "dfp_cia_aberta_2020.zip > dfp_cia_aberta_DRE_con_2020.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2020-01-01 a 2020-12-31 · versao 1 · entregue em 2021-02-25"
+   },
+   "resultadoFinanceiro": {
+    "v": -24140630000,
+    "f": "dfp_cia_aberta_2020.zip > dfp_cia_aberta_DRE_con_2020.csv · conta 3.06 (Resultado Financeiro) · 2020-01-01 a 2020-12-31 · versao 1 · entregue em 2021-02-25"
+   },
+   "lair": {
+    "v": 27926988000,
+    "f": "dfp_cia_aberta_2020.zip > dfp_cia_aberta_DRE_con_2020.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2020-01-01 a 2020-12-31 · versao 1 · entregue em 2021-02-25"
+   },
+   "ir": {
+    "v": -3024647000,
+    "f": "dfp_cia_aberta_2020.zip > dfp_cia_aberta_DRE_con_2020.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2020-01-01 a 2020-12-31 · versao 1 · entregue em 2021-02-25"
+   },
+   "lucroConsolidado": {
+    "v": 24902341000,
+    "f": "dfp_cia_aberta_2020.zip > dfp_cia_aberta_DRE_con_2020.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2020-01-01 a 2020-12-31 · versao 1 · entregue em 2021-02-25"
+   },
+   "lucroControladores": {
+    "v": 26712713000,
+    "f": "dfp_cia_aberta_2020.zip > dfp_cia_aberta_DRE_con_2020.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2020-01-01 a 2020-12-31 · versao 1 · entregue em 2021-02-25"
+   },
+   "lucroNaoControladores": {
+    "v": -1810372000,
+    "f": "dfp_cia_aberta_2020.zip > dfp_cia_aberta_DRE_con_2020.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2020-01-01 a 2020-12-31 · versao 1 · entregue em 2021-02-25"
+   },
+   "lpaReportado": {
+    "on": null,
+    "pn": {
+     "v": 5.21,
+     "f": "dfp_cia_aberta_2020.zip > dfp_cia_aberta_DRE_con_2020.csv · conta 3.99.01.02 (ON) · 2020-01-01 a 2020-12-31 · versao 1 · entregue em 2021-02-25"
+    }
+   },
+   "da": {
+    "v": 16679216000,
+    "f": "dfp_cia_aberta_2020.zip > dfp_cia_aberta_DFC_MI_con_2020.csv · contas 6.01.01.06 Depreciação, amortização e exaustão · 2020-01-01 a 2020-12-31 · versao 1 · entregue em 2021-02-25"
+   },
+   "exaustaoBiologica": null,
+   "vjAtivosBiologicos": null,
+   "proventosDeclarados": {
+    "v": 0,
+    "f": "dfp_cia_aberta_2020.zip > dfp_cia_aberta_DVA_con_2020.csv · DVA contas 7.08.04.01 (Juros sobre o Capital Próprio: 0) + 7.08.04.02 (Dividendos: 0) · 2020-01-01 a 2020-12-31 · versao 1 · entregue em 2021-02-25 · proventos atribuidos ao resultado do exercicio (como publicado na DVA; a DVA fecha: itens = 7.08.04)"
+   },
+   "dividendosPagos": {
+    "v": 18708953000,
+    "f": "dfp_cia_aberta_2020.zip > dfp_cia_aberta_DFC_MI_con_2020.csv · DFC 6.03.04 Dividendos/JCP Pagos a Acionistas · 2020-01-01 a 2020-12-31 · versao 1 · entregue em 2021-02-25 · dinheiro pago no ano (inclui dividendos declarados antes e pagos a nao controladores)"
+   },
+   "ativoTotal": {
+    "v": 478129515000,
+    "f": "dfp_cia_aberta_2020.zip > dfp_cia_aberta_BPA_con_2020.csv · conta 1 (Ativo Total) · em 2020-12-31 · versao 1 · entregue em 2021-02-25"
+   },
+   "patrimonioConsolidado": {
+    "v": 180985984000,
+    "f": "dfp_cia_aberta_2020.zip > dfp_cia_aberta_BPP_con_2020.csv · conta 2.03 (Patrimônio Líquido Consolidado) · em 2020-12-31 · versao 1 · entregue em 2021-02-25"
+   },
+   "patrimonioNaoControladores": {
+    "v": -4798995000,
+    "f": "dfp_cia_aberta_2020.zip > dfp_cia_aberta_BPP_con_2020.csv · conta 2.03.09 (Participação dos Acionistas Não Controladores) · em 2020-12-31 · versao 1 · entregue em 2021-02-25"
+   },
+   "patrimonioControladores": {
+    "v": 185784979000,
+    "f": "calculado: patrimonio consolidado (dfp_cia_aberta_2020.zip > dfp_cia_aberta_BPP_con_2020.csv · conta 2.03 (Patrimônio Líquido Consolidado) · em 2020-12-31 · versao 1 · entregue em 2021-02-25) - participacao dos nao controladores (dfp_cia_aberta_2020.zip > dfp_cia_aberta_BPP_con_2020.csv · conta 2.03.09 (Participação dos Acionistas Não Controladores) · em 2020-12-31 · versao 1 · entregue em 2021-02-25)"
+   },
+   "dividaBruta": {
+    "v": 78089095000,
+    "f": "dfp_cia_aberta_2020.zip > dfp_cia_aberta_BPP_con_2020.csv · contas 2.01.04 + 2.02.01 (Empréstimos e Financiamentos, circulante + nao circulante; inclui debentures e arrendamento quando a empresa os lanca ai) · em 2020-12-31 · versao 1 · entregue em 2021-02-25"
+   },
+   "dividaComponentes": [
+    {
+     "conta": "2.01.04.01",
+     "nome": "Empréstimos e Financiamentos",
+     "v": 4602898000
+    },
+    {
+     "conta": "2.01.04.02",
+     "nome": "Debêntures",
+     "v": 0
+    },
+    {
+     "conta": "2.01.04.03",
+     "nome": "Financiamento por Arrendamento",
+     "v": 1298477000
+    },
+    {
+     "conta": "2.02.01.01",
+     "nome": "Empréstimos e Financiamentos",
+     "v": 64824403000
+    },
+    {
+     "conta": "2.02.01.02",
+     "nome": "Debêntures",
+     "v": 0
+    },
+    {
+     "conta": "2.02.01.03",
+     "nome": "Financiamento por Arrendamento",
+     "v": 7363317000
+    }
+   ],
+   "caixa": {
+    "v": 70085566000,
+    "f": "dfp_cia_aberta_2020.zip > dfp_cia_aberta_BPA_con_2020.csv · contas 1.01.01 (Caixa e Equivalentes de Caixa) + 1.01.02 (Aplicações Financeiras) · em 2020-12-31 · versao 1 · entregue em 2021-02-25"
+   },
+   "dividaLiquida": {
+    "v": 8003529000,
+    "f": "calculado: divida bruta - caixa e aplicacoes financeiras circulantes"
+   },
+   "ebitda": {
+    "v": 68746834000,
+    "f": "calculado: EBIT (DRE 3.05) + depreciacao e amortizacao (DFC)"
+   },
+   "ebitdaAjustado": null,
+   "margens": {
+    "bruta": {
+     "v": 0.527319,
+     "f": "calculado: lucro bruto / receita"
+    },
+    "ebit": {
+     "v": 0.24969,
+     "f": "calculado: EBIT / receita"
+    },
+    "ebitda": {
+     "v": 0.329676,
+     "f": "calculado: EBITDA / receita"
+    },
+    "liquida": {
+     "v": 0.119419,
+     "f": "calculado: lucro liquido consolidado / receita"
+    },
+    "liquidaControladores": {
+     "v": 0.128101,
+     "f": "calculado: lucro dos controladores / receita"
+    }
+   },
+   "acoes": {
+    "on": 5129911000,
+    "pn": 0,
+    "total": 5129911000,
+    "tesouraria": 154563000,
+    "f": "dfp_cia_aberta_2020.zip > dfp_cia_aberta_composicao_capital_2020.csv · composicao do capital em 2020-12-31 · versao 1 · entregue em 2021-02-25 · acoes em circulacao = capital integralizado - tesouraria · quantidades entregues em milhares (conferido com o LPA da DRE): multiplicado por 1.000"
+   },
+   "lpa": {
+    "v": 5.207247,
+    "f": "calculado: lucro dos controladores / acoes em circulacao (ON+PN) na data-base"
+   },
+   "vpa": {
+    "v": 36.216024,
+    "f": "calculado: patrimonio dos controladores / acoes em circulacao (ON+PN) na data-base"
+   },
+   "roe": {
+    "v": 0.143783,
+    "f": "calculado: lucro dos controladores / patrimonio dos controladores no fim do periodo"
+   },
+   "divLiqEbitda": {
+    "v": 0.11642,
+    "f": "calculado: divida liquida 8003529000 (divida bruta - caixa e aplicacoes financeiras circulantes) / EBITDA estrito (EBIT + D&A) 68746834000"
+   },
+   "dpa": {
+    "v": 0,
+    "f": "calculado: proventos declarados (dfp_cia_aberta_2020.zip > dfp_cia_aberta_DVA_con_2020.csv · DVA contas 7.08.04.01 (Juros sobre o Capital Próprio: 0) + 7.08.04.02 (Dividendos: 0) · 2020-01-01 a 2020-12-31 · versao 1 · entregue em 2021-02-25 · proventos atribuidos ao resultado do exercicio (como publicado na DVA; a DVA fecha: itens = 7.08.04)) / acoes em circulacao na data-base (5129911000)"
+   },
+   "payout": {
+    "v": 0,
+    "f": "calculado: proventos declarados / lucro dos controladores (dfp_cia_aberta_2020.zip > dfp_cia_aberta_DRE_con_2020.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2020-01-01 a 2020-12-31 · versao 1 · entregue em 2021-02-25)"
+   },
+   "roic": {
+    "v": 0.181834,
+    "f": "calculado: EBIT x (1 - 34% aliquota nominal IRPJ+CSLL) / (patrimonio consolidado + divida liquida) no fim do periodo"
+   }
+  },
+  {
+   "ano": 2021,
+   "dtFim": "2021-12-31",
+   "receita": {
+    "v": 293524000000,
+    "f": "dfp_cia_aberta_2021.zip > dfp_cia_aberta_DRE_con_2021.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2021-01-01 a 2021-12-31 · versao 1 · entregue em 2022-02-24"
+   },
+   "custo": {
+    "v": -117267000000,
+    "f": "dfp_cia_aberta_2021.zip > dfp_cia_aberta_DRE_con_2021.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2021-01-01 a 2021-12-31 · versao 1 · entregue em 2022-02-24"
+   },
+   "lucroBruto": {
+    "v": 176257000000,
+    "f": "dfp_cia_aberta_2021.zip > dfp_cia_aberta_DRE_con_2021.csv · conta 3.03 (Resultado Bruto) · 2021-01-01 a 2021-12-31 · versao 1 · entregue em 2022-02-24"
+   },
+   "ebit": {
+    "v": 141335000000,
+    "f": "dfp_cia_aberta_2021.zip > dfp_cia_aberta_DRE_con_2021.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2021-01-01 a 2021-12-31 · versao 1 · entregue em 2022-02-24"
+   },
+   "resultadoFinanceiro": {
+    "v": 17812000000,
+    "f": "dfp_cia_aberta_2021.zip > dfp_cia_aberta_DRE_con_2021.csv · conta 3.06 (Resultado Financeiro) · 2021-01-01 a 2021-12-31 · versao 1 · entregue em 2022-02-24"
+   },
+   "lair": {
+    "v": 159147000000,
+    "f": "dfp_cia_aberta_2021.zip > dfp_cia_aberta_DRE_con_2021.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2021-01-01 a 2021-12-31 · versao 1 · entregue em 2022-02-24"
+   },
+   "ir": {
+    "v": -25320000000,
+    "f": "dfp_cia_aberta_2021.zip > dfp_cia_aberta_DRE_con_2021.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2021-01-01 a 2021-12-31 · versao 1 · entregue em 2022-02-24"
+   },
+   "lucroConsolidado": {
+    "v": 121343000000,
+    "f": "dfp_cia_aberta_2021.zip > dfp_cia_aberta_DRE_con_2021.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2021-01-01 a 2021-12-31 · versao 1 · entregue em 2022-02-24"
+   },
+   "lucroControladores": {
+    "v": 121228000000,
+    "f": "dfp_cia_aberta_2021.zip > dfp_cia_aberta_DRE_con_2021.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2021-01-01 a 2021-12-31 · versao 1 · entregue em 2022-02-24"
+   },
+   "lucroNaoControladores": {
+    "v": 115000000,
+    "f": "dfp_cia_aberta_2021.zip > dfp_cia_aberta_DRE_con_2021.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2021-01-01 a 2021-12-31 · versao 1 · entregue em 2022-02-24"
+   },
+   "lpaReportado": {
+    "on": null,
+    "pn": {
+     "v": 24.18,
+     "f": "dfp_cia_aberta_2021.zip > dfp_cia_aberta_DRE_con_2021.csv · conta 3.99.01.02 (ON) · 2021-01-01 a 2021-12-31 · versao 1 · entregue em 2022-02-24"
+    }
+   },
+   "da": {
+    "v": 16379000000,
+    "f": "dfp_cia_aberta_2021.zip > dfp_cia_aberta_DFC_MI_con_2021.csv · contas 6.01.01.06 Depreciação, amortização e exaustão · 2021-01-01 a 2021-12-31 · versao 1 · entregue em 2022-02-24"
+   },
+   "exaustaoBiologica": null,
+   "vjAtivosBiologicos": null,
+   "proventosDeclarados": {
+    "v": 0,
+    "f": "dfp_cia_aberta_2021.zip > dfp_cia_aberta_DVA_con_2021.csv · DVA contas 7.08.04.01 (Juros sobre o Capital Próprio: 0) + 7.08.04.02 (Dividendos: 0) · 2021-01-01 a 2021-12-31 · versao 1 · entregue em 2022-02-24 · proventos atribuidos ao resultado do exercicio (como publicado na DVA; a DVA fecha: itens = 7.08.04)"
+   },
+   "dividendosPagos": {
+    "v": 73287000000,
+    "f": "dfp_cia_aberta_2021.zip > dfp_cia_aberta_DFC_MI_con_2021.csv · DFC 6.03.04 Dividendos/JCP Pagos a Acionistas · 2021-01-01 a 2021-12-31 · versao 1 · entregue em 2022-02-24 · dinheiro pago no ano (inclui dividendos declarados antes e pagos a nao controladores)"
+   },
+   "ativoTotal": {
+    "v": 499128000000,
+    "f": "dfp_cia_aberta_2021.zip > dfp_cia_aberta_BPA_con_2021.csv · conta 1 (Ativo Total) · em 2021-12-31 · versao 1 · entregue em 2022-02-24"
+   },
+   "patrimonioConsolidado": {
+    "v": 197058000000,
+    "f": "dfp_cia_aberta_2021.zip > dfp_cia_aberta_BPP_con_2021.csv · conta 2.03 (Patrimônio Líquido Consolidado) · em 2021-12-31 · versao 1 · entregue em 2022-02-24"
+   },
+   "patrimonioNaoControladores": {
+    "v": 4655000000,
+    "f": "dfp_cia_aberta_2021.zip > dfp_cia_aberta_BPP_con_2021.csv · conta 2.03.09 (Participação dos Acionistas Não Controladores) · em 2021-12-31 · versao 1 · entregue em 2022-02-24"
+   },
+   "patrimonioControladores": {
+    "v": 192403000000,
+    "f": "calculado: patrimonio consolidado (dfp_cia_aberta_2021.zip > dfp_cia_aberta_BPP_con_2021.csv · conta 2.03 (Patrimônio Líquido Consolidado) · em 2021-12-31 · versao 1 · entregue em 2022-02-24) - participacao dos nao controladores (dfp_cia_aberta_2021.zip > dfp_cia_aberta_BPP_con_2021.csv · conta 2.03.09 (Participação dos Acionistas Não Controladores) · em 2021-12-31 · versao 1 · entregue em 2022-02-24)"
+   },
+   "dividaBruta": {
+    "v": 76909000000,
+    "f": "dfp_cia_aberta_2021.zip > dfp_cia_aberta_BPP_con_2021.csv · contas 2.01.04 + 2.02.01 (Empréstimos e Financiamentos, circulante + nao circulante; inclui debentures e arrendamento quando a empresa os lanca ai) · em 2021-12-31 · versao 1 · entregue em 2022-02-24"
+   },
+   "dividaComponentes": [
+    {
+     "conta": "2.01.04.01",
+     "nome": "Empréstimos e Financiamentos",
+     "v": 5765000000
+    },
+    {
+     "conta": "2.01.04.02",
+     "nome": "Debêntures",
+     "v": 0
+    },
+    {
+     "conta": "2.01.04.03",
+     "nome": "Financiamento por Arrendamento",
+     "v": 955000000
+    },
+    {
+     "conta": "2.02.01.01",
+     "nome": "Empréstimos e Financiamentos",
+     "v": 62204000000
+    },
+    {
+     "conta": "2.02.01.02",
+     "nome": "Debêntures",
+     "v": 0
+    },
+    {
+     "conta": "2.02.01.03",
+     "nome": "Financiamento por Arrendamento",
+     "v": 7985000000
+    }
+   ],
+   "caixa": {
+    "v": 66437000000,
+    "f": "dfp_cia_aberta_2021.zip > dfp_cia_aberta_BPA_con_2021.csv · contas 1.01.01 (Caixa e Equivalentes de Caixa) + 1.01.02 (Aplicações Financeiras) · em 2021-12-31 · versao 1 · entregue em 2022-02-24"
+   },
+   "dividaLiquida": {
+    "v": 10472000000,
+    "f": "calculado: divida bruta - caixa e aplicacoes financeiras circulantes"
+   },
+   "ebitda": {
+    "v": 157714000000,
+    "f": "calculado: EBIT (DRE 3.05) + depreciacao e amortizacao (DFC)"
+   },
+   "ebitdaAjustado": null,
+   "margens": {
+    "bruta": {
+     "v": 0.600486,
+     "f": "calculado: lucro bruto / receita"
+    },
+    "ebit": {
+     "v": 0.481511,
+     "f": "calculado: EBIT / receita"
+    },
+    "ebitda": {
+     "v": 0.537312,
+     "f": "calculado: EBITDA / receita"
+    },
+    "liquida": {
+     "v": 0.413401,
+     "f": "calculado: lucro liquido consolidado / receita"
+    },
+    "liquidaControladores": {
+     "v": 0.413009,
+     "f": "calculado: lucro dos controladores / receita"
+    }
+   },
+   "acoes": {
+    "on": 4839617000,
+    "pn": 0,
+    "total": 4839617000,
+    "tesouraria": 292841000,
+    "f": "dfp_cia_aberta_2021.zip > dfp_cia_aberta_composicao_capital_2021.csv · composicao do capital em 2021-12-31 · versao 1 · entregue em 2022-02-24 · acoes em circulacao = capital integralizado - tesouraria · quantidades entregues em milhares (conferido com o LPA da DRE): multiplicado por 1.000"
+   },
+   "lpa": {
+    "v": 25.04909,
+    "f": "calculado: lucro dos controladores / acoes em circulacao (ON+PN) na data-base"
+   },
+   "vpa": {
+    "v": 39.755832,
+    "f": "calculado: patrimonio dos controladores / acoes em circulacao (ON+PN) na data-base"
+   },
+   "roe": {
+    "v": 0.630073,
+    "f": "calculado: lucro dos controladores / patrimonio dos controladores no fim do periodo"
+   },
+   "divLiqEbitda": {
+    "v": 0.066399,
+    "f": "calculado: divida liquida 10472000000 (divida bruta - caixa e aplicacoes financeiras circulantes) / EBITDA estrito (EBIT + D&A) 157714000000"
+   },
+   "dpa": {
+    "v": 0,
+    "f": "calculado: proventos declarados (dfp_cia_aberta_2021.zip > dfp_cia_aberta_DVA_con_2021.csv · DVA contas 7.08.04.01 (Juros sobre o Capital Próprio: 0) + 7.08.04.02 (Dividendos: 0) · 2021-01-01 a 2021-12-31 · versao 1 · entregue em 2022-02-24 · proventos atribuidos ao resultado do exercicio (como publicado na DVA; a DVA fecha: itens = 7.08.04)) / acoes em circulacao na data-base (4839617000)"
+   },
+   "payout": {
+    "v": 0,
+    "f": "calculado: proventos declarados / lucro dos controladores (dfp_cia_aberta_2021.zip > dfp_cia_aberta_DRE_con_2021.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2021-01-01 a 2021-12-31 · versao 1 · entregue em 2022-02-24)"
+   },
+   "roic": {
+    "v": 0.449482,
+    "f": "calculado: EBIT x (1 - 34% aliquota nominal IRPJ+CSLL) / (patrimonio consolidado + divida liquida) no fim do periodo"
+   }
+  },
+  {
+   "ano": 2022,
+   "dtFim": "2022-12-31",
+   "receita": {
+    "v": 226508000000,
+    "f": "dfp_cia_aberta_2022.zip > dfp_cia_aberta_DRE_con_2022.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2022-01-01 a 2022-12-31 · versao 2 · entregue em 2023-02-16"
+   },
+   "custo": {
+    "v": 124195000000,
+    "f": "dfp_cia_aberta_2022.zip > dfp_cia_aberta_DRE_con_2022.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2022-01-01 a 2022-12-31 · versao 2 · entregue em 2023-02-16"
+   },
+   "lucroBruto": {
+    "v": 102313000000,
+    "f": "dfp_cia_aberta_2022.zip > dfp_cia_aberta_DRE_con_2022.csv · conta 3.03 (Resultado Bruto) · 2022-01-01 a 2022-12-31 · versao 2 · entregue em 2023-02-16"
+   },
+   "ebit": {
+    "v": 90326000000,
+    "f": "dfp_cia_aberta_2022.zip > dfp_cia_aberta_DRE_con_2022.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2022-01-01 a 2022-12-31 · versao 2 · entregue em 2023-02-16"
+   },
+   "resultadoFinanceiro": {
+    "v": 11378000000,
+    "f": "dfp_cia_aberta_2022.zip > dfp_cia_aberta_DRE_con_2022.csv · conta 3.06 (Resultado Financeiro) · 2022-01-01 a 2022-12-31 · versao 2 · entregue em 2023-02-16"
+   },
+   "lair": {
+    "v": 101704000000,
+    "f": "dfp_cia_aberta_2022.zip > dfp_cia_aberta_DRE_con_2022.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2022-01-01 a 2022-12-31 · versao 2 · entregue em 2023-02-16"
+   },
+   "ir": {
+    "v": -15185000000,
+    "f": "dfp_cia_aberta_2022.zip > dfp_cia_aberta_DRE_con_2022.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2022-01-01 a 2022-12-31 · versao 2 · entregue em 2023-02-16"
+   },
+   "lucroConsolidado": {
+    "v": 96337000000,
+    "f": "dfp_cia_aberta_2022.zip > dfp_cia_aberta_DRE_con_2022.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2022-01-01 a 2022-12-31 · versao 2 · entregue em 2023-02-16"
+   },
+   "lucroControladores": {
+    "v": 95924000000,
+    "f": "dfp_cia_aberta_2022.zip > dfp_cia_aberta_DRE_con_2022.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2022-01-01 a 2022-12-31 · versao 2 · entregue em 2023-02-16"
+   },
+   "lucroNaoControladores": {
+    "v": 413000000,
+    "f": "dfp_cia_aberta_2022.zip > dfp_cia_aberta_DRE_con_2022.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2022-01-01 a 2022-12-31 · versao 2 · entregue em 2023-02-16"
+   },
+   "lpaReportado": {
+    "on": null,
+    "pn": {
+     "v": 20.67,
+     "f": "dfp_cia_aberta_2022.zip > dfp_cia_aberta_DRE_con_2022.csv · conta 3.99.01.02 (ON) · 2022-01-01 a 2022-12-31 · versao 2 · entregue em 2023-02-16"
+    }
+   },
+   "da": {
+    "v": 16386000000,
+    "f": "dfp_cia_aberta_2022.zip > dfp_cia_aberta_DFC_MI_con_2022.csv · contas 6.01.01.06 Depreciação, amortização e exaustão · 2022-01-01 a 2022-12-31 · versao 2 · entregue em 2023-02-16"
+   },
+   "exaustaoBiologica": null,
+   "vjAtivosBiologicos": null,
+   "proventosDeclarados": {
+    "v": 0,
+    "f": "dfp_cia_aberta_2022.zip > dfp_cia_aberta_DVA_con_2022.csv · DVA contas 7.08.04.01 (Juros sobre o Capital Próprio: 0) + 7.08.04.02 (Dividendos: 0) · 2022-01-01 a 2022-12-31 · versao 2 · entregue em 2023-02-16 · proventos atribuidos ao resultado do exercicio (como publicado na DVA; a DVA fecha: itens = 7.08.04)"
+   },
+   "dividendosPagos": {
+    "v": 34157000000,
+    "f": "dfp_cia_aberta_2022.zip > dfp_cia_aberta_DFC_MI_con_2022.csv · DFC 6.03.04 Dividendos/JCP Pagos a Acionistas · 2022-01-01 a 2022-12-31 · versao 2 · entregue em 2023-02-16 · dinheiro pago no ano (inclui dividendos declarados antes e pagos a nao controladores)"
+   },
+   "ativoTotal": {
+    "v": 453387000000,
+    "f": "dfp_cia_aberta_2022.zip > dfp_cia_aberta_BPA_con_2022.csv · conta 1 (Ativo Total) · em 2022-12-31 · versao 2 · entregue em 2023-02-16"
+   },
+   "patrimonioConsolidado": {
+    "v": 194894000000,
+    "f": "dfp_cia_aberta_2022.zip > dfp_cia_aberta_BPP_con_2022.csv · conta 2.03 (Patrimônio Líquido Consolidado) · em 2022-12-31 · versao 2 · entregue em 2023-02-16"
+   },
+   "patrimonioNaoControladores": {
+    "v": 7782000000,
+    "f": "dfp_cia_aberta_2022.zip > dfp_cia_aberta_BPP_con_2022.csv · conta 2.03.09 (Participação dos Acionistas Não Controladores) · em 2022-12-31 · versao 2 · entregue em 2023-02-16"
+   },
+   "patrimonioControladores": {
+    "v": 187112000000,
+    "f": "calculado: patrimonio consolidado (dfp_cia_aberta_2022.zip > dfp_cia_aberta_BPP_con_2022.csv · conta 2.03 (Patrimônio Líquido Consolidado) · em 2022-12-31 · versao 2 · entregue em 2023-02-16) - participacao dos nao controladores (dfp_cia_aberta_2022.zip > dfp_cia_aberta_BPP_con_2022.csv · conta 2.03.09 (Participação dos Acionistas Não Controladores) · em 2022-12-31 · versao 2 · entregue em 2023-02-16)"
+   },
+   "dividaBruta": {
+    "v": 66330000000,
+    "f": "dfp_cia_aberta_2022.zip > dfp_cia_aberta_BPP_con_2022.csv · contas 2.01.04 + 2.02.01 (Empréstimos e Financiamentos, circulante + nao circulante; inclui debentures e arrendamento quando a empresa os lanca ai) · em 2022-12-31 · versao 2 · entregue em 2023-02-16"
+   },
+   "dividaComponentes": [
+    {
+     "conta": "2.01.04.01",
+     "nome": "Empréstimos e Financiamentos",
+     "v": 1603000000
+    },
+    {
+     "conta": "2.01.04.02",
+     "nome": "Debêntures",
+     "v": 0
+    },
+    {
+     "conta": "2.01.04.03",
+     "nome": "Financiamento por Arrendamento",
+     "v": 949000000
+    },
+    {
+     "conta": "2.02.01.01",
+     "nome": "Empréstimos e Financiamentos",
+     "v": 56738000000
+    },
+    {
+     "conta": "2.02.01.02",
+     "nome": "Debêntures",
+     "v": 0
+    },
+    {
+     "conta": "2.02.01.03",
+     "nome": "Financiamento por Arrendamento",
+     "v": 7040000000
+    }
+   ],
+   "caixa": {
+    "v": 25031000000,
+    "f": "dfp_cia_aberta_2022.zip > dfp_cia_aberta_BPA_con_2022.csv · contas 1.01.01 (Caixa e Equivalentes de Caixa) + 1.01.02 (Aplicações Financeiras) · em 2022-12-31 · versao 2 · entregue em 2023-02-16"
+   },
+   "dividaLiquida": {
+    "v": 41299000000,
+    "f": "calculado: divida bruta - caixa e aplicacoes financeiras circulantes"
+   },
+   "ebitda": {
+    "v": 106712000000,
+    "f": "calculado: EBIT (DRE 3.05) + depreciacao e amortizacao (DFC)"
+   },
+   "ebitdaAjustado": null,
+   "margens": {
+    "bruta": {
+     "v": 0.451697,
+     "f": "calculado: lucro bruto / receita"
+    },
+    "ebit": {
+     "v": 0.398776,
+     "f": "calculado: EBIT / receita"
+    },
+    "ebitda": {
+     "v": 0.471118,
+     "f": "calculado: EBITDA / receita"
+    },
+    "liquida": {
+     "v": 0.425314,
+     "f": "calculado: lucro liquido consolidado / receita"
+    },
+    "liquidaControladores": {
+     "v": 0.423491,
+     "f": "calculado: lucro dos controladores / receita"
+    }
+   },
+   "acoes": {
+    "on": 4483078000,
+    "pn": 0,
+    "total": 4483078000,
+    "tesouraria": 295811000,
+    "f": "dfp_cia_aberta_2022.zip > dfp_cia_aberta_composicao_capital_2022.csv · composicao do capital em 2022-12-31 · versao 2 · entregue em 2023-02-16 · acoes em circulacao = capital integralizado - tesouraria · quantidades entregues em milhares (conferido com o LPA da DRE): multiplicado por 1.000"
+   },
+   "lpa": {
+    "v": 21.396906,
+    "f": "calculado: lucro dos controladores / acoes em circulacao (ON+PN) na data-base"
+   },
+   "vpa": {
+    "v": 41.737396,
+    "f": "calculado: patrimonio dos controladores / acoes em circulacao (ON+PN) na data-base"
+   },
+   "roe": {
+    "v": 0.512656,
+    "f": "calculado: lucro dos controladores / patrimonio dos controladores no fim do periodo"
+   },
+   "divLiqEbitda": {
+    "v": 0.387014,
+    "f": "calculado: divida liquida 41299000000 (divida bruta - caixa e aplicacoes financeiras circulantes) / EBITDA estrito (EBIT + D&A) 106712000000"
+   },
+   "dpa": {
+    "v": 0,
+    "f": "calculado: proventos declarados (dfp_cia_aberta_2022.zip > dfp_cia_aberta_DVA_con_2022.csv · DVA contas 7.08.04.01 (Juros sobre o Capital Próprio: 0) + 7.08.04.02 (Dividendos: 0) · 2022-01-01 a 2022-12-31 · versao 2 · entregue em 2023-02-16 · proventos atribuidos ao resultado do exercicio (como publicado na DVA; a DVA fecha: itens = 7.08.04)) / acoes em circulacao na data-base (4483078000)"
+   },
+   "payout": {
+    "v": 0,
+    "f": "calculado: proventos declarados / lucro dos controladores (dfp_cia_aberta_2022.zip > dfp_cia_aberta_DRE_con_2022.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2022-01-01 a 2022-12-31 · versao 2 · entregue em 2023-02-16)"
+   },
+   "roic": {
+    "v": 0.2524,
+    "f": "calculado: EBIT x (1 - 34% aliquota nominal IRPJ+CSLL) / (patrimonio consolidado + divida liquida) no fim do periodo"
+   }
+  },
+  {
+   "ano": 2023,
+   "dtFim": "2023-12-31",
+   "receita": {
+    "v": 208066000000,
+    "f": "dfp_cia_aberta_2023.zip > dfp_cia_aberta_DRE_con_2023.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2023-01-01 a 2023-12-31 · versao 1 · entregue em 2024-02-22"
+   },
+   "custo": {
+    "v": -120016000000,
+    "f": "dfp_cia_aberta_2023.zip > dfp_cia_aberta_DRE_con_2023.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2023-01-01 a 2023-12-31 · versao 1 · entregue em 2024-02-22"
+   },
+   "lucroBruto": {
+    "v": 88050000000,
+    "f": "dfp_cia_aberta_2023.zip > dfp_cia_aberta_DRE_con_2023.csv · conta 3.03 (Resultado Bruto) · 2023-01-01 a 2023-12-31 · versao 1 · entregue em 2024-02-22"
+   },
+   "ebit": {
+    "v": 65272000000,
+    "f": "dfp_cia_aberta_2023.zip > dfp_cia_aberta_DRE_con_2023.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2023-01-01 a 2023-12-31 · versao 1 · entregue em 2024-02-22"
+   },
+   "resultadoFinanceiro": {
+    "v": -9718000000,
+    "f": "dfp_cia_aberta_2023.zip > dfp_cia_aberta_DRE_con_2023.csv · conta 3.06 (Resultado Financeiro) · 2023-01-01 a 2023-12-31 · versao 1 · entregue em 2024-02-22"
+   },
+   "lair": {
+    "v": 55554000000,
+    "f": "dfp_cia_aberta_2023.zip > dfp_cia_aberta_DRE_con_2023.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2023-01-01 a 2023-12-31 · versao 1 · entregue em 2024-02-22"
+   },
+   "ir": {
+    "v": -15000000000,
+    "f": "dfp_cia_aberta_2023.zip > dfp_cia_aberta_DRE_con_2023.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2023-01-01 a 2023-12-31 · versao 1 · entregue em 2024-02-22"
+   },
+   "lucroConsolidado": {
+    "v": 40554000000,
+    "f": "dfp_cia_aberta_2023.zip > dfp_cia_aberta_DRE_con_2023.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2023-01-01 a 2023-12-31 · versao 1 · entregue em 2024-02-22"
+   },
+   "lucroControladores": {
+    "v": 39940000000,
+    "f": "dfp_cia_aberta_2023.zip > dfp_cia_aberta_DRE_con_2023.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2023-01-01 a 2023-12-31 · versao 1 · entregue em 2024-02-22"
+   },
+   "lucroNaoControladores": {
+    "v": 614000000,
+    "f": "dfp_cia_aberta_2023.zip > dfp_cia_aberta_DRE_con_2023.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2023-01-01 a 2023-12-31 · versao 1 · entregue em 2024-02-22"
+   },
+   "lpaReportado": {
+    "on": null,
+    "pn": {
+     "v": 9.15,
+     "f": "dfp_cia_aberta_2023.zip > dfp_cia_aberta_DRE_con_2023.csv · conta 3.99.01.02 (ON) · 2023-01-01 a 2023-12-31 · versao 1 · entregue em 2024-02-22"
+    }
+   },
+   "da": {
+    "v": 15300000000,
+    "f": "dfp_cia_aberta_2023.zip > dfp_cia_aberta_DFC_MI_con_2023.csv · contas 6.01.01.06 Depreciação, amortização e exaustão · 2023-01-01 a 2023-12-31 · versao 1 · entregue em 2024-02-22"
+   },
+   "exaustaoBiologica": null,
+   "vjAtivosBiologicos": null,
+   "proventosDeclarados": {
+    "v": 0,
+    "f": "dfp_cia_aberta_2023.zip > dfp_cia_aberta_DVA_con_2023.csv · DVA contas 7.08.04.01 (Juros sobre o Capital Próprio: 0) + 7.08.04.02 (Dividendos: 0) · 2023-01-01 a 2023-12-31 · versao 1 · entregue em 2024-02-22 · proventos atribuidos ao resultado do exercicio (como publicado na DVA; a DVA fecha: itens = 7.08.04)"
+   },
+   "dividendosPagos": {
+    "v": 27967000000,
+    "f": "dfp_cia_aberta_2023.zip > dfp_cia_aberta_DFC_MI_con_2023.csv · DFC 6.03.04 Dividendos/JCP Pagos a Acionistas · 2023-01-01 a 2023-12-31 · versao 1 · entregue em 2024-02-22 · dinheiro pago no ano (inclui dividendos declarados antes e pagos a nao controladores)"
+   },
+   "ativoTotal": {
+    "v": 455984000000,
+    "f": "dfp_cia_aberta_2023.zip > dfp_cia_aberta_BPA_con_2023.csv · conta 1 (Ativo Total) · em 2023-12-31 · versao 1 · entregue em 2024-02-22"
+   },
+   "patrimonioConsolidado": {
+    "v": 198325000000,
+    "f": "dfp_cia_aberta_2023.zip > dfp_cia_aberta_BPP_con_2023.csv · conta 2.03 (Patrimônio Líquido Consolidado) · em 2023-12-31 · versao 1 · entregue em 2024-02-22"
+   },
+   "patrimonioNaoControladores": {
+    "v": 7360000000,
+    "f": "dfp_cia_aberta_2023.zip > dfp_cia_aberta_BPP_con_2023.csv · conta 2.03.09 (Participação dos Acionistas Não Controladores) · em 2023-12-31 · versao 1 · entregue em 2024-02-22"
+   },
+   "patrimonioControladores": {
+    "v": 190965000000,
+    "f": "calculado: patrimonio consolidado (dfp_cia_aberta_2023.zip > dfp_cia_aberta_BPP_con_2023.csv · conta 2.03 (Patrimônio Líquido Consolidado) · em 2023-12-31 · versao 1 · entregue em 2024-02-22) - participacao dos nao controladores (dfp_cia_aberta_2023.zip > dfp_cia_aberta_BPP_con_2023.csv · conta 2.03.09 (Participação dos Acionistas Não Controladores) · em 2023-12-31 · versao 1 · entregue em 2024-02-22)"
+   },
+   "dividaBruta": {
+    "v": 67404000000,
+    "f": "dfp_cia_aberta_2023.zip > dfp_cia_aberta_BPP_con_2023.csv · contas 2.01.04 + 2.02.01 (Empréstimos e Financiamentos, circulante + nao circulante; inclui debentures e arrendamento quando a empresa os lanca ai) · em 2023-12-31 · versao 1 · entregue em 2024-02-22"
+   },
+   "dividaComponentes": [
+    {
+     "conta": "2.01.04.01",
+     "nome": "Empréstimos e Financiamentos",
+     "v": 3986000000
+    },
+    {
+     "conta": "2.01.04.02",
+     "nome": "Debêntures",
+     "v": 0
+    },
+    {
+     "conta": "2.01.04.03",
+     "nome": "Financiamento por Arrendamento",
+     "v": 954000000
+    },
+    {
+     "conta": "2.02.01.01",
+     "nome": "Empréstimos e Financiamentos",
+     "v": 56389000000
+    },
+    {
+     "conta": "2.02.01.02",
+     "nome": "Debêntures",
+     "v": 0
+    },
+    {
+     "conta": "2.02.01.03",
+     "nome": "Financiamento por Arrendamento",
+     "v": 6075000000
+    }
+   ],
+   "caixa": {
+    "v": 17724000000,
+    "f": "dfp_cia_aberta_2023.zip > dfp_cia_aberta_BPA_con_2023.csv · contas 1.01.01 (Caixa e Equivalentes de Caixa) + 1.01.02 (Aplicações Financeiras) · em 2023-12-31 · versao 1 · entregue em 2024-02-22"
+   },
+   "dividaLiquida": {
+    "v": 49680000000,
+    "f": "calculado: divida bruta - caixa e aplicacoes financeiras circulantes"
+   },
+   "ebitda": {
+    "v": 80572000000,
+    "f": "calculado: EBIT (DRE 3.05) + depreciacao e amortizacao (DFC)"
+   },
+   "ebitdaAjustado": null,
+   "margens": {
+    "bruta": {
+     "v": 0.423183,
+     "f": "calculado: lucro bruto / receita"
+    },
+    "ebit": {
+     "v": 0.313708,
+     "f": "calculado: EBIT / receita"
+    },
+    "ebitda": {
+     "v": 0.387243,
+     "f": "calculado: EBITDA / receita"
+    },
+    "liquida": {
+     "v": 0.194909,
+     "f": "calculado: lucro liquido consolidado / receita"
+    },
+    "liquidaControladores": {
+     "v": 0.191958,
+     "f": "calculado: lucro dos controladores / receita"
+    }
+   },
+   "acoes": {
+    "on": 4299854000,
+    "pn": 0,
+    "total": 4299854000,
+    "tesouraria": 239153000,
+    "f": "dfp_cia_aberta_2023.zip > dfp_cia_aberta_composicao_capital_2023.csv · composicao do capital em 2023-12-31 · versao 1 · entregue em 2024-02-22 · acoes em circulacao = capital integralizado - tesouraria · quantidades entregues em milhares (conferido com o LPA da DRE): multiplicado por 1.000"
+   },
+   "lpa": {
+    "v": 9.288687,
+    "f": "calculado: lucro dos controladores / acoes em circulacao (ON+PN) na data-base"
+   },
+   "vpa": {
+    "v": 44.411973,
+    "f": "calculado: patrimonio dos controladores / acoes em circulacao (ON+PN) na data-base"
+   },
+   "roe": {
+    "v": 0.209148,
+    "f": "calculado: lucro dos controladores / patrimonio dos controladores no fim do periodo"
+   },
+   "divLiqEbitda": {
+    "v": 0.616591,
+    "f": "calculado: divida liquida 49680000000 (divida bruta - caixa e aplicacoes financeiras circulantes) / EBITDA estrito (EBIT + D&A) 80572000000"
+   },
+   "dpa": {
+    "v": 0,
+    "f": "calculado: proventos declarados (dfp_cia_aberta_2023.zip > dfp_cia_aberta_DVA_con_2023.csv · DVA contas 7.08.04.01 (Juros sobre o Capital Próprio: 0) + 7.08.04.02 (Dividendos: 0) · 2023-01-01 a 2023-12-31 · versao 1 · entregue em 2024-02-22 · proventos atribuidos ao resultado do exercicio (como publicado na DVA; a DVA fecha: itens = 7.08.04)) / acoes em circulacao na data-base (4299854000)"
+   },
+   "payout": {
+    "v": 0,
+    "f": "calculado: proventos declarados / lucro dos controladores (dfp_cia_aberta_2023.zip > dfp_cia_aberta_DRE_con_2023.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2023-01-01 a 2023-12-31 · versao 1 · entregue em 2024-02-22)"
+   },
+   "roic": {
+    "v": 0.173704,
+    "f": "calculado: EBIT x (1 - 34% aliquota nominal IRPJ+CSLL) / (patrimonio consolidado + divida liquida) no fim do periodo"
+   }
+  },
+  {
+   "ano": 2024,
+   "dtFim": "2024-12-31",
+   "receita": {
+    "v": 206005000000,
+    "f": "dfp_cia_aberta_2024.zip > dfp_cia_aberta_DRE_con_2024.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2024-01-01 a 2024-12-31 · versao 3 · entregue em 2025-03-17"
+   },
+   "custo": {
+    "v": -131318000000,
+    "f": "dfp_cia_aberta_2024.zip > dfp_cia_aberta_DRE_con_2024.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2024-01-01 a 2024-12-31 · versao 3 · entregue em 2025-03-17"
+   },
+   "lucroBruto": {
+    "v": 74687000000,
+    "f": "dfp_cia_aberta_2024.zip > dfp_cia_aberta_DRE_con_2024.csv · conta 3.03 (Resultado Bruto) · 2024-01-01 a 2024-12-31 · versao 3 · entregue em 2025-03-17"
+   },
+   "ebit": {
+    "v": 55459000000,
+    "f": "dfp_cia_aberta_2024.zip > dfp_cia_aberta_DRE_con_2024.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2024-01-01 a 2024-12-31 · versao 3 · entregue em 2025-03-17"
+   },
+   "resultadoFinanceiro": {
+    "v": -21235000000,
+    "f": "dfp_cia_aberta_2024.zip > dfp_cia_aberta_DRE_con_2024.csv · conta 3.06 (Resultado Financeiro) · 2024-01-01 a 2024-12-31 · versao 3 · entregue em 2025-03-17"
+   },
+   "lair": {
+    "v": 34224000000,
+    "f": "dfp_cia_aberta_2024.zip > dfp_cia_aberta_DRE_con_2024.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2024-01-01 a 2024-12-31 · versao 3 · entregue em 2025-03-17"
+   },
+   "ir": {
+    "v": -3793000000,
+    "f": "dfp_cia_aberta_2024.zip > dfp_cia_aberta_DRE_con_2024.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2024-01-01 a 2024-12-31 · versao 3 · entregue em 2025-03-17"
+   },
+   "lucroConsolidado": {
+    "v": 30431000000,
+    "f": "dfp_cia_aberta_2024.zip > dfp_cia_aberta_DRE_con_2024.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2024-01-01 a 2024-12-31 · versao 3 · entregue em 2025-03-17"
+   },
+   "lucroControladores": {
+    "v": 31592000000,
+    "f": "dfp_cia_aberta_2024.zip > dfp_cia_aberta_DRE_con_2024.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2024-01-01 a 2024-12-31 · versao 3 · entregue em 2025-03-17"
+   },
+   "lucroNaoControladores": {
+    "v": -1161000000,
+    "f": "dfp_cia_aberta_2024.zip > dfp_cia_aberta_DRE_con_2024.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2024-01-01 a 2024-12-31 · versao 3 · entregue em 2025-03-17"
+   },
+   "lpaReportado": {
+    "on": null,
+    "pn": {
+     "v": 7.39,
+     "f": "dfp_cia_aberta_2024.zip > dfp_cia_aberta_DRE_con_2024.csv · conta 3.99.01.02 (ON) · 2024-01-01 a 2024-12-31 · versao 3 · entregue em 2025-03-17"
+    }
+   },
+   "da": {
+    "v": 16525000000,
+    "f": "dfp_cia_aberta_2024.zip > dfp_cia_aberta_DFC_MI_con_2024.csv · contas 6.01.01.06 Depreciação, amortização e exaustão · 2024-01-01 a 2024-12-31 · versao 3 · entregue em 2025-03-17"
+   },
+   "exaustaoBiologica": null,
+   "vjAtivosBiologicos": null,
+   "proventosDeclarados": {
+    "v": 0,
+    "f": "dfp_cia_aberta_2024.zip > dfp_cia_aberta_DVA_con_2024.csv · DVA contas 7.08.04.01 (Juros sobre o Capital Próprio: 0) + 7.08.04.02 (Dividendos: 0) · 2024-01-01 a 2024-12-31 · versao 3 · entregue em 2025-03-17 · proventos atribuidos ao resultado do exercicio (como publicado na DVA; a DVA fecha: itens = 7.08.04)"
+   },
+   "dividendosPagos": {
+    "v": 20663000000,
+    "f": "dfp_cia_aberta_2024.zip > dfp_cia_aberta_DFC_MI_con_2024.csv · DFC 6.03.04 Dividendos/JCP Pagos a Acionistas · 2024-01-01 a 2024-12-31 · versao 3 · entregue em 2025-03-17 · dinheiro pago no ano (inclui dividendos declarados antes e pagos a nao controladores)"
+   },
+   "ativoTotal": {
+    "v": 496325000000,
+    "f": "dfp_cia_aberta_2024.zip > dfp_cia_aberta_BPA_con_2024.csv · conta 1 (Ativo Total) · em 2024-12-31 · versao 3 · entregue em 2025-03-17"
+   },
+   "patrimonioConsolidado": {
+    "v": 213720000000,
+    "f": "dfp_cia_aberta_2024.zip > dfp_cia_aberta_BPP_con_2024.csv · conta 2.03 (Patrimônio Líquido Consolidado) · em 2024-12-31 · versao 3 · entregue em 2025-03-17"
+   },
+   "patrimonioNaoControladores": {
+    "v": 6948000000,
+    "f": "dfp_cia_aberta_2024.zip > dfp_cia_aberta_BPP_con_2024.csv · conta 2.03.09 (Participação dos Acionistas Não Controladores) · em 2024-12-31 · versao 3 · entregue em 2025-03-17"
+   },
+   "patrimonioControladores": {
+    "v": 206772000000,
+    "f": "calculado: patrimonio consolidado (dfp_cia_aberta_2024.zip > dfp_cia_aberta_BPP_con_2024.csv · conta 2.03 (Patrimônio Líquido Consolidado) · em 2024-12-31 · versao 3 · entregue em 2025-03-17) - participacao dos nao controladores (dfp_cia_aberta_2024.zip > dfp_cia_aberta_BPP_con_2024.csv · conta 2.03.09 (Participação dos Acionistas Não Controladores) · em 2024-12-31 · versao 3 · entregue em 2025-03-17)"
+   },
+   "dividaBruta": {
+    "v": 96012000000,
+    "f": "dfp_cia_aberta_2024.zip > dfp_cia_aberta_BPP_con_2024.csv · contas 2.01.04 + 2.02.01 (Empréstimos e Financiamentos, circulante + nao circulante; inclui debentures e arrendamento quando a empresa os lanca ai) · em 2024-12-31 · versao 3 · entregue em 2025-03-17"
+   },
+   "dividaComponentes": [
+    {
+     "conta": "2.01.04.01",
+     "nome": "Empréstimos e Financiamentos",
+     "v": 6316000000
+    },
+    {
+     "conta": "2.01.04.02",
+     "nome": "Debêntures",
+     "v": 0
+    },
+    {
+     "conta": "2.01.04.03",
+     "nome": "Financiamento por Arrendamento",
+     "v": 907000000
+    },
+    {
+     "conta": "2.02.01.01",
+     "nome": "Empréstimos e Financiamentos",
+     "v": 85282000000
+    },
+    {
+     "conta": "2.02.01.02",
+     "nome": "Debêntures",
+     "v": 0
+    },
+    {
+     "conta": "2.02.01.03",
+     "nome": "Financiamento por Arrendamento",
+     "v": 3507000000
+    }
+   ],
+   "caixa": {
+    "v": 31002000000,
+    "f": "dfp_cia_aberta_2024.zip > dfp_cia_aberta_BPA_con_2024.csv · contas 1.01.01 (Caixa e Equivalentes de Caixa) + 1.01.02 (Aplicações Financeiras) · em 2024-12-31 · versao 3 · entregue em 2025-03-17"
+   },
+   "dividaLiquida": {
+    "v": 65010000000,
+    "f": "calculado: divida bruta - caixa e aplicacoes financeiras circulantes"
+   },
+   "ebitda": {
+    "v": 71984000000,
+    "f": "calculado: EBIT (DRE 3.05) + depreciacao e amortizacao (DFC)"
+   },
+   "ebitdaAjustado": null,
+   "margens": {
+    "bruta": {
+     "v": 0.362549,
+     "f": "calculado: lucro bruto / receita"
+    },
+    "ebit": {
+     "v": 0.269212,
+     "f": "calculado: EBIT / receita"
+    },
+    "ebitda": {
+     "v": 0.349428,
+     "f": "calculado: EBITDA / receita"
+    },
+    "liquida": {
+     "v": 0.14772,
+     "f": "calculado: lucro liquido consolidado / receita"
+    },
+    "liquidaControladores": {
+     "v": 0.153356,
+     "f": "calculado: lucro dos controladores / receita"
+    }
+   },
+   "acoes": {
+    "on": 4268720000,
+    "pn": 0,
+    "total": 4268720000,
+    "tesouraria": 270288000,
+    "f": "dfp_cia_aberta_2024.zip > dfp_cia_aberta_composicao_capital_2024.csv · composicao do capital em 2024-12-31 · versao 3 · entregue em 2025-03-17 · acoes em circulacao = capital integralizado - tesouraria · quantidades entregues em milhares (conferido com o LPA da DRE): multiplicado por 1.000"
+   },
+   "lpa": {
+    "v": 7.400813,
+    "f": "calculado: lucro dos controladores / acoes em circulacao (ON+PN) na data-base"
+   },
+   "vpa": {
+    "v": 48.438876,
+    "f": "calculado: patrimonio dos controladores / acoes em circulacao (ON+PN) na data-base"
+   },
+   "roe": {
+    "v": 0.152787,
+    "f": "calculado: lucro dos controladores / patrimonio dos controladores no fim do periodo"
+   },
+   "divLiqEbitda": {
+    "v": 0.903117,
+    "f": "calculado: divida liquida 65010000000 (divida bruta - caixa e aplicacoes financeiras circulantes) / EBITDA estrito (EBIT + D&A) 71984000000"
+   },
+   "dpa": {
+    "v": 0,
+    "f": "calculado: proventos declarados (dfp_cia_aberta_2024.zip > dfp_cia_aberta_DVA_con_2024.csv · DVA contas 7.08.04.01 (Juros sobre o Capital Próprio: 0) + 7.08.04.02 (Dividendos: 0) · 2024-01-01 a 2024-12-31 · versao 3 · entregue em 2025-03-17 · proventos atribuidos ao resultado do exercicio (como publicado na DVA; a DVA fecha: itens = 7.08.04)) / acoes em circulacao na data-base (4268720000)"
+   },
+   "payout": {
+    "v": 0,
+    "f": "calculado: proventos declarados / lucro dos controladores (dfp_cia_aberta_2024.zip > dfp_cia_aberta_DRE_con_2024.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2024-01-01 a 2024-12-31 · versao 3 · entregue em 2025-03-17)"
+   },
+   "roic": {
+    "v": 0.13132,
+    "f": "calculado: EBIT x (1 - 34% aliquota nominal IRPJ+CSLL) / (patrimonio consolidado + divida liquida) no fim do periodo"
+   }
+  },
+  {
+   "ano": 2025,
+   "dtFim": "2025-12-31",
+   "receita": {
+    "v": 213595000000,
+    "f": "dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12"
+   },
+   "custo": {
+    "v": -138887000000,
+    "f": "dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12"
+   },
+   "lucroBruto": {
+    "v": 74708000000,
+    "f": "dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.03 (Resultado Bruto) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12"
+   },
+   "ebit": {
+    "v": 31969000000,
+    "f": "dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12"
+   },
+   "resultadoFinanceiro": {
+    "v": -5276000000,
+    "f": "dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.06 (Resultado Financeiro) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12"
+   },
+   "lair": {
+    "v": 26693000000,
+    "f": "dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12"
+   },
+   "ir": {
+    "v": -14882000000,
+    "f": "dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12"
+   },
+   "lucroConsolidado": {
+    "v": 11811000000,
+    "f": "dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12"
+   },
+   "lucroControladores": {
+    "v": 13814000000,
+    "f": "dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12"
+   },
+   "lucroNaoControladores": {
+    "v": -2003000000,
+    "f": "dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12"
+   },
+   "lpaReportado": {
+    "on": null,
+    "pn": {
+     "v": 3.24,
+     "f": "dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.99.01.02 (ON) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12"
+    }
+   },
+   "da": {
+    "v": 17306000000,
+    "f": "dfp_cia_aberta_2025.zip > dfp_cia_aberta_DFC_MI_con_2025.csv · contas 6.01.01.06 Depreciação, amortização e exaustão · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12"
+   },
+   "exaustaoBiologica": null,
+   "vjAtivosBiologicos": null,
+   "proventosDeclarados": {
+    "v": 0,
+    "f": "dfp_cia_aberta_2025.zip > dfp_cia_aberta_DVA_con_2025.csv · DVA contas 7.08.04.01 (Juros sobre o Capital Próprio: 0) + 7.08.04.02 (Dividendos: 0) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12 · proventos atribuidos ao resultado do exercicio (como publicado na DVA; a DVA fecha: itens = 7.08.04)"
+   },
+   "dividendosPagos": {
+    "v": 19971000000,
+    "f": "dfp_cia_aberta_2025.zip > dfp_cia_aberta_DFC_MI_con_2025.csv · DFC 6.03.04 Dividendos/JCP Pagos a Acionistas · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12 · dinheiro pago no ano (inclui dividendos declarados antes e pagos a nao controladores)"
+   },
+   "ativoTotal": {
+    "v": 476094000000,
+    "f": "dfp_cia_aberta_2025.zip > dfp_cia_aberta_BPA_con_2025.csv · conta 1 (Ativo Total) · em 2025-12-31 · versao 2 · entregue em 2026-03-12"
+   },
+   "patrimonioConsolidado": {
+    "v": 188926000000,
+    "f": "dfp_cia_aberta_2025.zip > dfp_cia_aberta_BPP_con_2025.csv · conta 2.03 (Patrimônio Líquido Consolidado) · em 2025-12-31 · versao 2 · entregue em 2026-03-12"
+   },
+   "patrimonioNaoControladores": {
+    "v": 4627000000,
+    "f": "dfp_cia_aberta_2025.zip > dfp_cia_aberta_BPP_con_2025.csv · conta 2.03.09 (Participação dos Acionistas Não Controladores) · em 2025-12-31 · versao 2 · entregue em 2026-03-12"
+   },
+   "patrimonioControladores": {
+    "v": 184299000000,
+    "f": "calculado: patrimonio consolidado (dfp_cia_aberta_2025.zip > dfp_cia_aberta_BPP_con_2025.csv · conta 2.03 (Patrimônio Líquido Consolidado) · em 2025-12-31 · versao 2 · entregue em 2026-03-12) - participacao dos nao controladores (dfp_cia_aberta_2025.zip > dfp_cia_aberta_BPP_con_2025.csv · conta 2.03.09 (Participação dos Acionistas Não Controladores) · em 2025-12-31 · versao 2 · entregue em 2026-03-12)"
+   },
+   "dividaBruta": {
+    "v": 103457000000,
+    "f": "dfp_cia_aberta_2025.zip > dfp_cia_aberta_BPP_con_2025.csv · contas 2.01.04 + 2.02.01 (Empréstimos e Financiamentos, circulante + nao circulante; inclui debentures e arrendamento quando a empresa os lanca ai) · em 2025-12-31 · versao 2 · entregue em 2026-03-12"
+   },
+   "dividaComponentes": [
+    {
+     "conta": "2.01.04.01",
+     "nome": "Empréstimos e Financiamentos",
+     "v": 2847000000
+    },
+    {
+     "conta": "2.01.04.02",
+     "nome": "Debêntures",
+     "v": 0
+    },
+    {
+     "conta": "2.01.04.03",
+     "nome": "Financiamento por Arrendamento",
+     "v": 884000000
+    },
+    {
+     "conta": "2.02.01.01",
+     "nome": "Empréstimos e Financiamentos",
+     "v": 96932000000
+    },
+    {
+     "conta": "2.02.01.02",
+     "nome": "Debêntures",
+     "v": 0
+    },
+    {
+     "conta": "2.02.01.03",
+     "nome": "Financiamento por Arrendamento",
+     "v": 2794000000
+    }
+   ],
+   "caixa": {
+    "v": 41629000000,
+    "f": "dfp_cia_aberta_2025.zip > dfp_cia_aberta_BPA_con_2025.csv · contas 1.01.01 (Caixa e Equivalentes de Caixa) + 1.01.02 (Aplicações Financeiras) · em 2025-12-31 · versao 2 · entregue em 2026-03-12"
+   },
+   "dividaLiquida": {
+    "v": 61828000000,
+    "f": "calculado: divida bruta - caixa e aplicacoes financeiras circulantes"
+   },
+   "ebitda": {
+    "v": 49275000000,
+    "f": "calculado: EBIT (DRE 3.05) + depreciacao e amortizacao (DFC)"
+   },
+   "ebitdaAjustado": null,
+   "margens": {
+    "bruta": {
+     "v": 0.349765,
+     "f": "calculado: lucro bruto / receita"
+    },
+    "ebit": {
+     "v": 0.149671,
+     "f": "calculado: EBIT / receita"
+    },
+    "ebitda": {
+     "v": 0.230694,
+     "f": "calculado: EBITDA / receita"
+    },
+    "liquida": {
+     "v": 0.055296,
+     "f": "calculado: lucro liquido consolidado / receita"
+    },
+    "liquidaControladores": {
+     "v": 0.064674,
+     "f": "calculado: lucro dos controladores / receita"
+    }
+   },
+   "acoes": {
+    "on": 4268779000,
+    "pn": 0,
+    "total": 4268779000,
+    "tesouraria": 270228000,
+    "f": "dfp_cia_aberta_2025.zip > dfp_cia_aberta_composicao_capital_2025.csv · composicao do capital em 2025-12-31 · versao 2 · entregue em 2026-03-12 · acoes em circulacao = capital integralizado - tesouraria · quantidades entregues em milhares (conferido com o LPA da DRE): multiplicado por 1.000"
+   },
+   "lpa": {
+    "v": 3.236054,
+    "f": "calculado: lucro dos controladores / acoes em circulacao (ON+PN) na data-base"
+   },
+   "vpa": {
+    "v": 43.173704,
+    "f": "calculado: patrimonio dos controladores / acoes em circulacao (ON+PN) na data-base"
+   },
+   "roe": {
+    "v": 0.074954,
+    "f": "calculado: lucro dos controladores / patrimonio dos controladores no fim do periodo"
+   },
+   "divLiqEbitda": {
+    "v": 1.254754,
+    "f": "calculado: divida liquida 61828000000 (divida bruta - caixa e aplicacoes financeiras circulantes) / EBITDA estrito (EBIT + D&A) 49275000000"
+   },
+   "dpa": {
+    "v": 0,
+    "f": "calculado: proventos declarados (dfp_cia_aberta_2025.zip > dfp_cia_aberta_DVA_con_2025.csv · DVA contas 7.08.04.01 (Juros sobre o Capital Próprio: 0) + 7.08.04.02 (Dividendos: 0) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12 · proventos atribuidos ao resultado do exercicio (como publicado na DVA; a DVA fecha: itens = 7.08.04)) / acoes em circulacao na data-base (4268779000)"
+   },
+   "payout": {
+    "v": 0,
+    "f": "calculado: proventos declarados / lucro dos controladores (dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12)"
+   },
+   "roic": {
+    "v": 0.084144,
+    "f": "calculado: EBIT x (1 - 34% aliquota nominal IRPJ+CSLL) / (patrimonio consolidado + divida liquida) no fim do periodo"
+   }
+  }
+ ],
+ "ttm": {
+  "tipo": "12 meses ate 2026-09-30 = ano 2025 + acumulado 9 meses de 2026 - acumulado 9 meses de 2025",
+  "dtFim": "2026-09-30",
+  "receita": {
+   "v": 215830000000,
+   "f": "calculado: + 2025 [dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12] + 9m2026 [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2026-01-01 a 2026-09-30 · versao 2 · entregue em 2026-10-29] - 9m2025 [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30]"
+  },
+  "custo": {
+   "v": -146632000000,
+   "f": "calculado: + 2025 [dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12] + 9m2026 [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2026-01-01 a 2026-09-30 · versao 2 · entregue em 2026-10-29] - 9m2025 [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30]"
+  },
+  "lucroBruto": {
+   "v": 69198000000,
+   "f": "calculado: + 2025 [dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.03 (Resultado Bruto) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12] + 9m2026 [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.03 (Resultado Bruto) · 2026-01-01 a 2026-09-30 · versao 2 · entregue em 2026-10-29] - 9m2025 [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.03 (Resultado Bruto) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30]"
+  },
+  "ebit": {
+   "v": 25203000000,
+   "f": "calculado: + 2025 [dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12] + 9m2026 [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2026-01-01 a 2026-09-30 · versao 2 · entregue em 2026-10-29] - 9m2025 [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30]"
+  },
+  "resultadoFinanceiro": {
+   "v": -7143000000,
+   "f": "calculado: + 2025 [dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.06 (Resultado Financeiro) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12] + 9m2026 [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.06 (Resultado Financeiro) · 2026-01-01 a 2026-09-30 · versao 2 · entregue em 2026-10-29] - 9m2025 [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.06 (Resultado Financeiro) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30]"
+  },
+  "lair": {
+   "v": 18060000000,
+   "f": "calculado: + 2025 [dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12] + 9m2026 [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2026-01-01 a 2026-09-30 · versao 2 · entregue em 2026-10-29] - 9m2025 [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30]"
+  },
+  "ir": {
+   "v": -17504000000,
+   "f": "calculado: + 2025 [dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12] + 9m2026 [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2026-01-01 a 2026-09-30 · versao 2 · entregue em 2026-10-29] - 9m2025 [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30]"
+  },
+  "lucroConsolidado": {
+   "v": 556000000,
+   "f": "calculado: + 2025 [dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12] + 9m2026 [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2026-01-01 a 2026-09-30 · versao 2 · entregue em 2026-10-29] - 9m2025 [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30]"
+  },
+  "lucroControladores": {
+   "v": 2188000000,
+   "f": "calculado: + 2025 [dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12] + 9m2026 [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2026-01-01 a 2026-09-30 · versao 2 · entregue em 2026-10-29] - 9m2025 [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30]"
+  },
+  "lucroNaoControladores": {
+   "v": -1632000000,
+   "f": "calculado: + 2025 [dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12] + 9m2026 [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2026-01-01 a 2026-09-30 · versao 2 · entregue em 2026-10-29] - 9m2025 [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30]"
+  },
+  "da": {
+   "v": 18443000000,
+   "f": "calculado: + 2025 [dfp_cia_aberta_2025.zip > dfp_cia_aberta_DFC_MI_con_2025.csv · contas 6.01.01.06 Depreciação, amortização e exaustão · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12] + 9m2026 [itr_cia_aberta_2026.zip > itr_cia_aberta_DFC_MI_con_2026.csv · contas 6.01.01.06 Depreciação, amortização e exaustão · 2026-01-01 a 2026-09-30 · versao 2 · entregue em 2026-10-29] - 9m2025 [itr_cia_aberta_2025.zip > itr_cia_aberta_DFC_MI_con_2025.csv · contas 6.01.01.06 Depreciação, amortização e exaustão · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30]"
+  },
+  "exaustaoBiologica": null,
+  "vjAtivosBiologicos": null,
+  "ativoTotal": {
+   "v": 458197000000,
+   "f": "itr_cia_aberta_2026.zip > itr_cia_aberta_BPA_con_2026.csv · conta 1 (Ativo Total) · em 2026-09-30 · versao 2 · entregue em 2026-10-29"
+  },
+  "patrimonioConsolidado": {
+   "v": 199718000000,
+   "f": "itr_cia_aberta_2026.zip > itr_cia_aberta_BPP_con_2026.csv · conta 2.03 (Patrimônio Líquido Consolidado) · em 2026-09-30 · versao 2 · entregue em 2026-10-29"
+  },
+  "patrimonioNaoControladores": {
+   "v": 4960000000,
+   "f": "itr_cia_aberta_2026.zip > itr_cia_aberta_BPP_con_2026.csv · conta 2.03.09 (Participação dos Acionistas Não Controladores) · em 2026-09-30 · versao 2 · entregue em 2026-10-29"
+  },
+  "patrimonioControladores": {
+   "v": 194758000000,
+   "f": "calculado: patrimonio consolidado (itr_cia_aberta_2026.zip > itr_cia_aberta_BPP_con_2026.csv · conta 2.03 (Patrimônio Líquido Consolidado) · em 2026-09-30 · versao 2 · entregue em 2026-10-29) - participacao dos nao controladores (itr_cia_aberta_2026.zip > itr_cia_aberta_BPP_con_2026.csv · conta 2.03.09 (Participação dos Acionistas Não Controladores) · em 2026-09-30 · versao 2 · entregue em 2026-10-29)"
+  },
+  "dividaBruta": {
+   "v": 93944000000,
+   "f": "itr_cia_aberta_2026.zip > itr_cia_aberta_BPP_con_2026.csv · contas 2.01.04 + 2.02.01 (Empréstimos e Financiamentos, circulante + nao circulante; inclui debentures e arrendamento quando a empresa os lanca ai) · em 2026-09-30 · versao 2 · entregue em 2026-10-29"
+  },
+  "dividaComponentes": [
+   {
+    "conta": "2.01.04.01",
+    "nome": "Empréstimos e Financiamentos",
+    "v": 6164000000
+   },
+   {
+    "conta": "2.01.04.02",
+    "nome": "Debêntures",
+    "v": 0
+   },
+   {
+    "conta": "2.01.04.03",
+    "nome": "Financiamento por Arrendamento",
+    "v": 834000000
+   },
+   {
+    "conta": "2.02.01.01",
+    "nome": "Empréstimos e Financiamentos",
+    "v": 84663000000
+   },
+   {
+    "conta": "2.02.01.02",
+    "nome": "Debêntures",
+    "v": 0
+   },
+   {
+    "conta": "2.02.01.03",
+    "nome": "Financiamento por Arrendamento",
+    "v": 2283000000
+   }
+  ],
+  "caixa": {
+   "v": 26094000000,
+   "f": "itr_cia_aberta_2026.zip > itr_cia_aberta_BPA_con_2026.csv · contas 1.01.01 (Caixa e Equivalentes de Caixa) + 1.01.02 (Aplicações Financeiras) · em 2026-09-30 · versao 2 · entregue em 2026-10-29"
+  },
+  "dividaLiquida": {
+   "v": 67850000000,
+   "f": "calculado: divida bruta - caixa e aplicacoes financeiras circulantes"
+  },
+  "ebitda": {
+   "v": 43646000000,
+   "f": "calculado: EBIT (DRE 3.05) + depreciacao e amortizacao (DFC)"
+  },
+  "ebitdaAjustado": null,
+  "margens": {
+   "bruta": {
+    "v": 0.320613,
+    "f": "calculado: lucro bruto / receita"
+   },
+   "ebit": {
+    "v": 0.116772,
+    "f": "calculado: EBIT / receita"
+   },
+   "ebitda": {
+    "v": 0.202224,
+    "f": "calculado: EBITDA / receita"
+   },
+   "liquida": {
+    "v": 0.002576,
+    "f": "calculado: lucro liquido consolidado / receita"
+   },
+   "liquidaControladores": {
+    "v": 0.010138,
+    "f": "calculado: lucro dos controladores / receita"
+   }
+  },
+  "acoes": {
+   "on": 4072366000,
+   "pn": 0,
+   "total": 4072366000,
+   "tesouraria": 183396000,
+   "f": "itr_cia_aberta_2026.zip > itr_cia_aberta_composicao_capital_2026.csv · composicao do capital em 2026-09-30 · versao 2 · entregue em 2026-10-29 · acoes em circulacao = capital integralizado - tesouraria · quantidades entregues em milhares (conferido com o LPA da DRE): multiplicado por 1.000"
+  },
+  "lpa": {
+   "v": 0.53728,
+   "f": "calculado: lucro dos controladores / acoes em circulacao (ON+PN) na data-base"
+  },
+  "vpa": {
+   "v": 47.824287,
+   "f": "calculado: patrimonio dos controladores / acoes em circulacao (ON+PN) na data-base"
+  },
+  "roe": {
+   "v": 0.011234,
+   "f": "calculado: lucro dos controladores / patrimonio dos controladores no fim do periodo"
+  },
+  "divLiqEbitda": {
+   "v": 1.554553,
+   "f": "calculado: divida liquida 67850000000 (divida bruta - caixa e aplicacoes financeiras circulantes) / EBITDA estrito (EBIT + D&A) 43646000000"
+  },
+  "roic": {
+   "v": 0.062167,
+   "f": "calculado: EBIT x (1 - 34% aliquota nominal IRPJ+CSLL) / (patrimonio consolidado + divida liquida) no fim do periodo"
+  }
+ },
+ "trimestres": [
+  {
+   "trimestre": "1T24",
+   "dtFim": "2024-03-31",
+   "inicio": "2024-01-01",
+   "receita": {
+    "v": 41891000000,
+    "f": "itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2024-01-01 a 2024-03-31 · versao 2 · entregue em 2025-04-25"
+   },
+   "custo": {
+    "v": -26594000000,
+    "f": "itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2024-01-01 a 2024-03-31 · versao 2 · entregue em 2025-04-25"
+   },
+   "lucroBruto": {
+    "v": 15297000000,
+    "f": "itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.03 (Resultado Bruto) · 2024-01-01 a 2024-03-31 · versao 2 · entregue em 2025-04-25"
+   },
+   "ebit": {
+    "v": 12726000000,
+    "f": "itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2024-01-01 a 2024-03-31 · versao 2 · entregue em 2025-04-25"
+   },
+   "resultadoFinanceiro": {
+    "v": -2179000000,
+    "f": "itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.06 (Resultado Financeiro) · 2024-01-01 a 2024-03-31 · versao 2 · entregue em 2025-04-25"
+   },
+   "lair": {
+    "v": 10547000000,
+    "f": "itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2024-01-01 a 2024-03-31 · versao 2 · entregue em 2025-04-25"
+   },
+   "ir": {
+    "v": -2215000000,
+    "f": "itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2024-01-01 a 2024-03-31 · versao 2 · entregue em 2025-04-25"
+   },
+   "lucroConsolidado": {
+    "v": 8332000000,
+    "f": "itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2024-01-01 a 2024-03-31 · versao 2 · entregue em 2025-04-25"
+   },
+   "lucroControladores": {
+    "v": 8291000000,
+    "f": "itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2024-01-01 a 2024-03-31 · versao 2 · entregue em 2025-04-25"
+   },
+   "lucroNaoControladores": {
+    "v": 41000000,
+    "f": "itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2024-01-01 a 2024-03-31 · versao 2 · entregue em 2025-04-25"
+   },
+   "da": {
+    "v": 3540000000,
+    "f": "itr_cia_aberta_2025.zip > itr_cia_aberta_DFC_MI_con_2025.csv · contas 6.01.01.06 Depreciação, amortização e exaustão · 2024-01-01 a 2024-03-31 · versao 2 · entregue em 2025-04-25"
+   },
+   "exaustaoBiologica": null,
+   "vjAtivosBiologicos": null,
+   "ebitda": {
+    "v": 16266000000,
+    "f": "calculado: EBIT (DRE 3.05) + depreciacao e amortizacao (DFC)"
+   },
+   "ebitdaAjustado": null,
+   "margens": {
+    "bruta": {
+     "v": 0.365162,
+     "f": "calculado: lucro bruto / receita"
+    },
+    "ebit": {
+     "v": 0.303788,
+     "f": "calculado: EBIT / receita"
+    },
+    "ebitda": {
+     "v": 0.388293,
+     "f": "calculado: EBITDA / receita"
+    },
+    "liquida": {
+     "v": 0.198897,
+     "f": "calculado: lucro liquido consolidado / receita"
+    },
+    "liquidaControladores": {
+     "v": 0.197918,
+     "f": "calculado: lucro dos controladores / receita"
+    }
+   }
+  },
+  {
+   "trimestre": "2T24",
+   "dtFim": "2024-06-30",
+   "inicio": "2024-04-01",
+   "receita": {
+    "v": 51735000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2024-01-01 a 2024-06-30 · versao 1 · entregue em 2025-07-31] - 3m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2024-01-01 a 2024-03-31 · versao 2 · entregue em 2025-04-25]"
+   },
+   "custo": {
+    "v": -33134000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2024-01-01 a 2024-06-30 · versao 1 · entregue em 2025-07-31] - 3m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2024-01-01 a 2024-03-31 · versao 2 · entregue em 2025-04-25]"
+   },
+   "lucroBruto": {
+    "v": 18601000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.03 (Resultado Bruto) · 2024-01-01 a 2024-06-30 · versao 1 · entregue em 2025-07-31] - 3m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.03 (Resultado Bruto) · 2024-01-01 a 2024-03-31 · versao 2 · entregue em 2025-04-25]"
+   },
+   "ebit": {
+    "v": 20963000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2024-01-01 a 2024-06-30 · versao 1 · entregue em 2025-07-31] - 3m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2024-01-01 a 2024-03-31 · versao 2 · entregue em 2025-04-25]"
+   },
+   "resultadoFinanceiro": {
+    "v": -6614000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.06 (Resultado Financeiro) · 2024-01-01 a 2024-06-30 · versao 1 · entregue em 2025-07-31] - 3m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.06 (Resultado Financeiro) · 2024-01-01 a 2024-03-31 · versao 2 · entregue em 2025-04-25]"
+   },
+   "lair": {
+    "v": 14349000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2024-01-01 a 2024-06-30 · versao 1 · entregue em 2025-07-31] - 3m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2024-01-01 a 2024-03-31 · versao 2 · entregue em 2025-04-25]"
+   },
+   "ir": {
+    "v": 237000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2024-01-01 a 2024-06-30 · versao 1 · entregue em 2025-07-31] - 3m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2024-01-01 a 2024-03-31 · versao 2 · entregue em 2025-04-25]"
+   },
+   "lucroConsolidado": {
+    "v": 14586000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2024-01-01 a 2024-06-30 · versao 1 · entregue em 2025-07-31] - 3m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2024-01-01 a 2024-03-31 · versao 2 · entregue em 2025-04-25]"
+   },
+   "lucroControladores": {
+    "v": 14592000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2024-01-01 a 2024-06-30 · versao 1 · entregue em 2025-07-31] - 3m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2024-01-01 a 2024-03-31 · versao 2 · entregue em 2025-04-25]"
+   },
+   "lucroNaoControladores": {
+    "v": -6000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2024-01-01 a 2024-06-30 · versao 1 · entregue em 2025-07-31] - 3m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2024-01-01 a 2024-03-31 · versao 2 · entregue em 2025-04-25]"
+   },
+   "da": {
+    "v": 4137000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DFC_MI_con_2025.csv · contas 6.01.01.05 Depreciação, amortização e exaustão · 2024-01-01 a 2024-06-30 · versao 1 · entregue em 2025-07-31] - 3m [itr_cia_aberta_2025.zip > itr_cia_aberta_DFC_MI_con_2025.csv · contas 6.01.01.06 Depreciação, amortização e exaustão · 2024-01-01 a 2024-03-31 · versao 2 · entregue em 2025-04-25]"
+   },
+   "exaustaoBiologica": null,
+   "vjAtivosBiologicos": null,
+   "ebitda": {
+    "v": 25100000000,
+    "f": "calculado: EBIT (DRE 3.05) + depreciacao e amortizacao (DFC)"
+   },
+   "ebitdaAjustado": null,
+   "margens": {
+    "bruta": {
+     "v": 0.359544,
+     "f": "calculado: lucro bruto / receita"
+    },
+    "ebit": {
+     "v": 0.4052,
+     "f": "calculado: EBIT / receita"
+    },
+    "ebitda": {
+     "v": 0.485165,
+     "f": "calculado: EBITDA / receita"
+    },
+    "liquida": {
+     "v": 0.281937,
+     "f": "calculado: lucro liquido consolidado / receita"
+    },
+    "liquidaControladores": {
+     "v": 0.282053,
+     "f": "calculado: lucro dos controladores / receita"
+    }
+   }
+  },
+  {
+   "trimestre": "3T24",
+   "dtFim": "2024-09-30",
+   "inicio": "2024-07-01",
+   "receita": {
+    "v": 52978000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2024-01-01 a 2024-09-30 · versao 1 · entregue em 2025-10-30] - 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2024-01-01 a 2024-06-30 · versao 1 · entregue em 2025-07-31]"
+   },
+   "custo": {
+    "v": -34827000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2024-01-01 a 2024-09-30 · versao 1 · entregue em 2025-10-30] - 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2024-01-01 a 2024-06-30 · versao 1 · entregue em 2025-07-31]"
+   },
+   "lucroBruto": {
+    "v": 18151000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.03 (Resultado Bruto) · 2024-01-01 a 2024-09-30 · versao 1 · entregue em 2025-10-30] - 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.03 (Resultado Bruto) · 2024-01-01 a 2024-06-30 · versao 1 · entregue em 2025-07-31]"
+   },
+   "ebit": {
+    "v": 17214000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2024-01-01 a 2024-09-30 · versao 1 · entregue em 2025-10-30] - 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2024-01-01 a 2024-06-30 · versao 1 · entregue em 2025-07-31]"
+   },
+   "resultadoFinanceiro": {
+    "v": -2072000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.06 (Resultado Financeiro) · 2024-01-01 a 2024-09-30 · versao 1 · entregue em 2025-10-30] - 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.06 (Resultado Financeiro) · 2024-01-01 a 2024-06-30 · versao 1 · entregue em 2025-07-31]"
+   },
+   "lair": {
+    "v": 15142000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2024-01-01 a 2024-09-30 · versao 1 · entregue em 2025-10-30] - 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2024-01-01 a 2024-06-30 · versao 1 · entregue em 2025-07-31]"
+   },
+   "ir": {
+    "v": -1871000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2024-01-01 a 2024-09-30 · versao 1 · entregue em 2025-10-30] - 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2024-01-01 a 2024-06-30 · versao 1 · entregue em 2025-07-31]"
+   },
+   "lucroConsolidado": {
+    "v": 13271000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2024-01-01 a 2024-09-30 · versao 1 · entregue em 2025-10-30] - 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2024-01-01 a 2024-06-30 · versao 1 · entregue em 2025-07-31]"
+   },
+   "lucroControladores": {
+    "v": 13386000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2024-01-01 a 2024-09-30 · versao 1 · entregue em 2025-10-30] - 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2024-01-01 a 2024-06-30 · versao 1 · entregue em 2025-07-31]"
+   },
+   "lucroNaoControladores": {
+    "v": -115000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2024-01-01 a 2024-09-30 · versao 1 · entregue em 2025-10-30] - 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2024-01-01 a 2024-06-30 · versao 1 · entregue em 2025-07-31]"
+   },
+   "da": {
+    "v": 4148000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DFC_MI_con_2025.csv · contas 6.01.01.06 Depreciação, amortização e exaustão · 2024-01-01 a 2024-09-30 · versao 1 · entregue em 2025-10-30] - 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DFC_MI_con_2025.csv · contas 6.01.01.05 Depreciação, amortização e exaustão · 2024-01-01 a 2024-06-30 · versao 1 · entregue em 2025-07-31]"
+   },
+   "exaustaoBiologica": null,
+   "vjAtivosBiologicos": null,
+   "ebitda": {
+    "v": 21362000000,
+    "f": "calculado: EBIT (DRE 3.05) + depreciacao e amortizacao (DFC)"
+   },
+   "ebitdaAjustado": null,
+   "margens": {
+    "bruta": {
+     "v": 0.342614,
+     "f": "calculado: lucro bruto / receita"
+    },
+    "ebit": {
+     "v": 0.324927,
+     "f": "calculado: EBIT / receita"
+    },
+    "ebitda": {
+     "v": 0.403224,
+     "f": "calculado: EBITDA / receita"
+    },
+    "liquida": {
+     "v": 0.2505,
+     "f": "calculado: lucro liquido consolidado / receita"
+    },
+    "liquidaControladores": {
+     "v": 0.252671,
+     "f": "calculado: lucro dos controladores / receita"
+    }
+   }
+  },
+  {
+   "trimestre": "4T24",
+   "dtFim": "2024-12-31",
+   "inicio": "2024-10-01",
+   "receita": {
+    "v": 59401000000,
+    "f": "calculado: + 12m [dfp_cia_aberta_2024.zip > dfp_cia_aberta_DRE_con_2024.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2024-01-01 a 2024-12-31 · versao 3 · entregue em 2025-03-17] - 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2024-01-01 a 2024-09-30 · versao 1 · entregue em 2025-10-30]"
+   },
+   "custo": {
+    "v": -36763000000,
+    "f": "calculado: + 12m [dfp_cia_aberta_2024.zip > dfp_cia_aberta_DRE_con_2024.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2024-01-01 a 2024-12-31 · versao 3 · entregue em 2025-03-17] - 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2024-01-01 a 2024-09-30 · versao 1 · entregue em 2025-10-30]"
+   },
+   "lucroBruto": {
+    "v": 22638000000,
+    "f": "calculado: + 12m [dfp_cia_aberta_2024.zip > dfp_cia_aberta_DRE_con_2024.csv · conta 3.03 (Resultado Bruto) · 2024-01-01 a 2024-12-31 · versao 3 · entregue em 2025-03-17] - 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.03 (Resultado Bruto) · 2024-01-01 a 2024-09-30 · versao 1 · entregue em 2025-10-30]"
+   },
+   "ebit": {
+    "v": 4556000000,
+    "f": "calculado: + 12m [dfp_cia_aberta_2024.zip > dfp_cia_aberta_DRE_con_2024.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2024-01-01 a 2024-12-31 · versao 3 · entregue em 2025-03-17] - 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2024-01-01 a 2024-09-30 · versao 1 · entregue em 2025-10-30]"
+   },
+   "resultadoFinanceiro": {
+    "v": -10370000000,
+    "f": "calculado: + 12m [dfp_cia_aberta_2024.zip > dfp_cia_aberta_DRE_con_2024.csv · conta 3.06 (Resultado Financeiro) · 2024-01-01 a 2024-12-31 · versao 3 · entregue em 2025-03-17] - 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.06 (Resultado Financeiro) · 2024-01-01 a 2024-09-30 · versao 1 · entregue em 2025-10-30]"
+   },
+   "lair": {
+    "v": -5814000000,
+    "f": "calculado: + 12m [dfp_cia_aberta_2024.zip > dfp_cia_aberta_DRE_con_2024.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2024-01-01 a 2024-12-31 · versao 3 · entregue em 2025-03-17] - 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2024-01-01 a 2024-09-30 · versao 1 · entregue em 2025-10-30]"
+   },
+   "ir": {
+    "v": 56000000,
+    "f": "calculado: + 12m [dfp_cia_aberta_2024.zip > dfp_cia_aberta_DRE_con_2024.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2024-01-01 a 2024-12-31 · versao 3 · entregue em 2025-03-17] - 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2024-01-01 a 2024-09-30 · versao 1 · entregue em 2025-10-30]"
+   },
+   "lucroConsolidado": {
+    "v": -5758000000,
+    "f": "calculado: + 12m [dfp_cia_aberta_2024.zip > dfp_cia_aberta_DRE_con_2024.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2024-01-01 a 2024-12-31 · versao 3 · entregue em 2025-03-17] - 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2024-01-01 a 2024-09-30 · versao 1 · entregue em 2025-10-30]"
+   },
+   "lucroControladores": {
+    "v": -4677000000,
+    "f": "calculado: + 12m [dfp_cia_aberta_2024.zip > dfp_cia_aberta_DRE_con_2024.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2024-01-01 a 2024-12-31 · versao 3 · entregue em 2025-03-17] - 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2024-01-01 a 2024-09-30 · versao 1 · entregue em 2025-10-30]"
+   },
+   "lucroNaoControladores": {
+    "v": -1081000000,
+    "f": "calculado: + 12m [dfp_cia_aberta_2024.zip > dfp_cia_aberta_DRE_con_2024.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2024-01-01 a 2024-12-31 · versao 3 · entregue em 2025-03-17] - 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2024-01-01 a 2024-09-30 · versao 1 · entregue em 2025-10-30]"
+   },
+   "da": {
+    "v": 4700000000,
+    "f": "calculado: + 12m [dfp_cia_aberta_2024.zip > dfp_cia_aberta_DFC_MI_con_2024.csv · contas 6.01.01.06 Depreciação, amortização e exaustão · 2024-01-01 a 2024-12-31 · versao 3 · entregue em 2025-03-17] - 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DFC_MI_con_2025.csv · contas 6.01.01.06 Depreciação, amortização e exaustão · 2024-01-01 a 2024-09-30 · versao 1 · entregue em 2025-10-30]"
+   },
+   "exaustaoBiologica": null,
+   "vjAtivosBiologicos": null,
+   "ebitda": {
+    "v": 9256000000,
+    "f": "calculado: EBIT (DRE 3.05) + depreciacao e amortizacao (DFC)"
+   },
+   "ebitdaAjustado": null,
+   "margens": {
+    "bruta": {
+     "v": 0.381105,
+     "f": "calculado: lucro bruto / receita"
+    },
+    "ebit": {
+     "v": 0.076699,
+     "f": "calculado: EBIT / receita"
+    },
+    "ebitda": {
+     "v": 0.155822,
+     "f": "calculado: EBITDA / receita"
+    },
+    "liquida": {
+     "v": -0.096934,
+     "f": "calculado: lucro liquido consolidado / receita"
+    },
+    "liquidaControladores": {
+     "v": -0.078736,
+     "f": "calculado: lucro dos controladores / receita"
+    }
+   }
+  },
+  {
+   "trimestre": "1T25",
+   "dtFim": "2025-03-31",
+   "inicio": "2025-01-01",
+   "receita": {
+    "v": 47411000000,
+    "f": "itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2025-01-01 a 2025-03-31 · versao 2 · entregue em 2025-04-25"
+   },
+   "custo": {
+    "v": -31811000000,
+    "f": "itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2025-01-01 a 2025-03-31 · versao 2 · entregue em 2025-04-25"
+   },
+   "lucroBruto": {
+    "v": 15600000000,
+    "f": "itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.03 (Resultado Bruto) · 2025-01-01 a 2025-03-31 · versao 2 · entregue em 2025-04-25"
+   },
+   "ebit": {
+    "v": 10886000000,
+    "f": "itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2025-01-01 a 2025-03-31 · versao 2 · entregue em 2025-04-25"
+   },
+   "resultadoFinanceiro": {
+    "v": 1182000000,
+    "f": "itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.06 (Resultado Financeiro) · 2025-01-01 a 2025-03-31 · versao 2 · entregue em 2025-04-25"
+   },
+   "lair": {
+    "v": 12068000000,
+    "f": "itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2025-01-01 a 2025-03-31 · versao 2 · entregue em 2025-04-25"
+   },
+   "ir": {
+    "v": -3895000000,
+    "f": "itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2025-01-01 a 2025-03-31 · versao 2 · entregue em 2025-04-25"
+   },
+   "lucroConsolidado": {
+    "v": 8173000000,
+    "f": "itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2025-01-01 a 2025-03-31 · versao 2 · entregue em 2025-04-25"
+   },
+   "lucroControladores": {
+    "v": 8164000000,
+    "f": "itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2025-01-01 a 2025-03-31 · versao 2 · entregue em 2025-04-25"
+   },
+   "lucroNaoControladores": {
+    "v": 9000000,
+    "f": "itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2025-01-01 a 2025-03-31 · versao 2 · entregue em 2025-04-25"
+   },
+   "da": {
+    "v": 4105000000,
+    "f": "itr_cia_aberta_2025.zip > itr_cia_aberta_DFC_MI_con_2025.csv · contas 6.01.01.06 Depreciação, amortização e exaustão · 2025-01-01 a 2025-03-31 · versao 2 · entregue em 2025-04-25"
+   },
+   "exaustaoBiologica": null,
+   "vjAtivosBiologicos": null,
+   "ebitda": {
+    "v": 14991000000,
+    "f": "calculado: EBIT (DRE 3.05) + depreciacao e amortizacao (DFC)"
+   },
+   "ebitdaAjustado": null,
+   "margens": {
+    "bruta": {
+     "v": 0.329038,
+     "f": "calculado: lucro bruto / receita"
+    },
+    "ebit": {
+     "v": 0.229609,
+     "f": "calculado: EBIT / receita"
+    },
+    "ebitda": {
+     "v": 0.316192,
+     "f": "calculado: EBITDA / receita"
+    },
+    "liquida": {
+     "v": 0.172386,
+     "f": "calculado: lucro liquido consolidado / receita"
+    },
+    "liquidaControladores": {
+     "v": 0.172196,
+     "f": "calculado: lucro dos controladores / receita"
+    }
+   }
+  },
+  {
+   "trimestre": "2T25",
+   "dtFim": "2025-06-30",
+   "inicio": "2025-04-01",
+   "receita": {
+    "v": 49807000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2025-01-01 a 2025-06-30 · versao 1 · entregue em 2025-07-31] - 3m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2025-01-01 a 2025-03-31 · versao 2 · entregue em 2025-04-25]"
+   },
+   "custo": {
+    "v": -34421000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2025-01-01 a 2025-06-30 · versao 1 · entregue em 2025-07-31] - 3m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2025-01-01 a 2025-03-31 · versao 2 · entregue em 2025-04-25]"
+   },
+   "lucroBruto": {
+    "v": 15386000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.03 (Resultado Bruto) · 2025-01-01 a 2025-06-30 · versao 1 · entregue em 2025-07-31] - 3m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.03 (Resultado Bruto) · 2025-01-01 a 2025-03-31 · versao 2 · entregue em 2025-04-25]"
+   },
+   "ebit": {
+    "v": 10983000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2025-01-01 a 2025-06-30 · versao 1 · entregue em 2025-07-31] - 3m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2025-01-01 a 2025-03-31 · versao 2 · entregue em 2025-04-25]"
+   },
+   "resultadoFinanceiro": {
+    "v": 1004000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.06 (Resultado Financeiro) · 2025-01-01 a 2025-06-30 · versao 1 · entregue em 2025-07-31] - 3m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.06 (Resultado Financeiro) · 2025-01-01 a 2025-03-31 · versao 2 · entregue em 2025-04-25]"
+   },
+   "lair": {
+    "v": 11987000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2025-01-01 a 2025-06-30 · versao 1 · entregue em 2025-07-31] - 3m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2025-01-01 a 2025-03-31 · versao 2 · entregue em 2025-04-25]"
+   },
+   "ir": {
+    "v": 200000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2025-01-01 a 2025-06-30 · versao 1 · entregue em 2025-07-31] - 3m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2025-01-01 a 2025-03-31 · versao 2 · entregue em 2025-04-25]"
+   },
+   "lucroConsolidado": {
+    "v": 12187000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2025-01-01 a 2025-06-30 · versao 1 · entregue em 2025-07-31] - 3m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2025-01-01 a 2025-03-31 · versao 2 · entregue em 2025-04-25]"
+   },
+   "lucroControladores": {
+    "v": 12081000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2025-01-01 a 2025-06-30 · versao 1 · entregue em 2025-07-31] - 3m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2025-01-01 a 2025-03-31 · versao 2 · entregue em 2025-04-25]"
+   },
+   "lucroNaoControladores": {
+    "v": 106000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2025-01-01 a 2025-06-30 · versao 1 · entregue em 2025-07-31] - 3m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2025-01-01 a 2025-03-31 · versao 2 · entregue em 2025-04-25]"
+   },
+   "da": {
+    "v": 4416000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DFC_MI_con_2025.csv · contas 6.01.01.05 Depreciação, amortização e exaustão · 2025-01-01 a 2025-06-30 · versao 1 · entregue em 2025-07-31] - 3m [itr_cia_aberta_2025.zip > itr_cia_aberta_DFC_MI_con_2025.csv · contas 6.01.01.06 Depreciação, amortização e exaustão · 2025-01-01 a 2025-03-31 · versao 2 · entregue em 2025-04-25]"
+   },
+   "exaustaoBiologica": null,
+   "vjAtivosBiologicos": null,
+   "ebitda": {
+    "v": 15399000000,
+    "f": "calculado: EBIT (DRE 3.05) + depreciacao e amortizacao (DFC)"
+   },
+   "ebitdaAjustado": null,
+   "margens": {
+    "bruta": {
+     "v": 0.308912,
+     "f": "calculado: lucro bruto / receita"
+    },
+    "ebit": {
+     "v": 0.220511,
+     "f": "calculado: EBIT / receita"
+    },
+    "ebitda": {
+     "v": 0.309173,
+     "f": "calculado: EBITDA / receita"
+    },
+    "liquida": {
+     "v": 0.244684,
+     "f": "calculado: lucro liquido consolidado / receita"
+    },
+    "liquidaControladores": {
+     "v": 0.242556,
+     "f": "calculado: lucro dos controladores / receita"
+    }
+   }
+  },
+  {
+   "trimestre": "3T25",
+   "dtFim": "2025-09-30",
+   "inicio": "2025-07-01",
+   "receita": {
+    "v": 56701000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30] - 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2025-01-01 a 2025-06-30 · versao 1 · entregue em 2025-07-31]"
+   },
+   "custo": {
+    "v": -36077000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30] - 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2025-01-01 a 2025-06-30 · versao 1 · entregue em 2025-07-31]"
+   },
+   "lucroBruto": {
+    "v": 20624000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.03 (Resultado Bruto) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30] - 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.03 (Resultado Bruto) · 2025-01-01 a 2025-06-30 · versao 1 · entregue em 2025-07-31]"
+   },
+   "ebit": {
+    "v": 16084000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30] - 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2025-01-01 a 2025-06-30 · versao 1 · entregue em 2025-07-31]"
+   },
+   "resultadoFinanceiro": {
+    "v": -1857000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.06 (Resultado Financeiro) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30] - 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.06 (Resultado Financeiro) · 2025-01-01 a 2025-06-30 · versao 1 · entregue em 2025-07-31]"
+   },
+   "lair": {
+    "v": 14227000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30] - 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2025-01-01 a 2025-06-30 · versao 1 · entregue em 2025-07-31]"
+   },
+   "ir": {
+    "v": 444000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30] - 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2025-01-01 a 2025-06-30 · versao 1 · entregue em 2025-07-31]"
+   },
+   "lucroConsolidado": {
+    "v": 14671000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30] - 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2025-01-01 a 2025-06-30 · versao 1 · entregue em 2025-07-31]"
+   },
+   "lucroControladores": {
+    "v": 14617000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30] - 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2025-01-01 a 2025-06-30 · versao 1 · entregue em 2025-07-31]"
+   },
+   "lucroNaoControladores": {
+    "v": 54000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30] - 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2025-01-01 a 2025-06-30 · versao 1 · entregue em 2025-07-31]"
+   },
+   "da": {
+    "v": 4136000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DFC_MI_con_2025.csv · contas 6.01.01.06 Depreciação, amortização e exaustão · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30] - 6m [itr_cia_aberta_2025.zip > itr_cia_aberta_DFC_MI_con_2025.csv · contas 6.01.01.05 Depreciação, amortização e exaustão · 2025-01-01 a 2025-06-30 · versao 1 · entregue em 2025-07-31]"
+   },
+   "exaustaoBiologica": null,
+   "vjAtivosBiologicos": null,
+   "ebitda": {
+    "v": 20220000000,
+    "f": "calculado: EBIT (DRE 3.05) + depreciacao e amortizacao (DFC)"
+   },
+   "ebitdaAjustado": null,
+   "margens": {
+    "bruta": {
+     "v": 0.363733,
+     "f": "calculado: lucro bruto / receita"
+    },
+    "ebit": {
+     "v": 0.283663,
+     "f": "calculado: EBIT / receita"
+    },
+    "ebitda": {
+     "v": 0.356607,
+     "f": "calculado: EBITDA / receita"
+    },
+    "liquida": {
+     "v": 0.258743,
+     "f": "calculado: lucro liquido consolidado / receita"
+    },
+    "liquidaControladores": {
+     "v": 0.257791,
+     "f": "calculado: lucro dos controladores / receita"
+    }
+   }
+  },
+  {
+   "trimestre": "4T25",
+   "dtFim": "2025-12-31",
+   "inicio": "2025-10-01",
+   "receita": {
+    "v": 59676000000,
+    "f": "calculado: + 12m [dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12] - 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30]"
+   },
+   "custo": {
+    "v": -36578000000,
+    "f": "calculado: + 12m [dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12] - 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30]"
+   },
+   "lucroBruto": {
+    "v": 23098000000,
+    "f": "calculado: + 12m [dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.03 (Resultado Bruto) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12] - 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.03 (Resultado Bruto) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30]"
+   },
+   "ebit": {
+    "v": -5984000000,
+    "f": "calculado: + 12m [dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12] - 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30]"
+   },
+   "resultadoFinanceiro": {
+    "v": -5605000000,
+    "f": "calculado: + 12m [dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.06 (Resultado Financeiro) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12] - 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.06 (Resultado Financeiro) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30]"
+   },
+   "lair": {
+    "v": -11589000000,
+    "f": "calculado: + 12m [dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12] - 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30]"
+   },
+   "ir": {
+    "v": -11631000000,
+    "f": "calculado: + 12m [dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12] - 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30]"
+   },
+   "lucroConsolidado": {
+    "v": -23220000000,
+    "f": "calculado: + 12m [dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12] - 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30]"
+   },
+   "lucroControladores": {
+    "v": -21048000000,
+    "f": "calculado: + 12m [dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12] - 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30]"
+   },
+   "lucroNaoControladores": {
+    "v": -2172000000,
+    "f": "calculado: + 12m [dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12] - 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30]"
+   },
+   "da": {
+    "v": 4649000000,
+    "f": "calculado: + 12m [dfp_cia_aberta_2025.zip > dfp_cia_aberta_DFC_MI_con_2025.csv · contas 6.01.01.06 Depreciação, amortização e exaustão · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12] - 9m [itr_cia_aberta_2025.zip > itr_cia_aberta_DFC_MI_con_2025.csv · contas 6.01.01.06 Depreciação, amortização e exaustão · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30]"
+   },
+   "exaustaoBiologica": null,
+   "vjAtivosBiologicos": null,
+   "ebitda": {
+    "v": -1335000000,
+    "f": "calculado: EBIT (DRE 3.05) + depreciacao e amortizacao (DFC)"
+   },
+   "ebitdaAjustado": null,
+   "margens": {
+    "bruta": {
+     "v": 0.387057,
+     "f": "calculado: lucro bruto / receita"
+    },
+    "ebit": {
+     "v": -0.100275,
+     "f": "calculado: EBIT / receita"
+    },
+    "ebitda": {
+     "v": -0.022371,
+     "f": "calculado: EBITDA / receita"
+    },
+    "liquida": {
+     "v": -0.389101,
+     "f": "calculado: lucro liquido consolidado / receita"
+    },
+    "liquidaControladores": {
+     "v": -0.352705,
+     "f": "calculado: lucro dos controladores / receita"
+    }
+   }
+  },
+  {
+   "trimestre": "1T26",
+   "dtFim": "2026-03-31",
+   "inicio": "2026-01-01",
+   "receita": {
+    "v": 48680000000,
+    "f": "itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2026-01-01 a 2026-03-31 · versao 1 · entregue em 2026-04-28"
+   },
+   "custo": {
+    "v": -32423000000,
+    "f": "itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2026-01-01 a 2026-03-31 · versao 1 · entregue em 2026-04-28"
+   },
+   "lucroBruto": {
+    "v": 16257000000,
+    "f": "itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.03 (Resultado Bruto) · 2026-01-01 a 2026-03-31 · versao 1 · entregue em 2026-04-28"
+   },
+   "ebit": {
+    "v": 12668000000,
+    "f": "itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2026-01-01 a 2026-03-31 · versao 1 · entregue em 2026-04-28"
+   },
+   "resultadoFinanceiro": {
+    "v": 211000000,
+    "f": "itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.06 (Resultado Financeiro) · 2026-01-01 a 2026-03-31 · versao 1 · entregue em 2026-04-28"
+   },
+   "lair": {
+    "v": 12879000000,
+    "f": "itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2026-01-01 a 2026-03-31 · versao 1 · entregue em 2026-04-28"
+   },
+   "ir": {
+    "v": -2680000000,
+    "f": "itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2026-01-01 a 2026-03-31 · versao 1 · entregue em 2026-04-28"
+   },
+   "lucroConsolidado": {
+    "v": 10199000000,
+    "f": "itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2026-01-01 a 2026-03-31 · versao 1 · entregue em 2026-04-28"
+   },
+   "lucroControladores": {
+    "v": 9953000000,
+    "f": "itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2026-01-01 a 2026-03-31 · versao 1 · entregue em 2026-04-28"
+   },
+   "lucroNaoControladores": {
+    "v": 246000000,
+    "f": "itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2026-01-01 a 2026-03-31 · versao 1 · entregue em 2026-04-28"
+   },
+   "da": {
+    "v": 4435000000,
+    "f": "itr_cia_aberta_2026.zip > itr_cia_aberta_DFC_MI_con_2026.csv · contas 6.01.01.06 Depreciação, amortização e exaustão · 2026-01-01 a 2026-03-31 · versao 1 · entregue em 2026-04-28"
+   },
+   "exaustaoBiologica": null,
+   "vjAtivosBiologicos": null,
+   "ebitda": {
+    "v": 17103000000,
+    "f": "calculado: EBIT (DRE 3.05) + depreciacao e amortizacao (DFC)"
+   },
+   "ebitdaAjustado": null,
+   "margens": {
+    "bruta": {
+     "v": 0.333956,
+     "f": "calculado: lucro bruto / receita"
+    },
+    "ebit": {
+     "v": 0.26023,
+     "f": "calculado: EBIT / receita"
+    },
+    "ebitda": {
+     "v": 0.351335,
+     "f": "calculado: EBITDA / receita"
+    },
+    "liquida": {
+     "v": 0.209511,
+     "f": "calculado: lucro liquido consolidado / receita"
+    },
+    "liquidaControladores": {
+     "v": 0.204458,
+     "f": "calculado: lucro dos controladores / receita"
+    }
+   }
+  },
+  {
+   "trimestre": "2T26",
+   "dtFim": "2026-06-30",
+   "inicio": "2026-04-01",
+   "receita": {
+    "v": 53012000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2026-01-01 a 2026-06-30 · versao 3 · entregue em 2026-07-31] - 3m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2026-01-01 a 2026-03-31 · versao 1 · entregue em 2026-04-28]"
+   },
+   "custo": {
+    "v": -36833000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2026-01-01 a 2026-06-30 · versao 3 · entregue em 2026-07-31] - 3m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2026-01-01 a 2026-03-31 · versao 1 · entregue em 2026-04-28]"
+   },
+   "lucroBruto": {
+    "v": 16179000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.03 (Resultado Bruto) · 2026-01-01 a 2026-06-30 · versao 3 · entregue em 2026-07-31] - 3m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.03 (Resultado Bruto) · 2026-01-01 a 2026-03-31 · versao 1 · entregue em 2026-04-28]"
+   },
+   "ebit": {
+    "v": 11342000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2026-01-01 a 2026-06-30 · versao 3 · entregue em 2026-07-31] - 3m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2026-01-01 a 2026-03-31 · versao 1 · entregue em 2026-04-28]"
+   },
+   "resultadoFinanceiro": {
+    "v": -2448000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.06 (Resultado Financeiro) · 2026-01-01 a 2026-06-30 · versao 3 · entregue em 2026-07-31] - 3m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.06 (Resultado Financeiro) · 2026-01-01 a 2026-03-31 · versao 1 · entregue em 2026-04-28]"
+   },
+   "lair": {
+    "v": 8894000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2026-01-01 a 2026-06-30 · versao 3 · entregue em 2026-07-31] - 3m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2026-01-01 a 2026-03-31 · versao 1 · entregue em 2026-04-28]"
+   },
+   "ir": {
+    "v": -1853000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2026-01-01 a 2026-06-30 · versao 3 · entregue em 2026-07-31] - 3m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2026-01-01 a 2026-03-31 · versao 1 · entregue em 2026-04-28]"
+   },
+   "lucroConsolidado": {
+    "v": 7041000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2026-01-01 a 2026-06-30 · versao 3 · entregue em 2026-07-31] - 3m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2026-01-01 a 2026-03-31 · versao 1 · entregue em 2026-04-28]"
+   },
+   "lucroControladores": {
+    "v": 6847000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2026-01-01 a 2026-06-30 · versao 3 · entregue em 2026-07-31] - 3m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2026-01-01 a 2026-03-31 · versao 1 · entregue em 2026-04-28]"
+   },
+   "lucroNaoControladores": {
+    "v": 194000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2026-01-01 a 2026-06-30 · versao 3 · entregue em 2026-07-31] - 3m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2026-01-01 a 2026-03-31 · versao 1 · entregue em 2026-04-28]"
+   },
+   "da": {
+    "v": 4603000000,
+    "f": "calculado: + 6m [itr_cia_aberta_2026.zip > itr_cia_aberta_DFC_MI_con_2026.csv · contas 6.01.01.05 Depreciação, amortização e exaustão · 2026-01-01 a 2026-06-30 · versao 3 · entregue em 2026-07-31] - 3m [itr_cia_aberta_2026.zip > itr_cia_aberta_DFC_MI_con_2026.csv · contas 6.01.01.06 Depreciação, amortização e exaustão · 2026-01-01 a 2026-03-31 · versao 1 · entregue em 2026-04-28]"
+   },
+   "exaustaoBiologica": null,
+   "vjAtivosBiologicos": null,
+   "ebitda": {
+    "v": 15945000000,
+    "f": "calculado: EBIT (DRE 3.05) + depreciacao e amortizacao (DFC)"
+   },
+   "ebitdaAjustado": null,
+   "margens": {
+    "bruta": {
+     "v": 0.305195,
+     "f": "calculado: lucro bruto / receita"
+    },
+    "ebit": {
+     "v": 0.213952,
+     "f": "calculado: EBIT / receita"
+    },
+    "ebitda": {
+     "v": 0.300781,
+     "f": "calculado: EBITDA / receita"
+    },
+    "liquida": {
+     "v": 0.132819,
+     "f": "calculado: lucro liquido consolidado / receita"
+    },
+    "liquidaControladores": {
+     "v": 0.129159,
+     "f": "calculado: lucro dos controladores / receita"
+    }
+   }
+  },
+  {
+   "trimestre": "3T26",
+   "dtFim": "2026-09-30",
+   "inicio": "2026-07-01",
+   "receita": {
+    "v": 54462000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2026-01-01 a 2026-09-30 · versao 2 · entregue em 2026-10-29] - 6m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.01 (Receita de Venda de Bens e/ou Serviços) · 2026-01-01 a 2026-06-30 · versao 3 · entregue em 2026-07-31]"
+   },
+   "custo": {
+    "v": -40798000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2026-01-01 a 2026-09-30 · versao 2 · entregue em 2026-10-29] - 6m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.02 (Custo dos Bens e/ou Serviços Vendidos) · 2026-01-01 a 2026-06-30 · versao 3 · entregue em 2026-07-31]"
+   },
+   "lucroBruto": {
+    "v": 13664000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.03 (Resultado Bruto) · 2026-01-01 a 2026-09-30 · versao 2 · entregue em 2026-10-29] - 6m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.03 (Resultado Bruto) · 2026-01-01 a 2026-06-30 · versao 3 · entregue em 2026-07-31]"
+   },
+   "ebit": {
+    "v": 7177000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2026-01-01 a 2026-09-30 · versao 2 · entregue em 2026-10-29] - 6m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.05 (Resultado Antes do Resultado Financeiro e dos Tributos) · 2026-01-01 a 2026-06-30 · versao 3 · entregue em 2026-07-31]"
+   },
+   "resultadoFinanceiro": {
+    "v": 699000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.06 (Resultado Financeiro) · 2026-01-01 a 2026-09-30 · versao 2 · entregue em 2026-10-29] - 6m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.06 (Resultado Financeiro) · 2026-01-01 a 2026-06-30 · versao 3 · entregue em 2026-07-31]"
+   },
+   "lair": {
+    "v": 7876000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2026-01-01 a 2026-09-30 · versao 2 · entregue em 2026-10-29] - 6m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.07 (Resultado Antes dos Tributos sobre o Lucro) · 2026-01-01 a 2026-06-30 · versao 3 · entregue em 2026-07-31]"
+   },
+   "ir": {
+    "v": -1340000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2026-01-01 a 2026-09-30 · versao 2 · entregue em 2026-10-29] - 6m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.08 (Imposto de Renda e Contribuição Social sobre o Lucro) · 2026-01-01 a 2026-06-30 · versao 3 · entregue em 2026-07-31]"
+   },
+   "lucroConsolidado": {
+    "v": 6536000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2026-01-01 a 2026-09-30 · versao 2 · entregue em 2026-10-29] - 6m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2026-01-01 a 2026-06-30 · versao 3 · entregue em 2026-07-31]"
+   },
+   "lucroControladores": {
+    "v": 6436000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2026-01-01 a 2026-09-30 · versao 2 · entregue em 2026-10-29] - 6m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.11.01 (Atribuído a Sócios da Empresa Controladora) · 2026-01-01 a 2026-06-30 · versao 3 · entregue em 2026-07-31]"
+   },
+   "lucroNaoControladores": {
+    "v": 100000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2026-01-01 a 2026-09-30 · versao 2 · entregue em 2026-10-29] - 6m [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.11.02 (Atribuído a Sócios Não Controladores) · 2026-01-01 a 2026-06-30 · versao 3 · entregue em 2026-07-31]"
+   },
+   "da": {
+    "v": 4756000000,
+    "f": "calculado: + 9m [itr_cia_aberta_2026.zip > itr_cia_aberta_DFC_MI_con_2026.csv · contas 6.01.01.06 Depreciação, amortização e exaustão · 2026-01-01 a 2026-09-30 · versao 2 · entregue em 2026-10-29] - 6m [itr_cia_aberta_2026.zip > itr_cia_aberta_DFC_MI_con_2026.csv · contas 6.01.01.05 Depreciação, amortização e exaustão · 2026-01-01 a 2026-06-30 · versao 3 · entregue em 2026-07-31]"
+   },
+   "exaustaoBiologica": null,
+   "vjAtivosBiologicos": null,
+   "ebitda": {
+    "v": 11933000000,
+    "f": "calculado: EBIT (DRE 3.05) + depreciacao e amortizacao (DFC)"
+   },
+   "ebitdaAjustado": null,
+   "margens": {
+    "bruta": {
+     "v": 0.250891,
+     "f": "calculado: lucro bruto / receita"
+    },
+    "ebit": {
+     "v": 0.13178,
+     "f": "calculado: EBIT / receita"
+    },
+    "ebitda": {
+     "v": 0.219107,
+     "f": "calculado: EBITDA / receita"
+    },
+    "liquida": {
+     "v": 0.12001,
+     "f": "calculado: lucro liquido consolidado / receita"
+    },
+    "liquidaControladores": {
+     "v": 0.118174,
+     "f": "calculado: lucro dos controladores / receita"
+    }
+   }
+  }
+ ],
+ "avisos": [
+  "sem composicao de capital nos dados abertos da CVM (arquivo so existe a partir de 2020): numero de acoes, LPA e VPA ficam fora; o LPA publicado na DRE, quando existe, esta em lpaReportado.  em: 2016, 2017, 2018, 2019"
+ ],
+ "esclarecimentos": [
+  "Lucro dos 12 meses ate 2026-09-30: dos controladores R$ 2,19 bi (e o que o acionista da empresa tem direito); consolidado R$ 556,0 mi (inclui a fatia dos nao controladores, R$ -1,63 bi).",
+  "Patrimonio em 2026-09-30: dos controladores R$ 194,76 bi; consolidado R$ 199,72 bi (soma a participacao dos nao controladores, R$ 4,96 bi). VPA usa o dos controladores.",
+  "Receita por trimestre (isolado): 4T25 R$ 59,68 bi · 1T26 R$ 48,68 bi · 2T26 R$ 53,01 bi · 3T26 R$ 54,46 bi. Valor de um trimestre nao e o do ano.",
+  "EBITDA (EBIT + D&A): ano 2025 R$ 49,28 bi; 12 meses ate 2026-09-30 R$ 43,65 bi. Sao periodos diferentes."
+ ]
+}

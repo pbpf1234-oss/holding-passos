@@ -706,6 +706,16 @@ function detBind(el, a) {
   const b = $('#peAll', el); if (!b) return;
   b.onclick = () => { const mo = a.moeda === 'USD' ? 'US$ ' : 'R$ '; $('#peL', el).innerHTML = detEventos(a).ev.slice().reverse().map(e => detEvRow(e, mo)).join(''); b.remove(); };
 }
+// Página completa da ação (pedido do dono, 26/12/2026): módulo pagina_acao.js carregado sob demanda no primeiro toque
+let paCarga = null;
+function abrirPaginaAcao(a) {
+  const sx = $('#sheet'); if (sx && !sx.hidden) { const x = $('[data-x]', sx); if (x) x.click(); }   // fecha o detalhe: a página abre no lugar dele
+  const H = { getJSON, nf, brl, esc, F, KV, KP, S, sheet, pgAbrir, logoHTML, perfilHTML, perfisCarregar: carregarPerfis, donutSVG, $, $$, navPush };
+  if (window.PaginaAcao) return PaginaAcao.abrir(a, H);
+  if (!paCarga) paCarga = new Promise((ok, erro) => { const s = document.createElement('script'); s.src = 'pagina_acao.js'; s.onload = ok; s.onerror = () => { paCarga = null; erro(new Error('falha ao carregar')); }; document.head.appendChild(s); });
+  const passo = voltarPilha.length, tk = abrirPaginaAcao.tk = (abrirPaginaAcao.tk || 0) + 1;   // voltar ou outro toque durante a carga cancela esta abertura
+  paCarga.then(() => { if (abrirPaginaAcao.tk === tk && voltarPilha.length === passo) PaginaAcao.abrir(a, H); }).catch(() => toast('Sem conexão para abrir a página da ação. Tente de novo.'));
+}
 function abrirAtivo(id) {
   const a = S.ativos.find(k => k.id === id); if (!a) return;
   const T = resumo().total || 0;
@@ -719,8 +729,10 @@ function abrirAtivo(id) {
   const body = `<div class="dh">${logoHTML(a.ticker, 'lg')}<div><b>${esc(a.ticker)}</b><small>${esc(nomeCl)}${a.setor && a.setor !== '—' ? ' · ' + esc(a.setor) : ''}</small></div><div style="margin-left:auto">${badgeHTML(a)}</div></div>
     ${perfilHTML(a.ticker)}
     ${detPosicaoHTML(a, T)}
+    ${isAcao(a) ? `<button class="btn pa-abrir" data-pagacao>Página completa da ação · gráficos e análise ›</button>` : ''}
     ${pesosHTML(a)}${val}${valHTML(a)}`;
   const sh = sheet('Detalhes da posição', body, null); detBind(sh, a);
+  const bp = $('[data-pagacao]', sh); if (bp) bp.onclick = () => abrirPaginaAcao(a);
 }
 // ───────── Carteira em abas no topo (estilo painel de investidor, pedido do dono 26/12/2026) ─────────
 // Resumo · Posições · Rentabilidade · Patrimônio (+ atalhos para Proventos e Análise/Cerrado). Nada aqui calcula valuation:

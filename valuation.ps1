@@ -102,6 +102,7 @@ foreach ($a in $P.acoes) {
       margemExigida = (Rnd ($ms * 100) 0); buffett = $buf; scoreVal = $sVal; scoreBazin = $sBz; scoreMagica = (Rnd $sMag 2); notaFinal = $notaFinal
       precoMaxCompra = (Rnd $maxC); teto = (Rnd $teto); dy = (Rnd ($a.dpa / $preco * 100) 1); margem = (Rnd ($margem * 100) 1); pl = (Rnd $pl 1); pvp = (Rnd $pvp); bazin = (Rnd $bazin); graham = (Rnd $graham)
       margemGraham = (Rnd (($graham - $preco) / $graham * 100) 1); criterios = $crit; pontos = $pts; motivos = $motivos
+      margemBazin = $(if ($bazin -gt 0) { Rnd $mBz 1 } else { $null }); dcfValido = [bool]($d.justo -ge 0.10 * $preco)   # pagina da acao: diferenca Bazin x preco e DCF com sentido (DCF >= 10% do preco; abaixo disso o lucro-base esta esmagado e o DCF vira artefato, ex. KLBN4 R$ 0,02) vem do motor (Lince 26/12/2026)
       tese = $a.tese; catalisadores = $a.catalisadores; riscos = $a.riscos; veredito = $ver; veto = [string]$a.vetoAdvogado; consenso = $a.consenso
     }
   }

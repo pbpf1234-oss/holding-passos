@@ -1,0 +1,254 @@
+{
+  "pl": {
+    "titulo": "P/L (Preço sobre Lucro)",
+    "oQueE": "Quantos anos de lucro da empresa você paga ao comprar a ação ao preço de hoje.",
+    "comoLer": "Quanto menor, mais barata a ação em relação ao lucro; P/L 8 quer dizer que o lucro de 8 anos paga o preço. Compare só com empresas do mesmo setor e desconfie de P/L muito baixo em empresa de ciclo (o lucro do momento pode estar no pico) ou de lucro que veio de evento isolado.",
+    "porQueImporta": "É o primeiro filtro de preço da nossa carteira de longo prazo, mas nunca decide sozinho: o preço de compra sai do DCF e do Bazin.",
+    "formula": "Preço da ação dividido pelo lucro por ação (LPA) dos últimos 12 meses."
+  },
+  "pvp": {
+    "titulo": "P/VP (Preço sobre Valor Patrimonial)",
+    "oQueE": "Quanto você paga pelo patrimônio contábil da empresa ou do fundo, por ação ou cota.",
+    "comoLer": "Abaixo de 1 você paga menos que o patrimônio registrado; acima de 1, paga ágio. Para bancos e seguradoras é um dos principais termômetros, sempre lido junto com o ROE. Nos FIIs de papel, P/VP acima de 1,00 bloqueia aporte pela regra da casa.",
+    "porQueImporta": "Mostra se o preço já embute uma qualidade que o patrimônio não explica; P/VP baixo com ROE ruim costuma ser armadilha, não pechincha.",
+    "formula": "Preço da ação dividido pelo valor patrimonial por ação (VPA)."
+  },
+  "lpa": {
+    "titulo": "LPA (Lucro por Ação)",
+    "oQueE": "A fatia do lucro dos últimos 12 meses que cabe a cada ação.",
+    "comoLer": "Quanto maior e mais estável ao longo dos anos, melhor. Nas empresas de ciclo (mineração, petróleo, papel e celulose) usamos o menor entre o LPA do período e o normalizado, para não pagar caro por um lucro de topo de ciclo.",
+    "porQueImporta": "É a base do P/L, do DCF e do Graham: um LPA errado contamina todo o valuation, por isso conferimos sempre com o ticker da custódia, nunca com a unit.",
+    "formula": "Lucro líquido dos controladores nos últimos 12 meses dividido pelo número de ações."
+  },
+  "vpa": {
+    "titulo": "VPA (Valor Patrimonial por Ação)",
+    "oQueE": "O patrimônio líquido da empresa dividido pelo número de ações: o que sobraria por ação se ela fosse liquidada pelos valores contábeis.",
+    "comoLer": "Compare com o preço: se a ação custa menos que o VPA, o mercado desconta o patrimônio. Em empresas leves em ativos (seguradoras, marcas fortes) o VPA subestima o valor, então não use sozinho.",
+    "porQueImporta": "Entra no P/VP, no ROE e no Graham; após aumento de capital conferimos se o patrimônio e a contagem de ações são da mesma data.",
+    "formula": "Patrimônio líquido dos controladores dividido pelo número de ações."
+  },
+  "dpa": {
+    "titulo": "DPA (Dividendo por Ação)",
+    "oQueE": "O total de proventos em dinheiro pagos por cada ação nos últimos 12 meses.",
+    "comoLer": "Conte só o recorrente: um dividendo extraordinário de um único ano distorce o DY e o Bazin. Informamos o valor bruto, antes do IR do JCP.",
+    "porQueImporta": "É o que vira renda reinvestida na carteira e a base do preço-teto de Bazin.",
+    "formula": "Soma dos dividendos e JCP com data-com nos últimos 12 meses, por ação."
+  },
+  "dy": {
+    "titulo": "DY (Dividend Yield)",
+    "oQueE": "Quanto a empresa devolveu em proventos nos últimos 12 meses em relação ao preço de hoje.",
+    "comoLer": "DY de 6% significa R$ 6 por ano para cada R$ 100 investidos, ao preço atual. DY muito alto pode ser sinal de preço caído por problema ou de dividendo que não se repete, então olhe junto o payout e a dívida.",
+    "porQueImporta": "Nossa estratégia reinveste proventos por 20 anos ou mais; um DY sustentável acelera o efeito dos juros compostos.",
+    "formula": "Dividendo por ação dos últimos 12 meses dividido pelo preço da ação."
+  },
+  "payout": {
+    "titulo": "Payout",
+    "oQueE": "A parte do lucro que a empresa distribui como proventos.",
+    "comoLer": "Entre 25% e 70% costuma ser equilibrado para empresas que ainda investem. Seguradora asset-light pode distribuir 90% a 100% sem risco, pois quase não precisa reinvestir. Payout acima de 100% só se sustenta por pouco tempo.",
+    "porQueImporta": "Separa o dividendo saudável do dividend trap: um DY bonito pago com dívida ou caixa que acaba.",
+    "formula": "Dividendos por ação (DPA) divididos pelo lucro por ação (LPA)."
+  },
+  "roe": {
+    "titulo": "ROE (Retorno sobre o Patrimônio)",
+    "oQueE": "Quanto a empresa lucra por real de patrimônio dos acionistas.",
+    "comoLer": "Acima de 15% de forma consistente é sinal de bom negócio. Para bancos e seguradoras é o indicador central, junto com P/VP. Cuidado: ROE alto com muita dívida é fragilidade, não força. Na casa calculamos o ROE de 12 meses como LPA dividido por VPA.",
+    "porQueImporta": "Define quanto o negócio consegue crescer sozinho e limita o crescimento que aceitamos no DCF: não projetamos crescer acima do que o ROE sustenta.",
+    "formula": "Lucro por ação dos últimos 12 meses dividido pelo valor patrimonial por ação."
+  },
+  "roe5a": {
+    "titulo": "ROE médio de 5 anos",
+    "oQueE": "A média do ROE ao longo dos últimos cinco anos.",
+    "comoLer": "Mostra se o retorno é de verdade ou foi um ano bom isolado. Acima de 15% é o critério automático da casa; em empresa de ciclo, a média de 5 anos suaviza picos e vales.",
+    "porQueImporta": "É o critério 1 do Diagrama do Cerrado e filtra empresas que só brilham em uma fase boa.",
+    "formula": "Média aritmética do ROE anual dos últimos cinco exercícios."
+  },
+  "roic": {
+    "titulo": "ROIC (Retorno sobre o Capital Investido)",
+    "oQueE": "Quanto a operação rende sobre todo o dinheiro investido nela, vindo de sócios e de credores.",
+    "comoLer": "Compare com o custo do dinheiro (juros e Ke): ROIC acima de 15% mostra negócio que cria valor mesmo sem se endividar. Cada fonte calcula de um jeito (com ou sem ágio de aquisições), então use a mesma fonte para comparar. Não se aplica a bancos e seguradoras.",
+    "porQueImporta": "Mostra a qualidade do negócio antes da alavancagem e entra na Fórmula Mágica.",
+    "formula": "Lucro operacional depois do imposto dividido pelo capital investido (patrimônio mais dívida líquida)."
+  },
+  "margemBruta": {
+    "titulo": "Margem Bruta",
+    "oQueE": "Quanto sobra de cada real vendido depois de pagar o custo direto do que foi vendido.",
+    "comoLer": "Margem alta e estável indica poder de preço; queda contínua indica pressão de custo ou concorrência. Só compare empresas do mesmo setor. Não faz sentido para bancos e seguradoras.",
+    "porQueImporta": "É um dos sinais de moat (vantagem competitiva) que o Buffett do Comitê procura.",
+    "formula": "Lucro bruto dividido pela receita líquida."
+  },
+  "margemLiquida": {
+    "titulo": "Margem Líquida",
+    "oQueE": "Quanto de cada real de receita vira lucro depois de todos os custos, juros e impostos.",
+    "comoLer": "Quanto maior, mais eficiente. Varia muito entre setores: varejo vive com margem de um dígito, software e marcas fortes passam de 20%. Desconfie de salto isolado vindo de ganho não recorrente.",
+    "porQueImporta": "Mostra o que de fato chega ao acionista e sustenta o dividendo.",
+    "formula": "Lucro líquido dividido pela receita líquida."
+  },
+  "margemEbitda": {
+    "titulo": "Margem EBITDA",
+    "oQueE": "Quanto da receita sobra como geração de caixa operacional antes de juros, impostos, depreciação e amortização.",
+    "comoLer": "É útil para comparar empresas com muito ativo (elétricas, papel e celulose, mineração) sem a distorção da depreciação. Queda de alguns pontos percentuais em um ano merece investigação. Não se usa em bancos e seguradoras.",
+    "porQueImporta": "Mostra a força do caixa operacional que paga dívida, investimento e dividendos.",
+    "formula": "EBITDA dividido pela receita líquida."
+  },
+  "divLiqEbitda": {
+    "titulo": "Dívida Líquida / EBITDA",
+    "oQueE": "Em quantos anos a geração de caixa operacional pagaria toda a dívida, já descontado o caixa.",
+    "comoLer": "Até 2x é confortável; entre 2x e 3,5x pede atenção, e mais que isso exige negócio muito previsível (como transmissão de energia). Em bancos e seguradoras esse indicador não se aplica: a dívida deles é a própria operação, e usamos Basileia, CET1 e inadimplência no lugar.",
+    "porQueImporta": "Empresa muito endividada perde margem de segurança quando os juros sobem, e é o primeiro sinal de risco antes de cortar dividendo.",
+    "formula": "(Dívida bruta menos caixa e aplicações) dividida pelo EBITDA de 12 meses."
+  },
+  "divLiqPl": {
+    "titulo": "Dívida Líquida / Patrimônio Líquido",
+    "oQueE": "Quanto a empresa deve, já descontado o caixa, em comparação com o patrimônio dos acionistas.",
+    "comoLer": "Abaixo de 1 a empresa se financia mais com capital próprio que com dívida. Valores negativos indicam caixa líquido, o que é bom. Não se aplica a bancos e seguradoras.",
+    "porQueImporta": "Complementa a leitura da dívida pelo lado do patrimônio, útil para empresas com EBITDA instável.",
+    "formula": "Dívida líquida dividida pelo patrimônio líquido."
+  },
+  "liquidezCorrente": {
+    "titulo": "Liquidez Corrente",
+    "oQueE": "Se o que a empresa tem para receber e gastar no curto prazo cobre o que ela deve pagar no mesmo prazo.",
+    "comoLer": "Acima de 1 a empresa cobre as contas de curto prazo; abaixo de 1 não é automaticamente grave em quem recebe à vista (varejo, saneamento), mas pede explicação. Não é usado em bancos e seguradoras.",
+    "porQueImporta": "É um teste rápido de fôlego de caixa nos próximos 12 meses.",
+    "formula": "Ativo circulante dividido pelo passivo circulante."
+  },
+  "evEbitda": {
+    "titulo": "EV/EBITDA",
+    "oQueE": "Quanto vale a empresa inteira (ações mais dívida líquida) em relação ao caixa operacional que ela gera.",
+    "comoLer": "Quanto menor, mais barata; em geral 4x a 8x é barato para negócios maduros. É bom para comparar empresas com dívidas diferentes. Não se aplica a bancos e seguradoras.",
+    "porQueImporta": "Evita que uma empresa pareça barata no P/L só por estar muito endividada.",
+    "formula": "Valor de mercado mais dívida líquida, dividido pelo EBITDA de 12 meses."
+  },
+  "evEbit": {
+    "titulo": "EV/EBIT",
+    "oQueE": "Quanto vale a empresa inteira em relação ao lucro operacional, depois da depreciação.",
+    "comoLer": "Quanto menor, mais barata. É mais rigoroso que o EV/EBITDA porque considera o desgaste dos ativos. Em bancos e seguradoras não se usa EV/EBIT; nesses casos o substituto é o P/L (lucro) na Fórmula Mágica.",
+    "porQueImporta": "É o indicador de preço da Fórmula Mágica, que entra com 10% da Nota Final das ações.",
+    "formula": "Valor de mercado mais dívida líquida, dividido pelo EBIT de 12 meses."
+  },
+  "psr": {
+    "titulo": "PSR (Preço sobre Receita)",
+    "oQueE": "Quanto o mercado paga por cada real de receita da empresa.",
+    "comoLer": "Quanto menor, mais barata em relação às vendas, mas só faz sentido com margens parecidas: PSR baixo com margem minúscula não é barato. Útil quando o lucro está temporariamente deprimido.",
+    "porQueImporta": "Dá uma segunda régua de preço quando o lucro do ano não representa o negócio.",
+    "formula": "Valor de mercado dividido pela receita líquida dos últimos 12 meses."
+  },
+  "cagrReceita": {
+    "titulo": "CAGR da Receita",
+    "oQueE": "A taxa média anual de crescimento da receita em um período, como cinco anos.",
+    "comoLer": "Compare com a inflação: crescimento abaixo do IPCA é queda real. Prefira crescimento regular a um salto de um único ano; fusões e vendas de unidades distorcem o número.",
+    "porQueImporta": "Mostra se o negócio cresce de verdade, o que sustenta a taxa de crescimento (g) que aceitamos no DCF.",
+    "formula": "(Receita final dividida pela receita inicial) elevada a 1 sobre o número de anos, menos 1."
+  },
+  "cagrLucro": {
+    "titulo": "CAGR do Lucro",
+    "oQueE": "A taxa média anual de crescimento do lucro líquido em um período, como cinco anos.",
+    "comoLer": "Lucro crescendo mais que a receita indica ganho de margem; o contrário, perda de eficiência. Se o ponto de partida foi um ano ruim, o CAGR sai inflado.",
+    "porQueImporta": "É o motor do dividendo futuro: dividendo só cresce de forma sustentável se o lucro cresce.",
+    "formula": "(Lucro final dividido pelo lucro inicial) elevado a 1 sobre o número de anos, menos 1."
+  },
+  "graham": {
+    "titulo": "Preço Justo de Graham",
+    "oQueE": "O valor máximo que o investidor defensivo Benjamin Graham aceitaria pagar, olhando só lucro e patrimônio.",
+    "comoLer": "Se o preço está abaixo do valor de Graham, há margem pela régua dele. Funciona melhor em empresas maduras com lucro positivo; em empresa de ciclo ou com lucro de ano atípico, o resultado engana.",
+    "porQueImporta": "É uma das réguas de valuation da Nota Final, junto com o DCF.",
+    "formula": "Raiz quadrada de (22,5 vezes o LPA vezes o VPA)."
+  },
+  "bazin": {
+    "titulo": "Preço-Teto de Bazin",
+    "oQueE": "O preço máximo que faz o dividendo pago render pelo menos o mínimo que exigimos.",
+    "comoLer": "O mínimo exigido é 6% ao ano para empresa perene e 8% para empresa de ciclo (que paga menos de forma regular). Acima desse preço, o dividendo rende menos que o mínimo. Em holdings que retêm lucro e em empresa que cortou dividendo temporariamente, o resultado fica artificialmente baixo e pede leitura humana.",
+    "porQueImporta": "Garante que o fluxo de proventos que reinvestimos compense o preço pago.",
+    "formula": "Dividendo por ação (DPA) dividido por 6% (perene) ou por 8% (cíclica)."
+  },
+  "dcf": {
+    "titulo": "DCF (Fluxo de Caixa Descontado)",
+    "oQueE": "O valor da ação hoje, calculado a partir de tudo o que ela deve distribuir no futuro, trazido a valor presente.",
+    "comoLer": "Usamos uma versão conservadora: projeta o lucro distribuível por 10 anos com crescimento limitado a 4% e ao que o ROE sustenta, e depois uma perpetuidade, descontados a uma taxa de 13% a 15% ao ano. Pequenas mudanças nas premissas mudam muito o resultado, por isso exigimos margem de segurança.",
+    "porQueImporta": "É a principal medida de valor da casa (20% da Nota Final) e dá a base do preço máximo de compra.",
+    "formula": "Soma dos fluxos futuros por ação (LPA vezes um menos g sobre ROE) trazidos a valor presente pela taxa de desconto, mais o valor da perpetuidade."
+  },
+  "margemSeguranca": {
+    "titulo": "Margem de Segurança",
+    "oQueE": "O desconto que exigimos entre o valor calculado (DCF) e o preço que aceitamos pagar.",
+    "comoLer": "A margem muda com a qualidade: 10% para negócio excelente com moat forte (Nota Buffett 8,5 ou mais), 15% para bom negócio (nota 7,0 a 8,4), 25% para empresa de ciclo e 20% para os demais. Para FIIs o piso é 20%.",
+    "porQueImporta": "Protege o patrimônio contra erro de premissa: quanto menos previsível o negócio, maior o colchão.",
+    "formula": "Uma percentagem entre 10% e 25%, definida pela Nota Buffett, pelo moat e pelo caráter cíclico da empresa."
+  },
+  "precoMaxCompra": {
+    "titulo": "Preço Máximo de Compra",
+    "oQueE": "O preço mais alto que aceitamos pagar pela ação pela régua do DCF, já com a margem de segurança.",
+    "comoLer": "Preço atual abaixo do máximo indica que a ação está dentro da faixa de compra; acima, o mais prudente é aguardar. É uma referência, não uma ordem: o Comitê pondera risco e contexto.",
+    "porQueImporta": "Transforma a análise em um número simples de decisão para cada aporte.",
+    "formula": "DCF multiplicado por (1 menos a margem de segurança dinâmica de 10%, 15%, 20% ou 25%)."
+  },
+  "teto": {
+    "titulo": "Preço-Teto",
+    "oQueE": "O limite final de preço usado pelo motor de aporte para uma ação, o mais conservador entre as duas réguas da casa.",
+    "comoLer": "Compra abaixo do teto entra no plano; acima dele, a ação espera. Quando o Bazin sai muito baixo por payout pequeno (como em holdings), o Comitê explica a diferença em vez de seguir o número cegamente.",
+    "porQueImporta": "É o filtro que evita pagar caro por bons negócios, mesmo quando todo o mercado está animado.",
+    "formula": "O menor valor entre o preço-teto de Bazin e o preço máximo pelo DCF com margem de segurança."
+  },
+  "cerrado": {
+    "titulo": "Diagrama do Cerrado",
+    "oQueE": "O checklist da casa que testa a solidez do negócio: 17 critérios para ações e 13 para FIIs.",
+    "comoLer": "Cada critério atendido soma ponto, e a nota vai de 0 a 10. Nota alta indica empresa com histórico, balanço e governança de qualidade; um critério reprovado não elimina a empresa, o Comitê pesa o contexto.",
+    "porQueImporta": "Vale 25% da Nota Final das ações e evita comprar só pelo preço baixo.",
+    "formula": "Contagem dos critérios atendidos, convertida para a escala de 0 a 10."
+  },
+  "buffett": {
+    "titulo": "Nota Buffett",
+    "oQueE": "Uma nota de 0 a 10 que avalia a empresa como um dono avaliaria, em seis pilares.",
+    "comoLer": "Os pilares são: círculo de competência, moat (vantagem competitiva), ROE e ROIC sem alavancagem, lucro real do dono (owner earnings), alocação de capital e preço contra valor. Acima de 8,5 com moat forte justifica a menor margem de segurança.",
+    "porQueImporta": "É o maior peso da Nota Final (30%) e define a margem de segurança do DCF.",
+    "formula": "Média dos seis pilares, cada um avaliado de 0 a 10 pelo especialista da mesa de ações."
+  },
+  "notaFinal": {
+    "titulo": "Nota Final",
+    "oQueE": "A nota única de 0 a 10 que resume a qualidade e o preço da ação na nossa régua.",
+    "comoLer": "Quanto maior, mais peso a ação ganha dentro da classe de ações. A nota ordena as ações entre si; o peso final ainda passa pelo teto de 10% por ativo e 15% por setor e pelo consenso do Comitê.",
+    "porQueImporta": "É o que distribui o aporte entre as ações da carteira de forma objetiva e repetível.",
+    "formula": "30% Buffett, mais 25% Cerrado, mais 20% valuation (DCF e Graham), mais 15% Bazin recorrente, mais 10% Fórmula Mágica."
+  },
+  "jcp": {
+    "titulo": "JCP (Juros sobre Capital Próprio)",
+    "oQueE": "Uma forma de a empresa pagar parte do lucro aos acionistas que, para ela, abate imposto.",
+    "comoLer": "O valor anunciado é bruto: a empresa retém 17,5% de Imposto de Renda na fonte desde 2026 e você recebe o líquido. Dividendos comuns seguem sem desconto. Por isso comparamos proventos sempre pelo valor bruto e mostramos o líquido do JCP à parte.",
+    "porQueImporta": "Afeta quanto cai de fato na conta e o quanto reinvestimos no aporte seguinte.",
+    "formula": "Valor líquido do JCP igual ao valor bruto multiplicado por 0,825."
+  },
+  "ebitda": {
+    "titulo": "EBITDA",
+    "oQueE": "O lucro operacional antes de juros, impostos, depreciação e amortização, uma aproximação do caixa gerado pela operação.",
+    "comoLer": "Serve para comparar empresas com muito ativo e dívidas diferentes. Não é caixa de verdade: não desconta investimentos (capex), que podem ser pesados em elétricas, papel e celulose e mineração. Não se aplica a bancos e seguradoras.",
+    "porQueImporta": "É a base da leitura de dívida (Dívida Líquida sobre EBITDA) e do EV/EBITDA.",
+    "formula": "Lucro operacional (EBIT) mais depreciação e amortização."
+  },
+  "receitaLiquida": {
+    "titulo": "Receita Líquida",
+    "oQueE": "O total vendido pela empresa em 12 meses, já sem impostos sobre vendas e devoluções.",
+    "comoLer": "Receita crescendo acima da inflação é sinal de negócio saudável. Receita que sobe com margem em queda indica crescimento comprado, e não eficiente. Em bancos o equivalente é a receita da intermediação financeira.",
+    "porQueImporta": "É o ponto de partida de todas as margens e do crescimento (CAGR).",
+    "formula": "Receita bruta menos impostos sobre vendas, descontos e devoluções."
+  },
+  "lucroLiquido": {
+    "titulo": "Lucro Líquido",
+    "oQueE": "O que sobra da receita depois de todos os custos, despesas, juros e impostos.",
+    "comoLer": "Olhe o lucro recorrente, que tira ganhos e perdas de eventos únicos (venda de ativo, crédito de imposto). Usamos o lucro atribuído aos controladores, que é a parte que pertence ao acionista de verdade.",
+    "porQueImporta": "É de onde saem os dividendos e a valorização no longo prazo; o LPA é este número por ação.",
+    "formula": "Receita menos custos, despesas, juros e impostos, na parte que cabe aos controladores."
+  },
+  "dividaLiquida": {
+    "titulo": "Dívida Líquida",
+    "oQueE": "O que a empresa deve aos bancos e ao mercado, já descontado o dinheiro que ela tem em caixa e aplicações.",
+    "comoLer": "Valor negativo significa caixa líquido, o que é confortável. Compare sempre com o EBITDA (Dívida Líquida sobre EBITDA) e veja o prazo da dívida: dívida longa e barata pesa menos que dívida curta. Não se aplica a bancos e seguradoras.",
+    "porQueImporta": "Mostra a folga da empresa para atravessar juros altos sem cortar dividendo.",
+    "formula": "Dívida bruta (empréstimos e debêntures) menos caixa e aplicações financeiras."
+  },
+  "cotacaoAjustada": {
+    "titulo": "Cotação Ajustada",
+    "oQueE": "O preço histórico da ação corrigido por desdobramentos, grupamentos e proventos, para que o passado possa ser comparado com o presente.",
+    "comoLer": "Serve para olhar gráficos e rentabilidade: sem o ajuste, um desdobramento pareceria uma queda de 50% e um dividendo grande pareceria perda. Já o valuation e o preço máximo usam o preço-base do Comitê, não a cotação ao vivo.",
+    "porQueImporta": "Garante que a rentabilidade da carteira por cota reflita o que o dono de fato ganhou, com os proventos incluídos.",
+    "formula": "Preço de fechamento do dia multiplicado pelos fatores de ajuste de desdobramentos, grupamentos e proventos que ocorreram depois dele."
+  }
+}
