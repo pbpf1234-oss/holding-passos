@@ -25,8 +25,10 @@
     acoes: { grupo: '03', codigo: '01' }, fiis: { grupo: '07', codigo: '03' },
     etfs: { grupo: null, codigo: null, candidato: '07/06 (ETF da B3: confirme no informe do administrador)' },
     etfsExterior: { grupo: null, codigo: null, candidato: '07/99 ou 04/99 (textos oficiais divergem)' },
-    tesouro: { grupo: '04', codigo: '02' }, cripto: { grupo: '08', codigo: '01' }
+    tesouro: { grupo: '04', codigo: '02' }, cripto: { grupo: '08', codigo: '01' },
+    fiInfra: { grupo: null, codigo: null, candidato: null }   // FI-Infra/Fiagro (cadastrados como fiis): sem confirmacao dupla ainda
   };
+  const ehInfra = a => !!a && a.classe === 'fiis' && /infra|fiagro/i.test(String(a.setor || '') + ' ' + String(a.tipo || ''));
   const CODIGOS_RENDA = { dividendo: { codigo: '09' }, fii: { codigo: '99' }, jcp: { codigo: '10' } };
   const LIMITE_ISENCAO_MES = 20000;
 
@@ -102,9 +104,9 @@
       if (!(q31 > 0) && !(q > 0)) continue;
       if (q31 === 0 && !(q > 0)) continue;
       if (custo31 == null && a.moeda !== 'USD') av(`${a.ticker}: sem preco medio na base - custo de 31/12/${anoBase} nao calculado.`);
-      const chaveCod = a.classe === 'etfs' && a.moeda === 'USD' ? 'etfsExterior' : a.classe, cc = cod[chaveCod] || { grupo: null, codigo: null };
+      const chaveCod = a.classe === 'etfs' && a.moeda === 'USD' ? 'etfsExterior' : ehInfra(a) ? 'fiInfra' : a.classe, cc = cod[chaveCod] || { grupo: null, codigo: null };
       const cnpj = cnpjs[a.ticker] || null;
-      if (!cc.grupo || !cc.codigo) av(`Grupo/codigo de Bens e Direitos de ${chaveCod === 'etfsExterior' ? 'ETF no exterior' : a.classe === 'etfs' ? 'ETF da B3' : a.classe} nao confirmado na fonte oficial da Receita${cc.candidato ? ' (candidato ' + cc.candidato + ')' : ''} - confira no programa IRPF e informe em opcoes.codigos.`);
+      if (!cc.grupo || !cc.codigo) av(`Grupo/codigo de Bens e Direitos de ${chaveCod === 'etfsExterior' ? 'ETF no exterior' : chaveCod === 'fiInfra' ? 'FI-Infra/Fiagro' : a.classe === 'etfs' ? 'ETF da B3' : a.classe} nao confirmado na fonte oficial da Receita${cc.candidato ? ' (candidato ' + cc.candidato + ')' : ''} - confira no programa IRPF e informe em opcoes.codigos.`);
       if ((a.classe === 'acoes' || a.classe === 'fiis' || a.classe === 'etfs') && !cnpj && a.moeda !== 'USD') av(`${a.ticker}: CNPJ nao informado (mapa cnpjs).`);
       const nome = a.nome || a.ticker;
       const disc = `${qtdTxt(q31 != null ? q31 : q)} ${NOME_CLASSE[a.classe]} ${a.ticker} - ${nome}` + (cnpj ? `, CNPJ ${cnpj}` : '') +
@@ -129,6 +131,7 @@
       const v = l.liquido != null ? l.liquido : null;
       if (v == null) { av(`${l.papel}: provento de ${l.pagamento} sem valor liquido - fora dos totais.`); continue; }
       if (l.tipo === 'JCP') { if (l.liquidoEstimado) jcpEstimado = true; acum(exclusiva, l, codR.jcp, 'Juros sobre capital proprio (valor liquido)', v); }
+      else if (l.tipo === 'RENDIMENTO' && l.classe === 'fiis' && ehInfra(ativos.find(a => a.ticker === l.papel))) av(`${l.papel}: rendimento de FI-Infra/Fiagro - ficha e codigo ainda nao confirmados pelos dois especialistas: fora dos totais, confira no informe do administrador.`);
       else if (l.tipo === 'RENDIMENTO' && l.classe === 'fiis') acum(isentos, l, codR.fii, 'Rendimentos de FII', v);
       else if (l.tipo === 'DIVIDENDO' && (ativos.find(a => a.ticker === l.papel) || {}).moeda === 'USD') av(`${l.papel}: dividendo de ativo no exterior NAO e isento: declare no proprio bem (Bens e Direitos, quadro "Aplicacao Financeira", campo Rendimento) - 15% no ajuste anual (Lei 14.754/2023).`);
       else if (l.tipo === 'DIVIDENDO' && (l.classe === 'acoes' || (ativos.find(a => a.ticker === l.papel) || {}).classe === 'acoes')) acum(isentos, l, codR.dividendo, 'Lucros e dividendos recebidos', v);
@@ -176,22 +179,22 @@
     if (etfBR.length) av('Venda de ETF na B3 (15% sem isencao de R$ 20 mil): nao calculada neste modulo - apure no programa/DARF.');
     // ───────── DARF (codigo 6015: P&R IRPF 2026, pergunta 730) ─────────
     const porMesDarf = {};
-    const poe = (mes, ir) => { const x = porMesDarf[mes] = porMesDarf[mes] || { mes, irs: [] }; x.irs.push(ir); };
+    const poe = (mes, ir, cod6015 = true) => { const x = porMesDarf[mes] = porMesDarf[mes] || { mes, irs: [], cod: false }; x.irs.push(ir); if (cod6015) x.cod = true; };
     for (const x of [...operacoesComuns.meses, ...fii.meses]) poe(x.mes, x.ir);
     for (const v of etfBR) poe(v.data.slice(0, 7), null); // ETF na B3: nao calculado aqui = pendente
     // venda que nenhuma regra acima cobre (ticker fora de ativos, classe desconhecida, Tesouro, cripto...) nunca vira "zero": pendente
     const cobertas = new Set([...vendas.filter(v => ehBR(v) && ['acoes', 'fiis', 'etfs'].includes(classeDe[v.papel].classe)), ...exteriorMovs]);
     const naoClassificadas = vendas.filter(v => !cobertas.has(v));
-    for (const v of naoClassificadas) poe(v.data.slice(0, 7), null);
+    for (const v of naoClassificadas) poe(v.data.slice(0, 7), null, false);
     if (naoClassificadas.length) av(`Venda sem regra de apuracao neste modulo (${[...new Set(naoClassificadas.map(v => v.papel))].join(', ')}: ticker fora da carteira, classe desconhecida, Tesouro ou cripto): mes marcado como pendente.`);
     const darfMeses = Object.values(porMesDarf).sort((a, b) => a.mes.localeCompare(b.mes)).map(x => {
       const ir = x.irs.some(i => i == null) ? null : r2(x.irs.reduce((t, i) => t + i, 0));
-      return { mes: x.mes, status: statusMes(ir), ir, codigo: '6015' };
+      return { mes: x.mes, status: statusMes(ir), ir, codigo: x.cod ? '6015' : null };
     });
     const primeiroMov = movs.length ? movs.map(x => x.data).sort()[0] : null;
     const semBase = !movs.length || (primeiroMov > anoBase + '-01-31');
     const darf = { status: darfMeses.some(x => x.status === 'pendente') ? 'pendente' : darfMeses.some(x => x.status === 'devido') ? 'devido' : semBase ? 'indisponivel' : 'zero',
-      meses: darfMeses, codigo: '6015', cobertura: { primeiroMovimento: primeiroMov },
+      meses: darfMeses, codigo: darfMeses.length && !darfMeses.some(x => x.codigo) ? null : '6015', cobertura: { primeiroMovimento: primeiroMov },
       motivo: !movs.length ? 'sem movimentos: nao ha base para dizer se houve venda' : semBase ? `movimentos comecam em ${primeiroMov}: vendas de meses anteriores nao aparecem, nao da para afirmar que nao ha DARF` : null };
     if (darf.status === 'indisponivel') av(`DARF indisponivel: ${darf.motivo}.`);
     if (darf.status === 'pendente') av('DARF pendente: ha venda com custo ou valor desconhecido; nao conclua "sem DARF" antes de apurar.');

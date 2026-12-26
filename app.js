@@ -1908,15 +1908,20 @@ function pIdeias(box) {
 
 // ── Imposto de Renda ──
 let IR_CNPJ = null, irSec = 'resumo', irAno = null;
+// CNPJ válido = 14 dígitos (a fonte pode vir sem os zeros da frente, ex.: BBAS3 '191') com os dois dígitos verificadores certos; senão fica de fora
+function cnpjValido(d) {
+  if (!/^\d{14}$/.test(d) || /^(\d)\1{13}$/.test(d)) return false;
+  const dv = n => { let s = 0, p = n - 7; for (let k = 0; k < n; k++) { s += +d[k] * p--; if (p < 2) p = 9; } const r = s % 11; return r < 2 ? 0 : 11 - r; };
+  return dv(12) === +d[12] && dv(13) === +d[13];
+}
+function fmtCnpj(c) { const d0 = String(c == null ? '' : c).replace(/\D/g, ''); if (d0.length < 3 || d0.length > 14) return null; const d = d0.padStart(14, '0'); return cnpjValido(d) ? d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5') : null; }
+// ETFs da B3 fora do cadastro de proventos: CNPJ conferido por Leao e Fisco no registro de fundos da CVM e na B3 (26/12/2026), os dois iguais
+const CNPJ_ETF = { GPUS11: '60832345000133', GOLD11: '37985763000149', MUND11: '69122962000110' };
 async function irCnpjs() {
   if (IR_CNPJ) return IR_CNPJ;
-  // ETFs da B3 fora do cadastro de proventos: CNPJ conferido por Leao e Fisco no registro de fundos da CVM e na B3 (26/12/2026), os dois iguais
-  const CNPJ_ETF = { GPUS11: '60832345000133', GOLD11: '37985763000149', MUND11: '69122962000110' };
-  // CNPJ sempre com 14 dígitos (a fonte pode vir sem os zeros da frente, ex.: BBAS3 '191'); fora disso não é CNPJ e fica de fora
-  const fmtCnpj = c => { const d = String(c).replace(/\D/g, ''); return d.length >= 1 && d.length <= 14 ? d.padStart(14, '0').replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5') : null; };
-  try { const j = await getJSON('proventos_cadastro.json', 15000); const m = {}; for (const [t, c] of Object.entries(CNPJ_ETF)) m[t] = fmtCnpj(c); for (const [t, v] of Object.entries(j.ativos || {})) if (v && v.cnpj && fmtCnpj(v.cnpj)) m[t] = fmtCnpj(v.cnpj); IR_CNPJ = m; }
-  catch (e) { IR_CNPJ = {}; }
-  return IR_CNPJ;
+  const m = {}; for (const [k, c] of Object.entries(CNPJ_ETF)) { const f = fmtCnpj(c); if (f) m[k] = f; }
+  try { const j = await getJSON('proventos_cadastro.json', 15000); for (const [k, v] of Object.entries((j && j.ativos) || {})) { const f = v && fmtCnpj(v.cnpj); if (f) m[k] = f; } IR_CNPJ = m; return m; }
+  catch (e) { return m; }   // falha de rede: devolve os ETFs locais e NÃO guarda em cache (a próxima abertura tenta de novo)
 }
 function irDados(ano) {
   if (!window.ImpostoRenda || !S.dados) return null;
