@@ -5,6 +5,8 @@
 
 ---
 
+**ATENÇÃO (2ª passada, mesmo dia): leia a seção "Atualização (2ª passada, 26/12/2026)" antes de agir. Ela CORRIGE a seção 4: o IPCA+ 2035 e o IPCA+ 2045 (principal) NÃO estão à venda no Tesouro Direto; o título comprável de maior taxa é o IPCA+ 2032. O bloco json no fim já está refeito.**
+
 ## Resumo em 6 linhas (para o CEO)
 1. **Selic 13,75%** parada desde set/2026; o Copom diz que vai segurar "por mais tempo" e o Focus só vê o primeiro corte no 2º semestre de 2027 (Selic de 12,75% no fim de 2027). Juro real ex-ante de **7,8%**.
 2. **A taxa real longa segue na faixa "prêmio alto" da política (≥ 7,0%):** IPCA+ 2035 a **7,37%**, IPCA+ 2045 a **7,16%** (23/12/2026).
@@ -154,117 +156,382 @@ Referência = Tesouro de **mesmo prazo** (23/12/2026). Taxas brutas, título lev
 - Junho/2026 (máxima do IPCA+ 2032): https://www.moneytimes.com.br/tesouro-ipca-renova-maximas-com-piora-no-focus-veja-as-taxas-de-hoje-22-jcav/
 - TIPS EUA: https://fred.stlouisfed.org/series/DFII10
 
+---
+
+## Atualização (2ª passada, 26/12/2026)
+**Pedido do dono:** resolver com fonte primária (link e data) o que ficou "não confirmado". Memória completa em `conhecimento/renda-fixa.md` (Diário, 2ª passada). Nada de ordem de compra ou venda: a decisão é do dono.
+
+### A. Correção que muda a recomendação: o 2035 e o 2045 não são ofertados
+- **O que achei:** a base do Tesouro Transparente traz taxa para o IPCA+ 2035 e o 2045 (principal), mas a **oferta ao investidor** é outra. Página oficial do Tesouro IPCA+ (https://www.tesourodireto.com.br/produtos/titulos/ipca-mais, consulta 26/12/2026): simulador só com **2032, 2040 e 2050**; Renda+ (https://www.tesourodireto.com.br/produtos/titulos/renda-mais): início 2030; Prefixado (https://www.tesourodireto.com.br/produtos/titulos/prefixado): **2029 e 2032**. O espelho que lista todos os ofertados (https://brasilindicadores.com.br/titulos-publicos/taxas-compra/, "última atualização do Tesouro 23/12/2026 às 18:00", consulta 26/12/2026) confirma: IPCA+ **2032, 2040, 2050**; IPCA+ com juros semestrais **2037, 2045, 2060**; Prefixado 2029 e 2032 e Prefixado c/ juros 2037; **Selic 2031**; Renda+ 2030 a 2065; Educa+ 2027 a 2044. Mercado fechado (feriado do dia 25); a lista pode mudar com novas emissões.
+- **O que isso derruba:** minha recomendação "CHEGOU A HORA DE COMPRAR TESOURO IPCA+ 2035" (seção 4) **não é executável**. O erro foi meu: comparei com a base sem checar a lista de ofertados.
+- **Escada com o que dá para comprar (base oficial, taxa da manhã de 23/12/2026; entre parênteses a taxa da página oficial):**
+| Título ofertado | Taxa | PU de compra | Diferença para o 2032 |
+|---|---|---|---|
+| **IPCA+ 2032** | **7,39%** (7,37%) | R$ 3.223,08 (mín. R$ 32,26) | — |
+| IPCA+ com juros semestrais 2037 | 7,31% | R$ 4.413,60 | −8 pb |
+| IPCA+ com juros semestrais 2045 | 7,19% | R$ 4.293,33 | −20 pb |
+| IPCA+ 2040 | 7,22% | R$ 1.867,41 | −17 pb |
+| IPCA+ 2050 | 7,16% | R$ 947,01 | −23 pb |
+| Renda+ Aposentadoria Extra (início 2030, vence 2049) | 7,24% (7,23%) | R$ 2.107,00 (mín. R$ 21,09) | −15 pb |
+- **Regra aplicada (`01_POLICY.md` seção 3: maior taxa real; empate → o mais longo; empate = até 5 pb):** o 2032 lidera por 8 pb sobre o 2037 com juros (o papel que paga cupom também não acumula, e o cupom é tributado ao longo do caminho) e por 17 pb sobre o 2040. Não há empate → **IPCA+ 2032**.
+- **Recomendação refeita:** **CHEGOU A HORA DE COMPRAR TESOURO IPCA+ 2032 PORQUE** é o vértice de maior taxa real entre os ofertados (IPCA + 7,37% a 7,39%, faixa "prêmio alto" ≥ 7,0%, 86º percentil em 10 anos para a curva real), é o mesmo título que o dono já tem (aporte novo calibra o preço médio dele de R$ 3.100,24 sem criar posição nova) e trava ~1 pp real por ano acima do CDI real que o Focus projeta para 2029+. **Gatilho que muda:** 2040 ficar a ≤ 5 pb do 2032 (volta a regra "empate → o mais longo") ou IPCA+ 2032 abaixo de 7,0% (cai para "prêmio bom", segue IPCA+). **Risco:** baixo (soberano); marcação a mercado negativa possível, não importa se levar ao vencimento. **Teto de exposição:** 10%.
+- **IPCA+ 2035 e 2045 de principal:** ficam como **referência de curva**, não como compra. Se o Tesouro voltar a ofertar, valem as teses da 1ª passada.
+- **Renda+ Aposentadoria Extra (ofertado):** 7,23% a 7,24%, mín. R$ 21,09, carência de 60 dias, custódia zero levado ao vencimento (B3). Continua sendo a alternativa de ponta longa (no lugar do "2045" da política) e agora está confirmado como comprável. **Segue sendo dica ao dono, não plano.**
+
+### B. Saldo e PU atual do Tesouro IPCA+ 2032 do dono
+| Item | Valor | Fonte |
+|---|---|---|
+| Posição | 0,23 título, PM R$ 3.100,24, custo R$ 713,06 | `premissas.json` → `movimentos` (lançamento do dono de 02/10/2026) |
+| Compra conferida | taxa 7,60%, PU de compra R$ 3.100,24 em 02/10/2026 | Tesouro Transparente, `PrecoTaxaTesouroDireto.csv`, baixado 26/12/2026 |
+| PU de venda mais recente (data-base **23/12/2026**; a base não tem 24 nem 25/12) | **R$ 3.197,12** | idem |
+| **Saldo a mercado** | 0,23 × 3.197,12 = **R$ 735,34** (+R$ 22,28, **+3,12%**, bruto) | cálculo do Cupom |
+| PU de compra de hoje (quanto custaria comprar mais) | R$ 3.223,08 (7,39% de manhã) | base oficial |
+| Saldo no app | R$ 726,98 | `carteira_dados.json` (25/12) |
+- **Por que o app mostra R$ 726,98:** é **0,23 × R$ 3.160,80**, e R$ 3.160,80 é exatamente o **PU de venda de 30/11/2026** na base oficial. O app está com o preço de fim de novembro: R$ 8,36 abaixo do valor de 23/12. É sugestão ao CEO: atualizar o preço do Tesouro pelo PU de venda mais recente da base (o radar das 10h15 já baixa o arquivo).
+- **Se vendesse hoje (só para dimensionar, sem recomendar):** IR de 22,5% sobre o ganho (menos de 180 dias, até 31/03/2027) = R$ 5,01; líquido de IR ≈ R$ 730,32, antes de custódia. A tese segue: manter até o vencimento.
+- **Taxa travada vs. mercado:** 7,60% contra 7,39% (base) ou 7,37% (página oficial): **21 a 23 pb acima**.
+
+### C. CDB x Tesouro de MESMO prazo (a conta que faltava)
+**Método (Cupom):** retorno líquido final igual. Tesouro: IR de 15% no vencimento sobre o ganho nominal e custódia de 0,20% a.a. (B3). CDB: IR de 15%, sem custódia. A taxa do Tesouro de cada prazo é **interpolada na curva do próprio dia da oferta** (principal, entre os vértices 2029, 2032 e 2035 da base oficial; aproximação linear). Resultado: o **empate do CDB fica ~0,20 pp abaixo do Tesouro**, e **não depende do IPCA** (4%, 4,5% e 5,4% dão o mesmo). Acima do empate, a política pede +0,30 pp (banco grande) ou +1,00 pp (banco médio) pelo risco de crédito e pela liquidez pior.
+
+**Mínimos de hoje (curva de 23/12/2026):**
+| Vencimento do CDB | Tesouro mesmo prazo | Empate do CDB | Banco grande (+0,30) | Banco médio (+1,00) |
+|---|---|---|---|---|
+| dez/2029 (3,0 anos) | 7,00% | 6,79% | **≥ 7,09%** | **≥ 7,79%** |
+| dez/2030 (4,0 anos) | 7,15% | 6,93% | **≥ 7,23%** | **≥ 7,93%** |
+| dez/2031 (5,0 anos) | 7,29% | 7,08% | **≥ 7,38%** | **≥ 8,08%** |
+| ago/2032 (5,6 anos, = IPCA+ 2032) | 7,39% | 7,18% | **≥ 7,48%** | **≥ 8,18%** |
+| mai/2035 (8,4 anos, referência) | 7,37% | 7,16% | ≥ 7,46% | ≥ 8,16% |
+
+**Ofertas reais comparadas com o Tesouro do mesmo prazo e do mesmo dia:**
+| Oferta (fonte e data) | Taxa | Tesouro de mesmo prazo no dia | Empate do CDB | Sobra sobre o empate | Veredito |
+|---|---|---|---|---|---|
+| Agibank, dez/2029 (Genial, 04/12) | 7,75% | 7,36% | 7,15% | **+0,60 pp** | banco médio exige +1,00: **faltam 0,40 pp** |
+| Pine, dez/2030 (Genial, 04/12) | 7,40% | 7,43% | 7,22% | +0,18 pp | abaixo do prêmio exigido |
+| Banco XP, dez/2031 (SpaceMoney, 11/12) | 7,40% | 7,45% | 7,24% | +0,16 pp | abaixo de +0,30 |
+| **BTG, dez/2031 (RendaFixa.finance, detectado 09/12; mín. R$ 1.000; liquidez só no vencimento)** | 7,21% | 7,42% | 7,20% | **+0,01 pp** | empate: não paga o risco de crédito |
+| BTG, dez/2031 (Meelion, 22/12; **esgotado**) | 7,01% | 7,34% | 7,12% | **−0,11 pp** | pior que o Tesouro |
+Links: https://analisa.genialinvestimentos.com.br/carteiras-recomendadas/renda-fixa/Carteira-de-Renda-Fixa--Dezembro ; https://www.spacemoney.com.br/investimentos/renda-fixa/taxas-cdb-lci-lca-xp-sexta-feira-11/ ; https://rendafixa.finance/cdb/banco-btg-pactual-dez-2031-ipca-7-21-2394243 ; https://www.meelion.com/renda-fixa/investimento/cdb-banco-btg-pactual-ipca-mais701-2031-12-22/ . Taxas de agregadores e de relatórios de distribuidoras são ofertas **primárias**, que mudam e esgotam; o secundário do BTG/AUVP exige login e **continua não confirmado**.
+- **Conclusão:** nenhuma oferta paga o prêmio. O melhor caso (Agibank, +0,60 pp sobre o empate) ainda fica 0,40 pp abaixo do que um banco médio precisa pagar; os CDBs do BTG ficam no empate ou abaixo. Soma-se: mínimo de R$ 1.000 (contra R$ 32,26 no Tesouro) e liquidez só no vencimento. **AGUARDAR CDB IPCA+; o aporte vai para o Tesouro IPCA+ 2032.**
+- **Isentos (LCI/LCA) com IR zero (emitidos até 31/12/2026):** não achei oferta longa em IPCA+. Piso da 1ª passada (isento ≥ ~IPCA + 6,25% a 6,45% em 8 anos; mais baixo nos prazos curtos) **mantido**; não refiz porque nenhuma oferta apareceu para comparar.
+
+### D. Lei 15.588/2026: texto oficial lido (resolve o "não confirmado")
+Fonte: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15588.htm (lido em 26/12/2026; "não substitui o publicado no DOU de 16/12/2026, retificado em 17/12").
+- **Art. 36:** rendimentos de **LCI, CRI, LCA, CRA e LIG** de pessoa física ficam sujeitos a **IRRF de 5%**. **Parágrafo único:** os **FII e Fiagro** pagam **5% na fonte, de forma definitiva**, sobre o rendimento de aplicações nesses títulos.
+- **Art. 38:** o disposto nos arts. 36 e 37 **não se aplica** a títulos "emitidos e integralizados até 31 de dezembro de 2026", que seguem as regras antigas, "**inclusive se alienados posteriormente em mercado secundário**". Isso confirma a isenção do estoque no secundário.
+- **Art. 40, IV:** os arts. 36 e 37 valem **a partir de 01/01/2027**.
+- **Debêntures incentivadas: o texto não as menciona** (nenhuma ocorrência de "debênture"). A lei **não alterou** o regime delas. (A isenção vem de lei anterior, que não li.) Isso confirma a Capital Aberto.
+- **Renovação automática:** o texto não trata. Continua sem regra.
+- **FII/Fiagro:** leitura minha do parágrafo único + art. 38: o novo 5% atinge o que o **fundo** recebe de títulos **novos** (a partir de 2027); o estoque emitido até 31/12/2026 fica de fora. Se o cotista pessoa física continua isento nos rendimentos distribuídos, **só vi fonte secundária** (Itaú: "continuam isentos", com os requisitos de sempre). **Pedir conferência ao Leão/Fisco.** Efeito para a mesa 04: FII de Papel que comprar CRI novo em 2027 recebe 5% a menos de carrego líquido; vale entrar na conta do spread.
+
+### E. O que a 2ª passada resolveu e o que segue em aberto
+| Item da 1ª passada | Situação | Fonte e data |
+|---|---|---|
+| Títulos abertos no Tesouro Direto | **Resolvido** (lista acima; revalidar na abertura de 28/12) | Páginas oficiais do Tesouro Direto e espelho, 26/12/2026 |
+| Texto da Lei 15.588 (debêntures; renovação; FII) | **Resolvido** (seção D); isenção do cotista de FII: só fonte secundária | Planalto, 26/12/2026 |
+| Data oficial do IPCA de dezembro | **Resolvido: 12/01/2027, 12h** | IBGE, API de calendário (servicodados.ibge.gov.br/api/v3/calendario), 26/12/2026 |
+| IPCA-15 acumulado | **Resolvido: +0,67% no mês; 5,08% no ano e em 12 meses** (a imprensa estava certa) | IBGE SIDRA tabela 3065, 26/12/2026 |
+| IPCA de novembro | confirmado: 12 meses 4,82%; ano 4,47% | IBGE SIDRA tabela 1737 |
+| Copom | **26–27/01/2027 confirmado** | BCB, Comunicado 45.452 de 23/06/2026: https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=45452 |
+| Spread de debêntures incentivadas | **1,11 pp** na última semana de novembro (maior desde 2023; mínimo do ano 0,30 pp); fonte é relatório do BTG citado pela imprensa, não a ANBIMA | Seu Dinheiro, 01/12/2026: https://www.seudinheiro.com/2026/renda-fixa/renda-fixa-isenta-debentures-incentivadas-pagam-o-maior-premio-desde-2023-mlim/ |
+| CDS | **136 pb em 04/12/2026** (171,30 em 25/11); mais recente: não confirmado | Poder360, 05/12/2026: https://www.poder360.com.br/poder-economia/efeito-trabuco-derruba-risco-brasil-em-35-pontos-desde-anuncio/ |
+| Curva DI | DI jan/2031 foi de 13,66% a 13,565% em 22/12 (fonte secundária, blog citando Valor); curva inteira de 23–26/12: não confirmada | Meelion, 22/12/2026 |
+| Aplicação mínima de CDB no BTG | exemplo: **R$ 1.000** no CDB IPCA+ do BTG via Ativa (primário, 09/12); secundário e outros: não confirmado | RendaFixa.finance |
+| Secundário do BTG/AUVP | **segue não confirmado** (exige login do dono) | — |
+| Outros emergentes (juro real) | **segue não confirmado** (sem dado primário achado) | — |
+| LCI/LCA longa em IPCA+ | **segue não confirmado** (nenhuma oferta achada) | — |
+
+### F. Achados para o CEO (somam aos 5 da seção 9; não editei nenhum arquivo além do meu)
+6. **`premissas.json` e o motor de aporte têm candidatos que o investidor não consegue comprar:** `TD-IPCA2035` e `TD-IPCA2045` (principal) não estão ofertados no Tesouro Direto. Se o motor mandar aporte para eles, a ordem não existe. Sugestão: o bloco de renda fixa usar os ofertados (IPCA+ 2032, 2040, 2050; com juros 2037/2045/2060; Renda+) e o radar das 10h15 listar só ofertados. A regra da escada da política cita "2032/2035/2045"; atualizar para a lista de ofertados.
+7. **Achado 1 da 1ª passada piora:** o radar prioriza o 2045 (7,28% em 07/12), que também **não é ofertado** (só o 2045 com juros semestrais). Hoje a prioridade correta é o 2032.
+8. **Preço do IPCA+ 2032 no app = PU de 30/11** (ver B). Atualizar pelo PU de venda mais recente.
+9. **Taxa do app/radar:** a base traz taxa da manhã; a página oficial mostra a última cotação do dia (2 pb menor no 2032). Para ordem, vale a tela do app BTG na hora.
+
+### G. Gatilhos (atualizados)
+| Gatilho | Hoje | Ação |
+|---|---|---|
+| IPCA+ 2032 < 7,0% | 7,37–7,39% | faixa "prêmio bom": segue IPCA+ |
+| IPCA+ 2032 ≥ 8,0% | 7,37–7,39% | faixa excepcional: antecipar aportes até 20% da banda |
+| IPCA+ 2040 a ≤ 5 pb do 2032 | 17 pb | volta a preferir o mais longo |
+| Tesouro voltar a ofertar IPCA+ 2035 principal | não ofertado | reavaliar (7,37% na base) |
+| CDB IPCA+ banco grande ≥ tabela C (ex.: dez/2031 ≥ 7,38%) | melhor visto 7,21% | comprar no lugar do Tesouro do mesmo prazo |
+| Copom 26–27/01/2027 | Selic 13,75% | tom duro abre a curva; sinal de corte fecha |
+| IPCA de dezembro (12/01/2027) | IPCA-15 dez +0,67% | inflação alta mantém Selic |
+
 ```json
 {
   "especialista": "renda-fixa",
   "codinome": "Cupom",
   "dataParecer": "2026-12-26",
+  "passada": 2,
   "dataBaseTaxas": "2026-12-23",
   "politicaRF": {
-    "faixa": ">= 7,0%: Premio alto - 100% do aporte de RF em IPCA+ (2035/2045)",
-    "verticeDoMes": "Tesouro IPCA+ 2035 (IPCA + 7,37%; empate com o 2032 a 7,39% -> o mais longo)",
+    "faixa": ">= 7,0%: Premio alto - 100% do aporte de RF em IPCA+ (titulos OFERTADOS: 2032; 2040/2050; com juros 2037/2045/2060)",
+    "verticeDoMes": "Tesouro IPCA+ 2032 (IPCA + 7,39% base manha; 7,37% pagina oficial). 2035 e 2045 de principal NAO sao ofertados",
     "taxaMinima": 7.0,
-    "taxasTesouro": { "IPCA+ 2029": 6.92, "IPCA+ 2032": 7.39, "IPCA+ 2035": 7.37, "IPCA+ 2040": 7.22, "IPCA+ 2045": 7.16, "IPCA+ 2050": 7.16, "Renda+ 2049": 7.24, "Prefixado 2032": 13.79, "Prefixado c/ juros 2035": 13.91, "Selic 2029": 0.06 },
-    "puCompra": { "IPCA+ 2032": 3223.08, "IPCA+ 2035": 2658.60, "IPCA+ 2045": 1358.54 },
-    "selic": 13.75, "cdi": 13.65, "ipca12m": 4.82, "focusIpca2027": 5.38, "focusSelic2027": 12.75, "focusData": "2026-12-18",
-    "jurosRealExAnte": 7.80,
+    "ofertadosTesouroDireto": {
+      "fonte": "tesourodireto.com.br/produtos/titulos (ipca-mais, renda-mais, prefixado) e espelho brasilindicadores.com.br, consulta 26/12/2026",
+      "IPCA+": [
+        "2032",
+        "2040",
+        "2050"
+      ],
+      "IPCA+ com juros semestrais": [
+        "2037",
+        "2045",
+        "2060"
+      ],
+      "Prefixado": [
+        "2029",
+        "2032"
+      ],
+      "Prefixado com juros": [
+        "2037"
+      ],
+      "Selic": [
+        "2031"
+      ],
+      "Renda+": "2030 a 2065",
+      "Educa+": "2027 a 2044",
+      "validarEm": "2026-12-28"
+    },
+    "taxasTesouro": {
+      "IPCA+ 2029 (nao ofertado)": 6.92,
+      "IPCA+ 2032": 7.39,
+      "IPCA+ 2035 (nao ofertado)": 7.37,
+      "IPCA+ 2040": 7.22,
+      "IPCA+ 2045 (nao ofertado)": 7.16,
+      "IPCA+ 2050": 7.16,
+      "IPCA+ juros sem. 2037": 7.31,
+      "IPCA+ juros sem. 2045": 7.19,
+      "Renda+ 2049": 7.24,
+      "Prefixado 2032": 13.79,
+      "Prefixado c/ juros 2035 (nao ofertado)": 13.91,
+      "Selic 2029": 0.06
+    },
+    "taxasPaginaOficialUltimaCotacao": {
+      "IPCA+ 2032": 7.37,
+      "Renda+ 2030": 7.23,
+      "Prefixado 2029": 13.39
+    },
+    "puCompra": {
+      "IPCA+ 2032": 3223.08,
+      "IPCA+ 2040": 1867.41,
+      "IPCA+ 2050": 947.01
+    },
+    "puVenda": {
+      "IPCA+ 2032": 3197.12
+    },
+    "selic": 13.75,
+    "cdi": 13.65,
+    "ipca12m": 4.82,
+    "ipcaAnoNov": 4.47,
+    "ipca15Dez": 0.67,
+    "ipca15AcumuladoAno": 5.08,
+    "focusIpca2027": 5.38,
+    "focusSelic2027": 12.75,
+    "focusData": "2026-12-18",
+    "proximoCopom": "2027-01-26/27",
+    "proximoIpca": "2027-01-12",
+    "jurosRealExAnte": 7.8,
     "inflacaoImplicita2032": 5.96,
     "curvaPrefixada": "nao aberta (pre 2032 13,79% vs Selic 13,75% = +0,04 pp)",
     "secundarioMinimos": {
-      "referencia": "Tesouro de mesmo prazo, titulo levado ao vencimento, IPCA 4,5%",
-      "cdbBancoGrande": { "2029": 7.03, "2032": 7.50, "2035": 7.48 },
-      "cdbBancoMedio": { "2029": 7.73, "2032": 8.20, "2035": 8.18 },
-      "isentoComPremio": { "2029": "5,5-5,6", "2032": "6,1-6,3", "2035": "6,25-6,45" }
+      "referencia": "Tesouro de mesmo prazo interpolado na curva do dia; empate liquido (IR 15% nos dois, custodia 0,20% a.a. so no Tesouro); nao depende do IPCA",
+      "empateCDB": {
+        "2029-12": 6.79,
+        "2030-12": 6.93,
+        "2031-12": 7.08,
+        "2032-08": 7.18,
+        "2035-05": 7.16
+      },
+      "cdbBancoGrande": {
+        "2029-12": 7.09,
+        "2030-12": 7.23,
+        "2031-12": 7.38,
+        "2032-08": 7.48,
+        "2035-05": 7.46
+      },
+      "cdbBancoMedio": {
+        "2029-12": 7.79,
+        "2030-12": 7.93,
+        "2031-12": 8.08,
+        "2032-08": 8.18,
+        "2035-05": 8.16
+      },
+      "isentoComPremio": {
+        "2029": "5,5-5,6",
+        "2032": "6,1-6,3",
+        "2035": "6,25-6,45",
+        "nota": "mantido da 1a passada; sem oferta para comparar"
+      }
     },
-    "fonte": "Tesouro Transparente PrecoTaxaTesouroDireto.csv (data-base 23/12/2026, baixado 26/12/2026); BCB SGS; Focus Olinda 18/12/2026; ata Copom 283"
+    "fonte": "Tesouro Transparente PrecoTaxaTesouroDireto.csv (data-base 23/12/2026); paginas oficiais Tesouro Direto; IBGE SIDRA 1737/3065 e calendario; BCB SGS, Focus 18/12, Comunicado 45.452, ata Copom 283; Planalto Lei 15.588"
+  },
+  "posicaoDono": {
+    "ativo": "Tesouro IPCA+ 2032",
+    "qtd": 0.23,
+    "pm": 3100.24,
+    "custo": 713.06,
+    "puVenda": 3197.12,
+    "saldoMercado": 735.34,
+    "ganhoBruto": 22.28,
+    "ganhoPct": 3.12,
+    "dataBase": "2026-12-23",
+    "saldoNoApp": 726.98,
+    "origemSaldoApp": "0,23 x PU de venda de 30/11/2026 (R$ 3.160,80)"
   },
   "ativos": [
     {
       "ticker": "TD-IPCA2032",
       "nome": "Tesouro IPCA+ 2032",
-      "recomendacao": "AGUARDAR",
-      "postura": "MANTER ATE O VENCIMENTO, sem aporte novo",
+      "recomendacao": "COMPRAR",
+      "postura": "CHEGOU A HORA DE COMPRAR: vertice de maior taxa real entre os ofertados; mesmo titulo da posicao do dono",
       "risco": "baixo",
       "tetoExposicaoPct": 10,
-      "consenso": { "tetoExposicaoPct": 10, "risco": "baixo", "racional": "Travado a IPCA + 7,60% (conferido na base oficial: PU 3.100,24 em 02/10/2026); vale R$ 735,34 a mercado em 23/12 (+3,1%). Melhor ativo de RF para o prazo; dinheiro novo vai ao 2035, que paga o mesmo (7,37% x 7,39%) e alonga a escada. Marcacao negativa nao e motivo de venda." },
-      "gatilho": "2032 pagar >= 15 pb acima do 2035 -> volta a ser o vertice de compra.",
-      "fontes": ["https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/resource/796d2059-14e9-44e3-80c9-2d9e30b405c1/download/PrecoTaxaTesouroDireto.csv"]
+      "consenso": {
+        "tetoExposicaoPct": 10,
+        "risco": "baixo",
+        "racional": "IPCA + 7,39% (base, manha de 23/12) / 7,37% (pagina oficial): maior taxa real entre os titulos ofertados (2040 7,22%; 2037 com juros 7,31%; 2050 7,16%). Posicao do dono travada a 7,60% (vale R$ 735,34, +3,1%). Aporte novo ajusta o preco medio sem criar posicao nova. Minimo R$ 32,26. Marcacao negativa nao e motivo de venda."
+      },
+      "gatilho": "IPCA+ 2040 a <= 5 pb do 2032 -> volta o 'empate -> o mais longo'; < 7,0% -> premio bom (segue IPCA+); >= 8,0% -> antecipar aportes ate 20% da banda.",
+      "fontes": [
+        "https://www.tesourodireto.com.br/produtos/titulos/ipca-mais",
+        "https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/resource/796d2059-14e9-44e3-80c9-2d9e30b405c1/download/PrecoTaxaTesouroDireto.csv"
+      ]
     },
     {
       "ticker": "TD-IPCA2035",
       "nome": "Tesouro IPCA+ 2035",
-      "recomendacao": "COMPRAR",
+      "recomendacao": "NAO OFERTADO",
+      "disponivelParaCompra": false,
       "risco": "baixo",
       "tetoExposicaoPct": 10,
-      "consenso": { "tetoExposicaoPct": 10, "risco": "baixo", "racional": "IPCA + 7,37% (23/12/2026): topo da curva real, empate com o 2032 -> o mais longo; faixa premio alto; 86o percentil em 10 anos. Trava ~1 pp real/ano acima do CDI real esperado pelo Focus a partir de 2029. Taxa minima IPCA + 7,0%; acima de 8,0% antecipar ate 20% da banda." },
-      "gatilho": "< 7,0% -> faixa premio bom (segue IPCA+); < 6,5% -> dividir com Selic; >= 8,0% -> faixa excepcional, antecipar aportes ate 20% da banda.",
-      "fontes": ["https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/resource/796d2059-14e9-44e3-80c9-2d9e30b405c1/download/PrecoTaxaTesouroDireto.csv", "https://www.bcb.gov.br/content/copom/atascopom/Copom283-not20261209283.pdf", "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/"]
+      "consenso": {
+        "tetoExposicaoPct": 10,
+        "risco": "baixo",
+        "racional": "Corrigido na 2a passada: a base do Tesouro traz taxa (7,37%), mas o titulo de principal nao esta na lista de ofertados do Tesouro Direto (oferta: IPCA+ 2032, 2040, 2050). Nao e restricao de qualidade: o teto fica de referencia para o caso de o Tesouro voltar a ofertar. Enquanto isso o aporte de RF vai para o 2032."
+      },
+      "gatilho": "Tesouro voltar a ofertar o IPCA+ 2035 de principal -> reavaliar (empate com o 2032 -> o mais longo).",
+      "fontes": [
+        "https://www.tesourodireto.com.br/produtos/titulos/ipca-mais",
+        "https://brasilindicadores.com.br/titulos-publicos/taxas-compra/"
+      ]
     },
     {
       "ticker": "TD-IPCA2045",
       "nome": "Tesouro IPCA+ 2045",
-      "recomendacao": "AGUARDAR",
+      "recomendacao": "NAO OFERTADO",
+      "disponivelParaCompra": false,
       "risco": "baixo",
       "tetoExposicaoPct": 8,
-      "consenso": { "tetoExposicaoPct": 8, "risco": "baixo", "racional": "IPCA + 7,16%: 21 pb abaixo do 2035 com duration 2,2x maior (17,2 x 7,8 anos) e so 16 pb de folga sobre o piso de 7,0%. Nao e bloqueio, e falta de motivo para comprar hoje." },
-      "gatilho": "2045 a <= 5 pb do 2035 ou >= 7,5% -> volta a preferido.",
-      "fontes": ["https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/resource/796d2059-14e9-44e3-80c9-2d9e30b405c1/download/PrecoTaxaTesouroDireto.csv"]
+      "consenso": {
+        "tetoExposicaoPct": 8,
+        "risco": "baixo",
+        "racional": "Principal de 2045 nao esta ofertado (so o 2045 com juros semestrais, 7,19%, e o IPCA+ 2040/2050). 21 pb abaixo do 2032 com duration muito maior. Teto de referencia."
+      },
+      "gatilho": "Voltar a ser ofertado e ficar a <= 5 pb do vertice, ou >= 7,5% -> volta a preferido.",
+      "fontes": [
+        "https://www.tesourodireto.com.br/produtos/titulos/ipca-mais",
+        "https://brasilindicadores.com.br/titulos-publicos/taxas-compra/"
+      ]
     },
     {
       "ticker": "Tesouro Selic",
       "recomendacao": "AGUARDAR",
       "risco": "baixo",
       "tetoExposicaoPct": 5,
-      "consenso": { "tetoExposicaoPct": 5, "risco": "baixo", "racional": "So reserva tatica (o caixa BTG ja cumpre) ou IPCA+ < 5,5%. CDI real ~7,7% hoje, mas cai a partir do 2S27 pelo Focus; o IPCA+ trava, o Selic nao." },
+      "consenso": {
+        "tetoExposicaoPct": 5,
+        "risco": "baixo",
+        "racional": "So reserva tatica (o caixa BTG ja cumpre) ou IPCA+ < 5,5%. Ofertado: Selic 2031. CDI real ~7,7% hoje, mas cai a partir do 2S27 pelo Focus; o IPCA+ trava, o Selic nao."
+      },
       "gatilho": "IPCA+ longo < 6,5% (neutro) ou < 5,5% (premio baixo).",
-      "fontes": ["https://api.bcb.gov.br/dados/serie/bcdata.sgs.4389/dados/ultimos/1?formato=json"]
+      "fontes": [
+        "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4389/dados/ultimos/1?formato=json"
+      ]
     },
     {
       "ticker": "Tesouro Prefixado 2032",
       "recomendacao": "AGUARDAR",
       "risco": "temporario",
       "tetoExposicaoPct": 5,
-      "consenso": { "tetoExposicaoPct": 5, "risco": "temporario", "racional": "Fora da carteira. 13,79% com implicita de 5,96%: ganha do IPCA+ se o IPCA medio ficar abaixo de ~6%, mas a curva nao esta aberta (+0,04 pp sobre a Selic) e as expectativas estao desancoradas. Peso zero agora por timing, nao por bloqueio; teto de 5% so se o gatilho disparar e o dono aprovar." },
+      "consenso": {
+        "tetoExposicaoPct": 5,
+        "risco": "temporario",
+        "racional": "Ofertado (2029 e 2032). 13,79% com implicita de 5,96%, mas a curva nao esta aberta (+0,04 pp sobre a Selic) e as expectativas estao desancoradas. Peso zero por timing, nao por bloqueio; teto de 5% so se o gatilho disparar e o dono aprovar."
+      },
       "gatilho": "Pre longo >= Selic + 1 pp e implicita >= 6,5% -> levar ao dono.",
-      "fontes": ["https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/resource/796d2059-14e9-44e3-80c9-2d9e30b405c1/download/PrecoTaxaTesouroDireto.csv"]
+      "fontes": [
+        "https://www.tesourodireto.com.br/produtos/titulos/prefixado"
+      ]
     },
     {
       "ticker": "CDB IPCA+ (banco com FGC)",
       "recomendacao": "AGUARDAR",
       "risco": "temporario",
       "tetoExposicaoPct": 5,
-      "consenso": { "tetoExposicaoPct": 5, "risco": "temporario", "racional": "Ofertas vistas (Agibank 7,75% 2029; Pine 7,40% 2030; XP 7,40% 2031) nao pagam o premio sobre o Tesouro de mesmo prazo. Minimo de aplicacao e liquidez piores que o Tesouro." },
-      "gatilho": "Banco grande >= IPCA + 7,50% (2032-2035) ou banco medio >= IPCA + 8,20%.",
-      "fontes": ["https://analisa.genialinvestimentos.com.br/carteiras-recomendadas/renda-fixa/Carteira-de-Renda-Fixa--Dezembro", "https://www.spacemoney.com.br/investimentos/renda-fixa/taxas-cdb-lci-lca-xp-sexta-feira-11/"]
+      "consenso": {
+        "tetoExposicaoPct": 5,
+        "risco": "temporario",
+        "racional": "Comparado com o Tesouro de mesmo prazo no mesmo dia: Agibank 7,75% dez/2029 (+0,60 pp sobre o empate, faltam 0,40 pp para o minimo de banco medio), Pine 7,40% dez/2030 (+0,18), XP 7,40% dez/2031 (+0,16), BTG 7,21% dez/2031 (+0,01) e BTG 7,01% (-0,11, esgotado). Nenhum paga o premio de credito. Minimo R$ 1.000 e liquidez so no vencimento (exemplo BTG)."
+      },
+      "gatilho": "Banco grande >= IPCA + 7,38% (dez/2031), 7,23% (dez/2030), 7,09% (dez/2029) ou banco medio >= 8,08% / 7,93% / 7,79%.",
+      "fontes": [
+        "https://analisa.genialinvestimentos.com.br/carteiras-recomendadas/renda-fixa/Carteira-de-Renda-Fixa--Dezembro",
+        "https://www.spacemoney.com.br/investimentos/renda-fixa/taxas-cdb-lci-lca-xp-sexta-feira-11/",
+        "https://rendafixa.finance/cdb/banco-btg-pactual-dez-2031-ipca-7-21-2394243"
+      ]
     },
     {
       "ticker": "LCI/LCA isenta (emitida ate 31/12/2026)",
       "recomendacao": "AGUARDAR",
       "risco": "temporario",
       "tetoExposicaoPct": 5,
-      "consenso": { "tetoExposicaoPct": 5, "risco": "temporario", "racional": "Lei 15.588/2026: emitidas ate 31/12/2026 seguem isentas ate o vencimento, inclusive no secundario; novas pagam 5% de IR desde 01/01/2027. Sem oferta longa em IPCA+ confirmada acima do piso (~IPCA + 6,25-6,45% em 8 anos)." },
+      "consenso": {
+        "tetoExposicaoPct": 5,
+        "risco": "temporario",
+        "racional": "Lei 15.588 (texto lido no Planalto): art. 38 mantem a isencao dos titulos emitidos e integralizados ate 31/12/2026 ate o vencimento, inclusive no secundario; art. 36 cobra 5% dos emitidos a partir de 01/01/2027. Sem oferta longa em IPCA+ achada para comparar com o piso (~IPCA + 6,25-6,45% em 8 anos)."
+      },
       "gatilho": "Oferta com FGC acima do piso de mesmo prazo -> comprar no lugar do Tesouro.",
-      "fontes": ["https://legis.senado.leg.br/norma/44661902/publicacao/44668630", "https://capitalaberto.com.br/regulacao/2026/12/ir-sobre-lci-e-lca-em-2027-depende-de-publicacao-da-lei"]
+      "fontes": [
+        "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15588.htm"
+      ]
     }
   ],
   "foraDaCarteira": [
-    { "ticker": "Tesouro Renda+ 2049", "leitura": "IPCA + 7,24% (8 pb acima do IPCA+ 2045) e custodia zero ao vencimento; titulo de aposentadoria. Candidato a substituir o 2045 na ponta longa da escada (decisao do dono).", "fontes": ["https://b3.com.br/pt_br/produtos-e-servicos/tarifas/tarifas-de-tesouro-direto/"] },
-    { "ticker": "Debentures incentivadas AAA", "leitura": "Spread no maior nivel desde dez/2023 e isencao mantida (texto da lei nao conferido). Sem FGC: fora da politica.", "fontes": ["https://acionista.com.br/wp-content/uploads/2026/12/RFdez26.pdf"] }
+    {
+      "ticker": "Tesouro Renda+ 2049",
+      "leitura": "CONFIRMADO ofertado (inicio 2030, vence 2049): IPCA + 7,23% a 7,24%, minimo R$ 21,09, carencia 60 dias, custodia zero ao vencimento. Alternativa de ponta longa; dica, decisao do dono.",
+      "fontes": [
+        "https://www.tesourodireto.com.br/produtos/titulos/renda-mais",
+        "https://b3.com.br/pt_br/produtos-e-servicos/tarifas/tarifas-de-tesouro-direto/"
+      ]
+    },
+    {
+      "ticker": "Debentures incentivadas AAA",
+      "leitura": "Spread medio IPCA+ de 1,11 pp (BTG via Seu Dinheiro, 01/12/2026), maior desde 2023; a Lei 15.588 nao menciona debentures. Sem FGC: fora da politica.",
+      "fontes": [
+        "https://www.seudinheiro.com/2026/renda-fixa/renda-fixa-isenta-debentures-incentivadas-pagam-o-maior-premio-desde-2023-mlim/"
+      ]
+    }
   ],
   "achadosParaCEO": [
-    "radar_renda_fixa_10h15.ps1 (linhas 78/103) prioriza sempre o vertice ~2045, contra a regra da escada (maior taxa; empate -> mais longo): hoje a regra da 2035",
-    "piso dos isentos = 0,85 x taxa do Tesouro e aproximacao (exagera no curto, subestima no longo): usar empate pelo valor final liquido",
-    "minimos de CDB devem usar o Tesouro de mesmo prazo, nao sempre o 2035",
-    "premissas.politicaRF.ipcaLongoAtual = 7,39 e a taxa do 2032; usar a maior entre 2035 e 2045 (7,37)",
-    "saldo do IPCA+ 2032 defasado: R$ 726,98 no app x R$ 735,34 a mercado (PU venda 23/12)"
+    "radar_renda_fixa_10h15.ps1 (linhas 78/103) prioriza sempre o vertice ~2045, que NAO e ofertado (principal); a prioridade correta hoje e o IPCA+ 2032",
+    "premissas.json/motor: TD-IPCA2035 e TD-IPCA2045 (principal) nao sao ofertados no Tesouro Direto; usar so ofertados (2032, 2040, 2050; com juros 2037/2045/2060; Renda+)",
+    "piso dos isentos = 0,85 x taxa do Tesouro e aproximacao; minimos de CDB devem usar o Tesouro de mesmo prazo (tabela C da 2a passada)",
+    "premissas.politicaRF.ipcaLongoAtual = 7,39 e a taxa do 2032; com so 2032/2040/2050 ofertados, 7,39 passa a ser a referencia correta",
+    "saldo do IPCA+ 2032 no app (R$ 726,98) = 0,23 x PU de venda de 30/11 (R$ 3.160,80); a mercado de 23/12 vale R$ 735,34",
+    "taxa da base e da manha; a pagina oficial mostra a ultima cotacao (2032: 7,37% contra 7,39%)"
   ],
   "naoConfirmado": [
-    "titulos abertos para compra hoje no site do Tesouro Direto",
-    "ofertas e minimos do secundario BTG/AUVP",
-    "texto final da Lei 15.588 (debentures incentivadas fora; FII/Fiagro)",
-    "spread exato do IDA-IPCA Infra em dezembro",
-    "data oficial do IPCA de dezembro e acumulado oficial do IPCA-15 2026",
-    "CDS e curva DI de hoje; juro real de outros emergentes"
+    "secundario do BTG/AUVP (login) e minimos de CDB alem do exemplo de R$ 1.000",
+    "oferta longa de LCI/LCA isenta em IPCA+",
+    "isencao do cotista pessoa fisica nos rendimentos de FII/Fiagro (so fonte secundaria; pedir ao Leao)",
+    "CDS e curva DI de 23-26/12 em fonte primaria",
+    "juro real de outros emergentes",
+    "spread IDA-IPCA Infra em fonte ANBIMA (so BTG e BB-BI)",
+    "se o Tesouro volta a ofertar IPCA+ 2035/2045 de principal (revalidar na abertura de 28/12/2026)"
   ]
 }
 ```
