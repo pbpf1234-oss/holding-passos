@@ -52,6 +52,9 @@ function radTipo(d) {
   const cat = semAcento(d.categoria), tipo = semAcento(d.tipo), ass = semAcento(d.assunto);
   if (/^\s*(ITR|DFP)\s*$/i.test(cat)) return /DFP/i.test(cat) ? 'dfp' : 'itr';
   if (/ingles|english|version in english/i.test(tipo + ' ' + ass)) return null;
+  // documento operacional periodico oficial (pedido do dono, 26/12/2026): informativo mensal da seguradora, reporte setorial,
+  // relatorio de producao e vendas, previa operacional. O titulo muda de mes para mes: a regra olha o assunto.
+  if (/comunicado ao mercado|dados economico-financeiros/i.test(cat) && /informativo mensal|reporte setorial|desempenho mensal|relatorio de producao|producao e vendas|previa operacional|dados operacionais/i.test(ass) && !/apresenta|transcri|teleconfer|webcast|calendario|datas? de divulga/i.test(tipo + ' ' + ass)) return 'operacional';
   if (/dados economico-financeiros/i.test(cat)) {
     if (/apresenta|transcri|teleconfer|webcast/i.test(ass)) return null;
     if (/press-release|release/i.test(tipo) || /resultad/i.test(ass)) return 'release';
@@ -70,7 +73,7 @@ function fnetTipo(d) {
   if (/informes periodicos/i.test(cat) && /informe trimestral estruturado/i.test(tipo)) return 'informe_trimestral';
   return null;
 }
-const NOME_TIPO = { release: 'Release de resultados', itr: 'ITR (balanço trimestral)', dfp: 'Demonstrações financeiras', relatorio: 'Relatório gerencial', informe_mensal: 'Informe mensal (CVM)', informe_trimestral: 'Informe trimestral (CVM)' };
+const NOME_TIPO = { operacional: 'Relatório operacional (mensal/trimestral)', release: 'Release de resultados', itr: 'ITR (balanço trimestral)', dfp: 'Demonstrações financeiras', relatorio: 'Relatório gerencial', informe_mensal: 'Informe mensal (CVM)', informe_trimestral: 'Informe trimestral (CVM)' };
 
 // ───────────── leitura automatica (so o que esta no documento) ─────────────
 const KW_ACAO = /receita|ebitda|lucro|preju[ií]zo|margem|roe\b|roic|d[ií]vida l[ií]quida|alavancagem|dividend|juros sobre|provent|guidance|carteira de cr[eé]dito|inadimpl|basileia|sinistralidade|produ[cç][aã]o|volume|capex|fluxo de caixa/i;
@@ -225,8 +228,8 @@ async function rodar(opt = {}) {
           const periodo = periodoDe(d.dataRef) || hoje;
           const doc = { chave, tipo, nome: NOME_TIPO[tipo], assunto: limpaAssunto(d.assunto), entregaEm: F.instBR(d.entrega), fonte: 'CVM (RAD)', link: F.linkRad(d.protocolo) };
           const { it, novo } = registrar(a, tipo, periodo, doc);
-          // primeira leitura: trechos literais do PDF (so para release/DF; ITR/DFP sao formularios)
-          if (tipo === 'release' || tipo === 'dfp') {
+          // primeira leitura: trechos literais do PDF (release/DF/relatorio operacional; ITR/DFP sao formularios)
+          if (tipo === 'release' || tipo === 'dfp' || tipo === 'operacional') {
             try {
               const txt = P.textoPdf(await F.radPdf(ctx, d)); await pausa();
               const rel = textoArq(`${it.id}__${chave}`); gravarTexto(rel, txt); doc.texto = rel;

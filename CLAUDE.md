@@ -163,6 +163,14 @@ Graham = √(22,5×LPA×VPA), Bazin = DPA ÷ DY mínimo (6% perene / 8% cíclica
 - Nunca commitar tokens (Brapi etc.). O tópico ntfy é público: não enviar valores sensíveis além do resumo.
 - Antes de `git push`: `git pull --rebase` (o radar na nuvem também faz commits em `radar_estado.json`).
 
+## Fonte oficial primeiro (regra do dono, 26/12/2026)
+- A fonte principal de toda análise é o **documento oficial** do ativo: release/ITR/DFP, comunicado e fato relevante da empresa; relatório gerencial, informe e fato relevante do fundo; documentos da gestora do ETF; relatórios periódicos oficiais (ex.: informativo mensal da BB Seguridade, reporte setorial da Porto, produção e vendas da Vale). **O PDF é lido inteiro** (`pdf_oficial.py`), uma vez, quando sai.
+- Imprensa, sites, casas de análise e opinião de analista são **complemento**: servem de pista e o especialista confirma no documento oficial. Número ou afirmação que só saiu fora do oficial aparece marcado "(fonte não oficial)" e **não sustenta recomendação** nem consenso.
+- Bitcoin e macro (sem emissor): valem as fontes oficiais que existem (Banco Central, IBGE, Tesouro, Fed, B3, CVM) e a análise diz de onde veio.
+
+## Plugins (regra do dono, 26/12/2026)
+Sempre que um pedido novo ou o crescimento do projeto puder ficar mais fácil, mais barato em tokens ou mais confiável com um plugin, **avise e peça ao dono**, que é quem instala. No pedido: nome, quem faz, para que serve, se é pago e se manda dados para fora. Não pare o que está andando por causa disso; plugin já instalado pode ser usado.
+
 ## Estilo de comunicação
 Claro, didático e direto. Português do Brasil. Números com vírgula decimal (R$ 1.234,56).
 Sempre: **o que fazer**, **por quê** (qual regra da política) e **qual o risco**. Sem jargão gratuito;

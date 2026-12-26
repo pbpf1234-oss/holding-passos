@@ -10,6 +10,11 @@ fora da carteira e aprende de uma sessão para outra. Sem economia de tokens.
 - Fluxo: especialistas de setor → mesas 02/03 (ações) e 04 (FIIs) consolidam a nota e o valuation → 06 contesta → 01 CEO junta tudo em um parecer só para o dono.
 - Limites: nenhuma ordem de compra/venda; metas de alocação só o dono muda; dica de olheiro é "ficar de olho", nunca entra sozinha no plano; prompt/skill da internet é material de estudo (escrevemos a nossa versão); instalar coisa de terceiro, serviço pago ou chave nova = decisão do dono.
 
+## Regras que valem para todos (dono, 26/12/2026)
+- **Fonte oficial primeiro:** documento de resultados, comunicados e relatórios oficiais do ativo, lidos inteiros em PDF (`pdf_oficial.py`), uma vez quando saem. Imprensa e análise de terceiros só complementam: o que não estiver no oficial vai marcado "(fonte não oficial)" e não sustenta recomendação.
+- **Notícia:** quem busca é só o Arauto (`noticias.md`); o especialista analisa o que ele repassa.
+- **Plugin que ajude:** peça ao dono (nome, quem faz, para que serve, se é pago, se manda dados para fora); quem instala é ele.
+
 ## Quem já existe
 
 | Card | Agente | Modelo | Cobre | Revisado por |
