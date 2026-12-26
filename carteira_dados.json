@@ -7795,6 +7795,32 @@
                                       "analises/KLBN4.json"
                                   ],
                        "advogado":  "Dica de acompanhamento, nunca ordem de troca: Klabin e Irani são negócios diferentes e a Klabin está no pico de capex; o dono decide."
+                   },
+                   {
+                       "id": "ideia-comparacao-RBVA11-GARE11-2026-12-26",
+                       "tipo": "comparacao",
+                       "data": "2026-12-26",
+                       "ticker": "GARE11",
+                       "ativoDoDono": "RBVA11",
+                       "classe": "fiis",
+                       "setor": "Renda urbana (varejo atípico)",
+                       "olheiro": "Bussola",
+                       "oQue": "GARE11 (Guardian Real Estate): FII de renda urbana com contratos atípicos de varejo alimentar (GPA, Carrefour/Atacadao, Mateus). Concorrente direto do RBVA11, que o dono tem.",
+                       "porQueAgora": "Primeira comparação mensal (regra de 26/12/2026), números oficiais do Fundos.NET de nov/2026, preços de 23/12/2026: o GARE11 é melhor que o RBVA11 em 3 de 6 testes da regra. Vacância 0,0% contra 9,7% (9,7 p.p. menor); prazo médio dos contratos 8,7 anos contra 6,2 (+2,5 anos); 100% adimplente contra atraso de cerca de R$ 305 mil em 3 imóveis do RBVA11. O TRXF11 ganha em 5 de 6, mas está barato por estresse (dívida de 31,8% do ativo; queda de 34% no ano).",
+                       "melhoraFrente": "Menos imóveis vazios, contratos mais longos e inquilinos em dia, por um preço um pouco maior (P/VP 0,81 contra 0,73) e rendimento um pouco menor (12,5% contra 13,9%). No RBVA11, só 76% do rendimento vem de renda recorrente.",
+                       "risco": "GARE11 tem R$ 823 mi de CRI consolidados, inquilinos concentrados em varejo alimentar e está vendendo lojas; a dívida bruta consolidada não está publicada. O prazo de 8,7 anos é o da capa do gerencial (a CVM lança os contratos como prazo indeterminado). O RBVA11 é mais barato e paga mais. Nunca é ordem de troca: trocar gera IR sobre o ganho e o dono decide.",
+                       "preco": 8,
+                       "dataPreco": "2026-12-23",
+                       "multiplos": "GARE11: P/VP 0,81 | yield regular 12,5% | vacância 0,0% | prazo 8,7 anos | 100% adimplente — RBVA11: P/VP 0,73 | yield 13,9% | vacância 9,7% | prazo 6,2 anos | cobertura recorrente 76%",
+                       "cerrado": "não calculado nesta rodada",
+                       "fontes": [
+                           "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1415776",
+                           "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416486",
+                           "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814",
+                           "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1413162",
+                           "https://finance.yahoo.com/quote/GARE11.SA",
+                           "analises/RBVA11.json"
+                       ]
                    }
                ]
 }

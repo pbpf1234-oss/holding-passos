@@ -3738,5 +3738,201 @@
   ],
   "data": "2026-12-26"
  },
- "pdfsParaODono": []
+ "pdfsParaODono": [],
+ "comparacao": {
+  "titulo": "RBVA11 (Rio Bravo Renda Varejo) × GARE11 e TRXF11, lado a lado",
+  "aviso": "Isto é só comparação para o dono ver os números, não é pedido de troca. Os três são fundos de renda urbana, mas com carteiras diferentes: o RBVA11 tem agências e varejo, o GARE11 tem varejo alimentar com contratos atípicos e o TRXF11 tem 235 imóveis pulverizados. 'Melhor' em um número não significa melhor investimento.",
+  "periodo": "Informe mensal de 11/2026 (VP e PL), relatório gerencial de 11/2026 (vacância, prazo, cobertura), informe trimestral 3T26 (inadimplência) e avisos de rendimento de dez/2025 a nov/2026. Preços de 23/12/2026 (Yahoo, fonte não oficial). TRXF11: informe mensal de 10 e 11/2026 não existe no Fundos.NET; VP e PL vêm do gerencial de 30/11.",
+  "precos": {
+   "RBVA11": "R$ 7,77",
+   "TRXF11": "R$ 47,65",
+   "GARE11": "R$ 8,00",
+   "fonte": "Yahoo Finance, fechamento de 23/12/2026 (fonte não oficial)"
+  },
+  "linhas": [
+   {
+    "indicador": "Preço 23/12/2026 (R$, Yahoo)",
+    "RBVA11": "7,77",
+    "TRXF11": "47,65",
+    "GARE11": "8,0",
+    "fonteRBVA11": "FNET 1413162 (informe mensal 11/2026)",
+    "fonteTRXF11": "FNET 1402479 (gerencial 11/2026: PL R$ 8.808.113.461,91 / 95.915.096 cotas; informe mensal 10 e 11/2026 NÃO existem no FNET, última é 09/2026, FNET 1400260)",
+    "fonteGARE11": "FNET 1415776 (informe mensal 11/2026)",
+    "leitura": "Preços de fechamento do pregão de 23/12/2026."
+   },
+   {
+    "indicador": "VP por cota (informe mensal 11/2026, R$)",
+    "RBVA11": "10,5862",
+    "TRXF11": "91,83",
+    "GARE11": "9,828",
+    "fonteRBVA11": "FNET 1413162 (informe mensal 11/2026)",
+    "fonteTRXF11": "FNET 1402479 (gerencial 11/2026: PL R$ 8.808.113.461,91 / 95.915.096 cotas; informe mensal 10 e 11/2026 NÃO existem no FNET, última é 09/2026, FNET 1400260)",
+    "fonteGARE11": "FNET 1415776 (informe mensal 11/2026)",
+    "leitura": "TRXF11: VP do gerencial (informe de nov/26 não foi entregue)."
+   },
+   {
+    "indicador": "P/VP",
+    "RBVA11": "0,734",
+    "TRXF11": "0,5189",
+    "GARE11": "0,814",
+    "fonteRBVA11": "FNET 1413162 (informe mensal 11/2026)",
+    "fonteTRXF11": "FNET 1402479 (gerencial 11/2026: PL R$ 8.808.113.461,91 / 95.915.096 cotas; informe mensal 10 e 11/2026 NÃO existem no FNET, última é 09/2026, FNET 1400260)",
+    "fonteGARE11": "FNET 1415776 (informe mensal 11/2026)",
+    "leitura": "RBVA11 é mais barato que GARE11 (0,73 x 0,81); TRXF11 é muito mais barato (0,52), mas por risco, não por brinde."
+   },
+   {
+    "indicador": "Rendimento regular anualizado / preço (%)",
+    "RBVA11": "13,9%",
+    "TRXF11": "23,42%",
+    "GARE11": "12,45%",
+    "fonteRBVA11": "avisos FNET dez/2025-nov/2026 (ex.: 1397446)",
+    "fonteTRXF11": "avisos FNET dez/2025-nov/2026 (ex.: 1396714)",
+    "fonteGARE11": "avisos FNET dez/2025-nov/2026 (ex.: 1397401)",
+    "leitura": "RBVA11 paga 13,9%, acima do GARE11 (12,5%); só o TRXF11 (23,4%) paga bem mais."
+   },
+   {
+    "indicador": "Rendimento distribuído 12m por cota (R$)",
+    "RBVA11": "1,08 (13,9%)",
+    "TRXF11": "11,8 (24,76%)",
+    "GARE11": "0,996 (12,45%)",
+    "fonteRBVA11": "avisos FNET dez/2025-nov/2026 (ex.: 1397446)",
+    "fonteTRXF11": "avisos FNET dez/2025-nov/2026 (ex.: 1396714)",
+    "fonteGARE11": "avisos FNET dez/2025-nov/2026 (ex.: 1397401)",
+    "leitura": "12 últimos proventos declarados até 23/12/2026; TRXF11 inclui R$ 1,50 de junho e R$ 1,00 de dez/25."
+   },
+   {
+    "indicador": "Cobertura total: resultado ÷ distribuído (%)",
+    "RBVA11": "99,8%",
+    "TRXF11": "103,4%",
+    "GARE11": "101,4%",
+    "fonteRBVA11": "FNET 1414814 (gerencial 11/2026)",
+    "fonteTRXF11": "FNET 1402479 (gerencial 11/2026)",
+    "fonteGARE11": "FNET 1416486 (gerencial 11/2026)",
+    "leitura": "RBVA11: jan-nov/26 (11 meses). Demais: 12 meses até nov/26. Todos incluem ganhos pontuais."
+   },
+   {
+    "indicador": "Cobertura recorrente (sem multa rescisória e venda de imóveis) (%)",
+    "RBVA11": "76,0%",
+    "TRXF11": "não confirmado",
+    "GARE11": "não confirmado",
+    "fonteRBVA11": "FNET 1414814 (gerencial 11/2026)",
+    "fonteTRXF11": "FNET 1402479 (gerencial 11/2026)",
+    "fonteGARE11": "FNET 1416486 (gerencial 11/2026)",
+    "leitura": "RBVA11 só cobre 76% do que paga com a renda recorrente; os concorrentes não separam o recorrente no gerencial."
+   },
+   {
+    "indicador": "Vacância física (%)",
+    "RBVA11": "9,7%",
+    "TRXF11": "0,5%",
+    "GARE11": "0,0%",
+    "fonteRBVA11": "FNET 1414814 (gerencial 11/2026)",
+    "fonteTRXF11": "FNET 1402479 (gerencial 11/2026)",
+    "fonteGARE11": "FNET 1416486 (gerencial 11/2026)",
+    "leitura": "RBVA11 tem 9,7% de vazio; os dois concorrentes têm perto de zero."
+   },
+   {
+    "indicador": "Prazo médio dos contratos (anos)",
+    "RBVA11": "6,2",
+    "TRXF11": "10,99",
+    "GARE11": "8,66",
+    "fonteRBVA11": "FNET 1414814 (gerencial 11/2026)",
+    "fonteTRXF11": "FNET 1402479 (gerencial 11/2026)",
+    "fonteGARE11": "FNET 1416486 (gerencial 11/2026)",
+    "leitura": "RBVA11 tem os contratos mais curtos (6,2 anos); GARE11 8,7 e TRXF11 11,0."
+   },
+   {
+    "indicador": "Dívida CRI ÷ ativo total (%)",
+    "RBVA11": "9,8%",
+    "TRXF11": "24,1%",
+    "GARE11": "não confirmado",
+    "fonteRBVA11": "FNET 1413162 (informe mensal 11/2026)",
+    "fonteTRXF11": "FNET 1402479 (gerencial 11/2026: PL R$ 8.808.113.461,91 / 95.915.096 cotas; informe mensal 10 e 11/2026 NÃO existem no FNET, última é 09/2026, FNET 1400260)",
+    "fonteGARE11": "FNET 1415776 (informe mensal 11/2026)",
+    "leitura": "TRXF11 deve muito mais (gerencial: dívida total/ativo 31,77%); GARE11 consolidado não confirmado (líquida -7% segundo o gerencial)."
+   },
+   {
+    "indicador": "Inadimplência",
+    "RBVA11": "R$ ~305 mil em atraso em 3 imóveis (informe 3T26, valor em R$, % não informado); PBKids quitou em 27/11; Fan Foods em negociação",
+    "TRXF11": "0% nos 235 imóveis do informe 3T26 (FNET 1400297); gerencial não traz %",
+    "GARE11": "100% adimplente (gerencial); 0% nos 3 imóveis diretos do informe 3T26",
+    "fonteRBVA11": "FNET 1382268 (informe trimestral 3T26)",
+    "fonteTRXF11": "FNET 1400297 (informe trimestral 3T26)",
+    "fonteGARE11": "FNET 1387349 (informe trimestral 3T26)",
+    "leitura": "Só o RBVA11 mostra atraso nos documentos oficiais; os concorrentes mostram zero."
+   },
+   {
+    "indicador": "PL (R$ milhões)",
+    "RBVA11": "1749,6",
+    "TRXF11": "8808,1",
+    "GARE11": "2842,1",
+    "fonteRBVA11": "FNET 1413162 (informe mensal 11/2026)",
+    "fonteTRXF11": "FNET 1402479 (gerencial 11/2026: PL R$ 8.808.113.461,91 / 95.915.096 cotas; informe mensal 10 e 11/2026 NÃO existem no FNET, última é 09/2026, FNET 1400260)",
+    "fonteGARE11": "FNET 1415776 (informe mensal 11/2026)",
+    "leitura": "Porte: TRXF11 é 5 vezes maior."
+   },
+   {
+    "indicador": "Liquidez média diária 3m (R$ milhões, Yahoo)",
+    "RBVA11": "2,23",
+    "TRXF11": "41,23",
+    "GARE11": "6,99",
+    "fonteRBVA11": "FNET 1413162 (informe mensal 11/2026)",
+    "fonteTRXF11": "FNET 1402479 (gerencial 11/2026: PL R$ 8.808.113.461,91 / 95.915.096 cotas; informe mensal 10 e 11/2026 NÃO existem no FNET, última é 09/2026, FNET 1400260)",
+    "fonteGARE11": "FNET 1415776 (informe mensal 11/2026)",
+    "leitura": "Todos negociam com folga; RBVA11 é o menos líquido."
+   }
+  ],
+  "regraAplicada": "Fora da curva = concorrente melhor em 3 ou mais por margem clara (P/VP 10% mais barato; yield +1 p.p.; vacância 5 p.p. menor; prazo +2 anos; LTV 10 p.p. menor; inadimplência ou cobertura melhor). GARE11 ganha em 3 (vacância, prazo e inadimplência; a terceira por margem pequena em R$); TRXF11 ganha em 5, mas está barato por estresse (dívida de 31,8% do ativo e queda de 34% no ano), por isso o concorrente de qualidade é o GARE11.",
+  "leitura": {
+   "ondeRBVA11EstaMelhor": "Preço (P/VP 0,73 contra 0,81 do GARE11), rendimento regular (13,9% contra 12,5%) e dívida mais baixa que a do TRXF11 (9,8% do ativo contra 31,8%).",
+   "ondeConcorrenteEstaMelhor": "Imóveis vazios (RBVA11 9,7%; GARE11 0,0%; TRXF11 0,5%), prazo dos contratos (6,2 anos contra 8,7 e 11,0) e atrasos (só o RBVA11 mostra inadimplência em documento oficial: ~R$ 305 mil em 3 imóveis).",
+   "resumo": "O RBVA11 é o fundo com pior estrutura entre os comparados: 9,7% de imóveis vazios, contratos de 6,2 anos e atraso de alguns inquilinos, e só cobre 76% do que paga com a renda recorrente. Em troca, é o mais barato dos dois concorrentes razoáveis (P/VP 0,73) e paga 13,9%. O GARE11 tem vacância zero, 8,7 anos de contrato, 100% adimplente e caixa maior que a dívida, por um preço pouco maior (P/VP 0,81); o TRXF11 é ainda mais barato, mas com 31,8% de dívida sobre o ativo e queda de 34% no ano, então não é uma troca limpa. Informação para o dono estudar, nunca ordem de troca.",
+   "paraOdono": "Nada neste quadro manda trocar. O RBVA11 já tem teto de exposição de 1% no consenso da casa (cobertura recorrente de 76% e concentração em Cogna e Caixa); este quadro mostra que fundos parecidos têm menos vazio e contratos mais longos. Vender para rebalancear contraria a regra da casa (venda só por perda de fundamento); o GARE11 não está na carteira nem no radar e só entraria por decisão do dono e passaria pelo Comitê."
+  },
+  "fontes": [
+   {
+    "nome": "Informe mensal 11/2026 do RBVA11",
+    "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1413162",
+    "data": "2026-11-30"
+   },
+   {
+    "nome": "Relatório gerencial 11/2026 do RBVA11",
+    "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1414814",
+    "data": "2026-11-30"
+   },
+   {
+    "nome": "Informe trimestral 3T26 do RBVA11",
+    "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1382268",
+    "data": "2026-09-30"
+   },
+   {
+    "nome": "Informe mensal 11/2026 do GARE11",
+    "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1415776",
+    "data": "2026-11-30"
+   },
+   {
+    "nome": "Relatório gerencial 11/2026 do GARE11",
+    "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1416486",
+    "data": "2026-11-30"
+   },
+   {
+    "nome": "Relatório gerencial 11/2026 do TRXF11",
+    "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1402479",
+    "data": "2026-11-30"
+   },
+   {
+    "nome": "Informe trimestral 3T26 do TRXF11",
+    "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1400297",
+    "data": "2026-09-30"
+   }
+  ],
+  "data": "2026-12-26",
+  "autor": "Bussola (olheiro de FIIs)",
+  "naoConfirmado": [
+   "Informe mensal 11/2026 do TRXF11 (não existe no FNET; VP vem do gerencial)",
+   "Alavancagem bruta consolidada do GARE11 (dívida está nos FIIs controlados; só a líquida -7% foi publicada)",
+   "Inadimplência do RBVA11 em % (informe 3T26 traz valores em R$)",
+   "Cobertura recorrente de TRXF11 e GARE11 (gerenciais não separam o extraordinário)",
+   "Prazo médio do GARE11 (8,66 anos) é o da capa do gerencial; a CVM lança os contratos como prazo indeterminado, então a definição pode diferir da do RBVA11."
+  ]
+ }
 }
