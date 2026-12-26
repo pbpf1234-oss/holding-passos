@@ -10,10 +10,10 @@ Cobertura: VALE3 (único ativo de mineração/siderurgia na carteira). Radar do 
 | Campo | Base hoje (`premissas.json`) | Valor conferido | Fonte e data | Ação |
 |---|---|---|---|---|
 | Preço | R$ 55,10 | **R$ 55,10** (fechamento de 23/12/2026, cotação com atraso; mínima de 52 semanas R$ 54,19; máxima R$ 91,62) | Yahoo Finance VALE3.SA (23/12/2026); Investidor10 e Status Invest mostram o mesmo R$ 55,10; Valor Econômico R$ 54,19 em 22/12 | **Confirmado** (não é mais "não confirmado"). Cotação de 24–26/12 não confirmada (feriado). |
-| LPA 12m | 6,13 | **Contábil 12m ≈ R$ 0,16** (distorcido pelo prejuízo de US$ 3,84 bi do 4T25 com baixa de níquel). **Recorrente 12m ≈ R$ 7,29** (estimativa minha, método abaixo). | 6-K 3T26 (SEC, 29/10/2026): lucro atribuível 3T26 US$ 1,255 bi; 9M26 US$ 4,523 bi; LPA 9M US$ 1,06. Release 1T26 (28/04/2026): lucro atribuível proforma 4T25 US$ 1,464 bi. PTAX 30/09/2026 R$ 5,1809 (BCB). | 6,13 é piso conservador (3T26 × 4); o recorrente 12m real fica perto de 7,3. **Sugestão: manter 6,13 no DCF como piso de ciclo baixo e registrar 7,29 como referência.** Decisão é do motor/03. |
+| LPA 12m | 6,13 | **Contábil 12m ≈ R$ 0,51** (lucro dos controladores R$ 2,19 bi na CVM ÷ 4.253 mi de ações; Yahoo mostra 0,83; distorcido pelo prejuízo de US$ 3,84 bi do 4T25 com baixa de níquel). **Recorrente 12m ≈ R$ 7,29** (estimativa minha, método abaixo). | 6-K 3T26 (SEC, 29/10/2026): lucro atribuível 3T26 US$ 1,255 bi; 9M26 US$ 4,523 bi; LPA 9M US$ 1,06. Release 1T26 (28/04/2026): lucro atribuível proforma 4T25 US$ 1,464 bi. PTAX 30/09/2026 R$ 5,1809 (BCB). | 6,13 é piso conservador (3T26 × 4); o recorrente 12m real fica perto de 7,3. **Sugestão: manter 6,13 no DCF como piso de ciclo baixo e registrar 7,29 como referência.** Decisão é do motor/03. |
 | VPA | 43,87 | **R$ 45,79** (≈ US$ 8,84 × 5,18) | 6-K 3T26: patrimônio dos acionistas US$ 37,618 bi em 30/09/2026; ações em circulação 4.255,8 mi (Yahoo; bate com LPA 9M US$ 1,06 → ~4,27 bi médias); Yahoo mostra VPA R$ 45,763 | **Corrigir para ~45,8.** A base usa 4.439 mi de ações (Fundamentus); o 6-K e o Yahoo apontam ~4.256 mi. P/VP correto: **1,20**. |
 | DPA 12m | 1,93 | **R$ 2,03** (R$ 1,5687 JCP bruto + R$ 0,4620 dividendos; data-com 12/08/2026) | Yahoo/B3 (ex-date 12/08/2026, R$ 2,030722); meusdividendos.com (secundário) bate | **Corrigir para 2,03.** A base derivou 1,93 do DY de site. Dentro dos 12 meses até 26/12/2026 só houve esse pagamento (o anterior teve data-com em 12/12/2025, fora da janela). DY = 3,7%. Nenhum extraordinário nos 12m. |
-| ROE 12m | LPA/VPA = 13,4% (6,13/45,79 corrigido = 13,4%) | **Recorrente ≈ 15,9%** (7,29/45,79); **contábil ≈ 0,4%** | cálculo sobre os números acima; Yahoo mostra ROE contábil 0,26% | Informativo. |
+| ROE 12m | LPA/VPA = 13,4% (6,13/45,79 corrigido = 13,4%) | **Recorrente ≈ 15,9%** (7,29/45,79); **contábil ≈ 1,1%** (2,19 ÷ 194,76 bi) | cálculo sobre os números acima; Yahoo mostra ROE contábil 0,26% | Informativo. |
 | ROE 5 anos | 32,7% | **Não confirmado** | Não refiz as DFs 2021–2025 nesta rodada; o nível é plausível (2021–22 muito altos, 2025 baixo), mas a média **vai cair** conforme 2021–22 saem da janela | Manter, marcar "a refazer pela 03". |
 | Dívida | US$ 16,4 bi expandida | **US$ 16,4 bi** (−US$ 0,2 bi t/t); EBITDA proforma 3T26 US$ 3,5 bi (−20% a/a); ≈ 1,0x EBITDA 12m (cálculo meu) | Release 3T26 Vale (29/10/2026) | Confirmado. Faixa-alvo da empresa US$ 10–20 bi. |
 | Payout | — | 12m: dividendos de R$ 2,03 sobre LPA recorrente 7,29 ≈ 28%; sobre LPA do piso 6,13 ≈ 33% | cálculo meu | Política formal da empresa: **não confirmada**. |
@@ -64,7 +64,7 @@ Método do 7,29: lucro atribuível proforma 4T25 US$ 1,464 bi + 1T26 1,893 + 2T2
       "ticker": "VALE3",
       "preco": 55.10,
       "precoData": "2026-12-23",
-      "lpa12mContabil": 0.16,
+      "lpa12mContabil": 0.51,
       "lpa12mRecorrenteEstimado": 7.29,
       "lpaSugeridoMotor": 6.13,
       "vpa": 45.79,
@@ -73,7 +73,7 @@ Método do 7,29: lucro atribuível proforma 4T25 US$ 1,464 bi + 1T26 1,893 + 2T2
       "pvp": 1.20,
       "plRecorrente": 7.6,
       "roe12mRecorrentePct": 15.9,
-      "roe12mContabilPct": 0.4,
+      "roe12mContabilPct": 1.1,
       "roe5aPct": null,
       "dividaLiquidaExpandidaUSDbi": 16.4,
       "ebitdaProformaUSDbi3T26": 3.5,

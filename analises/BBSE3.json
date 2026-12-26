@@ -1,0 +1,204 @@
+{
+  "ticker": "BBSE3",
+  "data": "2026-12-26",
+  "autor": "Ancora (especialista de Seguros e Previdência)",
+  "conversa": {
+    "oQueFaz": "A BB Seguridade é a empresa de seguros do Banco do Brasil. Ela não emite apólice sozinha: é sócia de seguradoras que vendem dentro das agências do BB. A Brasilseg (com a Mapfre) faz seguro de vida, prestamista (seguro que quita a dívida se o cliente morre), rural e residencial. A Brasilprev (com a Principal) faz previdência privada. A Brasilcap faz capitalização e a Brasildental (com a Odontoprev) faz plano odontológico. A BB Corretora vende tudo isso na rede do banco e recebe comissão. O contrato que dá à empresa o direito de usar as agências do BB vai até 2033.",
+    "comoGanhaDinheiro": "Ela ganha de três jeitos. Primeiro, comissão: a BB Corretora recebe uma parte de cada venda feita nas agências (36,4% do lucro do 3T26). Segundo, o lucro das sociedades: Brasilseg (34,9%), Brasilprev (21,9%), Brasilcap (2,5%) e Brasildental (0,2%). Terceiro, o rendimento do dinheiro guardado: o cliente paga o prêmio (o preço do seguro) antes de a seguradora pagar o sinistro (o prejuízo coberto), e esse dinheiro rende juros. No 3T26 isso deu R$ 655,7 milhões líquidos. Com Selic alta esse rendimento é maior. O negócio precisa de pouco capital, porque o risco pesado fica com as sócias e a rede de vendas é do banco. Por isso quase todo o lucro vira dividendo e o retorno sobre o patrimônio passa de 60%.",
+    "ultimoResultado": "No 3T26 (julho a setembro de 2026) o lucro recorrente (sem eventos únicos) foi de R$ 2,432 bilhões. Isso é 5,1% menos que no 3T25 e 13% mais que no 2T26. Em nove meses foram R$ 6,804 bilhões, estável (+0,1%). O trimestre só ficou acima do esperado por causa do rendimento financeiro, não do seguro. A Brasilseg vendeu 19% menos prêmios que um ano antes (R$ 3,574 bilhões) e lucrou R$ 1,138 bilhão, 10,6% menos. O índice combinado dela (quanto de cada R$ 100 de prêmio vai para sinistro, comissão e despesa; abaixo de 100 dá lucro) foi de 65,1%, muito bom. Em 03/11/2026 a empresa cortou a previsão de prêmios de 2026 da Brasilseg para uma queda de 11% a 15% (antes: de -3% a +2%). Pelos dados da CVM, o lucro dos 12 meses até setembro foi de R$ 9,19 bilhões. Resumo: o lucro de 2026 se sustenta, mas a venda de seguros encolheu e isso deve aparecer no lucro de 2027.",
+    "oQueEstaBom": [
+      "É um negócio que precisa de pouco capital. O lucro dos 12 meses (R$ 9,19 bilhões) rende 68% sobre o patrimônio (R$ 13,48 bilhões). Fonte: CVM, 30/09/2026.",
+      "O lucro cresceu de R$ 4,05 bilhões em 2017 para R$ 9,02 bilhões em 2025, mais que o dobro (CVM).",
+      "Em 18/12/2026 o conselho aprovou distribuir 100% do lucro de 2026 em dividendos. Nos últimos dois semestres pagos, o dividendo somou R$ 4,53 por ação (RI).",
+      "O combinado da Brasilseg (65,1%) mostra que o seguro em si dá muito lucro quando vende.",
+      "Tem R$ 4,57 bilhões em caixa (CVM, 30/09/2026). A dívida bruta não vem nos dados abertos da CVM para esta empresa, então não confirmei esse número.",
+      "A Brasilseg tem solvência de 126,1% do capital mínimo exigido em setembro de 2026 (MD&A 3T26)."
+    ],
+    "oQuePreocupa": [
+      "Os prêmios da Brasilseg caíram 19% no 3T26 e a empresa espera queda de 11% a 15% em 2026. Prêmio vira lucro com atraso, então o efeito deve chegar em 2027.",
+      "O lucro de 2026 foi segurado pelo rendimento financeiro, e esse rendimento cai se a Selic cair.",
+      "A empresa depende de um único canal de vendas, as agências do BB, e o contrato vai até 2033. A renegociação deve virar tema a partir de 2030.",
+      "O Banco do Brasil é estatal e é o controlador. Ele depende do dividendo da BB Seguridade. Uma mudança de política do governo pode mudar a distribuição.",
+      "O seguro rural (clima) e o prestamista (que depende do crédito do BB, hoje pressionado no agro) pioraram. A queda de prêmios veio daí.",
+      "O dividendo de 2027 deve ser menor que o de 2025-2026 se o lucro cair. O dividend yield (dividendo ÷ preço) de 12,5% de hoje é do passado, não uma promessa.",
+      "A ação está 3% acima do preço máximo de compra do motor (R$ 36,26 contra R$ 35,22)."
+    ],
+    "indicadores": [
+      {
+        "nome": "Preço",
+        "valor": "R$ 36,26",
+        "frase": "Último preço que a base tem. A ação está quase no mesmo nível de dezembro de 2025 (R$ 36,15).",
+        "fonte": "RI da BB Seguridade, cotação de 23/12/2026; cotacoes_longas.json (Yahoo Finance, fechamento mensal)"
+      },
+      {
+        "nome": "Lucro por ação (LPA) 12 meses",
+        "valor": "R$ 4,73",
+        "frase": "É o lucro dos últimos 12 meses dividido pelo número de ações. Quanto o negócio ganhou por cada ação.",
+        "fonte": "CVM, ITR 3T26 (dados.cvm.gov.br): lucro R$ 9.188,3 mi ÷ 1.941,2 mi de ações; fundamentos/BBSE3.json, 30/09/2026"
+      },
+      {
+        "nome": "P/L (preço ÷ lucro por ação)",
+        "valor": "7,7x",
+        "frase": "Em quantos anos o lucro de hoje paga o preço da ação. Aqui, cerca de 7,7 anos. É baixo, mas o lucro pode cair em 2027.",
+        "fonte": "carteira_dados.json (val.pl), preço de 23/12/2026"
+      },
+      {
+        "nome": "P/VP (preço ÷ patrimônio por ação)",
+        "valor": "5,22x",
+        "frase": "A ação custa 5,2 vezes o patrimônio contábil. É alto porque a empresa ganha muito com pouco patrimônio. O que importa aqui é o ROE, não o P/VP.",
+        "fonte": "carteira_dados.json (val.pvp); VPA R$ 6,94 da CVM, 30/09/2026"
+      },
+      {
+        "nome": "ROE (retorno sobre o patrimônio) 12 meses",
+        "valor": "68,2%",
+        "frase": "Para cada R$ 100 de patrimônio do acionista, a empresa ganhou R$ 68 em 12 meses. É um dos maiores da bolsa.",
+        "fonte": "CVM, ITR 3T26 (fundamentos/BBSE3.json), 30/09/2026"
+      },
+      {
+        "nome": "ROE médio de 5 anos",
+        "valor": "78,2%",
+        "frase": "Média de 2021 a 2025. O ROE foi de 54% em 2021 e de 87% em 2025. Esse valor confere com a base da casa.",
+        "fonte": "CVM, DFP 2021-2025 (fundamentos/BBSE3.json): 54,0%, 79,6%, 81,0%, 89,8% e 86,8%"
+      },
+      {
+        "nome": "Dividendos dos últimos 12 meses (por ação)",
+        "valor": "R$ 4,53",
+        "frase": "É a soma do dividendo pago em março/2026 (R$ 2,55) e do pago em setembro/2026 (R$ 1,98). A base da casa tinha R$ 4,64 (de um site de mercado). Usei o valor do RI.",
+        "fonte": "RI da BB Seguridade, Dividendos e Recompras, consulta de 26/12/2026 (2S25: R$ 2,549965; 1S26: R$ 1,983285)"
+      },
+      {
+        "nome": "Dividend Yield (DY)",
+        "valor": "12,5%",
+        "frase": "Dividendo dos 12 meses (R$ 4,53) dividido pelo preço (R$ 36,26). O yield alto vem de um lucro de 2025 alto; se o lucro cair, o próximo yield cai.",
+        "fonte": "Cálculo do Ancora: R$ 4,53 ÷ R$ 36,26; confere com carteira_dados.json (val.dy)"
+      },
+      {
+        "nome": "Payout (parte do lucro que vira dividendo)",
+        "valor": "cerca de 96% nos 12 meses",
+        "frase": "Dividendos de R$ 8,80 bilhões (2S25 + 1S26) para um lucro de 12 meses de R$ 9,19 bilhões. Em 2026 o conselho aprovou 100%. Payout alto é o modelo desta empresa, não é sinal de aperto.",
+        "fonte": "RI da BB Seguridade (dividendos: R$ 4.950,0 mi + R$ 3.850,0 mi) e CVM (lucro 12 meses); cálculo do Ancora; Fato Relevante de 18/12/2026"
+      },
+      {
+        "nome": "Valor justo do motor (DCF)",
+        "valor": "R$ 41,44",
+        "frase": "É quanto a ação vale pelo fluxo de dividendos futuros trazido a valor de hoje. Veja a seção do DCF.",
+        "fonte": "carteira_dados.json (val.dcf), 26/12/2026"
+      },
+      {
+        "nome": "Preço máximo de compra",
+        "valor": "R$ 35,22",
+        "frase": "É o valor justo menos 15% de folga. Acima disso o Comitê não coloca a ação no plano de aporte.",
+        "fonte": "carteira_dados.json (val.precoMaxCompra e val.margemExigida)"
+      }
+    ],
+    "oQueFazer": "AGUARDAR BBSE3. O Comitê de hoje mantém o teto de 5% da carteira e só aceita comprar até R$ 35,22 (a ação está em R$ 36,26). O motivo: o negócio é ótimo e o dividendo é grande, mas o lucro de 2026 foi apoiado no rendimento financeiro e a queda de 19% nos prêmios da Brasilseg chega ao lucro em 2027. O contrato com o BB vai até 2033, outro ponto de atenção. Não é caso de vender: a empresa tem caixa, quase nenhum capital preso e paga quase todo o lucro. O que muda a recomendação para comprar: o preço cair até R$ 35,22, ou o dividendo por ação que sai em 15/02/2027 mostrar yield acima de uns 11% e a venda da Brasilseg parar de cair no 4T26. O que piora: a previsão de 2027 vir abaixo da de 2026 ou aviso de renegociação do contrato com o BB."
+  },
+  "dcfSimples": {
+    "frases": [
+      "O DCF (fluxo de caixa descontado) pergunta: quanto dinheiro essa empresa deve entregar ao acionista nos próximos anos, trazido a valor de hoje? O motor da casa usa o lucro por ação como ponto de partida e desconta o que a empresa precisa guardar para crescer.",
+      "Ponto de partida: lucro de R$ 4,73 por ação. Como a empresa ganha muito com pouco patrimônio (ROE de 68%), ela precisa guardar quase nada: sobra para o acionista R$ 4,68 por ação no 1º ano.",
+      "O motor supõe crescimento de 2% ao ano nos primeiros anos e de 3,5% ao ano depois, para sempre. A cada ano o valor sobe um pouco: de R$ 4,68 no 1º ano para R$ 5,72 no 10º.",
+      "Esses valores futuros são trazidos para hoje com um desconto de 14% ao ano. É o retorno que a casa exige para uma empresa estatal ligada a um único canal de vendas. A soma dos 10 anos vale R$ 26,25 hoje. O que vem depois do 10º ano vale mais R$ 15,20 (37% do total). Total: R$ 41,44 por ação.",
+      "Em seguida o motor exige 15% de folga, para o caso de a conta estar otimista. 41,44 menos 15% dá R$ 35,22, o preço máximo de compra.",
+      "A ação está em R$ 36,26. Fica 12,5% abaixo do valor justo, mas a folga exigida é de 15%. Por isso está R$ 1,04 acima do preço máximo: a ação está barata, mas não barata o bastante pelo critério da casa.",
+      "Ilustração (conta de proporção, não é previsão): o valor do DCF anda junto com o lucro por ação. Se o lucro de partida fosse 10% menor, o valor justo cairia para cerca de R$ 37,30 e o preço máximo para cerca de R$ 31,70. É por isso que a queda dos prêmios da Brasilseg pesa na decisão.",
+      "O que faria a conta subir: Selic alta por mais tempo, venda de seguros voltando a crescer, contrato com o BB renovado em boas condições. O que faria a conta cair: lucro de 2027 menor, Selic caindo rápido, mudança na política de dividendos do controlador."
+    ],
+    "numeros": {
+      "precoMercado": 36.26,
+      "dataPreco": "2026-12-23",
+      "lpa": 4.73,
+      "vpa": 6.94,
+      "roe12m": 0.6816,
+      "ke": 0.14,
+      "gIni": 0.02,
+      "g": 0.035,
+      "fluxoAno1": 4.683,
+      "fluxoAno10": 5.715,
+      "pvFluxos": 26.25,
+      "pvPerpetuidade": 15.2,
+      "pesoPerpetuidadePct": 37,
+      "dcf": 41.44,
+      "margemExigidaPct": 15,
+      "precoMaxCompra": 35.22,
+      "margemDoPrecoSobreDcfPct": 12.5,
+      "dcfValido": true,
+      "fonte": "carteira_dados.json, ativos[BBSE3].val, gerado pelo valuation.ps1 em 26/12/2026",
+      "ilustracaoLucro10pctMenor": {
+        "dcf": 37.3,
+        "precoMax": 31.7,
+        "observacao": "proporção simples: o DCF é linear no lucro por ação (41,44 x 0,9 e x 0,85); não é previsão"
+      }
+    }
+  },
+  "receitaPorNegocio": [
+    {
+      "nome": "BB Corretora (comissões nas agências do BB), parte do lucro",
+      "pct": 36.4,
+      "fonte": "MD&A 3T26 da BB Seguridade (bbseguridaderi.com.br), 04/11/2026; participação no lucro gerencial do 3T26"
+    },
+    {
+      "nome": "Brasilseg (seguros, com a Mapfre), parte do lucro",
+      "pct": 34.9,
+      "fonte": "MD&A 3T26 da BB Seguridade, 04/11/2026; participação no lucro gerencial do 3T26"
+    },
+    {
+      "nome": "Brasilprev (previdência, com a Principal), parte do lucro",
+      "pct": 21.9,
+      "fonte": "MD&A 3T26 da BB Seguridade, 04/11/2026; participação no lucro gerencial do 3T26"
+    },
+    {
+      "nome": "Brasilcap (capitalização), parte do lucro",
+      "pct": 2.5,
+      "fonte": "MD&A 3T26 da BB Seguridade, 04/11/2026; participação no lucro gerencial do 3T26"
+    },
+    {
+      "nome": "Brasildental (plano odontológico, com a Odontoprev), parte do lucro",
+      "pct": 0.2,
+      "fonte": "MD&A 3T26 da BB Seguridade, 04/11/2026; participação no lucro gerencial do 3T26"
+    }
+  ],
+  "receitaPorPais": [],
+  "lucroXCotacao": "O lucro dos acionistas (CVM) foi de R$ 4,05 bilhões em 2017 para R$ 9,02 bilhões em 2025, mais que o dobro, e fechou os 12 meses até setembro de 2026 em R$ 9,19 bilhões. A ação, sem contar dividendos, saiu de R$ 28,49 (dez/2017) para R$ 36,26 (dez/2026), alta de 27%; em dezembro de 2019 já chegou a fechar a R$ 37,70. Contando os dividendos reinvestidos, o ganho foi de cerca de 2,9 vezes (12,63 para 36,26 no preço ajustado). Ou seja: o lucro dobrou e a ação andou de lado, e o que pagou o acionista foi o dividendo. Isso explica o P/L baixo de hoje: o mercado já desconta uma queda de lucro à frente.",
+  "fontes": [
+    {
+      "nome": "BB Seguridade RI, Dividendos e Recompras (dividendos por ação 2S25 e 1S26)",
+      "url": "https://www.bbseguridaderi.com.br/servicos-aos-acionistas/dividendos-e-recompras",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "BB Seguridade RI, MD&A do 3T26 (lucro por negócio, Brasilseg, guidance, contratos)",
+      "url": "https://www.bbseguridaderi.com.br/",
+      "data": "2026-11-04"
+    },
+    {
+      "nome": "BB Seguridade, Fato Relevante de 18/12/2026 (100% do lucro de 2026 em dividendos), via InfoMoney",
+      "url": "https://www.infomoney.com.br/mercados/bb-seguridade-bbse3-vai-destinar-100-do-lucro-para-pagamento-de-dividendos/",
+      "data": "2026-12-18"
+    },
+    {
+      "nome": "CVM, Dados Abertos: DFP e ITR consolidados (fundamentos/BBSE3.json)",
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "Yahoo Finance, fechamento mensal (cotacoes_longas.json)",
+      "url": "https://finance.yahoo.com/quote/BBSE3.SA/",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "Repositório da casa: carteira_dados.json (val: DCF, preço máximo, consenso do Comitê)",
+      "url": "carteira_dados.json",
+      "data": "2026-12-26"
+    }
+  ],
+  "naoConfirmado": [
+    "Lucro recorrente exato dos 12 meses (falta o 4T25 recorrente); o LPA de R$ 4,73 usa o lucro contábil da CVM.",
+    "Valor por ação do dividendo do 2S26: só sai no resultado de 15/02/2027.",
+    "Dívida bruta da holding: a CVM não traz o item para esta empresa.",
+    "Receita por país: o MD&A que li não abre; a empresa opera só no Brasil pela descrição do negócio, mas não achei número no release. Por isso a seção ficou vazia.",
+    "A soma da parte do lucro por negócio dá 95,9%; o MD&A que li não detalha os 4,1% restantes (holding e ajustes).",
+    "Quem são os acionistas e o que o controlador (Banco do Brasil) planeja para o dividendo de 2027: sem fonte.",
+    "Ações da Caixa Seguridade (CXSE3), comparação: P/L e número de ações não confirmados."
+  ]
+}

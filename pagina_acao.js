@@ -187,6 +187,7 @@
     const anos = anual(f);
     if (anos.length >= 2) {
       const opc = [['lucro', 'Lucro líquido', r => campo(r, 'lucroLiquidoControlador', 'lucroControlador', 'lucroLiquido'), mi], ['receita', 'Receita', r => campo(r, 'receitaLiquida', 'receita'), mi], ['ebitda', 'EBITDA', r => campo(r, 'ebitda'), mi], ['margem', 'Margem líquida', r => campo(r, 'margemLiquida'), x => nf(x, 1) + '%'], ['roe', 'ROE', r => campo(r, 'roe'), x => nf(x, 1) + '%'], ['lpa', 'LPA', r => campo(r, 'lpa'), x => 'R$ ' + nf(x, 2)], ['dpa', 'DPA', r => campo(r, 'dpa'), x => 'R$ ' + nf(x, 2)], ['divLiqEbitda', 'Dív. líq./EBITDA', r => campo(r, 'divLiqEbitda'), x => nf(x, 1) + 'x']];
+      if (banco) for (let i = opc.length - 1; i >= 0; i--) if (opc[i][0] === 'ebitda' || opc[i][0] === 'divLiqEbitda') opc.splice(i, 1);   // bancos/seguradoras: sem EBITDA nem dívida/EBITDA (regra da casa)
       const sel = opc.find(o => o[0] === ctx.indSel) || opc[0];
       const it = anos.slice(-10).map(r => ({ lab: String(r.ano).slice(2), v: sel[2](r) }));
       const svg = barrasSVG(it, sel[3], sel[1] + ' por ano', true);

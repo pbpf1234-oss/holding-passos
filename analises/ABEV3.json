@@ -1,0 +1,286 @@
+{
+  "ticker": "ABEV3",
+  "data": "2026-12-26",
+  "autor": "Lupulo (especialista de Bebidas e Consumo)",
+  "conversa": {
+    "oQueFaz": "A Ambev é a maior cervejaria do Brasil e da América Latina. Faz e vende cerveja (Skol, Brahma, Antarctica, Original e as premium Budweiser, Stella Artois, Corona e Michelob Ultra), refrigerante e bebidas sem álcool (Guaraná Antarctica e a linha da Pepsi) e chá e sucos. Também opera em América Central e Caribe, em países do sul da América Latina (como a Argentina) e no Canadá. A AB InBev, maior cervejaria do mundo, é dona de 62,3% da Ambev (72,6% junto com a Fundação Zerrenner, em 18/02/2026, 20-F 2025). Em 2026 tem 5 ações da Ambev na carteira, cerca de 1,3% do patrimônio.",
+    "comoGanhaDinheiro": "Ela ganha vendendo volume (quantos hectolitros saem das fábricas; 1 hectolitro, ou hl, são 100 litros) vezes o preço de cada hl. No 3T26, na cerveja do Brasil, a Ambev vendeu 21,7 milhões de hl a R$ 467,80 de receita por hl, e cada hl custou R$ 230,30 para fazer (matéria-prima, lata, frete, sem contar propaganda e despesas). O que sobra paga a propaganda, a distribuição e vira lucro. A política declarada é reajustar o preço por hl acompanhando a inflação. Os custos que mais mexem na conta são o alumínio das latas, a cevada, o diesel e o dólar, porque parte dos insumos é cotada em dólar. A Ambev trava (faz hedge) o câmbio com antecedência: o real/dólar de 2027 inteiro já está travado (6-K 3T26). Para o alumínio de 2027 não achei trava confirmada. Duas vantagens de estrutura: distribuição própria que chega em milhões de bares e mercados, e uma plataforma digital de pedidos (BEES), cujo volume de vendas cresceu 83% no 3T26.",
+    "ultimoResultado": "O 3T26 (julho a setembro de 2026) foi bom nas receitas e misto no volume. A receita líquida foi de R$ 21,6 bilhões, com alta de 7,6% sobre o 3T25 já descontados câmbio e mudanças de perímetro. O EBITDA normalizado (o lucro operacional antes de juros, impostos e desgaste das máquinas, sem itens pontuais) foi de R$ 7,27 bilhões, +8,9%, e a margem ficou em 33,7%. O lucro normalizado (sem itens pontuais) foi de R$ 4,39 bilhões, +14,3%, ou R$ 0,28 por ação. O lucro contábil, que inclui itens pontuais, foi de R$ 4,37 bilhões, 10,2% menor que o do 3T25. O volume de cerveja no Brasil subiu só 0,5% (21,7 milhões de hl), e a margem da cerveja no Brasil caiu 1,3 ponto porque o custo por hl subiu 4,5%. O caixa líquido (dinheiro menos dívida) fechou em R$ 19,2 bilhões. Resumo: vendeu mais caro e ganhou eficiência, o lucro ajustado cresceu, mas o volume de cerveja no Brasil ficou parado e o custo apertou a margem. Fonte: Release/6-K do 3T26 da Ambev (SEC), 29/10/2026.",
+    "oQueEstaBom": [
+      "A Ambev tem caixa líquido de R$ 19,2 bilhões em 30/09/2026 (caixa R$ 21,9 bi menos dívida bruta de R$ 2,7 bi). Não há risco de a empresa quebrar. (CVM, ITR 3T26, fundamentos/ABEV3.json; 6-K 3T26)",
+      "O retorno é alto sem usar dívida: o ROIC (quanto ela ganha sobre o dinheiro investido no negócio) é de 21,4% nos 12 meses até set/2026 (CVM; o Fundamentus mostra 20,7% em 23/12/2026) e o ROE (retorno sobre o patrimônio do acionista) é de 17,3%.",
+      "O lucro por ação de 12 meses (R$ 1,02) está nos níveis mais altos da série de 2018 a 2025 (de R$ 0,70 a R$ 0,99 por ação no ano), e a margem EBITDA foi de 33,7% no 3T26. (CVM)",
+      "A empresa recompra ações: programa de até 190 milhões de ações (cerca de 1,2% do capital), válido até 28/04/2028. Em 9 meses de 2026 já gastou R$ 3,3 bilhões com isso. Com menos ações, o lucro por ação sobe mesmo sem o lucro total subir. (6-K 3T26)",
+      "Os produtos premium e as bebidas sem álcool estão crescendo: no 3T26, na cerveja do Brasil, o premium cresceu na casa dos 15% a 19% e as marcas sem álcool ou de baixa caloria mais que dobraram. (6-K 3T26)",
+      "O caixa que a operação gera é maior que o lucro: o fluxo de caixa livre (caixa das operações menos investimentos em máquinas e fábricas) foi de R$ 24,7 bilhões nos 12 meses até set/2026, perto de R$ 1,60 por ação. Parte disso não se repete (veja abaixo), mas mostra um negócio que gera muito caixa. (contas do Lupulo sobre o 6-K 4T25 e 3T26)",
+      "O Imposto Seletivo sobre a cerveja, que começa em 02/02/2027, tem alíquota de 4,2% e entra no lugar do IPI (3,9% na tabela de IPI), por desenho do governo. Em 2027 a carga fica neutra. (MP 1.399/2026, Planalto, 04/11/2026, e Exposição de Motivos)"
+    ],
+    "oQuePreocupa": [
+      "O preço já está alto para o motor da casa: R$ 14,99 contra um preço máximo de compra de R$ 7,62 (o dobro). O P/L é 14,7 e o P/VP é 2,55. Ou seja, o mercado paga R$ 2,55 para cada R$ 1,00 de patrimônio. (carteira_dados.json, 25/12/2026; Fundamentus 23/12/2026)",
+      "O volume de cerveja no Brasil está parado: +0,5% no 3T26, e o consumo de 2026 depende muito do clima, da renda e de eventos como a Copa (o 2T26 teve +5,0% por causa da Copa; 2027 não tem Copa). O release diz que a Ambev ganhou participação no acumulado do ano, mas o número de participação vem da própria Ambev, citando a Nielsen. (6-K 3T26)",
+      "Os custos estão subindo mais que a inflação: o custo por hl da cerveja no Brasil subiu 4,5% no 3T26, e a meta de 2026 é alta de 4,5% a 7,5% (alumínio e diesel pesam). A meta de custo de 2027 só sai no resultado do 4T26, em 18/02/2027. Não há trava de alumínio para 2027 confirmada. (6-K 3T26; calendário do RI)",
+      "O Imposto Seletivo pode ficar mais pesado depois de 2027. O projeto de lei com as alíquotas de 2028 sai até 31/05/2027, e a lei prevê subir o imposto aos poucos entre 2029 e 2033. O tamanho disso para a cerveja não está definido. (MP 1.399/2026 e Exposição de Motivos, Planalto)",
+      "A concorrente Heineken voltou a crescer no Brasil (3T26: alta de um dígito médio no volume) e tem CEO novo desde 01/10/2026, com revisão estratégica. Pode vir guerra de preço no premium. (InvestNews, 28/10/2026)",
+      "Os dividendos de 2026 foram menores que o esperado: R$ 0,5313 por ação, contra R$ 1,12 em 2025, que teve distribuição extraordinária. Só dividendos e JCP (a outra forma de pagar o acionista, com imposto de 17,5% desde 2026) representam cerca de 52% do lucro; somando a recompra, cerca de 73% (conta do Lupulo). (6-K 4T25 e 3T26)",
+      "A Argentina e outros países do sul da América Latina pesam no resultado e têm câmbio e inflação instáveis: na Argentina o volume caiu um dígito médio no 3T26. (6-K 3T26)",
+      "Os remédios para emagrecer (GLP-1) podem reduzir o consumo de cerveja no mundo. Nos EUA, medição citada pela Reuters mostra queda de cerca de 13,5% nos gastos com cerveja de lares que usam esses remédios. No Brasil, o efeito na cerveja ainda não foi medido. (Reuters via Star-Advertiser, 23/10/2026)"
+    ],
+    "indicadores": [
+      {
+        "nome": "Preço",
+        "valor": "R$ 14,99",
+        "fonte": "Fundamentus (ABEV3), cotação de 23/12/2026; cotacoes_longas.json (Yahoo), mês parcial de dez/2026",
+        "frase": "É o último preço de pregão que a base tem. A ação subiu cerca de 11,5% em 2026 e 27,8% em 2025 (Fundamentus)."
+      },
+      {
+        "nome": "Lucro por ação (LPA) 12 meses",
+        "valor": "R$ 1,02",
+        "fonte": "fundamentos/ABEV3.json (CVM, DFP e ITR consolidados, gerado em 26/12/2026): lucro dos controladores R$ 15.747,2 mi nos 12 meses até 30/09/2026; ações do 3T26 do release (15.417,7 mi)",
+        "frase": "É o lucro que cabe ao acionista da Ambev, dividido pelo número de ações. Tirando os sócios minoritários das subsidiárias, sobraram R$ 15,75 bilhões em 12 meses."
+      },
+      {
+        "nome": "P/L (preço ÷ lucro por ação)",
+        "valor": "14,7",
+        "fonte": "Cálculo do Lupulo: R$ 14,99 ÷ R$ 1,02 (igual ao valuation do motor em carteira_dados.json)",
+        "frase": "O P/L diz em quantos anos o lucro de hoje paga o preço da ação. Aqui, em cerca de 14,7 anos. Em dez/2018 o P/L era 22 (R$ 15,38 ÷ R$ 0,70)."
+      },
+      {
+        "nome": "P/VP (preço ÷ patrimônio por ação)",
+        "valor": "2,55x",
+        "fonte": "Cálculo do Lupulo: R$ 14,99 ÷ R$ 5,87 (patrimônio dos controladores R$ 90.895,7 mi ÷ 15.484,7 mi de ações, balanço de 30/09/2026)",
+        "frase": "O mercado paga R$ 2,55 para cada R$ 1,00 de patrimônio contábil. É um prêmio alto, justificado em parte pelo retorno alto (ROE de 17%) e pela marca."
+      },
+      {
+        "nome": "Dividendos declarados em 2026 (DPA)",
+        "valor": "R$ 0,5313 por ação",
+        "fonte": "Proventos declarados em 2026: JCP de R$ 0,0449 (maio), R$ 0,0713 (julho) e, em dezembro, JCP de R$ 0,2270 mais dividendo de R$ 0,1881 (data-com 17/12, pagamento 30/12/2026); fonte secundária BPMoney e Investidor10 (11/12/2026), só como referência de tela. O comunicado da Ambev não foi aberto.",
+        "frase": "Em 2026 a Ambev declarou R$ 0,53 por ação. Em 2025 foram R$ 1,12, com distribuição extraordinária. O que ela efetivamente pagou em caixa nos 12 meses até set/2026 foi R$ 12,25 bilhões, ou cerca de R$ 0,79 por ação, porque incluiu dividendos de 2025 pagos em 2026."
+      },
+      {
+        "nome": "Dividend Yield (DY)",
+        "valor": "cerca de 3,5%",
+        "fonte": "Cálculo do Lupulo: R$ 0,5313 ÷ R$ 14,99; yield médio 2022 a 2026 de 4,55% (Meus Dividendos, fonte secundária)",
+        "frase": "O DY mostra quanto a ação paga de dividendos por ano em relação ao preço. Aqui, R$ 3,50 para cada R$ 100 aplicados. O critério do Cerrado pede média de 5 anos de pelo menos 5%, e a Ambev não atinge."
+      },
+      {
+        "nome": "ROE (retorno sobre o patrimônio)",
+        "valor": "17,3% em 12 meses",
+        "fonte": "fundamentos/ABEV3.json (CVM, DFP e ITR consolidados, gerado em 26/12/2026) (ttm.roe 17,32%); média de 5 anos da base: 16,7%, não reconferida",
+        "frase": "O ROE mostra quanto a empresa ganha para cada R$ 100 do patrimônio do acionista: R$ 17,30 por ano. É um retorno alto. Em 2025 foi 17,6%; em 2022, 17,6%; em 2024, 14,6% (porque o patrimônio estava maior)."
+      },
+      {
+        "nome": "Caixa líquido",
+        "valor": "R$ 19,2 bilhões",
+        "fonte": "fundamentos/ABEV3.json (CVM, DFP e ITR consolidados, gerado em 26/12/2026) e Release/6-K do 3T26 da Ambev (SEC), 29/10/2026 (dívida líquida negativa de R$ 19.199,4 mi em 30/09/2026)",
+        "frase": "Dívida líquida é o que a empresa deve menos o caixa. Aqui é negativo: ela tem mais dinheiro do que dívida. É o oposto da maioria das grandes empresas, e é um colchão para recompra, dividendos e anos ruins."
+      },
+      {
+        "nome": "Margem EBITDA",
+        "valor": "33,7% no 3T26",
+        "fonte": "Release/6-K do 3T26 da Ambev (SEC), 29/10/2026 (EBITDA normalizado R$ 7.270,9 mi sobre receita de R$ 21.594,6 mi); CVM 12 meses: R$ 30,03 bi sobre R$ 89,02 bi, ou 33,7%",
+        "frase": "De cada R$ 100 vendidos, sobraram R$ 33,70 de resultado operacional antes de juros, impostos e desgaste das máquinas. No 3T25 foram R$ 33,90 (-0,2 ponto)."
+      },
+      {
+        "nome": "Fluxo de caixa livre por ação",
+        "valor": "R$ 1,34 a R$ 1,44 recorrente; R$ 1,60 bruto",
+        "fonte": "Contas do Lupulo sobre o 6-K do 4T25 (12/02/2026) e do 3T26 (29/10/2026), 12 meses até set/2026",
+        "frase": "É o dinheiro que sobra depois de pagar o investimento em fábricas. O bruto de R$ 24,7 bilhões inclui o que não se repete: mais prazo com fornecedores, juros do próprio caixa e investimento menor que o normal. Tirando isso, ainda sobram cerca de R$ 21,4 bilhões, mais que o lucro. A mesa de valuation é quem decide quanto desse caixa conta no DCF."
+      },
+      {
+        "nome": "Valor da empresa ÷ lucro operacional (EV/EBIT)",
+        "valor": "10,3x",
+        "fonte": "Fundamentus, 23/12/2026 (a base do motor guarda 10,5)",
+        "frase": "Mede o preço da empresa inteira, descontado o caixa, contra o lucro operacional de um ano. Quanto menor, mais barata. Não separei esse número do cálculo do motor."
+      }
+    ],
+    "oQueFazer": "AGUARDAR ABEV3. O Comitê de hoje mantém a Ambev com teto de exposição de 5% da carteira (hoje ela pesa cerca de 1,3%; a meta de peso na carteira é de 2,1%), risco baixo, sem venda e sem pressa de comprar. O motivo, nas palavras do consenso: é uma franquia de primeira, com caixa líquido de R$ 19 bilhões e ROIC de 20%, sem risco de a empresa quebrar; falta margem de segurança, porque o preço de R$ 14,99 está quase no dobro do preço máximo do motor (R$ 7,62). O fluxo de caixa recorrente maior que o do motor é conta de analista, e o Comitê não sobe o teto até o caixa ser provado por mais de um ano. Não é caso de vender, porque o negócio é sólido; também não é hora de comprar mais a este preço. O DCF do motor é de R$ 8,96 por ação, e o Bazin (a conta pelo dividendo) dá R$ 8,83. O que muda a visão: uma queda forte do preço, a mesa de valuation refazer o DCF com um fluxo de caixa sustentável maior, ou o resultado do 4T26 (18/02/2027) trazer meta de custo de 2027 favorável. O que reduz o teto: projeto de lei de 2028 do Imposto Seletivo com alíquota da cerveja bem acima de 4,2%, duas leituras seguidas de perda de participação ou guerra de preço da Heineken."
+  },
+  "dcfSimples": {
+    "frases": [
+      "O DCF (fluxo de caixa descontado) pergunta: quanto dinheiro essa empresa vai gerar para o acionista nos próximos 10 anos, e quanto isso vale hoje? Dinheiro de amanhã vale menos que o de hoje, por isso se aplica um desconto.",
+      "O motor da casa parte do lucro por ação de R$ 1,02. Em cada ano, só uma parte vira dinheiro livre para o acionista: a conta é o lucro × (1 - crescimento ÷ ROE), ou seja, descontado o que a empresa precisa reinvestir para crescer. Com crescimento de 3,5% a 4% e ROE de 17,4%, sobra cerca de 77% a 80% do lucro. O primeiro ano dá R$ 0,82 por ação, e o décimo, R$ 1,19.",
+      "Os parâmetros do motor, de carteira_dados.json: custo do capital próprio de 13% ao ano (a taxa que a casa exige para aceitar o risco), crescimento de 4% ao ano no começo, caindo para 3,5% para sempre depois do 10º ano. Soma dos 10 anos trazidos a valor de hoje: R$ 5,15. Valor do resto da vida da empresa (a perpetuidade): R$ 3,81, que é 43% do total. Total: R$ 8,96 por ação.",
+      "Como a casa só compra com margem de segurança, desconta 15% desse valor (a Ambev tem nota Buffett 8 e vantagem competitiva forte, por isso a margem é a menor do motor). O preço máximo de compra é R$ 8,96 × 0,85 = R$ 7,62.",
+      "O preço de hoje, R$ 14,99, está 97% acima do preço máximo (quase o dobro) e 67% acima do próprio DCF. Pela régua do motor, a ação está cara. O DCF é considerado válido (dcfValido: sim), mas marcado como com dado não confirmado, porque a média de 5 anos do ROE e outros itens não foram reconferidos.",
+      "Atenção: a conta usa o lucro como ponto de partida, e o caixa real da Ambev é bem maior que o lucro. No 12 meses até set/2026 o caixa livre foi de R$ 24,7 bilhões (R$ 1,60 por ação); tirando o que não se repete, fica entre R$ 1,34 e R$ 1,44 por ação (contas do Lupulo), contra R$ 0,82 do primeiro ano do motor. Numa conta de ilustração com os mesmos 13% e 3,5% do motor, esse fluxo valeria cerca de R$ 14,60 por ação, ou seja, perto do preço de hoje. Isso não é um DCF nem uma recomendação, e o Comitê não o adotou: serve para mostrar que o resultado depende de quanto do caixa se repete.",
+      "O que faria o valor subir: caixa livre sustentável acima do lucro, recompra continuando, custo de alumínio e diesel sob controle e volume de cerveja voltando a crescer.",
+      "O que faria o valor cair: Imposto Seletivo mais pesado a partir de 2028, perda de participação para a Heineken e Argentina com câmbio ou consumo ruins."
+    ],
+    "numeros": {
+      "precoMercado": 14.99,
+      "dataPreco": "2026-12-23",
+      "lpa12m": 1.02,
+      "roe12m": 0.1738,
+      "roe5aDaBase": 0.167,
+      "roe5aConfirmado": false,
+      "ke": 0.13,
+      "gInicial": 0.04,
+      "gLongoPrazo": 0.035,
+      "anos": 10,
+      "fluxosPorAcao": [
+        0.817,
+        0.849,
+        0.883,
+        0.919,
+        0.955,
+        1,
+        1.046,
+        1.092,
+        1.14,
+        1.188
+      ],
+      "valorPresenteDosFluxos": 5.15,
+      "valorPresenteDaPerpetuidade": 3.81,
+      "pesoDaPerpetuidadePct": 43,
+      "dcfDoMotor": 8.96,
+      "margemExigidaPct": 15,
+      "precoMaxCompra": 7.62,
+      "bazin": 8.83,
+      "graham": 11.61,
+      "dcfValido": true,
+      "dadoNaoConfirmado": true,
+      "margemSobreOPrecoMaxPct": -67.3,
+      "fcfRecorrentePorAcaoLupulo": {
+        "conservador": 1.34,
+        "leve": 1.44,
+        "bruto12m": 1.6
+      },
+      "cenarioIlustracao": {
+        "fcf": 1.34,
+        "ke": 0.13,
+        "g": 0.035,
+        "valorPorAcao": 14.6,
+        "observacao": "conta do Lupulo (FCF x 1,035 / (0,13 - 0,035)); nao e DCF do motor, nao e previsao nem recomendacao; nao adotado pelo Comite"
+      }
+    }
+  },
+  "receitaPorNegocio": [
+    {
+      "nome": "Cerveja no Brasil",
+      "pct": 47,
+      "fonte": "Release/6-K do 3T26 da Ambev (SEC), 29/10/2026, quadro 'Brazil Beer' (receita líquida do 3T26: R$ 10.138,9 mi de R$ 21.594,6 mi; conta do Lupulo)"
+    },
+    {
+      "nome": "Bebidas sem álcool no Brasil (refrigerante, Guaraná, Pepsi, chás)",
+      "pct": 10,
+      "fonte": "Release/6-K do 3T26 da Ambev (SEC), 29/10/2026, quadro 'Brazil NAB' (R$ 2.213,8 mi no 3T26; conta do Lupulo)"
+    },
+    {
+      "nome": "América Latina Sul (inclui Argentina)",
+      "pct": 19,
+      "fonte": "Release/6-K do 3T26 da Ambev (SEC), 29/10/2026: receita líquida do 3T26 por diferença (R$ 21.594,6 mi menos Brasil, CAC e Canadá = cerca de R$ 4.037,6 mi); o quadro próprio da unidade não foi lido; conta do Lupulo"
+    },
+    {
+      "nome": "Canadá",
+      "pct": 12,
+      "fonte": "Release/6-K do 3T26 da Ambev (SEC), 29/10/2026, quadro 'Canada' (R$ 2.638,6 mi no 3T26; conta do Lupulo)"
+    },
+    {
+      "nome": "América Central e Caribe (CAC)",
+      "pct": 12,
+      "fonte": "Release/6-K do 3T26 da Ambev (SEC), 29/10/2026, quadro 'CAC' (R$ 2.565,7 mi no 3T26; conta do Lupulo)"
+    }
+  ],
+  "receitaPorPais": [
+    {
+      "pais": "Brasil (cerveja e bebidas sem álcool)",
+      "pct": 57,
+      "fonte": "Release/6-K do 3T26 da Ambev (SEC), 29/10/2026, quadro 'Brazil' (R$ 12.352,7 mi de R$ 21.594,6 mi no 3T26)"
+    },
+    {
+      "pais": "América Latina Sul (grupo de países, inclui a Argentina; o release não separa por país)",
+      "pct": 19,
+      "fonte": "Release/6-K do 3T26 da Ambev (SEC), 29/10/2026: por diferença (conta do Lupulo)"
+    },
+    {
+      "pais": "Canadá",
+      "pct": 12,
+      "fonte": "Release/6-K do 3T26 da Ambev (SEC), 29/10/2026, quadro 'Canada'"
+    },
+    {
+      "pais": "América Central e Caribe (grupo de países; o release não separa por país)",
+      "pct": 12,
+      "fonte": "Release/6-K do 3T26 da Ambev (SEC), 29/10/2026, quadro 'CAC'"
+    }
+  ],
+  "lucroXCotacao": "De 2018 a 2025 o lucro por ação da Ambev subiu de R$ 0,70 para R$ 0,99 (+42%, CVM, fundamentos/ABEV3.json) e nos 12 meses até set/2026 está em R$ 1,02. O preço, contando os dividendos reinvestidos, foi de R$ 10,75 (dez/2018) para R$ 14,99 (dez/2026), +39% (cotacoes_longas.json, Yahoo, fechamento mensal ajustado). Sem contar os dividendos, a ação está abaixo do fim de 2017 (R$ 21,28), mas o P/L caiu de 22 (dez/2018) para 14,7: o lucro cresceu mais ou menos como o preço, e quem comprou há 8 anos ganhou principalmente por dividendos e recompra, e não por alta do múltiplo.",
+  "fontes": [
+    {
+      "nome": "Ambev, release de resultados do 3T26 (6-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001565025/000129281426005034/abevpr3q26_6k.htm",
+      "data": "2026-10-29"
+    },
+    {
+      "nome": "Ambev, release de resultados do 4T25 (6-K, SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1565025/000129281426000333/abevpr4q25_6k.htm",
+      "data": "2026-02-12"
+    },
+    {
+      "nome": "Ambev, 20-F de 2025 (SEC): acionistas e derivativos",
+      "url": "https://www.sec.gov/Archives/edgar/data/1565025/000129281426000640/abevform20f_2025.htm",
+      "data": "2026-02-18"
+    },
+    {
+      "nome": "CVM, DFP e ITR consolidados da Ambev (fundamentos/ABEV3.json do repositório)",
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "Cotações mensais da série longa (cotacoes_longas.json, Yahoo Finance)",
+      "url": "https://finance.yahoo.com/quote/ABEV3.SA/",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "Fundamentus ABEV3 (preço e múltiplos)",
+      "url": "https://www.fundamentus.com.br/detalhes.php?papel=ABEV3",
+      "data": "2026-12-23"
+    },
+    {
+      "nome": "MP 1.399/2026, Imposto Seletivo (Planalto)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1399.htm",
+      "data": "2026-11-04"
+    },
+    {
+      "nome": "Exposição de Motivos da MP 1.399/2026 (Planalto)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/exm/exm-mp-1399-26.pdf",
+      "data": "2026-10-29"
+    },
+    {
+      "nome": "Calendário de eventos, RI da Ambev (4T26 em 18/02/2027)",
+      "url": "https://ri.ambev.com.br/calendario-de-eventos/",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "InvestNews: Heineken reverte queda no Brasil (3T26)",
+      "url": "https://investnews.com.br/negocios/heineken-reverte-queda-brasil-cerveja/",
+      "data": "2026-10-28"
+    },
+    {
+      "nome": "Proventos de dezembro de 2026 (fonte secundária, BPMoney)",
+      "url": "https://bpmoney.com.br/negocios/empresas-na-bolsa/ambev-abev3-r-64-bilhoes-novos-proventos-valor-por-acao/",
+      "data": "2026-12-11"
+    },
+    {
+      "nome": "Reuters via Star-Advertiser: Heineken e remédios de emagrecimento",
+      "url": "https://www.staradvertiser.com/2026/10/23/breaking-news/heineken-warns-weight-loss-drugs-could-threaten-beer-sales/",
+      "data": "2026-10-23"
+    },
+    {
+      "nome": "carteira_dados.json (valuation do motor, consenso do Comitê de 26/12/2026)",
+      "url": "carteira_dados.json",
+      "data": "2026-12-26"
+    }
+  ],
+  "naoConfirmado": [
+    "ROE médio de 5 anos (16,7% na base): não foi reconferido com as cinco demonstrações anuais.",
+    "Quanto do capex baixo, do capital de giro e do imposto pago abaixo da DRE se repete: o fluxo de caixa recorrente de R$ 1,34 a R$ 1,44 por ação é conta do Lupulo, não é número da Ambev nem foi adotado pelo Comitê.",
+    "Motivo exato da queda de 10,2% do lucro contábil do 3T26 (contra alta de 14,3% do lucro normalizado): o release separa os dois números, mas não abri o detalhe dos itens pontuais.",
+    "Comunicado oficial dos proventos de dezembro de 2026 (R$ 0,2270 de JCP e R$ 0,1881 de dividendo): confirmei os valores por fonte secundária (BPMoney); o comunicado da Ambev não foi aberto.",
+    "Hedge (trava) de alumínio para 2027 e meta de custo de 2027: o 20-F mostra zero de trava para 2027 em 31/12/2025; a meta só sai em 18/02/2027.",
+    "Participação de mercado em 2026 (Ambev contra Heineken): só os números da própria Ambev citando a Nielsen; a base da Nielsen e os números da Heineken não foram abertos.",
+    "Alíquota do Imposto Seletivo da cerveja de 2028 em diante e a rampa de 2029 a 2033: dependem do projeto de lei de 2027; o tamanho do efeito não está confirmado.",
+    "Efeito dos remédios GLP-1 no consumo de cerveja no Brasil: nenhuma medição nacional achada.",
+    "Receita da América Latina Sul: calculada por diferença (R$ 21.594,6 mi menos Brasil, CAC e Canadá), sem ler o quadro da unidade; a divisão por países (como a Argentina) não aparece no release.",
+    "Situação da Petrópolis (terceira cervejaria do Brasil, em recuperação judicial desde 2023) em 2026 e dívida líquida/EBITDA da AB InBev."
+  ]
+}

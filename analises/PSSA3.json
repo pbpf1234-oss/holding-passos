@@ -1,0 +1,206 @@
+{
+  "ticker": "PSSA3",
+  "data": "2026-12-26",
+  "autor": "Ancora (especialista de Seguros e Previdência)",
+  "conversa": {
+    "oQueFaz": "A Porto é um grupo de seguros e serviços do Brasil, com marca própria e vendas por corretores. Tem quatro negócios. O Porto Seguro vende seguro de carro, de casa, de vida e outros. A Porto Saúde vende plano de saúde e odontológico. O Porto Bank oferece cartão de crédito e empréstimos. A Porto Serviço faz assistência 24 horas (guincho, chaveiro, reparos em casa) e outros serviços. No 3T26 a receita do grupo foi de R$ 11,3 bilhões.",
+    "comoGanhaDinheiro": "Ela ganha de quatro jeitos. Prêmio de seguro: o cliente paga antes e a Porto só paga se o sinistro acontecer. Mensalidade de plano de saúde. Juros e tarifas do cartão e do crédito (Porto Bank). E serviços, como assistência e reparos. Além disso, rende o dinheiro das reservas: o resultado financeiro foi de R$ 309 milhões no 3T26, 19% menos que um ano antes. Do lucro dos quatro negócios no 3T26, o seguro respondeu por 59%, o Porto Bank por 23%, a saúde por 11% e os serviços por 7% (conta do Ancora sobre os lucros do RI). O seguro de carro é o motor: tem retorno de 31,7% ao ano sobre o patrimônio.",
+    "ultimoResultado": "No 3T26 (julho a setembro de 2026) o lucro recorrente (sem eventos únicos) foi de R$ 712,7 milhões, queda de 14,3% sobre o 3T25. O retorno sobre o patrimônio médio recorrente (ROAE) foi de 17,6%, contra 22,3% um ano antes. O lucro contábil foi de R$ 839 milhões (+1%), mas ajudado por crédito de imposto, então não é a melhor régua. Por negócio: o Porto Seguro lucrou R$ 443,1 milhões (-1,7%) com ROAE de 31,7%, acima de 30% pelo sexto trimestre seguido; a Porto Saúde lucrou R$ 84,0 milhões (-34%) porque a sinistralidade (a parte da mensalidade que vai para pagar tratamento) subiu 4,7 pontos e chegou a 82%; o Porto Bank lucrou R$ 170,7 milhões (-13%) com mais calote no cartão; a Porto Serviço lucrou R$ 51,6 milhões. A Porto também cortou a previsão do resultado financeiro de 2026 para R$ 1,1 a 1,5 bilhão (antes R$ 1,4 a 1,8 bilhão). Resumo: o seguro de carro segue forte; saúde e crédito pioraram e o lucro recorrente está caindo.",
+    "oQueEstaBom": [
+      "O seguro de carro, que é o núcleo do lucro, rende 31,7% ao ano sobre o patrimônio, acima de 30% pelo sexto trimestre seguido (RI, 3T26).",
+      "A receita do grupo cresce: R$ 11,3 bilhões no 3T26, cerca de 10% mais que um ano antes (CVM e RI).",
+      "O lucro dos acionistas passou de R$ 1,10 bilhão em 2017 para R$ 3,38 bilhões em 2025, três vezes mais (CVM).",
+      "A Porto Serviço cresce: lucro de R$ 51,6 milhões, margem EBITDA de 14,6% (RI, 3T26).",
+      "Um investidor de longo prazo, o IFC (braço do Banco Mundial), pôs R$ 462,9 milhões na Porto Saúde por 3,656% do negócio, concluído em 16/12/2026. Isso dá capital para crescer e é um selo externo de qualidade.",
+      "Pagou JCP (uma forma de dividendo) de R$ 0,5308 por ação bruto no 4T26, data-com em 16/12/2026. O pagamento é trimestral e regular.",
+      "A ação custa 1,56 vez o patrimônio, sem excesso, para uma empresa com ROE contábil de 22% nos 12 meses."
+    ],
+    "oQuePreocupa": [
+      "O lucro recorrente caiu 14,3% no 3T26 e o retorno caiu de 22,3% para 17,6%. O lucro de 12 meses que a CVM mostra (R$ 3,69 bilhões, LPA R$ 5,82) é maior que o ritmo atual: o motor usa R$ 4,41 por ação, que é o 3T26 multiplicado por quatro.",
+      "A Porto Saúde está com sinistralidade de 82%. A Porto diz que dois terços da alta vêm de uma ruptura na oncologia (tratamento de câncer) e de sazonalidade, e um terço é aumento real. Se ficar acima de 85% por dois trimestres, é sinal ruim.",
+      "O Porto Bank perdeu 13% de lucro com mais perda de crédito. Calote no cartão é um risco típico de ciclo ruim.",
+      "O resultado financeiro de 2026 foi cortado para R$ 1,1 a 1,5 bilhão. Se a Selic cair, isso cai mais.",
+      "O preço (R$ 40,41) está um pouco acima do valor justo do motor (R$ 39,78), e bem acima do preço máximo de compra (R$ 33,81).",
+      "O dividendo dos últimos 12 meses não está confirmado. Os JCPs trimestrais somam cerca de R$ 2,10 por ação, o que dá 5,2%. O R$ 3,00 que a base usa (7,4%) pode estar alto.",
+      "Houve troca de diretoria executiva em 16/12/2026. Não li o comunicado.",
+      "A sinistralidade do auto aparece como 51,9% no RI e como 59,1% na reportagem da Exame. São recortes diferentes e eu não conferi a diferença."
+    ],
+    "indicadores": [
+      {
+        "nome": "Preço",
+        "valor": "R$ 40,41",
+        "frase": "Último preço do RI da empresa. O pico recente foi de R$ 48,36 em dezembro de 2025. De lá para cá a ação caiu 17%.",
+        "fonte": "RI da Porto, cotação de 25/12/2026; cotacoes_longas.json (Yahoo Finance, fechamento mensal)"
+      },
+      {
+        "nome": "Lucro por ação (LPA) usado pelo motor",
+        "valor": "R$ 4,41",
+        "frase": "É o lucro recorrente do 3T26 (R$ 712,7 milhões) multiplicado por quatro e dividido pelas ações. É o ritmo de hoje, mais conservador que o de 12 meses.",
+        "fonte": "RI da Porto, 3T26; premissas.json e carteira_dados.json (val.premissas.lpa)"
+      },
+      {
+        "nome": "Lucro por ação 12 meses (contábil)",
+        "valor": "R$ 5,82",
+        "frase": "É o lucro contábil dos 12 meses até setembro dividido pelas ações. É maior que o do motor porque inclui ganhos únicos de imposto e o 4T25 forte.",
+        "fonte": "CVM, ITR 3T26 (fundamentos/PSSA3.json): lucro dos controladores R$ 3.691,1 mi ÷ 634,2 mi de ações, 30/09/2026"
+      },
+      {
+        "nome": "P/L (preço ÷ lucro por ação)",
+        "valor": "9,2x",
+        "frase": "Em quantos anos o lucro de hoje paga o preço. Pelo lucro contábil de 12 meses seria cerca de 6,9x; pelo lucro recorrente atual, 9,2x.",
+        "fonte": "carteira_dados.json (val.pl); cálculo do Ancora: R$ 40,41 ÷ R$ 5,82"
+      },
+      {
+        "nome": "P/VP (preço ÷ patrimônio por ação)",
+        "valor": "1,56x",
+        "frase": "A ação custa R$ 1,56 para cada R$ 1,00 de patrimônio. É um prêmio moderado para um retorno de 17% a 22%.",
+        "fonte": "carteira_dados.json (val.pvp); VPA R$ 25,84 do Fundamentus (23/12/2026); CVM traz R$ 26,35 em 30/09/2026"
+      },
+      {
+        "nome": "ROE (retorno sobre o patrimônio)",
+        "valor": "17,1% (motor) a 22,1% (CVM, contábil)",
+        "frase": "O motor usa o lucro recorrente atual. A CVM, com o lucro contábil dos 12 meses, dá 22,1%. A verdade está no meio, e a tendência é de queda.",
+        "fonte": "carteira_dados.json (val.premissas.roe12m); CVM ITR 3T26 (fundamentos/PSSA3.json)"
+      },
+      {
+        "nome": "ROE médio de 5 anos",
+        "valor": "17,2% (CVM) contra 18,1% na base",
+        "frase": "Média de 2021 a 2025 pela CVM: 16,5%, 10,7%, 18,3%, 18,8% e 21,5%. A base da casa tem 18,1%. A diferença é pequena e vale conferir a origem.",
+        "fonte": "CVM, DFP 2021-2025 (fundamentos/PSSA3.json); premissas.json"
+      },
+      {
+        "nome": "Dividend Yield (DY)",
+        "valor": "7,4% pela base; cerca de 5,2% só com os JCPs trimestrais",
+        "frase": "A base usa R$ 3,00 por ação de dividendos nos 12 meses, mas esse valor não está confirmado. Só com os JCPs conhecidos (R$ 0,5308 em dez/2026 e cerca de R$ 0,54 em mar/2026) a conta dá cerca de R$ 2,10 por ano.",
+        "fonte": "carteira_dados.json (val.dy e consenso); Estadão e Visno Invest, 11/12/2026 (JCP 4T26); ADVFN, março/2026 (JCP de R$ 347 mi)"
+      },
+      {
+        "nome": "Margem líquida",
+        "valor": "8,5%",
+        "frase": "De cada R$ 100 que a Porto fatura, R$ 8,50 sobram para o acionista. Para seguradora com saúde e banco dentro, é normal.",
+        "fonte": "CVM, ITR 3T26: lucro dos controladores R$ 3.691,1 mi ÷ receita R$ 43.419,2 mi (12 meses)"
+      },
+      {
+        "nome": "Valor justo do motor (DCF)",
+        "valor": "R$ 39,78",
+        "frase": "É quanto a ação vale pelo fluxo de dividendos futuros trazido a valor de hoje. Veja a seção do DCF.",
+        "fonte": "carteira_dados.json (val.dcf), 26/12/2026"
+      },
+      {
+        "nome": "Preço máximo de compra",
+        "valor": "R$ 33,81",
+        "frase": "É o valor justo menos 15% de folga. A ação está cerca de 20% acima disso.",
+        "fonte": "carteira_dados.json (val.precoMaxCompra e val.margemExigida)"
+      }
+    ],
+    "oQueFazer": "AGUARDAR PSSA3. O Comitê de hoje mantém o teto de 4% da carteira e só aceita comprar até R$ 33,81 (a ação está em R$ 40,41). O motivo: o lucro recorrente caiu 14,3%, a saúde e o Porto Bank pioraram, a empresa cortou a previsão do resultado financeiro e o preço está acima do valor justo do motor. Dentro do Comitê houve divergência: a visão do negócio é de compra e a do valuation e a do contraponto é de esperar; a decisão final foi esperar. Não é caso de vender: o seguro de carro segue com retorno de 31,7% e o preço não é caro pelo patrimônio. O que sobe o teto: a saúde voltar abaixo de 80% de sinistralidade com retorno recorrente acima de 20%. O primeiro teste é o resultado do 4T26, em 04/02/2027. O que piora: saúde acima de 85% por dois trimestres, auto acima de 55%, ou mais calote no cartão."
+  },
+  "dcfSimples": {
+    "frases": [
+      "O DCF (fluxo de caixa descontado) pergunta: quanto dinheiro essa empresa deve entregar ao acionista nos próximos anos, trazido a valor de hoje? O motor da casa usa o lucro por ação como ponto de partida e desconta o que a empresa precisa guardar para crescer.",
+      "Ponto de partida: lucro de R$ 4,41 por ação (o ritmo do 3T26). A Porto reinveste uma parte do lucro para crescer: com crescimento de 4% e retorno de 17% sobre o patrimônio, ela guarda cerca de um quarto do lucro. Sobra para o acionista R$ 3,27 por ação no 1º ano.",
+      "O motor supõe crescimento de 5% ao ano nos primeiros anos e de 4% ao ano depois, para sempre. O valor sobe de R$ 3,27 no 1º ano para R$ 5,34 no 10º.",
+      "Esses valores futuros são trazidos para hoje com um desconto de 13% ao ano, o retorno que a casa exige de uma seguradora privada. A soma dos 10 anos vale R$ 21,58 hoje. O que vem depois do 10º ano vale mais R$ 18,19 (46% do total). Total: R$ 39,78 por ação.",
+      "Em seguida o motor exige 15% de folga, para o caso de a conta estar otimista. 39,78 menos 15% dá R$ 33,81, o preço máximo de compra.",
+      "A ação está em R$ 40,41, ou seja, 1,6% acima do valor justo e 20% acima do preço máximo. Pelo critério da casa não há folga nenhuma hoje.",
+      "Ilustração (conta de proporção, não é previsão): o valor do DCF anda junto com o lucro por ação. Se o lucro de partida fosse 10% maior (R$ 4,85 por ação, por exemplo se saúde e crédito voltassem ao normal), o valor justo iria para cerca de R$ 43,76 e o preço máximo para cerca de R$ 37,19. Mesmo assim, o preço de hoje ainda ficaria acima do máximo.",
+      "O que faria a conta subir: saúde voltando abaixo de 80% de sinistralidade, Porto Bank com menos calote, auto mantendo 30% de retorno. O que faria a conta cair: mais queda do resultado financeiro com a Selic, saúde acima de 85%, lucro recorrente seguindo a trajetória do 3T26."
+    ],
+    "numeros": {
+      "precoMercado": 40.41,
+      "dataPreco": "2026-12-25",
+      "lpa": 4.41,
+      "vpa": 25.84,
+      "roe12m": 0.1707,
+      "ke": 0.13,
+      "gIni": 0.05,
+      "g": 0.04,
+      "fluxoAno1": 3.274,
+      "fluxoAno10": 5.344,
+      "pvFluxos": 21.58,
+      "pvPerpetuidade": 18.19,
+      "pesoPerpetuidadePct": 46,
+      "dcf": 39.78,
+      "margemExigidaPct": 15,
+      "precoMaxCompra": 33.81,
+      "margemDoPrecoSobreDcfPct": -1.6,
+      "dcfValido": true,
+      "fonte": "carteira_dados.json, ativos[PSSA3].val, gerado pelo valuation.ps1 em 26/12/2026",
+      "ilustracaoLucro10pctMaior": {
+        "dcf": 43.76,
+        "precoMax": 37.19,
+        "observacao": "proporção simples: o DCF é linear no lucro por ação (39,78 x 1,1 e x 0,85); não é previsão"
+      }
+    }
+  },
+  "receitaPorNegocio": [
+    {
+      "nome": "Porto Seguro (auto, residencial, vida e outros), parte do lucro dos 4 negócios",
+      "pct": 59.1,
+      "fonte": "Cálculo do Ancora sobre o RI da Porto, 3T26: R$ 443,1 mi de R$ 749,4 mi (soma dos quatro negócios)"
+    },
+    {
+      "nome": "Porto Bank (cartão e crédito), parte do lucro dos 4 negócios",
+      "pct": 22.8,
+      "fonte": "Cálculo do Ancora sobre o RI da Porto, 3T26: R$ 170,7 mi de R$ 749,4 mi"
+    },
+    {
+      "nome": "Porto Saúde (plano de saúde e odontológico), parte do lucro dos 4 negócios",
+      "pct": 11.2,
+      "fonte": "Cálculo do Ancora sobre o RI da Porto, 3T26: R$ 84,0 mi de R$ 749,4 mi"
+    },
+    {
+      "nome": "Porto Serviço (assistência e serviços), parte do lucro dos 4 negócios",
+      "pct": 6.9,
+      "fonte": "Cálculo do Ancora sobre o RI da Porto, 3T26: R$ 51,6 mi de R$ 749,4 mi"
+    }
+  ],
+  "receitaPorPais": [],
+  "lucroXCotacao": "O lucro dos acionistas (CVM) foi de R$ 1,10 bilhão em 2017 para R$ 3,38 bilhões em 2025, três vezes mais, e fechou os 12 meses até setembro de 2026 em R$ 3,69 bilhões. A ação, sem contar dividendos, saiu de R$ 18,17 (dez/2017) para R$ 40,32 (dez/2026), cerca de 2,2 vezes; contando os dividendos reinvestidos, 3,6 vezes (11,08 para 40,32 no preço ajustado). O caminho foi irregular: o lucro caiu de R$ 1,69 bilhão em 2020 para R$ 1,13 bilhão em 2022 e a ação foi para R$ 20,89 no fim de 2021; depois acompanhou a retomada e chegou a R$ 48,36 em dezembro de 2025. Em 2026 a ação devolveu 17% desse pico, quando o lucro recorrente passou a cair.",
+  "fontes": [
+    {
+      "nome": "Porto Seguro RI, página inicial (resultados do 3T26, preço de 25/12/2026)",
+      "url": "https://ri.portoseguro.com.br/",
+      "data": "2026-12-25"
+    },
+    {
+      "nome": "Exame, Porto vê lucro cair 14% no 3º tri e corta projeções (recorrente 9M26, resultado financeiro, saúde, Porto Bank)",
+      "url": "https://exame.com/invest/mercados/porto-ve-lucro-cair-14-no-3o-tri-e-corta-projecoes-calote-no-cartao-pesa/",
+      "data": "2026-11"
+    },
+    {
+      "nome": "Estadão, Porto aprova R$ 339,9 milhões em JCP (R$ 0,5308 bruto por ação, 4T26)",
+      "url": "https://www.estadao.com.br/einvestidor/cenarios-e-mercado/porto-seguro-anuncia-pagamento-de-jcp-de-quase-r-340-milhoes-aos-acionistas/",
+      "data": "2026-12-11"
+    },
+    {
+      "nome": "Genial Análises, Porto (PSSA3) Resultado 3T26: guidance reforça ventos contrários",
+      "url": "https://analisa.genialinvestimentos.com.br/acoes/PSSA3/Porto-PSSA3--Resultado-3T26-Guidance-Reforca-Ventos-Contrarios-Apesar-do-Alivio-Tributario",
+      "data": "2026-11"
+    },
+    {
+      "nome": "CVM, Dados Abertos: DFP e ITR consolidados (fundamentos/PSSA3.json)",
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "Yahoo Finance, fechamento mensal (cotacoes_longas.json)",
+      "url": "https://finance.yahoo.com/quote/PSSA3.SA/",
+      "data": "2026-12-26"
+    },
+    {
+      "nome": "Repositório da casa: carteira_dados.json (val: DCF, preço máximo, consenso do Comitê)",
+      "url": "carteira_dados.json",
+      "data": "2026-12-26"
+    }
+  ],
+  "naoConfirmado": [
+    "Lucro recorrente do 4T25 (por isso o recorrente de 12 meses exato).",
+    "Dividendos e JCP dos últimos 12 meses somados: a base usa R$ 3,00; só confirmei o JCP de R$ 0,5308 (dez/2026) e um de cerca de R$ 0,54 (mar/2026).",
+    "ROE médio de 5 anos: a CVM dá 17,2% (contábil) e a base tem 18,1%.",
+    "Sinistralidade do auto: 51,9% (RI) contra 59,1% (Exame), recortes diferentes.",
+    "Comunicado da troca de diretoria executiva de 16/12/2026 (não li).",
+    "Receita por país: o release que li não abre; a empresa atua no Brasil pela descrição do negócio, mas não achei número. Por isso a seção ficou vazia.",
+    "A divisão do lucro por negócio usa a soma dos quatro negócios (R$ 749,4 mi), maior que o lucro recorrente do grupo (R$ 712,7 mi); a diferença é holding e eliminações, não detalhada."
+  ]
+}
