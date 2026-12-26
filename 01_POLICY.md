@@ -29,17 +29,17 @@ A renda fixa da holding é **instrumento de longo prazo**, não estacionamento d
 
 | Tesouro IPCA+ longo pagando… | Ação |
 |---|---|
-| **≥ IPCA + 8,0% a.a.** | Prêmio excepcional: 100% do aporte de RF em IPCA+ longo (2045 preferencial). Pode antecipar aportes da classe até o máximo da banda (20%). |
-| **≥ IPCA + 7,0% a.a.** | Prêmio alto: 100% do aporte de RF em IPCA+ (2035/2045). |
-| **≥ IPCA + 6,5% a.a.** | Prêmio bom: travar taxa real longa — IPCA+ 2032/2035/2045, em vez de pós-fixado. |
-| **Entre IPCA + 5,5% e 6,5%** | Neutro: dividir entre IPCA+ 2032/2035 e Tesouro Selic conforme a reserva tática. |
+| **≥ IPCA + 8,0% a.a.** | Prêmio excepcional: 100% do aporte de RF em IPCA+ longo ofertado (o mais longo ofertado, hoje 2050). Pode antecipar aportes da classe até o máximo da banda (20%). |
+| **≥ IPCA + 7,0% a.a.** | Prêmio alto: 100% do aporte de RF em IPCA+ longo ofertado (hoje 2032/2040/2050). |
+| **≥ IPCA + 6,5% a.a.** | Prêmio bom: travar taxa real longa — IPCA+ ofertado (hoje 2032/2040/2050), em vez de pós-fixado. |
+| **Entre IPCA + 5,5% e 6,5%** | Neutro: dividir entre IPCA+ ofertado e Tesouro Selic conforme a reserva tática. |
 | **< IPCA + 5,5% a.a.** | Prêmio baixo: usar **Tesouro Selic / CDI** e esperar nova abertura de taxa. |
 
 - **Não concentrar em pós-fixado** (Selic/CDI) enquanto IPCA+ pagar acima de 6,5% real: a Selic alta
   é temporária; a taxa real travada por 10–20 anos é o que protege a aposentadoria.
 - **Selic/CDI só para**: (a) reserva tática (até ~5% do patrimônio para oportunidades/crises);
   (b) quando o IPCA+ cair abaixo de IPCA + 5,5% a.a.
-- **Escada de vencimentos**: 2032 (curto/médio), 2035 (médio), 2045 (longo). Preferir o vértice com
+- **Escada de vencimentos** (só títulos OFERTADOS no Tesouro Direto; em 26/12/2026: 2032, 2040 e 2050 — o 2035 e o 2045 de principal não são ofertados, Comitê de 26/12/2026): 2032 (curto/médio), 2040 (médio/longo), 2050 (longo). Preferir o vértice com
   maior taxa real; empate → o mais longo.
 - Posição atual: Tesouro IPCA+ 2032 travado em **IPCA + 7,60% a.a.** — manter até o vencimento.
   Marcação a mercado negativa **não** é motivo de venda.

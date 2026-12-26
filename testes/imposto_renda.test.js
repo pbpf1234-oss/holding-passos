@@ -67,7 +67,7 @@ test('operacoes: sem vendas reais nos dados (incorporacao NAO e venda)', () => {
 });
 test('custo anterior: sem historico antes de 2026 = custo 0 (compras so em 2026); avisos de data-base', () => {
   assert.equal(bem('ABEV3').custo31dezAnterior, 0);
-  assert.ok(real.avisos.some(a => /data-base 2026-12-25/.test(a)));
+  assert.ok(real.avisos.some(a => a.includes(`data-base ${dados.dataBase}`)), `aviso da data-base ${dados.dataBase}`);   // data-base vem da base (muda a cada Comite)
 });
 
 // ───────── sinteticos ─────────

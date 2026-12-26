@@ -1,160 +1,181 @@
-# Relatório do Comitê Mensal — 25/12/2026
+# Relatório do Comitê Mensal — rodada completa de 26/12/2026 (Comitê do dia 25)
 
-> Rodada completa: pareceres 02, 03, 04 e 05 de 25/12 (03 e 04 reabertos uma vez a pedido do CEO, ver §7), Advogado do Diabo (06) depois deles. Preços de fechamento de 23/12/2026 (último pregão captado). Tabelas de valuation coladas de `validar_dados.ps1 -Tabelas` e simulação de `saida/simulacao_dia25.md` (nenhum número digitado à mão). Validador: **ZERO DIVERGENCIAS**.
+> Pedido do dono: análise completa com todos os especialistas, para balizar o próximo aporte. Fluxo: 24 especialistas (Fase 1a, cada um no seu card, isolados) → mesas 02, 03, 04 e 05 (Fase 1b, cada uma só com os especialistas da sua área) → Advogado do Diabo (06) → CEO. Preços de fechamento de 23/12/2026 (último pregão captado; PETR4 R$ 41,04 de 26/12 só no parecer). Tabelas de valuation coladas de `validar_dados.ps1 -Tabelas` (nenhum número digitado). **O Comitê não monta ordens:** o dono digita no app (aba Aporte) o caixa e o aporte novo, e o motor monta as compras.
 
 ## 1. Resumo do CEO
 
-1. **Aporte do mês: R$ 900,00 + R$ 278,12 de caixa/proventos em trânsito = R$ 1.178,12.** Patrimônio hoje R$ 5.833,16; pós-aporte R$ 6.733,16. Compras de 21/12 (KLBN4, GPUS11, GOLD11, MUND11) já estão na base; este plano vale para o próximo ciclo de ordens.
-2. **Renda Fixa: travar IPCA+.** Maior taxa real do dia = **IPCA + 7,39%** (2032), na faixa "≥ 7,0%" da política: 100% do aporte de RF em IPCA+ 2035/2045. RF está em 12,5% (meta 15%).
-3. **Ações: só BBDC3 tem veredito COMPRAR** (preço R$ 13,07 ≤ máximo R$ 13,48). PSSA3 e SAPR4 saíram de COMPRAR para AGUARDAR quando o 03 adotou o LPA do 3T26 (4,41 e 1,05) cobrado pelo 06.
-4. **Alerta de concentração:** KLBN4 = 14,5% do patrimônio hoje (12,5% pós-aporte), acima do teto de 10% por ativo; setor Papel e Celulose 12,5% pós-aporte (teto 15%, ok). Regra: **sem aporte e sem venda**; a diluição pelos aportes resolve. Tesouro IPCA+ 2032 também fica ~10,8% (posição travada a 7,60%, manter).
-5. **Única trava automática:** KNCR11 (Papel, P/VP real 1,017) = R$ 0,00. Nenhuma Quarentena. LVBI11 foi extinto na fusão com o HGLG11 (14/12; troca 0,73155207316).
+1. **Os especialistas acharam e corrigiram com fonte primária erros grandes da base:** lucro da KLBN4 (o acionista ficou com R$ 69,4 mi em 12 meses, não R$ 451–477 mi), lucro e dividendo do BBDC3 (2,46 e 1,449), dividendos de PETR4, VALE3, EGIE3, CMIG4, ALUP4, BBSE3 e WEGE3, lucro da SAPR4 (1,21), patrimônio da VALE3, rendimentos de KNRI11/ALZR11/HGRU11, a dívida de R$ 462 mi do HGRE11 em 2027, custos dos ETFs (MUND11 0,22%, GPUS11 0,25%, GOLD11 0,55%) e o saldo do Tesouro IPCA+ 2032 (R$ 735,34).
+2. **Renda Fixa:** IPCA+ ofertado paga **7,37–7,39%** (prêmio alto, faixa ≥ 7,0%). **IPCA+ 2035 e 2045 de principal não estão à venda no Tesouro Direto**: a base mandava comprá-los. Corrigido: o aporte de RF vai para o **IPCA+ 2040 (7,22%)** enquanto o IPCA+ 2032 do dono (12,6% do patrimônio) estiver acima do teto de 10% por ativo. Taxa mínima: IPCA + 7,00%.
+3. **Ações abaixo do preço máximo de compra do motor: BBDC3 (COMPRAR)** e ITSA4 (abaixo do DCF; o rótulo fica MANTER porque o Bazin de holding vira o teto). As outras 13 aguardam preço. PETR4 está 0,8% acima do máximo (R$ 40,73).
+4. **FIIs (20,3%, meta 22%) e Bitcoin (1,0%, abaixo do piso de 2%) são as classes que o próximo aporte mais privilegia**, junto com Internacional (22,2%, meta 25%) e RF (12,6%, meta 15%). Ações (39,0%) estão acima da meta: recebem o mínimo.
+5. **Nenhuma Quarentena.** Única trava automática: **KNCR11** (P/VP 1,017). LVBI11 extinto na fusão com o HGLG11 (14/12). KLBN4 segue acima do teto de 10% por ativo: sem aporte e sem venda.
 
-## 2. Bandas (resultado do motor)
+## 2. Bandas (carteira_dados.json → resumo)
 
-| Classe | Hoje | Aporte | Pós-aporte | Meta | Banda |
-|---|---|---|---|---|---|
-| Ações BR | 39,09% | R$ 65,35 (estrito) | 34,84% | 35% | 30–40% |
-| Renda Fixa | 12,46% | R$ 282,88 | 15,00% | 15% | 10–20% |
-| Internacional | 22,27% | R$ 376,71 | 24,89% | 25% | 20–30% |
-| FIIs | 20,36% | R$ 291,71 | 21,97% | 22% | 17–27% |
-| Bitcoin | 1,04% | R$ 141,08 | 3,00% | 3% | 2–4% |
-
-Só o Bitcoin está fora da banda (abaixo de 2%): prioridade 1 da política. Ações acima da meta mas dentro da banda: recebem o mínimo.
+| Classe | Hoje | Meta | Banda | Situação |
+|---|---|---|---|---|
+| Ações BR | 39,0% | 35% | 30–40% | acima da meta, dentro da banda: recebe o mínimo |
+| Renda Fixa | 12,6% | 15% | 10–20% | abaixo da meta: recebe (IPCA+ 2040) |
+| Internacional | 22,2% | 25% | 20–30% | abaixo da meta: recebe (MUND11/GPUS11/GOLD11 68/20/12) |
+| FIIs | 20,3% | 22% | 17–27% | abaixo da meta: recebe |
+| Bitcoin | 1,0% | 3% | 2–4% | **abaixo da banda: prioridade** |
+| Caixa / trânsito | 4,8% | — | — | munição do aporte (R$ 278,12 na base; não desconta as compras de 21/12 — vale o saldo do BTG que o dono passar) |
 
 ## 3. Renda Fixa — decisão
 
-Tesouro Transparente, base 23/12/2026 (taxa de compra da manhã; o site do Tesouro Direto estava bloqueado, sem cotação intradiária de 25/12):
+Tesouro Transparente (PrecoTaxaTesouroDireto.csv), data-base 23/12/2026; ofertados na página oficial do Tesouro Direto em 26/12/2026: **só IPCA+ 2032, 2040 e 2050** (Cupom e mesa 05).
 
-| Título | Taxa |
-|---|---|
-| IPCA+ 2032 | 7,39% |
-| IPCA+ 2035 | 7,37% |
-| IPCA+ 2045 | 7,16% |
-
-`politicaRF.ipcaLongoAtual` = **7,39**. **O que fazer:** comprar IPCA+ 2035 (R$ 157,14) e IPCA+ 2045 (R$ 125,74); **taxa mínima a exigir: IPCA + 7,00%**. **Por quê:** faixa "≥ 7,0%" do `01_POLICY.md` §3 (2035/2045; o 05 preferia só o 2035, o motor divide com o 2045 pela escada de vencimentos, decisão do CEO: aceitar o motor). **Risco:** marcação a mercado negativa no curto prazo (não é motivo de venda); Selic 13,75% pagaria mais no curtíssimo prazo, mas a taxa real travada é o que protege a aposentadoria. Prefixados (2029 13,47%, 2031 13,69%, 2032 13,79%, curva plana) e Selic além da reserva tática: aguardar.
-
-## 4. ORDENS DE COMPRA (modo estrito: só veredito COMPRAR em ações)
-
-| # | Ativo | Qtd | Valor | Por quê |
-|---|---|---|---|---|
-| 1 | MUND11 | 2 | R$ 208,06 | Divisão fixa do dono (68%); isento do teto de 10% |
-| 2 | Tesouro IPCA+ 2035 | 0,0598 | R$ 157,14 | RF anticíclica, IPCA+ > 7% |
-| 3 | HGLG11 | 1 | R$ 148,72 | Núcleo logístico, P/VP 0,89 |
-| 4 | Bitcoin (BTC) | 0,0005 | R$ 141,08 | Abaixo da banda mínima; leva a 3% |
-| 5 | GPUS11 | 1 | R$ 126,25 | Divisão fixa (20%) |
-| 6 | Tesouro IPCA+ 2045 | 0,0923 | R$ 125,74 | Escada de vencimentos |
-| 7 | BTLG11 | 1 | R$ 98,00 | Tijolo, cobertura 101% |
-| 8 | BBDC3 | 5 | R$ 65,35 | Único COMPRAR em ações (abaixo do teto) |
-| 9 | GOLD11 | 2 | R$ 42,40 | Divisão fixa (12%) |
-| 10 | KNSC11 | 3 | R$ 25,29 | Papel, P/VP 0,95 ≤ 1,00, cobertura 109% |
-| 11 | ALZR11 | 2 | R$ 19,70 | Tijolo |
-
-Total **R$ 1.157,73**; sobra em caixa **R$ 20,39** (frações de cota e mínimo do Tesouro). Fonte: `saida/simulacao_dia25_estrito.md`. **Alternativa (motor normal, `saida/simulacao_dia25.md`):** no lugar do BBDC3, compra 1 WEGE3 (R$ 47,09), 1 ABEV3 (R$ 14,99) e 1 ITSA4 (R$ 12,82) como Nível 2 (qualidade plausível, **acima do teto**), sobra R$ 10,84. **Decisão do CEO:** estrito, pois `01_POLICY.md` §4 só permite compra de ação abaixo do teto e com veredito COMPRAR. **Risco:** BBDC3 depende do DPA (1,06 a 1,47, não confirmado); o sinal vem do DCF.
-
-Papel × Tijolo: carteira hoje 100% Tijolo; com este aporte o Papel (KNSC11) entra pequeno. Não chega ao neutro 70/30 neste mês, por construção.
-
-## 5. Consenso, ata e respostas do CEO ao 06
-
-**Ata (Card 06):** nenhum ativo vive o "bicho pegou". KLBN4, BBAS3, PETR4, RBVA11, HSLG11 e outros ficam com peso reduzido (1% a 3%); nada é zerado por indicador isolado. Única trava automática: KNCR11 (destrava com preço ≤ R$ 102,40). Concentração da KLBN4 é o maior risco da carteira. Texto integral em `comite.ata` (`carteira_dados.json`).
-
-**Respostas do CEO onde 06 divergiu de 02–05** (consenso final = json do 06; CEO não recalcula):
-
-| Ativo | 02/03/04 | 06 (vale) | Resposta do CEO |
+| Título (NTN-B Principal) | Taxa de compra | PU de compra | Ofertado? |
 |---|---|---|---|
-| KLBN4 | 3% | 2% | Aceito o 06: DCF degenerado (R$ 0,28), payout 150%, caldeira parada, 14,5% do patrimônio. Sem aporte e sem venda |
-| BBDC3 | 3% (02) / 6% (03) | 4% | Aceito: meio-termo; único COMPRAR em ações |
-| WEGE3 | 7% (02) / 5% (03) | 5% | Aceito: qualidade máxima, P/L ~32x; aguardar preço |
-| PSSA3 | 6% | 5% | Aceito; 03 reduziu LPA para 4,41 e passou a AGUARDAR |
-| SAPR4 | 3% | 3% | 03 adotou LPA 1,05 e ke 0,15: AGUARDAR |
-| CMIG4 | 3,5% (02) / 5% (03) | 4% | Aceito |
-| VALE3 / ABEV3 / FLRY3 | 3 / 6 / 3,5 | 3 / 5 / 3 | Aceito; recomendações COMPRAR (02) x AGUARDAR (03): vale o preço máximo do motor |
-| HGLG11 | 8% | 7% | Aceito: diluição de 25% pela fusão |
-| XPML11, HGRU11, ALZR11, HGBS11 | — | 5, 5, 4, 2 | Aceito: cobertura 72–93% tratada com critério único |
-| IFRI11 | monitorada | 2% | Mantido o motor: P/VP 0,94 e dado completo, elegível; sem compra neste mês por falta de recorrente confirmado |
+| IPCA+ 2032 (15/08/2032) | 7,39% | R$ 3.223,08 | sim (o dono já tem: 12,6% do patrimônio) |
+| IPCA+ 2040 (15/08/2040) | 7,22% | R$ 1.867,41 | sim → **candidato do aporte de RF** |
+| IPCA+ 2050 (15/08/2050) | 7,16% | R$ 947,01 | sim |
+| IPCA+ 2035 / 2045 | 7,37% / 7,16% | — | **não** (sem aporte) |
+
+`politicaRF.ipcaLongoAtual` = **7,39** (maior taxa ofertada). **O que fazer:** comprar IPCA+ longo ofertado, taxa mínima **IPCA + 7,00%**; Selic, prefixado, CDB e LCI/LCA: aguardar. No secundário de banco grande, só IPCA+ ≥ 7,09% (2029), 7,23% (2030) e 7,38% (2031). **Por quê:** faixa "≥ 7,0%" do `01_POLICY.md` §3 (texto corrigido nesta rodada para "títulos ofertados"). **Risco:** marcação a mercado se o juro real subir mais. **Decisão pendente do dono:** o teto de 10% por ativo vale para título do Tesouro? Hoje vale, e por isso o 2032 não recebe.
+
+## 4. Prioridades para o próximo aporte (sem quantidades; o app calcula)
+
+- **Bitcoin** até 3% (classe abaixo do piso).
+- **Internacional:** MUND11 68% · GPUS11 20% · GOLD11 12% (pesos fixos do dono; MUND11 isento do teto de 10%); pagar no máximo ~0,5% acima da cota (ágio medido MUND11 +0,40%, GPUS11 +0,42%).
+- **Renda Fixa:** Tesouro IPCA+ 2040.
+- **FIIs:** pela nota e pelo consenso — no teste do motor entram BTLG11, HGCR11, JSRE11, ALZR11, HGBS11 e KNSC11 (Papel ≤ 40% e logística em 15% respeitados); KNCR11 travado.
+- **Ações (pouco, classe acima da meta):** modo estrito → **BBDC3**; modo normal → o motor espalha pequenas compras por qualidade (WEGE3, ABEV3, ITSA4, SAPR4).
+- Teste do motor com caixa R$ 278,12 + aporte R$ 900,00: sobra R$ 0,00; nenhum teto de setor violado; violações por ativo só as que já existem (KLBN4 12,5% e Tesouro 2032 10,9% pós-aporte, sem compra nelas). Fonte: `saida/simulacao_dia25.md` e `saida/simulacao_dia25_estrito.md`.
+
+## 5. Recomendação por ativo (consenso final = 06; preço máximo de compra = motor)
+
+| Ativo | Recomendação final | Teto | Preço / máx. do motor | Observação |
+|---|---|---|---|---|
+| **ITSA4** | COMPRAR (02, 03, Basalto) | 7% | 12,82 / 13,17 | Bazin de holding (payout 22%) vira o teto e o rótulo fica MANTER |
+| **BBDC3** | COMPRAR gradual | 3,5% | 13,07 / 14,62 | LPA 2,46, DPA 1,449 corrigidos |
+| **PSSA3** | AGUARDAR (06; 02 queria dose pequena) | 4% | 40,41 / 33,81 | guidance financeiro cortado |
+| **PETR4** | AGUARDAR; dose pequena só até R$ 40,73 | 2% | 41,04 / 40,73 | estatal e cíclica (margem 25%) |
+| **BBSE3** | AGUARDAR | 5% | 36,26 / 35,22 | DPA 4,53 |
+| **SAPR4** | AGUARDAR | 3% | 6,56 / 6,62 | JCP do 1S26 cancelado; Bazin distorcido |
+| **WEGE3** | AGUARDAR | 5% | 47,09 / 14,27 | qualidade alta, preço alto |
+| **ABEV3** | AGUARDAR | 5% | 14,99 / 7,62 | FCF recorrente 1,34–1,44 (sensibilidade da 03: máx. ~R$ 10–12) |
+| **EGIE3** | AGUARDAR | 4,5% | 26,19 / 12,19 | diluição de 24% (oferta de jul/26) |
+| **CMIG4** | AGUARDAR | 3,5% | 10,87 / 8,15 | usinas em regime de cotas; dívida +17% |
+| **VALE3** | AGUARDAR | 3% | 55,10 / 30,66 | guidance 2027 menor |
+| **FLRY3** | AGUARDAR | 3% | 21,87 / 8,76 | ROIC 18,7% sem o ágio |
+| **ALUP4** | AGUARDAR | 2,5% | 10,51 / 5,46 | DPA recorrente 0,22 |
+| **KLBN4** | AGUARDAR, sem aporte e sem venda | 2% | 2,81 / 0,02 | 14,5% do patrimônio; DCF degenerado (ROE 0,7%) |
+| **BBAS3** | AGUARDAR | 1% | 14,44 / 4,26 | Quarentena só se: aporte do Tesouro, CET1 < 10,0% ou prejuízo antes do imposto no 4T26 e 1T27 |
+| **HGLG11** | COMPRAR | 6% | 148,72 / 84,86 | fusão concluída; fração 0,73 a leiloar |
+| **BTLG11** | COMPRAR | 5% | 98,00 / 66,91 | AGE em 05/01/2027 |
+| **XPML11** | COMPRAR | 5% | 91,03 / 60,38 | radar (sem posição) |
+| **HGCR11** | COMPRAR | 5% | 88,87 / 78,34 | R$ 14,8 mi extraordinários; cobertura sem eles 91,9% |
+| **ALZR11** | COMPRAR | 4% | 9,85 / 6,69 | rendimento médio 0,082 |
+| **JSRE11** | COMPRAR | 3% | 59,27 / 43,25 | P/VP 0,58 |
+| **CDII11** | COMPRAR (com ressalva) | 2% | 90,53 / 81,60 | rendeu 7,11% em 12m x CDI 14,15% |
+| **KNRI11** | AGUARDAR | 6% | 157,96 / 73,85 | cobertura 82% |
+| **HGRE11** | AGUARDAR | 3% | 110,89 / 69,36 | ~R$ 462 mi a pagar em 2027 |
+| **PMLL11** | AGUARDAR | 3% | 98,60 / 73,44 | guidance ~20/01 |
+| **HGRU11** | AGUARDAR | 3% | 118,19 / 62,83 | +0,23 era receita bruta |
+| **KNSC11** | AGUARDAR | 3% | 8,43 / 7,10 | IPCA defasado derruba dez/jan |
+| **HGBS11 · HSLG11 · AFHI11** | AGUARDAR | 2% cada | — | HSLG11 risco alto |
+| **JURO11 · RBVA11** | AGUARDAR | 1% cada | — | RBVA11 concentrado em Cogna/Caixa |
+| **IFRI11** | radar | 0,5% | 85,50 / 81,60 | VP −12% em 12m |
+| **KNCR11** | TRAVA (P/VP 1,017) | 0% | 104,10 | destrava ≤ R$ 102,40 |
+
+Os preços máximos dos especialistas de FII (ex.: HGLG11 R$ 153,56) usam P/VP e rendimento; o do motor usa Gordon recorrente com 20% de margem e é mais duro. O motor de aporte compra pela nota e pelo teto do consenso, não pelo rótulo.
+
+**ETFs, ouro e BTC:** COMPRAR MUND11/GPUS11/GOLD11 nos pesos fixos; SPHQ e VOO mantidos sem aporte (saldos US$ 56,77 e US$ 25,96); VEA/VWO/XLP/IXC/IAU só referência. Bitcoin: comprar em parcelas até 3% (risco alto; correlação 0,47 com o S&P, não "descorrelacionado").
 
 ## 6. Valuation (gerado pelo motor)
 
 ### Ações (15)
 | Ativo | Preco | Valor justo (DCF) | Max. compra | Bazin | Graham | Status | Margem | Nota | Veredito |
 |---|---|---|---|---|---|---|---|---|---|
-| KLBN4 | 2,81 | 0,28 | 0,21 | 1,50 | 1,69 | Saudável | -904,2% | 5,9 | MANTER — OBSERVAÇÃO |
-| CMIG4 | 10,87 | 10,19 | 8,15 | 12,67 | 18,45 | Saudável | -6,7% | 7,1 | MANTER |
+| KLBN4 | 2,81 | 0,02 | 0,02 | 0,00 | 0,63 | Saudável | -12.978,2% | 5,9 | MANTER — OBSERVAÇÃO |
+| CMIG4 | 10,87 | 10,19 | 8,15 | 16,33 | 18,45 | Saudável | -6,7% | 7,1 | MANTER |
 | BBAS3 | 14,44 | 5,33 | 4,26 | 6,67 | 33,43 | Saudável | -170,9% | 6,5 | MANTER — OBSERVAÇÃO |
-| WEGE3 | 47,09 | 16,79 | 14,27 | 6,67 | 12,62 | Saudável | -180,4% | 8,2 | MANTER |
-| ITSA4 | 12,82 | 16,26 | 13,82 | 5,67 | 18,23 | Saudável | 21,2% | 10,0 | MANTER |
+| WEGE3 | 47,09 | 16,79 | 14,27 | 20,20 | 12,62 | Saudável | -180,4% | 8,2 | MANTER |
+| ITSA4 | 12,82 | 15,49 | 13,17 | 5,85 | 17,90 | Saudável | 17,3% | 10,0 | MANTER |
 | ABEV3 | 14,99 | 8,96 | 7,62 | 8,83 | 11,61 | Saudável | -67,3% | 8,2 | MANTER |
-| BBDC3 | 13,07 | 16,85 | 13,48 | 19,67 | 29,45 | Saudável | 22,4% | 7,6 | COMPRAR |
-| VALE3 | 55,10 | 41,26 | 30,95 | 24,13 | 77,79 | Saudável | -33,5% | 5,9 | MANTER — OBSERVAÇÃO |
-| EGIE3 | 26,19 | 15,14 | 12,11 | 15,67 | 26,41 | Saudável | -73,0% | 8,8 | MANTER |
-| FLRY3 | 21,87 | 10,87 | 8,70 | 12,00 | 17,94 | Saudável | -101,1% | 7,1 | MANTER |
-| PSSA3 | 40,32 | 39,78 | 33,81 | 50,00 | 50,64 | Saudável | -1,4% | 8,8 | MANTER |
-| PETR4 | 41,04 | 54,31 | 40,73 | 46,00 | 83,48 | Saudável | 24,4% | 5,9 | MANTER — OBSERVAÇÃO |
-| BBSE3 | 36,26 | 41,44 | 35,22 | 77,33 | 27,18 | Saudável | 12,5% | 8,2 | MANTER |
-| SAPR4 | 6,56 | 6,90 | 5,52 | 1,50 | 13,93 | Saudável | 4,9% | 6,5 | MANTER — OBSERVAÇÃO |
-| ALUP4 | 10,51 | 6,82 | 5,46 | 5,50 | 15,13 | Saudável | -54,2% | 6,5 | MANTER — OBSERVAÇÃO |
+| BBDC3 | 13,07 | 18,27 | 14,62 | 24,15 | 31,35 | Saudável | 28,4% | 7,6 | COMPRAR |
+| VALE3 | 55,10 | 40,88 | 30,66 | 25,37 | 79,47 | Saudável | -34,8% | 5,9 | MANTER — OBSERVAÇÃO |
+| EGIE3 | 26,19 | 15,24 | 12,19 | 18,33 | 26,48 | Saudável | -71,9% | 8,8 | MANTER |
+| FLRY3 | 21,87 | 10,95 | 8,76 | 12,02 | 18,06 | Saudável | -99,7% | 7,1 | MANTER |
+| PSSA3 | 40,41 | 39,78 | 33,81 | 50,00 | 50,64 | Saudável | -1,6% | 8,8 | MANTER |
+| PETR4 | 41,04 | 54,31 | 40,73 | 48,63 | 83,48 | Saudável | 24,4% | 5,9 | MANTER — OBSERVAÇÃO |
+| BBSE3 | 36,26 | 41,44 | 35,22 | 75,50 | 27,18 | Saudável | 12,5% | 8,2 | MANTER |
+| SAPR4 | 6,56 | 8,27 | 6,62 | 1,49 | 14,95 | Saudável | 20,7% | 7,1 | MANTER |
+| ALUP4 | 10,51 | 6,82 | 5,46 | 3,67 | 15,13 | Saudável | -54,2% | 6,5 | MANTER — OBSERVAÇÃO |
 
-### FIIs (20 na Carteira Ideal; LVBI11 extinto na fusão, linha apenas histórica)
+### FIIs (19 da Carteira Ideal + IFRI11; LVBI11 extinto na fusão, linha histórica)
 | Ativo | Preco | Valor justo | Max. compra | DY recorrente | P/VP | Cobertura | Margem | Nota | Veredito |
 |---|---|---|---|---|---|---|---|---|---|
-| RBVA11 | 7,77 | 6,63 | 5,30 | 10,0% | 0,73 | 72% | -17,2% | 9/13 | MANTER |
-| KNRI11 | 157,96 | 95,88 | 76,70 | 7,1% | 0,97 | 85% | -64,7% | 10/13 | MANTER |
+| RBVA11 | 7,77 | 6,73 | 5,38 | 10,2% | 0,73 | 73% | -15,4% | 10/13 | MANTER |
+| KNRI11 | 157,96 | 92,31 | 73,85 | 6,9% | 0,97 | 82% | -71,1% | 10/13 | MANTER |
 | HGLG11 | 148,72 | 106,08 | 84,86 | 8,4% | 0,89 | 89% | -40,2% | 11/13 | MANTER |
-| JSRE11 | 59,27 | 52,02 | 41,62 | 10,3% | 0,58 | 102% | -13,9% | 12/13 | MANTER |
+| JSRE11 | 59,27 | 54,06 | 43,25 | 10,7% | 0,58 | 106% | -9,6% | 12/13 | MANTER |
 | HGRE11 | 110,89 | 86,70 | 69,36 | 9,2% | 0,74 | 100% | -27,9% | 12/13 | MANTER |
 | LVBI11 | 99,88 | 77,52 | 62,02 | 9,1% | 0,83 | 76% | -28,8% | 11/13 | MANTER |
 | BTLG11 | 98,00 | 83,64 | 66,91 | 10,0% | 0,92 | 101% | -17,2% | 12/13 | MANTER |
 | PMLL11 | 98,60 | 91,80 | 73,44 | 11,0% | 0,82 | 90% | -7,4% | 11/13 | MANTER |
 | HSLG11 | 79,99 | 75,48 | 60,38 | 11,1% | 0,73 | 114% | -6,0% | 9/13 | MANTER |
 | HGBS11 | 17,87 | 12,55 | 10,04 | 8,3% | 0,87 | 72% | -42,4% | 11/13 | MANTER |
-| ALZR11 | 9,85 | 6,93 | 5,54 | 8,3% | 0,93 | 80% | -42,2% | 11/13 | MANTER |
-| XPML11 | 91,03 | 75,48 | 60,38 | 9,8% | 0,86 | 93% | -20,6% | 10/13 | MANTER |
+| ALZR11 | 9,85 | 8,36 | 6,69 | 10,0% | 0,93 | 96% | -17,8% | 11/13 | MANTER |
+| XPML11 | 91,03 | 75,48 | 60,38 | 9,8% | 0,86 | 93% | -20,6% | 11/13 | MANTER |
 | HGRU11 | 118,19 | 78,54 | 62,83 | 7,8% | 0,93 | 81% | -50,5% | 10/13 | MANTER |
 | HGCR11 | 88,87 | 97,92 | 78,34 | 13,0% | 0,90 | 96% | 9,2% | 11/13 | MANTER |
 | AFHI11 | 93,49 | 80,58 | 64,46 | 10,1% | 0,97 | 81% | -16,0% | 8/13 | MANTER — OBSERVAÇÃO |
 | KNSC11 | 8,43 | 8,87 | 7,10 | 12,4% | 0,95 | 109% | 5,0% | 12/13 | MANTER |
 | KNCR11 | 104,10 | 96,90 | 77,52 | 11,0% | 1,02 | 95% | -7,4% | 10/13 | MANTER |
 | CDII11 | 90,53 | 102,00 | 81,60 | 13,3% | 0,93 | 100% | 11,2% | 12/13 | MANTER |
-| JURO11 | 93,30 | 76,50 | 61,20 | 9,6% | 0,93 | 0% | -22,0% | 12/13 | MANTER |
-| IFRI11 | 85,50 | 102,00 | 81,60 | 14,0% | 0,94 | 100% | 16,2% | 12/13 | MANTER |
+| JURO11 | 93,30 | 76,50 | 61,20 | 9,6% | 0,93 | 0% | -22,0% | 13/13 | MANTER |
+| IFRI11 | 85,50 | 102,00 | 81,60 | 14,0% | 0,93 | 100% | 16,2% | 12/13 | MANTER |
 
 
-ETFs (pesos fixos, sem valuation): GPUS11 R$ 126,25 · GOLD11 R$ 21,20 · MUND11 R$ 104,03. Tesouro IPCA+ 2035 R$ 2.627,75 · 2045 R$ 1.362,31. BTC R$ 282.252,09 (base do parecer 05 de 25/12). **Aviso:** a linha LVBI11 é histórica (preço e VP anteriores à fusão; custódia = 0, teto de exposição 0).
 
-### Mudanças de nota/status vs. 15/12
-- **PSSA3 e SAPR4:** COMPRAR → AGUARDAR (LPA do 3T26: 4,41 e 1,05; SAPR4 ke 0,15).
-- **BBDC3:** passa a COMPRAR com DPA 1,18 (estimativa conservadora).
-- **BBAS3:** 3T26 fraco (ROE 2,8%, inadimplência 90d 6,08%, guidance R$ 9–11 bi): teto 2%.
-- **WEGE3:** DPA recorrente 0,76 → 0,40 (complementar de dez/2025 é não recorrente). **VALE3:** LPA normalizado 6,13 (menor entre o 12m estimado e o 3T26 anualizado), preço R$ 55,10 confirmado.
-- **KLBN4:** caldeira de Otacílio Costa ainda parada; R$ 1,2 bi de caixa em 18/12; teto 2%.
-- **FIIs:** fusão LVBI11 → HGLG11 concluída; AFHI11 cobertura 81% (teto 2%); HSLG11 e RBVA11 fora de Quarentena; JSRE11 e PMLL11 sobem para 4%; BTLG11 7%, CDII11 2%.
-- **Valores `rec + naoRec = pago`** regravados pelo 04 (naoRec = pago − rec; negativo = retenção).
+Avisos do validador (não reprovam): ROE 12m x ROE 5 anos divergem > 10 p.p. em KLBN4, BBAS3, VALE3, EGIE3 e BBSE3. O `roe5a` de todas as ações segue **não confirmado** (BBAS3 e ITSA4 com o mesmo 18,3%: provável erro de cadastro; o 06 manda não corrigir sem fonte).
+
+### Mudanças vs. Comitê de 25/12
+- **Renda Fixa:** IPCA+ 2035/2045 (não ofertados) → IPCA+ 2040; saldo do 2032 R$ 726,98 → R$ 735,34.
+- **ITSA4:** passa a COMPRAR (DPA 0,351 conferido; o ~R$ 1,10 do Investidor10 inclui extraordinário fora da janela).
+- **BBDC3:** COMPRAR mantido, com LPA 2,46 e DPA 1,449 (a base misturava líquido e bruto); teto 4% → 3,5%.
+- **KLBN4:** LPA 0,08 → 0,011 (lucro do acionista, não o consolidado); DPA → 0.
+- **PETR4:** DPA 3,68 → 3,89; segue AGUARDAR (0,8% acima do máximo).
+- **Tetos do 06:** BBAS3 2→1, WEGE3 7→5, ITSA4 8→7, PSSA3 5→4, EGIE3 4,5, CMIG4 3,5, HGLG11 7→6, BTLG11 7→5, JSRE11 4→3, CDII11 2, IFRI11 2→0,5; logística somada 15% (era 17%).
+- **FIIs:** KNRI11 rec 0,905; ALZR11 rec 0,082; HGRU11 e HGCR11 sem ganhos não recorrentes; KNCR11 CRI 77,2%; VP oficial de CDII11/JURO11/IFRI11.
 
 ## 7. Riscos do mês e o que NÃO foi confirmado
 
-- **Concentração:** KLBN4 (ativo 12,5% e setor 12,5% pós-aporte); Tesouro 2032 ~10,8%.
-- **Processo:** 03 e 04 foram reabertos uma vez (LPA/DPA contestados pelo 06; identidade `rec + naoRec = pago`). Nenhum parecer abriu RI/release primário do 3T26: tudo vem de imprensa, agregadores e informes resumidos. **O validador prova consistência aritmética, não fidelidade da fonte.**
-- Não confirmados: DPA de ITSA4 (0,34 documentado, soma de 12m não refeita), BBDC3 (1,06–1,47), KLBN4; LPA recorrente de PSSA3/SAPR4/CMIG4/VALE3; nomeação do presidente do BB; contrato BBSE3–BB; LTV e %CDI×%IPCA dos Papéis (HGCR11, AFHI11, KNSC11); exposição do CDII11 à Braskem; recorrente de XPML11, CDII11, JURO11 e IFRI11 (JURO11 aparece com cobertura 0% por falta de dado, não por fundamento); taxa do GOLD11 (0,55% a 1,05% conforme a fonte; peso fixo não muda); CAPE e Treasury 10a; secundário BTG/AUVP; Fed 4,00–4,25% via imprensa e federalreserve.gov (confirmado pelo 06).
-- **Pendências para o dono:** (a) retirar LVBI11 da lista de FIIs exige ajustar `validar_dados.ps1` e a Carteira Ideal (hoje 19 → 18 vivos); (b) tabela "Atual na ordem" do `CLAUDE.md` está velha (hoje 39,1 / 12,5 / 22,3 / 20,4 / 1,0); (c) cotações dos 3 ETFs seguem o pipeline de cotações.
+- **Concentração:** KLBN4 14,5% (teto 10%); Tesouro IPCA+ 2032 12,6% (teto 10% se valer para Tesouro — decisão do dono).
+- **Distorções do motor (06: só afetam o rótulo e o modo estrito):** KLBN4 DCF R$ 0,02 (ROE 0,7%), ITSA4 Bazin de holding, SAPR4 Bazin sobre JCP cortado, BBAS3.
+- **Não confirmados:** `roe5a` de todas as ações; LPA recorrente de ALUP4/VALE3/PETR4; VPA de BBAS3/CMIG4/EGIE3; DPA de PETR4/EGIE3/BBDC3 em fonte secundária; guidance 1S27 dos FIIs; LTV de AFHI11/KNSC11/KNCR11; gerencial de novembro do AFHI11; leitura jurídica final da Lei 15.588 (5% na fonte nos CRIs novos dos FIIs de papel a partir de 2027); secundário do BTG (pede login); PTAX de 24/12; série oficial de ágio dos ETFs.
+- **Robô de RF das 10h15:** ainda aponta o IPCA+ 2045 (não ofertado); correção do script pendente, com revisão do Lince.
 
 ## 8. Próximos eventos
 
-Copom de janeiro e IPCA de dezembro (datas exatas não confirmadas); assembleia do BTLG11 até 28/12 (aquisição de R$ 798,5 mi); data-com do complemento JCP do BBDC3 em 28/12; resultados do 4T26 (fevereiro); informes mensais de novembro dos Papéis pendentes.
+IPCA de dezembro em 12/01/2027; Copom em 26–27/01/2027; AGE do BTLG11 em 05/01/2027; guidance do PMLL11 ~20/01; resultados do 4T26: WEGE3 17–18/02, ABEV3 18/02/2027, dividendo do BBSE3 em 15/02/2027; ABEV3 credita provento em 30/12.
+
+## 8b. Imposto de Renda de dezembro (Leao)
+
+Sem vendas: **DARF R$ 0,00**. Recebido líquido R$ 12,02 (FIIs R$ 10,40 isentos; PETR4 R$ 1,21; JCP BBDC3 R$ 0,07; VOO R$ 0,34). A fusão LVBI11 → HGLG11 não é venda.
+
+## 8c. Ideias dos olheiros (só para ficar de olho; nunca entram no plano)
+
+Aprovadas pelo 06: **DIRR3** (só com dividendo recorrente ≥ R$ 0,82), **CURY3** (até R$ 26,10), **B3SA3** (concentração financeira; DY de 2026 ~3,4%), **TGMA3** (27% acima do teto de R$ 24,35), **KNCA11** (Lei 15.588; Cerrado 8/13), **SNAG11** (até R$ 8,57). Reprovadas: TIMS3, RZTR11, BBGO11, BTAL11 (dividend trap). App: Mais → Ideias.
 
 ## Parecer do Advogado do Diabo
 
-Texto completo em `pareceres/parecer_06_advogado.md`. Resumo por ativo recomendado:
+Texto completo em `pareceres/parecer_06_advogado.md`. O consenso final de peso é o json do 06; **o CEO aceita todos os vereditos do 06 nesta rodada** (nenhuma divergência a justificar).
 
-| Ativo comprado | Ataque do 06 | Veredito | Decisão final do CEO |
+| Ponto / ativo | Ataque do 06 | Veredito | Decisão final do CEO |
 |---|---|---|---|
-| BBDC3 | DPA 1,22/1,39/1,47 divergem; 02 AGUARDAR x 03 COMPRAR | CALIBRA 4% | Comprar 5 cotas (R$ 65,35): abaixo do teto pelo DCF |
-| HGLG11 | Diluição de 25% na fusão; repasse de SPEs R$ 0,47 não classificado | CALIBRA 7% | Comprar 1 cota; peso menor que o 8% do 04 |
-| BTLG11 | Compras de R$ 964,7 mi + nova assembleia (alavancagem) | Manter 7% | Comprar 1 cota |
-| KNSC11 | LTV/composição do CRI não confirmados | Manter | Comprar 3 cotas pequenas; P/VP 0,95, cobertura 109% |
-| ALZR11 | Cobertura 80% tratada com folga | CALIBRA 4% | Comprar 2 cotas |
-| Tesouro IPCA+ 2035/2045 | Taxa em premissas com 3 valores diferentes | Corrigir | Uma taxa só (7,39/7,37/7,16%), gravada |
-| BTC | Saldo marcado a R$ 73,17 (defasado) | Corrigir | Marcado a R$ 60,91; compra pela banda |
-| MUND11/GPUS11/GOLD11 | Taxa do GOLD11 divergente | Informativo | Pesos fixos do dono; sem contestar |
+| **PETR4** | especialista dizia COMPRAR dose pequena | AGUARDAR; dose pequena só até R$ 40,73; teto 2% | Aceito: preço 0,8% acima do máximo |
+| **BBAS3** | lucro do 3T26 só por crédito de imposto; agro 66% em dia | teto 1%; Quarentena com gatilhos objetivos | Aceito; gatilhos no consenso |
+| **PSSA3** | guidance financeiro cortado; 03 AGUARDAR | AGUARDAR, teto 4% | Aceito |
+| **KLBN4 / ITSA4 / SAPR4 / BBAS3** | distorções do motor | só rótulo e modo estrito | Aceito; ITSA4 recomendada COMPRAR mesmo com rótulo MANTER |
+| **ALZR11 / HSLG11 / CDII11** | cobertura, risco e retorno abaixo do CDI | 4% / 2% alto / 2% | Aceito |
+| **LVBI11 → HGLG11** | alerta permanente | fusão concluída; LVBI11 0; fração 0,73 contada | Aceito |
+| **roe5a** | BBAS3 e ITSA4 iguais | não corrigir sem fonte | Aceito; pedido aos especialistas |
+| **Tesouro 2032 / 2035 / 2045** | motor mandava comprar título não ofertado | registrar risco; decisão do dono | Corrigido: 2035/2045 sem aporte, 2040 cadastrado |
+| **BBDC3 (comprado)** | DPA em fonte secundária | CALIBRA 3,5% | Aceito |
+| **HGLG11 / BTLG11 (comprados)** | diluição da fusão; AGE de 05/01 | 6% / 5% | Aceito |
 
 Vetos novos: nenhum. Quarentena: nenhuma. Trava: KNCR11.
 
