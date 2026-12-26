@@ -45,3 +45,11 @@ Parecer: `pareceres/especialistas/tributario-conferente_2026-12-26.md`.
 **Achados no `imposto_renda.js` (para o Leao/CEO):** linha 26, `etfs` com um código só para B3 e EUA (é preciso separar) · linha 16/26, o Tesouro é 04/02 (o comentário diz "não consta") · linhas 131–132, dividendo de `etfs` (SPHQ/VOO) cai em Isentos 09, mas é rendimento do exterior a 15% · linha 107, o aviso de CNPJ não cobre `tesouro`/`cripto` · linhas 175–192, falta dizer que exterior não tem DARF mensal.
 
 **CNPJs conferidos (38 ativos):** estão na tabela do parecer, com fonte CVM/B3. Observações: KLBN4/SAPR4/ALUP4 usam o CNPJ da companhia (ON e PN iguais) · PMLL11 tem na CVM o ISIN antigo BRMALLCTF007 · LVBI11 aparece na B3 sem código de negociação (incorporado ao HGLG11).
+
+### 26/12/2026 (Codex) — Conferência independente dos códigos usados pelo app
+Parecer: `pareceres/especialistas/tributario-conferente_2026-12-26_codex.md`.
+
+- Nesta rodada, confirmei diretamente no P&R IRPF 2026: Bitcoin 08/01 (pergunta 473, p. 219), conta corrente externa não remunerada 06/01 (pergunta 469, p. 217) e DARF 6015 para ganhos líquidos em bolsa (pergunta 730, p. 334). O Manual MIR atual enquadra aplicações/fundos não controlados no exterior em 04/99; o app ainda deixa SPHQ/VOO sem código (`imposto_renda.js:27,107`). Fontes e links no parecer; consulta 26/12/2026.
+- Não consegui inspecionar os arquivos internos (tabela/ajuda) do PGD 2026 nesta sessão. Por isso, códigos de ações, FII, Tesouro, dividendos, rendimento de FII e JCP ficam como não confirmados nesta conferência, ainda que haja candidatos/valores no app. FI-Infra e Fiagro seguem sem código confirmado; não misturar os rendimentos automaticamente com FII.
+- Divergência de saldo externo: o app ignora genericamente `classe: caixa` (`imposto_renda.js:88`) e dá orientação genérica em `:117`, sem distinguir conta local/exterior ou conta remunerada. Bitcoin e Tesouro não devem ser tratados como DARF 6015; o app não lhes atribui esse código, mas deixa venda sem regra como pendente (`:185-189`).
+- `proventos_cadastro.json`: os 32 CNPJs não nulos passaram na validação matemática dos dígitos verificadores; CDII11, JURO11 e IFRI11 permanecem sem CNPJ (`:448,461,474`). A validade dos dígitos não prova o vínculo CNPJ/ticker, e não reconsultei B3/CVM nesta rodada. Não alterei o cadastro.
