@@ -2238,16 +2238,17 @@
                        "investido":  713.05,
                        "saldo":  735.34,
                        "info":  "NTN-B Principal - IPCA + 7,60% a.a. travado - vencimento 15/08/2032 - saldo pelo PU de venda R$ 3.197,12 de 23/12/2026 (Tesouro Transparente)",
-                       "veredito":  "Manter até o vencimento (taxa real excepcional).",
+                       "veredito":  "Recebe o aporte de RF: maior taxa real ofertada (7,39%); isento do teto de 10% por ativo (decisao do dono, 26/12/2026). Limite = meta/banda da classe Renda Fixa.",
                        "pesoRF":  1,
                        "vetoAdvogado":  null,
                        "consenso":  {
                                         "tetoExposicaoPct":  10,
                                         "risco":  "baixo",
-                                        "racional":  "Taxa travada de 7,60% e a politica manda manter ate o vencimento. A posicao (cerca de 12,5% do patrimonio, saldo de R$ 735,34 pelo PU de 23/12) passa do teto de 10% por ativo; a decisao de aplicar o teto por titulo ou isentar o Tesouro e do dono.",
-                                        "divergencia":  "05: 10 e pede decisao do dono. O 06 so registra o risco."
+                                        "racional":  "Taxa travada de 7,60% e maior taxa ofertada hoje (7,39%). O dono liberou o 2032 do teto de 10% por ativo em 26/12/2026 (\"Libera o 2032\"); o limite passa a ser a meta da Renda Fixa (15%, banda 10-20%).",
+                                        "divergencia":  "Decisao do dono (26/12/2026): isento do teto de 10% por ativo, como o MUND11. Nao reabrir no Comite."
                                     },
-                       "precoData":  "2026-12-23"
+                       "precoData":  "2026-12-23",
+                       "semTetoAtivo":  true
                    },
                    {
                        "ticker":  "SPHQ",
@@ -2342,14 +2343,14 @@
                        "saldo":  0,
                        "preco":  1867.41,
                        "precoData":  "2026-12-23",
-                       "pesoRF":  1,
+                       "pesoRF":  0,
                        "info":  "NTN-B Principal - IPCA + 7,22% a.a. (taxa de compra) - vencimento 15/08/2040 - PU de compra R$ 1.867,41 de 23/12/2026 (Tesouro Transparente)",
-                       "veredito":  "Candidato a aporte de RF: proximo vertice ofertado depois do IPCA+ 2032 (mesa 05, Comite de 26/12/2026).",
+                       "veredito":  "Reserva de RF: recebe aporte se deixar de ter taxa menor que o IPCA+ 2032 (politica: preferir o vertice ofertado de maior taxa real).",
                        "vetoAdvogado":  null,
                        "consenso":  {
                                         "tetoExposicaoPct":  10,
                                         "risco":  "baixo",
-                                        "racional":  "Taxa real de 7,22% no premio alto da politica (\u003e= 7,0%), sem risco de credito; recebe o aporte de RF enquanto o IPCA+ 2032 estiver acima do teto de 10% por ativo.",
+                                        "racional":  "Taxa real de 7,22% (abaixo dos 7,39% do 2032). Com o 2032 liberado do teto pelo dono em 26/12/2026, o aporte de RF vai para o 2032; o 2040 fica como proximo vertice.",
                                         "divergencia":  "Sem divergencia (05: 2032 enquanto couber no teto, depois 2040)."
                                     }
                    },

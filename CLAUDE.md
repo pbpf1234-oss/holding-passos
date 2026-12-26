@@ -41,7 +41,7 @@ negocio, debatem pros e contras e chegam a um **consenso humanizado** sobre o **
 3. **Papeis:** 01 CEO nao calcula, despacha e consolida o consenso final com justificativa executiva; 02+03 avaliam o negocio como donos (seguradora asset-light com payout 90-96% **nao e dividend trap**; banco calibra por ROE/P-VP/margem; Klabin pos-Puma II e colheita futura, nao Quarentena;
    eletricas/saneamento por regulacao, concessao, capex); 04 Tijolo e o nucleo de seguranca (60-70% do bloco, cobertura 70-100% nunca bloqueia), Papel/FI-Infra 30-40% com cobertura >= 95% e P/VP <= 1,00; 05 cuida do internacional (GPUS11/GOLD11/MUND11 com pesos fixos do dono), RF anticiclica e BTC;
    06 e **contraponto construtivo** (nao bloqueia): aponta riscos reais para dosar o peso (fusao LVBI11/HGLG11 incluida).
-4. **Mantidos como metas, nao travas:** classes 35/25/22/15/3 sobre o patrimonio **pos-aporte**, teto 10% por ativo (exceto MUND11, isento por decisao do dono) e 15% por setor, Papel <= 40% do bloco FIIs, RF so Tesouro/AAA com FGC, cripto so Bitcoin.
+4. **Mantidos como metas, nao travas:** classes 35/25/22/15/3 sobre o patrimonio **pos-aporte**, teto 10% por ativo (exceto MUND11 e Tesouro IPCA+ 2032, isentos por decisao do dono: 21/12 e 26/12/2026) e 15% por setor, Papel <= 40% do bloco FIIs, RF so Tesouro/AAA com FGC, cripto so Bitcoin.
 
 ## Documentos-mestre (leia antes de decidir)
 1. `01_POLICY.md` — bandas, teto setorial, política de renda fixa anticíclica, regras de venda.

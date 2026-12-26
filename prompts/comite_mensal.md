@@ -49,7 +49,7 @@ O trabalho do Comitê é deixar o motor certo para quando o dono digitar:
 1. Situação de cada classe vs. banda (use `carteira_dados.json → resumo`) e o que o motor vai priorizar (classes abaixo da meta).
 2. Ações/FIIs: veredito, nota, preço-teto, consenso de peso (`consenso.tetoExposicaoPct`) e Quarentena só quando "o bicho pegou".
 3. Renda Fixa: título e vértice da regra anticíclica e a **taxa mínima a exigir** (`politicaRF`).
-4. ETFs: só GPUS11 20% / GOLD11 12% / MUND11 68% (fixo, decisão do dono; SPHQ e VOO sem novos aportes). **MUND11 é isento do teto de 10% por ativo** (decisão do dono, 21/12/2026): não contestar nem calibrar para baixo. Bitcoin: pela banda.
+4. ETFs: só GPUS11 20% / GOLD11 12% / MUND11 68% (fixo, decisão do dono; SPHQ e VOO sem novos aportes). **MUND11 e Tesouro IPCA+ 2032 são isentos do teto de 10% por ativo** (decisões do dono, 21/12 e 26/12/2026): não contestar nem calibrar para baixo. Bitcoin: pela banda.
 
 ## 5. Saídas
 - `relatorio_aporte_mensal.md` (substitua o anterior), com: resumo executivo (5 linhas), tabela de bandas, decisão de RF com as taxas,

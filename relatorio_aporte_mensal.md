@@ -5,7 +5,7 @@
 ## 1. Resumo do CEO
 
 1. **Os especialistas acharam e corrigiram com fonte primária erros grandes da base:** lucro da KLBN4 (o acionista ficou com R$ 69,4 mi em 12 meses, não R$ 451–477 mi), lucro e dividendo do BBDC3 (2,46 e 1,449), dividendos de PETR4, VALE3, EGIE3, CMIG4, ALUP4, BBSE3 e WEGE3, lucro da SAPR4 (1,21), patrimônio da VALE3, rendimentos de KNRI11/ALZR11/HGRU11, a dívida de R$ 462 mi do HGRE11 em 2027, custos dos ETFs (MUND11 0,22%, GPUS11 0,25%, GOLD11 0,55%) e o saldo do Tesouro IPCA+ 2032 (R$ 735,34).
-2. **Renda Fixa:** IPCA+ ofertado paga **7,37–7,39%** (prêmio alto, faixa ≥ 7,0%). **IPCA+ 2035 e 2045 de principal não estão à venda no Tesouro Direto**: a base mandava comprá-los. Corrigido: o aporte de RF vai para o **IPCA+ 2040 (7,22%)** enquanto o IPCA+ 2032 do dono (12,6% do patrimônio) estiver acima do teto de 10% por ativo. Taxa mínima: IPCA + 7,00%.
+2. **Renda Fixa:** IPCA+ ofertado paga **7,37–7,39%** (prêmio alto, faixa ≥ 7,0%). **IPCA+ 2035 e 2045 de principal não estão à venda no Tesouro Direto**: a base mandava comprá-los. Corrigido. **O dono liberou o IPCA+ 2032 do teto de 10% por ativo (26/12/2026)**: o aporte de RF vai para o **IPCA+ 2032 (7,39%, maior taxa ofertada)**; o IPCA+ 2040 (7,22%) fica como próximo vértice. Taxa mínima: IPCA + 7,00%.
 3. **Ações abaixo do preço máximo de compra do motor: BBDC3 (COMPRAR)** e ITSA4 (abaixo do DCF; o rótulo fica MANTER porque o Bazin de holding vira o teto). As outras 13 aguardam preço. PETR4 está 0,8% acima do máximo (R$ 40,73).
 4. **FIIs (20,3%, meta 22%) e Bitcoin (1,0%, abaixo do piso de 2%) são as classes que o próximo aporte mais privilegia**, junto com Internacional (22,2%, meta 25%) e RF (12,6%, meta 15%). Ações (39,0%) estão acima da meta: recebem o mínimo.
 5. **Nenhuma Quarentena.** Única trava automática: **KNCR11** (P/VP 1,017). LVBI11 extinto na fusão com o HGLG11 (14/12). KLBN4 segue acima do teto de 10% por ativo: sem aporte e sem venda.
@@ -15,7 +15,7 @@
 | Classe | Hoje | Meta | Banda | Situação |
 |---|---|---|---|---|
 | Ações BR | 39,0% | 35% | 30–40% | acima da meta, dentro da banda: recebe o mínimo |
-| Renda Fixa | 12,6% | 15% | 10–20% | abaixo da meta: recebe (IPCA+ 2040) |
+| Renda Fixa | 12,6% | 15% | 10–20% | abaixo da meta: recebe (IPCA+ 2032) |
 | Internacional | 22,2% | 25% | 20–30% | abaixo da meta: recebe (MUND11/GPUS11/GOLD11 68/20/12) |
 | FIIs | 20,3% | 22% | 17–27% | abaixo da meta: recebe |
 | Bitcoin | 1,0% | 3% | 2–4% | **abaixo da banda: prioridade** |
@@ -27,21 +27,21 @@ Tesouro Transparente (PrecoTaxaTesouroDireto.csv), data-base 23/12/2026; ofertad
 
 | Título (NTN-B Principal) | Taxa de compra | PU de compra | Ofertado? |
 |---|---|---|---|
-| IPCA+ 2032 (15/08/2032) | 7,39% | R$ 3.223,08 | sim (o dono já tem: 12,6% do patrimônio) |
-| IPCA+ 2040 (15/08/2040) | 7,22% | R$ 1.867,41 | sim → **candidato do aporte de RF** |
+| IPCA+ 2032 (15/08/2032) | 7,39% | R$ 3.223,08 | sim → **recebe o aporte de RF** (o dono já tem 12,6%; isento do teto de 10% por decisão do dono) |
+| IPCA+ 2040 (15/08/2040) | 7,22% | R$ 1.867,41 | sim (próximo vértice) |
 | IPCA+ 2050 (15/08/2050) | 7,16% | R$ 947,01 | sim |
 | IPCA+ 2035 / 2045 | 7,37% / 7,16% | — | **não** (sem aporte) |
 
-`politicaRF.ipcaLongoAtual` = **7,39** (maior taxa ofertada). **O que fazer:** comprar IPCA+ longo ofertado, taxa mínima **IPCA + 7,00%**; Selic, prefixado, CDB e LCI/LCA: aguardar. No secundário de banco grande, só IPCA+ ≥ 7,09% (2029), 7,23% (2030) e 7,38% (2031). **Por quê:** faixa "≥ 7,0%" do `01_POLICY.md` §3 (texto corrigido nesta rodada para "títulos ofertados"). **Risco:** marcação a mercado se o juro real subir mais. **Decisão pendente do dono:** o teto de 10% por ativo vale para título do Tesouro? Hoje vale, e por isso o 2032 não recebe.
+`politicaRF.ipcaLongoAtual` = **7,39** (maior taxa ofertada). **O que fazer:** comprar IPCA+ longo ofertado, taxa mínima **IPCA + 7,00%**; Selic, prefixado, CDB e LCI/LCA: aguardar. No secundário de banco grande, só IPCA+ ≥ 7,09% (2029), 7,23% (2030) e 7,38% (2031). **Por quê:** faixa "≥ 7,0%" do `01_POLICY.md` §3 (texto corrigido nesta rodada para "títulos ofertados"). **Risco:** marcação a mercado se o juro real subir mais. **Decisão do dono (26/12/2026):** "Libera o 2032" — o IPCA+ 2032 fica isento do teto de 10% por ativo (como o MUND11); o limite passa a ser a meta/banda da Renda Fixa (15%, 10–20%). Os demais ativos continuam com 10%.
 
 ## 4. Prioridades para o próximo aporte (sem quantidades; o app calcula)
 
 - **Bitcoin** até 3% (classe abaixo do piso).
 - **Internacional:** MUND11 68% · GPUS11 20% · GOLD11 12% (pesos fixos do dono; MUND11 isento do teto de 10%); pagar no máximo ~0,5% acima da cota (ágio medido MUND11 +0,40%, GPUS11 +0,42%).
-- **Renda Fixa:** Tesouro IPCA+ 2040.
+- **Renda Fixa:** Tesouro IPCA+ 2032 (liberado do teto pelo dono).
 - **FIIs:** pela nota e pelo consenso — no teste do motor entram BTLG11, HGCR11, JSRE11, ALZR11, HGBS11 e KNSC11 (Papel ≤ 40% e logística em 15% respeitados); KNCR11 travado.
 - **Ações (pouco, classe acima da meta):** modo estrito → **BBDC3**; modo normal → o motor espalha pequenas compras por qualidade (WEGE3, ABEV3, ITSA4, SAPR4).
-- Teste do motor com caixa R$ 278,12 + aporte R$ 900,00: sobra R$ 0,00; nenhum teto de setor violado; violações por ativo só as que já existem (KLBN4 12,5% e Tesouro 2032 10,9% pós-aporte, sem compra nelas). Fonte: `saida/simulacao_dia25.md` e `saida/simulacao_dia25_estrito.md`.
+- Teste do motor com caixa R$ 278,12 + aporte R$ 900,00: sobra R$ 0,00; nenhum teto de setor violado; única violação por ativo é a que já existe (KLBN4 12,5% pós-aporte, sem compra). Fonte: `saida/simulacao_dia25.md` e `saida/simulacao_dia25_estrito.md`.
 
 ## 5. Recomendação por ativo (consenso final = 06; preço máximo de compra = motor)
 
@@ -133,7 +133,7 @@ Os preços máximos dos especialistas de FII (ex.: HGLG11 R$ 153,56) usam P/VP e
 Avisos do validador (não reprovam): ROE 12m x ROE 5 anos divergem > 10 p.p. em KLBN4, BBAS3, VALE3, EGIE3 e BBSE3. O `roe5a` de todas as ações segue **não confirmado** (BBAS3 e ITSA4 com o mesmo 18,3%: provável erro de cadastro; o 06 manda não corrigir sem fonte).
 
 ### Mudanças vs. Comitê de 25/12
-- **Renda Fixa:** IPCA+ 2035/2045 (não ofertados) → IPCA+ 2040; saldo do 2032 R$ 726,98 → R$ 735,34.
+- **Renda Fixa:** IPCA+ 2035/2045 (não ofertados) saem; o aporte vai para o IPCA+ 2032, liberado do teto de 10% pelo dono; saldo do 2032 R$ 726,98 → R$ 735,34.
 - **ITSA4:** passa a COMPRAR (DPA 0,351 conferido; o ~R$ 1,10 do Investidor10 inclui extraordinário fora da janela).
 - **BBDC3:** COMPRAR mantido, com LPA 2,46 e DPA 1,449 (a base misturava líquido e bruto); teto 4% → 3,5%.
 - **KLBN4:** LPA 0,08 → 0,011 (lucro do acionista, não o consolidado); DPA → 0.
@@ -143,7 +143,7 @@ Avisos do validador (não reprovam): ROE 12m x ROE 5 anos divergem > 10 p.p. em 
 
 ## 7. Riscos do mês e o que NÃO foi confirmado
 
-- **Concentração:** KLBN4 14,5% (teto 10%); Tesouro IPCA+ 2032 12,6% (teto 10% se valer para Tesouro — decisão do dono).
+- **Concentração:** KLBN4 14,5% (teto 10%); Tesouro IPCA+ 2032 12,6% (isento do teto de 10% por decisão do dono, 26/12/2026; limite = banda da Renda Fixa).
 - **Distorções do motor (06: só afetam o rótulo e o modo estrito):** KLBN4 DCF R$ 0,02 (ROE 0,7%), ITSA4 Bazin de holding, SAPR4 Bazin sobre JCP cortado, BBAS3.
 - **Não confirmados:** `roe5a` de todas as ações; LPA recorrente de ALUP4/VALE3/PETR4; VPA de BBAS3/CMIG4/EGIE3; DPA de PETR4/EGIE3/BBDC3 em fonte secundária; guidance 1S27 dos FIIs; LTV de AFHI11/KNSC11/KNCR11; gerencial de novembro do AFHI11; leitura jurídica final da Lei 15.588 (5% na fonte nos CRIs novos dos FIIs de papel a partir de 2027); secundário do BTG (pede login); PTAX de 24/12; série oficial de ágio dos ETFs.
 - **Robô de RF das 10h15:** ainda aponta o IPCA+ 2045 (não ofertado); correção do script pendente, com revisão do Lince.
@@ -173,7 +173,7 @@ Texto completo em `pareceres/parecer_06_advogado.md`. O consenso final de peso �
 | **ALZR11 / HSLG11 / CDII11** | cobertura, risco e retorno abaixo do CDI | 4% / 2% alto / 2% | Aceito |
 | **LVBI11 → HGLG11** | alerta permanente | fusão concluída; LVBI11 0; fração 0,73 contada | Aceito |
 | **roe5a** | BBAS3 e ITSA4 iguais | não corrigir sem fonte | Aceito; pedido aos especialistas |
-| **Tesouro 2032 / 2035 / 2045** | motor mandava comprar título não ofertado | registrar risco; decisão do dono | Corrigido: 2035/2045 sem aporte, 2040 cadastrado |
+| **Tesouro 2032 / 2035 / 2045** | motor mandava comprar título não ofertado | registrar risco; decisão do dono | Corrigido: 2035/2045 sem aporte, 2040 cadastrado; dono liberou o 2032 do teto (recebe o aporte de RF) |
 | **BBDC3 (comprado)** | DPA em fonte secundária | CALIBRA 3,5% | Aceito |
 | **HGLG11 / BTLG11 (comprados)** | diluição da fusão; AGE de 05/01 | 6% / 5% | Aceito |
 

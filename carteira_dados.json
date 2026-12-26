@@ -1,5 +1,5 @@
 {
-  "versao": "2026-12-26T13:11:27-03:00",
+  "versao": "2026-12-26T13:17:50-03:00",
   "dataBase": "2026-12-26",
   "aviso": "Comite Mensal de 01/12/2026: LPA/ROE/DPA recalibrados com os resultados do 3T26 (fontes: noticias); VPA e varios DPA de 12m NAO confirmados nos RIs (mantidos do comite anterior). FIIs: informes de ago-out/2026 via noticias. Confirmar nos RIs/FundosNet antes de qualquer compra.",
   "fx": 5.6487,
@@ -6519,7 +6519,7 @@
         "info": "NTN-B Principal - IPCA + 7,60% a.a. travado - vencimento 15/08/2032 - saldo pelo PU de venda R$ 3.197,12 de 23/12/2026 (Tesouro Transparente)",
         "investido": 713.05,
         "saldo": 735.34,
-        "veredito": "Manter até o vencimento (taxa real excepcional).",
+        "veredito": "Recebe o aporte de RF: maior taxa real ofertada (7,39%); isento do teto de 10% por ativo (decisao do dono, 26/12/2026). Limite = meta/banda da classe Renda Fixa.",
         "rank": null,
         "recomendacao": null,
         "tese": null,
@@ -6530,13 +6530,13 @@
         "consenso": {
           "tetoExposicaoPct": 10,
           "risco": "baixo",
-          "racional": "Taxa travada de 7,60% e a politica manda manter ate o vencimento. A posicao (cerca de 12,5% do patrimonio, saldo de R$ 735,34 pelo PU de 23/12) passa do teto de 10% por ativo; a decisao de aplicar o teto por titulo ou isentar o Tesouro e do dono.",
-          "divergencia": "05: 10 e pede decisao do dono. O 06 so registra o risco."
+          "racional": "Taxa travada de 7,60% e maior taxa ofertada hoje (7,39%). O dono liberou o 2032 do teto de 10% por ativo em 26/12/2026 (\"Libera o 2032\"); o limite passa a ser a meta da Renda Fixa (15%, banda 10-20%).",
+          "divergencia": "Decisao do dono (26/12/2026): isento do teto de 10% por ativo, como o MUND11. Nao reabrir no Comite."
         },
         "notaAUVP": null,
         "pesoFixo": null,
         "semAporte": null,
-        "semTetoAtivo": false
+        "semTetoAtivo": true
       },
       "badge": null,
       "pesos": {
@@ -6793,18 +6793,18 @@
         "info": "NTN-B Principal - IPCA + 7,22% a.a. (taxa de compra) - vencimento 15/08/2040 - PU de compra R$ 1.867,41 de 23/12/2026 (Tesouro Transparente)",
         "investido": 0,
         "saldo": 0,
-        "veredito": "Candidato a aporte de RF: proximo vertice ofertado depois do IPCA+ 2032 (mesa 05, Comite de 26/12/2026).",
+        "veredito": "Reserva de RF: recebe aporte se deixar de ter taxa menor que o IPCA+ 2032 (politica: preferir o vertice ofertado de maior taxa real).",
         "rank": null,
         "recomendacao": null,
         "tese": null,
         "pesoAnticiclico": null,
-        "pesoRF": 1,
+        "pesoRF": 0,
         "precoData": "2026-12-23",
         "veto": "",
         "consenso": {
           "tetoExposicaoPct": 10,
           "risco": "baixo",
-          "racional": "Taxa real de 7,22% no premio alto da politica (>= 7,0%), sem risco de credito; recebe o aporte de RF enquanto o IPCA+ 2032 estiver acima do teto de 10% por ativo.",
+          "racional": "Taxa real de 7,22% (abaixo dos 7,39% do 2032). Com o 2032 liberado do teto pelo dono em 26/12/2026, o aporte de RF vai para o 2032; o 2040 fica como proximo vertice.",
           "divergencia": "Sem divergencia (05: 2032 enquanto couber no teto, depois 2040)."
         },
         "notaAUVP": null,
@@ -7071,7 +7071,7 @@
       "id": "comite-2026-12-26",
       "nivel": "info",
       "titulo": "Comitê do dia 25: análises prontas (rodada completa)",
-      "texto": "Os 24 especialistas corrigiram vários números da base (KLBN4, BBDC3, dividendos, FIIs, ETFs, Tesouro). RF passa para o IPCA+ 2040 (2035/2045 não estão à venda). As compras saem no app (aba Aporte) com o valor que você digitar.",
+      "texto": "Os 24 especialistas corrigiram vários números da base (KLBN4, BBDC3, dividendos, FIIs, ETFs, Tesouro). RF vai para o IPCA+ 2032, que você liberou do teto de 10% (2035/2045 não estão à venda). As compras saem no app (aba Aporte) com o valor que você digitar.",
       "data": "2026-12-26"
     },
     {
@@ -7480,9 +7480,9 @@
   "boletim": {
     "tipo": "mensal",
     "data": "2026-12-26",
-    "texto": "Comitê do dia 25, rodada completa com os 24 especialistas: corrigidos com fonte primária o lucro da KLBN4, lucro e dividendo do BBDC3, dividendos de PETR4, VALE3, EGIE3, CMIG4, ALUP4, BBSE3 e WEGE3, rendimentos de FIIs, custos dos ETFs e o saldo do Tesouro IPCA+ 2032. IPCA+ 2035/2045 não estão à venda: o aporte de RF vai para o IPCA+ 2040 (7,22%). Ações abaixo do máximo: BBDC3 e ITSA4. Nenhuma Quarentena; única trava KNCR11.",
+    "texto": "Comitê do dia 25, rodada completa com os 24 especialistas: corrigidos com fonte primária o lucro da KLBN4, lucro e dividendo do BBDC3, dividendos de PETR4, VALE3, EGIE3, CMIG4, ALUP4, BBSE3 e WEGE3, rendimentos de FIIs, custos dos ETFs e o saldo do Tesouro IPCA+ 2032. IPCA+ 2035/2045 não estão à venda: o aporte de RF vai para o IPCA+ 2032 (7,39%), liberado pelo dono do teto de 10% por ativo. Ações abaixo do máximo: BBDC3 e ITSA4. Nenhuma Quarentena; única trava KNCR11.",
     "itens": [
-      "RF: IPCA+ ofertado a 7,37-7,39%; comprar IPCA+ 2040 enquanto o 2032 estiver acima do teto de 10% (decisão do dono pendente); taxa mínima 7,00%.",
+      "RF: IPCA+ ofertado a 7,37-7,39%; o aporte de RF vai para o IPCA+ 2032 (dono liberou do teto de 10% em 26/12/2026); IPCA+ 2040 (7,22%) é o próximo vértice; taxa mínima 7,00%.",
       "Prioridades do aporte: Bitcoin (abaixo do piso), Internacional 68/20/12, RF, FIIs; ações acima da meta recebem pouco (BBDC3 no modo estrito).",
       "Tetos do Advogado: BBAS3 1%, ITSA4 7%, WEGE3 5%, PSSA3 4%, HGLG11 6%, BTLG11 5%, logística somada 15%.",
       "KLBN4 14,5% do patrimônio: sem aporte e sem venda.",
