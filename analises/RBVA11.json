@@ -2508,8 +2508,7 @@
   "Divisão típico × atípico por receita e multa rescisória em geral: o fundo não informa isso (procurado em: relatório gerencial 11/2026, 50 documentos do Fundos.NET de 06/2025 a 12/2026 (fatos relevantes, comunicados, atas, ofertas), demonstrações financeiras 2025 e informe anual 2025). Só há multa/aviso em contratos isolados (Panvel: aviso de 180 dias).",
   "Aluguel por imóvel: o fundo não informa isso (procurado em: relatório, demonstrações, informe anual; o informe trimestral traz só o peso por imóvel).",
   "Área do imóvel M3 Storage Santos: o fato relevante de 29/06/2026 (doc. 1231782) diz 4.505 m² e o anexo do relatório diz 2.439 m². Os dois documentos são do próprio fundo e divergem; a diferença não é explicada em nenhum deles (não resolvido).",
-  "Rendimento do 1S27 (guidance): previsão, ainda não divulgada; fica como estimativa.",
-  "Instrumento de alteração do regulamento (doc. 934615, 27/06/2025): criptografado em AES também na cópia do site de RI da Rio Bravo; não lido. Sem pendência: o que ele faz (adaptação à Resolução CVM 175) está no comunicado de 27/06/2025 (doc. 934635, lido) e o texto resultante é o regulamento vigente (doc. 934617)."
+  "Rendimento do 1S27 (guidance): previsão, ainda não divulgada; fica como estimativa."
  ],
  "pdfsLidos": [
   {
@@ -2574,6 +2573,13 @@
    "data": "2026-04-30",
    "paginasLidas": "1 a 4 (todas, imagem de cada página)",
    "naoConseguiLer": []
+  },
+  {
+   "documento": "Instrumento de alteração do regulamento (Resolução CVM 175)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=934615",
+   "data": "2025-06-27",
+   "paginasLidas": "texto extraído pelo pdftotext (PDF protegido), início e cláusulas de taxa, comitê e responsabilidade",
+   "naoConseguiLer": []
   }
  ],
  "resolvidos": [
@@ -2632,6 +2638,14 @@
    "data": "2026-04-30",
    "url": "https://docs.riobravo.com.br/RBVA11/assembleia/assembleia-2026%2016:00-04-30-1186100.pdf",
    "onde": "páginas 1 a 4, site de RI da Rio Bravo (docs.riobravo.com.br)"
+  },
+  {
+   "item": "Instrumento de alteração do regulamento (doc. 934615, 27/06/2025)",
+   "resposta": "Lido pelo texto extraído (pdftotext): reformulação integral do regulamento para adaptá-lo à Resolução CVM 175, sem assembleia, mantendo política de investimento, regra de resgate e remuneração; cria a responsabilidade limitada dos cotistas e o novo nome do fundo. Sem mudança de taxas ou de política.",
+   "documento": "Instrumento particular de alteração",
+   "data": "2025-06-27",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=934615",
+   "onde": "texto do instrumento e regulamento consolidado"
   }
  ],
  "dossie": {

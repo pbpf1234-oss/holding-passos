@@ -1368,6 +1368,11 @@
    "descricao": "Comunicados da 9ª emissão (início, preferência e sobras)",
    "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1398286",
    "data": "2026-12-01"
+  },
+  {
+   "descricao": "Demonstrações financeiras 30/06/2026 (KPMG)",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1331812",
+   "data": "2026-09-28"
   }
  ],
  "gordonFrases": [
@@ -1379,8 +1384,7 @@
  "naoConfirmado": [
   "Cidade do CD Mercado Livre: o fundo não informa isso (procurado em: relatório gerencial 11/2026, 66 documentos do Fundos.NET de 06/2025 a 12/2026 (fatos relevantes, comunicados, atas, ofertas, prospecto da 8ª emissão), informe anual e regulamento). O relatório diz Ribeirão Preto e o cadastro da CVM diz Cravinhos; o fato relevante da Shopee (17/03/2026) cita Ribeirão Preto só como cidade próxima de outro imóvel. Divergência não resolvida.",
   "Atento (Del Castilho): contrato típico ou atípico após a renovação: o fundo não informa isso (procurado em: relatório gerencial 11/2026, 66 documentos do Fundos.NET de 06/2025 a 12/2026 (fatos relevantes, comunicados, atas, ofertas, prospecto da 8ª emissão), informe anual e regulamento). A tabela do relatório lista o contrato como atípico e a nota diz que renovou e virou típico até jul/2031; nenhum fato relevante trata da renovação. Dois textos do próprio relatório se contradizem.",
-  "LTV de cada CRI: o fundo não informa isso (procurado em: relatório e informe anual; as demonstrações de 30/06/2026 (doc. 1331812) estão em PDF criptografado que a ferramenta atual não abre).",
-  "Demonstrações financeiras de 30/06/2026 (doc. 1331812): o PDF é criptografado em AES e não abre sem o pacote \"cryptography\". Dados abertos da CVM (dfin_fii_2026.csv) informam o parecer do auditor: \"Sem ressalva e sem ênfase\" (entrega em 28/09/2026). Notas explicativas (CRIs, LTV, partes relacionadas): não lidas; o site da gestora/RI não publica o arquivo e a CVM só traz o link do próprio Fundos.NET.",
+  "LTV de cada CRI: o fundo não informa (procurado em: relatório gerencial, informe anual e demonstrações de 30/06/2026, que trazem a captação de recursos e os imóveis mas não o LTV). A extração de tabelas das demonstrações sai embaralhada, então não usei números de colunas ilegíveis.",
   "Resultado de dezembro com o lucro da FEMSA e a entrada da Carandá: previsão; o fundo só divulga no relatório de dezembro. Fica como estimativa.",
   "Distribuição por locatário consolidado (soma de empreendimentos do mesmo grupo): o fundo não informa isso (procurado em: relatório; o cálculo por locatário consolidado é da casa, não do fundo).",
   "Resposta do cotista majoritário do TSER11 e demais fundos investidos: o fundo não informa isso (procurado em: informe anual traz só as cotas e o valor justo)."
@@ -1436,12 +1440,12 @@
    "naoConseguiLer": []
   },
   {
-   "documento": "Demonstrações financeiras 30/06/2026",
+   "documento": "Demonstrações financeiras 30/06/2026 (KPMG)",
    "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1331812",
    "data": "2026-09-28",
-   "paginasLidas": "nenhuma",
+   "paginasLidas": "texto extraído pelo pdftotext (PDF protegido); lido por busca dirigida em parecer, notas 19 a 23, imóveis e taxas de desconto; tabelas numéricas saem embaralhadas e não foram usadas",
    "naoConseguiLer": [
-    "PDF criptografado em AES: a ferramenta pdf_oficial.py precisa do pacote Python \"cryptography\" (decisão do dono) ou o dono salva o PDF"
+    "colunas numéricas de balanço e resultado (ordem embaralhada na extração)"
    ]
   }
  ],
@@ -1493,14 +1497,22 @@
    "data": "2026-09-28",
    "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1331028",
    "onde": "campos AuditorIndependente e DiretorResponsavel"
+  },
+  {
+   "item": "Demonstrações financeiras de 30/06/2026 (antes bloqueadas por criptografia)",
+   "resposta": "Lidas pelo texto extraído (pdftotext): KPMG, opinião sem ressalva e sem ênfase, um principal assunto de auditoria (valor justo das propriedades). Gestão da carteira pela Alianza Gestão; custódia e tesouraria pelo BTG, escrituração pela própria administradora (nota 19). Nota 23 (eventos subsequentes): a consulta formal de 14 a 31/08/2026 para transferir a administração do fundo do BTG para a Vórtx DTVM e trocar custódia, tesouraria, escrituração e controladoria NÃO teve quórum (respostas de 12,35% das cotas contra mínimo de 25%; termo de 01/09/2026); em 27/07/2026 foi lavrada a escritura da Shopee. Taxa de desconto do Atento: 10,75% a.a. no laudo atual contra 10,25% no anterior, junto com a queda do valor justo.",
+   "documento": "Demonstrações financeiras 30/06/2026 (KPMG)",
+   "data": "2026-09-28",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1331812",
+   "onde": "relatório do auditor, notas 19, 20, 21 e 23"
   }
  ],
  "dossie": {
-  "quemManda": "Administradora: BTG Pactual Serviços Financeiros S.A. DTVM (CNPJ 59.281.253/0001-23, Praia de Botafogo 501, Rio de Janeiro). Gestora: Alianza Gestão de Recursos Ltda. (CNPJ 21.950.366/0001-00, Rua Iguatemi 151, São Paulo; autorizada pela CVM em 01/01/2015). Diretor responsável da administradora: Gustavo Cotta Piersanti (informe anual 2026), sócio do BTG e head de Fund Services desde 2023. Taxa de gestão e administração: 1,00% a.a. sobre o patrimônio líquido. O fundo mudou de gestora em 2018, pelo nome \"Alianza Trust\"; troca de administradora, gestora ou diretor nos documentos de 06/2025 a 12/2026: não encontrada. Coordenadora das duas últimas ofertas: XP Investimentos.",
+  "quemManda": "Administradora: BTG Pactual Serviços Financeiros S.A. DTVM (CNPJ 59.281.253/0001-23, Praia de Botafogo 501, Rio de Janeiro). Gestora: Alianza Gestão de Recursos Ltda. (CNPJ 21.950.366/0001-00, Rua Iguatemi 151, São Paulo; autorizada pela CVM em 01/01/2015). Diretor responsável da administradora: Gustavo Cotta Piersanti (informe anual 2026), sócio do BTG e head de Fund Services desde 2023. Taxa de gestão e administração: 1,00% a.a. sobre o patrimônio líquido. O fundo mudou de gestora em 2018, pelo nome \"Alianza Trust\"; Em 14/08/2026 a própria administradora (BTG) convocou consulta formal para transferir a administração a Vórtx DTVM (CNPJ 22.610.500/0001-88) e trocar os prestadores de custódia, tesouraria, escrituração e controladoria; a consulta fechou em 31/08/2026 sem quórum (12,35% das cotas respondidas, mínimo de 25%), então o BTG segue como administrador (termo de 01/09/2026, doc. 1307367; proposta, doc. 1293922). O motivo da proposta não é explicado nos documentos. Troca de gestora ou de diretor: não encontrada. Coordenadora das duas últimas ofertas: XP Investimentos.",
   "negociacoes": "Diretor responsável: 0 cota detida, comprada e vendida (informe anual). Em 30/06/2025 e 01/07/2025 o fundo comprou do próprio grupo do BTG: CRI com aplicação Selic (R$ 128,1 mi, contraparte Banco BTG Pactual), cotas do Alianza Digital Realty FII (R$ 130,1 mi) e cotas do BTG Pactual Yield DI (R$ 100,7 mi + R$ 1,6 mi), todas autorizadas em assembleia de 30/06/2022. Três cotistas pessoa jurídica detêm cada um entre 5% e 10% das cotas (20,6% no conjunto, 33,95 milhões de cotas); os nomes não são publicados. Compras de cotas da própria gestora ou de ligadas nos últimos 12 meses: o fundo não informa (procurado em: informe anual e comunicados).",
-  "atas": "AGO em 13/11/2026 (manifestação de voto até 06/11): aprovou as demonstrações auditadas do exercício encerrado em 30/06/2026 (doc. 1385423). AGEs por consulta formal: 20/10/2026 (aprovou a 9ª emissão, doc. 1355258), 01/09/2026 (termo de apuração, doc. 1307367), 29/05/2026 (doc. 1208104) e 27/10/2025 (doc. 1020955); modernização do regulamento proposta em 12/05/2026 (docs. 1187634, 1187636, 1189700). Regulamento vigente de 29/05/2026 (doc. 1209828).",
-  "partesRelacionadas": "Informe anual: compra de CRI com aplicação Selic, cotas do Alianza Digital Realty FII e cotas de fundo DI do BTG em 30/06/2025 (R$ 128,1 mi, R$ 130,1 mi e R$ 100,7 mi), com administradora e gestão no mesmo grupo; carteira inclui ainda DEVANT, Fator Verita, GGR Covepi e Inter Logístico (FIIs de terceiros). O ALZR11 é cotista majoritário do TSER11 (Prime Offices), que comprou o Oscar Freire Office. Parte do pagamento do Carandá e de outras compras usa recursos das emissões.",
-  "auditor": "KPMG Auditores Independentes (CNPJ 57.755.217/0001-29), segundo o informe anual de 28/09/2026. Parecer das demonstrações de 30/06/2026: sem ressalva e sem ênfase, segundo os dados abertos da CVM (dfin_fii_2026.csv); notas explicativas não lidas (PDF criptografado, doc. 1331812). Troca de auditor: não encontrada.",
+  "atas": "AGO em 13/11/2026 (manifestação de voto até 06/11): aprovou as demonstrações auditadas do exercício encerrado em 30/06/2026 (doc. 1385423). AGEs por consulta formal: 20/10/2026 (aprovou a 9ª emissão, doc. 1355258), 01/09/2026 (termo de apuração, doc. 1307367), 29/05/2026 (doc. 1208104) e 27/10/2025 (doc. 1020955); modernização do regulamento proposta em 12/05/2026 (docs. 1187634, 1187636, 1189700). Regulamento vigente de 29/05/2026 (doc. 1209828). AGE por consulta formal encerrada em 27/05/2026 (termo de 29/05/2026, doc. 1208104; respostas de 31,729% das cotas): aprovou atualizar os \"Ativos-Alvo\", permitir a recompra de cotas, permitir que o gestor preste garantias e constitua ônus reais sobre os ativos, criar taxa global no lugar das taxas separadas e permitir comprar ou vender cotas de FIIs do grupo do administrador e do gestor (\"FIIs conflitados\") até 50% do patrimônio líquido. Consulta de 14 a 31/08/2026 para trocar o administrador por Vórtx: sem quórum.",
+  "partesRelacionadas": "Informe anual: compra de CRI com aplicação Selic, cotas do Alianza Digital Realty FII e cotas de fundo DI do BTG em 30/06/2025 (R$ 128,1 mi, R$ 130,1 mi e R$ 100,7 mi), com administradora e gestão no mesmo grupo; carteira inclui ainda DEVANT, Fator Verita, GGR Covepi e Inter Logístico (FIIs de terceiros). O ALZR11 é cotista majoritário do TSER11 (Prime Offices), que comprou o Oscar Freire Office. Parte do pagamento do Carandá e de outras compras usa recursos das emissões. Desde 29/05/2026 o regulamento permite investir até 50% do patrimônio em cotas de FIIs do grupo do administrador ou do gestor (aprovado com 28,8% a 30,7% das cotas nas matérias principais).",
+  "auditor": "KPMG Auditores Independentes (CNPJ 57.755.217/0001-29), segundo o informe anual de 28/09/2026. Parecer das demonstrações de 30/06/2026: sem ressalva e sem ênfase, segundo os dados abertos da CVM (dfin_fii_2026.csv); parecer e notas 19 a 23 lidos no texto extraído do PDF (doc. 1331812), um principal assunto de auditoria sobre o valor justo das propriedades. Troca de auditor: não encontrada.",
   "processos": "Prospecto da 8ª emissão (informe anual anexo): \"Relação de processos judiciais, não sigilosos e relevantes: não possui informação apresentada\" (itens 7, 8 e 9). Processo da CVM contra o fundo ou a gestora: não encontrado nos documentos do período.",
   "politica": "Não se aplica.",
   "entrevistas": "Cartas aos cotistas de 06/2025 a 12/2026 (docs. 921410, 958907, 1051501, 1065759, 1140971, 1192249, 1223699, 1260198, 1323324, 1414859): comentário mensal da gestora, já considerado na análise. Entrevista externa do gestor: não encontrada em fonte oficial.",
@@ -1540,6 +1552,18 @@
     "gravidade": "baixa",
     "fonte": "Relatório gerencial 11/2026, doc. 1416339",
     "data": "2026-12-18"
+   },
+   {
+    "sinal": "Regulamento mudou em 29/05/2026 para permitir até 50% do patrimônio em FIIs do grupo do administrador ou do gestor, ônus reais sobre os ativos e taxa global; 28,8% a 30,7% das cotas aprovaram. Abre espaço a conflito de interesse (hoje já há R$ 358,9 mi aplicados em ativos do grupo do BTG, informe anual).",
+    "gravidade": "media",
+    "fonte": "Termo de apuração, doc. 1208104",
+    "data": "2026-05-29"
+   },
+   {
+    "sinal": "Proposta do BTG de transferir a administração a Vórtx falhou por falta de quórum (12,35% contra 25%); o motivo não foi explicado e pode voltar a votação.",
+    "gravidade": "baixa",
+    "fonte": "Termo de apuração 01/09/2026 (doc. 1307367) e nota 23 das demonstrações (doc. 1331812)",
+    "data": "2026-09-01"
    }
   ],
   "fontes": [
@@ -1555,12 +1579,5 @@
   ],
   "data": "2026-12-26"
  },
- "pdfsParaODono": [
-  {
-   "documento": "Demonstrações financeiras do ALZR11, exercício encerrado em 30/06/2026 (com notas explicativas e parecer da KPMG)",
-   "data": "2026-09-28",
-   "ondeFica": "Fundos.NET (fnet.bmfbovespa.com.br), documento 1331812: Informes Periódicos > Demonstrações Financeiras; o link também consta de dados.cvm.gov.br/dados/FII/DOC/DFIN/DADOS/dfin_fii_2026.csv",
-   "porQue": "O PDF vem com criptografia AES que a ferramenta não abre; o site da gestora não tem cópia pública e a CVM só aponta para o mesmo arquivo. É onde estão as notas dos CRIs (garantia, LTV), partes relacionadas e contingências. Alternativa: o dono autorizar a instalação do pacote Python \"cryptography\"."
-  }
- ]
+ "pdfsParaODono": []
 }
