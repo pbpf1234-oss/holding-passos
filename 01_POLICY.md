@@ -48,6 +48,7 @@ A renda fixa da holding é **instrumento de longo prazo**, não estacionamento d
 ## 4. Regras de compra (resumo — detalhes em 02 e 03)
 Para **ações** (e **bloqueio de Papel**: FII de papel/FI-Infra só recebe aporte com P/VP confirmado ≤ 1,00; sem dado = travado): Nota do Cerrado ≥ 7/10, preço ≤ Preço-Teto (o **menor** entre Bazin e DCF × (1 − margem dinâmica); ver `02_PHILOSOPHY.md`),
 status "Saudável" e setor abaixo do teto.
+**FI-Infra e Fiagro (decisão do dono, 26/12/2026):** entram no **mesmo bloco dos FIIs**, dentro da meta de 22% e da banda 17%–27% (não ganham meta própria) e contam no lado **Papel** (Papel + FI-Infra + Fiagro de crédito ≤ 40% do bloco); valem a trava de P/VP > 1,00, o teto de 10% por ativo e os 15% por setor. **Teto próprio para o conjunto FI-Infra + Fiagro: não definido pelo dono** (pendência dele; até lá vale o limite do lado Papel). Fiagro só entra no plano depois de passar pelo Cerrado FIIs e pelo Comitê, como qualquer fundo; no Imposto de Renda continuam com código próprio, a conferir.
 Para **FIIs**: nota ≥ 9/13 (≈ 7/10), P/VP real ≤ 1,05, dividendo coberto pelo resultado recorrente,
 preço ≤ valor justo × 0,80, status "Saudável".
 
