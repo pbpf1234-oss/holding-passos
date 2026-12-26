@@ -1,7 +1,10 @@
 # -*- coding: utf-8 -*-
 """Leitor de PDF oficial para os especialistas (pedido do dono, 26/12/2026).
 
-Uso:  python -I pdf_oficial.py <TICKER> <url-https-ou-caminho-local> [rotulo]
+Uso:  python -I pdf_oficial.py <TICKER> <url-https-ou-caminho-local> [rotulo] [--forcar]
+
+Documento ja baixado (mesma origem) nao e baixado de novo: ler cada documento UMA vez e guardar o extraido.
+Leia as partes com a ferramenta Read SEM o parametro pages (assim ela ve texto e imagem da pagina).
 
 - Baixa o PDF oficial (Fundos.NET da B3, site de RI da empresa/gestora) para
   %LOCALAPPDATA%/HoldingPP/pdfs/<TICKER>/ -- FORA do repositorio (que e publico).
@@ -25,9 +28,19 @@ def main():
         print(__doc__); sys.exit(2)
     t = re.sub(r'[^A-Z0-9]', '', sys.argv[1].upper())
     fonte = sys.argv[2]
-    rot = re.sub(r'[^A-Za-z0-9_.-]', '_', sys.argv[3]) if len(sys.argv) > 3 else datetime.date.today().isoformat()
+    rot = re.sub(r'[^A-Za-z0-9_.-]', '_', sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3] != '--forcar' else datetime.date.today().isoformat()
     dest = os.path.join(pasta_base(), t); os.makedirs(dest, exist_ok=True)
     arq = os.path.join(dest, rot + '.pdf')
+    # ler uma vez so (regra do dono, 26/12/2026): mesmo documento ja baixado = reaproveita, nao baixa de novo
+    if '--forcar' not in sys.argv:
+        for nome in sorted(os.listdir(dest)):
+            if not nome.endswith('_indice.json'): continue
+            try: velho = json.load(open(os.path.join(dest, nome), encoding='utf-8'))
+            except Exception: continue
+            if velho.get('origem') == fonte and all(os.path.exists(p) for p in velho.get('partes', [])):
+                print(f"JA BAIXADO em {velho.get('baixadoEm')} ({velho.get('rotulo')}): {velho.get('paginas')} paginas. Antes de reler, veja se ja foi lido (analises/{t}.json -> pdfsLidos; conhecimento/). Reaproveite o que foi extraido.")
+                for p in velho.get('partes', []): print('  parte', p)
+                sys.exit(0)
     if re.match(r'^https://', fonte):
         req = urllib.request.Request(fonte, headers={'User-Agent': 'HoldingPP-leitor-pdf/1.0'})
         with urllib.request.urlopen(req, timeout=120) as r:
