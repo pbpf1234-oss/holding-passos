@@ -1,0 +1,37 @@
+name: Historico (Yahoo + BCB -> historico.json)
+
+on:
+  schedule:
+    # 1x por dia util, 22:40 UTC (19:40 BRT), depois do fechamento da B3
+    - cron: "40 22 * * 1-5"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: historico
+  cancel-in-progress: false
+
+jobs:
+  historico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Buscar historico (Yahoo chart v8 + BCB SGS 12/433)
+        run: node historico.js
+
+      - name: Salvar historico.json
+        run: |
+          git config user.name "historico-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add historico.json
+          if git diff --cached --quiet; then echo "historico inalterado"; exit 0; fi
+          git commit -m "Historico: $(date -u +%Y-%m-%dT%H:%MZ)"
+          ok=0; for i in 1 2 3; do if git pull --rebase && git push; then ok=1; break; fi; sleep 5; done; [ "$ok" = 1 ] || { echo "push falhou 3x"; exit 1; }
