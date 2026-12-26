@@ -88,7 +88,7 @@ if ($novos.Count) { SetP $P 'fiis' (@($P.fiis) + $novos) }
 SetP $P 'radarFiis' $radar
 SetP $P 'data' (Get-Date).ToString('yyyy-MM-dd')
 foreach ($f in $P.fiis) { if (-not ($D4.fiis.PSObject.Properties.Name -contains $f.ticker)) { throw "parecer 04 sem dados do FII $($f.ticker)" } }
-SetP $P.politicaRF 'ipcaLongoAtual' ([double]$D5.politicaRF.ipcaLongoAtual)
+if ($null -ne $D5.politicaRF.ipcaLongoAtual -and [double]$D5.politicaRF.ipcaLongoAtual -gt 0) { SetP $P.politicaRF 'ipcaLongoAtual' ([double]$D5.politicaRF.ipcaLongoAtual) } else { Write-Host 'AVISO: parecer 05 sem ipcaLongoAtual - mantido o valor anterior' }   # dado nulo = mantem o anterior (Advogado 26/12/2026)
 SetP $P.politicaRF 'fonteTaxa' $D5.politicaRF.fonteTaxa
 # ETFs (dono, 21/12/2026): aporte so em GPUS11/GOLD11/MUND11 (B3, peso fixo por notaAUVP em premissas; o parecer NAO muda o peso); os do exterior sao referencia sem aporte
 $info = @{ XLP = 'Consumer Staples Select Sector SPDR - defensivo (consumo basico EUA)'; VWO = 'Vanguard FTSE Emerging Markets - emergentes'; VEA = 'Vanguard FTSE Developed Markets - mundo desenvolvido ex-EUA'; IXC = 'iShares Global Energy - energia global'; IAU = 'iShares Gold Trust - ouro (hedge)' }
