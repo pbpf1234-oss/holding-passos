@@ -2642,13 +2642,14 @@ function rProv() {
       <div><span>Média mensal</span><b>${brl(X.mediaMensal)}</b><small>${X.meses} ${X.meses > 1 ? 'meses' : 'mês'} com carteira</small></div>
       <div><span>Yield on Cost</span><b>${X.yoc != null ? nf(X.yoc, 2) + '%' : '—'}</b><small>12 meses</small></div>
     </div>
-    <p class="upd">Valores líquidos (JCP já sem IR) · ${X.conferidosB3} pagamento(s) conferido(s) no extrato da B3</p>
+    <p class="upd">Valores líquidos (JCP já sem IR; outros apps costumam mostrar o bruto) · ${X.conferidosB3} pagamento(s) conferido(s) no extrato da B3</p>
   </div>
   <div class="card"><h2>Evolução mensal</h2>
     ${chips('per', [['12m', '12 meses'], ['ano', t.slice(0, 4)], ['tudo', 'Tudo']])}
     ${temFii && temAc ? chips('cl', [['todos', 'Todos'], ['acoes', 'Ações'], ['fiis', 'FIIs']]) : ''}
     ${provBarras(X, t)}</div>
   <div class="card"><div class="row sp"><h2 style="margin:0">A receber</h2><b style="color:var(--gold)">${brl(X.aReceber)}</b></div>
+    ${(() => { const br = Math.round(X.aReceberLista.reduce((s, l) => s + (l.bruto != null ? l.bruto : l.liquido || 0), 0) * 100) / 100, ir = Math.round((br - X.aReceber) * 100) / 100; return ir > 0.005 ? `<div class="kv-row sm" style="display:flex;gap:12px;flex-wrap:wrap;margin:4px 0 8px"><span>Bruto <b>${brl(br)}</b></span><span>IR do JCP (17,5%) <b>− ${brl(ir)}</b></span><span>Cai na conta <b style="color:var(--gold)">${brl(X.aReceber)}</b></span></div>` : ''; })()}
     <div class="ativos">${X.aReceberLista.map(l => provLinha(l, true)).join('') || '<p class="mut sm">Nenhum provento a receber agora.</p>'}</div>
     <p class="sm mut">Só entram proventos com data-com em que você já tinha o ativo. "Até" = prazo máximo da empresa, não data certa.</p></div>
   <div class="card"><h2>Por ativo</h2>${X.porAtivo.some(a => a.recebido > 0) ? '<div id="dnProv"></div>' : '<p class="mut sm">Nada recebido neste período.</p>'}</div>
