@@ -61,7 +61,11 @@ function aplicar(texto, { ops, cancelados, caixas, recusados = 0 }, tesouro, rev
   const P0 = JSON.parse(texto), apl0 = new Set((P0.lancamentosAplicados || []).map(String)), canc0 = new Set((P0.lancamentosCancelados || []).map(String));
   // correcao de um lancamento (o.substitui = id antigo): so entra com a antiga cancelada; se a antiga ja foi aplicada, a correcao vai para conciliar (o Comite decide); sem decisao ainda, espera
   const concNovos = [];
-  ops = ops.filter(o => { if (!o.substitui) return true; const s = String(o.substitui); if (canc0.has(s)) return true; if (apl0.has(s) && !canc0.has(String(o.id))) concNovos.push(String(o.id)); return false; });
+  const conc0 = new Set((P0.lancamentosConciliar || []).map(String));
+  // cadeia inteira (A -> B -> C): se QUALQUER antecessora ja foi aplicada ou esta em conciliacao, a correcao vai para conciliar (nunca soma em cima da aplicada)
+  ops = ops.filter(o => { if (!o.substitui) return true; const s = String(o.substitui), cad = (Array.isArray(o.cadeia) ? o.cadeia : [s]).map(String).concat(s);
+    if (cad.some(x => apl0.has(x) || conc0.has(x) || concNovos.includes(x))) { if (!canc0.has(String(o.id))) concNovos.push(String(o.id)); return false; }
+    return canc0.has(s); });
   if (concNovos.length) { const c = new Set([...(P0.lancamentosConciliar || []).map(String), ...concNovos]); texto = AL.gravarRaiz(texto, 'lancamentosConciliar', [...c]); }
   const P = JSON.parse(texto);
   const ja = new Set([...(P.lancamentosAplicados || []), ...(P.lancamentosCancelados || [])].map(String));

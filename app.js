@@ -631,12 +631,13 @@ function ativoLinha(a, T) {
 // Preço médio depois de cada evento: o da fonte (pmApos, ex.: eventos de PM do BTG) ou, se todos os preços anteriores
 // forem conhecidos, a média ponderada com custos; senão "sem dado". Nada estimado.
 function detEventos(a) {
-  const M = ((S.dados && S.dados.movimentos) || []).filter(m => m.papel === a.ticker).map(m => ({
-    data: String(m.data).slice(0, 10), q: +m.qtd || 0, tipo: m.tipo === 'incorporacao' ? 'incorporacao' : (m.tipo === 'venda' || +m.qtd < 0 ? 'venda' : 'compra'),
+  const opId = {}; for (const o of S.ops) opId[o.id] = o;
+  const M = ((S.dados && S.dados.movimentos) || []).filter(m => m.papel === a.ticker).map(m => (m.ref && opId[m.ref] && !(m.preco > 0) && opId[m.ref].preco > 0 ? { ...m, preco: +opId[m.ref].preco, taxas: m.taxas != null ? m.taxas : (+opId[m.ref].taxas || 0) } : m)).map(m => ({
+    data: String(m.data).slice(0, 10), q: (m.tipo === 'venda' ? -Math.abs(+m.qtd || 0) : +m.qtd || 0), tipo: m.tipo === 'incorporacao' ? 'incorporacao' : (m.tipo === 'venda' || +m.qtd < 0 ? 'venda' : 'compra'),
     preco: m.preco > 0 ? +m.preco : (m.total > 0 && m.qtd ? m.total / Math.abs(m.qtd) : null), taxas: +m.taxas || 0, pmApos: m.pmApos > 0 ? +m.pmApos : null, fonte: m.fonte || '', fontePm: m.fontePm || '', oficial: true }));
   const man = {}; for (const x of (S.dados && S.dados.lancManuais) || []) if (x && x.ref) man[x.ref] = x;
   ((S.dados && S.dados.movimentos) || []).forEach((m, i) => { if (m.papel === a.ticker && m.ref && man[m.ref] && !(m.preco > 0)) { const e = M.find(x => x.data === String(m.data).slice(0, 10) && x.q === +m.qtd && !x.preco); if (e) e.preco = +man[m.ref].preco; } });
-  for (const o of S.ops) if (o.ticker === a.ticker && !o.aplicado && !o.cancelando) M.push({ data: o.data, q: o.tipo === 'venda' ? -o.qtd : +o.qtd, tipo: o.tipo, preco: o.preco, taxas: o.taxas || 0, pmApos: null, fonte: 'lançamento pendente deste aparelho', oficial: false });
+  for (const o of S.ops) if (o.ticker === a.ticker && !o.aplicado && !o.cancelando) M.push({ data: o.data, q: o.tipo === 'venda' ? -Math.abs(+o.qtd) : Math.abs(+o.qtd), tipo: o.tipo, preco: o.preco, taxas: o.taxas || 0, pmApos: null, fonte: 'lançamento pendente deste aparelho', oficial: false });
   M.sort((x, y) => x.data.localeCompare(y.data) || (x.tipo === 'venda') - (y.tipo === 'venda'));
   let qtd = 0, pm = 0, conhecido = true, inicio = null;
   for (const e of M) {
@@ -646,7 +647,7 @@ function detEventos(a) {
     else { if (e.preco && conhecido) pm = (q0 * pm + e.q * e.preco + e.taxas) / (q0 + e.q); else conhecido = false; qtd += e.q; }
     if (e.pmApos) { pm = e.pmApos; conhecido = true; }
     e.qtdApos = Math.round(qtd * 1e8) / 1e8; e.pmCalc = conhecido && qtd > 0 ? pm : null;
-    if (q0 <= 1e-9 && qtd > 0) inicio = e.data; if (qtd <= 1e-9) inicio = null;
+    if (q0 <= 1e-9 && qtd > 0) inicio = e.data; if (qtd <= 1e-9) { inicio = null; pm = 0; conhecido = true; }
   }
   let ant = null; for (const e of M) { e.pmDe = ant; ant = e.pmCalc; }
   return { ev: M, inicio };
@@ -673,7 +674,8 @@ function detPosicaoHTML(a, T) {
     const lim = addMonths(today(), -12); prov12 = LV.linhas.filter(l => l.papel === a.ticker && (l.pagamento || '') >= lim).sort((x, y) => (y.pagamento || '').localeCompare(x.pagamento || '')); } } catch (e) { /* sem livro */ }
   const E = detEventos(a), ult = E.ev.length ? E.ev[E.ev.length - 1].data : null;
   const dias = E.inicio ? Math.max(0, Math.round((Date.parse(today()) - Date.parse(E.inicio)) / 864e5)) : null;
-  const pmPv = a.qtd > 0 && a.pm > 0 ? (a.qtd * a.pm * fx - provTot) / (a.qtd * fx) : null;
+  let provPos = provTot; try { const LV = livroProv(); if (LV && E.inicio) provPos = LV.linhas.filter(l => l.papel === a.ticker && l.status === 'recebido' && (l.dataCom || l.pagamento || '') >= E.inicio).reduce((q, l) => q + (l.liquido || 0), 0); } catch (e) { /* sem livro */ }
+  const pmPv = a.qtd > 0 && a.pm > 0 ? (a.qtd * a.pm * fx - provPos) / (a.qtd * fx) : null;
   const diaV = a.prev > 0 && px(a) > 0 ? a.qtd * (px(a) - a.prev) * fx : null, diaP = a.prev > 0 && px(a) > 0 ? (px(a) / a.prev - 1) * 100 : null, ib = detIbovDia();
   const liq = E.ev.filter(e => e.tipo === 'venda'), liqV = liq.length ? (liq.every(e => e.liq != null) ? liq.reduce((q, e) => q + e.liq * fx, 0) : null) : 0;
   const tot = liqV == null ? null : res + liqV + provTot;
@@ -682,7 +684,7 @@ function detPosicaoHTML(a, T) {
   const nEv = 5;
   return `<div class="pos-h"><div><span>Preço médio</span><b>${a.pm > 0 ? mo + nf(a.pm, 4) : 'sem dado'}</b></div><div><span>Preço médio c/ proventos</span><b>${pmPv != null ? mo + nf(pmPv, 4) : 'sem dado'}</b></div><div><span>Cotação</span><b>${mo}${nf(px(a) || 0, 2)}</b>${diaP != null ? `<small>${pcX(diaP)} hoje</small>` : '<small>sem variação do dia</small>'}</div></div>
     <h3>Investimento</h3><div class="dkp">${k('Saldo atual', brl(v), pc(T ? v / T * 100 : 0) + ' da carteira')}${k('Valor investido', brl(c), a.pm > 0 ? 'qtd × preço médio' : '')}${k('Quantidade', qf(a.qtd || 0))}${k('Última operação', ult ? dBR(ult) : 'sem dado')}${k('Tempo da posição', dias != null ? dias + ' dia' + (dias === 1 ? '' : 's') : 'sem dado', E.inicio ? 'desde ' + dBR(E.inicio) : '')}${k('Peso na carteira', pc(T ? v / T * 100 : 0))}</div>
-    <h3>Resultados da posição</h3><div class="dkp">${k('Resultado do dia', diaV != null ? brlS(diaV) : 'sem dado', diaP != null ? pcX(diaP) : 'sem cotação anterior')}${k('Ibovespa no dia', ib ? pcX(ib.pct) : 'sem dado', ib ? 'fechamento de ' + dBR(ib.dia) : '')}${k('Resultado aberto', brlS(res), pcX(rP))}${k('Proventos da posição', brl(provTot), 'recebidos (livro de proventos)')}${k('Resultado com proventos', brlS(res + provTot), c > 0 ? pcX((res + provTot) / c * 100) : '')}</div>
+    <h3>Resultados da posição</h3><div class="dkp">${k('Resultado do dia', diaV != null ? brlS(diaV) : 'sem dado', diaP != null ? pcX(diaP) : 'sem cotação anterior')}${k('Ibovespa no dia', ib ? pcX(ib.pct) : 'sem dado', ib ? 'fechamento de ' + dBR(ib.dia) : '')}${k('Resultado aberto', brlS(res), pcX(rP))}${k('Proventos da posição', brl(provPos), E.inicio ? 'data com desde ' + dBR(E.inicio) : 'recebidos (livro de proventos)')}${k('Resultado com proventos', brlS(res + provPos), c > 0 ? pcX((res + provPos) / c * 100) : '')}</div>
     <h3>Resultados do ativo</h3><div class="pos-tot"><span>Resultado total</span><b>${tot != null ? brlS(tot) : 'sem dado'}</b></div>
     <div class="pos-l"><div><span>Aberto</span><b>${brlS(res)}</b></div><div><span>Liquidado (vendas)</span><b>${liqV == null ? 'sem dado' : brlS(liqV)}</b></div><div><span>Proventos</span><b>${brl(provTot)}</b></div></div>
     <h3>Dividendos (12 meses)</h3>${prov12.length ? `<div class="pos-dv">${prov12.map(l => `<div class="row sp"><span>${dBR(l.pagamento)} · ${esc(nomeTipo ? nomeTipo(l.tipo) : l.tipo)}${l.status === 'a_receber' ? ' <small class="lpend">a receber</small>' : ''}</span><b>${brl(l.liquido || 0)}</b></div>`).join('')}</div>` : '<p class="sm mut">Nenhum provento deste ativo nos últimos 12 meses.</p>'}
@@ -1363,7 +1365,7 @@ function lancSimular(base, ops) {
 }
 function lancRecomputar(ativos, ops, aplicados, criar) {
   const ap = new Set(aplicados || []), por = {};
-  for (const o of ops) { o.aplicado = ap.has(o.id); o.erro = null; if (!o.aplicado && !o.cancelando) (por[o.ticker] = por[o.ticker] || []).push(o); }
+  for (const o of ops) { o.aplicado = ap.has(o.id); o.erro = null; if (!o.aplicado && !o.cancelando && !o.conciliar) (por[o.ticker] = por[o.ticker] || []).push(o); }
   for (const a of ativos) if (!por[a.ticker] && a.qtdBase !== undefined) { a.qtd = a.qtdBase; a.pm = a.pmBase; }
   for (const t of Object.keys(por)) {
     let a = ativos.find(k => k.ticker === t);
@@ -1380,11 +1382,12 @@ const lancCriar = o => mk(o.ticker, o.classe || 'acoes', '—', 0, 0, null, o.cl
 // 3) ativo que a base oficial ainda não conhece: só vai pelo canal se o robô consegue cadastrar sozinho (radar/carteira do premissas ou título do Tesouro cotado).
 // Vale por ticker até a base oficial listar o ativo (não depende da flag da operação nem do ativo local).
 const lancRefazer = () => lancRecomputar(S.ativos, S.ops, S.lancApl, lancCriar);
-const lancPend = t => S.ops.filter(o => !o.aplicado && !o.cancelando && (t == null || o.ticker === t));
+const lancPend = t => S.ops.filter(o => !o.aplicado && !o.cancelando && !o.conciliar && (t == null || o.ticker === t));
 function lancFmt(o) { const a = S.ativos.find(k => k.ticker === o.ticker), m = a && a.moeda === 'USD' ? 'US$ ' : 'R$ '; return `${dBR(o.data)} · <b>${esc(o.ticker)}</b> · ${o.tipo === 'venda' ? 'venda' : 'compra'} de ${fin(o.qtd, 8)} a ${m}${nf(o.preco, 4)}${o.taxas ? ' (taxas ' + m + nf(o.taxas) + ')' : ''}`; }
 function lancSituacao(o) {
   const cor = (v, t) => '<span style="color:var(--' + v + ')">● ' + t + '</span>';
   if (o.cancelando) return o.aplicado ? cor('bad', 'já aplicado antes do cancelamento: peça a conciliação ao Comitê') : cor('warn', 'cancelamento pendente — aguardando o Comitê confirmar');
+  if (o.conciliar) return cor('bad', 'correção de lançamento já aplicado: o Comitê precisa conferir (fora da carteira até lá)');
   if (o.erro) return '<b style="color:var(--bad)">⚠ ' + esc(o.erro) + '</b>';
   return o.aplicado ? cor('ok', 'aplicado na carteira oficial') : envMarca(o.id);
 }
@@ -1410,7 +1413,7 @@ function lancBind() {
 async function lancCopiar() {
   const P = lancPend(), cx = envCaixaPend(), canc = envCancelados(); if (!P.length && !cx && !canc.length) return toast('Nada pendente');
   P.forEach(o => { o.copiado = true; }); save();
-  const t = 'LANCAMENTOS HOLDING PP\n' + JSON.stringify({ ...(cx ? { caixa: envCaixaDados(cx) } : {}), ...(canc.length ? { cancelados: canc } : {}), ops: P.map(o => ({ id: o.id, ticker: o.ticker, tipo: o.tipo, data: o.data, qtd: o.qtd, preco: o.preco, taxas: o.taxas || 0, criadoEm: o.criadoEm, ...(o.classe ? { classe: o.classe } : {}), ...(o.moeda ? { moeda: o.moeda } : {}), ...(o.substitui ? { substitui: o.substitui } : {}), ...(lancPrecisaCadastro(o.ticker) ? { cadastrar: true } : {}) })) });
+  const t = 'LANCAMENTOS HOLDING PP\n' + JSON.stringify({ ...(cx ? { caixa: envCaixaDados(cx) } : {}), ...(canc.length ? { cancelados: canc } : {}), ops: P.map(o => ({ id: o.id, ticker: o.ticker, tipo: o.tipo, data: o.data, qtd: o.qtd, preco: o.preco, taxas: o.taxas || 0, criadoEm: o.criadoEm, ...(o.classe ? { classe: o.classe } : {}), ...(o.moeda ? { moeda: o.moeda } : {}), ...(o.substitui ? { substitui: o.substitui, cadeia: o.cadeia || [o.substitui] } : {}), ...(lancPrecisaCadastro(o.ticker) ? { cadastrar: true } : {}) })) });
   try { await navigator.clipboard.writeText(t); toast('Lançamentos copiados ✔ — cole no Comitê'); }
   catch (e) { sheet('Copie os lançamentos', `<textarea style="min-height:40vh" readonly>${esc(t)}</textarea>`, () => true); const ta = $('#sheet textarea'); ta.focus(); ta.select(); }
 }
@@ -1537,10 +1540,10 @@ function addSalvar() {
   if (r.erro) { toast(r.erro.replace(/<[^>]+>/g, '')); return; }
   if (r.dup && !f.confirmaDup) { f.confirmaDup = true; toast('Lançamento igual já existe: toque de novo para confirmar'); return; }
   const old = f.corrige ? S.ops.find(o => o.id === f.corrige) : null;
-  if (f.corrige && (!old || old.aplicado || old.cancelando)) { toast('Esse lançamento já entrou na base oficial (ou está sendo cancelado): para corrigir, avise o Comitê.'); return; }
+  if (f.corrige && (!old || old.aplicado || old.cancelando || old.conciliar)) { toast('Esse lançamento já entrou na base oficial (ou está sendo cancelado): para corrigir, avise o Comitê.'); return; }
   const op = { id: 'op-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), ticker: f.ticker, tipo: f.tipo, data: f.data, qtd: lancRnd(r.qtd, 8), preco: r.preco, taxas: r.custos, criadoEm: new Date().toISOString() };
   if (f.novo) { op.classe = r.classe; op.moeda = r.moeda === 'USD' ? 'USD' : 'BRL'; }
-  if (old) { const saiu = !!(old.enviada || old.copiado || envPar()); if (saiu) op.substitui = old.id; lancDesfazer(old, true); }   // no servidor a correção só entra com a antiga cancelada
+  if (old) { const saiu = !!(old.enviada || old.copiado || envPar()); if (saiu) { op.substitui = old.id; op.cadeia = [...(old.cadeia || (old.substitui ? [old.substitui] : [])), old.id]; } lancDesfazer(old, true); }   // no servidor a correção só entra com a antiga cancelada
   S.ops.push(op); lancRefazer(); changed();
   toast((f.corrige ? 'Correção registrada' : f.tipo === 'venda' ? 'Venda registrada' : 'Compra registrada') + ' — carteira atualizada');
   envEnviar(); addSair();
@@ -1571,7 +1574,7 @@ function addFolhaAtivo() {
       (novo ? `<button data-novo="${esc(q)}" class="add-at"><span class="add-plus">＋</span><span><b>Usar “${esc(q)}”</b><small>ativo novo (não está na carteira nem no radar)</small></span></button>` : '') +
       (!v.length && !novo ? `<p class="sm mut" style="padding:12px 4px">${addF.tipo === 'venda' ? 'Nenhum ativo desse tipo na carteira para vender.' : 'Nada encontrado. Digite o ticker para lançar um ativo novo.'}</p>` : '');
     $$('[data-t]', lista).forEach(b => b.onclick = () => { addF.ticker = b.dataset.t; addF.novo = false; addF.confirmaDup = false; $('[data-x]', el).click(); addPintar(); });
-    $$('[data-novo]', lista).forEach(b => b.onclick = () => { addF.ticker = b.dataset.novo; addF.novo = true; addF.classe = addTipo(addF.tp)[2]; addF.confirmaDup = false; $('[data-x]', el).click(); addPintar(); });
+    $$('[data-novo]', lista).forEach(b => b.onclick = () => { addF.ticker = lancCanon(b.dataset.novo); addF.novo = true; addF.classe = addTipo(addF.tp)[2]; addF.confirmaDup = false; $('[data-x]', el).click(); addPintar(); });
   };
   busca.addEventListener('input', pinta); pinta(); setTimeout(() => { try { busca.focus(); } catch (e) { /* sem foco */ } }, 60);
 }
@@ -1585,7 +1588,9 @@ function lancLinhas() {
   for (const r of [...refs]) if (man[r] && man[r].idApp) refs.add(String(man[r].idApp));   // operação do app absorvida por lançamento manual do Comitê: mesma linha
   const clDe = t => { const a = S.ativos.find(k => k.ticker === t); return a ? a.classe : null; };
   const moedaDe = t => { const a = S.ativos.find(k => k.ticker === t); return a && a.moeda === 'USD' ? 'USD' : 'BRL'; };
+  const opPorId = {}; for (const o of S.ops) opPorId[o.id] = o;
   const L = M.map((m, i) => {
+    if (m.ref && opPorId[m.ref] && !(m.preco > 0) && opPorId[m.ref].preco > 0) m = { ...m, preco: +opPorId[m.ref].preco, taxas: m.taxas != null ? m.taxas : (+opPorId[m.ref].taxas || 0) };
     const q = Math.abs(+m.qtd || 0), tipo = m.tipo === 'incorporacao' ? 'incorporacao' : (m.tipo === 'venda' || +m.qtd < 0 ? 'venda' : 'compra');
     const pm = m.preco > 0 ? +m.preco : man[m.ref] && man[m.ref].preco > 0 ? +man[m.ref].preco : null;
     const tot = m.total > 0 ? +m.total : pm ? q * pm + (tipo === 'venda' ? -(+m.taxas || 0) : (+m.taxas || 0)) : null;
@@ -1745,14 +1750,26 @@ function irBaixar(R) {
   for (const b of R.secoes.bens) L.push(`${b.grupo || '??'}/${b.codigo || '??'}\t${b.ticker}\t${b.cnpj || (IR_CNPJ || {})[b.ticker] || 'CNPJ sem dado'}\t31/12/${R.anoBase - 1}: ${b.custo31dezAnterior != null ? nf(b.custo31dezAnterior, 2) : 'sem dado'}\t31/12/${R.anoBase}: ${b.custo31dez != null ? nf(b.custo31dez, 2) : 'sem dado'}\t${b.discriminacao || ''}`);
   L.push('', 'RENDIMENTOS ISENTOS'); for (const x of R.secoes.isentos) L.push(`${x.codigo || '??'}\t${x.ticker}\t${x.descricao}\t${nf(x.valor, 2)}`);
   L.push('', 'TRIBUTAÇÃO EXCLUSIVA'); for (const x of R.secoes.exclusiva) L.push(`${x.codigo || '??'}\t${x.ticker}\t${x.descricao}\t${nf(x.valor, 2)}`);
+  const mesL = (tit, M) => { L.push('', tit); if (!M.length) L.push('nenhuma venda no ano'); for (const m of M) L.push(`${m.mes}\tvendas ${m.vendas != null ? nf(m.vendas, 2) : 'sem dado'}\tlucro ${m.lucro != null ? nf(m.lucro, 2) : 'sem dado'}\t${m.isento20k ? 'isento (ate R$ 20 mil)' : ''}\tIR ${m.ir != null ? nf(m.ir, 2) : 'sem dado'}\t${m.status || ''}`); };
+  mesL('OPERACOES COMUNS / DAY TRADE', (R.secoes.operacoesComuns || {}).meses || []);
+  mesL('OPERACOES EM FII OU FIAGRO', (R.secoes.fii || {}).meses || []);
+  L.push('', 'RENDIMENTOS E GANHOS NO EXTERIOR'); const EX = R.secoes.exterior || []; if (!EX.length) L.push('nenhuma venda no ano'); for (const x of EX) L.push(`${x.data}\t${x.papel}\tqtd ${fin(x.qtd, 8)}\tvalor US$ ${x.valorUSD != null ? nf(x.valorUSD, 2) : 'sem dado'}\tganho ${x.ganho != null ? nf(x.ganho, 2) : 'a apurar (Lei 14.754/2023)'}`);
+  if (R.darf) L.push('', 'DARF', `situacao: ${R.darf.status}${R.darf.motivo ? ' - ' + R.darf.motivo : ''}`);
   L.push('', 'PASSO A PASSO', ...R.passos, '', 'AVISOS', ...R.avisos);
   const url = URL.createObjectURL(new Blob([L.join('\n')], { type: 'text/plain;charset=utf-8' })), a = document.createElement('a');
   a.href = url; a.download = `IR_${R.exercicio}_ano-base_${R.anoBase}.txt`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
 async function pDarf(box) {
-  await irCnpjs(); const ano = new Date().getFullYear(), R = irDados(ano), R0 = irDados(ano - 1);
-  const ms = [...((R0 && R0.secoes.operacoesComuns.meses) || []), ...((R0 && R0.secoes.fii.meses) || []), ...((R && R.secoes.operacoesComuns.meses) || []), ...((R && R.secoes.fii.meses) || [])].filter(m => m.ir > 0);
-  box.innerHTML = `<div class="card"><h2>DARFs</h2>${ms.length ? ms.map(m => `<div class="row sp ir-c"><span><b>${esc(mesRotA(m.mes))}</b><small>código 6015 · vence no último dia útil do mês seguinte</small></span><b>${brl(m.ir)}</b></div>`).join('') : '<p>Nenhum DARF a pagar: não há venda com imposto nos seus lançamentos.</p>'}
+  await irCnpjs(); const ano = new Date().getFullYear(), Rs = [irDados(ano - 1), irDados(ano)].filter(Boolean);
+  if (!Rs.length) { box.innerHTML = '<div class="card"><h2>DARFs</h2><p><b>Sem dado:</b> a base de movimentos ainda não carregou. Não dá para dizer se há DARF.</p></div>'; return; }
+  const ms = Rs.flatMap(R => (R.darf && R.darf.meses) || [...(R.secoes.operacoesComuns.meses || []), ...(R.secoes.fii.meses || [])]).filter(m => m.status === 'devido' || m.status === 'pendente' || m.ir > 0);
+  const st = Rs.map(R => (R.darf && R.darf.status) || 'indisponivel'), ord = ['pendente', 'devido', 'indisponivel', 'zero'], g = ord.find(s => st.includes(s)) || 'indisponivel';
+  const mot = Rs.map(R => R.darf && R.darf.motivo).filter(Boolean)[0];
+  const topo = g === 'zero' ? '<p><b>Nenhum DARF a pagar</b> no período coberto: as vendas registradas não geram imposto.</p>'
+    : g === 'indisponivel' ? `<p><b>Não dá para afirmar que não há DARF.</b> ${esc(mot || 'O histórico de movimentos não cobre o ano inteiro.')}</p>`
+    : g === 'pendente' ? '<p><b>Cálculo pendente:</b> há venda sem custo ou valor conhecido — o imposto do mês não foi calculado. Confira no extrato antes de concluir.</p>'
+    : '<p><b>Há DARF a pagar.</b></p>';
+  box.innerHTML = `<div class="card"><h2>DARFs</h2>${topo}${ms.map(m => `<div class="row sp ir-c"><span><b>${esc(mesRotA(m.mes))}</b><small>código ${m.codigo || '6015'} · vence no último dia útil do mês seguinte</small></span><b>${m.status === 'pendente' || m.ir == null ? '<span class="ptag ar">pendente</span>' : brl(m.ir)}</b></div>`).join('')}
     <p class="sm mut">Calculado das vendas registradas (movimentos). Não compensa prejuízo de meses anteriores nem o IR retido na fonte: confira antes de pagar. Incorporação (LVBI11 → HGLG11) não é venda.</p></div>`;
 }
 
@@ -1786,14 +1803,14 @@ function notifItens() {
   const LV = livroProv(); if (!LV) return [];
   const hj = today(), d30 = addMonths(hj, -1), d7 = (() => { const x = new Date(hj + 'T12:00:00'); x.setDate(x.getDate() + 7); return x.toISOString().slice(0, 10); })(), out = [];
   for (const l of LV.linhas) {
-    if (l.status === 'recebido' && l.pagamento && l.pagamento >= d30 && l.pagamento <= hj) out.push({ k: 'rec|' + l.papel + '|' + l.pagamento + '|' + l.tipo, ic: 'ok', t: `Provento recebido: ${l.papel}`, d: `${nomeTipo ? nomeTipo(l.tipo) : l.tipo} de ${brl(l.liquido || 0)} pago em ${dBR(l.pagamento)}.`, quando: l.pagamento, papel: l.papel });
-    else if (l.status === 'a_receber') out.push({ k: 'arc|' + l.papel + '|' + (l.pagamento || l.dataCom) + '|' + l.tipo, ic: 'info', t: `Provento chegando: ${l.papel}`, d: `${nomeTipo ? nomeTipo(l.tipo) : l.tipo} de ${brl(l.liquido || 0)}${l.pagamento ? ' em ' + dBR(l.pagamento) : ' (data de pagamento a definir)'}.`, quando: l.dataCom || hj, papel: l.papel });
+    if (l.status === 'recebido' && l.pagamento && l.pagamento >= d30 && l.pagamento <= hj) out.push({ k: 'rec|' + (l.chave || [l.papel, l.pagamento, l.tipo, l.liquido].join('|')), ic: 'ok', t: `Provento recebido: ${l.papel}`, d: `${nomeTipo ? nomeTipo(l.tipo) : l.tipo} de ${brl(l.liquido || 0)} pago em ${dBR(l.pagamento)}.`, quando: l.pagamento, papel: l.papel });
+    else if (l.status === 'a_receber') out.push({ k: 'arc|' + (l.chave || [l.papel, l.pagamento || l.dataCom, l.tipo, l.valorPorCota || l.liquido].join('|')), ic: 'info', t: `Provento chegando: ${l.papel}`, d: `${nomeTipo ? nomeTipo(l.tipo) : l.tipo} de ${brl(l.liquido || 0)}${l.pagamento ? ' em ' + dBR(l.pagamento) : ' (data de pagamento a definir)'}.`, quando: l.dataCom || hj, papel: l.papel });
   }
   // últimos dias de data com (anúncios oficiais de ativos que você tem, data com de hoje a 7 dias)
   try { for (const ev of (typeof eventosPE === 'function' && PEst === 'ok' ? eventosPE() : [])) {
-    if (['cancelado', 'substituido', 'pago'].includes(ev.situacao)) continue;
+    if (['cancelado', 'substituido', 'pago', 'nao_localizado'].includes(ev.situacao)) continue;
     const dc = ev.dataCom || (ev.dataEx ? diaUtilAntes(ev.dataEx) : null); if (!dc || dc < hj || dc > d7 || !S.ativos.some(a => a.ticker === ev.ticker && a.qtd > 0)) continue;
-    out.push({ k: 'dc|' + ev.ticker + '|' + dc, ic: 'warn', t: `Último dia de data com: ${ev.ticker}`, d: `Quem tiver ${ev.ticker} até ${dBR(dc)} recebe o provento anunciado${ev.valor ? ' (' + brl(+ev.valor) + ' por cota/ação)' : ''}.`, quando: dc, papel: ev.ticker });
+    out.push({ k: 'dc|' + (ev.chave || [ev.ticker, dc, ev.tipo, ev.valor].join('|')) + '|r' + (ev.revisao || ev.rev || 0), ic: 'warn', t: `Último dia de data com: ${ev.ticker}`, d: `Quem tiver ${ev.ticker} até ${dBR(dc)} recebe o provento anunciado${ev.valor ? ' (' + brl(+ev.valor) + ' por cota/ação)' : ''}.`, quando: dc, papel: ev.ticker });
   } } catch (e) { /* sem anúncios */ }
   return out.sort((a, b) => String(b.quando).localeCompare(String(a.quando)));
 }
@@ -1859,9 +1876,10 @@ function pRank(box) {
   const H = HIST, varDe = a => {
     if (rkPer === '24h') return a.prev > 0 && px(a) > 0 ? (px(a) / a.prev - 1) * 100 : null;
     const s = H && H.precos && (H.precos[a.ticker] || (a.ticker === 'BTC' ? H.precos.BTCBRL : null)); if (!s) return null;
-    const dias = H.dias, fim = dias.length - 1, alvo = rkPer === '30d' ? addMonths(dias[fim], -1) : addMonths(dias[fim], rkPer === '6m' ? -6 : -12);
+    const dias = H.dias, fim = dias.length - 1, alvo = rkPer === '30d' ? new Date(Date.parse(dias[fim] + 'T12:00:00Z') - 30 * 864e5).toISOString().slice(0, 10) : addMonths(dias[fim], rkPer === '6m' ? -6 : -12);
     if (dias[0] > alvo) return null;
     let i = dias.findIndex(d => d >= alvo); let j = fim; while (j > 0 && !(s[j] > 0)) j--; while (i < j && !(s[i] > 0)) i++;
+    if (i < 0 || (Date.parse(dias[i]) - Date.parse(alvo)) / 864e5 > 7) return null;   // série não cobre o início do período: sem dado
     return s[i] > 0 && s[j] > 0 ? (s[j] / s[i] - 1) * 100 : null;
   };
   const L = S.ativos.filter(a => a.classe !== 'caixa' && a.qtd > 0).map(a => ({ a, v: varDe(a) })).filter(x => x.v != null).sort((x, y) => y.v - x.v);
@@ -1880,6 +1898,7 @@ function pCalc(box) {
     <div id="cOut" style="margin-top:12px"></div><p class="sm mut">Taxa nominal informada por você, sem inflação e sem imposto: é uma simulação, não uma projeção da carteira.</p></div>`;
   const calc = () => {
     const ini = num($('#cI', box).value) || 0, ap = num($('#cA', box).value) || 0, ta = num($('#cT', box).value) || 0, n = Math.max(0, Math.min(60, Math.round(num($('#cN', box).value) || 0)));
+    if (!Number.isFinite(ta) || ta <= -100 || ta > 1000 || ini < 0 || ap < 0) { $('#cOut', box).innerHTML = '<p class="sm" style="color:var(--bad)">Confira os valores: a taxa precisa ser maior que −100% ao ano e os valores não podem ser negativos.</p>'; return; }
     gravarLS('hpp_calc', { ini, ap, taxa: ta, anos: n });
     const i = Math.pow(1 + ta / 100, 1 / 12) - 1, m = n * 12; let v = ini; for (let k = 0; k < m; k++) v = v * (1 + i) + ap;
     const inv = ini + ap * m;
@@ -2545,6 +2564,7 @@ function aplicarDados(j) {
     for (const o of S.ops) { if (S.lancApl.includes(o.id)) continue; const k = man.indexOf(sig(o)); if (k >= 0) { man.splice(k, 1); S.lancApl.push(o.id); } } }
   const canc = arr(j.lancamentosCancelados).map(String), conc = arr(j.lancamentosConciliar).map(String);
   S.ops = S.ops.filter(o => !canc.includes(o.id)); // cancelamento confirmado pela base oficial
+  for (const o of S.ops) o.conciliar = conc.includes(o.id) || (o.cadeia || (o.substitui ? [o.substitui] : [])).some(x => conc.includes(x) || S.lancApl.includes(x));   // correção de op já aplicada (ou em conciliação): o Comitê decide
   S.lancCancel = (S.lancCancel || []).filter(c => !canc.includes(c.id) && !conc.includes(c.id));
   S.caixaDec = j.caixaDecididos || {}; S.caixaRev = j.caixaRev || 0;
   lancRefazer();
@@ -2759,7 +2779,10 @@ async function atualizarPrecos(manual) {
 const PAR_KEY = 'hpp_par';
 let TES_CAT = [];   // títulos do Tesouro cotados (cotacoes.json): o robô cadastra sozinho
 // base oficial ainda não carregada = não bloqueia (o robô confere); carregada e sem o ticker (nem título cotado) = o Comitê cadastra antes
-const lancPrecisaCadastro = t => { const P = S.dados && S.dados.posOficial; return !!(P && P.length) && !P.some(p => p.ticker === t) && !TES_CAT.includes(t); };
+const lancUp = x => String(x || '').toUpperCase();
+const lancPrecisaCadastro = t => { const P = S.dados && S.dados.posOficial, u = lancUp(t); return !!(P && P.length) && !P.some(p => lancUp(p.ticker) === u) && !TES_CAT.some(x => lancUp(x) === u); };
+// nome canonico: titulo do Tesouro digitado em maiusculas vira o nome do catalogo ("Tesouro IPCA+ 2035"); ativo ja conhecido mantem a grafia da base
+const lancCanon = t => { const u = lancUp(t), a = S.ativos.find(k => lancUp(k.ticker) === u); return a ? a.ticker : (TES_CAT.find(x => lancUp(x) === u) || u); };
 const envPar = () => { const p = lerLS(PAR_KEY, null); return p && p.topico && p.confirmado ? p : null; };
 const idAleatorio = () => LancCanal.b64u(crypto.getRandomValues(new Uint8Array(12)));
 function aparelhoId() { let a = lerLS('hpp_ap', null); if (!a) { a = idAleatorio(); gravarLS('hpp_ap', a); } return a; }
@@ -2844,7 +2867,7 @@ async function envEnviar() {
     localStorage.setItem(KEY, JSON.stringify(S));
     await LancCanal.enviar({
       enviadoEm: agora, cancelados: canc, ...(cx ? { caixa: envCaixaDados(cx) } : {}),
-      ops: P.map(o => ({ id: o.id, ticker: o.ticker, tipo: o.tipo, data: o.data, qtd: o.qtd, preco: o.preco, taxas: o.taxas || 0, criadoEm: o.criadoEm, ...(o.classe ? { classe: o.classe } : {}), ...(o.moeda ? { moeda: o.moeda } : {}), ...(o.substitui ? { substitui: o.substitui } : {}) }))
+      ops: P.map(o => ({ id: o.id, ticker: o.ticker, tipo: o.tipo, data: o.data, qtd: o.qtd, preco: o.preco, taxas: o.taxas || 0, criadoEm: o.criadoEm, ...(o.classe ? { classe: o.classe } : {}), ...(o.moeda ? { moeda: o.moeda } : {}), ...(o.substitui ? { substitui: o.substitui, cadeia: o.cadeia || [o.substitui] } : {}) }))
     }, { topico: par.topico, chave });
     const antes = (S.envio && S.envio.ids) || {}, ids = {};
     for (const o of P) ids[o.id] = antes[o.id] || agora;

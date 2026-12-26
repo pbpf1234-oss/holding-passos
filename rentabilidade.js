@@ -63,7 +63,7 @@
       .filter(m => m.q !== 0).sort((a, b) => a.data.localeCompare(b.data));
     const ativoDe = {}; for (const a of ativos || []) if (a && a.ticker) ativoDe[a.ticker] = a;
     const vazio = { inicio: null, fim: null, dias: [], valor: [], investido: [], ganho: [], proventosAcum: [], cota: [], idx: { CDI: [], IPCA: [], IBOV: [] },
-      mensal: [], anual: [], total: null, m12: null, porAtivo: [], porClasse: {}, incluidos: [], fora: [], avisos };
+      mensal: [], anual: [], total: null, m12: null, porAtivo: [], porClasse: {}, incluidos: [], fora: [], estimados: [], avisos };
     if (!n) { avisos.push('Histórico de preços ainda não disponível.'); return vazio; }
 
     // 1) quem entra
@@ -107,6 +107,7 @@
     }
     if (depois) avisos.push(`${depois} movimento(s) depois do último pregão do histórico (${dias[n - 1]}) entraram pelo último fechamento conhecido.`);
     const fluxoMov = new Map(); // movIdx -> fluxo em R$
+    const estimados = new Set(); // papeis cujo custo em R$ nao tem PM e foi avaliado pelo fechamento do dia (estimativa)
     for (const g of Object.values(grupos)) {
       const gs = g.filter(p => ok.has(p)); if (!gs.length) continue;
       const compras = movIdx.filter(m => gs.includes(m.papel) && m.tipo !== 'incorporacao' && m.q > 0);
@@ -114,15 +115,20 @@
       const B = compras.reduce((s, m) => s + m.q * px[m.papel][m.i], 0);
       let T = 0, semPm = false;
       for (const p of gs) {
-        const a = ativoDe[p], q = a ? Number(a.qtd) || 0 : 0; if (!(q > 0)) continue; if (!(a.pm > 0)) { semPm = true; continue; }
-        if (usd.has(p)) { // custo historico em R$: PM (US$) x dolar do dia de CADA compra (inclui o que ja foi vendido; venda nao reescala)
-          const cs = compras.filter(m => m.papel === p);
-          T += cs.length ? a.pm * cs.reduce((x, m) => x + m.q * fxUSD[m.i], 0) : q * a.pm * fxUSD[n - 1];
-        } else T += q * a.pm;
+        const a = ativoDe[p], q = a ? Number(a.qtd) || 0 : 0, cs = usd.has(p) ? compras.filter(m => m.papel === p) : [];
+        // ativo em USD: custo historico em R$ = PM (US$) x soma das compras x dolar do dia de CADA compra; vale mesmo depois de zerar a posicao
+        // (q = 0) e a venda nunca reescala o custo. Sem PM: nao ha custo confiavel, vale o fechamento do dia e o papel entra em "estimados".
+        if (usd.has(p) && cs.length) {
+          if (!(a && a.pm > 0)) { semPm = true; estimados.add(p); continue; }
+          T += a.pm * cs.reduce((x, m) => x + m.q * fxUSD[m.i], 0); continue;
+        }
+        if (!(q > 0)) continue; if (!(a.pm > 0)) { semPm = true; estimados.add(p); continue; }
+        if (usd.has(p)) T += q * a.pm * fxUSD[n - 1];
+        else T += q * a.pm;
       }
       for (const m of vendas) { if (usd.has(m.papel) && compras.some(c => c.papel === m.papel)) continue; const a = ativoDe[m.papel]; T += -m.q * (a && a.pm > 0 ? a.pm : px[m.papel][m.i]); }
       const k = !semPm && B > 0 && T > 0 ? T / B : 1;
-      if (semPm) avisos.push(`${gs.join(', ')}: sem preço médio; compras avaliadas pelo fechamento do dia.`);
+      if (semPm) avisos.push(`${gs.join(', ')}: sem preço médio; compras avaliadas pelo fechamento do dia (estimativa).`);
       for (const m of compras) fluxoMov.set(m, m.q * px[m.papel][m.i] * k);
       for (const m of vendas) fluxoMov.set(m, m.q * px[m.papel][m.i]);
     }
@@ -162,7 +168,7 @@
       return { s, V, F, D, cota, qtd, inv, prov };
     }
     const geral = serieDe(ok), s = geral.s;
-    if (s < 0) { avisos.push('Nenhum papel com histórico completo de compras e cotações.'); return { ...vazio, fora, incluidos: [...ok].sort() }; }
+    if (s < 0) { avisos.push('Nenhum papel com histórico completo de compras e cotações.'); return { ...vazio, fora, incluidos: [...ok].sort(), estimados: [...estimados].sort() }; }
 
     // 4) indices na mesma base
     const cdi = H.cdi || {}, ipca = H.ipca || {}, cdiDias = Object.keys(cdi).sort();
@@ -226,7 +232,7 @@
       inicio: D_[0], fim, dias: D_, valor: valA.map(r2), investido: invA.map(r2), ganho: valA.map((v, k) => r2(v + provA[k] - invA[k])), proventosAcum: provA.map(r2),
       cota: cotaA.map(r6), idx: { CDI: idx.CDI.map(r6), IPCA: idx.IPCA.map(r6), IBOV: idx.IBOV.map(r6) },
       mensal, anual, total: bloco(0, m - 1), m12: { desde: D_[b12], ...bloco(b12, m - 1) },
-      porAtivo, porClasse, incluidos: [...ok].sort(), fora, avisos
+      porAtivo, porClasse, incluidos: [...ok].sort(), fora, estimados: [...estimados].sort(), avisos
     };
   }
 

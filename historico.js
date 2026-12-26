@@ -153,8 +153,8 @@ async function main() {
   }
 
   // Tesouro Direto: PU de venda (manha) diario da base oficial do Tesouro Transparente, para os titulos com posicao
-  const movT = new Set((dados.movimentos || []).map(m => m && m.papel).filter(Boolean));   // titulo vendido inteiro continua com serie (rentabilidade do periodo)
-  const titulos = (dados.ativos || []).filter(a => a.classe === 'tesouro' && (Number(a.qtd) > 0 || movT.has(a.ticker))).map(a => a.ticker);
+  const movT = new Set((dados.movimentos || []).map(m => m && m.papel).filter(Boolean).map(p => String(p).toUpperCase()));   // titulo vendido inteiro continua com serie (rentabilidade do periodo)
+  const titulos = (dados.ativos || []).filter(a => a.classe === 'tesouro' && (Number(a.qtd) > 0 || movT.has(String(a.ticker).toUpperCase()))).map(a => a.ticker);
   if (titulos.length) {
     try {
       const c = new AbortController(), to = setTimeout(() => c.abort(), 120000); let txt;

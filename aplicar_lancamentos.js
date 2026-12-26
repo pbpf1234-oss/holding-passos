@@ -242,7 +242,7 @@ function aplicarNoTexto(texto, ops, { tesouro } = {}) {
   if (novos.length) {
     const mov = Array.isArray(P.movimentos) ? P.movimentos.slice() : [];
     for (const o of novos) if (o.tipo === 'compra' || o.tipo === 'venda')
-      mov.push({ data: o.data, papel: String(o.ticker).toUpperCase(), qtd: rnd((o.tipo === 'venda' ? -1 : 1) * +o.qtd, 8), tipo: o.tipo, fonte: 'app (canal de lancamentos)', ref: String(o.id) });
+      mov.push({ data: o.data, papel: /^tesouro /i.test(String(o.ticker)) ? String(o.ticker) : String(o.ticker).toUpperCase(), qtd: rnd((o.tipo === 'venda' ? -1 : 1) * +o.qtd, 8), tipo: o.tipo, ...(+o.preco > 0 ? { preco: rnd(+o.preco, 8), taxas: rnd(+o.taxas || 0, 2) } : {}), ...(o.moeda === 'USD' ? { moeda: 'USD' } : {}), fonte: 'app (canal de lancamentos)', ref: String(o.id) });
     texto = gravarRaiz(texto, 'movimentos', mov);
   }
   if (ids.length) {

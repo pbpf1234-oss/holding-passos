@@ -77,15 +77,15 @@ test('sintetico: venda real com isencao de R$ 20 mil e sem isencao; FII 20%; inc
       { data: '2026-06-10', papel: 'FFFF11', qtd: -10, tipo: 'venda', preco: 120 },              // lucro 200 -> 20% = 40
       { data: '2026-07-01', papel: 'AAAA3', qtd: 5, tipo: 'incorporacao' }] };
   const r = IR.montar({ dados: d, anoBase: 2026 }), oc = r.secoes.operacoesComuns.meses, ff = r.secoes.fii.meses;
-  assert.deepEqual(oc.find(m => m.mes === '2026-03'), { mes: '2026-03', vendas: 1500, lucro: 1000, isento20k: true, ir: 0 });
-  assert.deepEqual(oc.find(m => m.mes === '2026-05'), { mes: '2026-05', vendas: 25000, lucro: 15000, isento20k: false, ir: 2250 });
-  assert.deepEqual(ff, [{ mes: '2026-06', vendas: 1200, lucro: 200, isento20k: false, ir: 40 }]);
+  assert.deepEqual(oc.find(m => m.mes === '2026-03'), { mes: '2026-03', vendas: 1500, lucro: 1000, isento20k: true, ir: 0, status: 'zero' });
+  assert.deepEqual(oc.find(m => m.mes === '2026-05'), { mes: '2026-05', vendas: 25000, lucro: 15000, isento20k: false, ir: 2250, status: 'devido' });
+  assert.deepEqual(ff, [{ mes: '2026-06', vendas: 1200, lucro: 200, isento20k: false, ir: 40, status: 'devido' }]);
   assert.equal(oc.length, 2, 'incorporacao nao cria mes');
 });
 test('sintetico: venda sem preco = null + aviso (nada estimado); sem livro = aviso', () => {
   const d = { dataBase: '2026-12-31', ativos: [A({ ticker: 'CCCC3', qtd: 0, pm: 10 })], movimentos: [{ data: '2025-01-10', papel: 'CCCC3', qtd: 10, tipo: 'compra' }, { data: '2026-02-10', papel: 'CCCC3', qtd: -10, tipo: 'venda' }] };
   const r = IR.montar({ dados: d, anoBase: 2026 });
-  assert.deepEqual(r.secoes.operacoesComuns.meses[0], { mes: '2026-02', vendas: null, lucro: null, isento20k: null, ir: null });
+  assert.deepEqual(r.secoes.operacoesComuns.meses[0], { mes: '2026-02', vendas: null, lucro: null, isento20k: null, ir: null, status: 'pendente' });
   assert.ok(r.avisos.some(a => /livroProventos nao informado/.test(a)));
 });
 test('sintetico: ativo USD com cambio de compra converte; amortizacao e a_receber ficam fora; JCP estimado avisa', () => {
@@ -104,4 +104,38 @@ test('sintetico: ativo USD com cambio de compra converte; amortizacao e a_recebe
 });
 test('modulo puro: sem efeitos colaterais nas entradas', () => {
   const copia = JSON.stringify(dados); IR.montar({ dados, livroProventos: livro, anoBase: 2026, cnpjs }); assert.equal(JSON.stringify(dados), copia);
+});
+
+// ───────── DARF: status explicito (zero / pendente / indisponivel) ─────────
+const dsint = (ativos, movimentos) => ({ dataBase: '2026-12-31', ativos, movimentos });
+test('[DARF-zero] venda isenta (<= R$ 20 mil) com custo conhecido e historico desde janeiro: status "zero" comprovado, codigo 6015', () => {
+  const d = dsint([A({ ticker: 'AAAA3', qtd: 50, pm: 10 })], [{ data: '2026-01-05', papel: 'AAAA3', qtd: 100, tipo: 'compra', preco: 10 }, { data: '2026-03-10', papel: 'AAAA3', qtd: -50, tipo: 'venda', preco: 30 }]);
+  const r = IR.montar({ dados: d, anoBase: 2026 });
+  assert.equal(r.darf.status, 'zero'); assert.equal(r.darf.codigo, '6015');
+  assert.deepEqual(r.darf.meses, [{ mes: '2026-03', status: 'zero', ir: 0, codigo: '6015' }]);
+  assert.equal(r.darf.motivo, null);
+  const sem = IR.montar({ dados: dsint([A({ ticker: 'AAAA3', qtd: 10, pm: 10 })], [{ data: '2026-01-05', papel: 'AAAA3', qtd: 10, tipo: 'compra', preco: 10 }]), anoBase: 2026 });
+  assert.equal(sem.darf.status, 'zero', 'historico completo e nenhuma venda = zero comprovado'); assert.deepEqual(sem.darf.meses, []);
+});
+test('[DARF-pendente] venda sem custo/valor conhecido: ir null e status "pendente" (nunca "sem DARF")', () => {
+  const d = dsint([A({ ticker: 'CCCC3', qtd: 0, pm: 10 })], [{ data: '2026-01-10', papel: 'CCCC3', qtd: 10, tipo: 'compra' }, { data: '2026-02-10', papel: 'CCCC3', qtd: -10, tipo: 'venda' }]);
+  const r = IR.montar({ dados: d, anoBase: 2026 });
+  assert.equal(r.darf.status, 'pendente'); assert.deepEqual(r.darf.meses, [{ mes: '2026-02', status: 'pendente', ir: null, codigo: '6015' }]);
+  assert.ok(r.avisos.some(a => /DARF pendente/.test(a)));
+  // venda de ETF na B3 (nao calculada aqui) tambem e pendente
+  const e = IR.montar({ dados: dsint([{ ticker: 'EEEE11', classe: 'etfs', moeda: 'BRL', qtd: 0, pm: 10 }], [{ data: '2026-01-10', papel: 'EEEE11', qtd: 1, tipo: 'compra', preco: 10 }, { data: '2026-04-10', papel: 'EEEE11', qtd: -1, tipo: 'venda', preco: 12 }]), anoBase: 2026 });
+  assert.equal(e.darf.status, 'pendente'); assert.equal(e.darf.meses[0].mes, '2026-04');
+  // pendente de um mes nao e escondido por mes devido em outro
+  const mix = IR.montar({ dados: dsint([A({ ticker: 'BBBB3', qtd: 0, pm: 10 }), A({ ticker: 'CCCC3', qtd: 0, pm: 10 })], [
+    { data: '2026-01-10', papel: 'BBBB3', qtd: 1000, tipo: 'compra', preco: 10 }, { data: '2026-05-10', papel: 'BBBB3', qtd: -1000, tipo: 'venda', preco: 25 },
+    { data: '2026-01-10', papel: 'CCCC3', qtd: 10, tipo: 'compra' }, { data: '2026-06-10', papel: 'CCCC3', qtd: -10, tipo: 'venda' }]), anoBase: 2026 });
+  assert.deepEqual(mix.darf.meses.map(m => [m.mes, m.status]), [['2026-05', 'devido'], ['2026-06', 'pendente']]); assert.equal(mix.darf.status, 'pendente');
+});
+test('[DARF-indisponivel] sem movimentos ou movimentos que comecam tarde (dados reais comecam em outubro): "indisponivel", nunca "zero"', () => {
+  const nenhum = IR.montar({ dados: dsint([A({ ticker: 'AAAA3', qtd: 10, pm: 10 })], []), anoBase: 2026 });
+  assert.equal(nenhum.darf.status, 'indisponivel'); assert.deepEqual(nenhum.darf.meses, []); assert.match(nenhum.darf.motivo, /sem movimentos/);
+  assert.equal(IR.montar({ anoBase: 2026 }).darf.status, 'indisponivel');
+  assert.equal(real.darf.status, 'indisponivel'); assert.match(real.darf.motivo, /movimentos comecam em 2026-10/);
+  assert.ok(real.avisos.some(a => /DARF indisponivel/.test(a)));
+  assert.ok(!real.passos.some(p => /sem DARF comprovado/.test(p)), 'nao pode afirmar "sem DARF" sem base');
 });

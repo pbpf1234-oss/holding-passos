@@ -136,6 +136,8 @@
     const vendas = movs.filter(x => x.tipo === 'venda' && x.data.slice(0, 4) === String(anoBase));
     if (movs.some(x => x.tipo === 'incorporacao')) av('Existem incorporacoes (ex.: LVBI11 -> HGLG11): nao sao venda e ficam fora das operacoes; o custo da cota incorporada passa para a nova cota (confira o fato relevante do fundo).');
     const classeDe = {}; for (const a of ativos) classeDe[a.ticker] = a;
+    // status explicito do mes: 'zero' = IR comprovado igual a zero; 'devido' = IR calculado > 0; 'pendente' = ha venda e o IR e desconhecido (null)
+    const statusMes = ir => ir == null ? 'pendente' : ir > 0 ? 'devido' : 'zero';
     const mesesDe = (filtro, isento20k, aliq) => {
       const por = {};
       for (const v of vendas.filter(filtro)) {
@@ -152,7 +154,7 @@
         const lucro = x.vendas != null && x.custoOk ? r2(x.vendas - x.custo) : null;
         const iso = isento20k ? (x.vendas != null ? x.vendas <= LIMITE_ISENCAO_MES : null) : false;
         const ir = lucro == null || iso == null ? null : (lucro > 0 && !iso ? r2(lucro * aliq) : 0);
-        return { mes: x.mes, vendas: x.vendas, lucro, isento20k: iso, ir };
+        return { mes: x.mes, vendas: x.vendas, lucro, isento20k: iso, ir, status: statusMes(ir) };
       });
     };
     const ehBR = v => classeDe[v.papel] && classeDe[v.papel].moeda !== 'USD';
@@ -162,7 +164,24 @@
     if (exterior.length) av('Venda de ativo no exterior: apuracao anual (Lei 14.754/2023) com dolar de compra e de venda; este modulo nao calcula o ganho (null).');
     const etfBR = vendas.filter(v => ehBR(v) && classeDe[v.papel].classe === 'etfs');
     if (etfBR.length) av('Venda de ETF na B3 (15% sem isencao de R$ 20 mil): nao calculada neste modulo - apure no programa/DARF.');
-    if (!vendas.length) passos.push(`Operacoes: nenhuma venda real em ${anoBase} nos movimentos (incorporacao nao e venda) - nada a apurar no mes, sem DARF.`);
+    // ───────── DARF (codigo 6015: P&R IRPF 2026, pergunta 730) ─────────
+    const porMesDarf = {};
+    const poe = (mes, ir) => { const x = porMesDarf[mes] = porMesDarf[mes] || { mes, irs: [] }; x.irs.push(ir); };
+    for (const x of [...operacoesComuns.meses, ...fii.meses]) poe(x.mes, x.ir);
+    for (const v of etfBR) poe(v.data.slice(0, 7), null); // ETF na B3: nao calculado aqui = pendente
+    const darfMeses = Object.values(porMesDarf).sort((a, b) => a.mes.localeCompare(b.mes)).map(x => {
+      const ir = x.irs.some(i => i == null) ? null : r2(x.irs.reduce((t, i) => t + i, 0));
+      return { mes: x.mes, status: statusMes(ir), ir, codigo: '6015' };
+    });
+    const primeiroMov = movs.length ? movs.map(x => x.data).sort()[0] : null;
+    const semBase = !movs.length || (primeiroMov > anoBase + '-01-31');
+    const darf = { status: darfMeses.some(x => x.status === 'pendente') ? 'pendente' : darfMeses.some(x => x.status === 'devido') ? 'devido' : semBase ? 'indisponivel' : 'zero',
+      meses: darfMeses, codigo: '6015', cobertura: { primeiroMovimento: primeiroMov },
+      motivo: !movs.length ? 'sem movimentos: nao ha base para dizer se houve venda' : semBase ? `movimentos comecam em ${primeiroMov}: vendas de meses anteriores nao aparecem, nao da para afirmar que nao ha DARF` : null };
+    if (darf.status === 'indisponivel') av(`DARF indisponivel: ${darf.motivo}.`);
+    if (darf.status === 'pendente') av('DARF pendente: ha venda com custo ou valor desconhecido; nao conclua "sem DARF" antes de apurar.');
+    if (!vendas.length && darf.status === 'zero') passos.push(`Operacoes: nenhuma venda real em ${anoBase} nos movimentos (incorporacao nao e venda) - sem DARF comprovado.`);
+    else if (!vendas.length) passos.push(`Operacoes: nenhuma venda encontrada nos movimentos disponiveis de ${anoBase}, mas ${darf.motivo || 'a base e incompleta'} - DARF nao comprovado.`);
     else av('IR das vendas sem compensar prejuizo de meses anteriores nem IRRF "dedo-duro": confira antes de pagar o DARF.');
     if (movs.length && movs.every(x => x.data > (anoBase - 1) + '-12-31')) av(`Os movimentos comecam em ${movs.map(x => x.data).sort()[0]}: sem eles nao ha como provar o custo anterior - tenha as notas/extratos antigos.`);
 
@@ -173,7 +192,7 @@
     passos.push(`4) Codigos: fonte oficial ${FONTE.documento} (${FONTE.url}, consultada em ${FONTE.consultadoEm}); onde o codigo e null, confira no programa da Receita antes de preencher.`);
 
     return { anoBase, exercicio: anoBase + 1, fonte: FONTE, dataBase,
-      secoes: { bens, isentos, exclusiva, operacoesComuns, fii, exterior }, passos, avisos };
+      secoes: { bens, isentos, exclusiva, operacoesComuns, fii, exterior }, darf, passos, avisos };
   }
   return { montar, FONTE, CODIGOS, CODIGOS_RENDA, LIMITE_ISENCAO_MES };
 });

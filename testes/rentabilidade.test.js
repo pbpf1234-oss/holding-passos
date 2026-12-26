@@ -121,3 +121,25 @@ test('[RT-09] ativo em dolar: preco x dolar do dia; custo = qtd x PM convertido 
   perto(r.valor[r.valor.length - 1], 550, 0.01);
   perto(r.total.carteira, 10, 0.01);
 });
+
+test('[RT-USD-ZERO] USD: compra de 2 a PM 100 (fechamento 110, dolar 5): vender 1 ou vender as 2 nao muda o custo historico (1000), nem retroativamente', () => {
+  const h = { dias: ['2026-10-01', '2026-10-02', '2026-10-05'], precos: { VOO: [110, 110, 110], USDBRL: [5, 5, 5], IBOV: [1, 1, 1] }, cdi: {}, ipca: {} };
+  const compra = { data: '2026-10-02', papel: 'VOO', qtd: 2, tipo: 'compra' };
+  const um = R.calcular({ historico: h, movimentos: [compra, { data: '2026-10-05', papel: 'VOO', qtd: -1, tipo: 'venda' }], ativos: [{ ticker: 'VOO', classe: 'etfs', moeda: 'USD', qtd: 1, pm: 100 }] });
+  const dois = R.calcular({ historico: h, movimentos: [compra, { data: '2026-10-05', papel: 'VOO', qtd: -2, tipo: 'venda' }], ativos: [{ ticker: 'VOO', classe: 'etfs', moeda: 'USD', qtd: 0, pm: 100 }] });
+  for (const r of [um, dois]) { assert.deepEqual(r.incluidos, ['VOO']); assert.deepEqual(r.estimados, []); }
+  // dia da compra (indice 1 do recorte): investido = 2 x 100 x 5 = 1000 nos dois casos (e nao 1100 = fechamento)
+  const i = dois.dias.indexOf('2026-10-02');
+  perto(um.investido[um.dias.indexOf('2026-10-02')], 1000, 0.01);
+  perto(dois.investido[i], 1000, 0.01);
+  perto(dois.investido[dois.investido.length - 1], 1000 - 2 * 550, 0.01); // compra 1000 menos a venda das 2 cotas a mercado (2 x 110 x 5)
+  perto(um.investido[um.investido.length - 1], 1000 - 550, 0.01);
+});
+test('[RT-USD-SEM-PM] USD zerado e SEM PM: custo vale o fechamento do dia e o papel aparece em estimados (e em avisos)', () => {
+  const h = { dias: ['2026-10-01', '2026-10-02', '2026-10-05'], precos: { VOO: [110, 110, 110], USDBRL: [5, 5, 5], IBOV: [1, 1, 1] }, cdi: {}, ipca: {} };
+  const r = R.calcular({ historico: h, movimentos: [{ data: '2026-10-02', papel: 'VOO', qtd: 2, tipo: 'compra' }, { data: '2026-10-05', papel: 'VOO', qtd: -2, tipo: 'venda' }], ativos: [{ ticker: 'VOO', classe: 'etfs', moeda: 'USD', qtd: 0, pm: null }] });
+  assert.deepEqual(r.estimados, ['VOO']);
+  perto(r.investido[r.dias.indexOf('2026-10-02')], 1100, 0.01);
+  assert.ok(r.avisos.some(a => /VOO.*estimativa/.test(a)));
+  assert.deepEqual(R.calcular({ historico: { dias: [] }, movimentos: [], ativos: [] }).estimados, []);
+});
