@@ -227,4 +227,10 @@ Resultado final dos DY 12m (21 ativos): ABEV3 3,54 · ALZR11 10,24 · BBAS3 3,97
 
 **Pendências do dado (para o Rigel):** (1) WEGE3 tem 3 parcelas de R$ 0,4128 (pagamentos 2026, 2027 e 2028), mas o RI e as fontes de mercado mostram só a de 12/08/2026: confirmar se 2027 e 2028 existem; (2) ABEV3: JCP R$ 0,269 aprovado em 09/12/2025 sem pagamento e sem data-com: o que é?; (3) data-com ausente (só aprovação) em WEGE3 (8 eventos), ABEV3 (6), VALE3 (4), KLBN4 (2): trazer da B3; (4) cobertura oficial 2025 de ALUP4, EGIE3, PSSA3, 2026 de SAPR4 e KLBN4.
 
+---
+
+# ADENDO 8 — sem estimativa no mês corrente
+
+Regra do CEO: provento que não foi anunciado até hoje não cai mais neste mês. `PC.mapa` só gera `est` (e `dyEst`) para meses **posteriores** ao mês de `hoje`; mês corrente e meses passados da janela "ano" ficam só com recebido/anunciado/a receber. Totais, `dyMes.est` e o marcador de mês fraco usam o que sobra (mês passado vale só o realizado). Testes: EST-01 novo; MD-03/04/05/09, DY-03/04 e AJ-01 a AJ-03 passaram a usar `hoje` antes de 2026 para continuar testando a estimativa. Suíte: 439 passam, 0 falham.
+
 ## FIM DO PARECER

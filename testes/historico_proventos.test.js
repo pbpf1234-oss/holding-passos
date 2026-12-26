@@ -174,3 +174,14 @@ test('HP-18 proventos_historico.json: nenhum valor por acao absurdo (> 50% do pr
   assert.ok(comPreco > 800, 'poucos proventos com preco para conferir: ' + comPreco);
   assert.ok(!d.ativos.VALE3.eventos.some(e => e.valor > 50));
 });
+
+test('HP-19 data-com completada so com par oficial da B3 (papel, tipo, valor, aprovacao, pagamento); sem par continua null; oficial que falta entra', () => {
+  const o = e => ({ ticker: 'X', tipo: 'JCP', valor: 0.269, dataCom: null, aprovadoEm: '2025-12-09', pagamento: null, fonte: { oficial: true, nome: 'RI' }, ...e });
+  const out = { ativos: { X: { eventos: [o(), o({ valor: 0.5, aprovadoEm: '2025-01-01' })] } } };
+  const pe = [{ ticker: 'X', tipoFonte: 'JRS CAP PROPRIO', valor: 0.269, dataCom: '2025-12-18', aprovadoEm: '2025-12-09', pagamento: { tipo: 'informado', data: '2026-12-31' }, fonte: 'B3' },
+    { ticker: 'X', tipoFonte: 'DIVIDENDO', valor: 0.9, dataCom: '2025-12-18', aprovadoEm: '2025-12-09', pagamento: { tipo: 'informado', data: '2026-01-31' }, fonte: 'B3', situacao: 'aprovado' }, { ticker: 'X', tipoFonte: 'PROVENTO', valor: 3, dataCom: '2025-11-01', fonte: 'Yahoo Finance (reserva)' }];
+  const inc = AJ.incorporarOficiais(out, pe); assert.strictEqual(inc.length, 1); assert.match(inc[0], /0\.9/);
+  const r = AJ.completarDataCom(out, pe); assert.strictEqual(r.preenchidos, 1);
+  const e = out.ativos.X.eventos.find(x => x.valor === 0.269); assert.strictEqual(e.dataCom, '2025-12-18'); assert.strictEqual(e.pagamento, '2026-12-31');
+  assert.strictEqual(out.ativos.X.eventos.find(x => x.valor === 0.5).dataCom, null);
+});

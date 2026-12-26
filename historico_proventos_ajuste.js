@@ -105,11 +105,45 @@ function auditar(out, cot) {
   }
   aud.auditadoEm = new Date().toISOString(); out.auditoria = aud; return aud;
 }
+
+// Completa data-com (e pagamento, se faltar) de proventos oficiais do RI que so trazem a data da aprovacao, casando com a lista oficial da B3
+// gravada em proventos_eventos.json (mesmo papel, tipo, valor e data de aprovacao). Sem par na B3 = continua sem data-com (nunca estimada).
+function completarDataCom(out, pe) {
+  const TP = { DIVIDENDO: 'DIV', 'JRS CAP PROPRIO': 'JCP', JCP: 'JCP', DIV: 'DIV' }, n = { preenchidos: 0, pagamentos: 0, semPar: {} };
+  for (const [t, a] of Object.entries(out.ativos)) for (const e of a.eventos) {
+    if (!e.fonte || e.fonte.oficial !== true || e.dataCom || !e.aprovadoEm) continue;
+    const pg = p => p.pagamento && (p.pagamento.data || p.pagamento);
+    let c = (pe || []).filter(p => p.ticker === t && p.dataCom && p.aprovadoEm === e.aprovadoEm && (TP[p.tipoFonte] || p.tipo) === e.tipo && Math.abs(p.valor - e.valor) < 2e-4);
+    if (e.pagamento) c = c.filter(p => pg(p) === e.pagamento); else if (c.length > 1 && new Set(c.map(p => p.dataCom)).size > 1) c = [];
+    if (!c.length) { n.semPar[t] = (n.semPar[t] || 0) + 1; continue; }
+    e.dataCom = c[0].dataCom; if (c[0].dataEx) e.dataEx = e.dataEx || c[0].dataEx; e.dataComFonte = 'B3 - Empresas Listadas (lista de proventos do ISIN, via proventos_eventos.json)'; n.preenchidos++;
+    if (!e.pagamento && pg(c[0])) { e.pagamento = pg(c[0]); n.pagamentos++; }
+  }
+  return n;
+}
+
+// Eventos oficiais da lista da B3 / aviso do RI (proventos_eventos.json) que o historico ainda nao tem (ex.: declarados em dez/2025 e pagos em 2026).
+function incorporarOficiais(out, pe) {
+  const TP = { DIVIDENDO: 'DIV', 'JRS CAP PROPRIO': 'JCP', JCP: 'JCP', DIV: 'DIV', RENDIMENTO: 'RENDIMENTO', AMORTIZACAO: 'AMORTIZACAO' }, add = [];
+  for (const p of pe || []) {
+    const a = out.ativos[p.ticker]; if (!a || !p.dataCom || !TP[p.tipoFonte] || /Yahoo/i.test(p.fonte || '') || ['nao_localizado', 'substituido', 'cancelado'].includes(p.situacao)) continue;
+    if (a.eventos.some(e => Math.abs(e.valor - p.valor) < 2e-4 && (e.dataCom === p.dataCom || (e.aprovadoEm && e.aprovadoEm === p.aprovadoEm && !e.dataCom)))) continue;
+    const pg = p.pagamento && p.pagamento.tipo !== 'ate' && p.pagamento.tipo !== 'indefinido' ? (p.pagamento.data || null) : null;
+    a.eventos.push({ ticker: p.ticker, tipo: TP[p.tipoFonte], valor: p.valor, dataCom: p.dataCom, dataEx: p.dataEx || null, pagamento: pg, extraordinario: false, aprovadoEm: p.aprovadoEm || null,
+      detalhe: 'lista oficial da B3 / aviso do RI (proventos_eventos.json)' + (p.pagamento && p.pagamento.tipo === 'ate' ? '; pagamento ate ' + p.pagamento.data : ''), fonte: { nome: /^B3/.test(p.fonte) ? 'B3 - Empresas Listadas (proventos do ISIN)' : String(p.fonte).slice(0, 80), oficial: true, tipoFonte: /^B3/.test(p.fonte) ? undefined : 'RI da empresa', link: 'https://sistemaswebb3-listados.b3.com.br/', lidoEm: new Date().toISOString() } });
+    add.push(`${p.ticker} ${TP[p.tipoFonte]} ${p.valor} com ${p.dataCom}`);
+  }
+  for (const a of Object.values(out.ativos)) a.eventos.sort((x, y) => String(x.dataCom || x.aprovadoEm || x.dataEx || '').localeCompare(String(y.dataCom || y.aprovadoEm || y.dataEx || '')));
+  return add;
+}
 async function aplicarAjustes(out, tickers, log = () => {}) {
   const cad = JSON.parse(fs.readFileSync(path.join(DIR, 'proventos_cadastro.json'), 'utf8').replace(/^﻿/, '')).ativos;
   const ctx = { fetch: (u, o) => fetch(u, { ...o, headers: { ...(o && o.headers), 'User-Agent': UA } }), tel: {} };
   out.ri = out.ri || { fontes: {}, falhas: {} }; out.ri.eventosSocietarios = out.ri.eventosSocietarios || {}; out.ri.eventosSocietariosFalhas = {};
   const hoje = new Date().toISOString().slice(0, 10);
+  let pe = []; try { pe = JSON.parse(fs.readFileSync(path.join(DIR, 'proventos_eventos.json'), 'utf8').replace(/^\ufeff/, '')).eventos || []; } catch (e) { /* sem a lista da B3 */ }
+  const inc = incorporarOficiais(out, pe); out.ri.incorporadosDaLista = inc; log('incorporados da lista oficial: ' + (inc.join('; ') || 'nenhum'));
+  const dc = completarDataCom(out, pe); out.ri.dataComCompletada = dc; log(`data-com completada pela B3: ${dc.preenchidos} evento(s), ${dc.pagamentos} pagamento(s); sem par (RI sem data-com): ${JSON.stringify(dc.semPar)}`);
   for (const t of tickers) {
     const a = out.ativos[t]; if (!a) continue;
     let evs = null; const c = cad[t];
@@ -128,7 +162,7 @@ async function aplicarAjustes(out, tickers, log = () => {}) {
   out.ri.ajusteMetodo = 'valorAjustado = valor / fatorAjuste (por acao/cota de hoje); fatorAjuste = produto dos multiplicadores (desdobramento/bonificacao: 1 + percentual B3/100) dos eventos com data >= data-com do provento; sem confirmacao oficial = null';
   return out;
 }
-module.exports = { auditar, precoDoMes, eventosDaB3, ajustarEvento, resumirAnos, aplicarAjustes };
+module.exports = { incorporarOficiais, completarDataCom, auditar, precoDoMes, eventosDaB3, ajustarEvento, resumirAnos, aplicarAjustes };
 if (require.main === module) (async () => {
   const arq = path.join(DIR, 'proventos_historico.json'), out = JSON.parse(fs.readFileSync(arq, 'utf8')), pedidos = process.argv.slice(2).map(s => s.toUpperCase());
   const tick = Object.keys(out.ativos).filter(t => !pedidos.length || pedidos.includes(t));

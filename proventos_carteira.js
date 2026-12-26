@@ -287,7 +287,9 @@
         if (l.extraordinario) c.extra.push(itemDe(l)); else if (l.status === 'recebido') c.rec.push(itemDe(l)); else c.anun.push(itemDe(l));
       }
       const ch = cotacaoHoje(p);
+      // estimativa so de mes SEGUINTE ao corrente em diante (provento nao anunciado ate hoje nao cai mais no mes corrente nem em meses passados)
       if (!semHist) for (const m of meses) {
+        if (m <= hoje.slice(0, 7)) continue;
         const e = estDe(p, m.slice(5, 7));
         if (e) { e.dyEst = ch ? pct4(e.brutoPorAcao / ch.preco) : null; e.dyEstBase = ch ? { preco: ch.preco, data: ch.data, fonte: ch.fonte } : null; e.dyEstimativa = true; cell(m).est = e; }
       }
