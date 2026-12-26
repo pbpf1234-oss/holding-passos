@@ -1648,11 +1648,25 @@ function addTipoDe(a) {
   return 'outros';
 }
 let addF = null;   // estado do formulário aberto
+// vírgula automática (pedido do dono 26/12/2026): digita só números, a vírgula anda da direita para a esquerda; colar número formatado também funciona
+function addCasasQ() {
+  const f = addF; if (!f) return 0; const a = S.ativos.find(k => k.ticker === f.ticker), t = addTipo(f.tp), cl = a ? a.classe : (t[2] || f.classe), mo = addMoeda();
+  if (cl === 'cripto' || mo === 'USD') return 8; if (cl === 'tesouro') return 2; return 0;   // ações/FIIs/ETFs da B3: quantidade inteira
+}
+function mascDec(v, casas) {
+  const d = String(v ?? '').replace(/\D/g, '').replace(/^0+(?=\d)/, ''); if (!d || /^0+$/.test(d)) return '';
+  if (!casas) return d;   // inteiro sem ponto de milhar (num() leria 1.000 como 1)
+  const p = d.padStart(casas + 1, '0'), ip = p.slice(0, -casas).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return ip + ',' + p.slice(-casas);
+}
+const fmtDec = (n, casas) => (n == null || !(n > 0)) ? '' : mascDec(Math.round(n * 10 ** casas), casas);   // número → texto do campo
+function addRemascarar() { const f = addF; if (!f) return; const q = num(f.qtd), cq = addCasasQ(); f.qtd = q > 0 ? fmtDec(cq ? q : Math.round(q), cq) : ''; }
 function addAbrir(pre = {}) {
   const a = pre.ticker ? S.ativos.find(k => k.ticker === pre.ticker) : null;
   addF = { tipo: pre.tipo || 'compra', tp: pre.tp || addTipoDe(a), ticker: a ? a.ticker : (pre.ticker || ''), novo: !!(pre.ticker && !a), classe: pre.classe || (a ? a.classe : null),
     data: pre.data || today(), qtd: pre.qtd != null ? String(pre.qtd).replace('.', ',') : '', preco: pre.preco != null ? String(pre.preco).replace('.', ',') : '', custos: pre.taxas ? String(pre.taxas).replace('.', ',') : '',
     corrige: pre.corrige || null, confirmaDup: false };
+  addF.qtd = pre.qtd != null ? fmtDec(+pre.qtd, addCasasQ() || (+pre.qtd % 1 ? 8 : 0)) : ''; addF.preco = pre.preco != null ? fmtDec(+pre.preco, 2) : ''; addF.custos = pre.taxas ? fmtDec(+pre.taxas, 2) : '';
   let pg = $('#addPg');
   if (!pg) { pg = document.createElement('div'); pg.id = 'addPg'; pg.className = 'addpg'; pg.setAttribute('role', 'dialog'); pg.setAttribute('aria-modal', 'true'); pg.setAttribute('aria-label', 'Adicionar ativo'); document.body.appendChild(pg); }
   addPintar(); pg.hidden = false; document.body.classList.add('addpg-on');
@@ -1692,6 +1706,8 @@ function addLer() {
   const igual = o => o.ticker === f.ticker && o.tipo === f.tipo && o.data === f.data && Math.abs((+o.qtd || 0) - qtd) < 1e-9 && o.id !== f.corrige && !o.cancelando;
   const naBase = (S.dados && S.dados.movimentos || []).some(m => m.papel === f.ticker && (m.tipo || 'compra') === f.tipo && String(m.data).slice(0, 10) === f.data && Math.abs(Math.abs(+m.qtd) - qtd) < 1e-9);
   r.dup = S.ops.some(igual) || naBase;
+  const pxH = a && a.precoVivo > 0 ? a.precoVivo : a && a.preco > 0 ? a.preco : null;
+  if (pxH && preco > 0 && Math.abs(preco / pxH - 1) > 0.2) r.aviso = (r.aviso ? r.aviso + ' ' : '') + `Confira o preço: ${moeda === 'USD' ? 'US$' : 'R$'} ${nf(preco, 2)} está ${preco > pxH ? 'acima' : 'abaixo'} da cotação de hoje (${moeda === 'USD' ? 'US$' : 'R$'} ${nf(pxH, 2)}) em mais de 20%.`;
   if (lancPrecisaCadastro(f.ticker)) r.aviso = (r.aviso ? r.aviso + ' ' : '') + 'Ativo que a base oficial ainda não tem: fica registrado no aparelho e o Comitê cadastra antes de aplicar (não vai pelo envio automático).';
   return r;
 }
@@ -1708,9 +1724,9 @@ function addPintar() {
     <label class="add-l">Ativo<button class="add-in sel" data-aa>${f.ticker ? `<span class="add-tk">${logoHTML(f.ticker, 'sm')}${esc(f.ticker)}${f.novo ? ' <em>novo</em>' : ''}</span>` : '<span class="mut">Selecione um ativo</span>'}<span>›</span></button></label>
     ${precisaClasse ? `<label class="add-l">Classe na carteira<select class="add-in" id="adC">${S.classes.filter(c => c.id !== 'caixa').map(c => `<option value="${c.id}" ${c.id === f.classe ? 'selected' : ''}>${esc(c.nome)}</option>`).join('')}</select></label>` : ''}
     <div class="add-g2"><label class="add-l">${f.tipo === 'venda' ? 'Data de venda' : 'Data de compra'}<input class="add-in" type="date" id="adD" value="${esc(f.data)}" max="${today()}"></label>
-      <label class="add-l">Quantidade<input class="add-in" id="adQ" inputmode="decimal" autocomplete="off" placeholder="0" value="${esc(f.qtd)}"></label></div>
-    <div class="add-g2"><label class="add-l">Preço em ${m}<input class="add-in" id="adP" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${esc(f.preco)}"></label>
-      <label class="add-l">Outros custos<input class="add-in" id="adX" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${esc(f.custos)}"></label></div>
+      <label class="add-l">Quantidade<input class="add-in" id="adQ" inputmode="numeric" autocomplete="off" placeholder="${addCasasQ() ? mascDec('0'.repeat(addCasasQ()) + '0', addCasasQ()) || '0,' + '0'.repeat(addCasasQ()) : '0'}" value="${esc(f.qtd)}"></label></div>
+    <div class="add-g2"><label class="add-l">Preço em ${m}<input class="add-in" id="adP" inputmode="numeric" autocomplete="off" placeholder="0,00" value="${esc(f.preco)}"></label>
+      <label class="add-l">Outros custos<input class="add-in" id="adX" inputmode="numeric" autocomplete="off" placeholder="0,00" value="${esc(f.custos)}"></label></div>
     <div class="add-tot"><span>Valor total</span><b id="adT">${r.total != null ? mm + nf(r.total, 2) : mm + '0,00'}</b></div>
     <div id="adV">${addAviso(r, prev)}</div>
     <button class="btn block dark add-go" data-ago ${r.erro ? 'disabled' : ''}>${svgI('plus', '')} ${f.corrige ? 'Salvar correção' : r.dup && !f.confirmaDup ? 'Adicionar ativo' : 'Adicionar ativo'}</button>
@@ -1742,8 +1758,10 @@ function addBind() {
   $$('[data-tp]', pg).forEach(b => b.onclick = () => { f.tipo = b.dataset.tp; f.confirmaDup = false; if (f.tipo === 'venda' && f.novo) { f.ticker = ''; f.novo = false; } addPintar(); });
   $('[data-at]', pg).onclick = e => { e.preventDefault(); addFolhaTipo(); };
   $('[data-aa]', pg).onclick = e => { e.preventDefault(); addFolhaAtivo(); };
-  const liga = (id, k) => { const i = $(id, pg); if (i) i.addEventListener('input', () => { f[k] = i.value; f.confirmaDup = false; addAtualizar(); }); };
-  liga('#adD', 'data'); liga('#adQ', 'qtd'); liga('#adP', 'preco'); liga('#adX', 'custos');
+  const liga = (id, k, casas) => { const i = $(id, pg); if (i) i.addEventListener('input', () => {
+    if (casas != null) { const c = typeof casas === 'function' ? casas() : casas, v = mascDec(i.value, c); if (v !== i.value) { i.value = v; try { i.setSelectionRange(v.length, v.length); } catch (e) {} } }
+    f[k] = i.value; f.confirmaDup = false; addAtualizar(); }); };
+  liga('#adD', 'data'); liga('#adQ', 'qtd', addCasasQ); liga('#adP', 'preco', 2); liga('#adX', 'custos', 2);
   const c = $('#adC', pg); if (c) { if (!f.classe) f.classe = c.value; c.onchange = () => { f.classe = c.value; addAtualizar(); }; }
   $('[data-ago]', pg).onclick = addSalvar;
 }
@@ -1766,7 +1784,7 @@ function addSalvar() {
 function addFolhaTipo() {
   const el = sheet('Tipo de ativo', `<div class="add-list">${ADD_TIPOS.map(t => `<button data-k="${t[0]}" class="${t[0] === addF.tp ? 'on' : ''}">${esc(t[1])}${t[0] === addF.tp ? '<span>✓</span>' : ''}</button>`).join('')}</div>`, null);
   $$('[data-k]', el).forEach(b => b.onclick = () => {
-    const k = b.dataset.k; if (addF.tp !== k) { addF.tp = k; addF.ticker = ''; addF.novo = false; addF.classe = addTipo(k)[2]; }
+    const k = b.dataset.k; if (addF.tp !== k) { addF.tp = k; addF.ticker = ''; addF.novo = false; addF.classe = addTipo(k)[2]; addRemascarar(); }
     $('[data-x]', el).click(); addPintar();
   });
 }
@@ -1787,8 +1805,8 @@ function addFolhaAtivo() {
     lista.innerHTML = v.map(a => `<button data-t="${esc(a.ticker)}" class="add-at">${logoHTML(a.ticker, 'sm')}<span><b>${esc(a.ticker)}</b><small>${(a.qtd || 0) > 0 ? 'na carteira: ' + fin(a.qtd, 8).replace(/(,\d*?)0+$/, '$1').replace(/,$/, '') : 'radar (saldo zero)'}</small></span></button>`).join('') +
       (novo ? `<button data-novo="${esc(q)}" class="add-at"><span class="add-plus">＋</span><span><b>Usar “${esc(q)}”</b><small>ativo novo (não está na carteira nem no radar)</small></span></button>` : '') +
       (!v.length && !novo ? `<p class="sm mut" style="padding:12px 4px">${addF.tipo === 'venda' ? 'Nenhum ativo desse tipo na carteira para vender.' : 'Nada encontrado. Digite o ticker para lançar um ativo novo.'}</p>` : '');
-    $$('[data-t]', lista).forEach(b => b.onclick = () => { addF.ticker = b.dataset.t; addF.novo = false; addF.confirmaDup = false; $('[data-x]', el).click(); addPintar(); });
-    $$('[data-novo]', lista).forEach(b => b.onclick = () => { addF.ticker = lancCanon(b.dataset.novo); addF.novo = true; addF.classe = addTipo(addF.tp)[2]; addF.confirmaDup = false; $('[data-x]', el).click(); addPintar(); });
+    $$('[data-t]', lista).forEach(b => b.onclick = () => { addF.ticker = b.dataset.t; addF.novo = false; addF.confirmaDup = false; addRemascarar(); $('[data-x]', el).click(); addPintar(); });
+    $$('[data-novo]', lista).forEach(b => b.onclick = () => { addF.ticker = lancCanon(b.dataset.novo); addF.novo = true; addF.classe = addTipo(addF.tp)[2]; addF.confirmaDup = false; addRemascarar(); $('[data-x]', el).click(); addPintar(); });
   };
   busca.addEventListener('input', pinta); pinta(); setTimeout(() => { try { busca.focus(); } catch (e) { /* sem foco */ } }, 60);
 }
