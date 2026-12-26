@@ -135,7 +135,7 @@ Log 'validar_dados.ps1: ZERO DIVERGENCIAS'
 # ---------- commit + push ----------
 $tipo = if ($Modo -eq 'mensal') { 'Comite Mensal' } else { 'Cobertura diaria' }
 if (-not $SemPush) {
-  git add -A -- carteira_dados.json premissas.json relatorio_aporte_mensal.md 2>&1 | Out-Null
+  git add -A -- carteira_dados.json premissas.json relatorio_aporte_mensal.md conhecimento pareceres/especialistas 2>&1 | Out-Null
   git diff --cached --quiet
   if ($LASTEXITCODE -ne 0) {
     git commit -m ("Robo CIO: $tipo " + $hoje.ToString('dd/MM/yyyy')) 2>&1 | ForEach-Object { Log ('git: ' + $_) }

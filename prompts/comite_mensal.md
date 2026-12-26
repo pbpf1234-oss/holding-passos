@@ -5,6 +5,17 @@ Pasta de trabalho: {{PASTA}}. Trabalhe só nela.
 Leia `CLAUDE.md`, `01_POLICY.md`, `02_PHILOSOPHY.md`, `03_DIAGRAMA_CERRADO.md`, `premissas.json`, `carteira_dados.json`
 e o `relatorio_aporte_mensal.md` anterior (se existir).
 
+## 0.4 ESCRITÓRIO DE ESPECIALISTAS (ordem do dono, 26/12/2026) — Fase 1a, ANTES das mesas
+Leia `especialistas/README.md` (organograma e tabela de cobertura) e `especialistas/org.json`.
+1. **Fase 1a:** chame a ferramenta `Agent` uma vez por especialista, em lotes paralelos de até 8 por mensagem (contextos isolados). O briefing de cada um é o texto INTEGRAL de `especialistas/<id>.md` + a tarefa abaixo. Quem participa:
+   - sempre: os 10 de ações (`acoes-*`), os 7 de FIIs (`fii-*`) e os 4 da mesa 05 (`renda-fixa`, `etfs-exterior`, `ouro`, `bitcoin`);
+   - no Comitê Mensal também os olheiros `olheiro-acoes` e `olheiro-fiis`, e o `tributario` (IR do mês: proventos, vendas, DARF);
+   - `tributario-conferente` e `design-app` não rodam no robô (são do Maestri).
+   Tarefa de cada especialista: revisão completa dos fundamentos dos ativos da sua cobertura (seção 1), comparação com pares do Brasil e do mundo, ativo de fora melhor que o nosso (dica para ficar de olho) e recomendação convicta por ativo; ler antes e ATUALIZAR depois `conhecimento/<id>.md` (acrescentar com data e fonte, nunca apagar); gravar o parecer em `pareceres/especialistas/<id>_{{DATA_ISO}}.md` terminando com o bloco ```json e `## FIM DO PARECER`. Não editar nenhum outro arquivo.
+2. **Fase 1b (mesas):** cada mesa da seção 0.5 recebe, junto com a ordem dela, SÓ os pareceres dos especialistas da própria área (02 e 03: `acoes-*`; 04: `fii-*`; 05: `renda-fixa`, `etfs-exterior`, `ouro`, `bitcoin`). Uma mesa não vê o parecer de outra mesa antes da Fase 2 (isolamento mantido).
+3. **Olheiros:** as dicas (Farol e Bussola) vão para o card 06 contestar e, aprovadas, para `carteira_dados.json` → `ideias` (no início; no máximo 30): `{ "id", "data": "{{DATA_ISO}}", "ticker", "classe", "setor", "olheiro", "oQue", "porQueAgora", "melhoraFrente", "risco", "preco", "dataPreco", "multiplos", "cerrado", "fontes": [], "advogado" }`. Ideia é para o dono ficar de olho: NUNCA entra em `premissas.json`, no radar com meta nem no plano de aporte.
+4. Se um especialista falhar, registre no boletim quem falhou e siga com os demais; se a ferramenta `Agent` inteira falhar, ABORTE sem alterar arquivos.
+
 ## 0.5 ARQUITETURA MULTI-AGENTES OBRIGATÓRIA (leia a seção "Arquitetura Multi-Agentes" do `CLAUDE.md`)
 Você, CEO, está **PROIBIDO de fazer a análise fundamentalista sozinho**. As seções 1 e 2 abaixo são executadas pelos subagentes:
 1. **Fase 1:** na MESMA mensagem, chame a ferramenta `Agent` quatro vezes em paralelo (contextos isolados, sem passar opinião sua nem de outro), usando como briefing `prompts/ordem_02_qualitativo.md`, `ordem_03_valuation.md`, `ordem_04_fiis.md` e `ordem_05_macro.md` (mesmos 4 papéis dos cards 02-05 do Maestri: Buffett & Cerrado; Valuation & Quant com margem dinâmica; FIIs Papel & Tijolo da Carteira Ideal de 19; Macro, ETFs da B3 e RF anticíclica).

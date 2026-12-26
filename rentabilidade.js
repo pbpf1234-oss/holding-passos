@@ -59,7 +59,8 @@
   // ─────────── calculo ───────────
   function calcular({ historico, movimentos, ativos, proventos }) {
     const H = historico || {}, dias = Array.isArray(H.dias) ? H.dias : [], n = dias.length, avisos = [];
-    const movs = (movimentos || []).filter(m => m && m.papel && m.data).map(m => ({ data: String(m.data).slice(0, 10), papel: m.papel, q: qtdSinal(m), tipo: m.tipo || 'compra', preco: Number(m.preco) || null, taxas: Number(m.taxas) || 0, total: Number(m.total) || null, cambio: Number(m.cambio) || null }))
+    const canon = {}; for (const a of ativos || []) if (a && a.ticker) canon[String(a.ticker).toUpperCase()] = a.ticker;   // movimento antigo em maiusculas (ex.: TESOURO IPCA+ 2035) = mesmo papel da posicao
+    const movs = (movimentos || []).filter(m => m && m.papel && m.data).map(m => ({ data: String(m.data).slice(0, 10), papel: canon[String(m.papel).toUpperCase()] || m.papel, q: qtdSinal(m), tipo: m.tipo || 'compra', preco: Number(m.preco) || null, taxas: Number(m.taxas) || 0, total: Number(m.total) || null, cambio: Number(m.cambio) || null }))
       .filter(m => m.q !== 0).sort((a, b) => a.data.localeCompare(b.data));
     const ativoDe = {}; for (const a of ativos || []) if (a && a.ticker) ativoDe[a.ticker] = a;
     const vazio = { inicio: null, fim: null, dias: [], valor: [], investido: [], ganho: [], proventosAcum: [], cota: [], idx: { CDI: [], IPCA: [], IBOV: [] },

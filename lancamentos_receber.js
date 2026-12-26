@@ -58,7 +58,7 @@ async function juntar(mensagens, chave) {
 // Aplica no texto do premissas.json. Com QUALQUER falha, o workflow nao publica nada deste lote.
 function aplicar(texto, { ops, cancelados, caixas, recusados = 0 }, tesouro, revCaixa = 0) {
   const can = AL.registrarCancelados(texto, [...cancelados]); texto = can.texto;
-  const ds = AL.decidirSubstituicoes(texto, ops); texto = ds.texto; ops = ds.ops;
+  const ds = AL.decidirSubstituicoes(texto, ops); texto = ds.texto; ops = ds.ops;   // linhagem, dedupe e conciliacao (regra unica)
   const P = JSON.parse(texto);
   const ja = new Set([...(P.lancamentosAplicados || []), ...(P.lancamentosCancelados || [])].map(String));
   const porTicker = new Map();
@@ -71,7 +71,7 @@ function aplicar(texto, { ops, cancelados, caixas, recusados = 0 }, tesouro, rev
     } catch (e) { falhas++; }
   }
   const k = AL.decidirCaixas(texto, caixas, revCaixa); texto = k.texto;
-  return { texto, aplicados, falhas, cadastrados, cancelados: can.novos, conciliar: can.conciliar, caixa: k.aplicado, conflitos: k.conflitos };
+  return { texto, aplicados, falhas, cadastrados, cancelados: can.novos, conciliar: (can.conciliar || 0) + ds.conciliar, aguardando: ds.aguardando, caixa: k.aplicado, conflitos: k.conflitos };
 }
 
 // Log e mensagem de commit sao publicos: so categorias e contagens.

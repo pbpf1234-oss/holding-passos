@@ -674,7 +674,7 @@ function detPosicaoHTML(a, T) {
     const lim = addMonths(today(), -12); prov12 = LV.linhas.filter(l => l.papel === a.ticker && (l.pagamento || '') >= lim).sort((x, y) => (y.pagamento || '').localeCompare(x.pagamento || '')); } } catch (e) { /* sem livro */ }
   const E = detEventos(a), ult = E.ev.length ? E.ev[E.ev.length - 1].data : null;
   const dias = E.inicio ? Math.max(0, Math.round((Date.parse(today()) - Date.parse(E.inicio)) / 864e5)) : null;
-  let provPos = provTot, provIncerto = false; try { const LV = livroProv(); if (LV && E.inicio) { const ls = LV.linhas.filter(l => l.papel === a.ticker && l.status === 'recebido');
+  let provPos = provTot, provIncerto = !E.inicio && provTot > 0; try { const LV = livroProv(); if (LV && E.inicio) { const ls = LV.linhas.filter(l => l.papel === a.ticker && l.status === 'recebido');
     provPos = ls.filter(l => l.dataCom && l.dataCom >= E.inicio).reduce((q, l) => q + (l.liquido || 0), 0);
     provIncerto = ls.some(l => !l.dataCom && (l.pagamento || '') >= E.inicio); } } catch (e) { /* sem livro */ }   // crédito sem data com depois do início: não dá para saber de qual posição é
   const pmPv = a.qtd > 0 && a.pm > 0 && !provIncerto ? (a.qtd * a.pm * fx - provPos) / (a.qtd * fx) : null;
@@ -686,7 +686,7 @@ function detPosicaoHTML(a, T) {
   const nEv = 5;
   return `<div class="pos-h"><div><span>Preço médio</span><b>${a.pm > 0 ? mo + nf(a.pm, 4) : 'sem dado'}</b></div><div><span>Preço médio c/ proventos</span><b>${pmPv != null ? mo + nf(pmPv, 4) : 'sem dado'}</b></div><div><span>Cotação</span><b>${mo}${nf(px(a) || 0, 2)}</b>${diaP != null ? `<small>${pcX(diaP)} hoje</small>` : '<small>sem variação do dia</small>'}</div></div>
     <h3>Investimento</h3><div class="dkp">${k('Saldo atual', brl(v), pc(T ? v / T * 100 : 0) + ' da carteira')}${k('Valor investido', brl(c), a.pm > 0 ? 'qtd × preço médio' : '')}${k('Quantidade', qf(a.qtd || 0))}${k('Última operação', ult ? dBR(ult) : 'sem dado')}${k('Tempo da posição', dias != null ? dias + ' dia' + (dias === 1 ? '' : 's') : 'sem dado', E.inicio ? 'desde ' + dBR(E.inicio) : '')}${k('Peso na carteira', pc(T ? v / T * 100 : 0))}</div>
-    <h3>Resultados da posição</h3><div class="dkp">${k('Resultado do dia', diaV != null ? brlS(diaV) : 'sem dado', diaP != null ? pcX(diaP) : 'sem cotação anterior')}${k('Ibovespa no dia', ib ? pcX(ib.pct) : 'sem dado', ib ? 'fechamento de ' + dBR(ib.dia) : '')}${k('Resultado aberto', brlS(res), pcX(rP))}${k('Proventos da posição', brl(provPos), provIncerto ? 'há crédito sem data com: confira no extrato' : E.inicio ? 'data com desde ' + dBR(E.inicio) : 'recebidos (livro de proventos)')}${k('Resultado com proventos', brlS(res + provPos), c > 0 ? pcX((res + provPos) / c * 100) : '')}</div>
+    <h3>Resultados da posição</h3><div class="dkp">${k('Resultado do dia', diaV != null ? brlS(diaV) : 'sem dado', diaP != null ? pcX(diaP) : 'sem cotação anterior')}${k('Ibovespa no dia', ib ? pcX(ib.pct) : 'sem dado', ib ? 'fechamento de ' + dBR(ib.dia) : '')}${k('Resultado aberto', brlS(res), pcX(rP))}${k('Proventos da posição', provIncerto && !E.inicio ? 'sem dado' : brl(provPos), provIncerto ? (E.inicio ? 'há crédito sem data com: confira no extrato' : 'sem data de início da posição') : E.inicio ? 'data com desde ' + dBR(E.inicio) : 'recebidos (livro de proventos)')}${k('Resultado com proventos', brlS(res + provPos), c > 0 ? pcX((res + provPos) / c * 100) : '')}</div>
     <h3>Resultados do ativo</h3><div class="pos-tot"><span>Resultado total</span><b>${tot != null ? brlS(tot) : 'sem dado'}</b></div>
     <div class="pos-l"><div><span>Aberto</span><b>${brlS(res)}</b></div><div><span>Liquidado (vendas)</span><b>${liqV == null ? 'sem dado' : brlS(liqV)}</b></div><div><span>Proventos</span><b>${brl(provTot)}</b></div></div>
     <h3>Dividendos (12 meses)</h3>${prov12.length ? `<div class="pos-dv">${prov12.map(l => `<div class="row sp"><span>${dBR(l.pagamento)} · ${esc(nomeTipo ? nomeTipo(l.tipo) : l.tipo)}${l.status === 'a_receber' ? ' <small class="lpend">a receber</small>' : ''}</span><b>${brl(l.liquido || 0)}</b></div>`).join('')}</div>` : '<p class="sm mut">Nenhum provento deste ativo nos últimos 12 meses.</p>'}
@@ -1674,6 +1674,7 @@ const MAIS = [
   ['agenda', 'Agenda de dividendos', 'Data com e pagamento dos seus ativos', 'M5 5h14v15H5zM5 9h14M9 3v4M15 3v4'],
   ['notif', 'Notificações', 'Proventos recebidos, chegando e data com', 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20h4'],
   ['metas', 'Metas', 'Objetivos de proventos e patrimônio', 'M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 11a1 1 0 1 0 1 1M14 10l7-7'],
+  ['ideias', 'Ideias dos olheiros', 'O que você pode estar deixando passar', 'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z'],
   ['rank', 'Rankings', 'Altas e baixas da sua carteira', 'M5 20V10M12 20V4M19 20v-7'],
   ['calc', 'Calculadora', 'Juros compostos com aporte mensal', 'M6 3h12v18H6zM9 7h6M9 12h1M14 12h1M9 16h1M14 16h1'],
   ['cfg', 'Configurações', 'Tema, cotações, backup e % ideal', 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19 12l2-1-2-4-2 1-2-1V5h-4v2l-2 1-2-1-2 4 2 1v2l-2 1 2 4 2-1 2 1v2h4v-2l2-1 2 1 2-4-2-1z']
@@ -1687,7 +1688,24 @@ function rMais(el) {
 function maisAbrir(k) {
   if (k === 'cfg') return configurar();
   const t = (MAIS.find(m => m[0] === k) || [])[1] || '';
-  pgAbrir(t, { ir: pIR, darf: pDarf, agenda: pAgenda, notif: pNotif, metas: pMetas, rank: pRank, calc: pCalc }[k]);
+  pgAbrir(t, { ir: pIR, darf: pDarf, agenda: pAgenda, notif: pNotif, metas: pMetas, ideias: pIdeias, rank: pRank, calc: pCalc }[k]);
+}
+
+// ── Ideias dos olheiros (Farol = ações, Bussola = FIIs): contestadas pelo Advogado do Diabo; só para ficar de olho ──
+// Preço desde a dica: só quando o ativo tem cotação no app (carteira/radar); senão "sem dado". Nunca entra sozinha no plano de aporte.
+function pIdeias(box) {
+  const L = ((S.dados && S.dados.ideias) || []).slice();
+  const pxDe = tk => { const a = S.ativos.find(k => k.ticker === tk); return a && px(a) > 0 ? px(a) : null; };
+  box.innerHTML = L.length ? L.map(x => {
+    const p0 = +x.preco > 0 ? +x.preco : null, p1 = pxDe(x.ticker), v = p0 && p1 ? (p1 / p0 - 1) * 100 : null;
+    return `<div class="card"><div class="row sp"><span>${logoHTML(x.ticker, 'sm')} <b>${esc(x.ticker)}</b> <small class="mut">${esc(x.setor || x.classe || '')}</small></span><small class="mut">${x.data ? dBR(x.data) : ''} · ${esc(x.olheiro || '')}</small></div>
+      <p class="sm"><b>O que é:</b> ${esc(x.oQue || 'sem dado')}</p><p class="sm"><b>Por que agora:</b> ${esc(x.porQueAgora || 'sem dado')}</p>
+      <p class="sm"><b>O que melhora frente ao que você tem:</b> ${esc(x.melhoraFrente || 'sem dado')}</p><p class="sm"><b>Principal risco:</b> ${esc(x.risco || 'sem dado')}</p>
+      <div class="dkp"><div><span>Preço na dica</span><b>${p0 ? brl(p0) : 'sem dado'}</b><small>${x.dataPreco ? dBR(x.dataPreco) : ''}</small></div><div><span>Desde a dica</span><b>${v != null ? `<span class="${varCls(v)}">${pcS(v)}</span>` : 'sem dado'}</b><small>${p1 ? 'cotação de hoje ' + brl(p1) : 'sem cotação no app'}</small></div></div>
+      ${x.cerrado ? `<p class="sm mut">Diagrama do Cerrado: ${esc(x.cerrado)}${x.multiplos ? ' · ' + esc(x.multiplos) : ''}</p>` : ''}${x.advogado ? `<p class="sm mut"><b>Advogado do Diabo:</b> ${esc(x.advogado)}</p>` : ''}
+      ${(x.fontes || []).length ? `<p class="sm mut">Fontes: ${x.fontes.map(f => esc(f)).join(' · ')}</p>` : ''}</div>`;
+  }).join('') + '<p class="sm mut" style="margin:4px">Ideia é para ficar de olho: não entra na carteira, no radar nem no plano de aporte sem decisão sua.</p>'
+    : '<div class="card"><h2>Ideias dos olheiros</h2><p class="sm mut">Nenhuma ideia ainda. Os olheiros de ações (Farol) e de FIIs (Bussola) entram nas rodadas de sexta-feira e no Comitê Mensal; cada dica passa pelo Advogado do Diabo antes de aparecer aqui.</p></div>';
 }
 
 // ── Imposto de Renda ──
@@ -2582,7 +2600,7 @@ function aplicarDados(j) {
   if (j.boletim && j.boletim.itens) j.boletim.itens = arr(j.boletim.itens);
   j.aReceber = arr(j.aReceber);
   S.dados = { versao: j.versao, dataBase: j.dataBase, aviso: j.aviso, politicaRF: j.politicaRF, aReceber: j.aReceber, boletim: j.boletim, resumo: j.resumo, contas: j.contas,
-    movimentos: arr(j.movimentos), proventosB3: arr(j.proventosB3), lancManuais: arr(j.lancamentosManuais), posOficial: arr(j.ativos).map(a => ({ ticker: a.ticker, classe: a.classe, moeda: a.moeda || 'BRL', qtd: +a.qtd || 0, pm: +a.pm || 0 })) };
+    ideias: arr(j.ideias), movimentos: arr(j.movimentos), proventosB3: arr(j.proventosB3), lancManuais: arr(j.lancamentosManuais), posOficial: arr(j.ativos).map(a => ({ ticker: a.ticker, classe: a.classe, moeda: a.moeda || 'BRL', qtd: +a.qtd || 0, pm: +a.pm || 0 })) };
   S.dadosV = j.versao;
   changed();
 }

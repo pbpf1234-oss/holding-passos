@@ -118,6 +118,8 @@ function lerOps(texto) {
   let j; try { j = JSON.parse(texto.slice(i).trim()); } catch (e) { throw new Error('JSON invalido: ' + e.message); }
   const ops = Array.isArray(j) ? j : (j.ops || (j.caixa ? [] : undefined));
   if (!Array.isArray(ops)) throw new Error('bloco sem lista "ops"');
+  const vistos = {};
+  for (const o of ops) { const k = JSON.stringify(o); if (o && o.id in vistos && vistos[o.id] !== k) throw new Error('mesmo id com conteudos diferentes no bloco: ' + o.id); if (o) vistos[o.id] = k; }
   for (const o of ops) {
     if (!o.id || !o.ticker || !['compra', 'venda'].includes(o.tipo) || !/^\d{4}-\d{2}-\d{2}$/.test(o.data) || !(o.qtd > 0) || !(o.preco > 0)) throw new Error('lancamento invalido: ' + JSON.stringify(o));
     o.taxas = Number(o.taxas) || 0;
@@ -195,28 +197,46 @@ function lerTesouro(arqPremissas) {
   catch (e) { return {}; }
 }
 
-// Correcoes (o.substitui = antecessora direta; o.cadeia = todas as antecessoras que podem ter saido do aparelho).
-// Regra unica para o canal automatico e para a copia manual:
-//  - alguma antecessora ja aplicada ou em conciliacao -> conciliar (nunca soma em cima da aplicada);
-//  - duas correcoes vivas da mesma antecessora (bifurcacao) -> as duas para conciliar;
-//  - descendente de quem foi para conciliar -> conciliar;
+// Correcoes (o.substitui = antecessora direta; o.cadeia = todas as antecessoras, a 1a e a RAIZ = lancamento original).
+// Regra unica para o canal automatico e para a copia manual; o estado entre rodadas fica em premissas.json -> lancamentosLinhagem
+// { "<raiz>": { "aceita": "<id da correcao aplicada>" | null, "disputa": ["<ids em conciliacao>"] } }:
+//  - mesmo id repetido: conteudo igual = um so; conteudo diferente = os dois para conciliar;
+//  - correcao sem cadeia (app antigo) = linhagem nao comprovavel -> conciliar;
+//  - antecessora ja aplicada ou em conciliacao -> conciliar (nunca soma em cima da aplicada);
+//  - raiz que ja tem correcao aceita ou disputa aberta -> conciliar (bloqueia nova irma; o Comite resolve e limpa a linhagem);
+//  - duas correcoes vivas da mesma raiz na rodada (nenhuma antecessora da outra) -> as duas para conciliar;
+//  - descendente de quem esta em conciliacao -> conciliar;
 //  - senao, so entra quando TODAS as antecessoras estao canceladas; antes disso espera.
 function decidirSubstituicoes(texto, ops) {
   const P0 = JSON.parse(texto), S = k => new Set((P0[k] || []).map(String));
   const apl0 = S('lancamentosAplicados'), canc0 = S('lancamentosCancelados'), conc0 = S('lancamentosConciliar');
+  const linh = JSON.parse(JSON.stringify(P0.lancamentosLinhagem || {}));
+  const conc = new Set(), ver = {};
+  const chave = o => JSON.stringify(Object.keys(o).filter(k => k !== 'tickerCanon').sort().map(k => [k, o[k]]));
+  const unicas = [];
+  for (const o of ops) { const id = String(o.id); if (!(id in ver)) { ver[id] = chave(o); unicas.push(o); } else if (ver[id] !== chave(o)) conc.add(id); }
   const cad = o => [...new Set((Array.isArray(o.cadeia) ? o.cadeia : []).map(String).concat(o.substitui ? [String(o.substitui)] : []))];
-  const vivas = ops.filter(o => !canc0.has(String(o.id)));
-  // ancestral de outra viva: a correcao dela existe, o cancelamento ainda vai chegar -> nao aplica
+  const raiz = o => cad(o)[0];
+  const vivas = unicas.filter(o => !canc0.has(String(o.id)) && !apl0.has(String(o.id)));   // aplicada ja foi decidida: nao reabre nem disputa
   const ancestrais = new Set(vivas.flatMap(o => cad(o)));
-  // bifurcacao: duas correcoes vivas da mesma raiz, nenhuma antecessora da outra
-  const porRaiz = {}; for (const o of vivas) if (o.substitui && !ancestrais.has(String(o.id))) (porRaiz[cad(o)[0]] = porRaiz[cad(o)[0]] || []).push(String(o.id));
-  const conc = new Set();
-  for (const o of vivas) if (conc0.has(String(o.id)) || (o.substitui && (cad(o).some(x => apl0.has(x) || conc0.has(x)) || (!ancestrais.has(String(o.id)) && porRaiz[cad(o)[0]].length > 1)))) conc.add(String(o.id));
+  const porRaiz = {}; for (const o of vivas) if (o.substitui && !ancestrais.has(String(o.id))) (porRaiz[raiz(o)] = porRaiz[raiz(o)] || []).push(String(o.id));
+  for (const o of vivas) {
+    const id = String(o.id); if (conc0.has(id)) { conc.add(id); continue; }
+    if (!o.substitui) continue;
+    const r = raiz(o), L = linh[r] || {};
+    if (!Array.isArray(o.cadeia) || cad(o).some(x => apl0.has(x) || conc0.has(x)) || (L.aceita && L.aceita !== id) || (L.disputa && L.disputa.length && !L.disputa.includes(id)) || (!ancestrais.has(id) && porRaiz[r].length > 1)) conc.add(id);
+  }
   for (let mudou = true; mudou;) { mudou = false; for (const o of vivas) if (!conc.has(String(o.id)) && cad(o).some(x => conc.has(x))) { conc.add(String(o.id)); mudou = true; } }
-  const resto = vivas.filter(o => !conc.has(String(o.id)) && !ancestrais.has(String(o.id)) && (!o.substitui || cad(o).every(x => canc0.has(x))));
+  const resto = vivas.filter(o => !conc.has(String(o.id)) && !ancestrais.has(String(o.id)) && !apl0.has(String(o.id)) && (!o.substitui || cad(o).every(x => canc0.has(x))));
+  // grava a linhagem: correcao aceita e disputas por raiz
+  let mudouL = false;
+  for (const o of resto) if (o.substitui) { const r = raiz(o); linh[r] = { aceita: String(o.id), disputa: (linh[r] && linh[r].disputa) || [] }; mudouL = true; }
+  for (const o of vivas) if (o.substitui && conc.has(String(o.id))) { const r = raiz(o); linh[r] = linh[r] || { aceita: null, disputa: [] }; if (!linh[r].disputa.includes(String(o.id))) { linh[r].disputa.push(String(o.id)); mudouL = true; } }
+  if (mudouL) texto = gravarRaiz(texto, 'lancamentosLinhagem', linh);
   const novosConc = [...conc].filter(x => !conc0.has(x));
   if (novosConc.length) texto = gravarRaiz(texto, 'lancamentosConciliar', [...conc0, ...novosConc]);
-  return { texto, ops: resto, conciliar: novosConc.length, aguardando: vivas.length - resto.length - conc.size };
+  const aguardando = vivas.filter(o => !conc.has(String(o.id)) && !resto.includes(o) && !apl0.has(String(o.id))).length;
+  return { texto, ops: resto, conciliar: novosConc.length, aguardando };
 }
 const assinatura = o => [String(o.ticker || o.papel).toUpperCase(), o.tipo, o.data, rnd(+o.qtd, 8), rnd(+o.preco, 4)].join('|');
 function aplicarNoTexto(texto, ops, { tesouro } = {}) {

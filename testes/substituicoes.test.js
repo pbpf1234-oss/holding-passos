@@ -40,3 +40,33 @@ test('SUB-8: descendente de quem esta em conciliacao vai junto; op sem correcao 
   const r = AL.decidirSubstituicoes(base([], ['B'], ['B']), [op('C', { substitui: 'B', cadeia: ['A', 'B'] }), op('X')]);
   assert.deepEqual(ids(r), ['X']); assert.deepEqual(conc(r), ['B', 'C']);
 });
+
+// Rodada 5 (Lince): estado entre rodadas, dedupe, legado
+const rodada = (texto, ops) => AL.decidirSubstituicoes(texto, ops);
+test('SUB-9: entre rodadas: B aceita para a raiz A; irma D chegando depois vai para conciliar (nao soma 28); 3a irma tambem', () => {
+  const B = op('B', { substitui: 'A', cadeia: ['A'], qtd: 12 }), D = op('D', { substitui: 'A', cadeia: ['A'], qtd: 16 }), E = op('E', { substitui: 'A', cadeia: ['A'], qtd: 20 });
+  const r1 = rodada(base([], ['A']), [B]); assert.deepEqual(ids(r1), ['B']);
+  const P = JSON.parse(r1.texto); P.lancamentosAplicados = ['B'];
+  const r2 = rodada(JSON.stringify(P, null, 2), [B, D]); assert.deepEqual(ids(r2), []); assert.deepEqual(conc(r2), ['D']);
+  const r3 = rodada(r2.texto, [E]); assert.deepEqual(ids(r3), []); assert.deepEqual(conc(r3), ['D', 'E']);
+  assert.equal(JSON.parse(r3.texto).lancamentosLinhagem.A.aceita, 'B');
+});
+test('SUB-10: disputa aberta bloqueia nova irma em rodada seguinte', () => {
+  const r1 = rodada(base([], ['A']), [op('B', { substitui: 'A', cadeia: ['A'] }), op('D', { substitui: 'A', cadeia: ['A'] })]);
+  const r2 = rodada(r1.texto, [op('E', { substitui: 'A', cadeia: ['A'] })]);
+  assert.deepEqual(ids(r2), []); assert.deepEqual(conc(r2), ['B', 'D', 'E']);
+});
+test('SUB-11: legado sem cadeia (so substitui) = linhagem nao comprovavel -> conciliar', () => {
+  const r = rodada(base(['A'], ['B']), [op('C', { substitui: 'B' })]);
+  assert.deepEqual(ids(r), []); assert.deepEqual(conc(r), ['C']);
+});
+test('SUB-12: mesmo id repetido: igual = um so (nao vira 20 nem bifurcacao); divergente = conciliar', () => {
+  assert.deepEqual(ids(rodada(base(), [op('X'), op('X')])), ['X']);
+  const B = op('B', { substitui: 'A', cadeia: ['A'] });
+  assert.deepEqual(ids(rodada(base([], ['A']), [B, { ...B }])), ['B']);
+  const r = rodada(base(), [op('X'), op('X', { qtd: 99 })]); assert.deepEqual(ids(r), []); assert.deepEqual(conc(r), ['X']);
+  assert.throws(() => AL.lerOps(JSON.stringify({ ops: [op('X'), op('X', { qtd: 99 })] })), /mesmo id/);
+});
+test('SUB-13: reenvio identico de op ja aplicada nao reaplica', () => {
+  assert.deepEqual(ids(rodada(base(['X']), [op('X')])), []);
+});

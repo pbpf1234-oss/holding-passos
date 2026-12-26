@@ -133,6 +133,34 @@
   "cobertura": "segmentos e fundos que o dono NÃO tem: hospitais, educacional, hotéis, agências, Fiagro, desenvolvimento, fundos de fundos, papel high grade x high yield etc."
  },
  {
+  "id": "renda-fixa",
+  "codinome": "Cupom",
+  "preset": "Claude Code",
+  "titulo": "Especialista de Tesouro e Renda Fixa",
+  "cobertura": "Tesouro IPCA+ 2032 (carteira) e o bloco de renda fixa (Tesouro, CDB/LCI/LCA/debentures AAA com FGC)"
+ },
+ {
+  "id": "etfs-exterior",
+  "codinome": "Meridiano",
+  "preset": "Claude Code",
+  "titulo": "Especialista de ETFs do Exterior",
+  "cobertura": "GPUS11, MUND11 (aportes) e SPHQ, VOO (mantidos, sem aporte novo); referencia XLP, VWO, VEA, IXC"
+ },
+ {
+  "id": "ouro",
+  "codinome": "Quilate",
+  "preset": "Claude Code",
+  "titulo": "Especialista de Ouro",
+  "cobertura": "GOLD11 (12% fixo do Internacional)"
+ },
+ {
+  "id": "bitcoin",
+  "codinome": "Bloco",
+  "preset": "Claude Code",
+  "titulo": "Especialista de Bitcoin",
+  "cobertura": "BTC (3% da carteira, banda 2-4%; cripto so Bitcoin)"
+ },
+ {
   "id": "tributario",
   "codinome": "Leao",
   "preset": "Claude Code",
