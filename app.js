@@ -1910,7 +1910,11 @@ function pIdeias(box) {
 let IR_CNPJ = null, irSec = 'resumo', irAno = null;
 async function irCnpjs() {
   if (IR_CNPJ) return IR_CNPJ;
-  try { const j = await getJSON('proventos_cadastro.json', 15000); const m = {}; for (const [t, v] of Object.entries(j.ativos || {})) if (v && v.cnpj) m[t] = String(v.cnpj).replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5'); IR_CNPJ = m; }
+  // ETFs da B3 fora do cadastro de proventos: CNPJ conferido por Leao e Fisco no registro de fundos da CVM e na B3 (26/12/2026), os dois iguais
+  const CNPJ_ETF = { GPUS11: '60832345000133', GOLD11: '37985763000149', MUND11: '69122962000110' };
+  // CNPJ sempre com 14 dígitos (a fonte pode vir sem os zeros da frente, ex.: BBAS3 '191'); fora disso não é CNPJ e fica de fora
+  const fmtCnpj = c => { const d = String(c).replace(/\D/g, ''); return d.length >= 1 && d.length <= 14 ? d.padStart(14, '0').replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5') : null; };
+  try { const j = await getJSON('proventos_cadastro.json', 15000); const m = {}; for (const [t, c] of Object.entries(CNPJ_ETF)) m[t] = fmtCnpj(c); for (const [t, v] of Object.entries(j.ativos || {})) if (v && v.cnpj && fmtCnpj(v.cnpj)) m[t] = fmtCnpj(v.cnpj); IR_CNPJ = m; }
   catch (e) { IR_CNPJ = {}; }
   return IR_CNPJ;
 }

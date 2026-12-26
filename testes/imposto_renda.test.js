@@ -18,7 +18,7 @@ test('estrutura e exercicio', () => {
   assert.equal(real.anoBase, 2026); assert.equal(real.exercicio, 2027);
   for (const k of ['bens', 'isentos', 'exclusiva', 'operacoesComuns', 'fii', 'exterior']) assert.ok(k in real.secoes, k);
   assert.ok(Array.isArray(real.passos) && real.passos.length && Array.isArray(real.avisos));
-  assert.match(real.fonte.url, /^https:\/\/www\.gov\.br\/receitafederal\//); assert.equal(real.fonte.consultadoEm, '2026-12-25');
+  assert.match(real.fonte.url, /^https:\/\/(www\.gov\.br\/receitafederal|downloadirpf\.receita\.fazenda\.gov\.br)\//); assert.equal(real.fonte.consultadoEm, '2026-12-26');
 });
 test('Bens e Direitos pelo CUSTO (qtd x PM), nunca valor de mercado; HGLG11 = 1,73 cotas', () => {
   const h = bem('HGLG11'); assert.equal(h.qtd, 1.73);
@@ -29,12 +29,15 @@ test('Bens e Direitos pelo CUSTO (qtd x PM), nunca valor de mercado; HGLG11 = 1,
   assert.ok(!real.secoes.bens.some(b => b.ticker === 'LVBI11'), 'qtd 0 nao entra');
   assert.ok(!real.secoes.bens.some(b => /Caixa|Proventos em/.test(b.ticker)));
 });
-test('codigos: so o que a fonte oficial confirma (BTC 08/01); o resto null + aviso, nunca chute', () => {
-  const b = bem('BTC'); assert.equal(b.grupo, '08'); assert.equal(b.codigo, '01');
-  for (const t of ['KLBN4', 'HGLG11', 'MUND11']) { assert.equal(bem(t).grupo, null); assert.equal(bem(t).codigo, null); }
-  assert.ok(real.avisos.some(a => /nao confirmado na fonte oficial/.test(a)));
-  const o = IR.montar({ dados, livroProventos: livro, anoBase: 2026, cnpjs, opcoes: { codigos: { acoes: { grupo: '03', codigo: '01' } } } });
-  assert.equal(o.secoes.bens.find(x => x.ticker === 'KLBN4').codigo, '01');
+test('codigos: so o que Leao e Fisco confirmaram na fonte oficial (26/12/2026); ETFs null + candidato + aviso, nunca chute', () => {
+  const gc = t => bem(t).grupo + '/' + bem(t).codigo;
+  assert.equal(gc('BTC'), '08/01'); assert.equal(gc('KLBN4'), '03/01'); assert.equal(gc('HGLG11'), '07/03');
+  const tes = real.secoes.bens.find(x => x.classe === 'tesouro'); if (tes) assert.equal(tes.grupo + '/' + tes.codigo, '04/02');
+  for (const t of ['MUND11', 'SPHQ']) { assert.equal(bem(t).grupo, null); assert.equal(bem(t).codigo, null); assert.ok(bem(t).candidato); }
+  assert.match(bem('MUND11').candidato, /07\/06/); assert.match(bem('SPHQ').candidato, /07\/99/);
+  assert.ok(real.avisos.some(a => /ETF da B3 nao confirmado na fonte oficial/.test(a)) && real.avisos.some(a => /ETF no exterior nao confirmado/.test(a)));
+  const o = IR.montar({ dados, livroProventos: livro, anoBase: 2026, cnpjs, opcoes: { codigos: { etfs: { grupo: '07', codigo: '06' } } } });
+  assert.equal(o.secoes.bens.find(x => x.ticker === 'MUND11').codigo, '06'); assert.equal(o.secoes.bens.find(x => x.ticker === 'SPHQ').codigo, null);
 });
 test('ativo em USD: custo = qtd x PM (US$) x dolar PTAX da compra (campo cambio); sem cambio = null + aviso', () => {
   const s = bem('SPHQ'), A = dados.ativos.find(x => x.ticker === 'SPHQ'), m = dados.movimentos.find(x => x.papel === 'SPHQ');
@@ -50,9 +53,12 @@ test('proventos: so recebidos no ano; dividendo/FII isentos, JCP em exclusiva (l
   const soma = t => Math.round(rec.filter(l => t(l)).reduce((s, l) => s + l.liquido, 0) * 100) / 100;
   const tot = a => Math.round(a.reduce((s, x) => s + x.valor, 0) * 100) / 100;
   assert.equal(tot(real.secoes.exclusiva), soma(l => l.tipo === 'JCP'));
-  assert.equal(tot(real.secoes.isentos), soma(l => l.tipo === 'DIVIDENDO' || (l.tipo === 'RENDIMENTO' && l.classe === 'fiis')));
+  const usd = new Set(dados.ativos.filter(a => a.moeda === 'USD').map(a => a.ticker)), acao = new Set(dados.ativos.filter(a => a.classe === 'acoes').map(a => a.ticker));
+  assert.equal(tot(real.secoes.isentos), soma(l => (l.tipo === 'DIVIDENDO' && !usd.has(l.papel) && (l.classe === 'acoes' || acao.has(l.papel))) || (l.tipo === 'RENDIMENTO' && l.classe === 'fiis')));
+  assert.ok(!real.secoes.isentos.some(x => usd.has(x.ticker)), 'dividendo do exterior nunca vai para Isentos');
   assert.ok(real.secoes.exclusiva.every(x => /JCP|Juros/.test(x.descricao))); assert.ok(real.secoes.isentos.every(x => !/Juros/.test(x.descricao)));
-  assert.ok(real.secoes.isentos.every(x => x.codigo === null));
+  assert.ok(real.secoes.isentos.every(x => x.codigo === (x.descricao === 'Rendimentos de FII' ? '99' : '09')));
+  assert.ok(real.secoes.exclusiva.every(x => x.codigo === '10'));
   assert.ok(!real.secoes.isentos.some(x => livro.linhas.some(l => l.papel === x.ticker && l.status === 'a_receber' && false)));
 });
 test('operacoes: sem vendas reais nos dados (incorporacao NAO e venda)', () => {

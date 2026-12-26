@@ -18,3 +18,30 @@ _(a preencher)_
 _(a preencher)_
 
 ## Diário (data · o que mudou · fonte)
+
+### 26/12/2026 — Levantamento independente dos códigos do IRPF (pedido do dono)
+Parecer: `pareceres/especialistas/tributario-conferente_2026-12-26.md`.
+
+**Onde estão as fontes oficiais (aprendizado de método):**
+- O P&R IRPF não tem a tabela completa de códigos. A tabela oficial está **dentro do programa**: `IRPF2026-1.5.zip` → `IRPF2026/lib/resources/tipoBens.xml` (VIGENCIA 20260305), e a explicação por ficha está em `IRPF2026/help/AjudaIRPF.pdf` (425 p.). Download: https://downloadirpf.receita.fazenda.gov.br/irpf/2026/irpf/arquivos/IRPF2026-1.5.zip (link da página oficial de download do PGD DIRPF). Em 2027, trocar o ano no caminho e conferir de novo.
+- Pegadinha: `tipoRendIsento.xml` do programa é antigo (VIGENCIA 20200917) e ainda traz "26 – Outros". A Ajuda 2026 (p. 76) e o P&R 2026 (perg. 469) usam **"99 – Outros"**. Vale a Ajuda.
+- P&R IRPF 2026 v1.00 (23/04/2026) é a edição mais nova (página oficial conferida em 26/12/2026: não há 2027 nem v1.01).
+- CNPJ: ações → CVM `cad_cia_aberta.csv` (dados.cvm.gov.br). FIIs → CVM `inf_mensal_fii_geral_AAAA.csv` (CNPJ × ISIN). ETFs/FI-Infra → CVM `registro_fundo_classe.zip`. Ticker → CNPJ pela API pública da B3: `fundsListedProxy/Search/GetListFunds/<base64 {"language":"pt-br","typeFund":"FII|ETF|FI-INFRA","pageNumber":1,"pageSize":20,"keyword":"SIGLA"}>` e depois `GetDetailFund/<base64 {"language":"pt-br","idFNET":"<id>","idCEM":"SIGLA","typeFund":"FII"}>`. Os três parâmetros são obrigatórios: sem eles a resposta vem vazia.
+
+**CONFIRMADO (programa IRPF 2026 + Ajuda + P&R 2026, consultados em 26/12/2026):**
+- Bens: ações 03/01 · FII 07/03 · ETF da B3 não-RF 07/06 (MUND11/GPUS11/GOLD11; a CVM registra os três como tipo FIIM; Lei 14.754 art. 18 II) · ETF de RF 07/08 · Tesouro Direto 04/02 · BTC 08/01 (P&R perg. 473 p. 219) · conta-corrente 06/01 · depósito não remunerado no exterior 06/01 + país (P&R perg. 469 p. 217) · FI-Infra 07/10 · JCP a receber 99/07.
+- Isentos: dividendos 09 (Ajuda p. 87) · FII 99 – Outros, lançado pelo bem 07/03 (Ajuda p. 113, Atenção 4) · ações vendidas até R$ 20 mil/mês 20 · bonificação 18.
+- Exclusiva: JCP 10 (Ajuda p. 118) · aplicações financeiras/Tesouro 06 · renda variável 05 (transportado) · exterior Lei 14.754 = 12 (transportado da ficha Bens e Direitos, quadro "Aplicação Financeira").
+- DARF: 6015 para ações/ETF B3 (P&R perg. 730 p. 334) **e para FII** (Ajuda p. 325). Exterior: sem DARF mensal, 15% no ajuste anual (Lei 14.754 art. 2º §1º), pago na quota da DAA, código 0211 (Ajuda p. 34).
+- Câmbio: custo no exterior pelo dólar **de venda** do BCB na data da compra (P&R perg. 474). O imposto pago no exterior usa o dólar **de compra** do dia do pagamento (Ajuda p. 222).
+- Limites de obrigatoriedade: conta/fundos com saldo > R$ 140; ações com custo ≥ R$ 1.000 por empresa; cripto com custo ≥ R$ 5.000 (Brasil). No exterior, qualquer valor (Ajuda p. 180).
+
+**A CONFERIR (sem texto oficial explícito):**
+- ETF dos EUA (SPHQ/VOO): 07/99 ("Fundos de Investimento no Exterior") ou 04/99 (Ajuda p. 221: "entidades no exterior não controladas" → 04/99). Inclino para 07/99, mas não está confirmado.
+- Saldo parado em corretora (06/01 ou 06/99) e CNPJ do emissor para Tesouro Direto (04/02 pede CNPJ).
+- JCP a 17,5% desde 2026 (citado na CLAUDE.md): não está no P&R 2026. Conferir a lei de origem.
+- Para ano-base 2026 (declaração 2027), a Lei 15.270/2025 mudou dividendos (retenção de 10% acima de R$ 50 mil/mês da mesma PJ e imposto mínimo). Reconferir os códigos no programa IRPF 2027 (sai por volta de março de 2027).
+
+**Achados no `imposto_renda.js` (para o Leao/CEO):** linha 26, `etfs` com um código só para B3 e EUA (é preciso separar) · linha 16/26, o Tesouro é 04/02 (o comentário diz "não consta") · linhas 131–132, dividendo de `etfs` (SPHQ/VOO) cai em Isentos 09, mas é rendimento do exterior a 15% · linha 107, o aviso de CNPJ não cobre `tesouro`/`cripto` · linhas 175–192, falta dizer que exterior não tem DARF mensal.
+
+**CNPJs conferidos (38 ativos):** estão na tabela do parecer, com fonte CVM/B3. Observações: KLBN4/SAPR4/ALUP4 usam o CNPJ da companhia (ON e PN iguais) · PMLL11 tem na CVM o ISIN antigo BRMALLCTF007 · LVBI11 aparece na B3 sem código de negociação (incorporado ao HGLG11).

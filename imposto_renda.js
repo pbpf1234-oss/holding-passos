@@ -7,26 +7,27 @@
   const m = fab();
   if (typeof module === 'object' && module.exports) module.exports = m; else raiz.ImpostoRenda = m;
 })(typeof self !== 'undefined' ? self : this, function () {
-  // FONTE OFICIAL consultada em 25/12/2026 (baixada e lida; nada de memoria):
-  //  Receita Federal, "Perguntas e Respostas IRPF 2026" (exercicio 2026, ano-calendario 2025), v1.00 de 23/04/2026:
-  //  https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/dirpf/p-r-irpf-2026-v1-00-2026-04-23.pdf
-  //  - Criptoativos: "Grupo 08 - Criptoativos", Codigo 01 = Criptomoeda Bitcoin - BTC (tabela de codigos da pergunta de criptoativos, p. 219);
-  //    declarados pelo valor de aquisicao.
-  //  - Grupo 06 - Deposito a Vista e Numerario, Codigo 01 - Deposito em conta corrente ou conta pagamento (pergunta 469).
-  //  - Grupo 99 - Outros Bens e Direitos (existe; o codigo de Tesouro Direto NAO consta no texto).
-  //  - Isencao de R$ 20.000,00 de vendas no mes (acoes no mercado a vista) e 20% para FII: secao de ganhos de capital/renda variavel do mesmo PDF.
-  // NAO CONFIRMADOS na fonte oficial (ficam null + aviso, nunca chute): grupo/codigo de acoes, FII, ETF, Tesouro Direto e os codigos das
-  // fichas Rendimentos Isentos (dividendos/FII) e Tributacao Exclusiva (JCP). O CEO pode informa-los em opcoes.codigos depois de conferir
-  // no programa da Receita (tabela do programa IRPF 2027), sem mexer neste arquivo.
+  // CODIGOS (26/12/2026): levantados por Leao (tributario) e Fisco (conferente) de forma INDEPENDENTE; so entra aqui o que os dois
+  // confirmaram na MESMA fonte oficial da Receita (o resto fica null + aviso, nunca chute):
+  //  - Programa IRPF 2026 v1.5 (ano-calendario 2025): tabela de Bens e Direitos do proprio programa (tipoBens.xml, vigencia 05/03/2026) e
+  //    Ajuda do programa (AjudaIRPF.pdf): https://downloadirpf.receita.fazenda.gov.br/irpf/2026/irpf/arquivos/IRPF2026-1.5.zip
+  //    Acoes 03/01 · FII 07/03 · Tesouro Direto 04/02 · Bitcoin 08/01 · conta corrente 06/01; Isentos: dividendos linha 09 (Ajuda p. 87),
+  //    rendimentos de FII linha 99 "Outros" lancados pelo bem 07/03 (Ajuda p. 113); Exclusiva: JCP linha 10 (Ajuda p. 118); DARF 6015 (FII: Ajuda p. 325).
+  //  - Perguntas e Respostas IRPF 2026 v1.00 (23/04/2026): BTC 08/01 (pergunta 473, p. 219), conta 06/01 (pergunta 469), DARF 6015 (pergunta 730).
+  //  - Lei 14.754/2023 (exterior): rendimentos e ganhos no proprio bem (quadro "Aplicacao Financeira"), 15% no ajuste anual; sem DARF mensal.
+  // A CONFERIR (os dois nao fecharam): ETF da B3 (candidato 07/06, depende de o fundo ser "entidade de investimento" - confira no informe do
+  // administrador) e ETF no exterior (07/99 ou 04/99: textos oficiais divergem). Edicao 2027 (ano-base 2026) ainda nao saiu: conferir de novo.
   const FONTE = {
-    url: 'https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/dirpf/p-r-irpf-2026-v1-00-2026-04-23.pdf',
-    consultadoEm: '2026-12-25', documento: 'Perguntas e Respostas IRPF 2026 v1.00 (23/04/2026)'
+    url: 'https://downloadirpf.receita.fazenda.gov.br/irpf/2026/irpf/arquivos/IRPF2026-1.5.zip',
+    consultadoEm: '2026-12-26', documento: 'Programa IRPF 2026 v1.5 (tabela de Bens e Direitos e Ajuda do programa) + Perguntas e Respostas IRPF 2026 v1.00'
   };
-  const CODIGOS = { // por classe do app; null = nao confirmado na fonte oficial
-    acoes: { grupo: null, codigo: null }, fiis: { grupo: null, codigo: null }, etfs: { grupo: null, codigo: null },
-    tesouro: { grupo: null, codigo: null }, cripto: { grupo: '08', codigo: '01' }
+  const CODIGOS = { // por classe do app; null = nao confirmado pelos dois na fonte oficial
+    acoes: { grupo: '03', codigo: '01' }, fiis: { grupo: '07', codigo: '03' },
+    etfs: { grupo: null, codigo: null, candidato: '07/06 (ETF da B3: confirme no informe do administrador)' },
+    etfsExterior: { grupo: null, codigo: null, candidato: '07/99 ou 04/99 (textos oficiais divergem)' },
+    tesouro: { grupo: '04', codigo: '02' }, cripto: { grupo: '08', codigo: '01' }
   };
-  const CODIGOS_RENDA = { dividendo: { codigo: null }, fii: { codigo: null }, jcp: { codigo: null } };
+  const CODIGOS_RENDA = { dividendo: { codigo: '09' }, fii: { codigo: '99' }, jcp: { codigo: '10' } };
   const LIMITE_ISENCAO_MES = 20000;
 
   const r2 = x => x == null ? null : Math.round((x + Math.sign(x) * 1e-9) * 100) / 100;
@@ -101,14 +102,14 @@
       if (!(q31 > 0) && !(q > 0)) continue;
       if (q31 === 0 && !(q > 0)) continue;
       if (custo31 == null && a.moeda !== 'USD') av(`${a.ticker}: sem preco medio na base - custo de 31/12/${anoBase} nao calculado.`);
-      const cc = cod[a.classe] || { grupo: null, codigo: null };
+      const chaveCod = a.classe === 'etfs' && a.moeda === 'USD' ? 'etfsExterior' : a.classe, cc = cod[chaveCod] || { grupo: null, codigo: null };
       const cnpj = cnpjs[a.ticker] || null;
-      if (!cc.grupo || !cc.codigo) av(`Grupo/codigo de Bens e Direitos de ${a.classe} nao confirmado na fonte oficial da Receita (${FONTE.documento}) - confira no programa IRPF e informe em opcoes.codigos.`);
+      if (!cc.grupo || !cc.codigo) av(`Grupo/codigo de Bens e Direitos de ${chaveCod === 'etfsExterior' ? 'ETF no exterior' : a.classe === 'etfs' ? 'ETF da B3' : a.classe} nao confirmado na fonte oficial da Receita${cc.candidato ? ' (candidato ' + cc.candidato + ')' : ''} - confira no programa IRPF e informe em opcoes.codigos.`);
       if ((a.classe === 'acoes' || a.classe === 'fiis' || a.classe === 'etfs') && !cnpj && a.moeda !== 'USD') av(`${a.ticker}: CNPJ nao informado (mapa cnpjs).`);
       const nome = a.nome || a.ticker;
       const disc = `${qtdTxt(q31 != null ? q31 : q)} ${NOME_CLASSE[a.classe]} ${a.ticker} - ${nome}` + (cnpj ? `, CNPJ ${cnpj}` : '') +
         `. Custo de aquisicao em 31/12/${anoBase}: ${custo31 == null ? 'nao calculado' : brl(custo31)} (quantidade x preco medio, nunca valor de mercado).`;
-      bens.push({ grupo: cc.grupo || null, codigo: cc.codigo || null, ticker: a.ticker, nome, classe: a.classe, moeda: a.moeda || 'BRL', cnpj, qtd: q31 != null ? q31 : q,
+      bens.push({ grupo: cc.grupo || null, codigo: cc.codigo || null, candidato: cc.candidato || null, ticker: a.ticker, nome, classe: a.classe, moeda: a.moeda || 'BRL', cnpj, qtd: q31 != null ? q31 : q,
         custo31dezAnterior: custoAnt, custo31dez: custo31, discriminacao: disc });
     }
     if (ign.length) av(`Saldos em conta (${ign.join(', ')}) ficam fora de Bens e Direitos neste modulo: use o saldo de 31/12 do extrato (Grupo 06, Codigo 01 - fonte oficial acima).`);
@@ -129,7 +130,8 @@
       if (v == null) { av(`${l.papel}: provento de ${l.pagamento} sem valor liquido - fora dos totais.`); continue; }
       if (l.tipo === 'JCP') { if (l.liquidoEstimado) jcpEstimado = true; acum(exclusiva, l, codR.jcp, 'Juros sobre capital proprio (valor liquido)', v); }
       else if (l.tipo === 'RENDIMENTO' && l.classe === 'fiis') acum(isentos, l, codR.fii, 'Rendimentos de FII', v);
-      else if (l.tipo === 'DIVIDENDO') acum(isentos, l, codR.dividendo, 'Lucros e dividendos recebidos', v);
+      else if (l.tipo === 'DIVIDENDO' && (ativos.find(a => a.ticker === l.papel) || {}).moeda === 'USD') av(`${l.papel}: dividendo de ativo no exterior NAO e isento: declare no proprio bem (Bens e Direitos, quadro "Aplicacao Financeira", campo Rendimento) - 15% no ajuste anual (Lei 14.754/2023).`);
+      else if (l.tipo === 'DIVIDENDO' && (l.classe === 'acoes' || (ativos.find(a => a.ticker === l.papel) || {}).classe === 'acoes')) acum(isentos, l, codR.dividendo, 'Lucros e dividendos recebidos', v);
       else av(`${l.papel}: provento do tipo ${l.tipo} em ${l.pagamento} nao classificado (fora dos totais).`);
     }
     if (jcpEstimado) av('Ha JCP com liquido estimado pela aliquota da regra, nao confirmado no extrato da B3: confira o informe de rendimentos do banco/corretora.');
@@ -169,7 +171,7 @@
     const fii = { meses: mesesDe(v => ehBR(v) && classeDe[v.papel].classe === 'fiis', false, 0.20) };
     const exteriorMovs = vendas.filter(v => classeDe[v.papel] && classeDe[v.papel].moeda === 'USD');
     const exterior = exteriorMovs.map(v => ({ data: v.data, papel: v.papel, qtd: Math.abs(v.qtd), valorUSD: (() => { const vv = vendaMov(v); return vv ? r2(vv.bruto) : null; })(), ganho: null }));
-    if (exterior.length) av('Venda de ativo no exterior: apuracao anual (Lei 14.754/2023) com dolar de compra e de venda; este modulo nao calcula o ganho (null).');
+    if (exterior.length) av('Venda de ativo no exterior: apuracao anual (Lei 14.754/2023) com dolar de compra e de venda, sem DARF mensal (o imposto vai na declaracao); este modulo nao calcula o ganho (null).');
     const etfBR = vendas.filter(v => ehBR(v) && classeDe[v.papel].classe === 'etfs');
     if (etfBR.length) av('Venda de ETF na B3 (15% sem isencao de R$ 20 mil): nao calculada neste modulo - apure no programa/DARF.');
     // ───────── DARF (codigo 6015: P&R IRPF 2026, pergunta 730) ─────────
