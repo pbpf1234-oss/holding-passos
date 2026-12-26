@@ -65,7 +65,10 @@ test('[PC-08] base real: os 12 creditos do extrato da B3 conferem e os proventos
   if (!P.movimentos) return; // base sem historico ainda
   const L = C.montar({ eventos: pe.eventos, movimentos: P.movimentos, creditos: P.proventosB3, ativos: d.ativos, hoje: '2026-12-25' });
   assert.deepEqual(L.naoConfirmados, []);
-  assert.equal(L.linhas.filter(l => l.conferidoB3 && !l.soNoExtrato).length, P.proventosB3.length);
+  // creditos da B3 (em R$) batem com anuncio; dividendo do exterior informado pelo dono (VOO, US$) nao tem anuncio na base e entra so pelo credito
+  const b3 = P.proventosB3.filter(c => c.moeda !== 'USD'), ext = P.proventosB3.filter(c => c.moeda === 'USD');
+  assert.equal(L.linhas.filter(l => l.conferidoB3 && !l.soNoExtrato).length, b3.length);
+  for (const c of ext) assert.ok(L.linhas.some(l => l.soNoExtrato && l.papel === c.papel && l.pagamento === c.data && l.liquido === c.valor), c.papel + ' do exterior entra pelo credito');
   const nao = [['PETR4', '2026-08-21'], ['CMIG4', '2026-04-30'], ['CMIG4', '2025-12-23'], ['KLBN4', '2025-12-15'], ['PSSA3', '2026-03-31'], ['ABEV3', '2026-09-21'], ['BBDC3', '2026-10-01']];
   for (const [p, com] of nao) assert.ok(!L.linhas.some(l => l.papel === p && l.dataCom === com), `${p} data-com ${com} nao e dele`);
 });
