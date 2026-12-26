@@ -119,7 +119,7 @@ Baixa a base oficial do Tesouro Direto (Tesouro Transparente) + Selic/IPCA (BCB)
 Agendamento: `instalar_agendamento.ps1` registra `HoldingPP-Varredura-1830` (18h30) e `HoldingPP-RadarRF-1015` (10h15) no Agendador de Tarefas do Windows.
 
 ### Robô noturno blindado (`varredura_noturna.ps1`)
-Carrega o PATH explicitamente (Machine+User+MinGit/Git/node), começa **sempre** de `git fetch origin` + `git reset --hard origin/main` (⚠ descarta qualquer alteração local não commitada do repositório antes de rodar) e chama o Claude Code com `--dangerously-skip-permissions`.
+Carrega o PATH explicitamente (Machine+User+MinGit/Git/node) e roda em **duas etapas** (26/12/2026, revisão do Lince): o **lançador** (a cópia na pasta do dono) só faz `git fetch` e prepara uma **worktree exclusiva do robô** em `%LOCALAPPDATA%\HoldingPP\robo` no estado exato de `origin/main` (commit do robô que não subiu é reenviado antes); a **rodada** roda a cópia do script que está na worktree (`-NaWorktree`): Claude Code com `--dangerously-skip-permissions`, validador, descarte (`reset --hard` + `clean` só na worktree), commit conferido (só os alvos: `carteira_dados.json`, `premissas.json`, relatório, `conhecimento/`, `pareceres/especialistas/`) e `push origin HEAD:main`. **A pasta do dono nunca é alterada pelo robô.** Mudança no próprio lançador exige atualizar a cópia da pasta do servidor (git pull manual).
 ### Validador OBRIGATÓRIO (`validar_dados.ps1`) — roda em TODA varredura e em TODO Comitê
 Depois do `valuation.ps1` e **antes de qualquer commit**, rodar `powershell -NoProfile -ExecutionPolicy Bypass -File validar_dados.ps1`.
 Ele recalcula de forma independente os 15 ativos de ações e os 11 FIIs e compara com `premissas.json`, `carteira_dados.json` e o relatório:

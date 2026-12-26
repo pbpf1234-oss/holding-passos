@@ -3,7 +3,10 @@
 #   Dia 25         -> Comite Mensal completo (DCF, Bazin, Graham, Cerrado, bandas, RF) + relatorio_aporte_mensal.md
 #                     (se o dia 25 cair no sabado/domingo, roda na sexta anterior)
 # Uso manual: powershell -ExecutionPolicy Bypass -File varredura_noturna.ps1 [-Modo auto|diario|mensal] [-SemPush]
-param([ValidateSet('auto', 'diario', 'mensal')][string]$Modo = 'auto', [switch]$SemPush)
+# Duas etapas (revisao do Lince, 26/12/2026): o LANCADOR (esta copia, na pasta do dono) nunca mexe nos arquivos do dono; ele so
+# faz git fetch, prepara uma WORKTREE EXCLUSIVA do robo ($env:LOCALAPPDATA\HoldingPP\robo) no estado exato do GitHub e chama a
+# copia do script que esta nela (-NaWorktree). A rodada inteira (Claude, validador, descarte, commit, push) acontece so na worktree.
+param([ValidateSet('auto', 'diario', 'mensal')][string]$Modo = 'auto', [switch]$SemPush, [switch]$NaWorktree, [string]$LogFile = '')
 
 $ErrorActionPreference = 'Continue'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -17,7 +20,7 @@ $utf8 = New-Object Text.UTF8Encoding $false
 New-Item -ItemType Directory -Force (Join-Path $root 'logs') | Out-Null
 New-Item -ItemType Directory -Force (Join-Path $root 'saida') | Out-Null
 $hoje = Get-Date
-$log = Join-Path $root ('logs\robo_' + $hoje.ToString('yyyy-MM-dd') + '.log')
+$log = if ($LogFile) { $LogFile } else { Join-Path $root ('logs\robo_' + $hoje.ToString('yyyy-MM-dd') + '.log') }
 function Log($m) { $l = (Get-Date).ToString('HH:mm:ss') + ' ' + $m; Add-Content -Path $log -Value $l -Encoding UTF8; Write-Host $l }
 
 function Send-Ntfy([string]$title, [string]$msg, [int]$prio = 3, [string[]]$tags = @('bar_chart')) {
@@ -60,47 +63,51 @@ if (-not (Get-Command git -ErrorAction SilentlyContinue)) { Log 'git nao encontr
 $claude = Join-Path $env:USERPROFILE '.local\bin\claude.exe'
 if (-not (Test-Path $claude)) { $c = Get-Command claude -ErrorAction SilentlyContinue; if ($c) { $claude = $c.Source } else { Log 'claude nao encontrado'; Send-Ntfy 'Holding PP - robo falhou' 'Claude Code nao encontrado no PATH.' 4 @('warning'); exit 1 } }
 
-# ---------- sincronizar repo ----------
-# blindagem: o robo SEMPRE parte do estado exato do GitHub (descarta sobras locais de rodadas anteriores/interrompidas)
-git fetch origin 2>&1 | ForEach-Object { Log ('git: ' + $_) }
-if ($LASTEXITCODE -ne 0) { Log 'git fetch falhou - nao vou resetar'; Send-Ntfy 'Holding PP - robo falhou' 'git fetch origin falhou (rede ou credenciais). Nada foi alterado.' 4 @('warning'); exit 1 }
-# seguranca: o reset --hard apagaria commits locais ainda nao enviados. Se houver, tenta enviar; se nao conseguir, NAO reseta.
-$aheadTxt = (git rev-list --count origin/main..HEAD 2>$null | Select-Object -First 1)
-if ($LASTEXITCODE -ne 0 -or -not ([string]$aheadTxt -match '^\d+$')) { Log 'git rev-list falhou - nao vou resetar'; Send-Ntfy 'Holding PP - robo falhou' 'Nao consegui contar os commits locais (git rev-list). Nada foi alterado.' 4 @('warning'); exit 1 }
-$ahead = [int]$aheadTxt
-if ($ahead -gt 0) {
-  Log "$ahead commit(s) locais ainda nao enviados - tentando git push antes do reset"
-  git branch -f backup-pre-reset HEAD 2>&1 | Out-Null
-  git push origin HEAD:main 2>&1 | ForEach-Object { Log ('git: ' + $_) }
-  if ($LASTEXITCODE -ne 0) { Log 'push falhou - nao vou resetar (evita perder trabalho local)'; Send-Ntfy 'Holding PP - robo parou' "Ha $ahead commit(s) locais nao enviados ao GitHub e o push falhou (credenciais?). Rode git push no PC; o robo nao resetou nada." 4 @('warning'); exit 1 }
-}
-git reset --hard origin/main 2>&1 | ForEach-Object { Log ('git: ' + $_) }
-if ($LASTEXITCODE -ne 0) { Log 'git reset --hard falhou'; Send-Ntfy 'Holding PP - robo falhou' 'git fetch/reset --hard origin/main falhou (rede ou credenciais).' 4 @('warning'); exit 1 }
-# arquivos nao rastreados que ja existiam ANTES da rodada (rascunhos do dono ou de outra sessao): nunca sao apagados nem commitados pelo robo
-$pastasRodada = @('conhecimento', 'pareceres') | Where-Object { Test-Path (Join-Path $root $_) }
-$preNaoRastreados = @()
-if ($pastasRodada) {
-  $preNaoRastreados = @(git ls-files --others --exclude-standard -- @pastasRodada 2>$null)
-  if ($LASTEXITCODE -ne 0) { Log 'git ls-files falhou'; Send-Ntfy 'Holding PP - robo falhou' 'Nao consegui listar os arquivos locais (git ls-files). Nada foi alterado.' 4 @('warning'); exit 1 }
-}
-function Novos-Da-Rodada {
-  if (-not $pastasRodada) { return @() }
-  $agora = @(git ls-files --others --exclude-standard -- @pastasRodada 2>$null)
-  if ($LASTEXITCODE -ne 0) { throw 'git ls-files falhou' }
-  return @($agora | Where-Object { $preNaoRastreados -notcontains $_ })
-}
-# descarta SO o que a rodada gerou: rastreados voltam ao HEAD (origin/main do inicio); nao rastreados novos sao apagados; os de antes ficam
-function Descartar-Rodada {
-  try {
-    $rastreados = @('carteira_dados.json', 'premissas.json', 'relatorio_aporte_mensal.md', 'conhecimento', 'pareceres') | Where-Object { (git ls-files -- $_ 2>$null) }
-    if ($rastreados) { git checkout HEAD -- @rastreados 2>&1 | ForEach-Object { Log ('git: ' + $_) }; if ($LASTEXITCODE -ne 0) { throw 'git checkout falhou' } }
-    foreach ($f in (Novos-Da-Rodada)) { Remove-Item -LiteralPath (Join-Path $root $f) -Force -ErrorAction Stop }
-    Log 'Rodada descartada (so o que ela gerou).'
-  } catch {
-    Log ('DESCARTE FALHOU: ' + $_)
-    Send-Ntfy 'Holding PP - descarte falhou' 'A rodada foi reprovada e o descarte automatico falhou. Nada foi publicado, mas o PC ficou com alteracoes locais: confira antes da proxima rodada.' 4 @('warning')
-    exit 6
+# ---------- etapa 1 (LANCADOR): worktree exclusiva do robo ----------
+if (-not $NaWorktree) {
+  $wt = Join-Path $env:LOCALAPPDATA 'HoldingPP\robo'
+  function Falha-Lancador([string]$m) { Log $m; Send-Ntfy 'Holding PP - robo falhou' ($m + ' Nada foi alterado na pasta do dono.') 4 @('warning'); exit 1 }
+  git -C $root fetch origin 2>&1 | ForEach-Object { Log ('git: ' + $_) }
+  if ($LASTEXITCODE -ne 0) { Falha-Lancador 'git fetch origin falhou (rede ou credenciais).' }
+  if (-not (Test-Path (Join-Path $wt '.git'))) {
+    git -C $root worktree prune 2>&1 | Out-Null
+    New-Item -ItemType Directory -Force (Split-Path $wt -Parent) | Out-Null
+    git -C $root worktree add --detach $wt origin/main 2>&1 | ForEach-Object { Log ('git: ' + $_) }
+    if ($LASTEXITCODE -ne 0) { Falha-Lancador 'Nao consegui criar a worktree do robo.' }
   }
+  # commit de rodada anterior que nao subiu: tenta enviar (rebase sobre o GitHub) antes de zerar a worktree
+  $aheadTxt = @(git -C $wt rev-list --count origin/main..HEAD 2>$null)[0]
+  if ($LASTEXITCODE -ne 0 -or -not ([string]$aheadTxt -match '^\d+$')) { Falha-Lancador 'git rev-list falhou na worktree do robo.' }
+  if ([int]$aheadTxt -gt 0) {
+    Log "$aheadTxt commit(s) do robo ainda nao enviados - tentando enviar"
+    git -C $wt branch -f backup-robo HEAD 2>&1 | Out-Null
+    git -C $wt rebase origin/main 2>&1 | ForEach-Object { Log ('git: ' + $_) }
+    if ($LASTEXITCODE -ne 0) { git -C $wt rebase --abort 2>&1 | Out-Null; Falha-Lancador "Ha $aheadTxt commit(s) do robo que nao encaixam no GitHub (conflito); copia no ramo backup-robo." }
+    git -C $wt push origin HEAD:main 2>&1 | ForEach-Object { Log ('git: ' + $_) }
+    if ($LASTEXITCODE -ne 0) { Falha-Lancador "Ha $aheadTxt commit(s) do robo nao enviados e o push falhou (credenciais?)." }
+    git -C $root fetch origin 2>&1 | Out-Null
+  }
+  git -C $wt reset --hard origin/main 2>&1 | ForEach-Object { Log ('git: ' + $_) }
+  if ($LASTEXITCODE -ne 0) { Falha-Lancador 'git reset --hard na worktree do robo falhou.' }
+  git -C $wt clean -fdq 2>&1 | ForEach-Object { Log ('git: ' + $_) }
+  if ($LASTEXITCODE -ne 0) { Falha-Lancador 'git clean na worktree do robo falhou.' }
+  $filho = Join-Path $wt 'varredura_noturna.ps1'
+  $args2 = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $filho, '-Modo', $Modo, '-NaWorktree', '-LogFile', $log)
+  if ($SemPush) { $args2 += '-SemPush' }
+  Log "Rodada na worktree exclusiva: $wt"
+  & powershell @args2
+  exit $LASTEXITCODE
+}
+
+# ---------- etapa 2 (RODADA): so dentro da worktree exclusiva ----------
+$gd = @(git rev-parse --git-dir 2>$null)[0]
+if ($LASTEXITCODE -ne 0 -or ([string]$gd -notmatch 'worktrees')) { Log 'Rodada fora da worktree exclusiva - abortando'; Send-Ntfy 'Holding PP - robo falhou' 'A rodada so roda na worktree exclusiva do robo. Nada foi alterado.' 4 @('warning'); exit 1 }
+# worktree exclusiva: ninguem mais escreve aqui, entao descartar = voltar tudo ao commit do inicio
+function Descartar-Rodada {
+  git reset --hard HEAD 2>&1 | ForEach-Object { Log ('git: ' + $_) }; $a = $LASTEXITCODE
+  git clean -fdq 2>&1 | ForEach-Object { Log ('git: ' + $_) }; $b = $LASTEXITCODE
+  if ($a -ne 0 -or $b -ne 0) { Log 'DESCARTE FALHOU'; Send-Ntfy 'Holding PP - descarte falhou' 'A rodada foi reprovada e o descarte na worktree do robo falhou. Nada foi publicado; a proxima rodada recria a worktree a partir do GitHub.' 4 @('warning'); exit 6 }
+  Log 'Rodada descartada.'
 }
 
 # ---------- montar prompt ----------
@@ -166,21 +173,25 @@ Log 'validar_dados.ps1: ZERO DIVERGENCIAS'
 $tipo = if ($Modo -eq 'mensal') { 'Comite Mensal' } else { 'Cobertura diaria' }
 if (-not $SemPush) {
   $alvos = @('carteira_dados.json', 'premissas.json', 'relatorio_aporte_mensal.md', 'conhecimento', 'pareceres/especialistas') | Where-Object { Test-Path (Join-Path $root $_) }
-  # rastreados alterados + nao rastreados NOVOS desta rodada (rascunhos que ja existiam antes ficam fora do commit)
-  $okAdd = $true
-  git add -u -- @alvos 2>&1 | ForEach-Object { Log ('git: ' + $_) }; if ($LASTEXITCODE -ne 0) { $okAdd = $false }
-  try { $novos = @(Novos-Da-Rodada | Where-Object { $_ -like 'conhecimento/*' -or $_ -like 'pareceres/especialistas/*' }) } catch { $novos = @(); $okAdd = $false }
-  if ($okAdd -and $novos) { git add -- @novos 2>&1 | ForEach-Object { Log ('git: ' + $_) }; if ($LASTEXITCODE -ne 0) { $okAdd = $false } }
-  if (-not $okAdd) { Log 'git add falhou'; Send-Ntfy 'Holding PP - robo nao publicou' 'git add falhou; nada foi publicado. Veja o log.' 4 @('warning'); exit 5 }
-  git diff --cached --quiet
-  $dq = $LASTEXITCODE
-  if ($dq -gt 1) { Log 'git diff --cached falhou'; Send-Ntfy 'Holding PP - robo nao publicou' 'git diff falhou; nada foi publicado. Veja o log.' 4 @('warning'); exit 5 }
-  if ($dq -eq 1) {
+  function Falha-Publicar([string]$m) { Log $m; Send-Ntfy 'Holding PP - robo nao publicou' ($m + ' Nada foi publicado. Veja o log.') 4 @('warning'); exit 5 }
+  git add -A -- @alvos 2>&1 | ForEach-Object { Log ('git: ' + $_) }
+  if ($LASTEXITCODE -ne 0) { Falha-Publicar 'git add falhou.' }
+  # confere a lista antes de publicar: so os alvos da rodada podem estar no commit
+  $staged = @(git diff --cached --name-only 2>$null)
+  if ($LASTEXITCODE -ne 0) { Falha-Publicar 'git diff --cached falhou.' }
+  $fora = @($staged | Where-Object { $f = $_; -not ($alvos | Where-Object { $f -eq $_ -or $f.StartsWith($_ + '/') }) })
+  if ($fora) { Descartar-Rodada; Falha-Publicar ('Arquivo fora dos alvos no commit: ' + ($fora -join ', ') + '.') }
+  if ($staged.Count -gt 0) {
     git commit -m ("Robo CIO: $tipo " + $hoje.ToString('dd/MM/yyyy')) 2>&1 | ForEach-Object { Log ('git: ' + $_) }
-    if ($LASTEXITCODE -ne 0) { Log 'git commit falhou'; Send-Ntfy 'Holding PP - robo nao publicou' 'git commit falhou; nada foi publicado. Veja o log.' 4 @('warning'); exit 5 }
-    git push 2>&1 | ForEach-Object { Log ('git: ' + $_) }
-    if ($LASTEXITCODE -ne 0) { git pull --rebase --autostash 2>&1 | Out-Null; git push 2>&1 | ForEach-Object { Log ('git: ' + $_) } }
-    if ($LASTEXITCODE -ne 0) { Log 'git push falhou'; Send-Ntfy 'Holding PP - robo nao publicou' 'A analise foi feita, mas o git push falhou (rede ou credenciais): o app nao recebeu. O commit ficou no PC; a proxima rodada tenta enviar.' 4 @('warning'); exit 5 }
+    if ($LASTEXITCODE -ne 0) { Falha-Publicar 'git commit falhou.' }
+    git push origin HEAD:main 2>&1 | ForEach-Object { Log ('git: ' + $_) }
+    if ($LASTEXITCODE -ne 0) {
+      git fetch origin 2>&1 | Out-Null
+      git rebase origin/main 2>&1 | ForEach-Object { Log ('git: ' + $_) }
+      if ($LASTEXITCODE -ne 0) { git rebase --abort 2>&1 | Out-Null; Falha-Publicar 'O GitHub mudou durante a rodada e o commit do robo nao encaixa (conflito); ficou na worktree do robo.' }
+      git push origin HEAD:main 2>&1 | ForEach-Object { Log ('git: ' + $_) }
+    }
+    if ($LASTEXITCODE -ne 0) { Falha-Publicar 'A analise foi feita, mas o git push falhou (rede ou credenciais): o app nao recebeu. O commit ficou na worktree do robo; a proxima rodada tenta enviar.' }
   } else { Log 'Sem mudancas para commitar.' }
 }
 

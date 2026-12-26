@@ -511,6 +511,13 @@ function sheet(title, body, onSave) {
   return el;
 }
 const changed = () => { save(); renderTab(tab); refreshHeader(); pushAlertsToSW(); };
+// atualização automática: com campo em foco, grava e atualiza o topo agora e redesenha a tela quando o dono sair do campo
+function changedAuto() {
+  const ae = document.activeElement;
+  if (!(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))) return changed();
+  save(); refreshHeader(); const q = $('#qSt'); if (q) q.innerHTML = cotStatus();
+  if (!changedAuto.pend) { changedAuto.pend = true; ae.addEventListener('blur', () => { changedAuto.pend = false; setTimeout(changedAuto, 0); }, { once: true }); }
+}
 
 // ───────────────────────── ABA 1 ─────────────────────────
 // ── Alocação interativa: geral (classes) ⇄ classe (ativos). Toque na fatia ou no nome abre a classe; "‹ Carteira" ou o voltar do celular retorna. ──
@@ -1075,7 +1082,7 @@ let EXT = null, EXT_EST = 'nao', extNav = { g: null, p: null, n30: false };
 let PERFIS = null, PERFIS_EST = 'nao';
 async function carregarPerfis() {
   if (PERFIS_EST === 'carregando' || PERFIS_EST === 'ok') return; PERFIS_EST = 'carregando';
-  try { const j = await getJSON('perfis.json?t=' + Date.now(), 15000); if (!j || typeof j.perfis !== 'object') throw new Error('formato'); PERFIS = j.perfis; PERFIS_EST = 'ok'; } catch (e) { PERFIS_EST = 'falhou'; }
+  try { const j = await getJSON('perfis.json?t=' + Date.now(), 15000); if (!j || !j.perfis || typeof j.perfis !== 'object' || Array.isArray(j.perfis)) throw new Error('formato'); PERFIS = j.perfis; PERFIS_EST = 'ok'; } catch (e) { PERFIS_EST = 'falhou'; }
   $$('[data-perfil]').forEach(el => { el.outerHTML = perfilHTML(el.dataset.perfil); });   // ficha já aberta: troca o "carregando" pelo relato (ou pelo aviso de falha)
 }
 // "Sobre a empresa" — texto curto escrito pelos especialistas a partir de fonte conferida (perfis/<chave>.json); sem perfil = diz que falta
@@ -2586,7 +2593,8 @@ async function carregarDados0(manual) {
   } catch (e) { if (manual) toast('Falha ao carregar carteira_dados.json: ' + e.message); }
 }
 function aplicarDados(j) {
-  if (j.fx > 0) S.fx = j.fx;
+  const tBase = Date.parse(j.versao);
+  if (j.fx > 0 && !(S.fxEm > tBase)) { S.fx = j.fx; S.fxEm = Number.isFinite(tBase) ? tBase : null; }
   if (Array.isArray(j.classes) && j.classes.length) S.classes = j.classes.map(c => ({ id: c.id, nome: c.nome, meta: +c.meta, min: +c.min, max: +c.max }));
   aplicarMetasDono();   // % ideal ajustado pelo dono neste aparelho (Posições → Configurar % ideal) vale por cima da base
   if (j.settings) for (const k of ['capSetor', 'capAtivo', 'bazinPer', 'bazinCic', 'minNota']) if (j.settings[k] != null) S.settings[k] = +j.settings[k];
@@ -2595,12 +2603,13 @@ function aplicarDados(j) {
     const id = u.id || u.ticker; ids.add(id);
     let a = S.ativos.find(k => k.id === id) || S.ativos.find(k => k.ticker === u.ticker);
     if (!a) { a = mk(u.ticker, u.classe, u.setor || '—', 0, 0, null, u.notaMax || 10); S.ativos.push(a); }
-    const keep = { divs: a.divs, prev: a.prev };
+    const keep = { divs: a.divs, prev: a.prev, preco: a.preco, precoEm: a.precoEm };
     // Campos legados (Brapi) nunca sobrevivem: o JSON do Comitê é a única fonte dos números de valuation.
     for (const k of ['graham', 'pvpAuto', 'dy', 'd12', 'justo', 'bazin', 'pvp', 'radar']) delete a[k]; // 'radar' sai quando o ativo ganha posição
     Object.assign(a, u, { id }); a.qtdBase = a.qtd ?? 0; a.pmBase = a.pm ?? null;
     if (!(a.precoVivoEm && Date.parse(a.precoVivoEm) > Date.parse(j.versao))) { a.precoVivo = null; a.precoVivoEm = null; } // cotação ao vivo mais velha que a base sai; a mais nova fica
     a.divs = u.divs || keep.divs || []; a.prev = keep.prev ?? null;
+    if (a.ticker === 'BTC') { if (keep.precoEm > tBase && keep.preco > 0) { a.preco = keep.preco; a.precoEm = keep.precoEm; } else a.precoEm = Number.isFinite(tBase) ? tBase : null; }   // BTC ao vivo mais novo que a base fica
   }
   S.ativos = S.ativos.filter(a => ids.has(a.id) || (a.alvo && !(a.qtd > 0))); // posições fora do arquivo saem; lista-alvo fica
   const arr = x => Array.isArray(x) ? x : x ? [x] : [];
@@ -2626,7 +2635,7 @@ function aplicarDados(j) {
   S.dados = { versao: j.versao, dataBase: j.dataBase, aviso: j.aviso, politicaRF: j.politicaRF, aReceber: j.aReceber, boletim: j.boletim, resumo: j.resumo, contas: j.contas,
     ideias: arr(j.ideias), movimentos: arr(j.movimentos), proventosB3: arr(j.proventosB3), lancManuais: arr(j.lancamentosManuais), posOficial: arr(j.ativos).map(a => ({ ticker: a.ticker, classe: a.classe, moeda: a.moeda || 'BRL', qtd: +a.qtd || 0, pm: +a.pm || 0 })) };
   S.dadosV = j.versao;
-  changed();
+  changedAuto();
 }
 async function sincronizar(manual) {
   let u = S.settings.url; if (!u) { if (manual) toast('Configure a URL em ⚙'); return; }
@@ -2748,6 +2757,8 @@ function aplicarQuote(a, q) {
   }
 }
 // horário de mercado → ISO (aceita ISO ou epoch em segundos); inválido = null
+// Cotação ao vivo só entra se tiver data e não for mais velha que a que já está no aparelho (vale para todas as fontes)
+function vivoNovo(a, em) { const tn = Date.parse(em); if (!Number.isFinite(tn)) return !a.precoVivoEm; return !a.precoVivoEm || !(Date.parse(a.precoVivoEm) > tn); }
 function instISO(x) {
   if (x == null || x === '') return null;
   const d = typeof x === 'number' ? new Date(x < 1e12 ? x * 1000 : x) : new Date(x);
@@ -2786,12 +2797,12 @@ async function atualizarPrecos0(manual) {
         if (b && !b.nota1 && cj.btcBRL > 0) { if (!(b.precoEm > tCj)) { b.preco = cj.btcBRL; b.precoEm = tCj; } cobertos.add('BTC'); ok.push('BTC'); }
         for (const a of S.ativos) {
           const q = cj.cotacoes && cj.cotacoes[a.ticker]; if (!q || !(q.p > 0) || (a.classe !== 'etfs' && a.classe !== 'acoes' && a.classe !== 'fiis')) continue;
-          const em = instISO(q.t); if (!(a.precoVivoEm && Date.parse(a.precoVivoEm) > Date.parse(em))) { a.precoVivo = q.p; a.precoVivoEm = em; a.prev = q.prev > 0 ? q.prev : null; } cobertos.add(a.ticker); ok.push(a.ticker);
+          const em = instISO(q.t); if (vivoNovo(a, em)) { a.precoVivo = q.p; a.precoVivoEm = em; a.prev = q.prev > 0 ? q.prev : null; } cobertos.add(a.ticker); ok.push(a.ticker);
         }
         // Tesouro Direto: PU de venda oficial (Tesouro Transparente, base D-1) -> so precoVivo (patrimonio), sem variacao do dia
         for (const a of S.ativos.filter(k => k.classe === 'tesouro')) {
           const q = cj.tesouro && cj.tesouro[a.ticker]; if (!q || !(q.pu > 0)) continue;
-          a.precoVivo = q.pu; a.precoVivoEm = q.data ? q.data + 'T18:00:00-03:00' : null; a.prev = null; cobertos.add(a.ticker); ok.push(a.ticker);
+          const emT = q.data ? q.data + 'T18:00:00-03:00' : null; if (vivoNovo(a, emT)) { a.precoVivo = q.pu; a.precoVivoEm = emT; a.prev = null; } cobertos.add(a.ticker); ok.push(a.ticker);
         }
         const d = new Date(cj.versao); cotTxt = 'cotações de ' + String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
       }
@@ -2805,9 +2816,9 @@ async function atualizarPrecos0(manual) {
       try {
         const j = await getJSON('https://corsproxy.io/?' + encodeURIComponent(`https://query1.finance.yahoo.com/v8/finance/chart/${a.ticker}`), 12000);
         const m = j.chart.result[0].meta, c = num(m.regularMarketPrice); if (!(c > 0)) throw 0;
-        a.precoVivo = c; a.precoVivoEm = instISO(m.regularMarketTime); const pv = num(m.chartPreviousClose ?? m.previousClose); a.prev = pv > 0 ? pv : null; ok.push(a.ticker); // preço em US$; o saldo em R$ = qtd × US$ × USD-BRL (S.fx)
+        const emY = instISO(m.regularMarketTime); if (vivoNovo(a, emY)) { a.precoVivo = c; a.precoVivoEm = emY; const pv = num(m.chartPreviousClose ?? m.previousClose); a.prev = pv > 0 ? pv : null; } ok.push(a.ticker); // preço em US$; o saldo em R$ = qtd × US$ × USD-BRL (S.fx)
       } catch (e) {
-        try { const t = await (await fetch(`https://stooq.com/q/l/?s=${a.ticker.toLowerCase()}.us&f=sd2t2ohlcv&h&e=csv`, { cache: 'no-store' })).text(); const c = parseFloat(t.split('\n')[1].split(',')[6]); if (!(c > 0)) throw 0; a.precoVivo = c; a.precoVivoEm = null; ok.push(a.ticker + ' (Stooq)'); } catch (e2) { fail.push(a.ticker + ' (manual)'); }
+        try { const t = await (await fetch(`https://stooq.com/q/l/?s=${a.ticker.toLowerCase()}.us&f=sd2t2ohlcv&h&e=csv`, { cache: 'no-store' })).text(); const c = parseFloat(t.split('\n')[1].split(',')[6]); if (!(c > 0)) throw 0; if (vivoNovo(a, null)) { a.precoVivo = c; a.precoVivoEm = null; } ok.push(a.ticker + ' (Stooq)'); } catch (e2) { fail.push(a.ticker + ' (manual)'); }
       }
     }
     const tok = S.settings.token;
@@ -2820,7 +2831,7 @@ async function atualizarPrecos0(manual) {
         const lote = list.slice(i, i + 10);
         try {
           const res = await brapiBatch(lote.map(a => a.ticker), tok), by = {}; res.forEach(q => by[String(q.symbol).toUpperCase()] = q);
-          for (const a of lote) { const q = by[a.ticker.toUpperCase()]; try { if (!q) throw 0; if (cobertos.has(a.ticker)) { const pv0 = a.precoVivo, pe0 = a.precoVivoEm, pr0 = a.prev; aplicarQuote(a, q); a.precoVivo = pv0; a.precoVivoEm = pe0; a.prev = pr0; } else { aplicarQuote(a, q); ok.push(a.ticker); } } catch (e) { fail.push(a.ticker); } }
+          for (const a of lote) { const q = by[a.ticker.toUpperCase()]; try { if (!q) throw 0; if (cobertos.has(a.ticker)) { const pv0 = a.precoVivo, pe0 = a.precoVivoEm, pr0 = a.prev; aplicarQuote(a, q); a.precoVivo = pv0; a.precoVivoEm = pe0; a.prev = pr0; } else { const pv0 = a.precoVivo, pe0 = a.precoVivoEm, pr0 = a.prev; aplicarQuote(a, q); if (!vivoNovo({ precoVivoEm: pe0 }, a.precoVivoEm)) { a.precoVivo = pv0; a.precoVivoEm = pe0; a.prev = pr0; } ok.push(a.ticker); } } catch (e) { fail.push(a.ticker); } }
         } catch (e) { if (e.message === 'limite' || e.message === 'token') stop = e.message; else lote.forEach(a => fail.push(a.ticker)); }
       }
       if (stop === 'limite') fail.push('limite da Brapi atingido — tente depois');
@@ -2830,8 +2841,7 @@ async function atualizarPrecos0(manual) {
     atualizarPrecos.run = false;
     const msg = `${ok.length} atualizados` + (cotTxt ? ' · ' + cotTxt : '') + (fail.length ? ` · falhas: ${fail.slice(0, 6).join(', ')}${fail.length > 6 ? '…' : ''}` : '');
     if (ok.length) S.ultCot = { ts: new Date().toISOString(), msg }; else if (S.ultCot) S.ultCot.msg += ' (última tentativa falhou)';
-    const ae = document.activeElement, digitando = !manual && ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
-    if (digitando) { save(); refreshHeader(); const q = $('#qSt'); if (q) q.innerHTML = cotStatus(); } else changed();
+    if (manual) changed(); else changedAuto();
     if (manual) toast(msg.slice(0, 140));
   }
 }
