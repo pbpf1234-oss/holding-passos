@@ -213,8 +213,6 @@
     }
   ],
   "naoConfirmado": [
-    "Valor da base de remuneração regulatória (BRR) da 3ª revisão tarifária: o Formulário de Referência 2026 v6 (itens 1.1 e 2.2, pp. 3 e 80) traz só o resultado (tarifa média de R$ 6,83/m³, +3,7753%, homologada em 15/04/2025); o número da BRR está no Laudo enviado à Agepar (Fato Relevante de 30/01/2025), que o RAD não deixou baixar.",
-    "SPE da Biofazenda (aprovada pelo Conselho em 17/12/2026): não li o comunicado; sei só, pela ata de 02/12/2026 (item 4.3.1), que três conselheiros pediram avaliação externa do plano e comparação com o caso CSBIO antes da decisão. Valor, sócios e prazo não confirmados.",
     "Liquidez diária da PN na B3: o dado oficial é da B3 e não consegui abrir; o Status Invest (referência de tela) mostra R$ 1,3 bilhão negociados em nov/2026. O critério de liquidez do Cerrado na base está marcado como não atendido: precisa conferir na B3.",
     "Preço e dívida atuais da Sabesp e da Copasa (comparação de desconto): precisam do release do 3T26 e da cotação oficial das duas; o RI delas está fora da minha cobertura de leitura nesta rodada."
   ],
@@ -252,7 +250,7 @@
       "url": "https://www.rad.cvm.gov.br/",
       "data": "2026-12-26",
       "paginasLidas": "inteiros",
-      "naoConseguiLer": "A maioria dos demais documentos do RAD (58 de 93) devolveu página de verificação de robô; não contornei. Ver dossie.negociacoes e dossie.fontes"
+      "naoConseguiLer": "No RAD, 58 de 93 documentos devolveram verificação de robô; os mesmos documentos foram lidos depois no site de RI e nos dados abertos da CVM (ver o item seguinte)"
     },
     {
       "documento": "Relatórios de rating da Fitch (02/06/2026) e da Moody's Local (13/03/2026)",
@@ -260,6 +258,13 @@
       "data": "2026",
       "paginasLidas": "primeiras páginas",
       "naoConseguiLer": "Resto não lido"
+    },
+    {
+      "documento": "Site de RI (ri.sanepar.com.br): comunicados e fatos relevantes de 2025 e 2026 (14 de 2026 e 5 de 2025), atas do Conselho de Administração de jan a ago/2026, atas do Conselho Fiscal, extratos do Comitê de Auditoria; CVM dados abertos: VLMO 2025 e 2026",
+      "url": "https://ri.sanepar.com.br/",
+      "data": "2026-12-26",
+      "paginasLidas": "inteiros os fatos, comunicados e atas do Conselho; Fiscal e Comitê de Auditoria só por palavras-chave",
+      "naoConseguiLer": "Texto apenas; sem imagens"
     }
   ],
   "fontesNaoOficiais": [
@@ -304,6 +309,16 @@
       "item": "Data da decisão judicial do precatório",
       "resposta": "a empresa nao informa prazo de julgamento",
       "procuradoEm": "transcrição 3T26 (p. 15: agravo interno no TJPR com prazo da Agepar até 19/11/2026; depois, julgamento do mandado de segurança em 1º grau) e atas do Conselho de 24/06 e 03/11/2026"
+    },
+    {
+      "item": "Valor da BRR homologada pela Agepar na 3ª revisão tarifária",
+      "resposta": "a empresa nao informa o valor final; informa só a BRR que ela enviou e o resultado (tarifa média R$ 6,83/m³, +3,7753%)",
+      "procuradoEm": "Fato Relevante de 30/01/2025 (BRR enviada: bruta R$ 32.230.832.305,96; líquida R$ 20.285.324.993,52, data-base 31/12/2024, 'podendo sofrer alterações'), Fato Relevante de 15/04/2025, Formulário de Referência 2026 v6 (itens 1.1 e 2.2)"
+    },
+    {
+      "item": "Conteúdo do Ofício CVM nº 307/2026/CVM/SEP/GEA-4",
+      "resposta": "a empresa nao informa isso: o Conselho Fiscal cita a análise do ofício ao revisar o ITR 3T26 (ata de 12/11/2026) e diz que não soube de fato fora das demonstrações, mas o ofício não está publicado",
+      "procuradoEm": "site de RI (comunicados e fatos relevantes 2025 e 2026), lista da CVM (IPE), atas do Conselho, do Fiscal e do Comitê de Auditoria"
     }
   ],
   "naoConfirmadoResolvidos": [
@@ -346,6 +361,21 @@
       "item": "Meta legal de 90% de esgoto até 2033",
       "resposta": "confirmada: o Marco Legal exige 99% de água e 90% de coleta e tratamento de esgoto até 2033",
       "documento": "Formulário de Referência 2026 v6, item 1.1 (descrição do marco legal)"
+    },
+    {
+      "item": "BRR enviada à Agepar para a 3ª revisão",
+      "resposta": "bruta R$ 32,23 bi e líquida R$ 20,29 bi (1ª RTP blindada R$ 13,45 bi líquidos; 2ª RTP R$ 3,21 bi; incremental da 3ª R$ 3,62 bi), data-base 31/12/2024; sujeita a ajuste pela Agepar",
+      "documento": "Fato Relevante de 30/01/2025 (site de RI)"
+    },
+    {
+      "item": "SPE da Biofazenda",
+      "resposta": "constituição aprovada em 17/12/2026 com a Phytorestore SPE (a ser formada por Phytorestore S.A.S., Eren Biogás Brasil Ltda e C. Três Ambiental Ltda); a Sanepar fica com 35% do capital; assinatura condicionada à licença prévia ambiental; valor do aporte não informado",
+      "documento": "Comunicado ao Mercado de 17/12/2026 (site de RI)"
+    },
+    {
+      "item": "Negociações de administradores jan/2025 a nov/2026 (24 meses)",
+      "resposta": "completas na base aberta da CVM (VLMO): só dois eventos, ver dossie.negociacoes",
+      "documento": "dados.cvm.gov.br, VLMO consolidado 2025 e 2026"
     }
   ],
   "dossie": {
@@ -363,7 +393,7 @@
         {
           "nome": "Ozires Kloster",
           "cargo": "Diretor Financeiro e de Relações com Investidores",
-          "nota": "assinou o FRE a partir da versão 2 (jun/2026); o antecessor, Abel Demetrio, assinou até 28/05/2026 (FRE item 13.2, p. 364). Motivo da troca: não publicado nos documentos que li."
+          "nota": "eleito em 18/06/2026 no fim do mandato de Abel Demetrio; antes era gerente contábil (atas de jan a mar/2026); Leura Oliveira respondeu como diretora financeira em exercício em mar/2026 e em out/2026"
         },
         {
           "nome": "Sergio Wippel",
@@ -396,7 +426,7 @@
           "cargo": "Diretor Jurídico"
         }
       ],
-      "mandatoDiretoria": "até 18/06/2028 (ata 6ª/2026 do CA; Fato Relevante de 18/06/2026 sobre a eleição e recondução da diretoria: não li, o RAD bloqueou)",
+      "mandatoDiretoria": "até 18/06/2028 (Fato Relevante de 18/06/2026, RI)",
       "conselhoAdministracao": {
         "mandatoAte": "29/04/2028",
         "membros": [
@@ -410,44 +440,101 @@
           "Rafael Lamastra Junior",
           "Reginaldo Ferreira Alexandre (representante dos preferencialistas)"
         ],
-        "comoVotam": "Quase tudo é aprovado por unanimidade. Divergências registradas em 2026: Diane Agustini votou contra a nova Tabela de Limites de Competência (24/08) e Reginaldo Alexandre se absteve; Joisa Dutra e Reginaldo Alexandre se abstiveram na troca de dois diretores (09/09); Reginaldo Alexandre se absteve no Plano de Negócios 2027-2031 (02/12); os três (com Diane) pediram avaliação externa e comparação com o caso CSBIO antes de decidir sobre a biofazenda (02/12)."
+        "comoVotam": "Quase tudo é aprovado por unanimidade. Divergências registradas em 2026: Diane Agustini votou contra a nova Tabela de Limites de Competência (24/08) e Reginaldo Alexandre se absteve; Joisa Dutra e Reginaldo Alexandre se abstiveram na troca de dois diretores (09/09); Reginaldo Alexandre se absteve no Plano de Negócios 2027-2031 (02/12); os três (com Diane) pediram avaliação externa e comparação com o caso CSBIO antes de decidir sobre a biofazenda (02/12). Em 2026 também: Reginaldo Alexandre (com Joisa Dutra) defendeu mais dividendos por 'excesso de recursos próprios' que encarece o custo de capital (ata de 26/02); votou contra a estrutura de remuneração dos administradores, que chamou de descolada do mercado (26/03; Joisa se absteve); Diane Agustini votou contra a Política de Custos e Despesas (16/04)."
       },
       "conselhoFiscal": "Alexandre Pedercini Issa (minoritários ON), André Luís Rennó Guimarães (preferencialistas), Denize Aparecida Cabulon Graça (presidente), Helena Maria Boschini Lemucch e Roberval Vieira; mandato até 28/04/2027",
       "comites": "Comitê de Auditoria Estatutário (4 independentes; presidente José Paulo da Silva Filho), Comitê de Elegibilidade e Comitê Técnico (atas e FRE)",
       "trocasRecentes": [
         {
-          "quando": "09/09/2026",
-          "o_que": "Diretor Administrativo destituído (Marcos Domakoski) e eleito Marcus Venício Cavassin; eleito também o Diretor Comercial Sergio Augusto Portela",
-          "motivoPublicado": "a ata não traz motivo; registra 'reconhecimento' ao diretor destituído; votação unânime entre os votantes, com abstenção de Joisa Dutra e Reginaldo Alexandre",
-          "fonte": "Ata da 6ª/2026 Reunião Extraordinária do CA (RI), pp. 1-2"
+          "quando": "03/07/2025",
+          "o_que": "Diretor Adjunto de Governança, Riscos e Compliance (Robson Pascoalini) destituído; eleito Marcos Domakoski",
+          "motivoPublicado": "não publicado",
+          "fonte": "Comunicado ao Mercado de 03/07/2025 (RI)"
         },
         {
-          "quando": "05/2026 a 06/2026",
-          "o_que": "Troca do Diretor Financeiro e de RI (de Abel Demetrio para Ozires Kloster)",
-          "motivoPublicado": "não publicado nos documentos que li",
-          "fonte": "Formulário de Referência 2026 v6, item 13.2, p. 364"
+          "quando": "28/11/2025",
+          "o_que": "Três destituições e três eleições cruzadas: Domakoski deixa a Governança e vai para Administrativo; Fernando Guedes deixa o Administrativo e vai para Meio Ambiente; Julio Gonchorosky (Meio Ambiente) destituído; Pascoalini volta à Governança; posse em 01/12/2025",
+          "motivoPublicado": "não publicado",
+          "fonte": "Comunicado ao Mercado de 28/11/2025 (RI)"
+        },
+        {
+          "quando": "02/04/2026",
+          "o_que": "Diretor Comercial (Bihl Elerian Zanetti) destituído por unanimidade; em 07/04 o Diretor-Presidente assumiu o cargo interinamente, acumulando as duas funções; também destituído um membro do Comitê Técnico",
+          "motivoPublicado": "não publicado",
+          "fonte": "Comunicados de 02/04 e 08/04/2026; ata 1ª/2026 extraordinária do CA (RI)"
+        },
+        {
+          "quando": "18/06/2026",
+          "o_que": "Reeleição de quase toda a diretoria (inclui Domakoski como Administrativo) e eleição de Ozires Kloster como Diretor Financeiro e de RI no lugar de Abel Demetrio",
+          "motivoPublicado": "para o CFO: 'em razão do término do mandato' (o mandato anterior unificado ia até 10/06/2026)",
+          "fonte": "Fato Relevante de 18/06/2026 (RI); Comunicado de 28/11/2025"
+        },
+        {
+          "quando": "09/09/2026",
+          "o_que": "Domakoski (reeleito em junho) destituído do Administrativo; eleitos Marcus Venício Cavassin (Administrativo) e Sergio Portela (Comercial, que era superintendente comercial); mandato até 18/06/2028",
+          "motivoPublicado": "a ata só registra reconhecimento ao diretor destituído; sem motivo; abstenção de Joisa Dutra e Reginaldo Alexandre",
+          "fonte": "Comunicado de 09/09/2026 e ata 6ª/2026 do CA (RI)"
         }
       ]
     },
     "negociacoes": {
-      "janela": "últimos 12 meses (dez/2025 a nov/2026)",
-      "cobertura": "Li 5 formulários mensais 'Negociação de Administradores e Pessoas Ligadas': 11/2025, 12/2025, 07/2026, 08/2026 e 11/2026. Os outros meses (01 a 06/2026, 09 e 10/2026) devolveram página de verificação de robô no RAD e não os contornei.",
+      "janela": "24 meses: jan/2025 a nov/2026 (dez/2026 ainda não saiu)",
+      "cobertura": "Completa. Li a base aberta da CVM (VLMO, consolidado 2025 e 2026), que cobre todos os meses sem verificação de robô, e conferi com os 5 formulários do RAD que eu já tinha lido.",
       "leitura": [
-        "Diretoria: saldo de 4.000 units (cada unit = 1 ON + 4 PN) em todos os meses lidos. Em 12/2025 houve empréstimo de 4.000 units como locador (dia 22) e devolução (dia 29), a preço zero, saldo final igual: não é compra nem venda.",
-        "Conselho Fiscal: 0 ações ON e 6 units, sem movimentação.",
-        "Órgãos técnicos ou consultivos: 0 ON sem movimentação.",
-        "Controlador e Conselho de Administração: o formulário consolidado não traz linha para esses grupos nos meses lidos. A empresa nao informa a posição deles nesses formulários (procurado em: os 5 formulários mensais). O Estado do Paraná aparece como controlador no FRE.",
-        "Tesouraria (ações da própria empresa): zero ações em tesouraria (FRE 2026 v6, item 6.1/2, pp. 195-197); não achei recompra nas atas do CA que li."
+        "Diretoria (e pessoas ligadas): saldo de 4.000 units em todos os 23 meses. Único evento: em 12/2025, empréstimo de 4.000 units como locador (dia 22) e devolução (dia 29), preço zero, saldo igual. Não houve compra nem venda.",
+        "Conselho Fiscal: um membro tomou posse em 29/04/2025 com 6 units, valor R$ 29,58 cada (R$ 177,48 no total); o saldo ficou em 6 units até nov/2026, sem movimentação.",
+        "Órgão estatutário: 0 ações ON em todos os meses.",
+        "Controlador (Estado do Paraná) e Conselho de Administração: não há linha para esses grupos na base da CVM em nenhum mês. A empresa nao informa a posição deles nesse formulário (procurado em: VLMO 2025 e 2026 e nos formulários do RAD). O Estado é controlador pelo Formulário de Referência.",
+        "Ações em tesouraria: zero (Formulário de Referência 2026 v6, item 6.1/2, pp. 195-197); não achei recompra nas atas do Conselho."
       ],
-      "avisosDeParticipacao": "Comunicado ao Mercado de 22/10/2025 (Aquisição/Alienação de Participação, art. 12) e Comunicado de 02/04/2025 'Negociações atípicas de valores mobiliários': constam na lista da CVM; o RAD devolveu página de verificação e não li. O dono pode salvar os dois PDFs em %LOCALAPPDATA%/HoldingPP/pdfs/SAPR4/ para eu ler.",
-      "fonte": "CVM/RAD, formulários consolidados de negociação de administradores (nov/2025, dez/2025, jul/2026, ago/2026, nov/2026)"
+      "avisosDeParticipacao": [
+        "22/10/2025, Comunicado ao Mercado (art. 12 da Resolução CVM 44): a BlackRock informou que em 17/10/2025 suas posições somavam 52.670.213 ações preferenciais, cerca de 5,227% das PN (8.886.957 PN e 10.945.814 units); objetivo 'estritamente de investimento', sem acordo de voto nem intenção de mudar o controle.",
+        "02/04/2025, Comunicado ao Mercado, resposta ao Ofício B3 104/2025-SLE sobre negociações atípicas: a empresa diz que não conhece fato que explique a alta das PN em 01/04/2025 e lista os documentos que publicou entre 28/03 e 01/04/2025 (atas, edital da AGO, carta de governança)."
+      ],
+      "fonte": "CVM dados abertos (VLMO 2025 e 2026); RAD (formulários consolidados); site de RI: Comunicados ao Mercado de 22/10/2025 e 02/04/2025"
     },
     "atas": [
+      {
+        "data": "22/01/2026",
+        "orgao": "Conselho (1ª ordinária)",
+        "decidiu": "Aprovou a readequação da Diretoria Jurídica (nova Coordenação Tributária e Regulatória); processo de desapropriação em Andirá volta ao Conselho a cada 2 meses.",
+        "oQueMuda": "Reforço jurídico e tributário"
+      },
+      {
+        "data": "26/02/2026",
+        "orgao": "Conselho (2ª ordinária)",
+        "decidiu": "Encaminhou as contas de 2025 à AGO (unânime, com Fiscal, Comitê de Auditoria e Grant Thornton presentes); aprovou o pedido de reajuste IRT 2026. Reginaldo Alexandre e Joisa Dutra defenderam distribuir mais dividendos, porque a Sanepar trabalha com 'excesso de recursos próprios'.",
+        "oQueMuda": "Pressão interna por mais dividendos"
+      },
+      {
+        "data": "26/03/2026",
+        "orgao": "Conselho (3ª ordinária)",
+        "decidiu": "Aprovou iniciar captação de até R$ 700 milhões na Caixa (FGTS, Saneamento para Todos) e pediu custo menor; aprovou o Relatório Integrado 2025; remuneração dos administradores aprovada por maioria (contra: Reginaldo Alexandre; abstenção: Joisa Dutra). Posição contrária à Nota Técnica 01/2026 da Agepar.",
+        "oQueMuda": "Mais dívida de longo prazo para o capex"
+      },
+      {
+        "data": "02/04/2026",
+        "orgao": "Conselho (1ª extraordinária)",
+        "decidiu": "Por unanimidade, autorizou medidas administrativas e judiciais contra a Consulta Pública 1/2026 da Agepar e criou um comitê temporário (Macei, Sciarra, Rios, Biral e Joisa Dutra) para revisar as medidas; destituiu o Diretor Comercial e um membro do Comitê Técnico.",
+        "oQueMuda": "Começa a briga com o regulador"
+      },
+      {
+        "data": "16/04/2026",
+        "orgao": "Conselho (4ª ordinária)",
+        "decidiu": "Negou dois recursos de um fornecedor de químicos que pedia reequilíbrio de contrato; aprovou a Política de Custos e Despesas (contra: Diane Agustini); tomou conhecimento do Relatório de Controles Internos da Grant Thornton de 2025 e das respostas da administração.",
+        "oQueMuda": "Foco em custo; auditor apontou recomendações de controle"
+      },
       {
         "data": "29/04/2026",
         "orgao": "AGO/AGE",
         "decidiu": "Aprovou as contas de 2025 e o JCP de R$ 585,27 milhões (a ata grafa 'R$ 585.270,00', mas escreve 'quinhentos e oitenta e cinco milhões'), pago em 26/06/2026; fixou o limite global de remuneração em R$ 19.256.912,24; elegeu conselheiros; consolidou o estatuto. Participaram acionistas com 62,19% das ON (AGO).",
         "oQueMuda": "Dividendo de 2025 definido; o corte de 2026 veio depois"
+      },
+      {
+        "data": "17/07/2026",
+        "orgao": "Conselho (7ª ordinária)",
+        "decidiu": "Tomou conhecimento das tratativas com a auditoria externa sobre provisões e passivo contingente de processos (cíveis, ambientais e trabalhistas); relato das PPPs (4 contratos) volta a cada trimestre; plano de descarbonização em ativação.",
+        "oQueMuda": "Contingências seguem como tema de auditoria"
       },
       {
         "data": "24/06/2026",
@@ -520,9 +607,15 @@
         "orgao": "Conselho (12ª ordinária)",
         "decidiu": "Aprovou JCP de R$ 130,6 mi do 2S26 (R$ 0,089142377 por PN) e, pelo título do comunicado, a constituição de uma SPE para a biofazenda (comunicado não lido).",
         "oQueMuda": "Provento volta, pequeno"
+      },
+      {
+        "data": "ao longo de 2026",
+        "orgao": "Comitê de Auditoria Estatutário e Conselho Fiscal",
+        "decidiu": "Em todos os ITRs de 2026 (1T, 2T e 3T) o Comitê tomou ciência da 'cédula de ajustes e reclassificações' da auditoria, que inclui baixa de depósitos judiciais, reversão de provisão para contingências de processos a baixar e diferença não conciliada de depósitos judiciais. O Conselho Fiscal ouviu o grupo de trabalho de provisionamento em abr, jul, nov e dez. Em jan/2026 o Comitê acatou o arquivamento de uma denúncia do canal de denúncias (Projeto Especial). Em 12/11/2026 o Fiscal analisou o Ofício CVM nº 307/2026/CVM/SEP/GEA-4 junto com as demonstrações do 3T26 e disse não ter conhecimento de fato fora delas.",
+        "oQueMuda": "Limpeza de depósitos judiciais e provisões é recorrente e vira ajuste a cada trimestre"
       }
     ],
-    "atasNaoLidas": "Do Conselho Fiscal e do Comitê de Auditoria só li as atas de 10/12/2026 e 09/12/2026; as demais não saíram do RAD (verificação de robô). A ata do Conselho de 27/07/2026 e a da 12ª ordinária (17/12) também não saíram.",
+    "atasNaoLidas": "Li as atas do Conselho de Administração de jan a dez/2026, do Conselho Fiscal e dos Comitês de Auditoria e Técnico só por palavras-chave (provisões, ofícios, denúncias, ressalvas); as atas inteiras de comitê técnico e de elegibilidade não li. A ata da 12ª ordinária do CA (17/12/2026) ainda não está no RI.",
     "partesRelacionadas": {
       "politica": "Política de Partes Relacionadas e Conflito de Interesses atualizada em 11/12/2025 pela 16ª Reunião Extraordinária do CA (FRE 2026 v6, item 11.1, pp. 306-308). O Estado do Paraná é a parte relacionada controladora.",
       "transacoes": "Li as primeiras páginas do item 11.2 (pp. 309-312): CEASA (empresa pública estadual) paga R$ 735.526,84 pela destinação de resíduos orgânicos; CELEPAR (empresa de TI do Estado) tem contratos de R$ 290.720,45 e de R$ 21.521.269,00 (Google Workspace, 3 anos, saldo de R$ 1,75 mi) e juros sobre capital a receber de R$ 12.347,19. Valores pequenos perto da receita de ~R$ 7,7 bi. Não li as demais páginas do item (até a p. 326).",
@@ -548,9 +641,9 @@
       },
       {
         "processo": "Precatório do IRPJ e a Agepar",
-        "o_que_e": "Precatório de R$ 4.048,9 mi recebido em 01/09/2025 (líquido de honorários e 3% de IR); a Agepar mandou destinar 100% do valor líquido à tarifa (23/06/2026)",
-        "andamento": "Mandado de segurança contra a Agepar (17/04/2026); agravo interno no TJPR com prazo da Agepar até 19/11/2026; depois, o julgamento do mandado em 1º grau; descontos nas contas desde 01/10/2026. A empresa não descarta outras medidas.",
-        "fonte": "Fato Relevante 01/09/2025; atas do CA 24/06 e 03/11/2026; transcrição 3T26, p. 15"
+        "o_que_e": "Precatório de R$ 4.048,9 mi recebido em 01/09/2025 (líquido de honorários e 3% de IR). A Nota Técnica 01/2026 da Agepar (23/03/2026) tratou R$ 3.944.392.294,27 (apurado em 01/09/2025, líquido de tributos e honorários) e propôs destinar 100% aos usuários; deliberação final em 23/06/2026: 50% em investimentos não onerosos e 50% em descontos.",
+        "andamento": "Diretoria e Conselho contrários (24/03 e 26-02/04/2026); mandado de segurança em 17/04/2026; recurso administrativo indeferido pela Agepar em 18/08/2026, que deu mais 30 dias para o desconto; descontos nas contas desde 01/10/2026; agravo interno no TJPR e julgamento do mandado em 1º grau pendentes.",
+        "fonte": "Fatos Relevantes de 01/09/2025, 23/03, 17/04 e 19/08/2026; Comunicados de 24/03 e 02/04/2026; atas do CA; transcrição 3T26, p. 15"
       },
       {
         "processo": "Questionamento do TCE-PR e cautelar da Agepar (21/10/2025)",
@@ -561,8 +654,8 @@
       {
         "processo": "Ação popular sobre a locação de ativos do SAINP",
         "o_que_e": "Ação (nº 6000948-93.2026.8.16.0004) contra a licitação de locação de ativos do Sistema de Abastecimento Integrado do Norte do Paraná",
-        "andamento": "Audiência pública na B3 em 22/01/2026; resultado da licitação em 28/10/2026; Conselho adiou a homologação e mandou contratar opinião legal externa (02/12/2026)",
-        "fonte": "ata 11ª/2026 (item 4.4.3) e 7ª/2026 (item 4.4.3); FRE 2.x"
+        "andamento": "Audiência pública na B3 em 22/01/2026; Conselho autorizou o projeto e o Pedido de Licitação em 18/06/2026; em 28/10/2026 o Consórcio Águas do Paraná venceu com desconto de 3% (valor mensal de locação R$ 9.031.100,05; contrato de 20 anos e 6 meses); em 02/12/2026 o Conselho adiou a homologação e mandou contratar opinião legal externa.",
+        "fonte": "Comunicados de 22/01 e 18/06/2026; Fato Relevante de 28/10/2026; atas 11ª e 7ª/2026"
       },
       {
         "processo": "Acordos ambientais (TAJ / TCA)",
@@ -581,16 +674,29 @@
         "o_que_e": "Procurei termos como 'sancionador' e 'termo de compromisso' no FRE",
         "andamento": "Não encontrei processo sancionador da CVM contra a Sanepar nas partes do FRE que li; as multas citadas são ambientais e trabalhistas, descritas como risco",
         "fonte": "FRE 2026 v6, itens 4.x"
+      },
+      {
+        "processo": "Ofício CVM nº 307/2026/CVM/SEP/GEA-4",
+        "o_que_e": "Citado na ata do Conselho Fiscal de 12/11/2026 junto com a análise das demonstrações do 3T26",
+        "andamento": "Conteúdo não publicado; o Fiscal disse não ter tido conhecimento de fato ou evidência fora das demonstrações",
+        "fonte": "Ata da 11ª/2026 do Conselho Fiscal (RI)"
+      },
+      {
+        "processo": "Negociações atípicas (B3, 01/04/2025)",
+        "o_que_e": "Ofício B3 104/2025-SLE sobre alta das PN em 01/04/2025",
+        "andamento": "A empresa respondeu em 02/04/2025 que não conhecia fato que explicasse a alta",
+        "fonte": "Comunicado ao Mercado de 02/04/2025 (RI)"
       }
     ],
     "politica": {
       "resumo": "A Sanepar é do Estado. O Estado indica o presidente, a maioria do Conselho e é dono da agência que fixa a tarifa. Isso ajuda (investimento sai, tarifa tem fórmula, rating AAA(bra)) e pesa (a mesma mão que manda também regula). 2026 teve eleição estadual; a nova gestão estadual toma posse em 01/01/2027. Não conferi o resultado nem o que isso muda na Sanepar.",
       "fatos": [
         "Agepar (23/06/2026): 100% do precatório líquido vai à tarifa, 50% em investimentos não onerosos, 50% em descontos. A Sanepar recorreu (recurso administrativo indeferido em 19/08/2026, Fato Relevante) e foi à Justiça.",
-        "Agepar, 3ª revisão tarifária (15/04/2025): tarifa média R$ 6,83/m³, +3,7753% sobre a tarifa vigente; reajuste de 2,5% em maio de 2026 segundo a Fitch (Fato Relevante de 13/04/2026 não lido).",
+        "Agepar, 3ª revisão tarifária (15/04/2025): tarifa média R$ 6,83/m³, +3,7753%; reajuste anual de 2026 (IRT) de 2,4993%, tarifa média R$ 7,0032/m³, a partir de 17/05/2026 (Fato Relevante de 13/04/2026).",
         "Fitch (02/06/2026): AAA(bra), perspectiva estável; dívida líquida/EBITDA de 1,7x em mar/2026 (pro forma, sem o caixa do precatório); diz que o risco hidrológico e a relação com o Estado não limitam a nota.",
         "Moody's Local (13/03/2026): diz que o risco de interferência política nos reajustes de tarifa não foi totalmente eliminado; capex de R$ 13,1 bi em 2026-2030 e fluxo de caixa livre negativo.",
-        "Novos negócios: memorando com a Acciona (26/09/2025), chamamento com a GS Inima (reúso de água), biofazenda e SPE; conselheiros dos minoritários, dos preferencialistas e dos empregados pediram avaliação externa antes da biofazenda."
+        "Novos negócios: memorando com a Acciona (26/09/2025), chamamento com a GS Inima (reúso de água), biofazenda e SPE; conselheiros dos minoritários, dos preferencialistas e dos empregados pediram avaliação externa antes da biofazenda.",
+        "Comitê temporário do Conselho (02/04/2026) revê as medidas contra a Agepar: Demetrius Macei, Eduardo Sciarra, Rodrigo Rios, João Biral e Joisa Dutra."
       ]
     },
     "entrevistas": [
@@ -688,11 +794,11 @@
         "porQueImporta": "afeta a comparação ano contra ano do lucro ajustado"
       },
       {
-        "sinal": "Troca do Diretor Financeiro e de RI (jun/2026) e do Diretor Administrativo (09/09/2026) sem motivo publicado",
-        "gravidade": "baixa",
-        "fonte": "FRE item 13.2; ata 6ª/2026 do CA",
+        "sinal": "Rotatividade alta da diretoria: 3 trocas em 2025 (jul e nov) e 3 em 2026 (Comercial em abril, Financeiro em junho no fim de mandato, Administrativo em setembro), com motivo publicado só no caso do Financeiro",
+        "gravidade": "media",
+        "fonte": "Comunicados de 03/07/2025, 28/11/2025, 02/04, 18/06 e 09/09/2026 (RI)",
         "data": "2026-09-09",
-        "porQueImporta": "troca de diretoria no mesmo ano da disputa do precatório; motivo não publicado: não se tira conclusão"
+        "porQueImporta": "motivos não publicados: não se tira conclusão; mas o ritmo de troca mostra governança em movimento no meio da disputa do precatório"
       },
       {
         "sinal": "O Diretor-Presidente também tem assento no Conselho de Administração (como constam as atas de 2026)",
@@ -702,11 +808,11 @@
         "porQueImporta": "acúmulo de papéis é comum em estatais, mas reduz a separação entre quem executa e quem fiscaliza"
       },
       {
-        "sinal": "Sem compra ou venda de ações por diretoria, conselho fiscal e órgãos técnicos nos 5 meses lidos; o empréstimo de units de dez/2025 foi devolvido",
+        "sinal": "Sem compra ou venda de ações por diretoria, conselho fiscal e órgão estatutário em 24 meses (só um empréstimo de units devolvido e uma posse no Fiscal com 6 units)",
         "gravidade": "baixa",
-        "fonte": "Formulários consolidados de 11/2025, 12/2025, 07/2026, 08/2026, 11/2026",
-        "data": "2026-12-04",
-        "porQueImporta": "neutro; cobertura parcial (5 de 12 meses); Controlador e Conselho não aparecem no formulário"
+        "fonte": "CVM dados abertos VLMO 2025 e 2026",
+        "data": "2026-11-30",
+        "porQueImporta": "neutro; o Controlador e o Conselho de Administração não aparecem nessa base"
       },
       {
         "sinal": "Auditor com opinião sem ressalva e duas ênfases; renovado para 2027",
@@ -714,6 +820,41 @@
         "fonte": "FRE item 2.3; ata 9ª/2026",
         "data": "2026-09-17",
         "porQueImporta": "as ênfases chamam atenção para o precatório e para a CVM"
+      },
+      {
+        "sinal": "Todo ITR de 2026 traz ajuste da auditoria com baixa de depósitos judiciais e diferença não conciliada de depósitos judiciais; Fiscal e Conselho acompanham o grupo de trabalho de provisões",
+        "gravidade": "media",
+        "fonte": "Extratos do Comitê de Auditoria (mai, ago, nov/2026); atas do Conselho Fiscal (abr, jul, nov, dez/2026)",
+        "data": "2026-11-04",
+        "porQueImporta": "sinal de controle em limpeza; valores não publicados"
+      },
+      {
+        "sinal": "Ofício CVM nº 307/2026 sobre as demonstrações do 3T26, citado pelo Conselho Fiscal, sem texto público",
+        "gravidade": "baixa",
+        "fonte": "Ata do Conselho Fiscal de 12/11/2026",
+        "data": "2026-11-12",
+        "porQueImporta": "só sei que existe; a empresa não o divulgou"
+      },
+      {
+        "sinal": "BlackRock com 5,227% das ações preferenciais (22/10/2025), só para investimento",
+        "gravidade": "baixa",
+        "fonte": "Comunicado ao Mercado de 22/10/2025 (RI)",
+        "data": "2025-10-22",
+        "porQueImporta": "interesse de gestor global; não indica mudança de controle"
+      },
+      {
+        "sinal": "Conselheiros dos minoritários e preferencialistas pedem mais dividendos e remuneração do Conselho alinhada ao mercado",
+        "gravidade": "baixa",
+        "fonte": "Atas do Conselho de 26/02 e 26/03/2026",
+        "data": "2026-02-26",
+        "porQueImporta": "a favor do minoritário; a decisão de dividendo, porém, hoje depende da Agepar"
+      },
+      {
+        "sinal": "Captação de até R$ 700 mi na Caixa e capex de R$ 13,1 bi em 2026-2030 com fluxo de caixa livre negativo (Moody's)",
+        "gravidade": "baixa",
+        "fonte": "Ata 3ª ordinária de 26/03/2026; Moody's Local 13/03/2026",
+        "data": "2026-03-26",
+        "porQueImporta": "dívida deve subir; custo da dívida hoje 11,9%"
       }
     ],
     "fontes": [
@@ -740,8 +881,23 @@
       {
         "nome": "Atas da Agepar de 23/06 e 18/08/2026 (eProtocolo)",
         "tipo": "oficial (regulador)"
+      },
+      {
+        "nome": "CVM dados abertos: VLMO consolidado 2025 e 2026 (dados.cvm.gov.br)",
+        "tipo": "oficial"
+      },
+      {
+        "nome": "Site de RI da Sanepar: comunicados e fatos relevantes 2025 e 2026, atas do Conselho, do Fiscal e dos Comitês (ri.sanepar.com.br)",
+        "tipo": "oficial"
       }
-    ],
-    "naoLidoPorBloqueio": "O RAD devolveu página de verificação de robô em 58 dos 93 documentos pedidos (Fatos Relevantes de 2026, atas do Fiscal e dos Comitês, comunicados de 22/10/2025 e 02/04/2025, formulários de 01 a 06/2026, 09 e 10/2026). Não contornei. Se o dono salvar esses PDFs em %LOCALAPPDATA%/HoldingPP/pdfs/SAPR4/, eu leio e completo."
-  }
+    ]
+  },
+  "pdfsParaODono": [
+    {
+      "documento": "Ofício CVM nº 307/2026/CVM/SEP/GEA-4 e a resposta da Sanepar (citado na ata do Conselho Fiscal de 12/11/2026); também as respostas da CVM aos Ofícios 28/2026 e 246/2026",
+      "data": "2026-11",
+      "ondeFica": "Sistema Empresas.NET da CVM (consulta da companhia) ou pedido ao RI: ri@sanepar.com.br; não estão no site de RI nem na lista pública de documentos",
+      "porque": "Não consegui o texto em nenhuma fonte pública. Define se a CVM pediu mudança nas demonstrações do 3T26 e fecha o status das denúncias de 2026."
+    }
+  ]
 }

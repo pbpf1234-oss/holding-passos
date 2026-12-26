@@ -80,6 +80,9 @@ Os especialistas procuraram antes no site de RI e nos dados abertos da CVM. Sobr
 ## PMLL11
 - **Apresentação/relatório de resultados do PMLL11 e material de teleconferência mais recente publicados pela gestora** (dez/2026): https://realestate.patria.com (aba Fundos > Nossos FIIs > PMLL11) — A página só abre em navegador (JavaScript); lá podem estar a gravação/transcrição e o guidance do 1S27 que não aparecem no FNET.
 
+## SAPR4
+- **Ofício CVM nº 307/2026/CVM/SEP/GEA-4 e a resposta da Sanepar (citado na ata do Conselho Fiscal de 12/11/2026); também as respostas da CVM aos Ofícios 28/2026 e 246/2026** (2026-11): Sistema Empresas.NET da CVM (consulta da companhia) ou pedido ao RI: ri@sanepar.com.br; não estão no site de RI nem na lista pública de documentos
+
 ## VALE3
 - **Fato relevante de 30/07/2026: aquisição de ações da própria companhia (programa de recompra: quantidade, prazo e saldo)** (2026-07-30): CVM/RAD, Vale, categoria Fato Relevante (protocolo 1549982); ou vale.com/pt/comunicados-resultados-apresentacoes-e-relatorios — O comunicado de remuneração diz que há recompra em curso; sem o fato relevante não sei quanto a Vale ainda pode comprar, o que muda o retorno ao acionista.
 - **Comunicado de 07/12/2026 sobre a renúncia de membro do Conselho (Franklin Feder) e ata do Conselho de 08/12/2026** (2026-12-08): CVM/RAD, Vale, categorias Comunicado ao Mercado (protocolo 1597316) e Reunião da Administração (protocolo 1598202) — Só consegui o nome pela página de governança do site de RI; o motivo da renúncia e o que o Conselho decidiu em 08/12 não li. Importa para medir a instabilidade do Conselho.

@@ -565,7 +565,7 @@
     return Object.entries(v).filter(([, x]) => x != null && x !== '').map(([k, x]) => typeof x === 'object' ? `<div class="pa-dsub"><b>${esc(rotK(k))}</b>${blocoD(x, nivel + 1)}</div>` : `<div class="sm"><b>${esc(rotK(k))}:</b> ${blocoD(x, nivel + 1)}</div>`).join('');
   }
   // Agenda e vídeos (dono, 26/12/2026): webcast, entrevista, podcast, gestor, visita; antes = data e link; depois = resumo do especialista
-  const TIPO_EV = { webcast: 'Webcast de resultado', teleconferencia: 'Teleconferência', entrevista: 'Entrevista', podcast: 'Podcast', gestor: 'Gestor comenta o relatório', visita: 'Visita', bcb: 'Banco Central' };
+  const TIPO_EV = { webcast: 'Webcast de resultado', teleconferencia: 'Teleconferência', entrevista: 'Entrevista', podcast: 'Podcast', gestor: 'Gestor comenta o relatório', visita: 'Visita', bcb: 'Banco Central', resultado: 'Divulgação de resultado', fed: 'Fed (juros dos EUA)' };
   function agendaHTML(ctx) {
     const L = ctx.ag && Array.isArray(ctx.ag.eventos) ? ctx.ag.eventos.filter(e => e && e.ticker === ctx.a.ticker) : [];
     if (!L.length) return `<div class="card"><div class="pa-h2">Agenda e vídeos</div><p class="sm mut">${ctx.ag ? 'Nenhum evento oficial anotado para este ativo ainda.' : 'A agenda de eventos ainda não foi publicada.'}</p></div>`;
