@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 'use strict';
 // historico_proventos.js - mapa de dividendos pelo costume de cada ativo (pedido do dono, 26/12/2026).
-//   node historico_proventos.js [TICKER...] [--sem-yahoo]
+//   node historico_proventos.js [TICKER...] [--sem-yahoo] [--sem-ri] [--sem-ajuste]
 // Escreve proventos_historico.json: 2021-2026 de TODAS as acoes e FIIs da carteira e do radar (carteira_dados.json) que tem cadastro
 // em proventos_cadastro.json (ISIN/CNPJ/emissor). Evento = { ticker, tipo (DIV|JCP|RENDIMENTO|AMORTIZACAO|OUTRO|null), valor (R$ por acao/cota, bruto),
 // dataCom, dataEx, pagamento, extraordinario (true|false|null), fonte { nome, oficial, link } }.
 // Fontes, em ordem de confianca:
 //   1. FIIs: Fundos.NET (B3), informe "Rendimentos e Amortizacoes" (XML estruturado de cada anuncio) - OFICIAL, 2021-2026.
 //   2. Acoes e fundos em 2026: B3 (Empresas Listadas), lista de proventos do ISIN - OFICIAL (so cobre o ano corrente; a B3 nao devolve historico mais antigo).
-//   3. Acoes de 2021 a 2025: Yahoo Finance (fonte nao oficial, so pista; sem tipo e sem data-com) - marcado oficial:false.
+//   3. Acoes de 2021 a 2025: site de RI de cada empresa (historico_proventos_ri.js, chamado no fim) - OFICIAL onde mapeado; onde nao, Yahoo Finance (fonte nao oficial, so pista; sem tipo e sem data-com) - marcado oficial:false.
 // Regra da casa: sem dado = fica fora (e vai para semDado); nada e estimado. User-Agent honesto; nao contorna bloqueio (Cloudflare => para o ativo e registra).
 const fs = require('fs'), path = require('path');
 const P = require('./proventos_fontes.js');
@@ -102,10 +102,10 @@ async function yahooHistorico(ctx, ticker) {
 
 function resumo(evs) {
   const anos = {};
-  for (const e of evs) { const a = (e.dataCom || e.dataEx || '').slice(0, 4); if (!a) continue; const o = anos[a] = anos[a] || { eventos: 0, total: 0, oficial: true }; o.eventos++; o.total = Math.round((o.total + e.valor) * 1e8) / 1e8; if (!e.fonte.oficial) o.oficial = false; }
+  for (const e of evs) { const a = (e.dataCom || e.aprovadoEm || e.dataEx || '').slice(0, 4); if (!a) continue; const o = anos[a] = anos[a] || { eventos: 0, total: 0, oficial: true }; o.eventos++; o.total = Math.round((o.total + e.valor) * 1e8) / 1e8; if (!e.fonte.oficial) o.oficial = false; }
   return anos;
 }
-const chaveData = e => e.dataCom || e.dataEx || '';
+const chaveData = e => e.dataCom || e.aprovadoEm || e.dataEx || '';
 
 async function main(argv) {
   const args = argv.slice(2), pedidos = args.filter(a => !a.startsWith('--')).map(a => a.toUpperCase()), semYahoo = args.includes('--sem-yahoo');
@@ -162,6 +162,8 @@ async function main(argv) {
     console.log(`${t}: ${res.eventos.length} eventos ${JSON.stringify(Object.fromEntries(Object.entries(res.resumoPorAno).map(([k, v]) => [k, v.eventos])))} [${res.fontesUsadas.join(', ')}]${res.avisos.length ? ' avisos: ' + res.avisos.slice(0, 2).join(' | ') : ''}`);
     await sleep(300);
   }
+  if (!args.includes('--sem-ri')) { const acoes = alvos.filter(a => a.classe === 'acoes').map(a => a.ticker); await require('./historico_proventos_ri.js').aplicarRi(out, acoes, m => console.log(m)); for (const a of Object.values(out.ativos)) a.resumoPorAno = resumo(a.eventos); }
+  if (!args.includes('--sem-ajuste')) { await require('./historico_proventos_ajuste.js').aplicarAjustes(out, Object.keys(out.ativos), m => console.log(m)); }
   if (pedidos.length && prev.ativos) { for (const [k, v] of Object.entries(prev.ativos)) if (!out.ativos[k]) out.ativos[k] = v; }
   out.totais = { ativos: Object.keys(out.ativos).length, comEventos: Object.values(out.ativos).filter(x => x.eventos.length).length, eventos: Object.values(out.ativos).reduce((s, x) => s + x.eventos.length, 0) };
   fs.writeFileSync(path.join(DIR, 'proventos_historico.json'), JSON.stringify(out, null, 1), 'utf8');

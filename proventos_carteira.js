@@ -239,7 +239,7 @@
       const acaoAntiga = e._classe === 'acoes' && +pg.slice(0, 4) < 2026;
       const vUso = temAj ? (+e.valorAjustado > 0 ? +e.valorAjustado : null) : (soc || acaoAntiga ? null : +e.valor);
       if (e._socDatas !== undefined && !temAj) ajusteAusente++; if (temAj && vUso == null) ajusteNulo++;
-      (hist[e.ticker] = hist[e.ticker] || []).push({ tipo, tipoC: tipoH(e.tipo), valor: +e.valor, vUso, pg, ano: +pg.slice(0, 4), mes: pg.slice(5, 7), extra: !!e.extraordinario || tipo === 'EXTRAORDINARIO' });
+      (hist[e.ticker] = hist[e.ticker] || []).push({ tipo, tipoC: tipoH(e.tipo), valor: +e.valor, vUso, dc: e.dataCom || e.aprovadoEm || pg, dcAprox: !e.dataCom, pg, ano: +pg.slice(0, 4), mes: pg.slice(5, 7), extra: !!e.extraordinario || tipo === 'EXTRAORDINARIO' });
     }
     // anos fechados observados do papel: ate 5, terminando no ano anterior ao de referencia
     const anosObs = p => {
@@ -306,9 +306,10 @@
       let cobre = cobAno != null && cobAno + '-01-01' <= lim12;
       if (anosOkP) { cobre = hp.length > 0; for (let y = +lim12.slice(0, 4); y <= +hoje.slice(0, 4); y++) if (!anosOkP.includes(y)) cobre = false; } // todo ano da janela precisa ter dado oficial
       if (ch && cobre) {
-        const jan = hp.filter(x => x.pg > lim12 && x.pg <= hoje), semAj = jan.some(x => x.vUso == null), so = jan.filter(x => !x.extra).reduce((s2, x) => s2 + (x.vUso || 0), 0), ex = jan.filter(x => x.extra).reduce((s2, x) => s2 + (x.vUso || 0), 0);
+        // JANELA POR DATA-COM (convencao do DY; conferido contra RI/Status Invest/Investidor10): sem data-com usa a data da aprovacao (marcada aproximada), sem as duas o pagamento
+        const jan = hp.filter(x => x.dc > lim12 && x.dc <= hoje), semAj = jan.some(x => x.vUso == null), so = jan.filter(x => !x.extra).reduce((s2, x) => s2 + (x.vUso || 0), 0), ex = jan.filter(x => x.extra).reduce((s2, x) => s2 + (x.vUso || 0), 0);
         if (!semAj) dy12m = pct4(so / ch.preco); if (!semAj) dy12mExtra = ex > 0 ? pct4(ex / ch.preco) : null;
-        dy12mBase = semAj ? { semValorAjustado: true, eventos: jan.length, de: lim12, ate: hoje } : { somaBrutaPorAcao: Math.round(so * 1e6) / 1e6, extraordinarioPorAcao: Math.round(ex * 1e6) / 1e6, eventos: jan.length, de: lim12, ate: hoje, preco: ch.preco, data: ch.data, fonte: ch.fonte };
+        dy12mBase = semAj ? { semValorAjustado: true, eventos: jan.length, de: lim12, ate: hoje } : { somaBrutaPorAcao: Math.round(so * 1e6) / 1e6, extraordinarioPorAcao: Math.round(ex * 1e6) / 1e6, eventos: jan.length, datasAproximadas: jan.filter(x => x.dcAprox).length, criterio: 'data-com', de: lim12, ate: hoje, preco: ch.preco, data: ch.data, fonte: ch.fonte };
       }
       const rec12 = linhasL.filter(x => x.papel === p && x.status === 'recebido' && x.pagamento && x.pagamento > lim12).reduce((s2, x) => s2 + x.liquido, 0);
       const custoP = custoBRL(ativoDe[p], movimentos), primeiro = (movimentos || []).filter(m => m && m.papel === p && ehDia(m.data)).map(m => m.data).sort()[0] || null;

@@ -201,4 +201,30 @@ Nomes reais: por evento `valorAjustado` e `fatorAjuste`; no arquivo, `ri.eventos
 - Testes AJ-01 a AJ-04 ajustados (ação sem a chave → sem estimativa; FII sem a chave → valor direto; `ri.eventosSocietarios` → ano anterior sai). 433 passam, 0 falham.
 - Aviso anterior corrigido: o arquivo já traz `valorAjustado` (0 eventos sem a chave). Erro de dado do Rigel: VALE3 com eventos de R$ 2.142 e R$ 1.244 por ação (×1000) — o mapa não corrige fonte.
 
+---
+
+# ADENDO 6 — diferenças com o Esquadro explicadas
+
+**1. Rentabilidade sem proventos: -5,21% (app) × -5,20% (Esquadro).** Valor exato do app: cota 0,947875 = **-5,2125%** (com proventos -4,7121%; proventos R$ 23,36 somam 0,5004 p.p.). A causa é o **custo**, não o arredondamento (arredondar -5,2125 dá -5,21 em qualquer regra). Experimento: o app força o custo de cada papel a qtd × PM da corretora (o PM já inclui emolumentos e liquidação da B3). Se eu tirar essa escala e usar só preço do extrato × quantidade, o custo total cai de R$ 5.824,97 para R$ 5.817,61 e a rentabilidade vai a **-5,06%**. O Esquadro usou preço do extrato + só parte das taxas: fica no meio (cada R$ 1 a menos de custo ≈ 0,02 p.p.; R$ 0,5 de taxas fora = 0,01 p.p.). **Certo = o app (-5,21%)**: o dono pagou as taxas, o PM da corretora é o custo real. Com proventos os dois dão -4,71% porque a diferença de 0,01 p.p. cabe na margem de arredondamento daquele número.
+
+**2. Preço médio.** A base usa o PM da corretora; a diferença para preço do extrato é de centavos por cota: KNRI11 +0,07 (156,06 × 155,99), HGRE11 +0,04, JSRE11 +0,02, PMLL11 +0,02, HGLG11 +0,06 (141,17 × 141,11; inclui o custo transferido da LVBI11, que não tem preço de extrato). Emolumentos + liquidação da B3 = 0,0325% do negócio: dá 0,05 (KNRI11), 0,04 (HGRE11), 0,02 (JSRE11), 0,03 (PMLL11): bate em HGRE11 e JSRE11 e fica ±R$ 0,02 em KNRI11 e PMLL11, que é arredondamento da nota (negócio de 1 cota). Tesouro IPCA+ 2032: R$ 713,06 ÷ 0,23 = 3.100,26 contra PM 3.100,2174: quantidade 0,23 mostrada com 2 casas; resíduo de R$ 0,005 no custo. **Não há erro a corrigir**; só a nota de corretagem confirmaria cada centavo (pedir ao dono se quiser fechar). Nada foi alterado no código.
+
+---
+
+# ADENDO 7 — DY 12 meses conferido (ITSA4, WEGE3, FLRY3, BBAS3, ABEV3)
+
+**Causa: a regra da janela, não o dado.** Eu somava pelo **pagamento** nos últimos 12 meses; o DY de mercado soma pela **data-com**. Corrigi: `dy12m` agora soma o valor ajustado bruto por ação com **data-com** em (hoje − 365 dias, hoje] ÷ cotação de hoje (sem data-com usa a aprovação, marcada em `dy12mBase.datasAproximadas`; `dy12mBase.criterio = "data-com"`). Teste DY-05; suíte 436 passam, 0 falham.
+
+| Ativo | Antes (pagamento) | Depois (data-com) | Conferência no oficial/mercado |
+|---|---|---|---|
+| ITSA4 | 2,87% | **2,74%** (R$ 0,35097 ÷ 12,82) | RI Itaúsa: os 6 eventos com data-com 2026 batem; Investidor10 2,74%. O dividendo grande de 09/12/2025 (data-com) fica fora da janela. |
+| WEGE3 | 0,88% | **0,85%** (R$ 0,3993 ÷ 47,09) | Status Invest 0,85%. O dividendo de R$ 0,4128 tem data-com 19/12/2025 (7 dias fora da janela), pago em 12/08/2026. |
+| FLRY3 | 1,83% | **3,30%** (R$ 0,7212 ÷ 21,87) | RI Fleury: JCP 11/08/2026 (0,40073) + 03/12/2026 (0,32051); os dividendos de data-com 02/12/2025 ficam fora. |
+| BBAS3 | 3,97% | **3,97%** (R$ 0,5727 ÷ 14,44) | Status Invest 3,97% / R$ 0,5727: o dado está completo; o pagamento da BB caiu (2025: R$ 1,18). |
+| ABEV3 | 4,87% | **3,54%** (R$ 0,5313 ÷ 14,99) | Investidor10 3,54%. Os JCP de data-com 18/12/2025 (pagos em 2026) estavam inflando. |
+
+Resultado final dos DY 12m (21 ativos): ABEV3 3,54 · ALZR11 10,24 · BBAS3 3,97 · BBDC3 11,23 · BBSE3 12,66 · BTLG11 9,88 · CMIG4 9,05 · FLRY3 3,30 · HGBS11 11,25 · HGLG11 9,11 · HGRE11 10,37 · HSLG11 10,80 · ITSA4 2,74 · JSRE11 9,89 · KNRI11 8,49 · LVBI11 9,17 · PETR4 12,45 · PMLL11 12,03 · RBVA11 13,90 · VALE3 3,69 · WEGE3 0,85. **Sem DY (null):** ALUP4, EGIE3, PSSA3 (só 2026 oficial; falta 2025), SAPR4 (falta 2026 oficial), KLBN4 (2026 sem dado), GOLD11, GPUS11, MUND11, SPHQ, VOO (sem histórico).
+
+**Pendências do dado (para o Rigel):** (1) WEGE3 tem 3 parcelas de R$ 0,4128 (pagamentos 2026, 2027 e 2028), mas o RI e as fontes de mercado mostram só a de 12/08/2026: confirmar se 2027 e 2028 existem; (2) ABEV3: JCP R$ 0,269 aprovado em 09/12/2025 sem pagamento e sem data-com: o que é?; (3) data-com ausente (só aprovação) em WEGE3 (8 eventos), ABEV3 (6), VALE3 (4), KLBN4 (2): trazer da B3; (4) cobertura oficial 2025 de ALUP4, EGIE3, PSSA3, 2026 de SAPR4 e KLBN4.
+
 ## FIM DO PARECER

@@ -243,3 +243,13 @@ test('[AJ-04] dy12m usa valor ajustado e vira null se algum evento da janela est
   const h2 = rg('BB', ev.map((x, i) => (i ? { ...x, valorAjustado: null } : x)), [2025, 2026]);
   assert.equal(run(h2).dy12m, null);
 });
+
+test('[DY-05] dy12m: janela por DATA-COM (nao pagamento); sem data-com usa aprovadoEm (aproximada)', () => {
+  // hoje 2026-06-15 -> janela (2025-06-15, 2026-06-15]. A: data-com 2025-06-10 paga 2025-07-01 (fora); B: data-com 2026-06-10 paga 2026-07-01 (dentro, ainda a pagar);
+  // C: data-com 2025-12-10 paga 2026-02-01 (dentro); D: sem data-com, aprovada 2026-03-01 (dentro, aproximada); E: data-com futura 2026-07-01 (fora)
+  const ev = [evA('Q', 'DIV', 1, '2025-07-01', { dataCom: '2025-06-10' }), evA('Q', 'DIV', 0.2, '2026-07-01', { dataCom: '2026-06-10' }), evA('Q', 'DIV', 0.3, '2026-02-01', { dataCom: '2025-12-10' }),
+              evA('Q', 'JCP', 0.5, '2026-04-01', { dataCom: null, aprovadoEm: '2026-03-01' }), evA('Q', 'DIV', 9, '2026-08-01', { dataCom: '2026-07-01' })];
+  const l = PC.mapa({ linhas: [] }, { hoje: HOJE, janela: 'ano', ano: 2026, ativos: [{ ticker: 'Q', classe: 'acoes', qtd: 1, pm: 1 }], historico: rg('Q', ev, [2024, 2025, 2026]), precos: { dias: ['2026-06-12'], precos: { Q: [10] } } }).linhas[0];
+  assert.equal(l.dy12m, 10);                                  // (0,2 + 0,3 + 0,5) / 10 = 10%... 
+  assert.equal(l.dy12mBase.eventos, 3); assert.equal(l.dy12mBase.datasAproximadas, 1); assert.equal(l.dy12mBase.criterio, 'data-com');
+});
