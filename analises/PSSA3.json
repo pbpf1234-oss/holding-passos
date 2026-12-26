@@ -15,7 +15,8 @@
       "Pagou JCP (uma forma de dividendo) de R$ 0,5308 por ação bruto no 4T26, data-com em 16/12/2026 (fonte não oficial). O pagamento é trimestral e regular.",
       "A ação custa 1,56 vez o patrimônio, sem excesso, para uma empresa com ROE contábil de 22% nos 12 meses.",
       "A Porto tem R$ 4,8 bilhões de capital acima do mínimo exigido (patrimônio ajustado R$ 13,2 bi contra necessidade de R$ 8,3 bi) e recomprou R$ 247 milhões em ações em nove meses (release 3T26).",
-      "O pagamento de dividendos é crescente: payout de 40%, 43%, 50% e 55% do lucro em 2022 a 2025, com dividend yield de 3,0%, 5,3%, 5,6% e 5,9% (release 3T26). No ITR, o JCP intercalar de 2026 até setembro soma R$ 1,55 por ação (R$ 1,43 em 2025), confirmando que o R$ 3,00 da base é alto."
+      "O pagamento de dividendos é crescente: payout de 40%, 43%, 50% e 55% do lucro em 2022 a 2025, com dividend yield de 3,0%, 5,3%, 5,6% e 5,9% (release 3T26). No ITR, o JCP intercalar de 2026 até setembro soma R$ 1,55 por ação (R$ 1,43 em 2025), confirmando que o R$ 3,00 da base é alto.",
+      "Quase toda a receita é do Brasil: 97,97% em nove meses de 2026 contra 2,03% do Uruguai (ITR 3T26, nota 4, PDF pág. 57). Não há concentração de receita por cliente ou grupo econômico, segundo a mesma nota."
     ],
     "oQuePreocupa": [
       "O lucro recorrente caiu 14,3% no 3T26 e o retorno caiu de 22,3% para 17,6%. O lucro de 12 meses que a CVM mostra (R$ 3,69 bilhões, LPA R$ 5,82) é maior que o ritmo atual: o motor usa R$ 4,41 por ação, que é o 3T26 multiplicado por quatro.",
@@ -28,7 +29,8 @@
       "A sinistralidade do auto é de 59,1% (+0,9 ponto) no release; os 51,9% que aparecem no RI são a sinistralidade da vertical Seguro inteira (auto, patrimonial e vida juntos). Os dois números estão certos, em recortes diferentes (release 3T26).",
       "O imposto efetivo do trimestre foi de só 6,7% (17,0% em nove meses) por um crédito fiscal de reorganização da Porto Serviço. Por isso o lucro contábil de R$ 839 milhões (+0,9%) engana; o recorrente de R$ 712,7 milhões (-14,3%) é a régua melhor. A Porto revisou a taxa efetiva de 2026 para 17-21% (antes 23-27%).",
       "No Porto Bank, o atraso acima de 90 dias subiu para 10,2% da carteira (7,2% no 3T25), o custo do crédito foi a 12,3% e as perdas de crédito somaram R$ 843 milhões (+48%). A Porto subiu a previsão de perdas de 2026 para R$ 3,4 a 3,8 bilhões (antes 3,1 a 3,5) e cortou a receita do banco para R$ 7,5 a 7,9 bilhões (release 3T26).",
-      "A previsão de crescimento do prêmio ganho da Saúde caiu para +12% a +16% (antes +14% a +22%) e a sinistralidade da Saúde+Odonto chegou a 82,0% (+4,7 pontos), com IC de 97,7% (release 3T26)."
+      "A previsão de crescimento do prêmio ganho da Saúde caiu para +12% a +16% (antes +14% a +22%) e a sinistralidade da Saúde+Odonto chegou a 82,0% (+4,7 pontos), com IC de 97,7% (release 3T26).",
+      "A Porto Serviço pediu em 02/10/2026 o cancelamento do registro de companhia aberta na CVM, para simplificar a reorganização societária da vertical de serviços, e em 09/10/2026 o conselho aprovou reduzir o capital dela em R$ 533 milhões, devolvidos aos acionistas na proporção da participação (ITR 3T26, nota 36, eventos subsequentes, PDF pág. 107 e 108). É reorganização interna, ligada ao crédito fiscal que baixou o imposto do trimestre; não muda a recomendação."
     ],
     "indicadores": [
       {
@@ -160,7 +162,18 @@
       "fonte": "Cálculo do Ancora sobre o RI da Porto, 3T26: R$ 51,6 mi de R$ 749,4 mi"
     }
   ],
-  "receitaPorPais": [],
+  "receitaPorPais": [
+    {
+      "nome": "Brasil",
+      "pct": 97.97,
+      "fonte": "ITR 3T26 da Porto (30/09/2026), nota 4, PDF pág. 57: \"97,97% das receitas em 30 de setembro de 2026 (99,4% em 30/09/2025) foram provenientes do Brasil\""
+    },
+    {
+      "nome": "Uruguai (Porto Seguro Uruguai e Porto Serviços Uruguai)",
+      "pct": 2.03,
+      "fonte": "ITR 3T26 da Porto, nota 4, PDF pág. 57: \"o restante, do Uruguai\" (100 − 97,97), acumulado de nove meses de 2026"
+    }
+  ],
   "lucroXCotacao": "O lucro dos acionistas (CVM) foi de R$ 1,10 bilhão em 2017 para R$ 3,38 bilhões em 2025, três vezes mais, e fechou os 12 meses até setembro de 2026 em R$ 3,69 bilhões. A ação, sem contar dividendos, saiu de R$ 18,17 (dez/2017) para R$ 40,32 (dez/2026), cerca de 2,2 vezes; contando os dividendos reinvestidos, 3,6 vezes (11,08 para 40,32 no preço ajustado). O caminho foi irregular: o lucro caiu de R$ 1,69 bilhão em 2020 para R$ 1,13 bilhão em 2022 e a ação foi para R$ 20,89 no fim de 2021; depois acompanhou a retomada e chegou a R$ 48,36 em dezembro de 2025. Em 2026 a ação devolveu 17% desse pico, quando o lucro recorrente passou a cair.",
   "fontes": [
     {
@@ -205,8 +218,7 @@
     "ROE médio de 5 anos: a CVM dá 17,2% (contábil) e a base tem 18,1%.",
     "Comunicado da troca de diretoria executiva de 16/12/2026 (não li).",
     "A divisão do lucro por negócio usa a soma dos quatro negócios (R$ 749,4 mi), maior que o lucro recorrente do grupo (R$ 712,7 mi); a diferença é holding e eliminações, não detalhada.",
-    "Receita por país: a única operação fora do Brasil é a Uruguay Seguros (prêmios de R$ 199,2 milhões no 3T26, +1,3%, cerca de 3% da receita da vertical Seguro). O release não dá a fatia no grupo inteiro por país, então a seção continua vazia em vez de estimar.",
-    "Dividendo por ação do 3T26: o release não traz DPA nem a política; só há o JCP intercalar de R$ 1,55 por ação até setembro (ITR) e o R$ 0,5308 de dezembro (fonte anterior)."
+    "Dividendo por ação do 3T26: o release não traz. O ITR confirma JCP bruto de R$ 1.009,4 mi em 2026 até setembro (R$ 347,3 mi em 25/03, R$ 328,7 mi em 30/06, R$ 333,4 mi em 18/09; R$ 1,55 por ação; nota de patrimônio líquido, PDF pág. 96); o JCP de dezembro (R$ 0,5308) segue só em fonte não oficial."
   ],
   "pdfsLidos": [
     {
@@ -220,8 +232,8 @@
       "documento": "Porto, ITR 3T26 (Informações Trimestrais), 113 páginas",
       "url": "https://filemanager-cdn.mziq.com/published/b77a3922-d280-4451-b3ee-0afec4577834/98767fe8-638a-44ee-b346-c8d103530fff",
       "data": "2026-09-30",
-      "paginasLidas": "DRE (pág. 12 e 22), DMPL (pág. 15, 25 e 47) e demonstrações de resultado por ação; conferido o LPA de R$ 1,2924 no trimestre e R$ 4,3937 em nove meses, e o JCP de R$ 1,55 por ação",
-      "naoConseguiLer": "o programa pdf_oficial.py falhou ao cortar este arquivo em partes (erro do pypdf), então não li o ITR inteiro com a ferramenta de partes; extraí só o texto das páginas citadas. Notas explicativas não lidas."
+      "paginasLidas": "1 a 113 (texto de todas as páginas pelo extrator do pypdf); estudei DRE (pág. 12 e 22), DMPL (pág. 15, 25 e 47), nota 4 de segmentos e geografia (pág. 56-57), nota de patrimônio líquido e JCP (pág. 96-97) e nota 36 de eventos subsequentes (pág. 107-108)",
+      "naoConseguiLer": "o pdf_oficial.py não cortou nenhuma das 113 páginas, nem com --forcar (erro do pypdf: 'NumberObject' object has no attribute 'get'); por isso li só o texto, sem ver imagens e gráficos. As notas de risco e instrumentos financeiros (pág. 60 a 95) foram percorridas, não estudadas linha a linha."
     },
     {
       "documento": "Porto, Release 3T26 pelo RAD da CVM",

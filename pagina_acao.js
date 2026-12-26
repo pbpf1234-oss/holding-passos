@@ -287,8 +287,9 @@
   const GRUPOS = [['todos', 'Todos', () => true], ['fato', 'Fatos relevantes', d => /fato relevante/i.test(d.categoria + ' ' + d.tipo)],
     ['res', 'Resultados', d => /econ[oô]mico-financeiros|relat[oó]rio gerencial|informe (mensal|trimestral|anual)|demonstra/i.test(d.categoria + ' ' + d.tipo)],
     ['prov', 'Proventos', d => /aviso aos acionistas|proventos|rendimento|amortiza/i.test(d.categoria + ' ' + d.tipo + ' ' + d.assunto)],
-    ['com', 'Comunicados', d => /comunicado/i.test(d.categoria)], ['ass', 'Assembleias', d => /assembl/i.test(d.categoria + ' ' + d.tipo)]];
-  const RUIDO = d => /valores mobili[aá]rios negociados|instr\. cvm n[ºo] 358/i.test(d.categoria);
+    ['com', 'Comunicados', d => /comunicado/i.test(d.categoria)], ['ass', 'Assembleias e conselho', d => /assembl|conselho de administra|conselho fiscal/i.test(d.categoria + ' ' + d.tipo + ' ' + d.assunto)],
+    ['neg', 'Quem comprou e vendeu', d => /valores mobili[aá]rios negociados|aquisi[cç][aã]o ou aliena[cç][aã]o de participa/i.test(d.categoria + ' ' + d.tipo + ' ' + d.assunto)]];
+  const RUIDO = () => false;   // dono, 26/12/2026: quem comprou e vendeu também aparece
   function abaCom(ctx) {
     const c = ctx.co, L = c && Array.isArray(c.documentos) ? c.documentos.filter(d => d && d.data) : null;
     if (!L) return semDadoCard('Comunicados', 'Não foi possível ler a lista oficial de documentos agora. Abra de novo mais tarde.');

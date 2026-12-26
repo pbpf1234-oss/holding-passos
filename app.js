@@ -1878,6 +1878,7 @@ function pgAbrir(titulo, render) {
   render($('#pgB', pg));
 }
 const MAIS = [
+  ['comunic', 'Comunicados', 'Fatos relevantes, proventos, resultados e atas, com o PDF', 'M4 5h16v11H8l-4 4zM8 9h8M8 12h5'],
   ['ir', 'Imposto de Renda', 'Declaração, bens e direitos, isentos', 'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7'],
   ['darf', 'DARFs', 'Imposto de vendas no mês', 'M4 6h16v12H4zM4 10h16M8 15h4'],
   ['agenda', 'Agenda de dividendos', 'Data com e pagamento dos seus ativos', 'M5 5h14v15H5zM5 9h14M9 3v4M15 3v4'],
@@ -1898,7 +1899,7 @@ function rMais(el) {
 function maisAbrir(k) {
   if (k === 'cfg') return configurar();
   const t = (MAIS.find(m => m[0] === k) || [])[1] || '';
-  pgAbrir(t, { ir: pIR, darf: pDarf, agenda: pAgenda, notif: pNotif, metas: pMetas, carteiras: pCarteiras, ideias: pIdeias, rank: pRank, calc: pCalc }[k]);
+  pgAbrir(t, { comunic: pComunicados, ir: pIR, darf: pDarf, agenda: pAgenda, notif: pNotif, metas: pMetas, carteiras: pCarteiras, ideias: pIdeias, rank: pRank, calc: pCalc }[k]);
 }
 
 // ── Ideias dos olheiros (Farol = ações, Bussola = FIIs): contestadas pelo Advogado do Diabo; só para ficar de olho ──
@@ -2699,7 +2700,57 @@ function resultadoHTML(it) {
 function resultadosCard() {
   const itens = RS ? RS.itens.slice(0, 10) : [];
   const vazio = RS ? `<p class="sm mut">Nenhum resultado novo desde que o robô começou${RS.criadoEm ? ' (' + esc(dISO(RS.criadoEm)) + ')' : ''}. O próximo aviso chega quando a CVM ou o Fundos.NET publicar.</p>` : '<p class="sm mut">O robô de resultados ainda não publicou nada.</p>';
-  return `<div class="card"><h2>Resultados das empresas e FIIs</h2><p class="sm mut" style="margin:-6px 0 6px">Aviso no celular assim que a CVM ou o Fundos.NET publica (checagem a cada 30 min). A análise completa sai no robô das 18h30.</p>${itens.length ? itens.map(resultadoHTML).join('') : vazio}</div>`;
+  return `<div class="card"><h2>Resultados das empresas e FIIs</h2><p class="sm mut" style="margin:-6px 0 6px">Aviso no celular assim que a CVM ou o Fundos.NET publica (checagem a cada 30 min). A análise completa sai no robô das 18h30.</p><button class="btn ghost block" data-comunic style="margin-bottom:8px">Ver todos os comunicados das empresas e fundos ›</button>${itens.length ? itens.map(resultadoHTML).join('') : vazio}</div>`;
+}
+
+// ───────────────────────── COMUNICADOS DE TODOS OS ATIVOS (pedido do dono, 26/12/2026) ─────────────────────────
+// Lista oficial (comunicados/<T>.json: CVM IPE e Fundos.NET) de todas as ações e FIIs, da carteira e do radar.
+// A análise do especialista aparece quando o robô de resultados já registrou o documento (mesmo protocolo).
+const COM_GR = [['rel', 'Relevantes', d => !/informe (mensal|trimestral|anual)|^informes peri[oó]dicos$|demonstra[cç][oõ]es financeiras padronizadas|formul[aá]rio de refer[eê]ncia/i.test(d.categoria + ' ' + d.tipo) || /fato relevante/i.test(d.categoria + ' ' + d.tipo)],
+  ['fato', 'Fatos relevantes', d => /fato relevante/i.test(d.categoria + ' ' + d.tipo)],
+  ['com', 'Comunicados', d => /comunicado/i.test(d.categoria + ' ' + d.tipo)],
+  ['prov', 'Proventos', d => /aviso aos acionistas|proventos|rendimento|amortiza|juros sobre capital/i.test(d.categoria + ' ' + d.tipo + ' ' + d.assunto)],
+  ['res', 'Resultados', d => /econ[oô]mico-financeiros|relat[oó]rio gerencial|release|demonstra|itr|dfp/i.test(d.categoria + ' ' + d.tipo + ' ' + d.assunto)],
+  ['conselho', 'Conselho e assembleias', d => /assembl|conselho de administra|conselho fiscal|reuni[aã]o da administra/i.test(d.categoria + ' ' + d.tipo + ' ' + d.assunto)],
+  ['neg', 'Quem comprou e vendeu', d => /valores mobili[aá]rios negociados|aquisi[cç][aã]o ou aliena[cç][aã]o de participa|negocia[cç][aã]o de administradores/i.test(d.categoria + ' ' + d.tipo + ' ' + d.assunto)],
+  ['todos', 'Todos', () => true]];
+let comCache = null;
+async function carregarComunicados() {
+  if (comCache && Date.now() - comCache.ts < 10 * 60 * 1000) return comCache;
+  const alvos = S.ativos.filter(a => a.classe === 'acoes' || a.classe === 'fiis');
+  const res = await Promise.all(alvos.map(a => fetch('comunicados/' + encodeURIComponent(a.ticker) + '.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)));
+  const L = [], falhas = [];
+  res.forEach((j, i) => { const a = alvos[i]; if (!j || !Array.isArray(j.documentos)) { falhas.push(a.ticker); return; }
+    for (const d of j.documentos) if (d && d.data) L.push({ ...d, ticker: a.ticker, classe: a.classe, minha: (a.qtd || 0) > 0 }); });
+  L.sort((x, y) => (y.data + (y.hora || '')).localeCompare(x.data + (x.hora || '')));
+  return (comCache = { ts: Date.now(), L, falhas });
+}
+function analiseDoDoc(d) {
+  if (!RS || !d.protocolo) return null;
+  const p = String(d.protocolo);
+  const it = RS.itens.find(x => x.ticker === d.ticker && (String(x.protocolo || '') === p || (x.docs || []).some(k => String(k.protocolo || '') === p || String(k.link || '').includes('=' + p))));
+  return it && it.analise ? it.analise : null;
+}
+function pComunicados(box) {
+  const st = { g: 'rel', minha: true, lim: 30 };
+  const pintar = async () => {
+    box.innerHTML = '<div class="card"><p class="sm mut">Carregando a lista oficial de documentos…</p></div>';
+    let c; try { c = await carregarComunicados(); } catch (e) { c = null; }
+    if (!c) { box.innerHTML = '<div class="card"><p class="sm mut">Sem conexão para ler os comunicados agora. Tente de novo.</p></div>'; return; }
+    const f = COM_GR.find(g => g[0] === st.g)[2], L = c.L.filter(d => (!st.minha || d.minha) && f(d));
+    const dt = d => d.data.split('-').reverse().join('/') + (d.hora ? ' ' + d.hora : '');
+    const linha = d => { const an = analiseDoDoc(d), v = an ? String(an.veredito || '').toUpperCase() : '', u = d.urlDownload || d.url;
+      return `<li class="pa-doc">${logoHTML(d.ticker)}<div><small>${esc(d.ticker)} · ${esc(dt(d))}</small><b>${esc(d.assunto || d.tipo || d.categoria || 'Documento')}</b><small>${esc([d.categoria !== (d.assunto || d.tipo) ? d.categoria : '', d.tipo !== d.assunto && d.tipo !== d.categoria ? d.tipo : ''].filter(Boolean).join(' · '))}</small>${an ? `<p class="sm" style="margin:6px 0 0"><span class="chip ${VER_CHIP[v] || 'info'}">${esc(v || 'analisado')}</span> ${esc(an.manchete || '')}</p>${an.texto ? `<details class="more"><summary>Análise do especialista</summary><div class="sm" style="white-space:pre-wrap">${esc(String(an.texto).replace(/\*\*/g, ''))}</div></details>` : ''}` : ''}</div>${u ? `<a class="btn sm ghost" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Ver PDF</a>` : ''}</li>`; };
+    box.innerHTML = `<div class="card"><p class="sm mut" style="margin:0 0 8px">Documentos oficiais publicados na CVM e no Fundos.NET, do mais novo para o mais antigo. O aviso no celular sai quando o robô encontra um documento novo; a análise do especialista aparece aqui quando fica pronta.</p>
+      <div class="pa-chips">${COM_GR.map(([k, n]) => `<button class="chip${st.g === k ? ' on' : ''}" data-cg="${k}">${n}</button>`).join('')}</div>
+      <label class="sm" style="display:flex;gap:8px;align-items:center;margin:10px 0"><input type="checkbox" data-cmin ${st.minha ? 'checked' : ''}> Só os ativos que eu tenho</label>
+      ${L.length ? `<ul class="pa-docs">${L.slice(0, st.lim).map(linha).join('')}</ul>${L.length > st.lim ? `<button class="btn ghost block" data-cmais>Ver mais (${L.length - st.lim})</button>` : ''}` : '<p class="sm mut">Nenhum documento neste filtro.</p>'}
+      ${c.falhas.length ? `<p class="sm mut">Sem lista oficial ainda: ${esc(c.falhas.join(', '))}.</p>` : ''}<small class="pa-fonte">Fonte: CVM (dados abertos IPE) e Fundos.NET (B3), lista atualizada pelo robô.</small></div>`;
+  };
+  box.onclick = e => { const t = e.target.closest('[data-cg],[data-cmais]'); if (!t) return;
+    if (t.dataset.cg) { st.g = t.dataset.cg; st.lim = 30; } else st.lim += 40; pintar(); };
+  box.onchange = e => { if (e.target.matches('[data-cmin]')) { st.minha = e.target.checked; st.lim = 30; pintar(); } };
+  pintar();
 }
 
 // ───────────────────────── ABA 5 ─────────────────────────
@@ -2733,6 +2784,7 @@ function r4() {
     <button class="btn block" id="mA" style="margin-top:8px">Aplicar</button></div>
   <div class="card"><h2>Lembretes mensais</h2>${S.lembretes.map(l => `<div class="row sp" style="margin-bottom:6px"><span>${esc(l.texto)} <span class="mut sm">· dia ${l.dia}</span></span><button class="btn ghost sm" data-l="${l.id}" aria-label="Apagar lembrete">${svgI('trash')}</button></div>`).join('')}
     <div class="g2" style="margin-top:8px"><input id="lT" placeholder="Novo lembrete"><input id="lD" inputmode="numeric" placeholder="Dia do mês (1–28)"></div><button class="btn ghost block" id="lA" style="margin-top:6px">Adicionar lembrete</button></div>`;
+  { const bc = $('#t5 [data-comunic]'); if (bc) bc.onclick = () => pgAbrir('Comunicados', pComunicados); }
   $$('[data-c]').forEach(b => b.onclick = () => { S.custom = S.custom.filter(c => c.id != b.dataset.c); changed(); });
   $$('[data-w]').forEach(b => b.onclick = () => { const e = S.eventos.find(x => x.id === b.dataset.w); const u = /^https?:\/\//.test(e.webcast || '') ? e.webcast : 'https://www.google.com/search?q=' + encodeURIComponent(e.ticker + ' webcast teleconferência resultados RI'); window.open(u, '_blank', 'noopener'); });
   $$('[data-ed2]').forEach(b => b.onclick = () => { S.eventos = S.eventos.filter(x => x.id !== b.dataset.ed2); changed(); });

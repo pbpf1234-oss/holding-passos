@@ -166,6 +166,7 @@ Graham = √(22,5×LPA×VPA), Bazin = DPA ÷ DY mínimo (6% perene / 8% cíclica
 ## Fonte oficial primeiro (regra do dono, 26/12/2026)
 - A fonte principal de toda análise é o **documento oficial** do ativo: release/ITR/DFP, comunicado e fato relevante da empresa; relatório gerencial, informe e fato relevante do fundo; documentos da gestora do ETF; relatórios periódicos oficiais (ex.: informativo mensal da BB Seguridade, reporte setorial da Porto, produção e vendas da Vale). **O PDF é lido inteiro** (`pdf_oficial.py`), uma vez, quando sai.
 - Imprensa, sites, casas de análise e opinião de analista são **complemento**: servem de pista e o especialista confirma no documento oficial. Número ou afirmação que só saiu fora do oficial aparece marcado "(fonte não oficial)" e **não sustenta recomendação** nem consenso.
+- **Os especialistas "moram no site de RI"** (dono, 26/12/2026): todo comunicado relevante vira aviso com resumo, bom/ruim, impacto e link do PDF; provento comparado ao anterior; mensal comparado ao mês anterior e ao mesmo mês do ano passado; "não confirmado" só depois de procurar em todo o oficial (senão "não informa", dizendo onde procurou); dossiê de gestão e sinais de alerta por ativo, só com informação pública e sem vida particular. Regras completas em `especialistas/README.md`.
 - Bitcoin e macro (sem emissor): valem as fontes oficiais que existem (Banco Central, IBGE, Tesouro, Fed, B3, CVM) e a análise diz de onde veio.
 
 ## Plugins (regra do dono, 26/12/2026)
