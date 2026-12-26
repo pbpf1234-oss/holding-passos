@@ -272,3 +272,10 @@ Fontes (`fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=`):
   - Dados de emissão da ANBIMA de out–nov/2026.
   - Guidance do CDII11 para o 1S27.
   - Tratamento de CPR-F/CDCA na Lei 15.588.
+
+### 26/12/2026 · Comitê do dia 25 (Fase 1a) · reconferência
+- Preços reconferidos no Yahoo (último pregão 23/12/2026): CDII11 R$ 90,53 · JURO11 R$ 93,30 · IFRI11 R$ 85,50, iguais à base. Sem pregão novo, o P/VP não mudou (0,929 / 0,932 / 0,925).
+- Relatórios de dezembro ainda não publicados: a carta do IFRI11 continua de nov/2026 e os PDFs de dez/2026 da Sparta não existem (resposta 301). VPs oficiais seguem os de 30/11.
+- Parecer em `pareceres/especialistas/fii-infra_2026-12-26_comite.md`: CDII11 COMPRAR (teto 3%, preço máx. R$ 92,50, em duas parcelas) · JURO11 AGUARDAR (teto 1%, máx. R$ 95,10) · IFRI11 AGUARDAR (teto 1%, máx. R$ 81,30). Correções de base: VPs oficiais, Braskem confirmada, critério 1 do Cerrado do JURO11, retorno de 12 meses.
+- Fontes: relatórios Sparta e Itaú nov/2026 (links acima), Yahoo Finance.
+- Lição: o campo `preco` já é o de 23/12; não há dado novo de fundamento antes dos relatórios de janeiro. Não reabrir a pesquisa sem fato novo.
