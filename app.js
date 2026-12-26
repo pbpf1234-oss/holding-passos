@@ -1898,9 +1898,11 @@ async function pCarteiras(box) {
   box.innerHTML = '<div class="card"><p class="sm mut">Carregando…</p></div>';
   let J = null; try { J = await getJSON('carteiras_recomendadas.json', 15000); } catch (e) { J = null; }
   const obj = x => x && typeof x === 'object' && !Array.isArray(x);   // Lince 23: item/ataque nulo ou fora do formato fica de fora, sem travar a tela
-  const L = J && Array.isArray(J.carteiras) ? J.carteiras.filter(c => obj(c) && c.id != null && String(c.id) !== '' && c.titulo).map(c => ({ ...c, id: String(c.id), itens: (Array.isArray(c.itens) ? c.itens : []).filter(x => obj(x) && x.ticker), advogado: obj(c.advogado) ? { ...c.advogado, ataques: (Array.isArray(c.advogado.ataques) ? c.advogado.ataques : []).filter(obj) } : {} })) : null;
-  if (!L) { box.innerHTML = '<div class="card"><h2>Carteiras recomendadas</h2><p class="sm mut">Não deu para carregar as carteiras agora (sem internet ou ainda não publicadas).</p><button class="btn sm" data-crre>Tentar de novo</button></div>'; const b = $('[data-crre]', box); if (b) b.onclick = () => pCarteiras(box); return; }
+  const L = J && Array.isArray(J.carteiras) ? J.carteiras.filter(c => obj(c) && c.id != null && String(c.id) !== '' && c.titulo).map(c => { const bruto = Array.isArray(c.itens) ? c.itens : [], ok = bruto.filter(x => obj(x) && x.ticker); return { ...c, id: String(c.id), itens: ok, itensInvalidos: bruto.length - ok.length, advogado: obj(c.advogado) ? { ...c.advogado, ataques: (Array.isArray(c.advogado.ataques) ? c.advogado.ataques : []).filter(obj) } : {} }; }) : null;
+  const invalido = !L || (J.carteiras.length > 0 && !L.length);   // lista só com lixo = arquivo inválido (não é "vazio")
+  if (invalido) { box.innerHTML = '<div class="card"><h2>Carteiras recomendadas</h2><p class="sm mut">Não deu para carregar as carteiras agora (sem internet ou ainda não publicadas).</p><button class="btn sm" data-crre>Tentar de novo</button></div>'; const b = $('[data-crre]', box); if (b) b.onclick = () => pCarteiras(box); return; }
   if (!L.length) { box.innerHTML = '<div class="card"><h2>Carteiras recomendadas</h2><p class="sm mut">Ainda não montadas.</p></div>'; return; }
+  const reTenta = () => { const b = $('[data-crre]', box); if (b) b.onclick = () => pCarteiras(box); };
   const tem = tk => S.ativos.some(a => a.ticker === tk && a.qtd > 0);
   const dS = x => /^\d{4}-\d{2}-\d{2}/.test(String(x || '')) ? esc(dBR(String(x).slice(0, 10))) : 'sem data';
   const nv = { baixo: 'pg', medio: 'ar', médio: 'ar', alto: 'bad' };
@@ -1913,7 +1915,7 @@ async function pCarteiras(box) {
       <div class="card"><h2>${esc(c.titulo)}</h2>${c.tema ? `<p class="sm">${esc(c.tema)}</p>` : ''}${c.notaCEO ? `<p class="sm"><b>Decisão do CEO:</b> ${esc(c.notaCEO)}</p>` : ''}
         <p class="sm mut">Régua: ${esc(c.regua || 'sem dado')}</p>
         <p class="sm mut">Montada por ${esc(c.montadaPor || 'sem dado')} · contestada por ${esc(c.contestadaPor || 'ainda não contestada')} · ${dS(c.data)}</p>
-        ${!its.length ? `<p><b>Nenhum ativo passou na régua da casa.</b> ${esc(c.semNada || '')}</p>` : its.map(x => `<div class="ir-b"><div class="row sp"><span>${logoHTML(x.ticker, 'sm')} <b>${esc(x.ticker)}</b> <small class="mut">${esc(x.nome || '')}</small></span><b>${temPeso(x) ? nf(x.peso, 1) + '%' : 'peso sem dado'}</b></div>
+        ${!its.length && c.itensInvalidos ? '<p><b>Os dados desta carteira vieram fora do formato.</b> Nada foi mostrado para não inventar.</p><button class="btn sm" data-crre>Tentar de novo</button>' : !its.length ? `<p><b>Nenhum ativo passou na régua da casa.</b> ${esc(c.semNada || '')}</p>` : its.map(x => `<div class="ir-b"><div class="row sp"><span>${logoHTML(x.ticker, 'sm')} <b>${esc(x.ticker)}</b> <small class="mut">${esc(x.nome || '')}</small></span><b>${temPeso(x) ? nf(x.peso, 1) + '%' : 'peso sem dado'}${temPeso(x) && typeof x.pesoMesa === 'number' && Math.abs(x.pesoMesa - x.peso) > 0.05 ? `<small class="mut" style="display:block;font-weight:500">mesa: ${nf(x.pesoMesa, 1)}%</small>` : ''}</b></div>
           <div class="row" style="gap:6px;margin:4px 0;flex-wrap:wrap">${tem(x.ticker) ? '<span class="ptag pg">você tem</span>' : '<span class="ptag">você não tem</span>'}${x.nivelRisco ? `<span class="ptag ${nv[String(x.nivelRisco).toLowerCase()] || ''}">risco ${esc(x.nivelRisco)}</span>` : ''}${x.decisaoAdvogado ? `<span class="ptag ${x.decisaoAdvogado === 'MANTER' ? 'pg' : 'ar'}">Advogado: ${esc(String(x.decisaoAdvogado).toLowerCase())}</span>` : ''}</div>
           <p class="sm">${esc(x.motivo || 'sem dado')}</p><p class="sm"><b>Risco:</b> ${esc(x.risco || 'sem dado')}</p>
           ${x.numeros ? `<p class="sm mut">${esc(x.numeros)}</p>` : ''}<p class="sm mut">Fonte: ${esc(x.fonte || 'sem fonte')} · dado de ${dS(x.dataDado)}</p></div>`).join('')}
@@ -1921,7 +1923,7 @@ async function pCarteiras(box) {
         ${Array.isArray(c.naoConfirmado) && c.naoConfirmado.filter(Boolean).length ? `<p class="sm mut"><b>Não confirmado:</b> ${c.naoConfirmado.filter(Boolean).map(s => esc(String(s))).join(' · ')}</p>` : ''}</div>
       ${adv.resumo || at.length ? `<div class="card"><h2>Advogado do Diabo</h2>${adv.resumo ? `<p class="sm">${esc(adv.resumo)}</p>` : ''}${at.map(a => `<p class="sm"><b>${esc(a.ticker || '')}</b>: ${esc(a.ataque || '')}${a.decisao ? ` <span class="mut">— decisão: ${esc(a.decisao)}</span>` : ''}</p>`).join('')}</div>` : ''}
       <p class="sm mut" style="margin:4px 4px 16px">Só para olhar: não muda suas metas, o plano de aporte nem a carteira, e não é ordem de compra. Análise das mesas da Holding com a régua da casa${J.geradoEm ? ' · publicada em ' + dS(J.geradoEm) : ''}.</p>`;
-    $$('[data-crs]', box).forEach(b => b.onclick = () => { CR_SEL = b.dataset.crs; pinta(); });
+    $$('[data-crs]', box).forEach(b => b.onclick = () => { CR_SEL = b.dataset.crs; pinta(); }); reTenta();
   };
   pinta();
 }
