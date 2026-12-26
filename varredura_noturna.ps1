@@ -142,8 +142,9 @@ if (-not $NaWorktree) {
   git -C $wt clean -fdq 2>&1 | ForEach-Object { Log ('git: ' + $_) }
   if ($LASTEXITCODE -ne 0) { Falha-Lancador 'git clean na worktree do robo falhou.' }
   # codigo unico desta rodada (arquivo fora da worktree): so o filho chamado por ESTE lancador o conhece
+  # o codigo so e gravado DEPOIS do vinculo com o Job: o filho espera por ele antes de qualquer trabalho (nunca roda fora do Job)
   $tok = [guid]::NewGuid().ToString('N'); $tokArq = Join-Path (Split-Path $wt -Parent) 'rodada.token'
-  [IO.File]::WriteAllText($tokArq, $tok)
+  Remove-Item -LiteralPath $tokArq -Force -ErrorAction SilentlyContinue
   $filho = Join-Path $wt 'varredura_noturna.ps1'
   $args2 = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $filho, '-Modo', $Modo, '-NaWorktree', '-LogFile', $log, '-Token', $tok, '-Comum', $comum)
   if ($SemPush) { $args2 += '-SemPush' }
@@ -175,6 +176,7 @@ public static class JobRobo {
   Log "Rodada na worktree exclusiva: $wt"
   $proc = Start-Process -FilePath 'powershell.exe' -ArgumentList $argTxt -NoNewWindow -PassThru
   if (-not [JobRobo]::Vincular($job, $proc.Handle)) { try { $proc.Kill() } catch { }; Falha-Lancador 'Nao consegui vincular a rodada ao lancador; rodada interrompida antes de comecar.' }
+  [IO.File]::WriteAllText($tokArq, $tok)   # sinal ao filho: vinculo feito
   $proc.WaitForExit()
   $rcFilho = $proc.ExitCode
   Remove-Item -LiteralPath $tokArq -Force -ErrorAction SilentlyContinue
@@ -187,7 +189,9 @@ $trava = New-Object System.Threading.Mutex($false, 'Global\HoldingPP-Robo')
 $livre = $false; try { $livre = $trava.WaitOne(0) } catch [System.Threading.AbandonedMutexException] { $livre = $true }
 if ($livre) { try { $trava.ReleaseMutex() } catch { }; Log 'Rodada chamada sem o lancador - abortando'; Send-Ntfy 'Holding PP - robo falhou' 'A rodada so roda chamada pelo lancador (varredura_noturna.ps1 na pasta do repositorio). Nada foi alterado.' 4 @('warning'); exit 1 }
 $tokArq = Join-Path (Split-Path $root -Parent) 'rodada.token'
-$tokOk = $false; try { $tokOk = $Token -and ((Test-Path $tokArq) -and ([IO.File]::ReadAllText($tokArq).Trim() -eq $Token)) } catch { $tokOk = $false }
+# espera o sinal do lancador (codigo gravado so depois do vinculo com o Job), ate 120 s; antes disso nada e feito
+$tokOk = $false
+for ($i = 0; $i -lt 240 -and -not $tokOk; $i++) { try { $tokOk = [bool]$Token -and (Test-Path $tokArq) -and ([IO.File]::ReadAllText($tokArq).Trim() -eq $Token) } catch { $tokOk = $false }; if (-not $tokOk) { Start-Sleep -Milliseconds 500 } }
 if (-not $tokOk) { Log 'Rodada sem o codigo do lancador atual - abortando'; Send-Ntfy 'Holding PP - robo falhou' 'A rodada so roda chamada pelo lancador em andamento. Nada foi alterado.' 4 @('warning'); exit 1 }
 if (-not $Comum) { Log 'Rodada sem o repositorio esperado - abortando'; exit 1 }
 $erroWt = Teste-Worktree $root $Comum

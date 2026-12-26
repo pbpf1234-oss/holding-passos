@@ -2597,7 +2597,9 @@ function aplicarDados(j) {
   // instante do PREÇO-base: fim do pregão da dataBase do Comitê, nunca depois da geração da base (base gerada à noite com preço antigo não bloqueia o fechamento do dia)
   const tDB = /^\d{4}-\d{2}-\d{2}$/.test(String(j.dataBase || '')) ? Date.parse(j.dataBase + 'T17:00:00-03:00') : NaN;
   const tPreco = Number.isFinite(tDB) && Number.isFinite(tBase) ? Math.min(tDB, tBase) : Number.isFinite(tBase) ? tBase : tDB;
-  if (j.fx > 0 && !(S.fxEm > tBase)) { S.fx = j.fx; S.fxEm = Number.isFinite(tBase) ? tBase : null; }
+  // dólar e BTC da base valem pelo instante de referência do próprio preço (campo de data se a base trouxer; senão o instante do preço-base), nunca pela hora da geração
+  const tRef = x => { const v = Date.parse(x); return Number.isFinite(v) ? v : tPreco; };
+  { const tf = tRef(j.fxEm); if (j.fx > 0 && !(S.fxEm > tf)) { S.fx = j.fx; S.fxEm = Number.isFinite(tf) ? tf : null; } }
   if (Array.isArray(j.classes) && j.classes.length) S.classes = j.classes.map(c => ({ id: c.id, nome: c.nome, meta: +c.meta, min: +c.min, max: +c.max }));
   aplicarMetasDono();   // % ideal ajustado pelo dono neste aparelho (Posições → Configurar % ideal) vale por cima da base
   if (j.settings) for (const k of ['capSetor', 'capAtivo', 'bazinPer', 'bazinCic', 'minNota']) if (j.settings[k] != null) S.settings[k] = +j.settings[k];
@@ -2612,7 +2614,7 @@ function aplicarDados(j) {
     Object.assign(a, u, { id }); a.qtdBase = a.qtd ?? 0; a.pmBase = a.pm ?? null;
     if (!(a.precoVivoEm && Date.parse(a.precoVivoEm) > tPreco)) { const tv = Date.parse(a.precoVivoEm); a.vivoPiso = Math.max(Number.isFinite(tv) ? tv : 0, Number.isFinite(tPreco) ? tPreco : 0, +a.vivoPiso || 0) || null; a.precoVivo = null; a.precoVivoEm = null; }   // a base prevalece sobre o que é mais velho que o preço dela; piso inclui o instante do preço-base // cotação ao vivo mais velha que a base sai; a mais nova fica
     a.divs = u.divs || keep.divs || []; a.prev = keep.prev ?? null;
-    if (a.ticker === 'BTC') { if (keep.precoEm > tBase && keep.preco > 0) { a.preco = keep.preco; a.precoEm = keep.precoEm; } else a.precoEm = Number.isFinite(tBase) ? tBase : null; }   // BTC ao vivo mais novo que a base fica
+    if (a.ticker === 'BTC') { const tb = tRef(u.precoEm); if (keep.precoEm > tb && keep.preco > 0) { a.preco = keep.preco; a.precoEm = keep.precoEm; } else a.precoEm = Number.isFinite(tb) ? tb : null; }   // BTC ao vivo mais novo que o preço da base fica
   }
   S.ativos = S.ativos.filter(a => ids.has(a.id) || (a.alvo && !(a.qtd > 0))); // posições fora do arquivo saem; lista-alvo fica
   const arr = x => Array.isArray(x) ? x : x ? [x] : [];
