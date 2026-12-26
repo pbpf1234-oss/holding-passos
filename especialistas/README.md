@@ -24,7 +24,7 @@ fora da carteira e aprende de uma sessão para outra. Sem economia de tokens.
 | 08 | Sentinela — QA testador | Claude | testes independentes de tudo que vai ao app | Lince |
 | 09 | Lince — revisor de código | Codex | revisão técnica de todo commit (somente leitura) | CEO |
 
-## Quem é novo (22 especialistas)
+## Quem é novo (26 especialistas)
 
 | Codinome | Especialista | Modelo | Cobre | Revisado por |
 |---|---|---|---|---|
@@ -45,6 +45,10 @@ fora da carteira e aprende de uma sessão para outra. Sem economia de tokens.
 | Mosaico | FIIs híbridos e fundos de fundos | Claude | KNRI11 | 04 + 06 |
 | Lastro | FIIs de papel (CRI) | Claude | radar HGCR11, AFHI11, KNSC11, KNCR11 | 04 + 06 |
 | Ponte | FI-Infra e Fiagro | Claude | radar CDII11, JURO11, IFRI11 | 04 + 06 |
+| Cupom | Tesouro e renda fixa | Claude | Tesouro IPCA+ 2032 e o bloco de renda fixa (estratégia anticíclica) | 05 + 06 |
+| Meridiano | ETFs do exterior | Claude | GPUS11, MUND11, SPHQ, VOO (pesos fixos do dono) | 05 + 06 |
+| Quilate | Ouro | Claude | GOLD11 (12% fixo) | 05 + 06 |
+| Bloco | Bitcoin | Claude | BTC (3%, banda 2–4%) | 05 + 06 |
 | Farol | Olheiro de ações | Claude | setores em que o dono não tem nada (agro: TTEN3, AGRO3...; varejo, tecnologia, transporte etc.) | 06 + dono decide |
 | Bussola | Olheiro de FIIs | Claude | segmentos que o dono não tem (hospitais, educacional, hotéis, Fiagro, desenvolvimento...) | 06 + dono decide |
 | Leao | Tributário (IR e DARF) | Claude | `imposto_renda.js`, aba Imposto de Renda e DARFs | Fisco |
@@ -87,9 +91,10 @@ Pesquisa na internet: cada especialista pesquisa o próprio setor (fonte primár
 | CDII11, JURO11, IFRI11 (radar) | FI-Infra | Infraestrutura | Ponte |
 | XPML11 (radar) | FII | Shoppings | Vitrine |
 | HGRU11 (radar) | FII | Renda urbana | Esquina |
-| Tesouro IPCA+ 2032 | Renda fixa | Tesouro | 05 Macro |
-| GPUS11, GOLD11, MUND11 | Internacional | ETFs da B3 (20/12/68 fixos) | 05 Macro |
-| SPHQ, VOO | Internacional | ETFs no exterior (sem aporte novo) | 05 Macro |
-| BTC | Cripto | Bitcoin | 05 Macro |
+| Tesouro IPCA+ 2032 | Renda fixa | Tesouro | Cupom |
+| GPUS11, MUND11 | Internacional | ETFs da B3 (20/68 fixos) | Meridiano |
+| GOLD11 | Internacional | Ouro (12% fixo) | Quilate |
+| SPHQ, VOO | Internacional | ETFs no exterior (sem aporte novo) | Meridiano |
+| BTC | Cripto | Bitcoin | Bloco |
 
 Olheiros (Farol e Bussola) ficam fora da tabela: o trabalho deles é achar o que está passando.
