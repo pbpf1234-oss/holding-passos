@@ -1,0 +1,908 @@
+{
+ "EUA": [
+  {
+   "k": "APPLE",
+   "tk": "AAPL",
+   "nome": "Apple",
+   "pais": "US"
+  },
+  {
+   "k": "MICROSOFT",
+   "tk": "MSFT",
+   "nome": "Microsoft",
+   "pais": "US"
+  },
+  {
+   "k": "NVIDIA",
+   "tk": "NVDA",
+   "nome": "NVIDIA",
+   "pais": "US"
+  },
+  {
+   "k": "BROADCOM",
+   "tk": "AVGO",
+   "nome": "Broadcom",
+   "pais": "US"
+  },
+  {
+   "k": "ALPHABET",
+   "tk": "GOOGL",
+   "nome": "Alphabet",
+   "pais": "US"
+  },
+  {
+   "k": "AMAZON_COM",
+   "tk": "AMZN",
+   "nome": "Amazon.com",
+   "pais": "US"
+  },
+  {
+   "k": "VISA",
+   "tk": "V",
+   "nome": "Visa",
+   "pais": "US"
+  },
+  {
+   "k": "MASTERCARD",
+   "tk": "MA",
+   "nome": "Mastercard",
+   "pais": "US"
+  },
+  {
+   "k": "COSTCO_WHOLESALE",
+   "tk": "COST",
+   "nome": "Costco Wholesale",
+   "pais": "US"
+  },
+  {
+   "k": "PROCTER_AND_GAMBLE",
+   "tk": "PG",
+   "nome": "Procter & Gamble",
+   "pais": "US"
+  },
+  {
+   "k": "GENERAL_ELECTRIC",
+   "tk": "GE",
+   "nome": "General Electric",
+   "pais": "US"
+  },
+  {
+   "k": "META_PLATFORMS",
+   "tk": "META",
+   "nome": "Facebook",
+   "pais": "US"
+  },
+  {
+   "k": "GE_VERNOVA",
+   "tk": "GEV",
+   "nome": "GE Vernova",
+   "pais": "US"
+  },
+  {
+   "k": "NETFLIX",
+   "tk": "NFLX",
+   "nome": "Netflix",
+   "pais": "US"
+  },
+  {
+   "k": "TESLA",
+   "tk": "TSLA",
+   "nome": "Tesla",
+   "pais": "US"
+  },
+  {
+   "k": "ELI_LILLY",
+   "tk": "LLY",
+   "nome": "Eli Lilly",
+   "pais": "US"
+  },
+  {
+   "k": "TEXAS_INSTRUMENTS",
+   "tk": "TXN",
+   "nome": "Texas Instruments",
+   "pais": "US"
+  },
+  {
+   "k": "BERKSHIRE_HATHAWAY",
+   "tk": "BRK.B",
+   "nome": "Berkshire Hathaway",
+   "pais": "US"
+  },
+  {
+   "k": "LAM_RESEARCH",
+   "tk": "LRCX",
+   "nome": "Lam Research",
+   "pais": "US"
+  },
+  {
+   "k": "JPMORGAN_CHASE",
+   "tk": "JPM",
+   "nome": "JPMorgan Chase",
+   "pais": "US"
+  },
+  {
+   "k": "APPLOVIN",
+   "tk": "APP",
+   "nome": "AppLovin",
+   "pais": "US"
+  },
+  {
+   "k": "WESTERN_DIGITAL",
+   "tk": "WDC",
+   "nome": "Western Digital",
+   "pais": "US"
+  },
+  {
+   "k": "SEAGATE_TECHNOLOGY",
+   "tk": "STX",
+   "nome": "Seagate Technology",
+   "pais": "US"
+  },
+  {
+   "k": "KLA",
+   "tk": "KLAC",
+   "nome": "KLA",
+   "pais": "US"
+  },
+  {
+   "k": "MICRON_TECHNOLOGY",
+   "tk": "MU",
+   "nome": "Micron Technology",
+   "pais": "US"
+  },
+  {
+   "k": "AUTOMATIC_DATA_PROCESSING",
+   "tk": "ADP",
+   "nome": "Automatic Data Processing",
+   "pais": "US"
+  },
+  {
+   "k": "ADVANCED_MICRO_DEVICES",
+   "tk": "AMD",
+   "nome": "Advanced Micro Devices",
+   "pais": "US"
+  },
+  {
+   "k": "EXXONMOBIL",
+   "tk": "XOM",
+   "nome": "ExxonMobil",
+   "pais": "US"
+  },
+  {
+   "k": "ANALOG_DEVICES",
+   "tk": "ADI",
+   "nome": "Analog Devices",
+   "pais": "US"
+  },
+  {
+   "k": "JOHNSON_AND_JOHNSON",
+   "tk": "JNJ",
+   "nome": "Johnson & Johnson",
+   "pais": "US"
+  },
+  {
+   "k": "CONOCOPHILLIPS",
+   "tk": "COP",
+   "nome": "ConocoPhillips",
+   "pais": "US"
+  },
+  {
+   "k": "FORTINET",
+   "tk": "FTNT",
+   "nome": "Fortinet",
+   "pais": "US"
+  },
+  {
+   "k": "INTUITIVE_SURGICAL",
+   "tk": "ISRG",
+   "nome": "Intuitive Surgical",
+   "pais": "US"
+  },
+  {
+   "k": "TJX_COS",
+   "tk": "TJX",
+   "nome": "TJX Cos",
+   "pais": "US"
+  },
+  {
+   "k": "SANDISK",
+   "tk": "SNDK",
+   "nome": "Sandisk",
+   "pais": "US"
+  },
+  {
+   "k": "WALMART",
+   "tk": "WMT",
+   "nome": "Walmart",
+   "pais": "US"
+  },
+  {
+   "k": "PROGRESSIVE",
+   "tk": "PGR",
+   "nome": "Progressive",
+   "pais": "US"
+  },
+  {
+   "k": "ABBVIE",
+   "tk": "ABBV",
+   "nome": "AbbVie",
+   "pais": "US"
+  },
+  {
+   "k": "MARVELL_TECHNOLOGY",
+   "tk": "MRVL",
+   "nome": "Marvell Technology",
+   "pais": "US"
+  },
+  {
+   "k": "LOCKHEED_MARTIN",
+   "tk": "LMT",
+   "nome": "Lockheed Martin",
+   "pais": "US"
+  },
+  {
+   "k": "NEWMONT",
+   "tk": "NEM",
+   "nome": "Newmont",
+   "pais": "US"
+  },
+  {
+   "k": "VALERO_ENERGY",
+   "tk": "VLO",
+   "nome": "Valero Energy",
+   "pais": "US"
+  },
+  {
+   "k": "ADOBE",
+   "tk": "ADBE",
+   "nome": "Adobe",
+   "pais": "US"
+  },
+  {
+   "k": "MARATHON_PETROLEUM",
+   "tk": "MPC",
+   "nome": "Marathon Petroleum",
+   "pais": "US"
+  },
+  {
+   "k": "CHEVRON",
+   "tk": "CVX",
+   "nome": "Chevron",
+   "pais": "US"
+  },
+  {
+   "k": "CISCO_SYSTEMS",
+   "tk": "CSCO",
+   "nome": "Cisco Systems",
+   "pais": "US"
+  },
+  {
+   "k": "PALANTIR_TECHNOLOGIES",
+   "tk": "PLTR",
+   "nome": "Palantir Technologies",
+   "pais": "US"
+  },
+  {
+   "k": "PHILLIPS_66",
+   "tk": "PSX",
+   "nome": "Phillips 66",
+   "pais": "US"
+  },
+  {
+   "k": "COCA_COLA",
+   "tk": "KO",
+   "nome": "Coca-Cola",
+   "pais": "US"
+  },
+  {
+   "k": "HOME_DEPOT",
+   "tk": "HD",
+   "nome": "Home Depot",
+   "pais": "US"
+  }
+ ],
+ "Desenvolvidos": [
+  {
+   "k": "ASML",
+   "tk": "ASML",
+   "nome": "ASML",
+   "pais": "NL"
+  },
+  {
+   "k": "ROCHE",
+   "tk": "ROP",
+   "nome": "Roche",
+   "pais": "CH"
+  },
+  {
+   "k": "HSBC",
+   "tk": "HSBA",
+   "nome": "HSBC",
+   "pais": "GB"
+  },
+  {
+   "k": "SHELL",
+   "tk": "SHEL",
+   "nome": "Shell",
+   "pais": "GB"
+  },
+  {
+   "k": "NOVARTIS",
+   "tk": "NOVN",
+   "nome": "Novartis",
+   "pais": "CH"
+  },
+  {
+   "k": "ASTRAZENECA",
+   "tk": "AZN",
+   "nome": "AstraZeneca",
+   "pais": "GB"
+  },
+  {
+   "k": "NESTLE",
+   "tk": "NESN",
+   "nome": "Nestle",
+   "pais": "CH"
+  },
+  {
+   "k": "ROYAL_BANK_OF_CANADA",
+   "tk": "RY",
+   "nome": "Royal Bank of Canada",
+   "pais": "CA"
+  },
+  {
+   "k": "TOYOTA_MOTOR",
+   "tk": "7203",
+   "nome": "Toyota Motor",
+   "pais": "JP"
+  },
+  {
+   "k": "MITSUBISHI_UFJ_FINANCIAL",
+   "tk": "8306",
+   "nome": "Mitsubishi UFJ Financial Group",
+   "pais": "JP"
+  },
+  {
+   "k": "SAP",
+   "tk": "SAP",
+   "nome": "SAP",
+   "pais": "DE"
+  },
+  {
+   "k": "SIEMENS",
+   "tk": "SIE",
+   "nome": "Siemens",
+   "pais": "DE"
+  },
+  {
+   "k": "COMMONWEALTH_BANK_OF_AUSTRALIA",
+   "tk": "CBA",
+   "nome": "Commonwealth Bank of Australia",
+   "pais": "AU"
+  },
+  {
+   "k": "BHP",
+   "tk": "BHP",
+   "nome": "BHP Group",
+   "pais": "AU"
+  },
+  {
+   "k": "ALLIANZ",
+   "tk": "ALV",
+   "nome": "Allianz",
+   "pais": "DE"
+  },
+  {
+   "k": "TORONTO_DOMINION_BANK",
+   "tk": "TD",
+   "nome": "Toronto-Dominion Bank",
+   "pais": "CA"
+  },
+  {
+   "k": "SHOPIFY",
+   "tk": "SHOP",
+   "nome": "Shopify",
+   "pais": "CA"
+  },
+  {
+   "k": "BANCO_SANTANDER",
+   "tk": "SAN",
+   "nome": "Banco Santander",
+   "pais": "ES"
+  },
+  {
+   "k": "TOTALENERGIES",
+   "tk": "TTE",
+   "nome": "TotalEnergies",
+   "pais": "FR"
+  },
+  {
+   "k": "SONY",
+   "tk": "6758",
+   "nome": "Sony Group",
+   "pais": "JP"
+  },
+  {
+   "k": "IBERDROLA",
+   "tk": "IBE",
+   "nome": "Iberdrola",
+   "pais": "ES"
+  },
+  {
+   "k": "HITACHI",
+   "tk": "6501",
+   "nome": "Hitachi",
+   "pais": "JP"
+  },
+  {
+   "k": "RECRUIT",
+   "tk": "6098",
+   "nome": "Recruit",
+   "pais": "JP"
+  },
+  {
+   "k": "ROLLS_ROYCE",
+   "tk": "RR",
+   "nome": "Rolls-Royce",
+   "pais": "GB"
+  },
+  {
+   "k": "SCHNEIDER_ELECTRIC",
+   "tk": "SU",
+   "nome": "Schneider Electric",
+   "pais": "FR"
+  },
+  {
+   "k": "UBS",
+   "tk": "UBSG",
+   "nome": "UBS Group",
+   "pais": "CH"
+  },
+  {
+   "k": "SUMITOMO_MITSUI_FINANCIAL",
+   "tk": "8316",
+   "nome": "Sumitomo Mitsui Financial Group",
+   "pais": "JP"
+  },
+  {
+   "k": "ADVANTEST",
+   "tk": "6857",
+   "nome": "Advantest",
+   "pais": "JP"
+  },
+  {
+   "k": "BANCO_BILBAO_VIZCAYA_ARGENTARIA",
+   "tk": "BBVA",
+   "nome": "Banco Bilbao Vizcaya Argentaria",
+   "pais": "ES"
+  },
+  {
+   "k": "NOVO_NORDISK_A_S",
+   "tk": "NOVOB",
+   "nome": "Novo Nordisk",
+   "pais": "DK"
+  },
+  {
+   "k": "UNILEVER",
+   "tk": "ULVR",
+   "nome": "Unilever",
+   "pais": "GB"
+  },
+  {
+   "k": "AIR_LIQUIDE",
+   "tk": "AI",
+   "nome": "Air Liquide",
+   "pais": "FR"
+  },
+  {
+   "k": "TOKYO_ELECTRON",
+   "tk": "8035",
+   "nome": "Tokyo Electron",
+   "pais": "JP"
+  },
+  {
+   "k": "AIRBUS",
+   "tk": "AIR",
+   "nome": "Airbus",
+   "pais": "FR"
+  },
+  {
+   "k": "ABB",
+   "tk": "ABBN",
+   "nome": "ABB",
+   "pais": "CH"
+  },
+  {
+   "k": "BRITISH_AMERICAN_TOBACCO",
+   "tk": "BATS",
+   "nome": "British American Tobacco",
+   "pais": "GB"
+  },
+  {
+   "k": "SOFTBANK",
+   "tk": "9984",
+   "nome": "SoftBank Group",
+   "pais": "JP"
+  },
+  {
+   "k": "MIZUHO_FINANCIAL",
+   "tk": "8411",
+   "nome": "Mizuho Financial Group",
+   "pais": "JP"
+  },
+  {
+   "k": "L_OREAL",
+   "tk": "OR",
+   "nome": "L'Oreal",
+   "pais": "FR"
+  },
+  {
+   "k": "UNICREDIT",
+   "tk": "UCG",
+   "nome": "UniCredit",
+   "pais": "IT"
+  },
+  {
+   "k": "BP",
+   "tk": "BP",
+   "nome": "BP",
+   "pais": "GB"
+  },
+  {
+   "k": "SAFRAN",
+   "tk": "SAF",
+   "nome": "Safran",
+   "pais": "FR"
+  },
+  {
+   "k": "SANOFI",
+   "tk": "SAN",
+   "nome": "Sanofi",
+   "pais": "FR"
+  },
+  {
+   "k": "RIO_TINTO",
+   "tk": "RIO",
+   "nome": "Rio Tinto",
+   "pais": "GB"
+  },
+  {
+   "k": "LVMH_MOET_HENNESSY_LOUIS_VUITTON",
+   "tk": "MC",
+   "nome": "LVMH Moet Hennessy Louis Vuitton",
+   "pais": "FR"
+  },
+  {
+   "k": "CIE_FINANCIERE_RICHEMONT",
+   "tk": "CFR",
+   "nome": "Cie Financiere Richemont",
+   "pais": "CH"
+  },
+  {
+   "k": "MITSUBISHI",
+   "tk": "8058",
+   "nome": "Mitsubishi",
+   "pais": "JP"
+  },
+  {
+   "k": "TOKIO_MARINE",
+   "tk": "8766",
+   "nome": "Tokio Marine",
+   "pais": "JP"
+  },
+  {
+   "k": "AIA",
+   "tk": "1299",
+   "nome": "AIA Group",
+   "pais": "HK"
+  },
+  {
+   "k": "ZURICH_INSURANCE",
+   "tk": "ZURN",
+   "nome": "Zurich Insurance Group",
+   "pais": "CH"
+  }
+ ],
+ "Emergentes": [
+  {
+   "k": "TAIWAN_SEMICONDUCTOR_MANUFACTURING",
+   "tk": "2330",
+   "nome": "Taiwan Semiconductor Manufacturing",
+   "pais": "TW"
+  },
+  {
+   "k": "SAMSUNG_ELECTRONICS",
+   "tk": "005930",
+   "nome": "Samsung Electronics",
+   "pais": "KR"
+  },
+  {
+   "k": "SK_HYNIX",
+   "tk": "000660",
+   "nome": "SK hynix",
+   "pais": "KR"
+  },
+  {
+   "k": "TENCENT",
+   "tk": "700",
+   "nome": "Tencent",
+   "pais": "CN"
+  },
+  {
+   "k": "ALIBABA",
+   "tk": "9988",
+   "nome": "Alibaba",
+   "pais": "CN"
+  },
+  {
+   "k": "MEDIATEK",
+   "tk": "2454",
+   "nome": "MediaTek",
+   "pais": "TW"
+  },
+  {
+   "k": "CHINA_CONSTRUCTION_BANK",
+   "tk": "939",
+   "nome": "China Construction Bank",
+   "pais": "CN"
+  },
+  {
+   "k": "HDFC_BANK",
+   "tk": "HDFCB",
+   "nome": "HDFC Bank",
+   "pais": "IN"
+  },
+  {
+   "k": "RELIANCE_INDUSTRIES",
+   "tk": "RELIANCE",
+   "nome": "Reliance Industries",
+   "pais": "IN"
+  },
+  {
+   "k": "ICICI_BANK",
+   "tk": "ICICIBC",
+   "nome": "ICICI Bank",
+   "pais": "IN"
+  },
+  {
+   "k": "HON_HAI_PRECISION_INDUSTRY",
+   "tk": "2317",
+   "nome": "Hon Hai Precision Industry",
+   "pais": "TW"
+  },
+  {
+   "k": "BHARTI_AIRTEL",
+   "tk": "BHARTI",
+   "nome": "Bharti Airtel",
+   "pais": "IN"
+  },
+  {
+   "k": "PDD",
+   "tk": "PDD",
+   "nome": "PDD",
+   "pais": "CN"
+  },
+  {
+   "k": "DELTA_ELECTRONICS",
+   "tk": "2308",
+   "nome": "Delta Electronics",
+   "pais": "TW"
+  },
+  {
+   "k": "INDUSTRIAL_AND_COMMERCIAL_BANK_OF_CHINA",
+   "tk": "601398",
+   "nome": "Industrial & Commercial Bank of China",
+   "pais": "CN"
+  },
+  {
+   "k": "PETROLEO_BRASILEIRO",
+   "tk": "PETR3",
+   "nome": "Petroleo Brasileiro",
+   "pais": "BR"
+  },
+  {
+   "k": "XIAOMI",
+   "tk": "1810",
+   "nome": "Xiaomi",
+   "pais": "CN"
+  },
+  {
+   "k": "BANK_OF_CHINA",
+   "tk": "3988",
+   "nome": "Bank of China",
+   "pais": "CN"
+  },
+  {
+   "k": "ASE_TECHNOLOGY",
+   "tk": "3711",
+   "nome": "ASE Technology",
+   "pais": "TW"
+  },
+  {
+   "k": "MEITUAN",
+   "tk": "3690",
+   "nome": "Meituan",
+   "pais": "CN"
+  },
+  {
+   "k": "SK_SQUARE",
+   "tk": "402340",
+   "nome": "SK Square",
+   "pais": "KR"
+  },
+  {
+   "k": "INFOSYS",
+   "tk": "INFO",
+   "nome": "Infosys",
+   "pais": "IN"
+  },
+  {
+   "k": "NETEASE",
+   "tk": "9999",
+   "nome": "NetEase",
+   "pais": "CN"
+  },
+  {
+   "k": "AXIS_BANK",
+   "tk": "AXSB",
+   "nome": "Axis Bank",
+   "pais": "IN"
+  },
+  {
+   "k": "KB_FINANCIAL",
+   "tk": "105560",
+   "nome": "KB Financial Group",
+   "pais": "KR"
+  },
+  {
+   "k": "AL_RAJHI_BANK",
+   "tk": "RJHI",
+   "nome": "Al Rajhi Bank",
+   "pais": "SA"
+  },
+  {
+   "k": "JD_COM",
+   "tk": "9618",
+   "nome": "JD.com",
+   "pais": "CN"
+  },
+  {
+   "k": "CTBC_FINANCIAL",
+   "tk": "2891",
+   "nome": "CTBC Financial",
+   "pais": "TW"
+  },
+  {
+   "k": "QATAR_NATIONAL_BANK_QPSC",
+   "tk": "QNBK",
+   "nome": "Qatar National Bank QPSC",
+   "pais": "QA"
+  },
+  {
+   "k": "KOTAK_MAHINDRA_BANK",
+   "tk": "KMB",
+   "nome": "Kotak Mahindra Bank",
+   "pais": "IN"
+  },
+  {
+   "k": "BAJAJ_FINANCE",
+   "tk": "BAF",
+   "nome": "Bajaj Finance",
+   "pais": "IN"
+  },
+  {
+   "k": "ITAU_UNIBANCO",
+   "tk": "ITUB4",
+   "nome": "Itau Unibanco",
+   "pais": "BR"
+  },
+  {
+   "k": "LARSEN_AND_TOUBRO",
+   "tk": "LT",
+   "nome": "Larsen & Toubro",
+   "pais": "IN"
+  },
+  {
+   "k": "MAHINDRA_AND_MAHINDRA",
+   "tk": "MM",
+   "nome": "Mahindra & Mahindra",
+   "pais": "IN"
+  },
+  {
+   "k": "ANGLOGOLD_ASHANTI",
+   "tk": "ANG",
+   "nome": "Anglogold Ashanti",
+   "pais": "ZA"
+  },
+  {
+   "k": "NAN_YA_PLASTICS",
+   "tk": "1303",
+   "nome": "Nan Ya Plastics",
+   "pais": "TW"
+  },
+  {
+   "k": "FIRST_ABU_DHABI_BANK_PJSC",
+   "tk": "FAB",
+   "nome": "First Abu Dhabi Bank PJSC",
+   "pais": "AE"
+  },
+  {
+   "k": "QATAR_ISLAMIC_BANK_QPSC",
+   "tk": "QIBK",
+   "nome": "Qatar Islamic Bank QPSC",
+   "pais": "QA"
+  },
+  {
+   "k": "FUBON_FINANCIAL",
+   "tk": "2881",
+   "nome": "Fubon Financial",
+   "pais": "TW"
+  },
+  {
+   "k": "SAMSUNG_ELECTRO_MECHANICS",
+   "tk": "009150",
+   "nome": "Samsung Electro-Mechanics",
+   "pais": "KR"
+  },
+  {
+   "k": "EMIRATES_TELECOMMUNICATIONS_GROUP_CO_PJS",
+   "tk": "ETISALAT",
+   "nome": "Emirates Telecommunications Group Co PJSC",
+   "pais": "AE"
+  },
+  {
+   "k": "MALAYAN_BANKING_BHD",
+   "tk": "MAY",
+   "nome": "Malayan Banking Bhd",
+   "pais": "MY"
+  },
+  {
+   "k": "ELITE_MATERIAL",
+   "tk": "2383",
+   "nome": "Elite Material",
+   "pais": "TW"
+  },
+  {
+   "k": "PUBLIC_BANK_BHD",
+   "tk": "PBK",
+   "nome": "Public Bank Bhd",
+   "pais": "MY"
+  },
+  {
+   "k": "ULTRATECH_CEMENT",
+   "tk": "UTCEM",
+   "nome": "UltraTech Cement",
+   "pais": "IN"
+  },
+  {
+   "k": "PING_AN_INSURANCE_GROUP_CO_OF_CHINA",
+   "tk": "601318",
+   "nome": "Ping An Insurance Group Co of China",
+   "pais": "CN"
+  },
+  {
+   "k": "HYUNDAI_MOTOR",
+   "tk": "005380",
+   "nome": "Hyundai Motor",
+   "pais": "KR"
+  },
+  {
+   "k": "HINDUSTAN_UNILEVER",
+   "tk": "HUVR",
+   "nome": "Hindustan Unilever",
+   "pais": "IN"
+  },
+  {
+   "k": "ALINMA_BANK",
+   "tk": "ALINMA",
+   "nome": "Alinma Bank",
+   "pais": "SA"
+  },
+  {
+   "k": "EMAAR_PROPERTIES_PJSC",
+   "tk": "EMAAR",
+   "nome": "Emaar Properties PJSC",
+   "pais": "AE"
+  }
+ ]
+}

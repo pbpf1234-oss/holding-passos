@@ -2,8 +2,8 @@ name: Cotacoes (Yahoo -> cotacoes.json)
 
 on:
   schedule:
-    # a cada 30 min, 12:00 a 21:59 UTC (09:00 a 18:59 BRT), segunda a sexta
-    - cron: "*/30 12-21 * * 1-5"
+    # a cada 10 min, 12:00 a 21:59 UTC (09:00 a 18:59 BRT), segunda a sexta (pedido do dono 26/12/2026: preco o mais novo possivel; Yahoo ja atrasa ~15 min; limite brando do Pages ~10 builds/h)
+    - cron: "*/10 12-21 * * 1-5"
   workflow_dispatch: {}
 
 permissions:

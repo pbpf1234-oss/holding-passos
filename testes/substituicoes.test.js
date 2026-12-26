@@ -1,7 +1,7 @@
 // Correcoes de lancamento (substitui/cadeia): regra unica do canal automatico e da copia manual (revisao do Lince, 26/12/2026).
 const test = require('node:test'), assert = require('node:assert');
 const AL = require('../aplicar_lancamentos.js');
-const base = (apl = [], canc = [], conc = []) => JSON.stringify({ lancamentosAplicados: apl, lancamentosCancelados: canc, lancamentosConciliar: conc, acoes: [] }, null, 2);
+const base = (apl = [], canc = [], conc = [], linh = { _legado: [] }) => JSON.stringify({ lancamentosAplicados: apl, lancamentosCancelados: canc, lancamentosConciliar: conc, ...(linh ? { lancamentosLinhagem: linh } : {}), acoes: [] }, null, 2);   // padrao: estado depois da migracao (linhagem ja existe)
 const op = (id, extra = {}) => ({ id, ticker: 'KLBN4', tipo: 'compra', data: '2026-12-20', qtd: 10, preco: 3, taxas: 0, ...extra });
 const ids = r => r.ops.map(o => o.id).sort();
 const conc = r => (JSON.parse(r.texto).lancamentosConciliar || []).slice().sort();
@@ -69,4 +69,21 @@ test('SUB-12: mesmo id repetido: igual = um so (nao vira 20 nem bifurcacao); div
 });
 test('SUB-13: reenvio identico de op ja aplicada nao reaplica', () => {
   assert.deepEqual(ids(rodada(base(['X']), [op('X')])), []);
+});
+
+// Rodada 6 (Lince)
+test('SUB-14: cadeia vazia, ausente ou que nao termina na antecessora = conciliar', () => {
+  assert.deepEqual(conc(rodada(base([], ['A']), [op('B', { substitui: 'A', cadeia: [] })])), ['B']);
+  assert.deepEqual(conc(rodada(base([], ['A', 'B']), [op('C', { substitui: 'B', cadeia: ['A'] })])), ['C']);
+});
+test('SUB-15: mesmo conteudo com chaves em outra ordem = igual (nao concilia, nao recusa)', () => {
+  const x = op('X'), y = {}; for (const k of Object.keys(x).reverse()) y[k] = x[k];
+  assert.deepEqual(ids(rodada(base(), [x, y])), ['X']);
+  assert.doesNotThrow(() => AL.lerOps(JSON.stringify({ ops: [x, y] })));
+});
+test('SUB-16: migracao: raiz cancelada antes da linhagem existir = vinculo duvidoso -> conciliar; raiz cancelada depois entra', () => {
+  const D = op('D', { substitui: 'A', cadeia: ['A'] });
+  const r = rodada(base(['B'], ['A'], [], null), [D]); assert.deepEqual(ids(r), []); assert.deepEqual(conc(r), ['D']);
+  const P = JSON.parse(base()); P.lancamentosLinhagem = { _legado: [] }; P.lancamentosCancelados = ['A'];
+  assert.deepEqual(ids(rodada(JSON.stringify(P, null, 2), [D])), ['D']);
 });

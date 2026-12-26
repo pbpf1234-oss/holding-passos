@@ -63,6 +63,7 @@ if (-not (Test-Path $claude)) { $c = Get-Command claude -ErrorAction SilentlyCon
 # ---------- sincronizar repo ----------
 # blindagem: o robo SEMPRE parte do estado exato do GitHub (descarta sobras locais de rodadas anteriores/interrompidas)
 git fetch origin 2>&1 | ForEach-Object { Log ('git: ' + $_) }
+if ($LASTEXITCODE -ne 0) { Log 'git fetch falhou - nao vou resetar'; Send-Ntfy 'Holding PP - robo falhou' 'git fetch origin falhou (rede ou credenciais). Nada foi alterado.' 4 @('warning'); exit 1 }
 # seguranca: o reset --hard apagaria commits locais ainda nao enviados. Se houver, tenta enviar; se nao conseguir, NAO reseta.
 $ahead = [int]((git rev-list --count origin/main..HEAD 2>$null) | Select-Object -First 1)
 if ($ahead -gt 0) {
@@ -73,6 +74,12 @@ if ($ahead -gt 0) {
 }
 git reset --hard origin/main 2>&1 | ForEach-Object { Log ('git: ' + $_) }
 if ($LASTEXITCODE -ne 0) { Log 'git reset --hard falhou'; Send-Ntfy 'Holding PP - robo falhou' 'git fetch/reset --hard origin/main falhou (rede ou credenciais).' 4 @('warning'); exit 1 }
+# sobras nao rastreadas de rodada reprovada (pareceres e memoria dos especialistas) nao podem entrar no proximo commit
+git clean -fdq -- conhecimento pareceres/especialistas 2>&1 | Out-Null
+function Descartar-Rodada {
+  git checkout -- carteira_dados.json premissas.json relatorio_aporte_mensal.md conhecimento 2>&1 | Out-Null
+  git clean -fdq -- conhecimento pareceres/especialistas 2>&1 | Out-Null
+}
 
 # ---------- montar prompt ----------
 $dias = @{ Monday = 'segunda-feira'; Tuesday = 'terca-feira'; Wednesday = 'quarta-feira'; Thursday = 'quinta-feira'; Friday = 'sexta-feira'; Saturday = 'sabado'; Sunday = 'domingo' }
@@ -97,7 +104,7 @@ if ($rc -ne 0) {
 # ---------- validar JSON gerado ----------
 try { [IO.File]::ReadAllText((Join-Path $root 'carteira_dados.json'), [Text.Encoding]::UTF8) | ConvertFrom-Json | Out-Null }
 catch {
-  Log 'carteira_dados.json invalido - revertendo'; git checkout -- carteira_dados.json premissas.json 2>&1 | Out-Null
+  Log 'carteira_dados.json invalido - revertendo'; Descartar-Rodada
   Send-Ntfy 'Holding PP - dados invalidos' 'O robo gerou um carteira_dados.json invalido; alteracoes descartadas. Veja o log.' 4 @('warning'); exit 2
 }
 
@@ -115,7 +122,7 @@ try {
 } catch { $advOk = $false }
 if (-not $advOk) {
   Log 'Protocolo multi-agentes NAO cumprido (sem Parecer do Advogado do Diabo) - descartando alteracoes'
-  git checkout -- carteira_dados.json premissas.json relatorio_aporte_mensal.md 2>&1 | Out-Null
+  Descartar-Rodada
   Send-Ntfy 'Holding PP - protocolo multi-agentes violado' 'O robo terminou sem o Parecer do Advogado do Diabo (Arquitetura Multi-Agentes obrigatoria). Alteracoes descartadas; nada foi publicado. Veja o log.' 4 @('warning'); exit 3
 }
 
@@ -127,7 +134,7 @@ $valRc = $LASTEXITCODE
 Add-Content -Path $log -Value $valOut -Encoding UTF8
 if ($valRc -ne 0) {
   Log 'validar_dados.ps1 encontrou divergencias - descartando alteracoes'
-  git checkout -- carteira_dados.json premissas.json relatorio_aporte_mensal.md 2>&1 | Out-Null
+  Descartar-Rodada
   Send-Ntfy 'Holding PP - validador reprovou os dados' 'validar_dados.ps1 encontrou divergencias numericas. Alteracoes descartadas; nada foi publicado. Veja o log.' 4 @('warning'); exit 4
 }
 Log 'validar_dados.ps1: ZERO DIVERGENCIAS'
@@ -135,12 +142,16 @@ Log 'validar_dados.ps1: ZERO DIVERGENCIAS'
 # ---------- commit + push ----------
 $tipo = if ($Modo -eq 'mensal') { 'Comite Mensal' } else { 'Cobertura diaria' }
 if (-not $SemPush) {
-  git add -A -- carteira_dados.json premissas.json relatorio_aporte_mensal.md conhecimento pareceres/especialistas 2>&1 | Out-Null
+  $alvos = @('carteira_dados.json', 'premissas.json', 'relatorio_aporte_mensal.md', 'conhecimento', 'pareceres/especialistas') | Where-Object { Test-Path (Join-Path $root $_) }
+  git add -A -- @alvos 2>&1 | ForEach-Object { Log ('git: ' + $_) }
+  if ($LASTEXITCODE -ne 0) { Log 'git add falhou'; Send-Ntfy 'Holding PP - robo nao publicou' 'git add falhou; nada foi publicado. Veja o log.' 4 @('warning'); exit 5 }
   git diff --cached --quiet
   if ($LASTEXITCODE -ne 0) {
     git commit -m ("Robo CIO: $tipo " + $hoje.ToString('dd/MM/yyyy')) 2>&1 | ForEach-Object { Log ('git: ' + $_) }
+    if ($LASTEXITCODE -ne 0) { Log 'git commit falhou'; Send-Ntfy 'Holding PP - robo nao publicou' 'git commit falhou; nada foi publicado. Veja o log.' 4 @('warning'); exit 5 }
     git push 2>&1 | ForEach-Object { Log ('git: ' + $_) }
     if ($LASTEXITCODE -ne 0) { git pull --rebase --autostash 2>&1 | Out-Null; git push 2>&1 | ForEach-Object { Log ('git: ' + $_) } }
+    if ($LASTEXITCODE -ne 0) { Log 'git push falhou'; Send-Ntfy 'Holding PP - robo nao publicou' 'A analise foi feita, mas o git push falhou (rede ou credenciais): o app nao recebeu. O commit ficou no PC; a proxima rodada tenta enviar.' 4 @('warning'); exit 5 }
   } else { Log 'Sem mudancas para commitar.' }
 }
 

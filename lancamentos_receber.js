@@ -46,7 +46,7 @@ async function juntar(mensagens, chave) {
     const valido = partes.every(j => listaIds(j) && (j.caixa === undefined || caixaValido(j.caixa)) && j.ops.every(o => opValida(o) || (!!o && desfeitos.has(o.id))));
     if (!valido) { recusados++; continue; }
     for (const j of partes) {
-      for (const o of j.ops) if (opValida(o) && !ops.has(o.id)) ops.set(o.id, { ...o, taxas: o.taxas || 0 });
+      for (const o of j.ops) if (opValida(o)) { const x = { ...o, taxas: o.taxas || 0 }, k = o.id + '\u0000' + AL.canonJSON(x); if (!ops.has(k)) ops.set(k, x); }   // mesmo id com conteudo diferente: as duas variantes seguem para a decisao (conciliar)
       for (const id of j.cancelados || []) cancelados.add(id);
       if (j.caixa) caixas.push(j.caixa);
     }
@@ -85,7 +85,8 @@ async function main() {
   const orig = fs.readFileSync(alvo, 'utf8').replace(/^\uFEFF/, '');
   const r = aplicar(orig, j, AL.lerTesouro(alvo), AL.lerRevCaixa(alvo));
   console.log(`Mensagens: ${msgs.length} | invalidas: ${j.ignoradas} | lotes incompletos: ${j.incompletos}`);
-  if (r.conciliar) console.log(`::warning::Cancelamento de lancamento ja aplicado (conciliar): ${r.conciliar}`);
+  if (r.conciliar) console.log(`::warning::Lancamento(s) para o Comite conciliar (cancelamento de aplicado, correcao em disputa, linhagem nao comprovada ou id divergente): ${r.conciliar}`);
+  if (r.aguardando) console.log(`Correcao(oes) aguardando o cancelamento das antecessoras: ${r.aguardando}`);
   if (r.conflitos) console.log(`::warning::Caixa com divergencia, nao aplicado: ${r.conflitos}`);
   if (r.falhas) console.log(`::warning::Falhas: ${r.falhas} (lotes recusados por item invalido: ${j.recusados}; ativos nao cadastrados ou venda maior que a posicao: ${r.falhas - j.recusados}). Nada sera publicado.`);
   const resumo = [['lancamento(s)', r.aplicados], ['ativo(s) novo(s)', r.cadastrados], ['cancelamento(s)', r.cancelados], ['conciliacao(oes)', r.conciliar], ['caixa', r.caixa ? 1 : 0], ['divergencia(s) de caixa', r.conflitos]]

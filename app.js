@@ -686,7 +686,7 @@ function detPosicaoHTML(a, T) {
   const nEv = 5;
   return `<div class="pos-h"><div><span>Preço médio</span><b>${a.pm > 0 ? mo + nf(a.pm, 4) : 'sem dado'}</b></div><div><span>Preço médio c/ proventos</span><b>${pmPv != null ? mo + nf(pmPv, 4) : 'sem dado'}</b></div><div><span>Cotação</span><b>${mo}${nf(px(a) || 0, 2)}</b>${diaP != null ? `<small>${pcX(diaP)} hoje</small>` : '<small>sem variação do dia</small>'}</div></div>
     <h3>Investimento</h3><div class="dkp">${k('Saldo atual', brl(v), pc(T ? v / T * 100 : 0) + ' da carteira')}${k('Valor investido', brl(c), a.pm > 0 ? 'qtd × preço médio' : '')}${k('Quantidade', qf(a.qtd || 0))}${k('Última operação', ult ? dBR(ult) : 'sem dado')}${k('Tempo da posição', dias != null ? dias + ' dia' + (dias === 1 ? '' : 's') : 'sem dado', E.inicio ? 'desde ' + dBR(E.inicio) : '')}${k('Peso na carteira', pc(T ? v / T * 100 : 0))}</div>
-    <h3>Resultados da posição</h3><div class="dkp">${k('Resultado do dia', diaV != null ? brlS(diaV) : 'sem dado', diaP != null ? pcX(diaP) : 'sem cotação anterior')}${k('Ibovespa no dia', ib ? pcX(ib.pct) : 'sem dado', ib ? 'fechamento de ' + dBR(ib.dia) : '')}${k('Resultado aberto', brlS(res), pcX(rP))}${k('Proventos da posição', provIncerto && !E.inicio ? 'sem dado' : brl(provPos), provIncerto ? (E.inicio ? 'há crédito sem data com: confira no extrato' : 'sem data de início da posição') : E.inicio ? 'data com desde ' + dBR(E.inicio) : 'recebidos (livro de proventos)')}${k('Resultado com proventos', brlS(res + provPos), c > 0 ? pcX((res + provPos) / c * 100) : '')}</div>
+    <h3>Resultados da posição</h3><div class="dkp">${k('Resultado do dia', diaV != null ? brlS(diaV) : 'sem dado', diaP != null ? pcX(diaP) : 'sem cotação anterior')}${k('Ibovespa no dia', ib ? pcX(ib.pct) : 'sem dado', ib ? 'fechamento de ' + dBR(ib.dia) : '')}${k('Resultado aberto', brlS(res), pcX(rP))}${k('Proventos da posição', provIncerto && !E.inicio ? 'sem dado' : brl(provPos), provIncerto ? (E.inicio ? 'há crédito sem data com: confira no extrato' : 'sem data de início da posição') : E.inicio ? 'data com desde ' + dBR(E.inicio) : 'recebidos (livro de proventos)')}${k('Resultado com proventos', provIncerto ? 'sem dado' : brlS(res + provPos), provIncerto ? 'proventos sem data com confirmada' : c > 0 ? pcX((res + provPos) / c * 100) : '')}</div>
     <h3>Resultados do ativo</h3><div class="pos-tot"><span>Resultado total</span><b>${tot != null ? brlS(tot) : 'sem dado'}</b></div>
     <div class="pos-l"><div><span>Aberto</span><b>${brlS(res)}</b></div><div><span>Liquidado (vendas)</span><b>${liqV == null ? 'sem dado' : brlS(liqV)}</b></div><div><span>Proventos</span><b>${brl(provTot)}</b></div></div>
     <h3>Dividendos (12 meses)</h3>${prov12.length ? `<div class="pos-dv">${prov12.map(l => `<div class="row sp"><span>${dBR(l.pagamento)} · ${esc(nomeTipo ? nomeTipo(l.tipo) : l.tipo)}${l.status === 'a_receber' ? ' <small class="lpend">a receber</small>' : ''}</span><b>${brl(l.liquido || 0)}</b></div>`).join('')}</div>` : '<p class="sm mut">Nenhum provento deste ativo nos últimos 12 meses.</p>'}
@@ -708,6 +708,7 @@ function abrirAtivo(id) {
     val = `<h3>Valuation do Comitê</h3><div class="dkp">${k('Nota', f.nota)}${k('Preço-teto', f.teto, 'preço-base ' + f.preco)}${isAcao(a) ? k('DCF (justo)', f.dcf, 'máx. compra ' + f.max) + k('P/L · P/VP', f.pl + ' · ' + f.pvp) + k('Bazin', f.bazin, 'DY 12m ' + f.dy) + k('Graham', f.graham, 'ROE 12m ' + f.roe12) : k('P/VP real', f.pvp, 'VP/cota ' + f.vp) + k('Valor justo', f.dcf, 'máx. compra ' + f.max) + k('Yield recorrente', f.dyRec, 'pago ' + f.dyPago) + k('Cobertura', f.cob, 'vacância ' + f.vac)}</div>`;
   }
   const body = `<div class="dh">${logoHTML(a.ticker, 'lg')}<div><b>${esc(a.ticker)}</b><small>${esc(nomeCl)}${a.setor && a.setor !== '—' ? ' · ' + esc(a.setor) : ''}</small></div><div style="margin-left:auto">${badgeHTML(a)}</div></div>
+    ${perfilHTML(a.ticker)}
     ${detPosicaoHTML(a, T)}
     ${pesosHTML(a)}${val}${valHTML(a)}`;
   const sh = sheet('Detalhes da posição', body, null); detBind(sh, a);
@@ -721,7 +722,7 @@ const IC2 = {
   lanc: 'M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4', mais: 'M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z',
   prov: TABS[1][1], anal: TABS[3][1]
 };
-const SUBC = [['resumo', 'Resumo'], ['posicoes', 'Posições'], ['rent', 'Rentabilidade'], ['patr', 'Patrimônio'], ['lanc', 'Lançamentos'], ['mais', 'Mais'], ['prov', 'Proventos', 1], ['anal', 'Análise', 3]];
+const SUBC = [['resumo', 'Resumo'], ['posicoes', 'Posições'], ['rent', 'Rentabilidade'], ['patr', 'Patrimônio'], ['lanc', 'Lançamentos'], ['mais', 'Mais']];
 let subC = (() => { try { return localStorage.getItem('hpp_subc') || 'resumo'; } catch (e) { return 'resumo'; } })();
 if (!SUBC.some(s => s[0] === subC && s[2] == null)) subC = 'resumo';
 // Voltar do celular: cada tela "aberta por cima" (classe na rosca, tabela da classe) empilha um passo no histórico
@@ -906,9 +907,11 @@ function rTabela(el) {
     <div class="cpills">${ord.map(id => `<button data-tcl="${id}" class="${id === posCl ? 'on' : ''}">${clIco(id, 'cp-ic')}${esc((R.byId[id] || { c: { nome: id } }).c.nome)}</button>`).join('')}</div>
     <div class="card tbc"><div class="tbw"><table class="tb"><thead><tr>${th('ativo', 'Ativo')}${cols.map(c => th(c.k, c.n)).join('')}<th class="mn" aria-label="Opções"></th></tr></thead>
       <tbody>${ats.map(a => `<tr data-at="${esc(a.id)}"><td class="fx">${logoHTML(a.ticker, 'sm')}<b>${esc(a.ticker)}</b></td>${cols.map(c => { const v = val(a, c); return `<td>${v == null ? '<span class="mut">—</span>' : c.f(v, a)}</td>`; }).join('')}<td class="mn"><button data-mn="${esc(a.id)}" aria-label="Opções de ${esc(a.ticker)}">⋮</button></td></tr>`).join('') || `<tr><td class="fx mut">Nenhum ativo${posFil.comprar ? ' com Comprar = Sim' : ''}</td></tr>`}</tbody></table></div>
+      ${posCl === 'etfs' ? '<button class="btn ghost block sm" id="tbExt" style="margin:8px 0">Ver por dentro dos ETFs: países e as 50 maiores empresas</button>' : ''}
       <p class="sm mut tb-n">Toque no título da coluna para ordenar · deslize para o lado · ${posFil.comprar ? '<b>filtro: só Comprar = Sim</b>' : 'toque no ativo para o detalhe'}</p></div>
     <div class="tbar">${[['info', 'Info', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5.5M12 7.6v.01'], ['graf', 'Gráfico', IC2.patr], ['ideal', 'Ideal', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 11v2'], ['fil', 'Filtros', 'M4 6h16M7 12h10M10 18h4'], ['col', 'Colunas', 'M4 5h4v14H4zM10 5h4v14h-4zM16 5h4v14h-4z']].map(([k, n, d]) => `<button data-tb="${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${n}</button>`).join('')}</div></div>`;
   $('#tbBack', el).onclick = navBack;
+  { const bx = $('#tbExt', el); if (bx) bx.onclick = () => { const v0 = patrV; navPush(() => { patrV = v0; subIr('posicoes'); }); patrV = 'ext'; extNav.g = 'ACOES'; extNav.p = null; subIr('patr'); window.scrollTo(0, 0); }; }
   $$('[data-tcl]', el).forEach(b => b.onclick = () => { posCl = b.dataset.tcl; rSub(); });
   $$('th[data-so]', el).forEach(h => h.onclick = () => { const k = h.dataset.so, o = posSort[posCl] || { k: 'saldo', d: -1 }; posSort[posCl] = { k, d: o.k === k ? -o.d : (k === 'ativo' || (COLS.find(c => c.k === k) || {}).txt ? 1 : -1) }; rSub(); });
   $$('tr[data-at]', el).forEach(r => r.onclick = e => { if (e.target.closest('[data-mn]')) return; abrirAtivo(r.dataset.at); });
@@ -1069,6 +1072,16 @@ function pAcoes(box) {
 // Conta: valor do ETF na carteira × peso do país/empresa no ETF (composição oficial em exterior_composicao.json), somando os ETFs.
 // Mesma empresa em mais de um ETF (ou classes de ação diferentes) = uma linha só (chave "k"). Nada estimado: sem composição = "sem dado".
 let EXT = null, EXT_EST = 'nao', extNav = { g: null, p: null, n30: false };
+let PERFIS = null, PERFIS_EST = 'nao';
+async function carregarPerfis() { if (PERFIS_EST !== 'nao') return; PERFIS_EST = 'carregando'; try { const j = await getJSON('perfis.json?t=' + Date.now(), 15000); PERFIS = j && j.perfis ? j.perfis : null; PERFIS_EST = 'ok'; } catch (e) { PERFIS_EST = 'falhou'; } }
+// "Sobre a empresa" — texto curto escrito pelos especialistas a partir de fonte conferida (perfis/<chave>.json); sem perfil = diz que falta
+function perfilHTML(chave) {
+  const p = PERFIS && PERFIS[chave];
+  if (!p) return `<h3>Sobre</h3><p class="sm mut">${PERFIS_EST === 'ok' ? 'Breve relato ainda não escrito para este ativo.' : 'Carregando o breve relato…'}</p>`;
+  const fts = Array.isArray(p.fontes) ? p.fontes : [];
+  return `<h3>Sobre</h3><div class="perf"><p>${esc(p.oQueFaz || '')}</p>${p.comoGanha ? `<p><b>Como ganha dinheiro:</b> ${esc(p.comoGanha)}</p>` : ''}${p.curiosidade ? `<p class="mut">${esc(p.curiosidade)}</p>` : ''}
+    <p class="sm mut">${[p.setor, p.pais].filter(Boolean).map(esc).join(' · ')}${fts.length ? ' · fontes: ' + fts.slice(0, 3).map(f => { const u = String(f); let h = u; try { h = new URL(u).hostname.replace(/^www\./, ''); } catch (e) { /* texto */ } return /^https?:/.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(h)}</a>` : esc(u); }).join(', ') : ''}${p.data ? ' · ' + esc(dBR(String(p.data).slice(0, 10))) : ''}</p></div>`;
+}
 async function carregarExterior() {
   if (EXT_EST === 'carregando') return; EXT_EST = 'carregando';
   try { const r = await fetch('exterior_composicao.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json(); if (j && j.etfs) { EXT = j; EXT_EST = 'ok'; } else EXT_EST = 'ausente'; }
@@ -1108,13 +1121,13 @@ function extLogo(m) {
 }
 function extEmpresasHTML(X, filtro, titulo) {
   const L = Object.values(X.emp).filter(filtro).sort((a, b) => b.v - a.v), base = Object.values(X.pais).filter(p => filtro({ g: p.g, pais: p.c })).reduce((s, p) => s + p.v, 0);
-  const vis = L.slice(0, extNav.n30 ? 30 : 10), cob = L.reduce((s, m) => s + m.v, 0);
+  const top = L.slice(0, 50), vis = L.slice(0, extNav.n30 === titulo ? 50 : 10), cob = top.reduce((s, m) => s + m.v, 0);
   if (!L.length) return `<div class="card"><h2>${titulo}</h2><p class="sm mut">sem dado: a composição publicada não traz empresas para este grupo.</p></div>`;
-  return `<div class="card"><div class="row sp"><h2 style="margin:0">${titulo}</h2><span class="sm mut">${L.length} empresas</span></div>
+  return `<div class="card"><div class="row sp"><h2 style="margin:0">${titulo}</h2><span class="sm mut">${L.length >= 50 ? '50 maiores' : L.length + ' empresa' + (L.length > 1 ? 's' : '')}</span></div>
     <div class="ativos" style="margin-top:8px">${vis.map((m, i) => `<div class="ativo" data-emp="${esc(m.k)}" role="button" tabindex="0"><span class="ext-n">${i + 1}</span>${extLogo(m)}<div class="at-l"><div class="at-t"><b>${esc(m.tk || m.nome)}</b><span class="at-p">${esc(((EXT.paises || {})[m.pais] || {}).nome || m.pais || '')}</span></div><div class="at-s">${esc(m.nome)}${m.etfs.length > 1 ? ' · em ' + m.etfs.join(', ') : ''}</div></div>
       <div class="at-r"><b>${pc(X.total ? m.v / X.total * 100 : 0)}</b><span class="sm mut">${brl(m.v)}</span></div></div>`).join('')}</div>
-    ${L.length > 10 ? `<button class="btn ghost block sm" data-n30 style="margin-top:8px">${extNav.n30 ? 'Ver só as 10 maiores' : 'Ver as ' + Math.min(30, L.length) + ' maiores'}</button>` : ''}
-    <p class="sm mut">% = peso no seu exterior inteiro. As empresas listadas cobrem ${pc(base ? cob / base * 100 : 0)} deste grupo${cob < base * 0.995 ? ' (o resto são empresas menores fora da lista publicada ou caixa)' : ''}.</p></div>`;
+    ${L.length > 10 ? `<button class="btn ghost block sm" data-n30="${esc(titulo)}" style="margin-top:8px">${extNav.n30 === titulo ? 'Ver só as 10 maiores' : 'Ver as ' + Math.min(50, L.length) + ' maiores'}</button>` : ''}
+    <p class="sm mut">% = peso no seu exterior inteiro. ${L.length < 50 ? `A composição publicada traz só ${L.length} empresa${L.length > 1 ? 's' : ''} deste grupo; elas` : 'As 50 maiores'} cobrem ${pc(base ? cob / base * 100 : 0)} deste grupo${cob < base * 0.995 ? ' (o resto são empresas menores fora da lista publicada, ou caixa)' : ''}.</p></div>`;
 }
 const EXT_REG = ['EUA', 'Desenvolvidos', 'Emergentes'];
 // níveis: Exterior (ações no exterior × ouro × outros) → Ações no exterior (EUA/Desenv./Emerg.) → região (países) → país (empresas)
@@ -1138,7 +1151,7 @@ function pExt(box) {
   } else if (g === 'ACOES') {
     const itens = EXT_REG.filter(r => X.g[r] > 0.004).map(r => ({ k: r, nome: EXT_GN[r], val: X.g[r], cor: EXT_GC[r], ic: r === 'EUA' ? 'acoes' : 'etfs' }));
     box.innerHTML = voltar('Exterior', acoesV) + `<div class="card"><h2>Ações no exterior por região</h2><p class="sm mut" style="margin:-4px 0 4px">Toque numa região para ver os países e as empresas.</p><div id="dnExtR"></div></div>`
-      + extEmpresasHTML(X, m => EXT_REG.includes(m.g), 'Maiores empresas no exterior');
+      + EXT_REG.filter(r => X.g[r] > 0.004).map(r => extEmpresasHTML(X, m => m.g === r, 'Maiores empresas · ' + EXT_GN[r])).join('');
     dnMontar('dnExtR', itens, { titulo: 'Ações no exterior', total: acoesV });
     bindDn('dnExtR', itens, k => extIr(k, null));
   } else if (EXT_REG.includes(g) && !extNav.p) {
@@ -1154,9 +1167,9 @@ function pExt(box) {
     box.innerHTML = voltar('Exterior', X.g[g] || 0) + `<div class="card"><p class="sm mut">${g === 'Ouro' ? 'Ouro físico (via ETF): não tem país nem empresa.' : g === 'Outros' ? 'Caixa, futuros e outros itens dos ETFs, sem país definido.' : 'ETF sem composição publicada na base: fica fora da divisão por país.'}</p></div>`;
   }
   const b = $('[data-extb]', box); if (b) b.onclick = navBack;
-  const n30 = $('[data-n30]', box); if (n30) n30.onclick = () => { extNav.n30 = !extNav.n30; pExt(box); };
+  $$('[data-n30]', box).forEach(b => b.onclick = () => { extNav.n30 = extNav.n30 === b.dataset.n30 ? false : b.dataset.n30; pExt(box); });
   $$('[data-emp]', box).forEach(r => r.onclick = () => { const m = X.emp[r.dataset.emp]; if (!m) return; sheet(m.tk || m.nome, `<div class="dh">${extLogo(m).replace('lg-at sm', 'lg-at lg')}<div><b>${esc(m.nome)}</b><small>${esc(((EXT.paises || {})[m.pais] || {}).nome || m.pais || '')} · ${esc(EXT_GN[m.g] || m.g)}</small></div></div>
-      <div class="dkp"><div><span>Sua exposição</span><b>${brl(m.v)}</b><small>${pc(m.v / T * 100)} do exterior · ${pc(m.v / (resumo().total || 1) * 100)} da carteira</small></div></div><h3>De onde vem (por ETF)</h3>${extOrigemHTML(m.porEtf || {}, m.v)}`, null); });
+      <div class="dkp"><div><span>Sua exposição</span><b>${brl(m.v)}</b><small>${pc(m.v / T * 100)} do exterior · ${pc(m.v / (resumo().total || 1) * 100)} da carteira</small></div></div><h3>De onde vem (por ETF)</h3>${extOrigemHTML(m.porEtf || {}, m.v)}${perfilHTML(m.k)}`, null); });
 }
 function extOrigemHTML(por, tot) {
   const L = Object.entries(por).sort((a, b) => b[1] - a[1]);
@@ -1264,7 +1277,7 @@ function rResumo(el) {
       <div><span>Resultado</span><b class="${varCls(res)}">${sinal(res)}${brl(Math.abs(res))}</b><small class="${varCls(res)}">${sinal(resP)}${nf(Math.abs(resP), 2)}%</small></div>
       <div><span>Hoje</span><b class="${varCls(dia.v)}">${sinal(dia.v)}${brl(Math.abs(dia.v))}</b><small class="${varCls(dia.v)}">${sinal(dia.p)}${nf(Math.abs(dia.p), 2)}%</small></div>
     </div>
-    <p class="upd" id="qSt">${S.ultCot ? 'Cotações de ' + new Date(S.ultCot.ts).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : 'Cotações ainda não atualizadas'}${navigator.onLine === false ? ' · offline' : ''}</p>
+    <p class="upd" id="qSt">${cotStatus()}${navigator.onLine === false ? ' · offline' : ''}</p>
   </div>${heroExtras()}</div>${heroDots()}
   <div class="card"><div id="alocBox">${alocHTML(R)}</div>
     <details class="more" id="alocBands"${alocSel ? ' hidden' : ''}><summary>Ver bandas de cada classe</summary>${bars}<div class="sm mut">Faixa clara = banda · traço branco = meta · ▼ abaixo (o aporte prioriza) · ▲ acima (segura)</div></details></div>
@@ -1415,7 +1428,7 @@ function lancBind() {
 async function lancCopiar() {
   const P = lancPend(), cx = envCaixaPend(), canc = envCancelados(); if (!P.length && !cx && !canc.length) return toast('Nada pendente');
   P.forEach(o => { o.copiado = true; }); save();
-  const t = 'LANCAMENTOS HOLDING PP\n' + JSON.stringify({ ...(cx ? { caixa: envCaixaDados(cx) } : {}), ...(canc.length ? { cancelados: canc } : {}), ops: P.map(o => ({ id: o.id, ticker: o.ticker, tipo: o.tipo, data: o.data, qtd: o.qtd, preco: o.preco, taxas: o.taxas || 0, criadoEm: o.criadoEm, ...(o.classe ? { classe: o.classe } : {}), ...(o.moeda ? { moeda: o.moeda } : {}), ...(o.substitui ? { substitui: o.substitui, cadeia: o.cadeia || [o.substitui] } : {}), ...(lancPrecisaCadastro(o.ticker) ? { cadastrar: true } : {}) })) });
+  const t = 'LANCAMENTOS HOLDING PP\n' + JSON.stringify({ ...(cx ? { caixa: envCaixaDados(cx) } : {}), ...(canc.length ? { cancelados: canc } : {}), ops: P.map(o => ({ id: o.id, ticker: o.ticker, tipo: o.tipo, data: o.data, qtd: o.qtd, preco: o.preco, taxas: o.taxas || 0, criadoEm: o.criadoEm, ...(o.classe ? { classe: o.classe } : {}), ...(o.moeda ? { moeda: o.moeda } : {}), ...(o.substitui ? { substitui: o.substitui, ...(Array.isArray(o.cadeia) && o.cadeia.length && !o.origemDesconhecida ? { cadeia: o.cadeia } : {}) } : {}), ...(lancPrecisaCadastro(o.ticker) ? { cadastrar: true } : {}) })) });
   try { await navigator.clipboard.writeText(t); toast('Lançamentos copiados ✔ — cole no Comitê'); }
   catch (e) { sheet('Copie os lançamentos', `<textarea style="min-height:40vh" readonly>${esc(t)}</textarea>`, () => true); const ta = $('#sheet textarea'); ta.focus(); ta.select(); }
 }
@@ -1545,8 +1558,8 @@ function addSalvar() {
   if (f.corrige && (!old || old.aplicado || old.cancelando || old.conciliar)) { toast('Esse lançamento já entrou na base oficial (ou está sendo cancelado): para corrigir, avise o Comitê.'); return; }
   const op = { id: 'op-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), ticker: f.ticker, tipo: f.tipo, data: f.data, qtd: lancRnd(r.qtd, 8), preco: r.preco, taxas: r.custos, criadoEm: new Date().toISOString() };
   if (f.novo) { op.classe = r.classe; op.moeda = r.moeda === 'USD' ? 'USD' : 'BRL'; }
-  if (old) { const saiu = !!(old.enviada || old.copiado || envPar()), ant = old.cadeia || (old.substitui ? [old.substitui] : []);
-    if (saiu) { op.substitui = old.id; op.cadeia = [...ant, old.id]; } else if (old.substitui) { op.substitui = old.substitui; op.cadeia = ant.slice(); }   // intermediária que nunca saiu: a nova substitui direto a última que saiu
+  if (old) { const saiu = !!(old.enviada || old.copiado || envPar()), ant = Array.isArray(old.cadeia) ? old.cadeia : null, leg = !!old.substitui && !ant;   // legado sem cadeia: origem desconhecida
+    if (saiu) { op.substitui = old.id; if (leg) op.origemDesconhecida = true; else op.cadeia = [...(ant || []), old.id]; } else if (old.substitui) { op.substitui = old.substitui; if (leg || old.origemDesconhecida) op.origemDesconhecida = true; else op.cadeia = ant.slice(); }   // intermediária que nunca saiu: a nova substitui direto a última que saiu
     lancDesfazer(old, true); }   // no servidor a correção só entra com a antiga cancelada
   S.ops.push(op); lancRefazer(); changed();
   toast((f.corrige ? 'Correção registrada' : f.tipo === 'venda' ? 'Venda registrada' : 'Compra registrada') + ' — carteira atualizada');
@@ -1695,15 +1708,16 @@ function maisAbrir(k) {
 // Preço desde a dica: só quando o ativo tem cotação no app (carteira/radar); senão "sem dado". Nunca entra sozinha no plano de aporte.
 function pIdeias(box) {
   const L = ((S.dados && S.dados.ideias) || []).slice();
-  const pxDe = tk => { const a = S.ativos.find(k => k.ticker === tk); return a && px(a) > 0 ? px(a) : null; };
+  const pxDe = tk => { const a = S.ativos.find(k => k.ticker === tk); return a && a.precoVivo > 0 && a.precoVivoEm ? { p: +a.precoVivo, em: String(a.precoVivoEm) } : null; };   // só cotação ao vivo com data; preço-base do Comitê não é "hoje"
+  const dS = x => /^\d{4}-\d{2}-\d{2}/.test(String(x || '')) ? esc(dBR(String(x).slice(0, 10))) : '';
   box.innerHTML = L.length ? L.map(x => {
-    const p0 = +x.preco > 0 ? +x.preco : null, p1 = pxDe(x.ticker), v = p0 && p1 ? (p1 / p0 - 1) * 100 : null;
-    return `<div class="card"><div class="row sp"><span>${logoHTML(x.ticker, 'sm')} <b>${esc(x.ticker)}</b> <small class="mut">${esc(x.setor || x.classe || '')}</small></span><small class="mut">${x.data ? dBR(x.data) : ''} · ${esc(x.olheiro || '')}</small></div>
+    const p0 = +x.preco > 0 ? +x.preco : null, q1 = pxDe(x.ticker), p1 = q1 ? q1.p : null, v = p0 && p1 ? (p1 / p0 - 1) * 100 : null, fts = Array.isArray(x.fontes) ? x.fontes : x.fontes ? [String(x.fontes)] : [];
+    return `<div class="card"><div class="row sp"><span>${logoHTML(x.ticker, 'sm')} <b>${esc(x.ticker)}</b> <small class="mut">${esc(x.setor || x.classe || '')}</small></span><small class="mut">${dS(x.data)} · ${esc(x.olheiro || '')}</small></div>
       <p class="sm"><b>O que é:</b> ${esc(x.oQue || 'sem dado')}</p><p class="sm"><b>Por que agora:</b> ${esc(x.porQueAgora || 'sem dado')}</p>
       <p class="sm"><b>O que melhora frente ao que você tem:</b> ${esc(x.melhoraFrente || 'sem dado')}</p><p class="sm"><b>Principal risco:</b> ${esc(x.risco || 'sem dado')}</p>
-      <div class="dkp"><div><span>Preço na dica</span><b>${p0 ? brl(p0) : 'sem dado'}</b><small>${x.dataPreco ? dBR(x.dataPreco) : ''}</small></div><div><span>Desde a dica</span><b>${v != null ? `<span class="${varCls(v)}">${pcS(v)}</span>` : 'sem dado'}</b><small>${p1 ? 'cotação de hoje ' + brl(p1) : 'sem cotação no app'}</small></div></div>
+      <div class="dkp"><div><span>Preço na dica</span><b>${p0 ? brl(p0) : 'sem dado'}</b><small>${dS(x.dataPreco)}</small></div><div><span>Desde a dica</span><b>${v != null ? `<span class="${varCls(v)}">${pcS(v)}</span>` : 'sem dado'}</b><small>${q1 ? 'cotação de ' + dS(q1.em) + ' ' + esc(q1.em.slice(11, 16)) + ': ' + brl(p1) : 'sem cotação ao vivo no app'}</small></div></div>
       ${x.cerrado ? `<p class="sm mut">Diagrama do Cerrado: ${esc(x.cerrado)}${x.multiplos ? ' · ' + esc(x.multiplos) : ''}</p>` : ''}${x.advogado ? `<p class="sm mut"><b>Advogado do Diabo:</b> ${esc(x.advogado)}</p>` : ''}
-      ${(x.fontes || []).length ? `<p class="sm mut">Fontes: ${x.fontes.map(f => esc(f)).join(' · ')}</p>` : ''}</div>`;
+      ${fts.length ? `<p class="sm mut">Fontes: ${fts.map(f => esc(String(f))).join(' · ')}</p>` : ''}</div>`;
   }).join('') + '<p class="sm mut" style="margin:4px">Ideia é para ficar de olho: não entra na carteira, no radar nem no plano de aporte sem decisão sua.</p>'
     : '<div class="card"><h2>Ideias dos olheiros</h2><p class="sm mut">Nenhuma ideia ainda. Os olheiros de ações (Farol) e de FIIs (Bussola) entram nas rodadas de sexta-feira e no Comitê Mensal; cada dica passa pelo Advogado do Diabo antes de aparecer aqui.</p></div>';
 }
@@ -2586,7 +2600,7 @@ function aplicarDados(j) {
     for (const o of S.ops) { if (S.lancApl.includes(o.id)) continue; const k = man.indexOf(sig(o)); if (k >= 0) { man.splice(k, 1); S.lancApl.push(o.id); } } }
   const canc = arr(j.lancamentosCancelados).map(String), conc = arr(j.lancamentosConciliar).map(String);
   S.ops = S.ops.filter(o => !canc.includes(o.id)); // cancelamento confirmado pela base oficial
-  for (const o of S.ops) o.conciliar = conc.includes(o.id) || (o.cadeia || (o.substitui ? [o.substitui] : [])).some(x => conc.includes(x) || S.lancApl.includes(x));   // correção de op já aplicada (ou em conciliação): o Comitê decide
+  for (const o of S.ops) o.conciliar = conc.includes(o.id) || (!!o.substitui && (o.origemDesconhecida || !Array.isArray(o.cadeia))) || (o.cadeia || (o.substitui ? [o.substitui] : [])).some(x => conc.includes(x) || S.lancApl.includes(x));   // correção de op já aplicada (ou em conciliação): o Comitê decide
   S.lancCancel = (S.lancCancel || []).filter(c => !canc.includes(c.id) && !conc.includes(c.id));
   S.caixaDec = j.caixaDecididos || {}; S.caixaRev = j.caixaRev || 0;
   lancRefazer();
@@ -2729,6 +2743,18 @@ function instISO(x) {
   const d = typeof x === 'number' ? new Date(x < 1e12 ? x * 1000 : x) : new Date(x);
   return isNaN(d) ? null : d.toISOString();
 }
+// Horário real da cotação mais nova da carteira (precoVivoEm de cada ativo), não só a hora em que o app buscou.
+// Pregão B3: 10h–17h (dias úteis). Fora do pregão vale o último fechamento; em pregão, cotação com mais de 40 min = "atrasada".
+function cotStatus() {
+  const ats = S.ativos.filter(a => a.qtd > 0 && a.classe !== 'caixa' && a.classe !== 'tesouro' && a.precoVivoEm);
+  if (!S.ultCot && !ats.length) return 'Cotações ainda não atualizadas';
+  const ts = ats.map(a => Date.parse(a.precoVivoEm)).filter(Number.isFinite), ult = ts.length ? Math.max(...ts) : Date.parse(S.ultCot.ts);
+  const d = new Date(ult), agora = new Date(), mesmoDia = d.toDateString() === agora.toDateString();
+  const hm = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }), dm = d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+  const h = agora.getHours() + agora.getMinutes() / 60, util = agora.getDay() > 0 && agora.getDay() < 6, pregao = util && h >= 10 && h < 17.25;
+  const velhos = ats.filter(a => pregao && agora - Date.parse(a.precoVivoEm) > 40 * 60 * 1000 && a.classe !== 'cripto').length;
+  return `Atualizado às ${mesmoDia ? hm : hm + ' de ' + dm}${pregao ? '' : ' · mercado fechado'}${velhos ? ` · <span style="color:var(--warn)">${velhos} cotação(ões) atrasada(s)</span>` : ''}`;
+}
 async function atualizarPrecos(manual) {
   if (atualizarPrecos.run) return; atualizarPrecos.run = true;
   const ok = [], fail = [], btn = $('#qGo'); if (btn) { btn.disabled = true; btn.textContent = '⏳ Atualizando…'; }
@@ -2756,10 +2782,10 @@ async function atualizarPrecos(manual) {
         const d = new Date(cj.versao); cotTxt = 'cotações de ' + String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
       }
     } catch (e) { /* sem cotacoes.json: segue para os fallbacks */ }
-    if (!cobertos.has('__fx')) try { let j; try { j = await getJSON('https://economia.awesomeapi.com.br/json/last/USD-BRL'); } catch (e) { j = await getJSON('https://economia.awesomeapi.com.br/last/USD-BRL'); } const fx = parseFloat(j.USDBRL.bid); if (!(fx > 0)) throw 0; S.fx = fx; ok.push('dólar'); } catch (e) { fail.push('dólar'); }
+    try { let j; try { j = await getJSON('https://economia.awesomeapi.com.br/json/last/USD-BRL'); } catch (e) { j = await getJSON('https://economia.awesomeapi.com.br/last/USD-BRL'); } const fx = parseFloat(j.USDBRL.bid); if (!(fx > 0)) throw 0; S.fx = fx; if (!ok.includes('dólar')) ok.push('dólar'); } catch (e) { if (!cobertos.has('__fx')) fail.push('dólar'); }   // dólar sempre direto da fonte (mais novo que o robô)
     const btc = S.ativos.find(a => a.ticker === 'BTC');
-    if (btc && !btc.nota1 && !cobertos.has('BTC')) {
-      try { let p; try { p = (await getJSON('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=brl')).bitcoin.brl; } catch (e) { p = parseFloat((await getJSON('https://economia.awesomeapi.com.br/json/last/BTC-BRL')).BTCBRL.bid); } if (!(p > 0)) throw 0; btc.preco = p; ok.push('BTC'); } catch (e) { fail.push('BTC'); }
+    if (btc && !btc.nota1) {   // Bitcoin negocia 24h: sempre direto da fonte
+      try { let p; try { p = (await getJSON('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=brl')).bitcoin.brl; } catch (e) { p = parseFloat((await getJSON('https://economia.awesomeapi.com.br/json/last/BTC-BRL')).BTCBRL.bid); } if (!(p > 0)) throw 0; btc.preco = p; if (!ok.includes('BTC')) ok.push('BTC'); } catch (e) { if (!cobertos.has('BTC')) fail.push('BTC'); }
     }
     for (const a of S.ativos.filter(k => k.classe === 'etfs' && k.moeda === 'USD' && !cobertos.has(k.ticker))) {
       try {
@@ -2889,7 +2915,7 @@ async function envEnviar() {
     localStorage.setItem(KEY, JSON.stringify(S));
     await LancCanal.enviar({
       enviadoEm: agora, cancelados: canc, ...(cx ? { caixa: envCaixaDados(cx) } : {}),
-      ops: P.map(o => ({ id: o.id, ticker: o.ticker, tipo: o.tipo, data: o.data, qtd: o.qtd, preco: o.preco, taxas: o.taxas || 0, criadoEm: o.criadoEm, ...(o.classe ? { classe: o.classe } : {}), ...(o.moeda ? { moeda: o.moeda } : {}), ...(o.substitui ? { substitui: o.substitui, cadeia: o.cadeia || [o.substitui] } : {}) }))
+      ops: P.map(o => ({ id: o.id, ticker: o.ticker, tipo: o.tipo, data: o.data, qtd: o.qtd, preco: o.preco, taxas: o.taxas || 0, criadoEm: o.criadoEm, ...(o.classe ? { classe: o.classe } : {}), ...(o.moeda ? { moeda: o.moeda } : {}), ...(o.substitui ? { substitui: o.substitui, ...(Array.isArray(o.cadeia) && o.cadeia.length && !o.origemDesconhecida ? { cadeia: o.cadeia } : {}) } : {}) }))
     }, { topico: par.topico, chave });
     const antes = (S.envio && S.envio.ids) || {}, ids = {};
     for (const o of P) ids[o.id] = antes[o.id] || agora;
@@ -2952,7 +2978,14 @@ function init() {
   // ao voltar para o app: busca a base oficial (para mostrar "Aplicado") e reenvia o que ainda estiver pendente
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && envPar() && Date.now() - (init.volta || 0) > 10 * 60 * 1000) { init.volta = Date.now(); carregarDados(false).finally(() => envEnviar()); } });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - PEts > 5 * 60 * 1000) carregarProventos(false).then(alertasAoAbrir); });
-  carregarDados(false).finally(() => { envEnviar(); alertasAoAbrir(); if (!S.ultCot || Date.now() - new Date(S.ultCot.ts) > 30 * 60 * 1000) setTimeout(() => atualizarPrecos(false), 1500); });
+  carregarDados(false).finally(() => { envEnviar(); alertasAoAbrir(); if (!S.ultCot || Date.now() - new Date(S.ultCot.ts) > 5 * 60 * 1000) setTimeout(() => atualizarPrecos(false), 1500); });
+  carregarPerfis();
+  // com o app aberto: a cada 5 min (o robô das cotações publica a cada 10 min no pregão; dólar e Bitcoin vêm direto da fonte)
+  setInterval(() => { if (document.visibilityState === 'visible' && navigator.onLine !== false) atualizarPrecos(false); }, 5 * 60 * 1000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && (!S.ultCot || Date.now() - new Date(S.ultCot.ts) > 2 * 60 * 1000)) atualizarPrecos(false); });
+  // puxar a tela para baixo no topo = atualizar
+  { let y0 = null; window.addEventListener('touchstart', e => { y0 = window.scrollY <= 0 && !($('#sheet') && !$('#sheet').hidden) && !document.querySelector('.addpg') ? e.touches[0].clientY : null; }, { passive: true });
+    window.addEventListener('touchend', e => { if (y0 != null && e.changedTouches[0].clientY - y0 > 90) { toast('Atualizando cotações…'); atualizarPrecos(true); } y0 = null; }, { passive: true }); }
   if (S.settings.url) { sincronizar(false); setInterval(() => sincronizar(false), 15 * 60 * 1000); }
   window.__hpp = { get S() { return S; }, get PE() { return PE; }, resumo, plan, gerarAlertas, relatorio, carregarDados, carregarProventos };
 }

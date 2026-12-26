@@ -119,7 +119,7 @@ function lerOps(texto) {
   const ops = Array.isArray(j) ? j : (j.ops || (j.caixa ? [] : undefined));
   if (!Array.isArray(ops)) throw new Error('bloco sem lista "ops"');
   const vistos = {};
-  for (const o of ops) { const k = JSON.stringify(o); if (o && o.id in vistos && vistos[o.id] !== k) throw new Error('mesmo id com conteudos diferentes no bloco: ' + o.id); if (o) vistos[o.id] = k; }
+  for (const o of ops) { const k = canonJSON({ ...o, taxas: Number(o && o.taxas) || 0 }); if (o && o.id in vistos && vistos[o.id] !== k) throw new Error('mesmo id com conteudos diferentes no bloco: ' + o.id); if (o) vistos[o.id] = k; }
   for (const o of ops) {
     if (!o.id || !o.ticker || !['compra', 'venda'].includes(o.tipo) || !/^\d{4}-\d{2}-\d{2}$/.test(o.data) || !(o.qtd > 0) || !(o.preco > 0)) throw new Error('lancamento invalido: ' + JSON.stringify(o));
     o.taxas = Number(o.taxas) || 0;
@@ -207,12 +207,15 @@ function lerTesouro(arqPremissas) {
 //  - duas correcoes vivas da mesma raiz na rodada (nenhuma antecessora da outra) -> as duas para conciliar;
 //  - descendente de quem esta em conciliacao -> conciliar;
 //  - senao, so entra quando TODAS as antecessoras estao canceladas; antes disso espera.
+// JSON canonico (chaves ordenadas em todos os niveis): mesmo conteudo com chaves em outra ordem = igual
+const canonJSON = v => JSON.stringify(v, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.keys(x).sort().reduce((o, c) => (o[c] = x[c], o), {}) : x);
 function decidirSubstituicoes(texto, ops) {
   const P0 = JSON.parse(texto), S = k => new Set((P0[k] || []).map(String));
   const apl0 = S('lancamentosAplicados'), canc0 = S('lancamentosCancelados'), conc0 = S('lancamentosConciliar');
-  const linh = JSON.parse(JSON.stringify(P0.lancamentosLinhagem || {}));
+  const linh = JSON.parse(JSON.stringify(P0.lancamentosLinhagem || { _legado: [...canc0] }));   // 1a vez: raizes ja canceladas antes da linhagem ficam como legado (correcao delas = conciliar)
+  const legado = new Set((linh._legado || []).map(String));
   const conc = new Set(), ver = {};
-  const chave = o => JSON.stringify(Object.keys(o).filter(k => k !== 'tickerCanon').sort().map(k => [k, o[k]]));
+  const chave = o => { const c = { ...o }; delete c.tickerCanon; if (c.taxas === 0) delete c.taxas; return canonJSON(c); };
   const unicas = [];
   for (const o of ops) { const id = String(o.id); if (!(id in ver)) { ver[id] = chave(o); unicas.push(o); } else if (ver[id] !== chave(o)) conc.add(id); }
   const cad = o => [...new Set((Array.isArray(o.cadeia) ? o.cadeia : []).map(String).concat(o.substitui ? [String(o.substitui)] : []))];
@@ -224,7 +227,8 @@ function decidirSubstituicoes(texto, ops) {
     const id = String(o.id); if (conc0.has(id)) { conc.add(id); continue; }
     if (!o.substitui) continue;
     const r = raiz(o), L = linh[r] || {};
-    if (!Array.isArray(o.cadeia) || cad(o).some(x => apl0.has(x) || conc0.has(x)) || (L.aceita && L.aceita !== id) || (L.disputa && L.disputa.length && !L.disputa.includes(id)) || (!ancestrais.has(id) && porRaiz[r].length > 1)) conc.add(id);
+    const cadOk = Array.isArray(o.cadeia) && o.cadeia.length > 0 && String(o.cadeia[o.cadeia.length - 1]) === String(o.substitui);   // cadeia vazia, ausente ou que nao termina na antecessora direta = linhagem nao comprovada
+    if (!cadOk || legado.has(r) || cad(o).some(x => apl0.has(x) || conc0.has(x)) || (L.aceita && L.aceita !== id) || (L.disputa && L.disputa.length && !L.disputa.includes(id)) || (!ancestrais.has(id) && porRaiz[r].length > 1)) conc.add(id);
   }
   for (let mudou = true; mudou;) { mudou = false; for (const o of vivas) if (!conc.has(String(o.id)) && cad(o).some(x => conc.has(x))) { conc.add(String(o.id)); mudou = true; } }
   const resto = vivas.filter(o => !conc.has(String(o.id)) && !ancestrais.has(String(o.id)) && !apl0.has(String(o.id)) && (!o.substitui || cad(o).every(x => canc0.has(x))));
@@ -232,7 +236,7 @@ function decidirSubstituicoes(texto, ops) {
   let mudouL = false;
   for (const o of resto) if (o.substitui) { const r = raiz(o); linh[r] = { aceita: String(o.id), disputa: (linh[r] && linh[r].disputa) || [] }; mudouL = true; }
   for (const o of vivas) if (o.substitui && conc.has(String(o.id))) { const r = raiz(o); linh[r] = linh[r] || { aceita: null, disputa: [] }; if (!linh[r].disputa.includes(String(o.id))) { linh[r].disputa.push(String(o.id)); mudouL = true; } }
-  if (mudouL) texto = gravarRaiz(texto, 'lancamentosLinhagem', linh);
+  if (mudouL || !P0.lancamentosLinhagem) texto = gravarRaiz(texto, 'lancamentosLinhagem', linh);
   const novosConc = [...conc].filter(x => !conc0.has(x));
   if (novosConc.length) texto = gravarRaiz(texto, 'lancamentosConciliar', [...conc0, ...novosConc]);
   const aguardando = vivas.filter(o => !conc.has(String(o.id)) && !resto.includes(o) && !apl0.has(String(o.id))).length;
@@ -331,4 +335,4 @@ function main(argv) {
   } catch (e) { console.error('ERRO (nada foi gravado): ' + e.message); return 1; }
 }
 if (require.main === module) process.exit(main(process.argv));
-module.exports = { decidirSubstituicoes, assinatura, aplica, lerOps, lerCaixa, aplicarCaixa, aplicarNoTexto, cadastrar, lerTesouro, lerRevCaixa, registrarCancelados, decidirCaixas, gravarRaiz, caixaComOrigem, rnd };
+module.exports = { canonJSON, decidirSubstituicoes, assinatura, aplica, lerOps, lerCaixa, aplicarCaixa, aplicarNoTexto, cadastrar, lerTesouro, lerRevCaixa, registrarCancelados, decidirCaixas, gravarRaiz, caixaComOrigem, rnd };

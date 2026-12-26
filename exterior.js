@@ -309,13 +309,13 @@ function simboloLogo(e, lst) {
 }
 async function baixarLogos(etfs, log = console.log) {
   fs.mkdirSync(DIR_LOGOS, { recursive: true });
-  // uniao das 30 maiores de cada grupo em cada ETF
+  // uniao das 60 maiores de cada grupo em cada ETF (a tela mostra as 50 maiores por grupo)
   const alvo = new Map();
   for (const e of Object.values(etfs)) {
     const cont = {};
     for (const x of (e.empresas || [])) {
       const g = infoPais(x.pais).grupo; cont[g] = (cont[g] || 0) + 1;
-      if (cont[g] <= 30 && !alvo.has(x.k)) alvo.set(x.k, { e: x, lst: e._lst && e._lst[x.k] });
+      if (cont[g] <= 60 && !alvo.has(x.k)) alvo.set(x.k, { e: x, lst: e._lst && e._lst[x.k] });
     }
   }
   const logos = {};

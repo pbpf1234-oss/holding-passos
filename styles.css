@@ -699,3 +699,7 @@ body.addpg-on { overflow: hidden; }
 .pe::before { content: ''; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 2px; background: var(--line2, var(--line)); }
 .pe-i { position: relative; padding: 0 0 12px; } .pe-i > i { position: absolute; left: -18px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 3px var(--gold); }
 .pe-c small { display: block; color: var(--mut); font-size: var(--t-xs); margin-top: 2px; } .pe-pm { font-size: var(--t-sm); margin-top: 3px; }
+
+/* Breve relato do ativo (perfis.json) */
+.perf p { margin: 0 0 6px; line-height: 1.45; }
+.perf a { color: inherit; text-decoration: underline; }

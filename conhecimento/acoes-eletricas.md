@@ -1,20 +1,100 @@
 # Conhecimento — Especialista de Energia Elétrica (Faisca)
 
 Memória do especialista entre sessões. Cada entrada com data e fonte. Não apagar: acrescentar.
+Convenção: **[P]** = fonte primária (RI/CVM/BCB/ANEEL); **[S]** = secundária (imprensa, agregador) a reconfirmar; "NC" = não confirmado.
 
 ## Cobertura
 CMIG4, EGIE3, ALUP4
 
-## Mapa do setor (ciclo, motores, pares globais)
-_(a preencher no primeiro estudo)_
+## Mapa do setor (ciclo, motores, pares globais) — estudo de 25/12/2026
 
-## Nossos ativos x pares
-_(a preencher)_
+### 1. Como o setor elétrico brasileiro ganha dinheiro (4 negócios, riscos diferentes)
+| Negócio | De onde vem a receita | Risco principal | Quem na carteira |
+|---|---|---|---|
+| **Transmissão** | RAP (Receita Anual Permitida) fixa por concessão (~30 anos), corrigida por inflação e revisada a cada 5 anos; **não depende de quanto passa pela linha** | Alavancagem (dívida em IPCA/CDI), revisão periódica, atraso de obra, indisponibilidade (parcela variável) | ALUP4 (núcleo), EGIE3 (3.205 km), CMIG4 (Cemig GT) |
+| **Geração** | Venda de energia por contrato (regulado/ACR e livre/ACL) + exposição ao mercado de curto prazo (PLD) | Hidrologia (GSF), preço de recontratação, **curtailment** (corte de eólica/solar), fim de concessão | EGIE3 (núcleo), CMIG4 (Cemig GT), ALUP4 (menor) |
+| **Distribuição** | Tarifa regulada (remuneração da base de ativos) com reajuste anual e revisão a cada 5 anos | Perdas e inadimplência, qualidade (DEC/FEC), decisão do regulador, capex alto, risco político na renovação | CMIG4 (Cemig D, ≈59% do Ebitda ajustado 3T26 [P]) |
+| **Gás** | Distribuição de gás encanado (Gasmig) / transporte (TAG, 17,5% da EGIE3) | Preço do gás, contratos | CMIG4, EGIE3 |
 
-## Fora da carteira que vale ficar de olho
-_(a preencher)_
+### 2. Ciclo atual (dez/2026)
+- **Juros:** Selic ficou em 15% de jun/2025 a mar/2026 e hoje está em 13,75%; o Copom **manteve** 13,75% em 09/12/2026 (2ª decisão seguida), com o mercado frustrado pelo ajuste fiscal [P: BCB nota de 09/12/2026 https://www.bcb.gov.br/detalhenoticia/21352/nota; S: Agência Brasil e Poder360]. Para elétricas (ativos de longo prazo, dívida alta) o juro é o fator nº 1: Selic alta encarece a dívida e comprime o valor do fluxo; **queda de juros é o catalisador do setor**.
+- **Hidrologia (GSF):** média do GSF das usinas do MRE foi de 77,1% no 3T26 contra 64,9% no 3T25 [P: release Engie 3T26]. GSF baixo = gerador paga para cobrir energia que não gerou. Melhorou, mas longe de 100%.
+- **Preço da energia:** PLD médio menor no 3T26 vs 3T25 (releases Cemig e Engie [P]); preço líquido médio de venda da Engie caiu 4,7% (R$ 201,77/MWh vs R$ 211,61).
+- **Curtailment (corte de geração renovável por restrição do ONS):** Engie 26% no 3T26 (eólico 22%, solar 36%) vs 23% no 3T25 [P]. Risco estrutural de quem tem eólica/solar no Nordeste: capacidade cresce, mas parte da energia não é despachada.
+- **Gás/capacidade:** no leilão de reserva de capacidade (LRCAP, mar/2026), 23 dos 59 projetos na área da TAG (2,2 GW) quiseram contratar transporte; 18 termos de compromisso assinados, suprimento a partir de 2028 [P: release Engie 3T26].
+- **Privatização/consolidação:** Eletrobras virou **Axia Energia (AXIA3)**; Copel (CPLE3) privatizada; transmissão em consolidação (Taesa concluiu em 2026 a compra de 5 ativos operacionais por R$ 2,4 bi, +R$ 305 mi de RAP [P: release Taesa 3T26]).
+
+### 3. Motores de valor (o que faz o lucro subir)
+1. **Entrada em operação de linhas** (transmissão): a RAP nova começa a pagar na energização. Engie tem Asa Branca (RAP R$ 296 mi, capex Aneel R$ 2.667 mi, prazo máx. mar/2029) e outros dois lotes (RAP R$ 122,8 mi, capex Aneel R$ 1.574,7 mi, prazo máx. dez/2029) [P: release Engie 3T26]. Alupar: TPC (RAP R$ 96,7 mi, capex R$ 783,5 mi, operação 2030) e Chile Pelarco–El Trueno (US$ 85 mi, RAP US$ 11,9 mi, 2031) [S: Genial; ADVFN].
+2. **Recontratação de energia a preço melhor** (geração): a Engie tem energia "disponível" crescente: 198 MWm em 2027, 542 em 2028, 1.270 em 2029, 1.458 em 2030 [P]. A tese depende de recontratar acima do preço atual.
+3. **Reajuste/revisão tarifária e eficiência** (distribuição): Cemig D puxou Ebitda ajustado +50% no 3T26 (reajuste em vigor desde 28/05/2026, menor despesa de pós-emprego, melhor perdas) [P: release Cemig 3T26].
+4. **Desalavancagem + queda de juros:** dívida líquida/Ebitda — Engie 3,1x (2,1x em 2023), Alupar 3,1x (2,8x no 3T25), Cemig 2,43x (covenant 2,14x) [P].
+5. **Prorrogação de concessão de usina velha** (geração): Cemig, Emborcação (1.192 MW) e Nova Ponte (510 MW), +30 anos (fato relevante de 21–22/12/2026) [S: UOL, Money Times]. Atenção: o release 3T26 dava o fim em mai/2027 e ago/2027 [P]. A prorrogação pela Lei 12.783/2013 normalmente **troca o regime** (as notícias falam em "mudança de regime" na assinatura do 7º termo aditivo): em regime de cotas a receita vira tarifa regulada (O&M + remuneração), em geral **menor** que vender no mercado livre. Preserva o ativo, mas pode não aumentar lucro. **Interpretação minha, a confirmar no fato relevante (CVM/RAD).**
+
+### 4. Pares globais e o que fazem
+| Empresa | Fato (fonte) | O que ensina |
+|---|---|---|
+| **NextEra Energy** (EUA) | 3T26: LPA ajustado +9,7% a/a; guia 2026 US$ 3,92–4,02 (alto da faixa); dividendo +~10% a.a. até 2026 e +6% a.a. em 2027–2028; backlog de renováveis/armazenamento ~36,7 GW (+3,7 GW no trimestre; 4º trimestre seguido >3,5 GW); renováveis existentes recontratadas a ~US$ 20/MWh **acima** do preço realizado recente; PPA de 20 anos de ~1 GW com a nuclear Point Beach; hedge de juros de US$ 48 bi a ~4% (50 pb de juros = 1–3 cents de LPA em 2028) [P: script de resultados NEE 3T26] | Crescimento com **dívida protegida (hedge)**, recontratação com prêmio e demanda de data center. É exatamente a recontratação que a EGIE3 precisa fazer a partir de 2027 |
+| **Utilities americanas (AEP, Duke)** | AEP: capex US$ 72 bi em 5 anos (+33%), 28 GW de contratos de grande carga até 2030 (22 GW data centers); Duke ~US$ 100 bi; setor >US$ 1 tri em 5 anos [S: Latitude Media, 3T26] | Nos EUA a demanda (IA/data center) cresce; no Brasil o Nordeste tem **excesso de oferta e curtailment**. Ciclos opostos |
+| **Iberdrola** (Espanha) | Valor de mercado >€ 150 bi (nov/2026), "uma das duas maiores utilities do mundo"; redes (T&D) em Brasil, Espanha, EUA e Reino Unido; mais de 20 anos de crescimento de resultado e dividendos [P: site Iberdrola] | Modelo "redes reguladas + renováveis": maior parte do lucro vem de rede regulada, como Cemig D e Alupar, com disciplina de capital e dividendo crescente |
+| **Enel** (Itália) / **Engie SA** (França) | Ranking de valor de mercado da Iberdrola em 30/10/2026: Enel 4ª (92,6), Engie SA 9ª (59,57); moeda/unidade da tabela NC [S] | A controladora da EGIE3 tem ~100 GW de energia elétrica no mundo [P: release Engie Brasil] |
+
+Leitura global: utilities de qualidade combinam (a) base regulada com retorno indexado, (b) crescimento de carga, (c) dívida longa e hedgeada, (d) dividendo crescente — não payout alto com dívida subindo.
+
+### 5. Brasil fora da carteira — retrato de comparação (agregador Investidor10, consulta em 25/12/2026, **[S] a reconfirmar em fonte primária**)
+| Ticker | Perfil | Cotação | DY 12m | P/L | P/VP | ROE |
+|---|---|---|---|---|---|---|
+| TAEE11 (Taesa) | transmissão pura | R$ 38,88 | 8,04% | 8,14 | 1,63 | 20,01% |
+| ISAE4 (ISA Energia Brasil) | transmissão | R$ 25,90 | 7,93% | 6,18 | **0,76** | 12,35% |
+| CPFE3 (CPFL) | integrada/distribuição | R$ 42,37 | 8,81% | 8,27 | 2,04 | 24,70% |
+| CPLE3 (Copel) | integrada, privatizada | R$ 15,05 | 8,93% | 13,06 | 1,81 | 13,84% |
+| AXIA3 (ex-Eletrobras) | geração/transmissão | R$ 49,85 | agregador mostra 0,00%, mas lista R$ 5,67 pagos (inconsistente) | 7,21 | 1,13 | 15,74% |
+| EQTL3 (Equatorial) | distribuição | R$ 34,98 | 1,04% | 35,33 | 1,64 | 4,64% |
+| AURE3 (Auren) | geração | R$ 11,98 | 0,00% | negativo | 1,09 | −5,65% |
+
+**Nossos ativos (cálculo a partir de `premissas.json`, Fundamentus 23/12/2026):** CMIG4 P/L 7,7 (LPA 1,41, NC) · P/VP 1,01 · DY 7,0% | EGIE3 P/L 12,7 · P/VP 1,74 · DY 3,6% | ALUP4 P/L 10,1 · P/VP 1,07 · DY 3,1%.
+
+### 6. Taesa (TAEE11) — par direto de ALUP4 [P: release 3T26, 11/11/2026]
+Receita líquida regulatória 9M26 R$ 2.133,1 mi (+14,1%); Ebitda regulatório R$ 1.826,5 mi (+15,6%), **margem 85,6%**; lucro líquido regulatório 9M26 R$ 763,2 mi (−4,7%); dívida líquida R$ 12.472,7 mi (+19,7% no trimestre, após a compra de R$ 2,4 bi em ativos); distribuiu **100% do lucro regulatório** de 2025 (R$ 3,26/unit). Transmissão pura, margem ~86%, payout 100%: referência de "como a transmissão paga o acionista". A Alupar reinveste mais e teve margem regulatória de transmissão de 87,9% no 3T26 (−8,4 pp a/a) [S: BB Investalk sobre o release Alupar].
+
+## Nossos ativos x pares (dados dos balanços 3T26)
+
+### CMIG4 — Cemig
+- **3T26 [P]:** lucro líquido R$ 1.717,0 mi (+115,5%), mas **ajustado R$ 922,8 mi (+18,0%)** — a reversão de provisão de INSS sobre PLR (R$ 663,4 mi no Ebitda; R$ 774,6 mi no lucro) inflou o contábil. Ebitda IFRS R$ 2.686,2 mi; **Ebitda ajustado R$ 1.992,8 mi (+31,1% a/a; −19,4% vs 2T26)**; dívida líquida R$ 19.706,3 mi (2,43x Ebitda ajustado; 2,14x para covenants); capex 9M26 R$ 5,1 bi (+7,8%), R$ 4,44 bi em distribuição; 9,7 mi de clientes faturados (+1,9%).
+- **Mix do Ebitda ajustado 3T26:** distribuição R$ 1.167 mi (≈59%), geração R$ 409 mi, gás R$ 201 mi, transmissão R$ 146 mi, outros.
+- **Concessões:** Emborcação (fim mai/2027) e Nova Ponte (ago/2027) prorrogadas por 30 anos (regime a confirmar, ver motor 5); Três Marias e Salto Grande até jan/2053, Irapé out/2040 [P].
+- **Comparação:** P/VP ~1,0 e DY ~7% com ROE 5a de 22% (premissas) é mais barato por book que CPFE3 (2,04) e Copel (1,81), mas a dívida subiu 17% desde dez/2025 (R$ 16,8 bi → R$ 19,7 bi) e há **risco político do controlador estadual** (premissas). 59% do Ebitda em distribuição regulada lembra o perfil de rede regulada da Iberdrola, só que com capex que consome caixa.
+- **Diferenciais:** Cemig SIM (solar de assinatura, 213 MWp) e Energia Livre (comercializadora); o "descruzamento" de ativos do fim de 2025 simplificou a estrutura [P].
+
+### EGIE3 — Engie Brasil
+- **3T26 [P]:** receita líquida R$ 3.670 mi (+9,8%); Ebitda ajustado R$ 1.948 mi (+4,1%); **lucro líquido ajustado R$ 716 mi (−2,1%)**; 9M26 lucro ajustado R$ 2.199 mi (+3,8%); ROE ajustado 18,1% (24,8% no 3T25); ROIC 12,9% (15,1%); **dívida líquida R$ 25.286 mi = 3,1x Ebitda** (2,1x em 2023, 2,7x em 2024, 3,3x em 2025); caixa R$ 4.347 mi; Fitch elevou o rating global em moeda local; repactuação do Uso do Bem Público (UBP) de Cana Brava e Ponte Pedra liquidada em 20/07/2026 por R$ 2,23 bi; transferência dos 40% da Jirau Energia para a companhia em 17/07/2026.
+- **Contratação 2026:** 2.178 MWm regulado + 3.340 MWm livre + 548 hedge; a energia disponível cresce a partir de 2027.
+- **Transmissão:** 3.205 km, RAP anual R$ 969,3 mi (data-base jun/2026; Gralha Azul R$ 365,3 mi e Novo Estado R$ 484,9 mi; concessões até 2048–2054); Asa Branca RAP R$ 296 mi (prazo máx. mar/2029).
+- **Comparação:** hoje **mais alavancada que o histórico** e com ROE/ROIC em queda; P/VP 1,74 é o mais "caro" do trio. Curtailment de 26% e preço de venda −4,7% mostram a geração renovável do Nordeste sob pressão — o oposto dos EUA, onde a recontratação sobe.
+- **Divergência a corrigir em `premissas.json` (para o CEO decidir):** lucro ajustado 3T26 oficial = **R$ 716 mi** (premissas cita R$ 711 mi de imprensa); dívida líquida oficial = **R$ 25.286 mi** (Fundamentus R$ 25,35 bi).
+
+### ALUP4 — Alupar
+- **3T26 [S, release não aberto]:** receita líquida societária R$ 1,176 bi (+22,1%); lucro societário R$ 133,5 mi (−72,7%; a base do 3T25 teve efeito não recorrente de R$ 1,009 bi da TNE por arbitragem/reequilíbrio); Ebitda societário R$ 527,3 mi (R$ 984,6 mi no 3T25); **regulatório (BRGAAP): receita R$ 980,3 mi (+9,2%), Ebitda R$ 773,2 mi (+4,0%, margem 78,9%), lucro R$ 214,2 mi (−2,6%)**; dívida líquida R$ 9,701 bi = **3,1x Ebitda (2,8x no 3T25)**; dividendos intercalares R$ 69,2 mi (R$ 0,07 por ON/PN; R$ 0,21 por unit; data-com 12/11/2026); 9M26 lucro societário R$ 748,2 mi (−19,8%). Unit ALUP11 a R$ 32,71 em 06/11/2026; faixa 52 semanas R$ 29,36–40,95.
+- **Pipeline:** Pelarco–El Trueno (Chile), Puno Sur (Peru, licença ambiental em 28/09/2026), TPC (operação 2030).
+- **Comparação:** vs Taesa, margem regulatória parecida, mas DY ~3% contra ~8% e P/VP 1,07 contra 1,63. A diferença é a **política de payout**: a Alupar retém para construir (inclusive no exterior); a Taesa distribui 100% do lucro regulatório.
+- **Não confirmado:** release original do 3T26; RAP consolidada total e prazo médio das concessões; composição acionária.
+
+## Fora da carteira que vale ficar de olho (DICAS — nunca entram sozinhas no plano; decide o dono)
+1. **ISAE4 (ISA Energia Brasil):** transmissora com **P/VP 0,76**, DY ~7,9% e ROE 12,35% [S: Investidor10, 25/12/2026] — mesma atividade da ALUP4 (P/VP 1,07, DY ~3%) com desconto por book e rendimento ~2,5x maior. É a candidata mais forte a "melhor que o que o dono tem". Falta: release 3T26 da ISA, alavancagem, vencimento das concessões, acionistas e histórico de payout (primária).
+2. **TAEE11 (Taesa):** transmissão com payout de 100% do lucro regulatório e margem de 85,6% [P]. P/VP 1,63 e dívida subindo após a aquisição. Boa para renda; paga ágio por book — conferir se o rendimento justifica.
+3. **CPLE3 (Copel):** privatizada, +27% em 12m, DY ~8,9% [S]; P/VP 1,81. Mais cara; observar normalização.
+4. **AXIA3 (ex-Eletrobras):** P/VP 1,13, ROE 15,74% [S]; o agregador mostra DY 0% mas R$ 5,67 pagos em 12m (inconsistente) — **sem conclusão** até ler os proventos no RI/B3.
+5. **CPFE3 (CPFL):** DY ~8,8%, ROE 24,7%, mas P/VP 2,04 [S]. Qualidade alta, preço pleno.
+6. **EQTL3 / AURE3:** descartadas por ora (P/L 35 e ROE 4,6% / prejuízo) [S].
 
 ## Gatilhos e indicadores a monitorar
-_(a preencher)_
+**Setor:** Selic e curva NTN-B/DI (queda de juros = catalisador; data do próximo Copom NC) · ajuste fiscal · PLD e GSF mensais (CCEE/ONS) · curtailment (ONS) · reajustes e revisões tarifárias (ANEEL) · leilões de transmissão e de capacidade/baterias (ANEEL/MME) · regras de renovação de concessões.
+**CMIG4:** (a) texto do fato relevante de 21–22/12: regime das usinas prorrogadas (cotas × mercado) e valores; (b) alavancagem vs covenant 2,14x; (c) Ebitda ajustado do 4T26 (sem a reversão de INSS); (d) plano de capex aprovado em 10/12/2026, com revisão no 1T27 [S: Money Times]; (e) qualquer sinal de privatização ou interferência do Estado.
+**EGIE3:** (a) dívida líquida/Ebitda — melhora abaixo de 3,0x; (b) preço de recontratação em 2027–2030 (Ebitda sobe se > R$ 201/MWh); (c) curtailment (acima de 26% piora); (d) energização de Asa Branca e demais lotes (RAP nova); (e) dividendos do 4T26 (payout de 55% mantido, premissas).
+**ALUP4:** (a) dívida/Ebitda (acima de 3,1x = alerta); (b) dividendos adicionais após o fim do ciclo de obras; (c) arbitragem TNE e reequilíbrios; (d) atrasos de obra; (e) liquidez da PN — preferir a unit ALUP11 se for comprar mais.
 
 ## Diário (data · o que mudou · fonte)
+- **2026-12-25 · Primeiro estudo e perfis** (CMIG4, EGIE3, ALUP4 em `perfis/`). Fontes primárias lidas: release Engie 3T26 (10/11/2026), release Cemig 3T26 (12–13/11/2026), release Taesa 3T26 (11/11/2026), site Cemig, site Iberdrola, scripts NEE 1T26/3T26, nota do Copom de 09/12/2026. Alupar: só imprensa/BB/Genial/BTG (release não aberto) → marcado como secundária.
+- **Achados:** (1) EGIE3: lucro ajustado oficial R$ 716 mi (premissas diz 711) e dívida R$ 25.286 mi; (2) CMIG4: o lucro de R$ 1,72 bi é contábil, o recorrente é R$ 922,8 mi (já refletido nas premissas); (3) a prorrogação das usinas da Cemig provavelmente muda o regime — checar antes de tratá-la como reforço de moat; (4) ISAE4 é o ativo fora da carteira que mais se destaca contra ALUP4 (P/VP 0,76); (5) Selic 13,75% mantida em 09/12/2026.
+- **Limites do estudo:** Investidor10 é agregador (conferir antes de qualquer decisão); não confirmei o percentual do controlador estadual na Cemig nem a composição acionária da Alupar; moeda da tabela de valor de mercado da Iberdrola não confirmada; próxima data do Copom não confirmada.
+- **Cuidados:** nenhum dado estimado. O perfil não traz recomendação; as recomendações "CHEGOU A HORA / AGUARDAR" vão no parecer (`pareceres/especialistas/acoes-eletricas_AAAA-MM-DD.md`) na próxima tarefa.
