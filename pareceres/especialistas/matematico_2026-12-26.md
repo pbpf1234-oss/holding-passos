@@ -119,4 +119,35 @@ Recebidos (26 créditos): livro **23,02** = B3 **23,02**; os 26 batem linha a li
 2. Autorizar a transcrição dos 26 créditos em `proventosB3` e criar um campo de base para a lista "a receber" da B3 (hoje só existe no arquivo de saída).
 3. Esquadro (Codex): refazer a regra de centavos sem meu código com as 39 linhas acima; qualquer linha que diverja reabre a regra.
 
+---
+
+# ADENDO 2 — Mapa de dividendos (`PC.mapa` / `PC.mapaDividendos`)
+
+Código: `proventos_carteira.js` (função `mapa`, alias `mapaDividendos(livro, historico, opts)`). Testes: `testes/mapa_dividendos.test.js` (9 casos feitos à mão) e 2 janelas no `fechamento_contas.test.js` (o mapa fecha com o livro: recebido, anunciado/a receber e "vem aí" × resumo). Suíte: 409 passam, 0 falham. Não toquei em `app.js`, `proventos_eventos.json` nem `proventos_historico.json`.
+
+## Contrato do Paleta (seção 4): nomes mantidos
+`janela{de,ate,meses}`, `meses[ym]{fraco,frase,acoes{rec,anun,est},fiis{rec,anun,est}}`, `linhas[]{papel,classe,qtdHoje,semHistorico,anosHistorico,celulas{ym:{rec[],anun[],extra[],est}}}`, `extras[]`, `vemAi[]{dataCom,itens,subtotal}`, `fonte`. Item de `rec`/`anun`: `{valor,bruto,tipo,dataCom,pagamento,b3}`. `est`: `{valor,anos,de,lista,base,qtd}`. Entrada: `mapa(livro, {historico,hoje,janela:'prox'|'ano',ano,ativos,movimentos})` (padrão `prox`).
+
+## Onde divergi ou acrescentei (e por quê)
+1. **`anun` inclui as duas situações** (`a_receber` = data-com já passou; `anunciado` = data-com futura). O contrato só tinha "anunciado"; sem isso a linha "a receber" (ex.: ABEV3 30/12, R$ 5,62 da CMIG4) não apareceria em lugar nenhum. Cada item traz `status` para a folha distinguir. Nenhuma das duas é "recebido" nem "estimativa".
+2. **`est` dos totais por mês só conta a célula que não tem `rec` nem `anun`.** Se o mês já tem recebido ou anunciado daquele ativo, somar também o costume contaria a mesma renda duas vezes. A estimativa continua dentro da célula (a folha mostra), só não entra no total do mês.
+3. **Mês fraco: a regra soma garantido + estimado.** Você definiu "total estimado+garantido do mês < 50% da média". Isso é exceção à regra "nunca somar"; usei a soma **só para o marcador** (`fraco` e `frase`), nunca como número exibido. Conta: total do mês = rec + anun + est (est só onde não há rec/anun; extraordinário fora); média = soma dos 12 meses ÷ 12 (`mediaMensal`). Sem média (tudo zero) nenhum mês é fraco.
+4. **"Costuma pagar":** ≥ 3 dos 5 anos observados; com 2 a 4 anos observados, ≥ 60% e no mínimo 2 (2 de 2, 2 de 3, 3 de 4); menos de 2 anos observados = `semHistorico` (cabe o texto do Paleta "menos de 2 anos de dados"). Anos observados = anos fechados (antes do ano de referência), até 5, a partir da cobertura do papel. Não costuma = `est: null`.
+5. **Estimativa** = média, por ação, do líquido pago naquele mês nos anos COM pagamento (JCP a 17,5%, mesma alíquota de hoje para todos os anos; dividendo e rendimento sem IR) × quantidade de hoje, arredondada em centavos. Extraordinário e amortização do histórico ficam fora. Valor por ação sem ajuste de desdobramento/bonificação (o histórico precisa vir já ajustado).
+6. **Campos a mais** (não quebram o contrato): `est.porAno` (valor por ação de cada ano, para a folha "Pagou em março em 4 dos últimos 5 anos…"), `est.estimativa = true`, `item.status/qtd/qtdPrevisao`, `meses[ym].outros` (ETFs), `meses[ym].*.extra` (extraordinário separado por classe), `linhas[].semData` (anunciado/a receber sem data de pagamento, ex.: SAPR4; fora dos meses, não some), `mediaMensal`, `historicoDisponivel`, `aviso`.
+7. **`celulas` só traz meses com algo** (rec, anun, extra ou est). Mês ausente = "·" na tela.
+8. **`extras[].motivo` vem `null`:** o livro não guarda o motivo do extraordinário; o evento precisa trazer (`motivo`) para aparecer. Acrescentei `status`. O flag vem de `ev.extraordinario` (agora copiado do evento para a linha do livro).
+9. **`vemAi`** = linhas `anunciado` agrupadas por data-com crescente, com subtotal; "a receber" não entra (já passou a data-com).
+
+## Histórico (`proventos_historico.json`, do Rigel)
+O arquivo de hoje está em construção e tem outro formato (`{anoInicial, ativos:{T:{eventos}}, semDado}`; 3 ativos, 73 eventos). O mapa lê os três formatos: lista de eventos, `{eventos, cobertura}` e o do Rigel. Evento com `fonte.oficial === false` (Yahoo, "só pista") **fica fora** (fonte oficial primeiro). Cobertura = `desde` do papel, ou `anoInicial` do arquivo. Sem histórico do papel = `semHistorico` e nenhuma estimativa. Com o arquivo atual só o BTLG11 tem estimativa (por exemplo jan/2027 ≈ R$ 0,81 por cota, 3 de 5 anos).
+- **Pergunta ao Rigel/CEO:** FII ou ação que entrou na bolsa depois de `anoInicial` seria contado como "não pagou" nos anos anteriores. Peço um campo `desde` por papel (data do 1º ano completo de dados) quando o histórico não cobrir tudo.
+
+## Resultado na base real (26/12, janela `prox`, sem histórico completo)
+Média mensal garantida+anunciada R$ 1,86; dez/2026: recebido R$ 11,68 (R$ 1,28 ações + R$ 10,40 FIIs), anunciado/a receber R$ 1,88; jan/2027 R$ 0,45, fev R$ 0,49, mar R$ 1,51, abr R$ 1,77, jun R$ 2,81 (CMIG4), jul R$ 1,37 (BBDC3). Os meses fracos hoje (jan, fev, mai, ago a nov) são só reflexo de o livro ainda não ter estimativa (histórico faltando): quando o Rigel terminar o histórico, a lista de meses fracos muda. Não use o marcador antes disso.
+
+## Pedidos ao CEO
+1. `app.js`: ler `PC.mapa(livro, {historico, hoje, janela, ativos, movimentos})`; mostrar `anun[].status` ("a receber" × "vem aí"); `linhas[].semData` e `extras` com `status`.
+2. Esquadro (Codex): refazer, sem meu código, a estimativa de 3 papéis e o marcador de mês fraco com os números do teste MD-03/MD-07 (AAA3 março = R$ 4,43; mês fraco = dezembro, média R$ 9,92).
+
 ## FIM DO PARECER

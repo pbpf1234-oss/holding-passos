@@ -38,6 +38,12 @@ Memória entre sessões. Cada entrada com data e fonte. Acrescentar, não apagar
 - **Yield on cost (YoC)** = proventos líquidos dos últimos 12 meses ÷ custo atual em R$ (qtd × PM), **no mesmo conjunto de ativos** (ações, FIIs e ETFs com custo em R$ conhecido; Tesouro e BTC não pagam provento). Ativo sem custo conhecido fica fora do numerador e do denominador. `yocParcial = true` enquanto a posição tem menos de 12 meses (hoje: 3 meses): o YoC é o realizado, não o anualizado.
 - Troca LVBI11 → HGLG11: os proventos recebidos como LVBI11 continuam no LVBI11 (YoC "sem dado", posição zerada); o custo e os próximos proventos são do HGLG11.
 
+### 3b. Mapa de dividendos (`PC.mapa`, 26/12/2026)
+- Por ativo × mês do **pagamento**: `rec` (recebido), `anun` (a receber + anunciado, cada item com `status`), `extra` (extraordinário, separado) e `est` (costuma pagar). Totais por mês separados por classe (ações, FIIs, outros); estimativa e garantido nunca somados.
+- **Costuma pagar:** pagou no mês em ≥ 3 dos 5 anos observados; com 2 a 4 anos: ≥ 60% e no mínimo 2; < 2 anos observados = sem histórico. **Estimativa** = média do líquido por ação (JCP −17,5%) nos anos com pagamento × quantidade de hoje.
+- **Mês fraco:** (rec + anun + est, est só onde não há rec/anun) < 50% da média mensal da janela. Marcador apenas, nunca exibido como total.
+- Histórico: `proventos_historico.json` (formatos: lista, `{eventos,cobertura}`, ou Rigel `{anoInicial, ativos}`); evento não oficial fora.
+
 ### 4. Dólar (SPHQ, VOO)
 - Compra: custo R$ = (preço US$ × qtd + taxas) × PTAX de venda do dia da compra (campo `cambio`). Valor atual = qtd × cotação US$ × dólar do dia. O ganho em R$ mistura preço e câmbio, e a PTAX × dólar de mercado do dia gera uma pequena diferença no primeiro dia (real).
 - Dividendo do exterior: crédito informado pelo dono em R$ (`origem` ≠ B3); nunca vai a "Isentos" no IR (Lei 14.754).
@@ -57,6 +63,8 @@ Memória entre sessões. Cada entrada com data e fonte. Acrescentar, não apagar
 ## HISTÓRICO DE MUDANÇAS
 - 26/12/2026 (2ª rodada, proventos × B3): status `anunciado`; regra de centavos por truncamento; confronto `aReceberB3`; CMIG4 conferida no RI da Cemig (2 × R$ 0,1136/ação, data-com 22/12, 30/06 e 30/12/2027); lista dos prints em `saida/proventosB3_print_2026-12-26.json`. Livro a receber R$ 11,72 = B3 6,10 + CMIG4 5,62; recebido 23,02 = B3 23,02.
 - 26/12/2026 (1ª rodada): custo por preço do movimento (antes: fechamento do dia escalado); BTC pelo `total`; bruto de fonte só-líquido = null; ETF da B3 conciliado; `ir` por linha; YoC em R$ para ativo em US$ e mesmo conjunto no numerador e denominador; `yocParcial`, `brutoPeriodo`, `irPeriodo`; testes `contas_matematico` e `fechamento_contas`. Parecer: `pareceres/especialistas/matematico_2026-12-26.md`.
+
+- 26/12/2026 (3ª rodada): `PC.mapa`/`mapaDividendos` (contrato do Paleta), regras do CEO de "costuma pagar" e "mês fraco"; testes `mapa_dividendos`. Parecer: adendo 2.
 
 ## PENDÊNCIAS (aguardam o CEO / outras áreas)
 - `app.js`: passar `movimentos: S.dados.movimentos` em todas as chamadas de `PC.resumir` (sem isso VOO/SPHQ ficam fora do YoC); mostrar `yocParcial` ("12m parcial: N meses"); mostrar bruto/IR do período; centavos (Σ das linhas exibidas pode diferir 0,01 do total: usar maior resto ou mostrar a soma exibida).

@@ -840,3 +840,86 @@ summary.pa-h2 { cursor: pointer; margin-top: var(--s2); }
 .pa-barl > span small { display: block; font-size: var(--t-xs); color: var(--mut); }
 .pa-h2s { margin-top: 18px; }
 .pa-fotos figcaption small { display: block; opacity: .8; }
+
+/* MAPA DE DIVIDENDOS — Paleta 26/12/2026 */
+.mp { --mp-w: 32px; --mp-c0: 78px; --mp-h: 40px; }
+.mp.mv { --mp-w: 50px; }                 /* :has() só altera a largura; se o navegador não tiver, use a classe .mv no .mp */
+.mp .mp-top h2 { margin: 0 0 var(--s2); display: flex; align-items: center; gap: 6px; }
+.mp-ctl { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s2); }
+.mp-seg2 { grid-template-columns: repeat(2, auto); margin-top: 0; flex: 1 1 150px; }
+.mp-seg2 button { min-height: 40px; padding: 6px 10px; }
+.mp-leg { display: flex; flex-wrap: wrap; gap: 4px 14px; list-style: none; margin: 0 0 var(--s2); padding: 0; font-size: var(--t-xs); color: var(--mut); }
+.mp-leg li { display: inline-flex; align-items: center; gap: 5px; }
+.mp-leg small { color: var(--mut2); }
+.mp-m { font-style: normal; font-size: 13px; line-height: 1; }
+.mp-m.rec { color: var(--ok); } .mp-m.anu { color: var(--gold); } .mp-m.est { color: var(--mut); } .mp-m.ext { color: var(--tx); }
+
+/* rolagem horizontal só dentro da grade */
+.mp-wrap { overflow-x: auto; overscroll-behavior-x: contain; margin: 0 calc(-1 * var(--s2)); padding: 0 var(--s2) 4px; contain: layout paint; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.mp-wrap:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; border-radius: var(--r-sm); }
+.mp-t { border-collapse: separate; border-spacing: 0; table-layout: fixed; width: calc(var(--mp-c0) + 12 * var(--mp-w)); font-variant-numeric: tabular-nums; }
+.mp-t col:first-child, .mp-c0 { width: var(--mp-c0); }
+.mp-t td, .mp-t th { padding: 0; text-align: center; font-weight: 500; }
+
+/* coluna fixa (ticker) — precisa de fundo próprio para não ficar transparente na rolagem */
+.mp-fix { position: sticky; left: 0; z-index: 2; background: var(--surface); text-align: left !important; padding-right: 6px !important; box-shadow: 1px 0 0 var(--line); font-size: var(--t-xs); color: var(--mut); }
+.mp-lb { font-size: var(--t-xs); color: var(--mut); }
+.mp-tk { display: flex; align-items: center; gap: 6px; height: var(--mp-h); }
+.mp-tk b { font-size: var(--t-sm); color: var(--tx); font-weight: 650; }
+.mp-lg { display: inline-flex; flex: none; width: 20px; height: 20px; }
+.mp-lg > * { width: 20px; height: 20px; }
+
+/* grupos Ações / FIIs */
+.mp-g th { height: 30px; font-size: var(--t-xs); font-weight: 650; text-transform: uppercase; letter-spacing: .08em; color: var(--gold); background: var(--card2) !important; padding-left: 4px !important; }
+.mp-g small { text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--mut); }
+
+/* cabeçalho de meses e barras */
+.mp-mh { height: 32px; font-size: var(--t-xs); font-weight: 650; color: var(--tx); line-height: 1.1; vertical-align: bottom; padding-bottom: 4px !important; }
+.mp-mh small { display: block; font-weight: 500; color: var(--mut2); font-size: 10px; }
+.mp-mh em { display: block; font-style: normal; font-size: 10px; font-weight: 700; color: var(--warn); }
+.mp-mh.fraco, .mp-b.fraco, .mp-c.fraco-col { background: rgb(var(--warn-rgb) / .10); }
+.mp-mh.fraco { border-bottom: 2px dashed var(--warn); }
+.mp-b { height: 56px; }
+.mp-bt { display: block; width: 100%; height: 56px; background: none; border: 0; padding: 4px 0 0; cursor: pointer; color: inherit; }
+.mp-bt svg { display: block; margin: 0 auto; overflow: visible; }
+.mp-bt .a { fill: var(--bar); } .mp-bt .f { fill: var(--gold); }                  /* ações / FIIs, recebido sólido */
+.mp-bt .anu { fill: url(#mp-h); stroke-width: 1; }                                  /* anunciado: hachura (pattern no <defs> do SVG) */
+.mp-bt .est { fill: none; stroke-width: 1.25; stroke-dasharray: 3 2; }              /* estimativa: só contorno tracejado */
+.mp-bt .est.a { stroke: var(--bar); } .mp-bt .est.f { stroke: var(--gold); }
+.mp-bt .mp-gl { stroke: var(--mut2); stroke-width: 1; stroke-dasharray: 2 2; }       /* linha "daqui para cima é estimativa" */
+.mp-tot th, .mp-tot td { height: 22px; font-size: 10.5px; color: var(--mut); border-top: 1px solid var(--line); }
+.mp-tot.rec td { color: var(--ok); font-weight: 650; } .mp-tot.anu td { color: var(--gold-d); font-weight: 650; }
+:root[data-theme=dark] .mp-tot.anu td { color: var(--gold); }
+.mp-tot.est td { font-style: italic; }
+.mp-t[data-modo=marcas] .mp-tot { display: none; }                                  /* linhas numéricas só no modo R$ */
+
+/* células */
+.mp-t tbody tr:not(.mp-g) > * { border-bottom: 1px solid var(--line); }
+.mp-c { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: calc(var(--mp-w) - 2px); height: calc(var(--mp-h) - 4px); margin: 2px 1px; padding: 0; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--tx); font: inherit; cursor: pointer; }
+.mp-c i { font-style: normal; font-size: 15px; line-height: 1; }
+.mp-c em { display: none; font-style: normal; font-size: 10.5px; font-weight: 650; line-height: 1.1; margin-top: 1px; }
+.mp-t[data-modo=valores] .mp-c em { display: block; }
+.mp-t[data-modo=valores] .mp-c i { font-size: 11px; }
+.mp-c sup { display: none; position: absolute; left: 3px; top: 1px; font-size: 9px; color: var(--mut); line-height: 1; }
+.mp-t[data-modo=valores] .mp-c.est sup { display: block; }
+
+.mp-c.rec { background: rgb(var(--ok-rgb) / .16); border-color: rgb(var(--ok-rgb) / .38); } .mp-c.rec i { color: var(--ok); }
+.mp-c.anu { background: repeating-linear-gradient(135deg, rgb(var(--gold-rgb) / .20) 0 4px, rgb(var(--gold-rgb) / .06) 4px 8px); border-color: rgb(var(--gold-rgb) / .6); } .mp-c.anu i { color: var(--gold-d); }
+:root[data-theme=dark] .mp-c.anu i { color: var(--gold); }
+.mp-c.est { background: none; border: 1px dashed var(--line2); color: var(--mut); } .mp-c.est i { color: var(--mut); } .mp-c.est em { font-style: italic; font-weight: 500; }
+.mp-c.ext .mp-st, .mp-st { position: absolute; right: 2px; top: 0; font-size: 10px; line-height: 1; color: var(--tx); text-decoration: none; }
+.mp-c .mp-seg { position: absolute; right: 3px; bottom: 2px; font-size: 9px; color: var(--gold); }       /* 2º evento no mesmo mês */
+.mp-n { color: var(--mut2); font-size: 14px; height: var(--mp-h); opacity: .55; }
+.mp-c:active { transform: scale(.94); }
+.mp-c:focus-visible, .mp-bt:focus-visible { outline: 2px solid var(--info); outline-offset: 1px; }
+
+/* linha sem histórico */
+.mp-sh td { height: var(--mp-h); text-align: left; padding-left: 6px; background: repeating-linear-gradient(135deg, rgb(var(--fg-rgb) / .045) 0 5px, transparent 5px 10px); }
+.mp-sh .pa-sd { font-size: var(--t-xs); }
+
+/* extraordinários */
+.mp-ex .ag-r:last-child { border-bottom: 0; }
+.mp-nx { margin: 4px 0 0; }
+.mp-tk > span:last-child { display: flex; flex-direction: column; line-height: 1.1; }
+.mp-shx { font-size: 9px; color: var(--mut2); font-weight: 500; }
+.mp-tk, .mp-mh { text-transform: none; letter-spacing: 0; }

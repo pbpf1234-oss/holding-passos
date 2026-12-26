@@ -2617,6 +2617,85 @@ function provHistAnualHTML(LV) {
   const L = Object.entries(anos).sort((p, q) => q[0].localeCompare(p[0])), mx = Math.max(0.01, ...L.map(x => x[1].v));
   return L.map(([a, o]) => `<div class="ativo"><div class="at-l"><div class="at-t"><b>${a}</b><span class="at-p">${o.n} pagamento(s)</span></div><div class="ptrack"><i style="width:${o.v / mx * 100}%"></i></div><div class="at-s">${Object.entries(o.tipos).map(([k, v]) => esc(nomeTipo(k)) + ' ' + brl(v)).join(' · ')}</div></div><div class="at-r"><b>${brl(o.v)}</b></div></div>`).join('') || '<p class="mut sm">Nada recebido ainda.</p>';
 }
+// ── Mapa de dividendos (desenho Paleta 26/12/2026; contas em PC.mapa, o app só desenha) ──
+let PH = null, PHst = 'nao';
+async function carregarHistProv() {
+  if (PHst !== 'nao') return; PHst = 'carregando';
+  try { const r = await fetch('proventos_historico.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); PH = await r.json(); PHst = 'ok'; }
+  catch (e) { PHst = 'erro'; }
+  if ($('#mpCard')) rProv();
+}
+const mpUI = { j: 'prox', m: 'marcas' };
+const MES_L = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+function mpCalc(LV, t) {
+  if (!PC || !PC.mapa) return null;
+  try { return PC.mapa(LV, { historico: PHst === 'ok' ? PH : null, hoje: t, janela: mpUI.j, ano: +t.slice(0, 4), ativos: S.dados.posOficial || [], movimentos: S.dados.movimentos || [] }); } catch (e) { return null; }
+}
+function provMapaHTML(M) {
+  if (!M || !M.linhas || !M.linhas.length) return `<h2>Mapa de dividendos</h2><div class="pa-sd" style="padding:14px;border:1px dashed var(--line2);border-radius:10px">Ainda não temos o histórico de proventos para montar o mapa.</div>`;
+  const ms = M.janela.meses, v0 = x => x ? Math.round(x) : 0, vR = x => x >= 10 ? 'R$ ' + nf(x, 0) : 'R$ ' + nf(x, 2);
+  const comHist = M.linhas.filter(l => !l.semHistorico).length, fracoOk = comHist >= M.linhas.length * 0.8;
+  const tot = ym => { const m = M.meses[ym] || {}; const s = k => ['acoes', 'fiis', 'outros'].reduce((a, c) => a + ((m[c] || {})[k] || 0), 0); return { rec: s('rec'), anun: s('anun'), est: s('est') }; };
+  const maxT = Math.max(0.01, ...ms.map(ym => { const m = M.meses[ym] || {}; return Math.max(...['acoes', 'fiis'].map(c => { const x = m[c] || {}; return (x.rec || 0) + (x.anun || 0) + (x.est || 0); })); }));
+  const barra = ym => {
+    const m = M.meses[ym] || {}, H = 44, sc = v => v / maxT * H;
+    const col = (c, x, cl) => { const d = m[c] || {}; let y = 48, out = ''; const r = (v, k) => { const h = sc(v); if (h < 0.5) return; y -= h; out += `<rect class="${k} ${cl}" x="${x}" y="${y.toFixed(1)}" width="10" height="${h.toFixed(1)}" rx="1.5"/>`; };
+      r(d.rec || 0, ''); r(d.anun || 0, 'anu'); if ((d.est || 0) > 0) { out += `<line class="mp-gl" x1="${x - 1}" x2="${x + 11}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/>`; r(d.est, 'est'); } return out; };
+    return `<svg viewBox="0 0 28 48" width="28" height="48" aria-hidden="true">${col('acoes', 3, 'a')}${col('fiis', 15, 'f')}</svg>`;
+  };
+  const fraco = ym => fracoOk && (M.meses[ym] || {}).fraco;
+  const cel = (l, ym) => {
+    const c = l.celulas[ym]; if (!c) return '<td class="mp-n"><span aria-hidden="true">·</span></td>';
+    const rec = c.rec || [], an = c.anun || [], ex = c.extra || [], es = c.est;
+    const sm = a => a.reduce((s, x) => s + (x.valor || 0), 0);
+    let k, g, val;
+    if (rec.length) { k = 'rec'; g = '●'; val = sm(rec); } else if (an.length) { k = 'anu'; g = '◐'; val = sm(an); } else if (es) { k = 'est'; g = '○'; val = es.valor; } else if (ex.length) { k = 'rec'; g = '●'; val = sm(ex); } else return '<td class="mp-n"><span aria-hidden="true">·</span></td>';
+    const nm = MES_L[+ym.slice(5) - 1], st = { rec: 'recebido', anu: 'já anunciado', est: 'costuma pagar' }[k];
+    return `<td><button class="mp-c ${k}${ex.length ? ' ext' : ''}" data-ym="${ym}" data-papel="${esc(l.papel)}" aria-label="${esc(l.papel)}, ${nm}: ${st}${val != null ? ' ' + brl(val) : ''}"><i>${g}</i>${val != null ? `<em>${k === 'est' ? '≈' : ''}${val >= 10 ? nf(val, 0) : nf(val, 2)}</em>` : ''}${k === 'est' && es ? `<sup>${es.anos}/${es.de}</sup>` : ''}${ex.length ? '<span class="mp-st">★</span>' : ''}${k === 'rec' && an.length ? '<span class="mp-seg">◐</span>' : ''}</button></td>`;
+  };
+  const grupos = [['acoes', 'Ações'], ['fiis', 'FIIs'], ['outros', 'Exterior e outros']];
+  const linha = l => `<tr><th class="mp-fix mp-tk" scope="row"><span class="mp-lg">${logoHTML(l.papel, 'sm')}</span><span><b>${esc(l.papel)}</b>${l.semHistorico ? '<small class="mp-shx">sem histórico</small>' : ''}</span></th>${ms.map(ym => cel(l, ym)).join('')}</tr>`;
+  const corpo = grupos.map(([c, n]) => { const ls = M.linhas.filter(l => (l.classe === c) || (c === 'outros' && !['acoes', 'fiis'].includes(l.classe))); return ls.length ? `<tr class="mp-g"><th class="mp-fix" colspan="13" scope="rowgroup">${n} <small>(${ls.length})</small></th></tr>${ls.map(linha).join('')}` : ''; }).join('');
+  const linT = (k, rot) => `<tr class="mp-tot ${k}"><th class="mp-fix" scope="row">${rot}</th>${ms.map(ym => { const x = tot(ym)[k]; return `<td>${x > 0.004 ? (k === 'est' ? '≈ ' : '') + (x >= 10 ? nf(x, 0) : nf(x, 2)) : '—'}</td>`; }).join('')}</tr>`;
+  const ano = +ms[0].slice(0, 4);
+  return `<div class="mp-top"><h2>Mapa de dividendos</h2></div>
+  <div class="mp-ctl"><div class="seg mp-seg2" role="group" aria-label="Janela"><button class="${mpUI.j === 'prox' ? 'on' : ''}" data-mpj="prox">Próximos 12 meses</button><button class="${mpUI.j === 'ano' ? 'on' : ''}" data-mpj="ano">Ano ${ano}</button></div>
+    <div class="seg mp-seg2" role="group" aria-label="Mostrar"><button class="${mpUI.m === 'marcas' ? 'on' : ''}" data-mpm="marcas">Marcas</button><button class="${mpUI.m === 'valores' ? 'on' : ''}" data-mpm="valores">R$</button></div></div>
+  <ul class="mp-leg" aria-label="Legenda"><li><i class="mp-m rec">●</i> Recebido</li><li><i class="mp-m anu">◐</i> Já anunciado</li><li><i class="mp-m est">○</i> Costuma pagar <small>(histórico, não é garantido)</small></li><li><i class="mp-m ext">★</i> Extraordinário</li></ul>
+  <div class="mp-wrap" id="mpWrap" tabindex="0" aria-label="Grade de 12 meses por ativo; role para o lado"><table class="mp-t" data-modo="${mpUI.m}"><colgroup><col class="mp-c0"><col span="12"></colgroup><thead>
+    <tr class="mp-bars"><th class="mp-fix" scope="col"><span class="mp-lb">Total do mês</span><svg width="0" height="0" style="position:absolute"><defs><pattern id="mp-h" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="4" fill="currentColor" opacity=".5"/></pattern></defs></svg></th>${ms.map(ym => `<td class="mp-b${fraco(ym) ? ' fraco' : ''}"><button class="mp-bt" data-mpym="${ym}" aria-label="${MES_L[+ym.slice(5) - 1]} ${ym.slice(0, 4)}: ver totais">${barra(ym)}</button></td>`).join('')}</tr>
+    <tr class="mp-mes"><th class="mp-fix" scope="col">Ativo</th>${ms.map(ym => `<th scope="col" class="mp-mh${fraco(ym) ? ' fraco' : ''}" data-ym="${ym}">${MES3[+ym.slice(5) - 1].toLowerCase()}<small>${ym.slice(2, 4)}</small>${fraco(ym) ? '<em>▼ fraco</em>' : ''}</th>`).join('')}</tr>
+    ${linT('rec', 'Recebido')}${linT('anun', 'Anunciado')}${linT('est', 'Estimativa ≈')}
+  </thead><tbody>${corpo}</tbody></table></div>
+  ${M.extras && M.extras.length ? `<h3>Extraordinários <small>(fora da estimativa)</small></h3><div class="mp-ex">${M.extras.map(x => `<div class="ag-r sm">${esc(x.papel)} · ${esc(nomeTipo(x.tipo))} · data-com ${x.dataCom ? dBR(x.dataCom) : 'sem dado'} · ${x.pagamento ? dBR(x.pagamento) : 'a definir'} · <b>${brl(x.valor)}</b></div>`).join('')}</div>` : ''}
+  ${comHist < M.linhas.length ? `<p class="sm mut" style="margin:8px 0 0">${M.linhas.length - comHist} de ${M.linhas.length} ativos ainda sem histórico de 5 anos confirmado: o mapa mostra só o recebido e o anunciado deles.${fracoOk ? '' : ' O destaque de mês fraco aparece quando o histórico estiver completo.'}</p>` : ''}
+  <small class="fonte">Fonte: ${esc(M.fonte || 'anúncios oficiais e extrato B3')}. Estimativa = média dos anos em que o ativo pagou naquele mês × quantidade de hoje; nunca somada ao garantido.</small>`;
+}
+function provMapaFolhaCel(M, papel, ym) {
+  const l = M.linhas.find(x => x.papel === papel), c = l && l.celulas[ym]; if (!c) return;
+  const nm = MES_L[+ym.slice(5) - 1], it = (x, chip) => `<div class="ag-r sm">${chip} <b>${esc(nomeTipo(x.tipo))}</b> · ${brl(x.valor)}${x.bruto != null && x.tipo === 'JCP' ? ` <span class="mut">(bruto ${brl(x.bruto)})</span>` : ''}<br>data-com ${x.dataCom ? dBR(x.dataCom) : 'sem dado'} · pagamento ${x.pagamento ? dBR(x.pagamento) : 'a definir'}${x.qtd != null ? ' · ' + fin(x.qtd, x.qtd % 1 ? 2 : 0) + (x.qtdPrevisao ? ' (quantidade de hoje)' : '') : ''}${x.b3 ? ' · <span class="chip ok">B3 ✓</span>' : ''}</div>`;
+  let h = '';
+  (c.rec || []).forEach(x => h += it(x, '<span class="chip ok">Recebido</span>'));
+  (c.anun || []).forEach(x => h += it(x, '<span class="chip">Já anunciado</span>') + (x.status === 'anunciado' ? `<p class="sm" style="margin:2px 0 8px">Para receber, tenha as ações no fim do dia ${dBR(x.dataCom)}. Ainda não é garantido.</p>` : ''));
+  (c.extra || []).forEach(x => h += it(x, '<span class="chip warn">★ Extraordinário</span>') + '<p class="sm mut" style="margin:2px 0 8px">Não entra na estimativa.</p>');
+  if (c.est) { const e = c.est; h += `<div class="ag-r sm"><span class="chip">Costuma pagar</span> Pagou em ${nm} em <b>${e.anos} dos últimos ${e.de} anos</b> (${(e.lista || []).join(' · ')}).${e.porAno ? '<br>' + Object.entries(e.porAno).map(([a, v]) => a + ': R$ ' + valPorUn(v)).join(' · ') + ' por ação/cota' : ''}<br>≈ <b>${brl(e.valor)}</b> com a quantidade de hoje (${fin(e.qtd, e.qtd % 1 ? 2 : 0)}). <b>Estimativa: não é anunciado nem garantido.</b><br><span class="mut">${esc(e.base || '')}</span></div>`; }
+  sheet(papel + ' · ' + nm + '/' + ym.slice(0, 4), h || '<p class="sm mut">Sem pagamento neste mês.</p>');
+}
+function provMapaFolhaMes(M, ym) {
+  const m = M.meses[ym] || {}, nm = MES_L[+ym.slice(5) - 1], f = x => x > 0.004 ? brl(x) : '—', g = c => m[c] || {};
+  const lista = M.linhas.filter(l => { const c = l.celulas[ym]; return c && ((c.rec || []).length || (c.anun || []).length || c.est || (c.extra || []).length); }).map(l => esc(l.papel)).join(', ');
+  sheet(nm + '/' + ym.slice(0, 4), `<table class="tbl sm" style="width:100%"><tr><th></th><th>Ações</th><th>FIIs</th><th>Outros</th></tr>${[['rec', 'Recebido'], ['anun', 'Anunciado'], ['est', 'Estimativa ≈']].map(([k, r]) => `<tr><th style="text-align:left">${r}</th><td>${f(g('acoes')[k])}</td><td>${f(g('fiis')[k])}</td><td>${f(g('outros')[k])}</td></tr>`).join('')}</table>
+    <p class="sm mut">Recebido e anunciado são garantidos ou oficiais; a estimativa vem do histórico e não se soma a eles.</p>${m.frase && (M.linhas.filter(l => !l.semHistorico).length >= M.linhas.length * 0.8) ? `<p class="sm">${esc(m.frase)}</p>` : ''}${lista ? `<p class="sm">Entram: ${lista}</p>` : ''}`);
+}
+function provMapaBind(M) {
+  const c = $('#mpCard'); if (!c || !M) return;
+  $$('[data-mpj]', c).forEach(b => b.onclick = () => { mpUI.j = b.dataset.mpj; rProv(); });
+  $$('[data-mpm]', c).forEach(b => b.onclick = () => { mpUI.m = b.dataset.mpm; const t = $('.mp-t', c); if (t) t.dataset.modo = mpUI.m; c.classList.toggle('mv', mpUI.m === 'valores'); $$('[data-mpm]', c).forEach(x => x.classList.toggle('on', x === b)); });
+  const tb = $('.mp-t', c); if (tb) tb.onclick = e => { const b = e.target.closest('.mp-c'); if (b) return provMapaFolhaCel(M, b.dataset.papel, b.dataset.ym); const m = e.target.closest('[data-mpym]'); if (m) provMapaFolhaMes(M, m.dataset.mpym); };
+  c.classList.toggle('mv', mpUI.m === 'valores');
+  const w = $('#mpWrap'), hj = (PR ? PR.hojeBR() : today()).slice(0, 7), th = w && $(`.mp-mh[data-ym="${hj}"]`, w);
+  if (w && th) w.scrollLeft = Math.max(0, th.offsetLeft - w.querySelector('.mp-c0').offsetWidth - (th.offsetWidth || 32));
+}
 function rProv() {
   const t = PR ? PR.hojeBR() : today(), LV = livroProv();
   if (!LV) {
@@ -2625,6 +2704,7 @@ function rProv() {
   }
   const temFii = LV.linhas.some(l => l.classe === 'fiis'), temAc = LV.linhas.some(l => l.classe === 'acoes');
   const X = PC.resumir(LV, { hoje: t, classe: provFil.cl, periodo: provFil.per, ativos: S.dados.posOficial, movimentos: S.dados.movimentos || [] });
+  carregarHistProv(); const MP = mpCalc(LV, t);
   const desde = LV.inicio ? MES3[+LV.inicio.slice(5, 7) - 1] + '/' + LV.inicio.slice(0, 4) : '';
   const perRot = { '12m': 'nos últimos 12 meses', ano: 'em ' + t.slice(0, 4), tudo: desde ? 'desde ' + desde : 'no total' }[provFil.per];
   const chips = (k, ops) => `<div class="fil">${ops.map(([v, r]) => `<button data-pf="${k}:${v}" class="${provFil[k] === v ? 'on' : ''}">${r}</button>`).join('')}</div>`;
@@ -2659,6 +2739,7 @@ function rProv() {
     <p class="sm" style="margin:4px 0 8px">Anunciados, mas <b>ainda não garantidos</b>: para receber, tenha as ações no fim do dia da data-com. Valor pela quantidade de hoje; fica fora do total a receber.</p>
     <div class="ativos">${X.anunciadoLista.map(l => provLinha(l, true).replace('<div class="at-s">Pagamento', `<div class="at-s"><b>Tenha as ações no fim do dia ${dBR(l.dataCom)}</b> · Pagamento`)).join('')}</div></div>` : ''}
   <div class="card"><h2>Por ativo</h2>${X.porAtivo.some(a => a.recebido > 0) ? '<div id="dnProv"></div>' : '<p class="mut sm">Nada recebido neste período.</p>'}</div>
+  <section class="card mp" id="mpCard" aria-label="Mapa de dividendos">${provMapaHTML(MP)}</section>
   <div class="card" id="ptCard">${provTabelaHTML(LV, t)}</div>
   <div class="card"><div class="row sp"><h2 style="margin:0">Histórico</h2><span class="mut sm">${hist.length} pagamento(s)</span></div>
     <div class="seg3 s2" style="margin-top:10px"><button data-hv="mensal" class="${provTab.histV === 'mensal' ? 'on' : ''}">Mensal</button><button data-hv="anual" class="${provTab.histV === 'anual' ? 'on' : ''}">Anual</button></div>
@@ -2673,6 +2754,7 @@ function rProv() {
   if ($('#dnProv')) dnMontar('dnProv', X.porAtivo.filter(a => a.recebido > 0).map((a, i) => ({ k: a.papel, nome: a.papel, val: a.recebido, cor: PAL_AT[i % PAL_AT.length], logo: a.papel })), { titulo: 'Recebido', sub: perRot });
   const ptBind = () => { const c = $('#ptCard'); if (!c) return; $$('th[data-ps]', c).forEach(h => h.onclick = () => { const k = h.dataset.ps, o = provTab.sort; provTab.sort = { k, d: o.k === k ? -o.d : (['at', 'tipo', 'st'].includes(k) ? 1 : -1) }; c.innerHTML = provTabelaHTML(LV, t); ptBind(); }); $('#ptFil', c).onclick = () => provTabFiltros(LV, t, () => { c.innerHTML = provTabelaHTML(LV, t); ptBind(); }); $$('tr[data-evk]', c).forEach(r => r.onclick = () => abrirEvento(r.dataset.evk)); };
   ptBind();
+  provMapaBind(MP);
   $$('[data-hv]').forEach(b => b.onclick = () => { provTab.histV = b.dataset.hv; rProv(); });
   const ph = $('#pHist'); if (ph) ph.onclick = () => { provFil.hist += 24; rProv(); };
   $('#pcRe2').onclick = () => carregarProventos(true);

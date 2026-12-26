@@ -45,6 +45,17 @@ function verificarFechamento({ C, H, E }) {
   for (const l of renda) if (l.bruto != null && l.ir != null) fecha(`proventos: ${l.papel} ${l.dataCom || l.pagamento} bruto - IR = liquido`, l.bruto - l.ir, l.liquido, 1);
   fecha('proventos: bruto - IR = liquido (resumo)', X.brutoPeriodo - X.irPeriodo, X.liquidoComBruto, renda.length);
 
+  // 2b) MAPA DE DIVIDENDOS: o que o mapa mostra fecha com o livro (recebido, anunciado e a receber do periodo; nada some nem aparece em dobro)
+  for (const janela of ['ano', 'prox']) {
+    const mp = PC.mapa(livro, { hoje, janela, ativos: C.ativos, movimentos: C.movimentos, historico: null }), jm = new Set(mp.janela.meses);
+    const noMes = l => l.pagamento && jm.has(l.pagamento.slice(0, 7)) && l.qtdConfirmada && !l.amortizacao && l.liquido != null && !l.extraordinario;
+    const tm = campo => soma(mp.janela.meses, m => soma(['acoes', 'fiis', 'outros'], g => mp.meses[m][g][campo]));
+    fecha(`mapa (${janela}): recebido x livro`, tm('rec'), soma(livro.linhas.filter(l => noMes(l) && l.status === 'recebido'), l => l.liquido), 40);
+    fecha(`mapa (${janela}): anunciado/a receber x livro`, tm('anun'), soma(livro.linhas.filter(l => noMes(l) && l.status !== 'recebido'), l => l.liquido), 40);
+    fecha(`mapa (${janela}): vem ai x anunciado do resumo`, soma(mp.vemAi, v => v.subtotal), X.anunciado, 20);
+    if (tm('est') !== 0) erros.push(`mapa (${janela}): estimativa sem historico (deveria ser 0)`);
+  }
+
   // 3) RENTABILIDADE: ativos -> classe -> carteira (valor, investido, proventos, ganho), mensal e a conta refeita do zero
   const prov = livro.linhas.filter(l => l.status === 'recebido' && l.qtdConfirmada !== false && l.pagamento).map(l => ({ data: l.pagamento, papel: l.papel, valor: l.liquido }));
   const res = R.calcular({ historico: H, movimentos: C.movimentos, ativos: C.ativos, proventos: prov });

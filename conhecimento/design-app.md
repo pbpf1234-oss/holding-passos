@@ -131,3 +131,9 @@ A cada auditoria, repetir as medições com a mesma ferramenta (viewport 360×78
 - Entregue `pareceres/design_pagina_fii_2026-12-26.md`: herda a spec da ação; abas Visão geral, Indicadores, Proventos, Comparadores, Portfólio (tijolo) / Carteira de CRIs (papel), Histórico, Sobre/Comunicados, Checklist (Cerrado 13), Conversa (Gordon em frases).
 - Medido em `pagina_acao.js` (316 linhas, ABAS fixas de ação) e `cotacoes_longas.json`: só tem `acoes`, `ibov`, `cdi`, `ipca`; FIIs e IFIX não existem. Dados reais do BTLG11 não lidos: spec define contrato, não preenche.
 - Regras do dono: foto de imóvel nunca no repositório (só link para a página do PDF oficial); Maps só com endereço oficial completo, sem endereço = sem botão.
+
+## 26/12/2026 (4): "Vem aí" e Mapa de dividendos (aba Proventos)
+- Entregue `pareceres/design_mapa_dividendos_2026-12-26.md` (HTML, CSS `.vi-*`/`.mp-*`, estados vazios, contrato `PC.mapa`).
+- Lido em `proventos_carteira.js`: o livro já separa status recebido/a_receber/anunciado e dá `anunciadoLista`. Decisões: verde = recebido, bronze hachurado = anunciado, cinza tracejado = estimativa (forma + cor); estimativa nunca soma ao garantido; só `dataCom` (nunca derivar de data ex); regras (3 de 5 anos, mês fraco <50% da média) ficam no motor, o app só lê.
+- 12 colunas não cabem em 390 px com alvo de toque: grade rola na horizontal dentro do card, ticker fixo, abre no mês atual (coluna 32 px, 50 px no modo R$).
+- Não testado em aparelho nem com dados reais.
