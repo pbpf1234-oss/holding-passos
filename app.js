@@ -2598,7 +2598,7 @@ function aplicarDados(j) {
   const tDB = /^\d{4}-\d{2}-\d{2}$/.test(String(j.dataBase || '')) ? Date.parse(j.dataBase + 'T17:00:00-03:00') : NaN;
   const tPreco = Number.isFinite(tDB) && Number.isFinite(tBase) ? Math.min(tDB, tBase) : Number.isFinite(tBase) ? tBase : tDB;
   // dólar e BTC da base valem pelo instante de referência do próprio preço (campo de data se a base trouxer; senão o instante do preço-base), nunca pela hora da geração
-  const tRef = x => { const v = Date.parse(x); return Number.isFinite(v) ? v : tPreco; };
+  const tRef = x => { const v = typeof x === 'number' && Number.isFinite(x) ? (x > 1e12 ? x : x * 1000) : Date.parse(x); return Number.isFinite(v) && v > 0 ? v : tPreco; };   // ISO ou epoch (s ou ms)
   { const tf = tRef(j.fxEm); if (j.fx > 0 && !(S.fxEm > tf)) { S.fx = j.fx; S.fxEm = Number.isFinite(tf) ? tf : null; } }
   if (Array.isArray(j.classes) && j.classes.length) S.classes = j.classes.map(c => ({ id: c.id, nome: c.nome, meta: +c.meta, min: +c.min, max: +c.max }));
   aplicarMetasDono();   // % ideal ajustado pelo dono neste aparelho (Posições → Configurar % ideal) vale por cima da base
