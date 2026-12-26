@@ -846,7 +846,7 @@
   "nome": "XP Malls FII (XPML11)",
   "cnpj": "28.757.546/0001-00",
   "gestora": "XP Vista Asset Management",
-  "administrador": "XP Investimentos CCTVM S.A. (CNPJ 02.332.886/0001-04), confirmado na ata de 16/11/2026, nos Fatos Relevantes e no informe mensal; a menção a BTG Pactual DTVM no aviso final do relatório é erro do relatório.",
+  "administrador": "XP Investimentos CCTVM S.A. (CNPJ 02.332.886/0001-04) nos documentos do fundo de 2026 (Fatos Relevantes de mar e out/26, ata da AGO de 16/11/2026 e DF de 30/06/2026). O informe anual da CVM do mesmo exercício (entregue 28/09/2026) ainda lista BTG Pactual Serviços Financeiros DTVM, e o aviso final do relatório de nov/26 cita BTG: o fundo não explica a data da troca.",
   "taxaAdm": "0,75% a.a. + 20% do que exceder IPCA+6% a.a.",
   "cotas": 67863252,
   "cotistas": 794495,
@@ -895,7 +895,7 @@
   },
   {
    "item": "Quem é o administrador (XP CCTVM × BTG DTVM)",
-   "resposta": "XP Investimentos CCTVM S.A. A ata de 16/11/2026, os Fatos Relevantes e o informe mensal dizem isso; o BTG Pactual aparece no DF só como contraparte de operações compromissadas com CRIs (R$ 101,5 mi em 30/06/2026). A menção a BTG DTVM no aviso final do relatório é erro do relatório.",
+   "resposta": "Nos documentos do fundo de 2026 o administrador é a XP Investimentos CCTVM (Fatos Relevantes, ata de 16/11/2026, DF). Divergência não resolvida: o informe anual da CVM (ref. jun/2026, entregue 28/09/2026) ainda traz BTG Pactual Serviços Financeiros DTVM e diretor responsável do BTG, e o relatório de nov/26 também cita BTG no aviso final. Provavelmente a troca é recente, mas nenhum documento lido dá a data.",
    "documento": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1387178; https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1393161"
   },
   {
@@ -925,7 +925,7 @@
   "Identidade de quem subscreveu os 2.278.678 cotas da 15ª emissão em “demais pessoas jurídicas” (3 investidores): o anúncio só traz a classe; o Fato Relevante de 13/08/2026 diz que a Allos pagou R$ 231,8 mi do preço em cotas.",
   "Por que a vacância/ocupação do informe trimestral da CVM mostra 100%/0 em 17 imóveis: o fundo não explica (campo do informe, não do relatório).",
   "Número de contratos, WAULT e carteira de inquilinos: o fundo não informa.",
-  "Conselho: FII sem conselho; diretor responsável não consta nos documentos lidos (o DF de 30/06/2026 é assinado por Lizandro Sommer Arnoni, diretor, e Igor de Carvalho Pimenta, contador)."
+  "Data e motivo da troca de administrador (BTG Pactual → XP CCTVM): o fundo não informa nos documentos lidos; o informe anual da CVM ainda mostra o BTG."
  ],
  "dossie": {
   "data": "2026-12-26",
@@ -939,12 +939,14 @@
    "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1353649",
    "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1353654",
    "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1358969",
-   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1419361"
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1419361",
+   "https://dados.cvm.gov.br/dados/FII/DOC/INF_ANUAL/DADOS/inf_anual_fii_2026.zip"
   ],
   "quemManda": {
    "gestora": "XP Vista Asset Management Ltda. (CNPJ 16.789.525/0001-98)",
-   "administradora": "XP Investimentos CCTVM S.A. (CNPJ 02.332.886/0001-04). Mesa da AGO de 16/11/2026: Artur Machado (presidente) e Igor Nogueira (secretário), da administradora. DF de 30/06/2026 assinado por Lizandro Sommer Arnoni, diretor.",
-   "trocasRecentes": "Nenhuma troca de gestora ou administradora encontrada nos 152 documentos de 12 meses."
+   "administradora": "XP Investimentos CCTVM S.A. nos Fatos Relevantes, na ata de 16/11/2026 e no DF; o informe anual da CVM (jun/2026) ainda lista BTG Pactual Serviços Financeiros DTVM (divergência aberta). Mesa da AGO: Artur Machado (presidente) e Igor Nogueira (secretário).",
+   "trocasRecentes": "Nenhuma troca de gestora ou administradora encontrada nos 152 documentos de 12 meses.",
+   "diretorResponsavel": "Informe anual CVM de 30/06/2026: Gustavo Cotta Piersanti, MD Partner e Head de Fund Services do BTG Pactual (no BTG desde 2007, diretor responsável do fundo desde 31/01/2023; sem condenação criminal nem em processo da CVM, segundo o informe). Fonte: https://dados.cvm.gov.br/dados/FII/DOC/INF_ANUAL/DADOS/inf_anual_fii_2026.zip. O DF de 30/06/2026 é assinado por Lizandro Sommer Arnoni (diretor)."
   },
   "negociacoes": {
    "observacao": "FII não tem o formulário mensal de valores mobiliários da diretoria; o que há é o encerramento das ofertas e as compras pagas em cotas.",
@@ -1003,7 +1005,12 @@
   },
   "processos": {
    "resposta": "Nenhum processo, multa ou acordo da CVM encontrado nos 152 documentos listados em comunicados/XPML11.json. Passivo de compromissadas com CRIs com o BTG Pactual de R$ 101,5 mi (30/06/2026), no DF.",
-   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1393161"
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1393161",
+   "judicial": {
+    "resposta": "O informe anual da CVM de jun/2026 não lista processo judicial ou administrativo do fundo.",
+    "fonte": "https://dados.cvm.gov.br/dados/FII/DOC/INF_ANUAL/DADOS/inf_anual_fii_2026.zip",
+    "data": "2026-09-28"
+   }
   },
   "politica": "Não se aplica.",
   "entrevistas": [
@@ -1041,11 +1048,19 @@
     "data": "2026-12-07"
    },
    {
-    "sinal": "O relatório cita BTG Pactual DTVM como administrador no aviso final (erro corrigido pelas fontes oficiais); falha de revisão do documento.",
+    "sinal": "Cadastro oficial da CVM (informe anual de jun/2026) e os documentos do fundo divergem quanto ao administrador (BTG × XP): ponto de confirmação com a administradora.",
     "gravidade": "baixa",
-    "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671",
-    "data": "2026-12-07"
+    "fonte": "https://dados.cvm.gov.br/dados/FII/DOC/INF_ANUAL/DADOS/inf_anual_fii_2026.zip",
+    "data": "2026-09-28"
    }
   ]
- }
+ },
+ "pdfsParaODono": [
+  {
+   "documento": "Apresentação e gravação do call de resultados do 3T26 do XPML11 (17/11/2026)",
+   "data": "17/11/2026",
+   "ondeFica": "Página do XPML11 em xpasset.com.br (Materiais / Relatórios) e link bit.ly/call_tijolos",
+   "porQue": "O site da XP Asset devolve 403 para leitura automática; lá ficam as falas do gestor sobre recorrente, reserva e parcelas de 2027, que o relatório não traz."
+  }
+ ]
 }

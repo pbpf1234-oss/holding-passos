@@ -693,13 +693,19 @@
    "item": "Endereço de Pátio Higienópolis e Plaza Sul",
    "resposta": "Preenchidos com o endereço oficial do mesmo shopping nos documentos do XPML11.",
    "documento": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1403671"
+  },
+  {
+   "item": "Processos judiciais e diretor responsável",
+   "resposta": "Dados abertos da CVM (informe anual de FII) trazem 1 processo tributário e o diretor responsável de dez/2025; ver dossie.",
+   "documento": "https://dados.cvm.gov.br/dados/FII/DOC/INF_ANUAL/DADOS/inf_anual_fii_2025.zip"
   }
  ],
  "fundoNaoInforma": [
   "Lojistas por shopping, tipo de contrato, vencimentos, índice de reajuste e prazo médio: o fundo não informa (procurado em: relatório gerencial nov/26, informe mensal e trimestral da CVM, DF 2025, deck de out/26, Fatos Relevantes de 2026).",
   "Endereço do Shopping Eldorado, da Península Open Mall 2 e do Rio2: o fundo não informa (procurado nos mesmos documentos).",
   "Guidance do 1S27: ainda não publicado; o deck de 14/12/2026 (id 1409992) não traz números por fundo. A gestora diz que o guidance do 1S27 sai no próximo relatório.",
-  "Quem é o diretor responsável pelo fundo na administradora: o cadastro aberto da CVM não retornou o fundo nos arquivos consultados e nenhum documento lido o nomeia."
+  "Diretor responsável depois da troca de administrador: o fundo não informa (informe anual de dez/2026 só sai em 2027).",
+  "Site de RI do Patria (realestate.patria.com): a página do PMLL11 é montada por JavaScript e o texto não carregou; nenhum documento novo além dos do FNET foi encontrado lá."
  ],
  "dossie": {
   "data": "2026-12-26",
@@ -713,12 +719,14 @@
    "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1339334",
    "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1272481",
    "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1152285",
-   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1377511"
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1377511",
+   "https://dados.cvm.gov.br/dados/FII/DOC/INF_ANUAL/DADOS/inf_anual_fii_2025.zip"
   ],
   "quemManda": {
    "gestora": "Pátria VBI Asset Management Ltda. (CNPJ 38.300.262/0001-44) desde ago/2025. Responsável da plataforma de Real Estate: Rodrigo Abbud, sócio, CEO e Head de Real Estate Brasil do Patria (apresentação de 14/12/2026, id 1409992). Antes: Genial Gestão (fundo chamava-se Genial Malls/MALL11).",
    "administradora": "Em transição: Banco Genial S.A. → Genial Investimentos CCVM (efeitos de 01/10/2026) → Apex Group DTVM (ex-BRL Trust DTVM), aprovada em 19/10/2026 com 23,37% das cotas a favor, 0,52% contra, 0,41% abstenções e 16,33% de cotas conflitadas (ata id 1356216). Motivo publicado da etapa Genial: reorganização do grupo para concentrar a administração fiduciária numa entidade só (id 1354519). O termo da consulta não dá o motivo da troca para a Apex: o fundo não informa.",
-   "trocasRecentes": "Gestão: ago/2025. Administração: duas trocas em 2026 (Genial→Genial CCVM→Apex)."
+   "trocasRecentes": "Gestão: ago/2025. Administração: duas trocas em 2026 (Genial→Genial CCVM→Apex).",
+   "diretorResponsavel": "Último informe anual da CVM (ref. dez/2025, entregue 31/03/2026): Rodrigo de Godoy, diretor do Banco Genial, no cargo desde 23/01/2019 (fonte: https://dados.cvm.gov.br/dados/FII/DOC/INF_ANUAL/DADOS/inf_anual_fii_2025.zip). Com a troca do administrador para a Apex, o diretor atual ainda não aparece em nenhum documento: o fundo não informa."
   },
   "negociacoes": {
    "observacao": "FII não tem o formulário mensal de valores mobiliários do administrador/diretoria; o que há é o anúncio de encerramento de cada oferta (quem subscreveu) e as compras pagas em cotas.",
@@ -787,7 +795,12 @@
   },
   "processos": {
    "resposta": "Nenhum processo, multa ou acordo da CVM encontrado nos 149 documentos listados em comunicados/PMLL11.json (procurado: Fatos Relevantes, Comunicados, atas, DF 2025). O processo CVM 19957.007007/2025-48 citado em 19/10/2026 é a dispensa de assembleia para a troca de administração do Genial, não um processo sancionador.",
-   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1354519"
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1354519",
+   "judicial": {
+    "resposta": "O informe anual da CVM (ref. dez/2025) lista 1 processo: mandado de segurança nº 5027040-79.2020.4.03.6100 (7ª Vara Cível Federal de SP, 1ª instância, aberto em 28/12/2020, valor da causa R$ 200 mil), em que fundos imobiliários (entre eles o antigo Malls Brasil Plural) pedem para não pagar IR sobre ganho na venda de cotas de outros FIIs e compensar o que já pagaram. Chance de perda classificada como PROVÁVEL pelo administrador; impacto: “n/a”.",
+    "fonte": "https://dados.cvm.gov.br/dados/FII/DOC/INF_ANUAL/DADOS/inf_anual_fii_2025.zip (processo_2025.csv)",
+    "data": "2026-03-31"
+   }
   },
   "politica": "Não se aplica (fundo privado, sem controle estatal).",
   "entrevistas": [
@@ -836,7 +849,21 @@
     "gravidade": "baixa",
     "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1377511",
     "data": "2026-11-11"
+   },
+   {
+    "sinal": "Único processo informado à CVM é tributário (IR sobre venda de cotas de FII), chance de perda “provável”, sem valor estimado de impacto: relevante porque o novo estatuto permite comprar e vender cotas de fundos da própria gestora.",
+    "gravidade": "baixa",
+    "fonte": "https://dados.cvm.gov.br/dados/FII/DOC/INF_ANUAL/DADOS/inf_anual_fii_2025.zip",
+    "data": "2026-03-31"
    }
   ]
- }
+ },
+ "pdfsParaODono": [
+  {
+   "documento": "Apresentação/relatório de resultados do PMLL11 e material de teleconferência mais recente publicados pela gestora",
+   "data": "dez/2026",
+   "ondeFica": "https://realestate.patria.com (aba Fundos > Nossos FIIs > PMLL11)",
+   "porQue": "A página só abre em navegador (JavaScript); lá podem estar a gravação/transcrição e o guidance do 1S27 que não aparecem no FNET."
+  }
+ ]
 }

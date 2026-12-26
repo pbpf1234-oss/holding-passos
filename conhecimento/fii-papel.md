@@ -169,3 +169,10 @@ Fontes primárias lidas hoje: relatórios gerenciais e informes mensais no Fundo
 - Correção de rota: cuidado ao citar Selic (14,00% em ago/26 no Informe Anual do KNCR11; 13,75% a partir de set/26, nos relatórios de nov). Comunicado HGCR11 de 04/12 era só o convite do "Meet the Managers" (imagem, sem texto). Vídeos e podcasts não foram vistos; busca na imprensa só como pista (fonte não oficial).
 - Recomendações NÃO mudam: HGCR11 e AFHI11 seguem AGUARDAR/teto baixo pela trava de P/VP e prêmio; KNCR11/KNSC11 conforme parecer do dia. Sinal novo mais relevante: diluição temporária do CDI+ do KNCR11 pela oferta de R$ 1,66 bi.
 
+### 26/12/2026 · Última busca antes de pedir PDF ao dono: site de RI da gestora e dados abertos da CVM (Lastro)
+- Kinea (site oficial): a "Planilha de Fundamentos" de cada fundo (xlsx) traz LTV, setor, garantias, vencimento, UF e subordinação por CRI, o que o relatório gerencial não traz. Cálculo meu: LTV médio ponderado KNCR11 54,3% (base 30/10/2026; cobre 72,9% do PL; máx. 75%); KNSC11 40,7% (base nov/2026; cobre 85,1%; máx. 85% no SuperFrio, 1,5% do PL). Setores no campo `planilhaFundamentos` de cada JSON. Carta do Gestor nov/26 do KNCR11: 91,7% em ativos-alvo, CDI + 2,03%, prazo 3,9 anos; cota patrimonial 22/12: R$ 103,27, PL R$ 12,82 bi (site).
+- AGO de 18/12 (KNCR11) e 22/12 (KNSC11) lidas: só aprovaram as DFs de 30/06/2026.
+- AFHI11: os links "Visualizar operação" do relatório são páginas públicas de afhi11.com.br/operacoes/<cri> (garantias e razão de cobertura em texto; tabela de LTV carrega por script e tem data-base antiga). Dica de método: links do PDF se extraem com pypdf (/Annots).
+- Dados abertos da CVM de FII (informe mensal/trimestral) já usados via Fundos.NET; VLMO e FRE são de companhias, não de FII. Ata de assembleia de CRI (Mega Moda) não está em nenhum dos dois: vai em pdfsParaODono.
+- Erro corrigido: no bash o /tmp não é o mesmo do Python no Windows; usar o scratchpad com caminho absoluto.
+

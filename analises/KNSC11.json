@@ -1617,10 +1617,10 @@
     }
   ],
   "naoConfirmado": [
-    "LTV médio ponderado e lista de observação: o fundo não informa (procurado em: relatório gerencial nov/26, informe mensal e trimestral, DF 06/2026, anúncio e prospecto da 6ª emissão, Informe Anual).",
+    "RESOLVIDO em parte: LTV médio ponderado = 40,7% (cálculo do Lastro na Planilha de Fundamentos da Kinea, base nov/2026; cobre 85,1% do PL; máximo 85% no SuperFrio, 1,5% do PL). Lista de observação (watchlist): o fundo não informa (procurado em: relatório gerencial, Carta do Gestor nov/26, planilha de fundamentos, informes CVM, DF, prospecto da 6ª emissão). O Painel Interativo da Kinea não foi lido (página dinâmica).",
     "Adimplência por CRI: o fundo não informa por CRI; informes mensais mostram provisão zero (procurado em: informe mensal nov/26, DF).",
-    "Setor por CRI: o relatório gerencial agrupa por descrição; a atribuição linha a linha continua em branco por rigor.",
-    "Vencimento, LTV e garantias de linhas que não casam com um bloco único de descrição ficam em branco; fonte é o próprio relatório.",
+    "RESOLVIDO: setor por CRI está na Planilha de Fundamentos (base nov/2026): residencial pulverizado 21,9% do PL, escritórios 21,5%, logístico 17,8%, residencial 13,9%, shoppings 8,5%, outros 4,3%, sem setor 12,2%.",
+    "RESOLVIDO: vencimento, LTV e garantias por CRI estão na Planilha de Fundamentos (colunas LTV, GARANTIAS, UF, Duration, Prazo médio). Falta só transcrever linha a linha.",
     "Cobertura de 98,2% em 12 meses: cálculo do Comitê, não é número do fundo. O informe mensal de nov/26 (id 1410951): PL R$ 2.160,1 mi, VP R$ 8,8727, 243.456.726 cotas, DY do mês 0,914%."
   ],
   "pdfsLidos": [
@@ -1669,8 +1669,8 @@
       {
         "data": "2026-12-22",
         "documento": "AGO (id 1418463)",
-        "decidiu": "Documento baixado; ordem do dia de rotina (apuração não lida nesta rodada).",
-        "oQueMuda": "não confirmado"
+        "decidiu": "Ata da AGO: aprovadas as demonstrações contábeis e o relatório dos auditores dos exercícios findos em 30/06/2026 e 2025.",
+        "oQueMuda": "Nada além da aprovação de rotina."
       }
     ],
     "partesRelacionadas": {
@@ -1722,9 +1722,38 @@
       "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1329256",
       "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1263874",
       "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1344089",
-      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1397427"
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1397427",
+      "https://www.kinea.com.br/wp-content/uploads/2021/08/PlanilhadeFundamentos_KSC.xlsx",
+      "https://www.kinea.com.br/wp-content/uploads/2026/12/KNSC_Carta-do-Gestor_11-2026.pdf",
+      "https://www.kinea.com.br/wp-content/uploads/2026/12/KNSC_Informes-Periodicos_11-2026.pdf"
     ],
     "data": "2026-12-26",
     "autor": "Lastro (Claude Code)"
-  }
+  },
+  "planilhaFundamentos": {
+    "fonte": "Planilha de Fundamentos do KNSC11, site oficial da Kinea (https://www.kinea.com.br/wp-content/uploads/2021/08/PlanilhadeFundamentos_KSC.xlsx), aba Carteira de Ativos",
+    "dataBase": "novembro/2026 (PL R$ 2.160,0 mi; cota patrimonial R$ 8,8727)",
+    "ltvMedioPonderadoPct": 40.7,
+    "cobertura": "média ponderada pelo saldo MTM dos itens com LTV, que somam 85,1% do PL",
+    "ltvMaximoPct": 85,
+    "itensLtvAcima70Pct": "Fibra Experts II 75% (2,8% do PL), SuperFrio 85% (1,5%), HRCO Ed. Thera e Morumbi 75% (0,7%), estoque residencial Curitiba 75% (0,1%)",
+    "setoresPctPL": {
+      "Residencial Pulverizado": 21.9,
+      "Escritórios": 21.5,
+      "Logístico": 17.8,
+      "Residencial": 13.9,
+      "Shoppings": 8.5,
+      "Outros": 4.3,
+      "Sem setor (títulos públicos e caixa)": 12.2
+    },
+    "observacao": "Cálculo do Lastro sobre os números da planilha; a Kinea não publica a média pronta."
+  },
+  "pdfsParaODono": [
+    {
+      "documento": "Painel Interativo dos fundos de CRI e CRA (adimplência por CRI e eventuais ativos em observação)",
+      "data": "2026-12",
+      "ondeFica": "https://www.kinea.com.br/painel-interativo/",
+      "porQue": "A Kinea não publica adimplência por CRI nos PDFs nem na planilha; o painel dinâmico pode trazer, mas não leio por script. O dono pode abrir no navegador e salvar a tela ou o PDF."
+    }
+  ]
 }

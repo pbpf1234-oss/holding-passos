@@ -207,7 +207,7 @@
     "Lucro recorrente do 4T25 (para fechar o LPA de 12 meses de R$ 1,63): o relatório 3T26 não traz o 4T25. A Itaúsa não informa nesse documento; está no Relatório da Administração do 4T25 (ri.itausa.com.br > Central de Resultados), não lido.",
     "Motivo do dividendo extraordinário de R$ 0,775364 por ação (data-com 09/12/2025): o relatório 3T26 não explica (o extraordinário de 2026 vem da Itautec, outro evento). Fonte provável: Fato Relevante e Aviso aos Acionistas de dezembro/2025 no RAD da CVM, bloqueado por verificação. O dono precisa salvar esse PDF.",
     "ROE médio de 5 anos (18,3% na base, igual ao do BBAS3): a Itaúsa não publica ROE médio de 5 anos; é entrada do Comitê, a recalcular com as DFPs de 2021 a 2025 da CVM (não feito).",
-    "Causa da queda da ação desde setembro de 2026 (de R$ 14,60 para R$ 12,82): nenhum documento oficial a explica. A mensagem da administração (pág. 2) fala em \"ajustes e maior atenção às perspectivas para 2027\". Os Fatos Relevantes de 28/07 e 05/08/2026 (capitalização na Aegea) e o de 03/06/2026 (processo de investimento na Copasa MG) estão no RAD, bloqueado; o dono precisa salvar o de 03/06/2026.",
+    "Causa da queda da ação desde setembro de 2026 (de R$ 14,60 para R$ 12,82): nenhum documento oficial a explica. A mensagem da administração (pág. 2 do relatório 3T26) fala em \"ajustes e maior atenção às perspectivas para 2027\". Os Fatos Relevantes da Copasa (25/05 e 03/06/2026, lidos no RI) são anteriores à queda: a Itaúsa decidiu não apresentar nova proposta à Copasa MG, \"alinhada à disciplina na alocação de capital\".",
     "Receita por país: a Itaúsa não vende produtos; lucro por país não é divulgado (o Itaú tem operação na América Latina, mas a Itaúsa só mostra a equivalência patrimonial). O lucro por empresa investida foi preenchido acima."
   ],
   "confirmadoNoOficial": [
@@ -236,7 +236,7 @@
     "atas": [
       "CA 09/11/2026: aprovou as demonstrações do 3T26 com o relatório da administração; Conselho Fiscal 09/11: parecer favorável sobre as demonstrações (conteúdo do parecer não lido); Diretoria 09/11: declaração sobre as demonstrações.",
       "CA 10/08/2026: demonstrações do 2T26; Fato Relevante 10/08: pagamento de JCP; CA e Fato Relevante 15/06/2026: declaração de JCP.",
-      "Fatos Relevantes 28/07 e 05/08/2026: capitalização na Aegea (R$ 732 mi pela Itaúsa, relatório 3T26 pág. 1). Fato Relevante 03/06/2026: \"Processo de Investimento na Copasa MG\" (texto não lido: RAD bloqueado).",
+      "Fatos Relevantes 28/07 e 05/08/2026: capitalização na Aegea (R$ 732 mi pela Itaúsa, relatório 3T26 pág. 1). Fatos Relevantes 25/05 e 03/06/2026 (lidos no RI da Itaúsa): por meio do veículo Livorno (Itaúsa, e os atuais acionistas da Aegea, cerca de 33% cada), a Itaúsa entregou proposta em 25/05 para ser investidora de referência (30% do capital) da Copasa MG e, em 03/06, decidiu com os demais acionistas da Livorno não apresentar nova proposta depois do preço mínimo definido pela Copasa. Nenhum capital foi investido.",
       "Não achei assembleia geral nos últimos seis meses na lista oficial."
     ],
     "partesRelacionadas": [
@@ -291,6 +291,12 @@
         "gravidade": "baixa",
         "fonte": "Relatório da Administração 3T26, págs. 1, 10",
         "data": "2026-11-09"
+      },
+      {
+        "sinal": "Disciplina de capital confirmada em documento: a Itaúsa desistiu de disputar 30% da Copasa MG quando o preço mínimo subiu (Fatos Relevantes de 25/05 e 03/06/2026).",
+        "gravidade": "baixa",
+        "fonte": "Fatos Relevantes de 25/05 e 03/06/2026, RI da Itaúsa (lidos)",
+        "data": "2026-06-03"
       }
     ],
     "fontes": [
@@ -313,7 +319,20 @@
         "nome": "Itaúsa RI, Diretoria e Conselhos (página oficial)",
         "url": "https://ri.itausa.com.br/",
         "data": "2026-12-26"
+      },
+      {
+        "nome": "Itaúsa RI, Fatos Relevantes de 25/05 e 03/06/2026 (Copasa MG; lidos)",
+        "url": "https://ri.itausa.com.br/informacoes-financeiras/avisos-comunicados-e-fatos-relevantes/",
+        "data": "2026-12-26"
       }
     ]
-  }
+  },
+  "pdfsParaODono": [
+    {
+      "documento": "Fato Relevante / Aviso aos Acionistas sobre o dividendo extraordinário (R$ 0,775364 por ação, data-com 09/12/2025)",
+      "data": "2025-12",
+      "ondeFica": "ri.itausa.com.br > Informações Financeiras > Avisos, Comunicados e Fatos Relevantes (selecionar o ano de 2025); também em Remuneração aos Acionistas",
+      "porQue": "Explica o motivo do extraordinário, que sozinho responde por cerca de 70% do dividend yield de 7,7% do relatório; o robô só consegue ver a lista de 2026 nessa página."
+    }
+  ]
 }

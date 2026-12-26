@@ -108,3 +108,9 @@ BBAS3, BBDC3, ITSA4 (holding com Itaú)
 
 **Gatilhos novos:** BBAS3: texto do FR 11/11 (política de dividendos 2026/27) e resultado do 4T26 (guidance R$ 9 a 11 bi); BBDC3: conferência do VPA no motor e texto do FR 18/12; ITSA4: motivo das vendas do grupo controlador, quando o Formulário de Referência detalhar.
 **Erros que corrigi nesta rodada:** (1) "VPA R$ 16,86 antes do aumento" no BBDC3: estava errado, já inclui; (2) desconto da Itaúsa "20%": oficial é 17,9%; (3) preço do aumento "R$ 16,5": oficial é R$ 15,43 (ON) e R$ 17,64 (PN).
+
+## Diário de 26/12/2026 (noite): documentos do RAD achados nos sites de RI
+- Antes de pedir PDF ao dono, procurar no RI: BB (ri.bb.com.br > Publicações e Comunicados > Fatos Relevantes, Comunicados e Avisos) tem todos os fatos/comunicados e respostas a ofícios da CVM com PDF direto; Itaúsa (ri.itausa.com.br > Avisos, Comunicados e Fatos Relevantes) lista só o ano corrente; Bradesco (bradescori.com.br) carrega a lista por script, só a home mostra o último fato relevante. Formulário de Referência: está nos RIs (BB 18/11/2026, Itaúsa 29/05/2026), mas não nos dados abertos da CVM (o FRE aberto não traz processos); não li esses PDFs de centenas de páginas.
+- BBAS3 (lidos): payout 2026 cortado de 30% para 25% e 2027 a 25% condicionado a capital, sem intermediários (FR 11/11); os 5 ofícios CVM eram sobre notícias (provisão do agro, IPO de 2 empresas do grupo, BB Seguridade não está à venda, Rossano Maranhão "em eventual quarto mandato"); Fazenda disse não ter informação sobre novo presidente (11/12); VP de Varejo Carla Nesi renunciou em 28/10.
+- BBDC3 (lido FR 18/12): Trabuco renunciou à presidência do conselho para ser Ministro da Fazenda a partir de 2027; Glüher assume e Maurício Machado de Minas é o novo vice. Faltam FR 16/12 (JCP complementar) e Comunicado 04/12.
+- ITSA4 (lidos FR 25/05 e 03/06): Itaúsa desistiu de nova proposta pela Copasa MG; falta o FR do extraordinário de dez/2025.

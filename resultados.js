@@ -455,7 +455,7 @@ async function rodar(opt = {}) {
   return res;
 }
 
-module.exports = { rodar, comClasse, trechosCom, radTipo, fnetTipo, periodoDe, rotuloTri, rotuloMes, destaques, lerInformeMensal, leituraInforme, sinaisInforme, KW_ACAO, KW_FII };
+module.exports = { enviarNtfyPadrao, rodar, comClasse, trechosCom, radTipo, fnetTipo, periodoDe, rotuloTri, rotuloMes, destaques, lerInformeMensal, leituraInforme, sinaisInforme, KW_ACAO, KW_FII };
 
 if (require.main === module) {
   const { execSync } = require('child_process');

@@ -1,0 +1,49 @@
+name: Agenda de eventos (webcast, entrevista, podcast, BC -> aviso no ntfy antes do evento)
+
+on:
+  schedule:
+    # a cada 30 min, o dia todo (aviso da vespera as 18h de Brasilia e de ~1 h antes do evento; janela de 75 min cobre atrasos do agendador)
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      simulacao:
+        description: "1 = so simula (nao envia ntfy nem grava)"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agenda
+  cancel-in-progress: false
+
+jobs:
+  agenda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Atualizar a base antes da coleta
+        run: git pull --rebase
+
+      - name: Testes da agenda (falhou = nao roda)
+        run: node --test testes/agenda.test.js
+
+      - name: Avisos da agenda
+        env:
+          AGENDA_ENVIAR: ${{ github.event.inputs.simulacao == '1' && '0' || '1' }}
+          # grava o estado (commit + push) ANTES de cada aviso no ntfy: se o push falhar, nao envia (evita aviso repetido)
+          AGENDA_SALVAR_CMD: bash resultados_salvar.sh
+        run: node agenda.js
+
+      - name: Salvar estado (roda tambem se o robo falhou depois de reservar)
+        if: ${{ always() && github.event.inputs.simulacao != '1' }}
+        env:
+          RESULTADOS_FASE: agenda-final
+        run: bash resultados_salvar.sh

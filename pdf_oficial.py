@@ -73,7 +73,24 @@ def main():
         dados = open(fonte, 'rb').read()
         if not dados.startswith(b'%PDF'): print('ERRO: arquivo nao e PDF.'); sys.exit(3)
         open(arq, 'wb').write(dados)
-    r = pypdf.PdfReader(arq); n = len(r.pages)
+    # PDF com proteção (ex.: AES do Fundos.NET): sem senha de abertura o pypdf só decifra com o pacote
+    # cryptography (não instalamos). O pdftotext (xpdf, já no computador) lê o texto: vira <rotulo>.txt.
+    try:
+        r = pypdf.PdfReader(arq); ok = (not r.is_encrypted) or bool(r.decrypt('')); len(r.pages)
+    except Exception:
+        ok = False
+    if True:
+        if not ok:
+            import shutil, subprocess
+            pt = shutil.which('pdftotext')
+            txt = os.path.join(dest, rot + '.txt')
+            if pt and subprocess.run([pt, '-layout', '-enc', 'UTF-8', arq, txt], capture_output=True).returncode == 0 and os.path.getsize(txt) > 0:
+                ind = {'ticker': t, 'rotulo': rot, 'origem': fonte, 'baixadoEm': datetime.datetime.now().isoformat(timespec='seconds'), 'pdf': arq, 'protegido': True, 'texto': txt, 'partes': [], 'fotos': [], 'aviso': 'PDF protegido: so o texto foi extraido (pdftotext); graficos, tabelas desenhadas e fotos nao. Leia o .txt inteiro com Read.'}
+                json.dump(ind, open(os.path.join(dest, rot + '_indice.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+                print(f'OK {t} {rot}: PDF protegido, texto extraido pelo pdftotext em {txt} (sem fotos nem graficos).')
+                sys.exit(0)
+            print('ERRO: PDF protegido e o pdftotext nao leu. Peca ao dono uma copia sem protecao.'); sys.exit(5)
+    n = len(r.pages)
     partes = []; falhas = []; semLinks = 0
     def gravar(ini, fim, semLinks=False):
         w = pypdf.PdfWriter()

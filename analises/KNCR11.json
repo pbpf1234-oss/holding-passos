@@ -1941,9 +1941,9 @@
     }
   ],
   "naoConfirmado": [
-    "LTV médio ponderado e watchlist: o fundo não informa (procurado em: relatório gerencial nov/26, informe mensal e trimestral, DF 06/2026, prospecto de maio/2026, anúncio e prospecto da 13ª emissão). Só vale a declaração do gestor de ausência de eventos negativos de crédito.",
-    "Setor por CRI: atribuição linha a linha continua em branco; o relatório agrupa por descrição.",
-    "Vencimento, LTV e garantias de linhas que não casam com um bloco único de descrição ficam em branco.",
+    "RESOLVIDO em parte: LTV médio ponderado = 54,3% (cálculo do Lastro na Planilha de Fundamentos da Kinea, base 30/10/2026; cobre 72,9% do PL; máximo 75%). Lista de observação (watchlist): o fundo não informa (procurado em: relatório gerencial, Carta do Gestor nov/26, planilha de fundamentos, informes mensal e trimestral CVM, DF, prospecto). Vale a declaração do gestor de ausência de eventos negativos de crédito; o Painel Interativo da Kinea não foi lido (página dinâmica).",
+    "RESOLVIDO: setor por CRI está na Planilha de Fundamentos da Kinea (coluna SETOR, base 30/10/2026): escritórios 29,3% do PL, shoppings 20,6%, logístico 10,3%, residencial pulverizado 5,4%, residencial 5,1%, outros 3,7%, sem setor 25,6% (inclui 12,2% em títulos públicos).",
+    "RESOLVIDO: vencimento, LTV e garantias por CRI estão na Planilha de Fundamentos (colunas LTV, GARANTIAS, Vencimento do CRI, UF, Subordinação). Falta só transcrever linha a linha para a página do fundo.",
     "RESOLVIDO: informe mensal CVM de nov/26 (id 1410966, 15/12/2026): PL R$ 12.685,6 mi, VP R$ 102,3974, 123.886.397 cotas, DY do mês 0,979%.",
     "Resultado da AGO de 18/12/2026 (id 1416438) e de 11/11/2026: baixadas, ordem do dia de rotina; apuração não lida em detalhe. Não confirmado."
   ],
@@ -1993,8 +1993,8 @@
       {
         "data": "2026-12-18",
         "documento": "AGO (id 1416438)",
-        "decidiu": "Documento baixado; ordem do dia de rotina (resultado da apuração não lido nesta rodada).",
-        "oQueMuda": "não confirmado"
+        "decidiu": "Ata da AGO: aprovadas as demonstrações contábeis e o relatório dos auditores do exercício findo em 30/06/2026.",
+        "oQueMuda": "Nada além da aprovação de rotina."
       }
     ],
     "partesRelacionadas": {
@@ -2045,6 +2045,12 @@
         "gravidade": "baixa",
         "fonte": "Informe mensal https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1410966",
         "data": "2026-12-15"
+      },
+      {
+        "sinal": "Carta do gestor nov/26: 91,7% da carteira em ativos-alvo, CRI em CDI a CDI + 2,03% (MTM), prazo médio 3,9 anos; rendimento de nov R$ 1,00 (101% do DI)",
+        "gravidade": "baixa",
+        "fonte": "Carta do Gestor nov/26 (site Kinea)",
+        "data": "2026-12"
       }
     ],
     "fontes": [
@@ -2054,9 +2060,36 @@
       "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1327961",
       "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1361010",
       "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1361011",
-      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1397542"
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1397542",
+      "https://www.kinea.com.br/wp-content/uploads/2021/07/PlanilhadeFundamentos_KRE.xlsx",
+      "https://www.kinea.com.br/wp-content/uploads/2026/12/KNCR_Carta-do-Gestor_11-2026.pdf"
     ],
     "data": "2026-12-26",
     "autor": "Lastro (Claude Code)"
-  }
+  },
+  "planilhaFundamentos": {
+    "fonte": "Planilha de Fundamentos do KNCR11, site oficial da Kinea (https://www.kinea.com.br/wp-content/uploads/2021/07/PlanilhadeFundamentos_KRE.xlsx), aba Carteira de Ativos",
+    "dataBase": "2026-10-30 (PL R$ 12.593,0 mi; cota patrimonial R$ 102,1853)",
+    "ltvMedioPonderadoPct": 54.3,
+    "cobertura": "média ponderada pelo saldo MTM dos 105 itens que trazem LTV, que somam 72,9% do PL; o resto é pró-soluto, títulos públicos federais (12,2% do PL) e itens sem LTV",
+    "ltvMaximoPct": 75,
+    "setoresPctPL": {
+      "Escritórios": 29.3,
+      "Shoppings": 20.6,
+      "Logístico": 10.3,
+      "Residencial Pulverizado": 5.4,
+      "Residencial": 5.1,
+      "Outros": 3.7,
+      "Sem setor (títulos públicos, caixa e itens sem setor)": 25.6
+    },
+    "observacao": "A planilha também traz setor, garantias, vencimento, UF, subordinação e agente fiduciário por CRI. Cálculo do Lastro sobre os números da planilha; a Kinea não publica a média pronta."
+  },
+  "pdfsParaODono": [
+    {
+      "documento": "Painel Interativo dos fundos de CRI e CRA (adimplência por CRI e eventuais ativos em observação)",
+      "data": "2026-12",
+      "ondeFica": "https://www.kinea.com.br/painel-interativo/",
+      "porQue": "Única página oficial onde a Kinea pode mostrar eventos de crédito por CRI; é painel dinâmico (JavaScript) e não consigo ler por script. O dono pode abrir no navegador e salvar a tela ou o PDF."
+    }
+  ]
 }

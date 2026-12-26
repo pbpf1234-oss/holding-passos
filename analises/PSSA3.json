@@ -213,10 +213,8 @@
     }
   ],
   "naoConfirmado": [
-    "Lucro recorrente do 4T25 e o recorrente exato dos 12 meses: não baixei o release 4T25 (a Central de Resultados lista 2025, mas esta rodada leu só 3T26 e o ITR). Fica sem número até a leitura desse documento; o recorrente de 3T26 (R$ 712,7 mi, ROAE 17,6%) está confirmado no RI.",
-    "Dividendos e JCP dos últimos 12 meses somados: confirmei o JCP do 4T26 (R$ 339.946.000,00 bruto = R$ 0,5308 por ação, data-com 16/12/2026; aviso de 11/12/2026 e ata do CA da mesma data) e o JCP de 2026 até setembro (R$ 1.009,4 mi, R$ 1,55 por ação, ITR pág. 96). Somando, 2026 chega a cerca de R$ 1.349,4 mi bruto, ou aproximadamente R$ 2,08 por ação (conta minha: R$ 1,55 + R$ 0,5308). A base usa R$ 3,00 para 12 meses; os 12 meses móveis até dez/26 incluem JCP de 2025 que não reli nesta rodada.",
-    "ROE médio de 5 anos: o ITR mostra 17,2% contábil; a base tem 18,1%; a diferença é método (a empresa publica ROAE recorrente de 17,6% no 3T26). Sem série de 5 anos oficial reconciliada nesta rodada.",
-    "A divisão do lucro por negócio soma R$ 749,4 mi, acima do recorrente do grupo (R$ 712,7 mi); a diferença é holding e eliminações, que o release não detalha (procurado em: release 3T26, ITR nota de segmentos)."
+    "Soma exata de dividendos e JCP dos últimos 12 meses por ação: confirmei R$ 1,55 por ação de JCP até setembro/2026 (ITR pág. 96) e R$ 0,5308 do 4T26 (aviso de 11/12/2026), ou seja, cerca de R$ 2,08 em 2026 (conta minha). O JCP do 4T25 pago no começo de 2026 não foi isolado nesta rodada; a base usa R$ 3,00 e fica como número a reconciliar. O release 4T25 mostra payout de 45%, 40%, 43% e 50% (2021-2024) e dividend yield de 5,1%, 3,0%, 5,3% e 5,6%; o payout de 2025 não aparece nessa página.",
+    "ROE médio de 5 anos: a Porto não publica uma série de 5 anos reconciliada. O release 4T25 traz ROAE gerencial de 22,7% em 2025 (20,0% em 2024); o ITR traz 17,2% contábil e o release 3T26 traz ROAE recorrente de 17,6% no trimestre. São bases diferentes; a base interna de 18,1% fica como média do Comitê, não como número publicado."
   ],
   "pdfsLidos": [
     {
@@ -263,6 +261,30 @@
       "documento": "Ata da AGOE (38 páginas, baixada; resumo de pauta lido, leitura integral pendente)",
       "url": "https://ri.portoseguro.com.br/informacoes-aos-acionistas/atas-assembleias-e-comunicados/",
       "paginas": "baixada, não lida inteira",
+      "lido": "2026-12-26"
+    },
+    {
+      "documento": "Release de Resultados 4T25 (05/02/2026)",
+      "url": "https://filemanager-cdn.mziq.com/published/b77a3922-d280-4451-b3ee-0afec4577834/19bc6865-5ec0-4d81-a826-c2543932ada9_release_4t25_04.02.pdf",
+      "paginas": "44 (págs. 4-5, 31 conferidas; busca nas demais)",
+      "lido": "2026-12-26"
+    },
+    {
+      "documento": "Formulário de Referência 2026 V3",
+      "url": "https://ri.portoseguro.com.br/informacoes-aos-acionistas/formulario-cadastral-e-formulario-de-referencia/",
+      "paginas": "228 (itens 4.3-4.7 lidos; busca no item 7)",
+      "lido": "2026-12-26"
+    },
+    {
+      "documento": "Transcrição da teleconferência 3T26 (05/11/2026)",
+      "url": "https://filemanager-cdn.mziq.com/published/b77a3922-d280-4451-b3ee-0afec4577834/ebbce0dc-0ff1-4d4e-b65b-aac43d314140",
+      "paginas": "23 (leitura por trechos: Oncoclínicas, Porto Bank, provisões, guidance)",
+      "lido": "2026-12-26"
+    },
+    {
+      "documento": "Pareceres do auditor (ITR 2026 e DFP 2025) e IPE 2026 nos dados abertos da CVM",
+      "url": "https://dados.cvm.gov.br/",
+      "paginas": "CSV",
       "lido": "2026-12-26"
     }
   ],
@@ -321,6 +343,30 @@
       "resolucao": "Oficial: Fato Relevante de 16/12/2026 conclui o aporte de USD 80 mi = R$ 462.944.000,00; IFC fica com 59.724.228 ações ordinárias = 3,656% da Porto Saúde; valuation post-money R$ 12,66 bi (pre-money R$ 12,2 bi); AGE da Porto Saúde de 15/12/2026; acordo de acionistas dá ao IFC uma cadeira no conselho da Porto Saúde. A Porto Saúde é a empresa que cuida dos planos de saúde do grupo.",
       "fonte": "Fatos Relevantes 30/11 e 16/12/2026",
       "data": "2026-12-26"
+    },
+    {
+      "item": "Lucro do 4T25 e do ano de 2025",
+      "resolucao": "Release 4T25 (05/02/2026): lucro líquido da Porto Seguro S.A. R$ 838,7 mi no 4T25 (+25,0% vs 4T24) e R$ 3.380,9 mi em 2025 (+27,8%); ROAE 22,5% no trimestre e 22,7% no ano. O release não usa o rótulo 'recorrente' para o 4T25; só o release 3T26 traz recorrente (R$ 712,7 mi, ROAE 17,6%). Por isso não somo 12 meses recorrentes (não há recorrente publicado do 4T25).",
+      "fonte": "Release 4T25 (RI Porto), págs. 4-5",
+      "data": "2026-12-26"
+    },
+    {
+      "item": "Divisão do lucro por negócio vs recorrente do grupo",
+      "resolucao": "O release 4T25 mostra a linha 'Controladora e Demais' como o item que reconcilia os verticais com o consolidado (R$ -93,1 mi no 4T25 e R$ +109,7 mi em 2025). Para o 3T26 a mesma linha existe no release; o valor do 3T26 não foi reconferido nesta rodada.",
+      "fonte": "Release 4T25, pág. 5",
+      "data": "2026-12-26"
+    },
+    {
+      "item": "Processos judiciais relevantes (Formulário de Referência)",
+      "resolucao": "FRE 2026 V3 (RI), item 4.4: um único processo relevante, mandado de segurança sobre PIS (Lei 9.718/98), Porto Cia de Seguros Gerais e Porto Vida e Previdência contra a União, R$ 881 mi, aberto em 12/04/2000. Em 20/08/2025 a Porto pediu desistência parcial (prêmios), homologada em 12/02/2026: depósitos judiciais convertidos em favor da União, provisão baixada a R$ 0 em nov/2025, sem impacto no resultado de 2025 (já provisionado). Item 4.6: sem processos sigilosos relevantes; 4.7: sem outras contingências relevantes. Itens 7.3 do FRE: 'nos últimos cinco anos não ocorreram' condenação criminal, nem administrativa da CVM/BC/Susep para os administradores listados.",
+      "fonte": "Formulário de Referência 2026 V3 (RI), págs. 69-75 e item 7",
+      "data": "2026-12-26"
+    },
+    {
+      "item": "Parecer do auditor",
+      "resolucao": "Dados abertos CVM e ITR 3T26 do RI: Ernst & Young, relatório 'Sem Ressalva' em 31/03, 30/06 e 30/09/2026 e na DFP de 31/12/2025; o ITR 3T26 (04/11/2026) tem parágrafo de ênfase sobre o cancelamento de registro da Porto Serviço (nota 36), 'sem modificação' da conclusão.",
+      "fonte": "ITR 3T26 pág. 110-111; dados.cvm.gov.br pareceres",
+      "data": "2026-12-26"
     }
   ],
   "dossie": {
@@ -347,19 +393,20 @@
       "Fato Relevante 05/11/2026: Porto atualizou as projeções de 2026 (ata do CA de 04/11/2026 baixada, não lida)."
     ],
     "partesRelacionadas": "Comunicado ao Mercado de 2026: contrato de call center da Porto Atendimento (controlada) com a Itaú Corretora de Seguros (controlada pelo Itaú Unibanco, coligada da Porto) para venda de seguros imobiliários e de automóveis e pós-venda; valor acima de R$ 50 mi. Mais uma transação de partes relacionadas listada no mesmo período (segunda não detalhada nesta leitura). A relação com o Itaú é estrutural (acionista de referência e parceiro de distribuição).",
-    "auditor": "Ernst & Young Auditores Independentes S/S Ltda, contratada em 22/12/2021; honorários R$ 11.199.966,06 (FRE 2026, v3); 'N/A' para justificativa de substituição, ou seja, sem troca. Parecer das DFs não lido nesta rodada.",
-    "processos": "Comunicado ao Mercado de 17/03/2026 responde ao Ofício 106/2026/CVM/SEP/GEA-1: a CVM questionou a forma de divulgação (Comunicado ao Mercado em 13/03 em vez de Fato Relevante) da notícia sobre o aporte na Oncoclínicas; a Porto respondeu que o documento era preliminar e não vinculante, e depois divulgou Fatos Relevantes (17/03, 23/03 e 14/04). Não há sanção publicada nos documentos lidos. Processos judiciais do FRE da Porto (item 4) não lidos: o FRE completo da Porto não foi baixado.",
+    "auditor": "Ernst & Young Auditores Independentes S/S Ltda, contratada em 22/12/2021; honorários R$ 11.199.966,06 (FRE 2026, v3); sem troca. Relatório 'Sem Ressalva' no ITR de 31/03, 30/06 e 30/09/2026 e na DFP de 31/12/2025; o ITR 3T26 traz ênfase sobre o cancelamento de registro da Porto Serviço, sem modificação da conclusão.",
+    "processos": "Formulário de Referência 2026 V3, itens 4.4-4.7: um único processo relevante, mandado de segurança de 2000 sobre PIS (Lei 9.718/98) contra a União, valor envolvido R$ 881 mi; em 12/02/2026 foi homologada a desistência parcial sobre receitas de prêmios, os depósitos judiciais viraram pagamento à União e a provisão foi baixada a R$ 0 em nov/2025, sem impacto no resultado de 2025 (já provisionada). Sem processos sigilosos relevantes e sem outras contingências relevantes. FRE (item 7): nos últimos cinco anos não ocorreram condenações criminais ou administrativas (CVM, Banco Central, Susep) para os administradores declarados. Em 2026 a CVM questionou, pelo Ofício 106/2026/CVM/SEP/GEA-1, a forma de divulgação do caso Oncoclínicas; a Porto respondeu em 17/03/2026; sem sanção publicada.",
     "politica": "Não estatal. Sem dependência de política pública; setor regulado pela Susep e ANS (saúde).",
     "entrevistas": [
       {
-        "evento": "Teleconferência de resultados 3T26 (transcrição e apresentação no RI)",
+        "evento": "Teleconferência de resultados 3T26 (transcrição oficial no RI, 05/11/2026)",
         "data": "2026-11-05",
-        "pontos": "Não li a transcrição nesta rodada (arquivos listados no RI: transcrição ebbce0dc… e apresentação 26fd05cb…). Só os documentos oficiais do dia entram na análise.",
-        "fonte": "RI Porto Seguro"
+        "link": "https://filemanager-cdn.mziq.com/published/b77a3922-d280-4451-b3ee-0afec4577834/ebbce0dc-0ff1-4d4e-b65b-aac43d314140",
+        "pontos": "Domingos Falavina (RI) e Marcos Loução (Porto Bank): o cenário macro da Porto piorou (PIB 2026 revisado de 1,5% para 0% e curva de juros +200 pontos-base nos modelos), por isso a cobertura de provisões sobe para começar 2027; no Porto Bank a carteira de cartão recebeu restrições e o ROAE caiu 6 p.p.; no Porto Saúde a sinistralidade teve julho atípico e efeito da ruptura da Oncoclínicas (2,1 p.p. de custo oncológico, com 1,7 p.p. de descasamento de recebimento atribuído ao mesmo caso e tratado como não recorrente). O ROAE recorrente citado foi de 18%. Tudo isso é fala da diretoria; as promessas dependem de execução e não são resultado.",
+        "fonte": "Transcrição 3T26 (documento oficial do RI)"
       },
       {
-        "evento": "Guidance 2026 atualizado (Fato Relevante 05/11/2026 e anterior 04/02/2026)",
-        "pontos": "Promessa/projeção da empresa; a própria empresa escreve que não é promessa de desempenho. Números por unidade estão na apresentação anexa.",
+        "evento": "Guidance 2026 atualizado (Fato Relevante 05/11/2026 e 04/02/2026)",
+        "pontos": "Projeção da empresa; ela própria escreve que não é promessa de desempenho. Números por vertical estão na apresentação anexa.",
         "fonte": "Fato Relevante 05/11/2026"
       }
     ],
@@ -399,6 +446,12 @@
         "gravidade": "media",
         "fonte": "Release 3T26; ITR",
         "data": "2026-12-26"
+      },
+      {
+        "sinal": "Diretoria diz que a Oncoclínicas rompeu e que isso aumentou o custo oncológico e atrasou recebimentos no Porto Saúde; macro revisto para pior e cobertura de provisões vai subir em 2027.",
+        "gravidade": "media",
+        "fonte": "Transcrição da teleconferência 3T26 (05/11/2026)",
+        "data": "2026-11-05"
       }
     ],
     "fontes": [
@@ -406,5 +459,6 @@
       "RI Porto Seguro: Fatos Relevantes, comunicados, avisos e atas do CA de 2026",
       "CVM dados abertos VLMO"
     ]
-  }
+  },
+  "pdfsParaODono": []
 }

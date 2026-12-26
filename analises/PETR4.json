@@ -174,13 +174,43 @@
   "receitaPorPais": [
     {
       "pais": "Brasil (mercado interno)",
-      "pct": 65.8,
-      "fonte": "Relatório de Desempenho 3T26, p. 26 (Tabela 14): R$ 111.486 mi de R$ 169.353 mi"
+      "pct": 64.5,
+      "fonte": "DF intermediárias 3T26, nota 4 (p.10): US$ 58,103 bi de US$ 90,104 bi, jan-set/2026, destino de embarque"
     },
     {
-      "pais": "Exterior (exportações R$ 56,5 bi e vendas realizadas no exterior R$ 1,3 bi; todos os países juntos)",
-      "pct": 34.2,
-      "fonte": "Relatório de Desempenho 3T26, p. 26 (Tabela 14): R$ 57.867 mi"
+      "pais": "China",
+      "pct": 12.1,
+      "fonte": "mesma nota: US$ 10,887 bi"
+    },
+    {
+      "pais": "Ásia (exceto China e Singapura)",
+      "pct": 6.6,
+      "fonte": "mesma nota: US$ 5,962 bi"
+    },
+    {
+      "pais": "Singapura",
+      "pct": 5.4,
+      "fonte": "mesma nota: US$ 4,829 bi"
+    },
+    {
+      "pais": "Europa",
+      "pct": 4.6,
+      "fonte": "mesma nota: US$ 4,127 bi"
+    },
+    {
+      "pais": "Américas (exceto Estados Unidos)",
+      "pct": 4.1,
+      "fonte": "mesma nota: US$ 3,738 bi"
+    },
+    {
+      "pais": "Estados Unidos",
+      "pct": 1.9,
+      "fonte": "mesma nota: US$ 1,732 bi"
+    },
+    {
+      "pais": "Outros",
+      "pct": 0.8,
+      "fonte": "mesma nota: US$ 0,726 bi"
     }
   ],
   "lucroXCotacao": "O lucro da Petrobras sobe e desce com o petróleo, e a ação nem sempre acompanha. Em 2022 o lucro por ação foi de R$ 14,44 (recorde) e a ação fechou o ano em R$ 24,50, abaixo de 2021 (R$ 28,50); o mercado já descontava a queda do petróleo. Em 2024 o lucro por ação caiu para R$ 2,84 e a ação ficou quase parada (R$ 36,19 contra R$ 37,24), porque o mercado olhou para os dividendos e para a produção. Em 2025 o lucro voltou a R$ 8,54, e nos 12 meses até setembro de 2026 chegou a R$ 10,89, com a ação de R$ 30,82 (dez/2025) a R$ 41,04 (+33%). Preço é o fechamento do mês de dezembro (cotacoes_longas.json, Yahoo Finance: fonte não oficial); lucro por ação é o da DRE da CVM para a PN (fundamentos/PETR4.json); 2026 é o acumulado de 12 meses até 30/09.",
@@ -237,15 +267,13 @@
     }
   ],
   "naoConfirmado": [
-    "LPA recorrente de 12 meses: o release traz só 9M26 (R$ 127,45 bi, R$ 9,89 por ação); o 4T25 sem eventos não está no release. O DFP 2025 está no RAD (bloqueado): o dono precisa salvar o DFP 2025 e o ITR 3T26 se quiser o LPA recorrente 12m oficial.",
-    "ROE médio de 5 anos (a base diz 30%): não aparece nos PDFs de RI lidos; depende dos DFPs 2021-2025 (RAD bloqueado). ROIC: a Petrobras divulga ROCE de 10,5%, outra conta; Status Invest (11,7%) e Fundamentus (21,4%) não reconciliados.",
-    "DPA de 12 meses vem do Status Invest (fonte não oficial); os comunicados de cada data-com estão no RAD (bloqueado). Oficial já lido: AGO 16/04/2026 fixou duas parcelas de R$ 0,32626409 (20/05 e 22/06/2026) e o extraordinário foi de R$ 1,21 por ação.",
-    "Receita do exterior por país: a Petrobras só abre Brasil (65,8%) e exterior (34,2%) no release; a divisão por país está nas notas do ITR (RAD bloqueado).",
-    "Produção 3,512 mi bpd (release) contra 3,51 (nota da agência) e vendas de derivados 1.855 contra 1.854 mil bpd: diferença é arredondamento entre dois documentos oficiais; vale o release.",
-    "Negociações de administradores e tesouraria, partes relacionadas, auditor e processos: PDFs do RAD não lidos (ver dossie.negociacoes e dossie.auditor).",
-    "Não informa: a defasagem do diesel de R$ 2,28 por litro NÃO consta no comunicado oficial de 22/12/2026 (procurado em: nota da Agência Petrobras de 22/12/2026, webcast do PN, release 3T26, resumo do PN); o número citado vem de fonte não oficial e não sustenta a recomendação.",
-    "Não informa: a alíquota de 12% do imposto de exportação e a regra de prorrogação não aparecem no release do 3T26, no resumo executivo do PN nem na transcrição do webcast (procurado em: texto completo do release, resumo executivo, transcrição págs. 1-18; o release traz só o valor pago, R$ 4,459 bi no 3T26).",
-    "Valor do DCF do motor: li de carteira_dados.json; não refiz o cálculo (é do motor da casa)."
+    "LPA recorrente de 12 meses: a Petrobras não publica um 'LPA recorrente' pronto. O LPA reportado de 12 meses (R$ 10,89) vem dos dados abertos da CVM; o recorrente continua sendo cálculo da casa (normalizado R$ 7,91), não número oficial.",
+    "DPA de 12 meses por data-com: a lista da B3 (343 registros, com linhas repetidas) mostra datas-com em 22/04, 01/06 e 21/08/2026, mas repete linhas e traz só ações ON; o dividendo extraordinário de R$ 1,21 por ação ainda não aparece com data-com. Soma por data-com não fechada; DPA oficial segue por conferir.",
+    "Alíquota de 12% do imposto de exportação e regra de prorrogação: não aparecem no release, no resumo executivo, no webcast nem nas DF intermediárias (procurado em todos).",
+    "Multas e acordos da CVM em sentido estrito e demais processos relevantes: ficam no Formulário de Referência (seção de processos), que os dados abertos em CSV não trazem.",
+    "Quem exatamente vendeu R$ 8,9 bi de PN (maio a julho/2026): o dado aberto diz só 'Controlador ou Vinculado'.",
+    "Produção 3,512 mi bpd (release) contra 3,51 (nota da agência) e vendas 1.855 contra 1.854 mil bpd: arredondamento entre documentos oficiais; vale o release.",
+    "Valor do DCF do motor: li de carteira_dados.json; é cálculo da casa."
   ],
   "pdfsLidos": [
     {
@@ -316,7 +344,7 @@
   "dossie": {
     "data": "2026-12-26",
     "quemManda": {
-      "controlador": "União (voto da União define a remuneração dos administradores, seguindo orientação da SEST) — AGO de 16/04/2026.",
+      "controlador": "União (voto da União define a remuneração dos administradores, seguindo orientação da SEST) — AGO de 16/04/2026. Ações em 31/12/2025 (DFP): 12.888.732.761 (7.442.231.382 ON + 5.446.501.379 PN), zero em tesouraria.",
       "ceo": "Magda Maria de Regina Chambriard (Presidente; também eleita conselheira na AGO de 16/04/2026). Diretor Financeiro e de RI: Fernando Melgarejo (webcast 24/11/2026). Diretora de Logística, Comercialização e Mercados: Angélica Laureano, desde 07/04/2026, mandato até abril de 2027.",
       "conselho": "11 membros eleitos na AGO de 16/04/2026: 8 por voto múltiplo (Fábio Henrique Bittes Terra, Guilherme Santos Mello, José Fernando Coura, José João Abdalla Filho, Magda Chambriard, Marcelo Gasparino da Silva, Marcelo Weick Pogliese, Renato Campos Galuppo), 1 dos minoritários ordinaristas (Francisco Petros Oliveira Lima Papathanasiadis), 1 dos preferencialistas (Rachel de Oliveira Maia) e 1 dos empregados (Rosangela Buzanelli Torres). Presidente do Conselho: Guilherme Santos Mello. Independentes declarados: Coura, Abdalla Filho, Gasparino da Silva e Galuppo (4 de 11). Conselho Fiscal: 5 titulares (3 do controlador, 1 minoritário ON, 1 PN).",
       "trocasRecentes": [
@@ -326,10 +354,47 @@
       ]
     },
     "negociacoes": {
-      "leitura": "não lida",
-      "oQueSei": "A B3 lista 30 entregas do formulário 'Valores Mobiliários Negociados e Detidos' da Petrobras em 2026 (posição individual e consolidada, quase sempre duas por mês; a mais recente é de 10/12/2026). Só consegui ver título e data: o conteúdo (quem comprou ou vendeu, quanto) está no RAD da CVM, que devolve página de verificação para robô e não foi contornada.",
-      "pedidoAoDono": "Salvar o PDF 'Posição Individual - Cia, Controladas e Coligadas' de 10/12/2026 (protocolo 1599717 no RAD) e os de 2026 do controlador/conselho/diretoria em %LOCALAPPDATA%/HoldingPP/pdfs/PETR4/. Sem isso, o quadro de compras e vendas de administradores e da tesouraria dos últimos 12 meses fica sem leitura.",
-      "fonteLista": "B3, entregas CVM categoria 8, ano 2026 (30 registros)"
+      "leitura": "lida nos dados abertos da CVM (VLMO), sem verificação de robô; janela 27/12/2025 a 26/12/2026 (movimentos de ações, sem duplicatas das reapresentações)",
+      "fonte": "dados.cvm.gov.br/dados/CIA_ABERTA/DOC/VLMO (vlmo_cia_aberta_con_2025/2026.csv, Petrobras CNPJ 33.000.167/0001-01)",
+      "resumo": [
+        {
+          "grupo": "Controlador ou vinculado",
+          "direcao": "VENDA",
+          "quanto": "207,09 mi de ações PN em 38 pregões, de 12/05 a 31/07/2026, cerca de R$ 8,9 bi (preço médio perto de R$ 42,8; faixa R$ 40,8 a R$ 46,0). Nenhuma compra.",
+          "leitura": "O arquivo da CVM só diz 'Controlador ou Vinculado', não nomeia quem vendeu. Foi venda gradual em bolsa, concentrada em maio-julho e encerrada em 31/07. Depois disso o saldo de PN do grupo ficou parado (828 mi PN e 3,74 bi ON entre agosto e novembro). O saldo inicial do grupo também cai entre fevereiro e maio sem movimento listado (ON de 11,22 bi para 3,74 bi; PN de 3,11 bi para 0,83 bi): não consegui explicar pelos dados abertos, então não afirmo o motivo."
+        },
+        {
+          "grupo": "Conselho de Administração ou vinculados",
+          "direcao": "VENDA e COMPRA pequenas",
+          "quanto": "Vendas: 20.225 PN (R$ 0,91 mi) e 46 ON (R$ 2,5 mil), 5 operações. Compras: 110 PN (R$ 3,4 mil). Também uma venda de opções de venda (1.000 PETRN303) por R$ 264.",
+          "leitura": "Valores pequenos perto do que cada conselheiro ganha; não indica movimento coordenado."
+        },
+        {
+          "grupo": "Diretoria ou vinculados",
+          "direcao": "COMPRA pequena",
+          "quanto": "Compras: 500 ON (R$ 23,4 mil) e 1.135 PN (R$ 48,2 mil). Vendas: 26 PN (R$ 1,2 mil).",
+          "leitura": "Diretoria comprou mais do que vendeu, em valor irrisório."
+        },
+        {
+          "grupo": "Órgãos estatutários (comitês) ou vinculados",
+          "direcao": "VENDA pequena",
+          "quanto": "Vendas: 1.950 ON (R$ 99,8 mil) e 2.880 PN (R$ 98,4 mil); compra de 25 debêntures PETR26 (R$ 36,9 mil).",
+          "leitura": "Irrelevante."
+        },
+        {
+          "grupo": "Conselho Fiscal ou vinculados",
+          "direcao": "COMPRA",
+          "quanto": "5.000 PN (R$ 206,1 mil) em uma operação.",
+          "leitura": "Único insider com compra de tamanho visível; ainda pequeno."
+        },
+        {
+          "grupo": "Tesouraria (ações em tesouraria da companhia)",
+          "direcao": "sem movimento",
+          "quanto": "Zero ações em tesouraria em 31/12/2025 (DFP, composição do capital).",
+          "leitura": "Não há recompra em curso."
+        }
+      ],
+      "limite": "Nomes de quem comprou ou vendeu dentro de cada grupo só aparecem no PDF 'Posição Individual'. Os dados abertos trazem cargo, não pessoa."
     },
     "atas": [
       {
@@ -351,11 +416,31 @@
         "oQueMuda": "Dá mais tempo para a Petrobras segurar preço abaixo do parâmetro de comparação sem 'estourar' o ano; reduz a chance de reajuste imediato e mantém o risco político/de margem."
       }
     ],
-    "partesRelacionadas": "Lista oficial tem 42 'Transação entre Partes Relacionadas' (comunicados/PETR4.json), mas o conteúdo está no RAD e não foi lido. Pelas fontes oficiais lidas: Braskem (acordo de acionistas e novos contratos comerciais, FR de 2025-12-18 e 2026-02-12) e o FIP/EIG (FR 2025-03-07) são os temas citados nos títulos; sem leitura do documento não afirmo valores.",
-    "auditor": "não confirmado: o parecer do auditor sobre 2025 foi votado na AGO de 16/04/2026 ('Relatório dos Auditores Independentes'), mas o nome do auditor, ressalvas e troca estão no DFP/Formulário de Referência (RAD bloqueado). Pedido ao dono: salvar o DFP 2025 e o Formulário de Referência 2026.",
+    "partesRelacionadas": {
+      "leitura": "61 transações relacionadas no Formulário de Referência de 2026 (versão 15). Valores abaixo são 'montante envolvido' de contratos, não fluxo anual; os contratos têm vigências longas.",
+      "maioresContrapartes": [
+        "PPSA (Pré-Sal Petróleo, estatal da União): 18 contratos, soma de montantes cerca de R$ 234,6 bi; são acordos de coparticipação (Sépia, Atapu, Itapu etc.) em que a Petrobras é credora de compensação.",
+        "Braskem: 12 contratos, cerca de R$ 113,1 bi (fornecimento e serviços).",
+        "União (Tesouro Nacional e Ministério da Fazenda): 2 itens, cerca de R$ 74,8 bi e R$ 45,0 bi.",
+        "Petros (fundação de previdência): 7 itens, cerca de R$ 29,2 bi.",
+        "Banco do Brasil: 8 itens, cerca de R$ 26,5 bi."
+      ],
+      "leitura2": "Concentração em entes da União e coligadas é normal em estatal, mas quer dizer que a Petrobras negocia com o próprio controlador; o Conselho Fiscal e o comitê de auditoria é quem fiscaliza.",
+      "fonte": "dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FRE (fre_cia_aberta_2026.zip, versão 15, ID_Documento 163140)"
+    },
+    "auditor": {
+      "nome": "KPMG Auditores Independentes Ltda.",
+      "desde": "serviço desde 01/01/2022 (contrato assinado em 15/02/2022, cobre os exercícios 2022 a 2026)",
+      "parecer": "Sem ressalva sobre as demonstrações financeiras de 2025 (relatório do auditor na DFP entregue em 05/03/2026). O comitê de auditoria estatutário declarou não ter conhecimento de nenhuma situação que ponha em dúvida as demonstrações (trecho inicial; texto completo no mesmo arquivo).",
+      "honorarios": "2025: R$ 38,9 mi de auditoria contábil e tributária + R$ 0,3 mi de serviços adicionais = R$ 39,2 mi.",
+      "troca": "Sem troca recente: justificativa de substituição consta 'não aplicável'.",
+      "fonte": "dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FRE (fre_cia_aberta_2026.zip, versão 15, ID_Documento 163140); dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP (dfp_cia_aberta_2025.zip, entregue em 05/03/2026)"
+    },
     "processos": [
-      "18/12/2026: a Petrobras recebeu a 3ª sentença arbitral final favorável na Câmara de Arbitragem do Mercado da B3, em arbitragem de acionistas minoritários que pediam indenização por supostas falhas de informação; as demais seguem em curso e são confidenciais (Agência Petrobras, 18/12/2026).",
-      "Multas da CVM, acordos e demais processos: não lidos (Formulário de Referência, seção 4 e 11, está no RAD)."
+      "18/12/2026: terceira sentença arbitral final favorável na Câmara de Arbitragem do Mercado da B3 (minoritários pedindo indenização por supostas falhas informacionais); as demais arbitragens seguem em curso e são confidenciais (Agência Petrobras).",
+      "Provisão para processos judiciais e administrativos no balanço consolidado de 30/09/2026: US$ 4,160 bi (era US$ 3,250 bi em 31/12/2025), alta de 28% em nove meses (DF intermediárias 3T26, p.4 do arquivo, PDF do RI lido).",
+      "Ação coletiva na Holanda (Fundação x Petrobras/PGF): em 30/06/2026 o Tribunal de Apelação de Haia negou admissão do recurso da Fundação especificamente quanto à PIBBV e à PGF; recursos da Petrobras, da PGF e o restante da Fundação seguem pendentes (DF intermediárias 3T26, nota explicativa, p.33).",
+      "Multas e acordos da CVM em sentido estrito: não confirmado; estão no Formulário de Referência (seção de processos), que os dados abertos em CSV não trazem."
     ],
     "politica": [
       "Preço de combustíveis: no webcast de 24/11/2026 a diretora Angélica Laureano disse que a política 'permanece adequada' e que qualquer mudança seria 'pontual e conjuntural'; a Presidente disse que perseguir preços internacionais quase todo dia, no passado, 'levou a perda de valor' e a '10% de perda de market share'. Em 22/12/2026 a Diretoria estendeu o período de apuração da Estratégia Comercial até 30/06/2027.",
@@ -452,6 +537,18 @@
         "gravidade": "alta",
         "fonte": "Webcast PN 2027-31, p.12 e 14",
         "data": "2026-11-24"
+      },
+      {
+        "sinal": "Um único cliente do segmento de refino e comercialização responde por 12% da receita dos nove meses de 2026 (em 2025, dois clientes: 14% e 10%). O nome não é divulgado.",
+        "gravidade": "media",
+        "fonte": "DF intermediárias 3T26, nota de receita, p.10 (PDF do RI)",
+        "data": "2026-11-10"
+      },
+      {
+        "sinal": "Entidade do grupo controlador vendeu cerca de R$ 8,9 bi de PN em bolsa entre maio e julho de 2026 (fonte: CVM/VLMO); não há compra de insider relevante no período.",
+        "gravidade": "media",
+        "fonte": "CVM dados abertos VLMO",
+        "data": "2026-07-31"
       }
     ],
     "fontes": [
@@ -499,6 +596,30 @@
       {
         "nome": "comunicados/PETR4.json (lista oficial de documentos)",
         "data": "2026-12-26"
+      },
+      {
+        "nome": "CVM dados abertos: VLMO (negociações de administradores) 2025 e 2026",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/VLMO/",
+        "data": "2026-12-26"
+      },
+      {
+        "nome": "CVM dados abertos: FRE 2026 (auditor, partes relacionadas, posição acionária, remuneração)",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FRE/",
+        "data": "2026-12-26"
+      },
+      {
+        "nome": "CVM dados abertos: DFP 2025 (composição do capital, parecer do auditor)",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/",
+        "data": "2026-12-26"
+      },
+      {
+        "nome": "RI Petrobras: Demonstrações Financeiras Intermediárias 3T26 (PDF, 62 págs, lido por texto)",
+        "url": "https://www.investidorpetrobras.com.br/resultados-e-comunicados/central-de-resultados/",
+        "data": "2026-11-10"
+      },
+      {
+        "nome": "B3: dividendos por data-com",
+        "data": "2026-12-26"
       }
     ]
   },
@@ -506,6 +627,25 @@
     "Brent do plano 2027-31 (US$ 74 em 2027, US$ 70 depois; robustez US$ 50): confirmado no resumo executivo (p.3 e 5) e no webcast (Fernando Melgarejo).",
     "Regra de 45% do caixa livre: confirmada como 'Fórmula mantida: 45% x FCL' no resumo executivo (p.4) e na apresentação do PN (slide 'a política de dividendos').",
     "Texto da decisão de 22/12/2026: lido na íntegra na Agência Petrobras (período de apuração estendido até 30/06/2027).",
-    "Premissa de plano (dívida bruta < US$ 75 bi, caixa mínimo US$ 6 bi, Brent de equilíbrio US$ 80 em 2027 e média US$ 53 em 2028-31): resumo executivo p.13 e apresentação do PN, slide 32."
+    "Premissa de plano (dívida bruta < US$ 75 bi, caixa mínimo US$ 6 bi, Brent de equilíbrio US$ 80 em 2027 e média US$ 53 em 2028-31): resumo executivo p.13 e apresentação do PN, slide 32.",
+    "ROE médio de 5 anos: calculado nos DFP da CVM (lucro dos controladores / PL dos controladores no fim do ano): 2021 27,5%, 2022 51,9%, 2023 32,8%, 2024 10,0%, 2025 26,5%; média 29,7% (a base usa 30%). Confere.",
+    "Número de ações: 12.888.732.761 (7.442.231.382 ON + 5.446.501.379 PN) em 31/12/2025, DFP da CVM; zero em tesouraria.",
+    "Receita do exterior por país: achada nas DF intermediárias do 3T26 (nota 4), no site de RI.",
+    "Auditor (KPMG, sem ressalva), partes relacionadas (61 itens), negociações de insiders (12 meses): achados nos dados abertos da CVM."
+  ],
+  "receitaPorPaisNota": "Base: demonstrações em dólares, acumulado de nove meses (jan-set/2026), destino de embarque. O release do 3T26 em reais mostrava 65,8% Brasil e 34,2% exterior só no trimestre; são recortes diferentes.",
+  "pdfsParaODono": [
+    {
+      "documento": "Formulário de Referência 2026 (versão em PDF), seção de processos judiciais, administrativos e arbitrais (CVM, multas, acordos)",
+      "data": "entregue em 2026 (versão 15, ID_Documento 163140; recebido em 22/05/2026 a 2026)",
+      "ondeFica": "RAD da CVM (Formulário de Referência) ou página 'Informes e Formulários' do RI Petrobras: investidorpetrobras.com.br/servicos-ao-investidor/informes-ri/",
+      "porQue": "Os dados abertos em CSV não trazem os processos; sem o PDF não confirmo multas e acordos da CVM nem o total de contingências por tipo."
+    },
+    {
+      "documento": "Valores Mobiliários Negociados e Detidos, 'Posição Individual' de maio, junho e julho de 2026",
+      "data": "entregues em 10/06, 10/07 e 10/08/2026",
+      "ondeFica": "RAD da CVM, categoria 'Valores Mobiliários Negociados e Detidos' (lista também na B3, Empresas Listadas > Petrobras > Informações relevantes)",
+      "porQue": "Diz quem, dentro do grupo controlador, vendeu cerca de R$ 8,9 bi de PN; os dados abertos mostram só 'Controlador ou Vinculado'."
+    }
   ]
 }

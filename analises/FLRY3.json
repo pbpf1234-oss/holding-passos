@@ -240,6 +240,16 @@
       "nome": "Fleury RI, Calendário de eventos",
       "url": "https://ri.fleury.com.br/servicos-aos-investidores/calendario-de-eventos/",
       "data": "2026-12-26"
+    },
+    {
+      "nome": "CVM dados abertos, VLMO 2026 (negociações de administradores)",
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/VLMO/DADOS/vlmo_cia_aberta_2026.zip",
+      "data": "2026-12-09"
+    },
+    {
+      "nome": "CVM dados abertos, IPE 2026 (atas do Conselho)",
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2026.zip",
+      "data": "2026-11-30"
     }
   ],
   "naoConfirmado": [
@@ -343,6 +353,24 @@
       "naoConseguiLer": [
         "A ata do Conselho de 02/02/2026 (anexo G da Res. CVM 80) está só no RAD da CVM: não li."
       ]
+    },
+    {
+      "documento": "CVM dados abertos, VLMO 2026 (valores mobiliários negociados e detidos por administradores), arquivo consolidado",
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/VLMO/DADOS/vlmo_cia_aberta_2026.zip",
+      "data": "2026-12-09",
+      "paginasLidas": "Tabela inteira do Fleury (138 linhas, 11 competências)",
+      "naoConseguiLer": [
+        "Não traz nomes, só 'Conselho e vinculados' e 'Diretoria e vinculados'."
+      ]
+    },
+    {
+      "documento": "Fleury, Atas do Conselho de 05/03, 05/08, 01/09, 25/09, 01/10, 05/11, 10/11 e 30/11/2026 (via IPE da CVM)",
+      "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2026.zip",
+      "data": "2026-11-30",
+      "paginasLidas": "Todas as páginas das atas obtidas (2 a 14 p. cada)",
+      "naoConseguiLer": [
+        "Atas de 02/02, 09/02, 13/03, 07/05, 29/05, 10/08 e 01/09 (matching): o link do IPE devolveu página de erro."
+      ]
     }
   ],
   "fontesNaoOficiais": [
@@ -380,8 +408,8 @@
     },
     {
       "item": "Se haverá dividendo adicional de 2026 e quanto",
-      "resposta": "Ainda não decidido. O diretor financeiro disse na teleconferência de 06/11/2026 (p. 8) que o payout é decisão do Conselho no início do ano, com o fechamento do exercício de 2026, e que a alavancagem baixa é a régua. A tabela de dividendos do RI (22/12/2026) não mostra nada novo. O estatuto fixa dividendo mínimo de 25% do lucro ajustado.",
-      "fonte": "Transcrição 3T26 p. 8; ata da AGOE de 13/04/2026 (estatuto consolidado, art. do dividendo obrigatório); RI Dividendos e JCP 22/12/2026"
+      "resposta": "Ainda não decidido. O diretor financeiro disse na teleconferência de 06/11/2026 (p. 8) que o payout é decisão do Conselho no início do ano, com o fechamento do exercício de 2026, e que a alavancagem baixa é a régua. A tabela de dividendos do RI (22/12/2026) não mostra nada novo. O estatuto fixa dividendo mínimo de 25% do lucro ajustado. Já declarado em 30/11/2026: JCP bruto de R$ 174,2 milhões (R$ 0,3205 por ação), ex-direito em 04/12/2026, pago até 31/03/2027 e imputado aos dividendos de 2026 (ata do Conselho de 30/11/2026).",
+      "fonte": "Transcrição 3T26 p. 8; ata da AGOE de 13/04/2026 (estatuto consolidado, art. do dividendo obrigatório); RI Dividendos e JCP 22/12/2026; Ata do Conselho de 30/11/2026 (CVM IPE)"
     },
     {
       "item": "Participação de mercado da Dasa por fonte da empresa",
@@ -392,6 +420,11 @@
       "item": "Receita por país",
       "resposta": "100% Brasil: a empresa informa que não teve receita no exterior em 2025.",
       "fonte": "Formulário de Referência 2026, item 1.7, p. 29"
+    },
+    {
+      "item": "Quem comprou e vendeu ações do Fleury (administradores)",
+      "resposta": "Respondido pelo VLMO da CVM: ver dossie.negociacoes.formularioMensal (Diretoria vendeu 297.733 ações, R$ 6,05 mi, de ago a out/2026; Conselho comprou 12.600 ações em 12/11/2026).",
+      "fonte": "VLMO 2026 (CVM dados abertos)"
     }
   ],
   "dossie": {
@@ -407,15 +440,17 @@
       "trocasRecentes": "18/12/2026: Luiz Carlos Trabuco Cappi renunciou ao Conselho. O Fato Relevante NÃO traz motivo. O suplente Mauricio Machado de Minas (eleito em 24/04/2025) assume como efetivo e completa o mandato (até a AGO de 2027). Assinado pelo diretor de RI, José Antonio de Almeida Filippo. Fonte: Fato Relevante de 18/12/2026, 2 p. Outras trocas: auditor (PwC saiu, KPMG entrou em 01/01/2026, ver 'auditor'); Patricia Maeda assumiu diretoria em 31/05/2024."
     },
     "negociacoes": {
-      "formularioMensal": "NÃO LI. O formulário mensal 'Valores Mobiliários negociados e detidos' (art. 11 da Instrução CVM 358) só está no RAD da CVM, que devolve página de verificação para robô; não contornei. Estão na lista oficial: 66 formulários, os dois mais recentes são o consolidado de referência 11/2026 (entregue em 09/12/2026) e o de referência 10/2026 (entregue em 09/11 e 11/11/2026). O dono precisa salvar esses dois PDFs no RAD (cvm.gov.br, Fleury S.A., IPE, 'Valores Mobiliários negociados e detidos') para eu ler quem comprou e vendeu: controlador/Conselho/diretoria/tesouraria.",
+      "formularioMensal": "LIDO nos dados abertos da CVM (VLMO 2026, arquivo consolidado, 11 competências de jan a nov/2026, sem verificação de robô). Só traz 'Conselho de Administração e vinculados' e 'Diretoria e vinculados' (a base não traz nomes). DIRETORIA E VINCULADOS: em fev/2026 receberam 519.774 ações do plano de remuneração (R$ 16,87 de referência, R$ 8,77 mi) e depois VENDERAM à vista 297.733 ações, R$ 6,05 mi: ago/2026 119.733 ações (R$ 2,18 mi, a R$ 18,08 a R$ 18,26), set/2026 125.000 (R$ 2,51 mi, a R$ 19,16 a R$ 21,13) e out/2026 53.000 (R$ 1,37 mi, a R$ 25,50 e R$ 27,50, em 06 e 09/10). O saldo do grupo caiu de 2.464.910 ações (jul) para 2.167.177 (nov), queda de 12,1%, que bate exatamente com as vendas. Em out/2026 a tabela traz duas linhas de R$ 0,0027 e R$ 0,0005 por ação (volume de R$ 27,50 e R$ 25,50) que parecem erro de preenchimento duplicado das mesmas vendas; não somei. CONSELHO E VINCULADOS: em jun/2026 venda de 1.025 ações a R$ 14,82 (R$ 15,2 mil); em jan e mar compras pequenas (4.500 a R$ 15,57 e 3.300 a R$ 16,81); em 12/11/2026 COMPRA de 12.600 ações a R$ 21,145 (R$ 266 mil), uma semana depois do resultado do 3T26. O resto das linhas do Conselho é empréstimo de ações (contratação e devolução, preço zero), sem efeito de compra ou venda. Saldo do Conselho e vinculados: 86.865.536 ações (a tabela repete a linha, 173,7 mi é soma em duplicata). Não há linha de tesouraria da própria companhia no arquivo: quanto da recompra de fev/2026 foi executada, não confirmado. Fonte: VLMO 2026 (consolidado), referências 01 a 11/2026; baixado em 26/12/2026.",
       "doFRE": "Posição de acionistas e membros do acordo (FRE 6.1/2, última alteração em 24/09/2025, 28/08/2026 e 20/10/2026 conforme a pessoa): entre os conselheiros e suplentes, Rui Monteiro de Barros Maciel 7.040.051 ações (1,287%), Marcio Pinheiro Mendes 3.960.542 (0,724%), Rogério Rabelo (suplente) 3.692.283 (0,675%), Fernando Lopes Alberto 3.521.732 (0,644%), Ewaldo Mario Kuhlmann Russo (suplente) 2.152.353 (0,393%), Maria de Lourdes Lopes Ferrari Chauffaille (suplente) 1.814.116 (0,332%), além de Regina e Victor Pardini (6,6% cada). A data de 'última alteração' é de atualização do cadastro do acordo, não prova de compra ou venda. Os diretores executivos confirmados (Jeane Tsutsui, José Filippo, Edgar Rizzatti, Patricia Maeda) não aparecem nessa lista, que só traz quem passa de 5% ou participa de acordo.",
       "terceiros": "J.P. Morgan (art. 12 da Res. CVM 44): em 21/08/2026 chegou a 5,01% (27.421.264 ações compradas no dia, em carteira de Banco J.P. Morgan S.A. 26.676.937, J.P. Morgan Securities PLC 723.727 e Atacama Multimercado FI 20.600; posição vendida em swap de 28.633.426 ações, 5,23%). Em 14/10/2026 vendeu 1.408.984 ações e caiu para 4,87% (26.685.466 ações físicas; swap comprado 24.385.900 = 4,45% e vendido 24.410.260 = 4,46%). Motivo declarado: investimento e proteção de riscos de operações com clientes, sem intenção de mudar o controle ou a administração. Leitura: é livro de swap e proteção, não é posição estratégica. Fonte: comunicados de 24/08 e 15/10/2026 (base de 547.191.026 ações).",
-      "recompra": "Programa de recompra aprovado em 02/02/2026: até 2.300.000 ações (0,42% do total e 0,52% das em circulação) entre 03/02/2026 e 03/02/2027, para cobrir o plano de ações diferidas e o de matching; as ações podem ficar em tesouraria, ser vendidas ou canceladas. Quanto foi efetivamente recomprado: não confirmado (a ata do Conselho e o formulário mensal estão só no RAD). Fonte: Fato Relevante de 02/02/2026."
+      "recompra": "Programa de recompra aprovado em 02/02/2026: até 2.300.000 ações (0,42% do total e 0,52% das em circulação) entre 03/02/2026 e 03/02/2027, para cobrir o plano de ações diferidas e o de matching; as ações podem ficar em tesouraria, ser vendidas ou canceladas. Quanto foi efetivamente recomprado: não confirmado (a ata do Conselho e o formulário mensal estão só no RAD). Fonte: Fato Relevante de 02/02/2026.",
+      "fonteVLMO": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/VLMO/DADOS/vlmo_cia_aberta_2026.zip"
     },
     "atas": {
       "assembleia": "AGO/E de 13/04/2026 (ata de 55 páginas, RI): (1) contas de 2025 aprovadas 'sem ressalvas' (279,3 mi votos a favor, 1,0 mi contra, 123,1 mi abstenções); (2) lucro líquido de 2025 de R$ 612.830.754,28 destinado a reserva legal R$ 30,6 mi, JCP já pagos R$ 169,0 mi (agosto) e R$ 128,0 mi (novembro), dividendos declarados R$ 219,5 mi a pagar em maio/2026, setembro/2026 e setembro/2027, e R$ 65,6 mi para reserva estatutária; (3) remuneração global dos administradores para 2026 até R$ 56,6 milhões; (4) incorporação da Saha Infusões (100% controlada) pela Fleury, sem aumento de capital nem emissão de ações; (5) NOVA REGRA DE OPA: quem passar de 20% das ações deve fazer oferta pública pela totalidade em até 60 dias. A redação da administração foi derrotada (23,6 mi votos a favor, 109,3 mi contra, 267,1 mi abstenções) e passou a alternativa apresentada pela Bradesco Diagnóstico e pelo 'bloco Integritas' (302,2 mi a favor, 97,8 mi abstenções). O estatuto consolidado teve 72,96 mi votos contra. Exceção (art. 34, parágrafo 8): não vale para quem já tinha 20% ou mais em 12/03/2026, nem para afiliadas, sucessores e quem forma grupo com eles. Presentes: CEO, CFO, PwC e BDO (laudo). Fonte: Ata da AGO/E, p. 1-7 e estatuto, art. 34.",
-      "conselho": "Atas do Conselho de Administração (05/11/2026, 10/11/2026 e outras) e dos comitês: ficam só no RAD da CVM (46 reuniões do Conselho na lista dos últimos 24 meses). Não li as atas. O que consegui pelos fatos oficiais: em 02/02/2026 o Conselho aprovou a recompra; em 10/11/2026 aprovou o memorando vinculante FleuryOnco com a Atlântica, e os conselheiros indicados pela Bradesco Diagnóstico NÃO votaram; em 01/09/2026 houve aprovação de planos de ações (conforme a lista da CVM, não lido). O dono pode salvar do RAD a ata de 05/11/2026 e a de 10/11/2026.",
-      "fiscal": "Não há Conselho Fiscal instalado (FRE 7.3, p. 153)."
+      "conselho": "LIDAS as atas do Conselho obtidas no dado aberto da CVM (links do IPE). Todas unânimes e sem ressalvas. 05/11/2026: 10 conselheiros presentes (incluindo Trabuco), aprovou o resultado do 3T26, nada mais. 05/08/2026: aprovou o resultado do 2T26; o suplente Maurício Machado de Minas votou no lugar de Trabuco (já sentava como suplente antes da renúncia). 05/03/2026: aprovou a destinação do lucro de 2025 (R$ 612.830.754,28: reserva legal R$ 30,64 mi; JCP R$ 169,01 mi pagos em out/2025 e R$ 128,0 mi pagos em dez/2025; dividendos R$ 219,54 mi a pagar em mai/2026, set/2026 e set/2027; reserva estatutária R$ 65,64 mi). 01/09/2026: Programa 2026 de ações diferidas, até 2.040.000 ações diferidas e até 250.000 ações extraordinárias (1ª parcela), lista de beneficiários arquivada na sede; é o plano que a recompra de 2.300.000 ações cobre. 01/10/2026: compra de 100% de três sociedades (Unilab Atibaia, Márcio Gustavo Lacerda Batista e Cíntia Mara Ribeiro Nascimento Batista, em Atibaia, Extrema e Jarinu). 30/11/2026: JCP bruto de R$ 174.235.971,46 (R$ 0,3205069 por ação), com data de corte 03/12/2026 (ex a partir de 04/12), pagamento até 31/03/2027, valor líquido imputado aos dividendos de 2026. 10/11/2026: memorando FleuryOnco (ver partes relacionadas). Nenhuma ata traz voto contrário ou ressalva. Não lidas (o link do dado aberto devolveu página de erro nas duas tentativas): atas de 02/02 (recompra), 09/02 (comitês), 13/03 (convocação da AGOE), 07/05, 29/05 (Femme), 10/08 (debêntures), 01/09 (matching 2027) e 25/09. Fonte: IPE 2026 (CVM dados abertos), documentos de cada data.",
+      "fiscal": "Não há Conselho Fiscal instalado (FRE 7.3, p. 153).",
+      "fonteIPE": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2026.zip"
     },
     "partesRelacionadas": {
       "politica": "Política de Transações com Partes Relacionadas aprovada em 29/06/2018 e atualizada em março de 2023. Regra: mesmas condições de mercado, contrato escrito, monitoramento. Fonte: FRE 11.1 e 11.2 (itens n e o), p. 287 e 336.",
@@ -505,6 +540,12 @@
         "data": "2026-04-13"
       },
       {
+        "sinal": "Diretoria e vinculados venderam 297.733 ações (R$ 6,05 mi) de ago a out/2026, 12,1% do saldo do grupo, em preços de R$ 18 a R$ 27,50, depois de receberem 519.774 ações do plano de remuneração em fev/2026. O Conselho e vinculados compraram 12.600 ações (R$ 266 mil) em 12/11/2026. Venda de executivo é rotina de plano de ações e não prova nada sobre o negócio; o que vale acompanhar é se continuar vendendo com o preço perto do teto do motor.",
+        "gravidade": "media",
+        "fonte": "VLMO 2026 consolidado (CVM dados abertos), referências 08 a 11/2026",
+        "data": "2026-12-09"
+      },
+      {
         "sinal": "Renúncia de Luiz Carlos Trabuco Cappi ao Conselho em 18/12/2026, sem motivo publicado. A vaga fica com o suplente do mesmo acionista (Mauricio Machado de Minas). Sem sinal de conflito; vale acompanhar se mudar o voto do Bradesco no Conselho.",
         "gravidade": "baixa",
         "fonte": "Fato Relevante de 18/12/2026",
@@ -548,8 +589,7 @@
       }
     ],
     "naoLido": [
-      "Formulário mensal de negociações da CVM (RAD, bloqueado para robô): dono precisa salvar referência 11/2026 e 10/2026.",
-      "Atas do Conselho de Administração e dos comitês (RAD).",
+      "Atas do Conselho de 02/02, 09/02, 13/03, 07/05, 29/05, 10/08, 01/09 (matching 2027) e 25/09/2026: o link do dado aberto devolveu página de erro duas vezes.",
       "Fatos Relevantes de 21/07/2025 e 20/10/2025 (notícias na mídia) e comunicado de mudança de auditor de 10/12/2025 (a razão veio do FRE 9.4).",
       "Parecer do auditor da DFP 2025 e notas do ITR 3T26.",
       "Informe de governança (Novo Mercado)."
@@ -596,5 +636,37 @@
         "data": "2026-11-12"
       }
     ]
-  }
+  },
+  "pdfsParaODono": [
+    {
+      "documento": "ITR do 3T26 com as notas explicativas (nota de empréstimos e debêntures)",
+      "data": "2026-11-05",
+      "ondeFica": "RI do Fleury > Informações Financeiras > Central de Resultados (3T26, Demonstrações Financeiras); ou RAD da CVM, Fleury, ITR 09/2026",
+      "porQue": "Confirmar o prazo médio da dívida (3,7 ou 3,9 anos no release) e a abertura da dívida por indexador. O dado aberto da CVM só traz os saldos, não o texto das notas."
+    },
+    {
+      "documento": "DFP 2025 com o parecer do auditor (PwC)",
+      "data": "2026-03-05",
+      "ondeFica": "RI do Fleury > Central de Resultados (4T25, Demonstrações Financeiras)",
+      "porQue": "Ver se o parecer tem ênfase ou principais assuntos de auditoria, e a série de ações em circulação ano a ano (nota de capital)."
+    },
+    {
+      "documento": "Ata do Conselho de 02/02/2026 (recompra de até 2.300.000 ações)",
+      "data": "2026-02-02",
+      "ondeFica": "RAD da CVM > Fleury > Reunião da Administração; o link do dado aberto do IPE devolve página de erro",
+      "porQue": "Condições da recompra; a execução não aparece no VLMO (sem linha de tesouraria)."
+    },
+    {
+      "documento": "Ata do Conselho de 10/08/2026 (11ª emissão de debêntures de R$ 1,825 bi)",
+      "data": "2026-08-10",
+      "ondeFica": "RAD da CVM > Fleury > Reunião da Administração (assunto 'Emissão de Valores Mobiliários')",
+      "porQue": "Cláusulas de vencimento antecipado e covenant (dívida líquida/EBITDA máxima), que o comunicado não traz."
+    },
+    {
+      "documento": "Apresentação do Investor Day de 04/12/2026, slide de mercado privado (R$ 73 bi) em imagem",
+      "data": "2026-12-04",
+      "ondeFica": "RI do Fleury > Apresentações",
+      "porQue": "A nota 1 do slide com a fonte do número de R$ 73 bi não saiu na extração de texto; precisa ver a imagem."
+    }
+  ]
 }

@@ -265,7 +265,9 @@
     "pagina": 34,
     "arquivo": "p34_Im2.jpg",
     "legenda": "Vista aérea do Shopping West Plaza (página do shopping no relatório)"
-   }
+   },
+   "participacao": "89,86%: 70% direto + 19,86% via WPLZ11 (o HGBS11 tem 785.571 das 1.186.683 cotas do FII, ≈ 66%, e o FII tem 30% do shopping)",
+   "fontePart": "Planilha de Fundamentos HGBS11 nov/2026, aba Portfólio: https://www.hedgeinvest.com.br/arquivos/HGBS/Outros_Materiais/2026_11_HGBS_Planilha_de_Fundamentos.xlsx"
   },
   {
    "nome": "Tivoli Shopping",
@@ -784,14 +786,18 @@
    "item": "Fatos que explicam a queda de 3,23% em 11/05/2026",
    "resposta": "A B3 pediu esclarecimentos (ofício 115/2026); a administradora respondeu em 12/05 que não conhecia fato relevante não divulgado. Em 19/05 saiu o fechamento da venda de Novo Hamburgo.",
    "documento": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1186707; https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1199519"
+  },
+  {
+   "item": "West Plaza: 89,9% no relatório × 70% no cadastro da CVM",
+   "resposta": "Os dois estão certos: 70% é a parte direta; 19,86% vem das cotas do WPLZ11. Soma 89,86%. Ver Planilha de Fundamentos no site de RI da Hedge.",
+   "documento": "https://www.hedgeinvest.com.br/arquivos/HGBS/Outros_Materiais/2026_11_HGBS_Planilha_de_Fundamentos.xlsx"
   }
  ],
  "fundoNaoInforma": [
   "Lojistas por shopping com peso, tipo de contrato, vencimentos, índice de reajuste e prazo médio: o fundo não informa (procurado em: relatório gerencial nov/26, DF 2025, Fatos Relevantes de 2026, informe mensal e trimestral).",
-  "Participação exata no West Plaza (relatório 89,9% × cadastro CVM 70%): o fundo não explica a diferença nos documentos lidos.",
   "Identidade dos 5 investidores pessoa jurídica que subscreveram 99,8% da 12ª emissão: o anúncio de encerramento traz só a classe (“demais pessoas jurídicas”).",
   "Se HPDP11, PQDP11, FLRP11, ABCP11, FVPQ11 e WPLZ11 são geridos por outras gestoras ou pela Hedge: o relatório e os Fatos Relevantes não dizem (o nome HPDP11 indica Hedge).",
-  "Diretor responsável e conselho: nenhum documento lido nomeia; o cadastro aberto da CVM não retornou o fundo."
+  "Planilha de Fundamentos de nov/2026 ainda mostra Araraquara com 25% e Jardim Sul com 61% (carteira antes do fechamento de 01/10/2026 para Araraquara); o Fato Relevante de 01/10/2026 diz 100%. A diferença é de data-base, mas a Hedge não explica na planilha."
  ],
  "dossie": {
   "data": "2026-12-26",
@@ -805,12 +811,15 @@
    "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1338192",
    "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1411326",
    "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1151328",
-   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1205565"
+   "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1205565",
+   "https://dados.cvm.gov.br/dados/FII/DOC/INF_ANUAL/DADOS/inf_anual_fii_2025.zip",
+   "https://www.hedgeinvest.com.br/HGBS/ (site de RI: relatório mensal, informes, documentos legais, planilha de fundamentos)"
   ],
   "quemManda": {
    "administradora": "Hedge Investments Distribuidora de Títulos e Valores Mobiliários Ltda. (CNPJ 07.253.654/0001-76), também escrituradora e coordenadora líder das ofertas.",
    "gestora": "Hedge Investments Real Estate Gestão de Recursos Ltda. (CNPJ 26.843.225/0001-01). Os documentos lidos não nomeiam diretores; o fundo não informa.",
-   "trocasRecentes": "Nenhuma troca de administrador ou gestor nos últimos 12 meses."
+   "trocasRecentes": "Nenhuma troca de administrador ou gestor nos últimos 12 meses.",
+   "diretorResponsavel": "Maria Cecilia Carrazedo de Andrade, sócia e diretora de Real Estate da Hedge Investments desde fev/2017 e diretora responsável pelo fundo desde 30/10/2018; informe anual dez/2025 (fonte: https://dados.cvm.gov.br/dados/FII/DOC/INF_ANUAL/DADOS/inf_anual_fii_2025.zip)."
   },
   "negociacoes": {
    "observacao": "FII não tem o formulário mensal de negociação da diretoria; o que há é o anúncio de encerramento de cada oferta.",
@@ -864,7 +873,12 @@
   },
   "processos": {
    "resposta": "Nenhum processo, multa ou acordo da CVM encontrado nos 187 documentos listados em comunicados/HGBS11.json. Houve ofício da B3 em 12/05/2026 sobre a queda da cota; a administradora respondeu que não havia fato relevante não divulgado.",
-   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1186707"
+   "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1186707",
+   "judicial": {
+    "resposta": "O informe anual da CVM de dez/2025 não lista nenhum processo judicial ou administrativo do fundo.",
+    "fonte": "https://dados.cvm.gov.br/dados/FII/DOC/INF_ANUAL/DADOS/inf_anual_fii_2025.zip",
+    "data": "2026-03-31"
+   }
   },
   "politica": "Não se aplica.",
   "entrevistas": [
@@ -908,5 +922,7 @@
     "data": "2026-05-19"
    }
   ]
- }
+ },
+ "pdfsParaODono": [],
+ "pdfsParaODonoNota": "Nada a pedir: todos os documentos do fundo estão no site de RI da Hedge (sem verificação de robô) e no FNET; tudo o que dá para ler foi lido."
 }

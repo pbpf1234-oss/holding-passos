@@ -6,7 +6,7 @@ set -euo pipefail
 fase="${RESULTADOS_FASE:-estado}"
 git config user.name "resultados-bot"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-for f in resultados.json resultados_textos comunicados; do
+for f in resultados.json resultados_textos comunicados agenda_estado.json; do
   if [ -e "$f" ]; then git add -- "$f"; fi
 done
 rc=0; git diff --cached --quiet || rc=$?

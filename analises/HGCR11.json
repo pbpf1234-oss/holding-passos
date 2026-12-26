@@ -993,7 +993,7 @@
     }
   ],
   "naoConfirmado": [
-    "Matérias da assembleia de 17/11 (Mega Moda): o fundo não informa (procurado em: relatório gerencial nov/26, informe mensal, comunicados e fatos relevantes de 2026 no Fundos.NET, DF 2025). A assembleia é do CRI, e a ata fica com a securitizadora, fora do Fundos.NET do HGCR11.",
+    "Matérias da assembleia de 17/11 (Mega Moda): o fundo não informa (procurado em: relatório gerencial nov/26, informes mensal e trimestral, comunicados e fatos relevantes 2026 no Fundos.NET, DF 2025, apresentação da Pátria de 11/12/2026, dados abertos da CVM de FII, que não trazem ata de CRI). A assembleia é dos titulares do CRI: o edital e a ata ficam com a securitizadora emissora e o agente fiduciário.",
     "Efeito da Lei 15.588/2026: fica como ESTIMATIVA (5% de IRRF para pessoa física em CRI emitido ou integralizado a partir de 01/01/2027; papel emitido até 31/12/2026 mantém a regra antiga). O fundo não informa quanto do estoque é anterior; não há número oficial.",
     "LTV por faixa: o fundo publica o LTV médio de 46% e a tabela por ativo; a soma das faixas do gráfico passa de 100% no próprio relatório (inconsistência do documento). Usar média e tabela.",
     "RESOLVIDO: informe mensal CVM de nov/26 (id 1413833, 15/12/2026): VP R$ 98,7374, PL R$ 1.522.343.279,70, 15.418.106 cotas, 103.804 cotistas; bate com o relatório gerencial.",
@@ -1123,9 +1123,18 @@
       "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1409268",
       "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1402624",
       "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=836105",
-      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1204285"
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1204285",
+      "https://dados.cvm.gov.br/dados/FII/DOC/INF_MENSAL/DADOS/"
     ],
     "data": "2026-12-26",
     "autor": "Lastro (Claude Code)"
-  }
+  },
+  "pdfsParaODono": [
+    {
+      "documento": "Edital e ata da assembleia de titulares do CRI Mega Moda de 17/11/2026",
+      "data": "2026-11-17",
+      "ondeFica": "Área de investidores (RI) da securitizadora emissora do CRI, conforme a linha Mega Moda da carteira do relatório gerencial nov/26, ou do agente fiduciário da emissão; B3 Balcão/Cetip lista os eventos do código IF",
+      "porQue": "Diz o que foi decidido sobre um ativo da carteira do HGCR11 (as 9 matérias). Não está no Fundos.NET do fundo nem nos dados abertos da CVM; o site de RI da securitizadora exige identificar a emissora pelo código IF."
+    }
+  ]
 }

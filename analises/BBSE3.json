@@ -201,11 +201,10 @@
     }
   ],
   "naoConfirmado": [
-    "Valor por ação do dividendo do 2S26: a empresa ainda não informa. O Fato Relevante de 18/12/2026 diz que o valor por ação e as datas saem em aviso na publicação dos resultados, prevista para 15/02/2027 (procurado em: FR 18/12/2026, MD&A 3T26, Política de Remuneração aos Acionistas de 30/05/2025, Formulário de Referência 2026 V6 item 2.7).",
-    "O que o controlador (Banco do Brasil) planeja para o dividendo de 2027: a empresa não informa. A Política de Remuneração (30/05/2025) só fixa pagamento semestral, mínimo de 25% do lucro ajustado (estatuto, art. 43) e a regra de que o valor sai depois dos ritos de governança; não há meta de payout publicada (procurado em: política, FRE item 2.7, FRs de 2026, MD&A 3T26).",
-    "Ações da Caixa Seguridade (CXSE3), comparação: P/L e número de ações não confirmados. O RI da Caixa Seguridade traz o release 3T26 só em planilha/vídeo na Central de Resultados; não li o documento, então a comparação fica marcada como pista (fonte não oficial) e não sustenta recomendação.",
-    "Receita por país: a empresa não informa. O MD&A de 70 páginas e a apresentação de 12 páginas não trazem abertura geográfica; a operação é toda no Brasil (procurado em: MD&A 3T26, apresentação, FRE 2026 V6).",
-    "Notas explicativas 13 a 69 do ITR 3T26 (PDF de 69 páginas): li balanço, DRE, fluxo de caixa e a nota 1; as demais ficam sem leitura porque o MD&A e o Formulário de Referência já trazem os números usados aqui e o RAD da CVM bloqueou novas cargas (página de verificação, não contornada). O dono pode salvar o PDF das DFs no navegador se quiser a leitura das notas."
+    "Valor por ação do dividendo do 2S26: a empresa ainda não informa. O Fato Relevante de 18/12/2026 diz que o valor por ação e as datas saem em aviso na publicação dos resultados, prevista para 15/02/2027. Já está oficial o 1S26: R$ 3.850.048,48 mil, R$ 1,98328467 por ação, payout 84,6%, pago em 03/09/2026 (página Dividendos e Recompras do RI).",
+    "O que o controlador (Banco do Brasil) planeja para o dividendo de 2027: a empresa não informa (procurado em: FR 18/12/2026, Política de Remuneração aos Acionistas, estatuto art. 43 consolidado em 30/04/2026, FRE item 2.7, MD&A 3T26). O estatuto fixa mínimo de 25% do lucro ajustado e a política, pagamento semestral; não há meta de payout publicada.",
+    "Ações da Caixa Seguridade (CXSE3), comparação: P/L e número de ações não confirmados. Ativo fora da carteira; o RI da Caixa Seguridade traz o release 3T26 em planilha e vídeo na Central de Resultados e não li documento oficial dela. Fica como pista (fonte não oficial), não sustenta recomendação.",
+    "Receita por país: a empresa não informa. O MD&A 3T26, a apresentação e o FRE 2026 V6 não trazem abertura geográfica; a operação é toda no Brasil."
   ],
   "pdfsLidos": [
     {
@@ -273,6 +272,24 @@
       "url": "https://www.bbseguridaderi.com.br/",
       "paginas": "inteiros",
       "lido": "2026-12-26"
+    },
+    {
+      "documento": "Estatuto Social consolidado (30/04/2026)",
+      "url": "https://www.bbseguridaderi.com.br/docs/bb-seguridade-2026-04-30-8fWbrRn7.pdf",
+      "paginas": "29 (capítulo XI lido; art. 43-46)",
+      "lido": "2026-12-26"
+    },
+    {
+      "documento": "ITR 3T26 completo (PDF de 69 páginas do RI), notas 22 e 26 e rol da administração",
+      "url": "https://www.bbseguridaderi.com.br/informacoes-ao-mercado/",
+      "paginas": "notas 22 e 26 lidas; demais por busca",
+      "lido": "2026-12-26"
+    },
+    {
+      "documento": "Pareceres do auditor (ITR 2026 e DFP 2025) e IPE 2026 nos dados abertos da CVM",
+      "url": "https://dados.cvm.gov.br/",
+      "paginas": "CSV",
+      "lido": "2026-12-26"
     }
   ],
   "fontesNaoOficiais": [
@@ -320,6 +337,24 @@
       "resolucao": "Confirmado em documento oficial: Fato Relevante de 18/12/2026 (CA aprovou destinar 100% do lucro líquido de 2026 a dividendos, deduzidos os intercalares do 1S26 e acrescidos dividendos prescritos; pagamento até 60 dias após os resultados).",
       "fonte": "Fato Relevante 18/12/2026",
       "data": "2026-12-26"
+    },
+    {
+      "item": "Notas explicativas 13 a 69 do ITR 3T26",
+      "resolucao": "Lidas as notas 22 (provisões) e 26 (partes relacionadas) e o rol da administração do PDF de 69 páginas do RI. Provisão para perdas prováveis (consolidado, 30/09/2026) R$ 58.042 mil: cíveis R$ 57.596 mil, trabalhistas R$ 392 mil, fiscais R$ 54 mil. Ações fiscais da BB Corretora: 7 ativas, maior de ISSQN em MG (causa inicial R$ 8,3 mi desde 1998). Remuneração do pessoal-chave 9M26: R$ 9.864 mil (9M25: R$ 9.109 mil). Convênio de rateio e ressarcimento com o BB (2012, 20 anos, aditivo de 24/07/2023). Contratos de comercialização com Brasilseg/Aliança do Brasil vão até 30/06/2031, renovável por 5 anos.",
+      "fonte": "ITR 3T26 BB Seguridade (RI), notas 22 e 26",
+      "data": "2026-12-26"
+    },
+    {
+      "item": "Parecer do auditor das DFs",
+      "resolucao": "Dados abertos CVM (parecer ITR 2026 e DFP 2025): KPMG, 'Sem Ressalva' em 31/03, 30/06 e 30/09/2026 e na DFP de 31/12/2025.",
+      "fonte": "dados.cvm.gov.br itr_cia_aberta_parecer_2026 e dfp_cia_aberta_parecer_2025",
+      "data": "2026-12-26"
+    },
+    {
+      "item": "Estatuto após a reforma de 30/04/2026",
+      "resolucao": "Estatuto consolidado de 30/04/2026 lido (art. 43-46): mínimo de 25% do lucro líquido ajustado como dividendo obrigatório, balanços semestrais ou menores permitidos, dividendo não reclamado em 3 anos reverte à companhia.",
+      "fonte": "Estatuto Social (RI, 30/04/2026)",
+      "data": "2026-12-26"
     }
   ],
   "dossie": {
@@ -334,7 +369,7 @@
     },
     "negociacoes": {
       "janela": "dez/2025 a out/2026 (formulário mensal CVM 'Valores Mobiliários Negociados e Detidos', dados abertos VLMO)",
-      "resumo": "Sem compra nem venda do controlador; sem movimento de tesouraria nas linhas do formulário (o cancelamento de 58,6 mi de ações em tesouraria veio por Fato Relevante de 27/03/2026). Diretoria vendeu 4.500 ações no total (R$ 155,5 mil: 500 em 03/12/2025 a R$ 34,97 e 4.000 em 20/03/2026 a R$ 34,50), sem nenhuma compra. Saldos no início de nov/2026: controlador 1.325.000.000; conselho 1.405; diretoria 21.524 ações. Ações do BB (controladora): diretoria comprou 600 ações (R$ 13,7 mil, mar/abr 2026) e membros do conselho do BB venderam 7.000 ações (R$ 147,5 mil, 05/08/2026) e 2.000 em 03/09/2026. Valores pequenos; várias linhas são 'ações de plano de remuneração'.",
+      "resumo": "Sem compra nem venda do controlador; sem movimento de tesouraria nas linhas do formulário (o cancelamento de 58,6 mi de ações em tesouraria veio por Fato Relevante de 27/03/2026). Diretoria vendeu 4.500 ações no total (R$ 155,5 mil: 500 em 03/12/2025 a R$ 34,97 e 4.000 em 20/03/2026 a R$ 34,50), sem nenhuma compra. Saldos no início de nov/2026: controlador 1.325.000.000; conselho 1.405; diretoria 21.524 ações. Ações do BB (controladora): diretoria comprou 600 ações (R$ 13,7 mil, mar/abr 2026) e membros do conselho do BB venderam 7.000 ações (R$ 147,5 mil, 05/08/2026) e 2.000 em 03/09/2026. Valores pequenos; várias linhas são 'ações de plano de remuneração'. Dividendo do 1S26 (oficial): R$ 1,98328467 por ação, payout 84,6%.",
       "leitura": "Sem sinal. Os valores são irrisórios perto do capital e do preço da ação.",
       "fonte": "CVM dados abertos, vlmo_cia_aberta_2025 e 2026 (CNPJ 17.344.597/0001-94 e BB)"
     },
@@ -344,11 +379,11 @@
       "Fato Relevante 27/03/2026: cancelamento de 58.600.000 ações em tesouraria (2,93% do total).",
       "Fato Relevante 03/11/2026 (guidance): resultado operacional ex-juros e ex-holding acima do intervalo; prêmios da Brasilseg revisados de -3% a +2% para -15% a -11% (9M26: -9,2%); reservas PGBL/VGBL +8% a +11% mantido (realizado +12,6%).",
       "Ata CA 07/10/2026: revisão anual da Política de Transações com Partes Relacionadas.",
-      "AGE de 30/04/2026 (reforma estatutária) e atas de abril/2026: baixadas, não lidas nesta rodada; o dividendo mínimo de 25% segue no estatuto vigente conforme o FRE 2026 V6 (item 2.7)."
+      "AGE 30/04/2026 aprovou a reforma do Estatuto; o estatuto consolidado de 30/04/2026 mantém dividendo mínimo de 25% (art. 43, c). Ata do CA de 22/04/2026: revisou as políticas de Anticorrupção e de Privacidade e elegeu Renato Proença Lopes para o Comitê de Auditoria (2026/2029) e Rafael Augusto Sperendio para o Comitê de Transações com Partes Relacionadas (2026/2028)."
     ],
-    "partesRelacionadas": "Comunicados CVM 80 Anexo F em 2026 (26/02, 30/06, 06/07, 14/08): contratos de distribuição e remuneração por % do prêmio/contribuição entre BB Corretora, BB (controlador) e as coligadas Brasilseg/Brasilprev, com exclusividade pelo Acordo de Parceria; aprovados pela Diretoria e pelo Comitê de Transações com Partes Relacionadas, sem participação da contraparte na decisão. É o centro do negócio (bancassurance), não desvio.",
-    "auditor": "KPMG Auditores Independentes, contratada em 11/03/2024 (serviço desde 01/01/2024); honorários de R$ 1.129.686,36 em 2025; 'não houve substituição' e 'não houve discordância'; sem contratação da KPMG para outros serviços (FRE 9.1-9.3, pág. 218). Parecer de auditoria das DFs não lido nesta rodada.",
-    "processos": "FRE 2026 V6, itens 4.4-4.7: dois mandados de segurança tributários antigos (desde 1999) sobre PIS/COFINS, um da Brasilseg (valor da causa R$ 889,8 mi, provisionado R$ 744,6 mi, depositado R$ 776,7 mi; perda 'provável' na COFINS sobre receita operacional, 'possível' sobre receita financeira) e um da Brasilcap (provisionado e depositado R$ 819,8 mi; perda 'possível'; suspenso até o STF julgar o Tema 1.309). Provisão total dos processos relevantes: R$ 1,56 bi (item 4.5). A empresa diz que não tem outras contingências relevantes (4.6 e 4.7). Multas ou processos sancionadores da CVM: nenhum encontrado no FRE nem nos comunicados lidos (não consultei o RAD, bloqueado por verificação).",
+    "partesRelacionadas": "Comunicados CVM 80 Anexo F em 2026 (26/02, 30/06, 06/07, 14/08): contratos de distribuição e remuneração por % do prêmio/contribuição entre BB Corretora, BB (controlador) e as coligadas Brasilseg/Brasilprev, com exclusividade pelo Acordo de Parceria; aprovados pela Diretoria e pelo Comitê de Transações com Partes Relacionadas, sem participação da contraparte na decisão. É o centro do negócio (bancassurance), não desvio. ITR 3T26, nota 26: convênio de rateio e ressarcimento com o BB (2012; aditivo 24/07/2023) para pessoal e estrutura cedidos, valores apurados e pagos todo mês; saldo em caixa no BB R$ 2,37 bi em 30/09/2026; sem empréstimos ao pessoal-chave. Remuneração do pessoal-chave 9M26: R$ 9,86 mi.",
+    "auditor": "KPMG Auditores Independentes, contratada em 11/03/2024; honorários R$ 1.129.686,36 em 2025; sem substituição nem discordância (FRE 9.1-9.3). Relatório do auditor 'Sem Ressalva' no ITR de 31/03, 30/06 e 30/09/2026 e na DFP de 31/12/2025 (dados abertos da CVM).",
+    "processos": "FRE 2026 V6, itens 4.4-4.7: dois mandados de segurança tributários antigos (desde 1999) sobre PIS/COFINS, um da Brasilseg (valor da causa R$ 889,8 mi, provisionado R$ 744,6 mi, depositado R$ 776,7 mi; perda 'provável' na COFINS sobre receita operacional, 'possível' sobre receita financeira) e um da Brasilcap (provisionado e depositado R$ 819,8 mi; perda 'possível'; suspenso até o STF julgar o Tema 1.309). Provisão total dos processos relevantes: R$ 1,56 bi (item 4.5). A empresa diz que não tem outras contingências relevantes (4.6 e 4.7). Multas ou processos sancionadores da CVM: nenhum encontrado no FRE nem nos comunicados lidos (não consultei o RAD, bloqueado por verificação). ITR 3T26, nota 22: provisão de perdas prováveis de R$ 58,0 mi no consolidado (quase tudo cível, de consumidores de seguros e previdência); maior ação fiscal da BB Corretora é um ISSQN em Minas Gerais, causa inicial R$ 8,3 mi, ajuizada em 1998.",
     "politica": "Estatal indireta (BB, controlado pela União). Dois conselheiros vêm do Ministério da Fazenda/Casa Civil e um conselheiro fiscal da Secretaria de Orçamento Federal. Risco real mas publicado: a política de dividendos pode acompanhar a necessidade de caixa do controlador. A Política de Remuneração prevê pagamento semestral, mínimo 25% e atualização pela Selic.",
     "entrevistas": [
       {
@@ -402,5 +437,6 @@
       "Fatos Relevantes e comunicados 2026 (RI)",
       "CVM dados abertos: FRE e VLMO"
     ]
-  }
+  },
+  "pdfsParaODono": []
 }

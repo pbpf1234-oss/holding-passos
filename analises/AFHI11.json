@@ -1597,7 +1597,7 @@
   ],
   "naoConfirmado": [
     "RESOLVIDO: VP de nov/26 pelo informe mensal da CVM (id 1409047, 11/12/2026): R$ 96,4909 (PL R$ 510.322.302,06; 5.288.811 cotas). Com a cota de R$ 93,49 (23/12), P/VP = 0,969. Rendimento de nov: R$ 0,97 pago em 24/11; dez: R$ 0,97 declarado em 14/12 (id 1409581). Relatório gerencial de nov/26 ainda não publicado (o de out saiu em 26/11/2026).",
-    "LTV por CRI: o fundo não informa (procurado em: relatório gerencial out/26 páginas 23 a 38, informe mensal e trimestral, DF 06/2026). O relatório publica garantias resumidas; o detalhe fica no link \"Visualizar operação\", que é externo e não foi aberto.",
+    "PARCIAL: garantias, devedor, emissor, agente fiduciário, taxa e razão de cobertura estão em texto nas páginas oficiais do fundo (afhi11.com.br/operacoes/<cri>; ex.: CRI Assaí, IPCA + 7,62%, alienação fiduciária dos imóveis e razão de cobertura de 202%, base da tabela: março/2025). A tabela de acompanhamento com LTV por série não carrega na leitura automática e a data-base da página é antiga. O fundo não informa LTV por CRI nos PDFs (procurado em: relatório gerencial out/26, informe mensal e trimestral, DF 06/2026, páginas de operação do site).",
     "High Grade/High Yield por CRI: está nos cartões do relatório gerencial (páginas 23 a 38); transcrição por CRI fica para a próxima rodada de leitura de imagem.",
     "Fotos não ligadas: ver fotosOficiais.naoLigadas."
   ],
@@ -1708,9 +1708,18 @@
       "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1373877",
       "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1063730",
       "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1069241",
-      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1409581"
+      "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1409581",
+      "https://www.afhi11.com.br/operacoes/cri-assai"
     ],
     "data": "2026-12-26",
     "autor": "Lastro (Claude Code)"
-  }
+  },
+  "pdfsParaODono": [
+    {
+      "documento": "Tabela de acompanhamento das operações (LTV, razão PMT e saldo devedor por série) nas páginas dos CRIs",
+      "data": "data-base da página: março/2025 (CRI Assaí)",
+      "ondeFica": "https://www.afhi11.com.br/operacoes/ (um link por CRI, os mesmos \"Visualizar operação\" do relatório gerencial)",
+      "porQue": "É a única fonte oficial do LTV por CRI do AFHI11; a tabela é carregada por script e aparece vazia na leitura automática, e a página tem data-base antiga. O dono pode abrir no navegador e salvar a tela dos CRIs de maior peso."
+    }
+  ]
 }
