@@ -1,0 +1,156 @@
+[
+ {
+  "id": "acoes-bancos",
+  "codinome": "Basalto",
+  "preset": "Claude Code",
+  "titulo": "Especialista de Bancos",
+  "cobertura": "BBAS3, BBDC3, ITSA4 (holding com Itaú)"
+ },
+ {
+  "id": "acoes-seguros",
+  "codinome": "Ancora",
+  "preset": "Claude Code",
+  "titulo": "Especialista de Seguros e Previdência",
+  "cobertura": "BBSE3, PSSA3"
+ },
+ {
+  "id": "acoes-eletricas",
+  "codinome": "Faisca",
+  "preset": "Claude Code",
+  "titulo": "Especialista de Energia Elétrica",
+  "cobertura": "CMIG4, EGIE3, ALUP4"
+ },
+ {
+  "id": "acoes-saneamento",
+  "codinome": "Nascente",
+  "preset": "Claude Code",
+  "titulo": "Especialista de Saneamento",
+  "cobertura": "SAPR4"
+ },
+ {
+  "id": "acoes-petroleo",
+  "codinome": "Abismo",
+  "preset": "Claude Code",
+  "titulo": "Especialista de Petróleo e Gás",
+  "cobertura": "PETR4"
+ },
+ {
+  "id": "acoes-mineracao",
+  "codinome": "Hematita",
+  "preset": "Claude Code",
+  "titulo": "Especialista de Mineração e Siderurgia",
+  "cobertura": "VALE3"
+ },
+ {
+  "id": "acoes-papel-celulose",
+  "codinome": "Eucalipto",
+  "preset": "Claude Code",
+  "titulo": "Especialista de Papel e Celulose",
+  "cobertura": "KLBN4"
+ },
+ {
+  "id": "acoes-industria",
+  "codinome": "Turbina",
+  "preset": "Claude Code",
+  "titulo": "Especialista de Bens de Capital e Indústria",
+  "cobertura": "WEGE3"
+ },
+ {
+  "id": "acoes-consumo",
+  "codinome": "Lupulo",
+  "preset": "Claude Code",
+  "titulo": "Especialista de Bebidas e Consumo",
+  "cobertura": "ABEV3"
+ },
+ {
+  "id": "acoes-saude",
+  "codinome": "Pulso",
+  "preset": "Claude Code",
+  "titulo": "Especialista de Saúde",
+  "cobertura": "FLRY3"
+ },
+ {
+  "id": "fii-logistica",
+  "codinome": "Rota",
+  "preset": "Claude Code",
+  "titulo": "Especialista de FIIs de Logística",
+  "cobertura": "HGLG11, BTLG11, HSLG11 (radar LVBI11, incorporado ao HGLG11 em 12/2026)"
+ },
+ {
+  "id": "fii-shoppings",
+  "codinome": "Vitrine",
+  "preset": "Claude Code",
+  "titulo": "Especialista de FIIs de Shoppings",
+  "cobertura": "PMLL11, HGBS11 (radar XPML11)"
+ },
+ {
+  "id": "fii-lajes",
+  "codinome": "Mirante",
+  "preset": "Claude Code",
+  "titulo": "Especialista de FIIs de Lajes Corporativas",
+  "cobertura": "JSRE11, HGRE11"
+ },
+ {
+  "id": "fii-renda-urbana",
+  "codinome": "Esquina",
+  "preset": "Claude Code",
+  "titulo": "Especialista de FIIs de Renda Urbana e Varejo",
+  "cobertura": "RBVA11, ALZR11 (radar HGRU11)"
+ },
+ {
+  "id": "fii-hibridos",
+  "codinome": "Mosaico",
+  "preset": "Claude Code",
+  "titulo": "Especialista de FIIs Híbridos e Multiestratégia",
+  "cobertura": "KNRI11"
+ },
+ {
+  "id": "fii-papel",
+  "codinome": "Lastro",
+  "preset": "Claude Code",
+  "titulo": "Especialista de FIIs de Papel (CRI)",
+  "cobertura": "radar: HGCR11, AFHI11, KNSC11 (IPCA), KNCR11 (CDI)"
+ },
+ {
+  "id": "fii-infra",
+  "codinome": "Ponte",
+  "preset": "Claude Code",
+  "titulo": "Especialista de FI-Infra e Fiagro",
+  "cobertura": "radar: CDII11 (CDI), JURO11 (IPCA), IFRI11 (monitorada, entra se P/VP < 1)"
+ },
+ {
+  "id": "olheiro-acoes",
+  "codinome": "Farol",
+  "preset": "Claude Code",
+  "titulo": "Olheiro de Ações (o que o dono está deixando passar)",
+  "cobertura": "setores em que o dono NÃO tem ação: agro (TTEN3, AGRO3, SLCE3, SOJA3), varejo, tecnologia, construção, transporte e logística, locação, educação, telecom, shoppings listados etc."
+ },
+ {
+  "id": "olheiro-fiis",
+  "codinome": "Bussola",
+  "preset": "Claude Code",
+  "titulo": "Olheiro de FIIs (o que o dono está deixando passar)",
+  "cobertura": "segmentos e fundos que o dono NÃO tem: hospitais, educacional, hotéis, agências, Fiagro, desenvolvimento, fundos de fundos, papel high grade x high yield etc."
+ },
+ {
+  "id": "tributario",
+  "codinome": "Leao",
+  "preset": "Claude Code",
+  "titulo": "Especialista Tributário (Imposto de Renda e DARF)",
+  "cobertura": "imposto_renda.js e testes/imposto_renda.test.js (dono do módulo), aba Imposto de Renda e DARFs do app"
+ },
+ {
+  "id": "tributario-conferente",
+  "codinome": "Fisco",
+  "preset": "Codex",
+  "titulo": "Conferente Tributário (Codex)",
+  "cobertura": "confere o trabalho do Leao no imposto_renda.js e na aba Imposto de Renda"
+ },
+ {
+  "id": "design-app",
+  "codinome": "Paleta",
+  "preset": "Claude Code",
+  "titulo": "Designer do App (interface e experiência)",
+  "cobertura": "visual e usabilidade de todas as telas do PWA (index.html, styles.css, app.js de apresentação)"
+ }
+]

@@ -1,0 +1,95 @@
+# Escritório de gestão da Holding Paulo Passos — organograma (26/12/2026)
+
+Ordem do dono: trabalhar obrigatoriamente com vários agentes especialistas, na construção do app e na gestão da carteira;
+cada especialista estuda a fundo o seu setor (Brasil e mundo), compara nossos ativos com os pares, aponta o que está melhor
+fora da carteira e aprende de uma sessão para outra. Sem economia de tokens.
+
+- Papel de cada um: `especialistas/<id>.md` (o mesmo texto vira o role do card no Maestri e o prompt do robô quando não há Maestri).
+- Memória de cada um: `conhecimento/<id>.md` (lida antes e atualizada depois de cada trabalho; fonte e data em tudo).
+- Entrega: `pareceres/especialistas/<id>_AAAA-MM-DD.md`, terminando com bloco ```json e `## FIM DO PARECER`.
+- Fluxo: especialistas de setor → mesas 02/03 (ações) e 04 (FIIs) consolidam a nota e o valuation → 06 contesta → 01 CEO junta tudo em um parecer só para o dono.
+- Limites: nenhuma ordem de compra/venda; metas de alocação só o dono muda; dica de olheiro é "ficar de olho", nunca entra sozinha no plano; prompt/skill da internet é material de estudo (escrevemos a nossa versão); instalar coisa de terceiro, serviço pago ou chave nova = decisão do dono.
+
+## Quem já existe
+
+| Card | Agente | Modelo | Cobre | Revisado por |
+|---|---|---|---|---|
+| 01 | CEO — orquestrador e consolidador | Claude | despacho, consolidação, integração única de `app.js`/`styles.css`/`sw.js`, publicação | dono |
+| 02 | Mesa Ações — qualitativo (Buffett e Cerrado) | Claude | nota Buffett + Cerrado (17) das 15 ações, consolidando os especialistas de setor | 06 |
+| 03 | Mesa Ações — valuation e quant | Claude | DCF, Bazin, Graham, Fórmula Mágica | 06 + validador |
+| 04 | Mesa FIIs (papel e tijolo) | Claude | Cerrado FIIs (13), P/VP, FFO, trava do Papel, consolidando os especialistas de FII | 06 |
+| 05 | Mesa Macro e Exterior | Claude | juros, câmbio, IPCA, ETFs 20/12/68, renda fixa anticíclica, Bitcoin | 06 |
+| 06 | Advogado do Diabo e Auditoria | Claude | contraponto de toda tese e de toda dica dos olheiros | CEO |
+| 07 | Rigel — engenheiro de dados e cotações | Claude | robôs de dados (cotações, histórico, proventos, CVM/Fundos.NET) | Lince |
+| 08 | Sentinela — QA testador | Claude | testes independentes de tudo que vai ao app | Lince |
+| 09 | Lince — revisor de código | Codex | revisão técnica de todo commit (somente leitura) | CEO |
+
+## Quem é novo (22 especialistas)
+
+| Codinome | Especialista | Modelo | Cobre | Revisado por |
+|---|---|---|---|---|
+| Basalto | Bancos | Claude | BBAS3, BBDC3, ITSA4 | 02/03 + 06 |
+| Ancora | Seguros e previdência | Claude | BBSE3, PSSA3 | 02/03 + 06 |
+| Faisca | Energia elétrica | Claude | CMIG4, EGIE3, ALUP4 | 02/03 + 06 |
+| Nascente | Saneamento | Claude | SAPR4 | 02/03 + 06 |
+| Abismo | Petróleo e gás | Claude | PETR4 (petroleiras do mundo: quem é pioneira, comparação) | 02/03 + 06 |
+| Hematita | Mineração e siderurgia | Claude | VALE3 | 02/03 + 06 |
+| Eucalipto | Papel e celulose | Claude | KLBN4 (mercado mundial de celulose e o ciclo) | 02/03 + 06 |
+| Turbina | Bens de capital e indústria | Claude | WEGE3 | 02/03 + 06 |
+| Lupulo | Bebidas e consumo | Claude | ABEV3 | 02/03 + 06 |
+| Pulso | Saúde | Claude | FLRY3 | 02/03 + 06 |
+| Rota | FIIs de logística | Claude | HGLG11, BTLG11, HSLG11 (+ alerta LVBI11 → HGLG11) | 04 + 06 |
+| Vitrine | FIIs de shoppings | Claude | PMLL11, HGBS11 (radar XPML11) | 04 + 06 |
+| Mirante | FIIs de lajes corporativas | Claude | JSRE11, HGRE11 | 04 + 06 |
+| Esquina | FIIs de renda urbana | Claude | RBVA11, ALZR11 (radar HGRU11) | 04 + 06 |
+| Mosaico | FIIs híbridos e fundos de fundos | Claude | KNRI11 | 04 + 06 |
+| Lastro | FIIs de papel (CRI) | Claude | radar HGCR11, AFHI11, KNSC11, KNCR11 | 04 + 06 |
+| Ponte | FI-Infra e Fiagro | Claude | radar CDII11, JURO11, IFRI11 | 04 + 06 |
+| Farol | Olheiro de ações | Claude | setores em que o dono não tem nada (agro: TTEN3, AGRO3...; varejo, tecnologia, transporte etc.) | 06 + dono decide |
+| Bussola | Olheiro de FIIs | Claude | segmentos que o dono não tem (hospitais, educacional, hotéis, Fiagro, desenvolvimento...) | 06 + dono decide |
+| Leao | Tributário (IR e DARF) | Claude | `imposto_renda.js`, aba Imposto de Renda e DARFs | Fisco |
+| Fisco | Conferente tributário | Codex | confere o Leao com fonte oficial (somente leitura) | CEO |
+| Paleta | Designer do app | Claude | visual e usabilidade de todas as telas (especifica; o CEO integra) | Lince + Sentinela |
+
+Lançamentos: o dono lança no app; o robô de lançamentos aplica; Rigel cuida do robô e da conciliação com o extrato; Sentinela testa; Lince revisa.
+Pesquisa na internet: cada especialista pesquisa o próprio setor (fonte primária, com data); macro e notícias gerais ficam com a 05.
+
+## Cobertura: cada ativo da base tem dono
+
+| Ativo | Classe | Setor / tipo | Especialista |
+|---|---|---|---|
+| BBAS3 | Ações | Bancos | Basalto |
+| BBDC3 | Ações | Bancos | Basalto |
+| ITSA4 | Ações | Bancos (holding) | Basalto |
+| BBSE3 | Ações | Seguros | Ancora |
+| PSSA3 | Ações | Seguros | Ancora |
+| CMIG4 | Ações | Energia elétrica | Faisca |
+| EGIE3 | Ações | Energia elétrica | Faisca |
+| ALUP4 | Ações | Energia elétrica | Faisca |
+| SAPR4 | Ações | Saneamento | Nascente |
+| PETR4 | Ações | Petróleo e gás | Abismo |
+| VALE3 | Ações | Mineração | Hematita |
+| KLBN4 | Ações | Papel e celulose | Eucalipto |
+| WEGE3 | Ações | Bens de capital | Turbina |
+| ABEV3 | Ações | Bebidas | Lupulo |
+| FLRY3 | Ações | Saúde | Pulso |
+| HGLG11 | FII | Logística | Rota |
+| BTLG11 | FII | Logística | Rota |
+| HSLG11 | FII | Logística | Rota |
+| PMLL11 | FII | Shoppings | Vitrine |
+| HGBS11 | FII | Shoppings | Vitrine |
+| JSRE11 | FII | Lajes corporativas | Mirante |
+| HGRE11 | FII | Lajes corporativas | Mirante |
+| RBVA11 | FII | Renda urbana | Esquina |
+| ALZR11 | FII | Renda urbana | Esquina |
+| KNRI11 | FII | Híbrido | Mosaico |
+| HGCR11, AFHI11, KNSC11, KNCR11 (radar) | FII | Papel (CRI) | Lastro |
+| CDII11, JURO11, IFRI11 (radar) | FI-Infra | Infraestrutura | Ponte |
+| XPML11 (radar) | FII | Shoppings | Vitrine |
+| HGRU11 (radar) | FII | Renda urbana | Esquina |
+| Tesouro IPCA+ 2032 | Renda fixa | Tesouro | 05 Macro |
+| GPUS11, GOLD11, MUND11 | Internacional | ETFs da B3 (20/12/68 fixos) | 05 Macro |
+| SPHQ, VOO | Internacional | ETFs no exterior (sem aporte novo) | 05 Macro |
+| BTC | Cripto | Bitcoin | 05 Macro |
+
+Olheiros (Farol e Bussola) ficam fora da tabela: o trabalho deles é achar o que está passando.
