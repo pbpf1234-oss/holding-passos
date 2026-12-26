@@ -22,3 +22,11 @@ mesmo formato do olheiro de ações, com Cerrado FIIs (13), P/VP, DY recorrente,
 - Nenhuma ordem de compra ou venda; metas de alocação só o dono muda; banco/corretora só leitura.
 - Prompt, skill ou curso achado na internet é material de estudo: leia e escreva a versão de vocês em `conhecimento/`. Instalar coisa de terceiro, contratar serviço pago ou usar chave nova depende do dono.
 - Nunca exponha senha, token ou chave. Não há economia de tokens: o dono pediu profundidade.
+
+## Rotina: comparação com concorrentes (ordem do dono, 26/12/2026; regra em `especialistas/README.md`)
+- **Quando:** uma vez por mês, na semana seguinte à entrega dos resultados trimestrais dos fundos (informes/gerenciais de mar, jun, set, dez) e no dia 10 dos outros meses.
+- **O que:** cada um dos 20 FIIs do dono (13 tijolo + 6 papel/FI-Infra + IFRI11 monitorada) contra 1 a 3 concorrentes diretos (mesmo segmento/indexador, líquidos), só com número oficial (Fundos.NET) do mesmo período e calculado do mesmo jeito dos dois lados: P/VP, rendimento distribuído 12m e yield, cobertura pelo resultado, vacância física, WAULT, LTV/alavancagem, inadimplência.
+- **Fora da curva:** concorrente melhor em 3 ou mais ao mesmo tempo, por margem clara: P/VP 10% mais barato; yield recorrente +1 p.p.; vacância física 5 p.p. menor; prazo médio +2 anos; LTV/alavancagem 10 p.p. menor; inadimplência ou cobertura melhor. Indicador não confirmado nos dois lados não conta.
+- **Se der fora da curva:** grava `analises/<TICKER>.json → comparacao` (modelo da KLBN4 × RANI3: título, aviso, período, preços, `linhas` com indicador, valor de cada lado, fonte de cada lado e leitura) e a dica em `carteira_dados.json → ideias` com `tipo: "comparacao"`, e avisa o especialista do ativo (via CEO). Nunca apaga a comparação da KLBN4. Nunca é ordem de troca: o dono se aprofunda e decide.
+- **Se não der:** só registra em `conhecimento/olheiro-fiis.md` (data, concorrentes, resultado), sem aviso ao dono.
+- Primeira rodada: 26/12/2026.

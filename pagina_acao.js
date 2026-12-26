@@ -489,29 +489,86 @@
     const pl = an && Array.isArray(an.pdfsLidos) ? (an.pdfsLidos.find(p => p && urlOk(p.url) && /gerencial|relat/i.test(String(p.documento || ''))) || an.pdfsLidos.find(p => p && urlOk(p.url))) : null;
     return pl ? { url: pl.url, pagina: im && im.foto && im.foto.pagina } : null;
   }
+  // Ficha do imóvel (dono, 26/12/2026): fotos, "sobre" em linguagem simples, locatários em gráfico, contrato e revisional;
+  // fonte fica guardada nos dados (conferência dos especialistas), não na tela. Campo padrão: imoveis[].ficha (ver especialistas/README.md).
+  const pctN = x => { const n = typeof x === 'number' ? x : parseFloat(String(x == null ? '' : x).replace(',', '.')); return isFinite(n) ? n : null; };
+  function locatariosDe(im, cvm) {
+    const fi = im.ficha || {};
+    if (Array.isArray(fi.locatarios) && fi.locatarios.length) return { L: fi.locatarios.map(l => ({ r: l.nome || l.setor || '—', s: l.nome && l.setor ? l.setor : '', p: pctN(l.pct) })), porSetor: fi.locatarios.every(l => !l.nome) };
+    if (Array.isArray(im.locatarios) && im.locatarios.length) return { L: im.locatarios.map(l => typeof l === 'string' ? { r: l, p: null } : { r: l.nome || l.setor || '—', s: [l.setor, l.vencimento ? 'vence ' + l.vencimento : ''].filter(Boolean).join(' · '), p: pctN(l.pctReceitaDoAtivo != null ? l.pctReceitaDoAtivo : l.pctImovel) }), porSetor: false };
+    if (typeof im.locatario === 'string' && im.locatario) return { L: [{ r: im.locatario, p: (im.numLocatarios === 1 || /mono/i.test(im.tipo || '')) ? 100 : null }], porSetor: false };
+    if (typeof im.principaisLojistas === 'string' && im.principaisLojistas.trim()) return { L: [], porSetor: false, rot: 'Principais lojistas', texto: im.principaisLojistas };
+    if (Array.isArray(im.principaisLojistas) && im.principaisLojistas.length) return { L: im.principaisLojistas.map(l => ({ r: typeof l === 'string' ? l : (l.nome || '—'), p: null })), porSetor: false, rot: 'Principais lojistas' };
+    const set = Array.isArray(im.inquilinosPorSetor) && im.inquilinosPorSetor.length ? im.inquilinosPorSetor : cvm && Array.isArray(cvm.inquilinos) ? cvm.inquilinos.map(q => ({ setor: q.setor, pctReceitaImovel: num(q.pctReceitaImovel) ? q.pctReceitaImovel * 100 : null })) : [];
+    if (set.length) return { L: set.map(q => ({ r: txt(q.setor || q.nome || q), p: pctN(q.pctReceitaImovel) })), porSetor: true };
+    return { L: [], porSetor: false };
+  }
+  const NOME_CRI = { codigo: 'Código', devedor: 'Devedor', indexador: 'Indexador', taxa: 'Taxa', pctPl: '% do patrimônio do fundo', pctPL: '% do patrimônio do fundo', saldoMtmRMilhoes: 'Saldo (R$ milhões)', emissor: 'Emissor', risco: 'Situação', ltv: 'LTV (dívida ÷ garantia)', ltvPct: 'LTV (dívida ÷ garantia, %)', vencimento: 'Vencimento', setor: 'Setor', garantias: 'Garantias', tipo: 'Tipo', securitizadora: 'Securitizadora', duration: 'Prazo médio (anos)' };
   function folhaImovel(ctx, i) {
     const { a, an, f } = ctx, im = itensPort(an)[i]; if (!im) return;
-    const papel = ehPapel(a, an), cvm = papel ? null : imovelCVM(f, im, a.ticker), end = papel ? null : enderecoOficial(im, cvm);
-    const NOME = { tipo: 'Tipo', situacao: 'Situação', abl: 'Área bruta locável (m²)', participacao: 'Participação do fundo', tipoContrato: 'Contrato', numLocatarios: 'Número de locatários', operadora: 'Administradora', administradora: 'Administradora', inauguracao: 'Inauguração', numOperacoes: 'Lojas', valorAvaliacaoRS: 'Valor de avaliação', codigo: 'Código', devedor: 'Devedor', setor: 'Setor', indexador: 'Indexador', taxa: 'Taxa', vencimento: 'Vencimento', pctPL: '% do patrimônio', ltv: 'LTV', garantias: 'Garantias', rating: 'Rating', risco: 'Situação de pagamento', duration: 'Duration', vacanciaPct: 'Vacância', vacanciaFinanceiraPct: 'Vacância financeira', ocupacaoPct: 'Ocupação', pctReceita: '% da receita do fundo', pctReceitaFundo: '% da receita do fundo', areaCvm: 'Área no informe da CVM (m²)', vacanciaCvmPct: 'Vacância no informe da CVM', inadimplenciaCvmPct: 'Inadimplência (informe da CVM)', pctReceitaCvm: '% da receita (informe da CVM)', casamentoInformeCvm: 'Como foi casado com o informe da CVM', regiao: 'Região', classe: 'Classe', valorAvaliacao: 'Valor de avaliação' };
-    const rot = k => NOME[k] || (k.charAt(0).toUpperCase() + k.slice(1)).replace(/([a-z])([A-Z])/g, '$1 $2').replace(/ Pct$/, ' (%)').replace(/ Cvm/g, ' (CVM)');
-    const pula = /^(n|locatario|nome|cidade|uf|endereco|enderecoFonte|fonteEndereco|foto|fotoRelatorio|fotoNaPagina|fonte|data|locatarios|locatariosPorImovel|inquilinosPorSetor|lat|lng)$/i;
-    const kv = Object.entries(im).filter(([k, x]) => !pula.test(k) && x != null && x !== '' && typeof x !== 'object').map(([k, x]) => `<div class="pa-kv"><span>${esc(rot(k))}</span><b class="pa-kvt">${k === 'valorAvaliacaoRS' && num(x) ? mi(x / 1e6) : typeof x === 'number' ? nf(x, /pct|vacancia|ocupacao/i.test(k) ? 1 : 0) + (/pct|vacancia|ocupacao/i.test(k) ? '%' : '') : esc(x)}</b></div>`).join('');
-    let loc = '';
-    if (Array.isArray(im.locatarios) && im.locatarios.length) loc = `<ul class="pa-ul">${im.locatarios.map(l => `<li>${esc(typeof l === 'string' ? l : [l.nome, num(l.pctReceita) ? nf(l.pctReceita, 1) + '% da receita' : num(l.pctReceitaDoAtivo) ? nf(l.pctReceitaDoAtivo, 0) + '% do imóvel' : '', l.vencimento ? 'vence ' + l.vencimento : '', l.tipo, l.indice].filter(Boolean).join(' · '))}</li>`).join('')}</ul>`;
-    else if (typeof im.locatarios === 'string' && im.locatarios) loc = `<p>${esc(im.locatarios)}</p>`;
-    else if (typeof im.locatario === 'string' && im.locatario) loc = `<p>${esc(im.locatario)}</p>`;
-    else if (Array.isArray(im.inquilinosPorSetor) && im.inquilinosPorSetor.length) loc = `<p class="sm">${esc(typeof im.locatariosPorImovel === 'string' ? im.locatariosPorImovel : 'O fundo não informa o nome dos locatários deste imóvel.')} Pelo informe da CVM, por setor:</p><ul class="pa-ul">${im.inquilinosPorSetor.map(q => `<li>${esc(txt(q.setor || q.nome || q))}${num(q.pctReceitaImovel) ? ': ' + nf(q.pctReceitaImovel <= 1 ? q.pctReceitaImovel * 100 : q.pctReceitaImovel, 0) + '% da receita do imóvel' : ''}</li>`).join('')}</ul>`;
-    else if (typeof im.locatariosPorImovel === 'string' && im.locatariosPorImovel) loc = `<p class="sm mut">${esc(im.locatariosPorImovel)}</p>`;
-    else if (cvm && Array.isArray(cvm.inquilinos) && cvm.inquilinos.length) loc = `<p class="sm">O fundo não informa o nome dos locatários deste imóvel. Pelo informe da CVM, por setor:</p><ul class="pa-ul">${cvm.inquilinos.map(q => `<li>${esc(q.setor || '—')}: ${num(q.pctReceitaImovel) ? nf(q.pctReceitaImovel * 100, 0) + '% da receita do imóvel' : 'sem dado'}</li>`).join('')}</ul>`;
-    else if (!papel) loc = '<p class="sm mut">O fundo não informa os locatários deste imóvel.</p>';
+    const papel = ehPapel(a, an), cvm = papel ? null : imovelCVM(f, im, a.ticker), end = papel ? null : enderecoOficial(im, cvm), fi = im.ficha || {};
     const rel = relatorioUrl(an, im), mapa = end ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(end) : null;
     const fp = im.foto && im.foto.pagina ? im.foto : im.fotoNaPagina && im.fotoNaPagina.pagina ? im.fotoNaPagina : null;
-    const foto = fp ? `<p class="sm"><b>Foto:</b> página ${esc(String(fp.pagina))} do relatório${fp.legenda ? ' (' + esc(fp.legenda) + ')' : ''}. Toque em "Ver fotos no relatório".</p>` : (!papel ? '<p class="sm mut">Sem foto deste imóvel no relatório.</p>' : '');
-    const body = `${end ? `<p><b>Endereço oficial:</b> ${esc(end)}</p>` : (!papel ? '<p class="sm mut">Endereço: o fundo não informa o endereço completo.</p>' : '')}${kv}
-      ${!papel ? `<div class="pa-h2">Locatários</div>${loc}` : ''}${foto}
-      <div class="pa-btns">${mapa ? `<a class="btn" href="${esc(mapa)}" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a>` : ''}${rel ? `<a class="btn ghost" href="${esc(rel.url + (fp && fp.pagina ? '#page=' + fp.pagina : rel.pagina ? '#page=' + rel.pagina : ''))}" target="_blank" rel="noopener noreferrer">${papel ? 'Ver no relatório' : 'Ver fotos no relatório'}</a>` : ''}</div>
-      ${im.fonte ? `<small class="pa-fonte">Fonte: ${fonteCurta(im.fonte)}${im.data ? ' · ' + esc(txt(im.data)) : ''}</small>` : ''}${end && (im.fonteEndereco || im.enderecoFonte) ? `<small class="pa-fonte">Endereço: ${fonteCurta(im.fonteEndereco || im.enderecoFonte)}</small>` : end && !im.endereco && cvm ? '<small class="pa-fonte">Endereço: informe trimestral da CVM.</small>' : ''}`;
-    const el = sheet((im.nome || im.devedor || im.codigo || 'Ativo') + (im.cidade ? ' · ' + im.cidade + (im.uf ? '/' + im.uf : '') : ''), body, null);
+    let h = '';
+    // 1. Fotos: só arquivos publicados no app (fotos/<TICKER>/...) ou imagem do site oficial (https); sem foto = botão para o relatório
+    const fotos = (Array.isArray(fi.fotos) ? fi.fotos : []).filter(x => x && (/^fotos\/[A-Z0-9]+\/[\w.-]+\.(jpe?g|png|webp)$/i.test(x.src || '') || /^https:\/\//.test(x.url || '')));
+    if (fotos.length) h += `<div class="pa-fotos">${fotos.map(x => `<figure><img src="${esc(x.src || x.url)}" alt="${esc(x.legenda || im.nome || '')}" loading="lazy" onerror="this.closest('figure').remove()">${x.legenda ? `<figcaption>${esc(x.legenda)}</figcaption>` : ''}</figure>`).join('')}</div>`;
+    // 2. Sobre (texto do especialista; sem ele, frase montada só com os números do relatório)
+    if (!papel) {
+      const vac = pctN(im.vacanciaPct != null ? im.vacanciaPct : im.vacanciaFinanceiraPct), rec = pctN(im.pctReceita != null ? im.pctReceita : im.pctReceitaFundo);
+      const auto = [im.tipo ? esc(String(im.tipo).replace(/\s*\([^)]*\)/g, '')) : 'Imóvel', num(im.abl) ? `de ${nf(im.abl, 0)} m²` : '', im.cidade ? `em ${esc(im.cidade)}${im.uf ? '/' + esc(im.uf) : ''}` : ''].filter(Boolean).join(' ') + '.' + (vac != null ? (vac === 0 ? ' Está 100% ocupado.' : ` Ocupação de ${nf(100 - vac, 1)}%.`) : '') + (rec != null ? ` Responde por ${nf(rec, rec < 10 ? 1 : 0)}% da receita do fundo.` : '');
+      h += `<div class="pa-sobre">${fi.sobre ? esc(txt(fi.sobre)) : auto}</div>`;
+      const tiles = [];
+      if (num(im.abl)) tiles.push(['Área locável', nf(im.abl, 0) + ' m²']);
+      if (vac != null) tiles.push(['Ocupação', nf(100 - vac, 1) + '%']);
+      if (rec != null) tiles.push(['Peso na receita do fundo', nf(rec, rec < 10 ? 1 : 0) + '%']);
+      if (num(im.valorAvaliacaoRS)) tiles.push(['Valor de avaliação', mi(im.valorAvaliacaoRS / 1e6)]);
+      else if (num(im.aluguelMensal)) tiles.push(['Aluguel por mês', mi(im.aluguelMensal / 1e6)]);
+      if (tiles.length) h += `<div class="pa-tiles">${tiles.map(([l, v]) => `<div class="pa-tile"><span>${l}</span><b>${v}</b></div>`).join('')}</div>`;
+    }
+    // 3. Locatários em gráfico
+    if (!papel) {
+      const lc = locatariosDe(im, cvm), comP = lc.L.filter(x => x.p != null);
+      h += `<div class="pa-h2 pa-h2s">${lc.rot || (lc.porSetor ? 'Quem ocupa (por setor)' : 'Quem ocupa')}</div>`;
+      if (lc.texto) h += `<p class="sm">${esc(lc.texto)}</p><p class="sm mut">O fundo não publica o peso de cada lojista.</p>`;
+      else if (!lc.L.length) h += '<p class="sm mut">O fundo não divulga quem ocupa este imóvel.</p>';
+      else {
+        if (lc.porSetor) h += '<p class="sm mut">O fundo não divulga os nomes; o peso é por setor.</p>';
+        h += lc.L.slice().sort((x, y) => (y.p || 0) - (x.p || 0)).map(x => `<div class="pa-bar pa-barl"><span>${esc(x.r)}${x.s ? `<small>${esc(x.s)}</small>` : ''}</span><div><i style="width:${x.p != null ? Math.max(2, Math.min(100, x.p)) : 0}%"></i></div><b>${x.p != null ? nf(x.p, 0) + '%' : ''}</b></div>`).join('');
+        if (comP.length && comP.length < lc.L.length) h += '<p class="sm mut">Sem o peso de cada um no relatório.</p>';
+        else if (!comP.length) h += '<p class="sm mut">O relatório não traz o peso de cada locatário neste imóvel.</p>';
+      }
+    }
+    // 4. Contrato e revisional
+    if (!papel) {
+      const c = fi.contrato || {}, tipoC = c.tipo || im.tipoContrato || im.tipicidade || (typeof im.contrato === 'string' ? im.contrato : ''), venc = c.vencimento || im.terminoContrato || im.vencimento, rev = c.revisional || im.revisional, reaj = c.reajuste || im.reajuste;
+      const alu = pctN(c.aluguelM2 != null ? c.aluguelM2 : im.aluguelRsM2), mer = pctN(c.aluguelMercadoM2), linhas = [];
+      if (tipoC) linhas.push(['Tipo de contrato', esc(txt(tipoC))]);
+      if (venc) linhas.push(['Vence', esc(txt(venc))]);
+      if (rev) linhas.push(['Próxima revisão do aluguel', esc(txt(rev))]);
+      if (reaj) linhas.push(['Reajuste', esc(txt(reaj))]);
+      if (num(im.waleAnos || im.wale)) linhas.push(['Prazo médio que falta', nf(im.waleAnos || im.wale, 1) + ' anos']);
+      if (alu != null) linhas.push(['Aluguel hoje', 'R$ ' + nf(alu, 2) + '/m²']);
+      if (mer != null) linhas.push(['Na região', 'R$ ' + nf(mer, 2) + '/m²' + (c.mercadoEstimado ? ' <small class="mut">(estimativa do especialista)</small>' : '')]);
+      h += '<div class="pa-h2 pa-h2s">Contrato e revisão do aluguel</div>';
+      if (linhas.length) h += linhas.map(([l, v]) => `<div class="pa-kv"><span>${l}</span><b class="pa-kvt">${v}</b></div>`).join('');
+      if (alu != null && mer != null) { const d = (mer / alu - 1) * 100; h += `<p class="sm ${d > 5 ? 'up' : ''}">${d > 5 ? `O aluguel está cerca de ${nf(d, 0)}% abaixo da região: há espaço para subir na próxima revisão.` : d < -5 ? `O aluguel está cerca de ${nf(-d, 0)}% acima da região: risco de baixar na revisão.` : 'O aluguel está perto do que se cobra na região.'}</p>`; }
+      if (c.leitura) h += `<p class="sm">${esc(txt(c.leitura))}</p>`;
+      if (!linhas.length && !c.leitura) {
+        const ct = an && an.contratos, rp = ct && Array.isArray(ct.revisionalPorAno) ? ct.revisionalPorAno : null, vp = ct && Array.isArray(ct.vencimentos) ? ct.vencimentos : null;
+        h += '<p class="sm mut">O relatório não abre contrato e revisão por imóvel. No fundo inteiro:</p>';
+        const bar = (L, rot) => L && L.length ? `<p class="sm"><b>${rot}</b></p>${L.map(x => `<div class="pa-bar"><span>${esc(String(x.ano || ''))}</span><div><i style="width:${num(x.pctReceita) ? Math.min(100, x.pctReceita) : 0}%"></i></div><b>${num(x.pctReceita) ? nf(x.pctReceita, 0) + '%' : '—'}</b></div>`).join('')}` : '';
+        h += bar(rp, 'Revisão do aluguel por ano (% da receita)') + bar(vp, 'Vencimento dos contratos (% da receita)') || '';
+        if (!rp && !vp) h += '<p class="sm mut">Sem dado de revisão nem de vencimento.</p>';
+      }
+    }
+    // 5. Endereço e botões; para o Papel, os dados do CRI
+    if (papel) {
+      const pula = /^(n|nome|fonte|data|foto|ficha)$|fonte|cvm|casamento|pagina|observ|diverg|nota/i;
+      h += Object.entries(im).filter(([k, x]) => !pula.test(k) && x != null && x !== '' && typeof x !== 'object').map(([k, x]) => `<div class="pa-kv"><span>${esc(NOME_CRI[k] || rotK(k))}</span><b class="pa-kvt">${typeof x === 'number' ? nf(x, /pct|ltv/i.test(k) ? 1 : 2) + (/pct|ltv/i.test(k) ? '%' : '') : esc(x)}</b></div>`).join('');
+    } else if (end) h += `<p class="sm" style="margin-top:12px"><b>Endereço:</b> ${esc(end)}</p>`;
+    h += `<div class="pa-btns">${mapa ? `<a class="btn" href="${esc(mapa)}" target="_blank" rel="noopener noreferrer">Ver no mapa</a>` : ''}${rel ? `<a class="btn ghost" href="${esc(rel.url + (fp && fp.pagina ? '#page=' + fp.pagina : rel.pagina ? '#page=' + rel.pagina : ''))}" target="_blank" rel="noopener noreferrer">${papel ? 'Ver no relatório' : fotos.length ? 'Relatório' : 'Ver fotos no relatório'}</a>` : ''}</div>`;
+    const el = sheet((im.nome || im.devedor || im.codigo || 'Ativo') + (im.cidade ? ' · ' + im.cidade + (im.uf ? '/' + im.uf : '') : ''), h, null);
     const tk = sheet.tok, aberta = () => !el.hidden && sheet.tok === tk;
     if (navPush) navPush(() => { if (aberta()) { const b = el.querySelector('[data-x]'); if (b) b.click(); } }, aberta);
   }

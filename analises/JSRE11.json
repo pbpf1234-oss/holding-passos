@@ -179,7 +179,23 @@
       ],
       "tipo": "Laje corporativa",
       "data": "2026-11",
-      "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062"
+      "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062",
+      "ficha": {
+        "sobre": "Torre AAA na Berrini, em São Paulo, de 2013, com 56 mil m² e 1.672 vagas. O fundo tem 38% direto e o resto via JSRI, então a carteira toda é dele. Ponto forte: 100% ocupado. Ponto de atenção: tem 18 inquilinos nomeados e o fundo não publica o peso de cada um.",
+        "locatarios": [
+          {
+            "setor": "Seguros",
+            "pct": 14.6
+          },
+          {
+            "setor": "Demais setores",
+            "pct": 85.4
+          }
+        ],
+        "contrato": {
+          "leitura": "O fundo não publica vencimento, revisional nem aluguel por m² deste prédio; no fundo todo, 37% da ABL tem revisional em 2026 e há negociação em ~40 mil m²."
+        }
+      }
     },
     {
       "nome": "Torres Marble e Ebony (Complexo Rochaverá)",
@@ -251,7 +267,35 @@
       ],
       "tipo": "Laje corporativa",
       "data": "2026-11",
-      "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062"
+      "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062",
+      "ficha": {
+        "sobre": "Duas torres AAA na Marginal Pinheiros (Chucri Zaidan), de 2008, com 22,7 mil m² do fundo e 1.064 vagas. É um dos pontos mais fortes da região, com bancos, saúde e tecnologia. Ponto de atenção: 2,6% de vacância e 32 inquilinos sem peso publicado.",
+        "locatarios": [
+          {
+            "setor": "Marble: Saúde",
+            "pct": 17.1,
+            "pctBase": "receita da torre Marble"
+          },
+          {
+            "setor": "Marble: Tecnologia",
+            "pct": 15.0,
+            "pctBase": "receita da torre Marble"
+          },
+          {
+            "setor": "Ebony: Financeiro",
+            "pct": 46.0,
+            "pctBase": "receita da torre Ebony"
+          },
+          {
+            "setor": "Ebony: Seguros",
+            "pct": 13.3,
+            "pctBase": "receita da torre Ebony"
+          }
+        ],
+        "contrato": {
+          "leitura": "O fundo não publica vencimento, revisional nem aluguel por m² deste complexo; vale o quadro do fundo todo (37% da ABL em revisional em 2026)."
+        }
+      }
     },
     {
       "nome": "Ed. Paulista",
@@ -299,7 +343,29 @@
       },
       "tipo": "Laje corporativa",
       "data": "2026-11",
-      "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062"
+      "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062",
+      "ficha": {
+        "sobre": "Prédio AA na Avenida Paulista, reformado em 2012, com 26 mil m² 100% do fundo, 100% ocupado e 15 inquilinos nomeados. Ponto forte: as renovações de nov/26 vieram com aumento forte. Ponto de atenção: Saúde pesa 21% e Energia 11% da receita, sem peso por inquilino.",
+        "locatarios": [
+          {
+            "setor": "Saúde",
+            "pct": 21.3
+          },
+          {
+            "setor": "Energia",
+            "pct": 11.0
+          },
+          {
+            "setor": "Demais setores",
+            "pct": 67.7
+          }
+        ],
+        "contrato": {
+          "vencimento": "1º andar: renovado por 5 anos; 10º andar: renovado por 10 anos (nov/2026)",
+          "revisional": "renovações já feitas em nov/2026",
+          "leitura": "ISCP renovou com cerca de +17% no aluguel e Arthrex com +76% sobre o valor anterior: sinal de que o aluguel antigo estava bem abaixo do mercado e há espaço para subir nas próximas revisões."
+        }
+      }
     },
     {
       "nome": "Ed. W Torre Nações Unidas III (WT NU III)",
@@ -333,7 +399,23 @@
       },
       "tipo": "Laje corporativa",
       "data": "2026-11",
-      "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062"
+      "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062",
+      "ficha": {
+        "sobre": "Torre AAA de 2013 em Pinheiros, perto da estação Pinheiros, com 15,9 mil m² (64% do prédio é do fundo) e 436 vagas. Está 100% ocupada, com dois inquilinos (Allianz e CloudWalk). Ponto de atenção: concentração alta, o setor de Seguros responde por 78% da receita.",
+        "locatarios": [
+          {
+            "setor": "Seguros",
+            "pct": 77.8
+          },
+          {
+            "setor": "Demais",
+            "pct": 22.2
+          }
+        ],
+        "contrato": {
+          "leitura": "Segundo o gestor, a Torre III já aluga entre R$ 140 e R$ 170 por m², bem acima das Torres I e II vizinhas, que entraram a R$ 84: mostra o espaço de alta quando os contratos antigos são revistos."
+        }
+      }
     },
     {
       "nome": "Ed. Praia de Botafogo 440",
@@ -359,7 +441,23 @@
       "fotoObs": "O relatório não traz foto deste imóvel.",
       "tipo": "Laje corporativa",
       "data": "2026-11",
-      "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062"
+      "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062",
+      "ficha": {
+        "sobre": "Pequeno prédio em Botafogo, no Rio de Janeiro, com 717 m², é o único imóvel do fundo fora de São Paulo e vale menos de 1% do patrimônio. Está 100% ocupado por dois inquilinos.",
+        "locatarios": [
+          {
+            "setor": "Advocacia",
+            "pct": 58.1
+          },
+          {
+            "setor": "Telecomunicações",
+            "pct": 41.9
+          }
+        ],
+        "contrato": {
+          "leitura": "O fundo não publica vencimento, revisional nem aluguel por m² deste prédio; o peso dele é irrelevante no resultado."
+        }
+      }
     },
     {
       "nome": "WT Morumbi, Ala B (via JSRI)",
@@ -408,7 +506,19 @@
       ],
       "tipo": "Laje corporativa",
       "data": "2026-11",
-      "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062"
+      "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062",
+      "ficha": {
+        "sobre": "Maior prédio da carteira consolidada (18% da ABL): torre AAA de 2015 na Chucri Zaidan, com 35 mil m² e 1.190 vagas, comprada em dez/25 pelo JSRI, do qual o fundo tem a cota subordinada. Ponto forte: único da região com acesso pela Marginal e pela Chucri Zaidan. Ponto fraco: vacância física de 14,5%.",
+        "locatarios": [
+          {
+            "setor": "Demais setores",
+            "pct": 100
+          }
+        ],
+        "contrato": {
+          "leitura": "Há ~3.000 m² em negociação avançada que podem baixar a vacância de 14,5% para cerca de 8,1%. O aluguel por m² e a data de revisional não são publicados; o gestor informa só cap rate de compra de 10,7%."
+        }
+      }
     },
     {
       "nome": "Work Bela Cintra (via JSRI)",
@@ -439,7 +549,14 @@
       },
       "tipo": "Laje corporativa",
       "data": "2026-11",
-      "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062"
+      "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062",
+      "ficha": {
+        "sobre": "Prédio A de 2016, perto da Paulista, com 4,7 mil m² e 108 vagas, comprado em dez/25 pelo JSRI. Está 100% ocupado desde 2018 e um único inquilino fica com 17 dos 18 conjuntos. Ponto forte: renda estável. Ponto fraco: dependência de um inquilino.",
+        "locatarios": [],
+        "contrato": {
+          "leitura": "O gestor informa cap rate de compra de 10,4% e preço de R$ 13.000 por m². Vencimento e revisional não são publicados."
+        }
+      }
     },
     {
       "nome": "WT Nações Unidas I e II (via JSRI)",
@@ -485,7 +602,22 @@
       ],
       "tipo": "Laje corporativa",
       "data": "2026-11",
-      "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062"
+      "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1418062",
+      "ficha": {
+        "sobre": "Duas torres AA em Pinheiros (Marginal, perto do metrô e da CPTM), com 38,4 mil m² e 996 vagas, compradas em jul/26 pelo JSRI. Estão 100% ocupadas, com inquilinos como Dasa, Thomson Reuters, Itaú e Accor. Ponto de atenção: ainda restam R$ 312 mi a pagar da compra, com vencimento por volta de jan/27.",
+        "locatarios": [
+          {
+            "setor": "Demais setores",
+            "pct": 100
+          }
+        ],
+        "contrato": {
+          "aluguelM2": 84,
+          "aluguelMercadoM2": 168,
+          "mercadoEstimado": false,
+          "leitura": "Foram compradas com aluguel inicial de R$ 84 por m², metade da média de R$ 168 de Pinheiros que o gestor cita: a compra aposta na alta do aluguel quando os contratos forem revistos. Datas de revisional não são publicadas."
+        }
+      }
     }
   ],
   "contratos": {

@@ -341,6 +341,13 @@
         "fonte": "Informe trimestral da CVM de 30/09/2026 (versão 2, entregue em 13/11/2026), campo de setor por imóvel, via fundamentos/LVBI11.json",
         "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/",
         "data": "2026-09-30"
+      },
+      "ficha": {
+        "sobre": "Galpão logístico classe A na Rodovia Fernão Dias (BR-381), em Extrema (MG), na rota entre São Paulo e Belo Horizonte, com 122 mil m² de área locável. É o maior imóvel da carteira (24,9% da receita) e estava 100% ocupado em nov/26. Ponto de atenção: o prazo médio dos contratos é de 2,1 anos e há uma saída mapeada (ArcelorMittal, fev/27, cerca de 3.340 m²). Desde 14/12/2026 o imóvel integra a carteira do HGLG11, que incorporou o LVBI11.",
+        "contrato": {
+          "vencimento": "prazo médio de 2,1 anos (sem data de vencimento publicada por imóvel)",
+          "leitura": "Prazo médio de 2,1 anos: o imóvel entra em renovações nos próximos anos; a saída da ArcelorMittal em fev/27 é o ponto a acompanhar."
+        }
       }
     },
     {
@@ -366,7 +373,14 @@
       "cidade": null,
       "enderecoOficial": null,
       "veiculo": "SBC Fundo de Investimento Imobiliário - RL (FII detido 100% pelo LVBI11, gerido pelo mesmo gestor). Valor de R$ 286,7 milhões em 30/06/2026 (demonstração financeira, páginas 14-15 do PDF).",
-      "enderecoNota": "o fundo não informa a cidade nem o endereço do SBC em nenhum documento oficial lido (procurado em: relatórios gerenciais set/26 e nov/26, informes CVM mensal/trimestral/anual, demonstrações financeiras de 30/06/2026, fatos relevantes). Pista de fonte NÃO OFICIAL (Mercado&Consumo / Estadão Conteúdo, 28/12/2023): galpão built-to-suit em São Bernardo do Campo/SP, inquilino Scania, contrato até 2036, área de 65 mil m2; o \"Scania 15% da receita\" do relatório (gráficos) bate com o SBC 15,0%, mas essa ligação de nomes é inferência do Rota, não documento do fundo."
+      "enderecoNota": "o fundo não informa a cidade nem o endereço do SBC em nenhum documento oficial lido (procurado em: relatórios gerenciais set/26 e nov/26, informes CVM mensal/trimestral/anual, demonstrações financeiras de 30/06/2026, fatos relevantes). Pista de fonte NÃO OFICIAL (Mercado&Consumo / Estadão Conteúdo, 28/12/2023): galpão built-to-suit em São Bernardo do Campo/SP, inquilino Scania, contrato até 2036, área de 65 mil m2; o \"Scania 15% da receita\" do relatório (gráficos) bate com o SBC 15,0%, mas essa ligação de nomes é inferência do Rota, não documento do fundo.",
+      "ficha": {
+        "sobre": "Galpão logístico classe A (relatório usa a sigla SBC, sem informar a cidade) com 65 mil m² de área locável e 15,0% da receita. É o contrato mais longo da carteira (prazo médio de 9,1 anos), o que dá previsibilidade de receita; o contraponto é pouco espaço para renegociar aluguel no curto prazo. Desde 14/12/2026 integra a carteira do HGLG11, que incorporou o LVBI11.",
+        "contrato": {
+          "vencimento": "prazo médio de 9,1 anos (sem data de vencimento publicada por imóvel)",
+          "leitura": "Prazo médio de 9,1 anos: renda travada por muito tempo, com pouca chance de revisão do aluguel no curto prazo."
+        }
+      }
     },
     {
       "nome": "Aratu",
@@ -409,7 +423,14 @@
         "data": "2026-06-30 (protocolo de 2026-10/11)"
       },
       "ufNota": "UF pela demonstração financeira de 30/06/2026 (Simões Filho/BA). O relatório gerencial não nomeia o estado; o 4o estado do mapa (13% da receita) só é ligado a Bahia por inferência do Rota, porque Aratu é o único imóvel que sobra.",
-      "sociedade": "SPE Aratulog Armazenagem S.A. (LVBI11 com 70%)"
+      "sociedade": "SPE Aratulog Armazenagem S.A. (LVBI11 com 70%)",
+      "ficha": {
+        "sobre": "Galpão logístico classe A em Simões Filho (BA), região metropolitana de Salvador; o fundo detém 70% do imóvel (71.697 m² de área locável) e 12,8% da receita. Ponto forte: avaliação subiu 6,7% em nov/26 por melhora comercial da região e potencial de aumento do aluguel. Ponto fraco: Bahia é mercado menos líquido que o eixo de São Paulo. Desde 14/12/2026 integra a carteira do HGLG11, que incorporou o LVBI11.",
+        "contrato": {
+          "vencimento": "prazo médio de 3,1 anos (sem data de vencimento publicada por imóvel)",
+          "leitura": "Avaliação subiu 6,7% em nov/26 citando potencial de alta nos preços de locação da região; prazo médio de 3,1 anos."
+        }
+      }
     },
     {
       "nome": "Jandira",
@@ -450,6 +471,20 @@
         "fonte": "Informe trimestral da CVM de 30/09/2026 (versão 2, entregue em 13/11/2026), campo de setor por imóvel, via fundamentos/LVBI11.json",
         "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/",
         "data": "2026-09-30"
+      },
+      "ficha": {
+        "sobre": "Galpão logístico classe A na Grande São Paulo (Jandira, SP), com 45,6 mil m² de área locável e 11,0% da receita; é o mais caro por m² depois de Pirituba (avaliação de R$ 4.346/m²). Ponto forte: localização próxima da capital. Ponto de atenção: prazo médio de apenas 0,2 ano, ou seja, os contratos estão perto do fim e a renovação está pendente. Desde 14/12/2026 integra a carteira do HGLG11, que incorporou o LVBI11.",
+        "contrato": {
+          "vencimento": "perto do fim (prazo médio de 0,2 anos; estimativa pelo prazo médio, sem data publicada)",
+          "leitura": "Contratos perto do fim (prazo médio de 0,2 ano): a renovação é o momento de reajustar o aluguel, para cima ou para baixo."
+        },
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Logística",
+            "pct": 100
+          }
+        ]
       }
     },
     {
@@ -483,7 +518,21 @@
         "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/",
         "data": "2026-09-30"
       },
-      "fotoNota": "o fundo não pública foto deste imóvel (procurado em: relatórios gerenciais nov/25, set/26 e nov/26, que repetem as mesmas 5 imagens da página de carteira; carta e material de apoio da fusão de dez/2025 e dez/2026, só gráficos; material \"Patria Real Estate\" de 11/12/2026, fotos de galpões sem legenda de imóvel, não ligadas por falta de certeza)."
+      "fotoNota": "o fundo não pública foto deste imóvel (procurado em: relatórios gerenciais nov/25, set/26 e nov/26, que repetem as mesmas 5 imagens da página de carteira; carta e material de apoio da fusão de dez/2025 e dez/2026, só gráficos; material \"Patria Real Estate\" de 11/12/2026, fotos de galpões sem legenda de imóvel, não ligadas por falta de certeza).",
+      "ficha": {
+        "sobre": "Galpão logístico classe A em Betim (MG), na região metropolitana de Belo Horizonte, com 53,6 mil m² de área locável e 10,9% da receita. Segundo o informe da CVM, o único setor do imóvel é e-commerce. Ponto forte: prazo médio de 3,6 anos e 100% ocupado; ponto fraco: dependência de um único setor. Desde 14/12/2026 integra a carteira do HGLG11, que incorporou o LVBI11.",
+        "contrato": {
+          "vencimento": "prazo médio de 3,6 anos (sem data de vencimento publicada por imóvel)",
+          "leitura": "Prazo médio de 3,6 anos, sem vencimento imediato."
+        },
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "E-commerce",
+            "pct": 100
+          }
+        ]
+      }
     },
     {
       "nome": "Araucária",
@@ -517,7 +566,21 @@
         "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/",
         "data": "2026-09-30"
       },
-      "fotoNota": "o fundo não pública foto deste imóvel (procurado em: relatórios gerenciais nov/25, set/26 e nov/26, que repetem as mesmas 5 imagens da página de carteira; carta e material de apoio da fusão de dez/2025 e dez/2026, só gráficos; material \"Patria Real Estate\" de 11/12/2026, fotos de galpões sem legenda de imóvel, não ligadas por falta de certeza)."
+      "fotoNota": "o fundo não pública foto deste imóvel (procurado em: relatórios gerenciais nov/25, set/26 e nov/26, que repetem as mesmas 5 imagens da página de carteira; carta e material de apoio da fusão de dez/2025 e dez/2026, só gráficos; material \"Patria Real Estate\" de 11/12/2026, fotos de galpões sem legenda de imóvel, não ligadas por falta de certeza).",
+      "ficha": {
+        "sobre": "Galpão logístico classe A em Araucária (PR), região metropolitana de Curitiba, com 48,5 mil m² de área locável e 9,2% da receita. Segundo o informe da CVM, o único setor do imóvel é e-commerce. Ponto de atenção: prazo médio de 0,4 ano, com contratos perto do fim e renovação pendente. Desde 14/12/2026 integra a carteira do HGLG11, que incorporou o LVBI11.",
+        "contrato": {
+          "vencimento": "perto do fim (prazo médio de 0,4 anos; estimativa pelo prazo médio, sem data publicada)",
+          "leitura": "Contratos perto do fim (prazo médio de 0,4 ano): a renovação define se o aluguel sobe ou cede."
+        },
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "E-commerce",
+            "pct": 100
+          }
+        ]
+      }
     },
     {
       "nome": "Mauá",
@@ -562,7 +625,21 @@
         "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/",
         "data": "2026-09-30"
       },
-      "fotoNota": "o fundo não pública foto deste imóvel (procurado em: relatórios gerenciais nov/25, set/26 e nov/26, que repetem as mesmas 5 imagens da página de carteira; carta e material de apoio da fusão de dez/2025 e dez/2026, só gráficos; material \"Patria Real Estate\" de 11/12/2026, fotos de galpões sem legenda de imóvel, não ligadas por falta de certeza)."
+      "fotoNota": "o fundo não pública foto deste imóvel (procurado em: relatórios gerenciais nov/25, set/26 e nov/26, que repetem as mesmas 5 imagens da página de carteira; carta e material de apoio da fusão de dez/2025 e dez/2026, só gráficos; material \"Patria Real Estate\" de 11/12/2026, fotos de galpões sem legenda de imóvel, não ligadas por falta de certeza).",
+      "ficha": {
+        "sobre": "Galpão logístico classe A em Mauá (SP), no ABC paulista, com 29,8 mil m² de área locável e 6,2% da receita. Segundo o informe da CVM, o inquilino é do setor alimentício (100% da receita do imóvel). Ponto forte: região consolidada e prazo médio de 4,0 anos; ponto fraco: um único setor. Desde 14/12/2026 integra a carteira do HGLG11, que incorporou o LVBI11.",
+        "contrato": {
+          "vencimento": "prazo médio de 4,0 anos (sem data de vencimento publicada por imóvel)",
+          "leitura": "Prazo médio de 4,0 anos; avaliação subiu 4,4% em nov/26 citando potencial de alta nos preços de locação da região."
+        },
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Alimentício",
+            "pct": 100
+          }
+        ]
+      }
     },
     {
       "nome": "Cajamar",
@@ -595,7 +672,31 @@
         "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/",
         "data": "2026-09-30"
       },
-      "fotoNota": "o fundo não pública foto deste imóvel (procurado em: relatórios gerenciais nov/25, set/26 e nov/26, que repetem as mesmas 5 imagens da página de carteira; carta e material de apoio da fusão de dez/2025 e dez/2026, só gráficos; material \"Patria Real Estate\" de 11/12/2026, fotos de galpões sem legenda de imóvel, não ligadas por falta de certeza)."
+      "fotoNota": "o fundo não pública foto deste imóvel (procurado em: relatórios gerenciais nov/25, set/26 e nov/26, que repetem as mesmas 5 imagens da página de carteira; carta e material de apoio da fusão de dez/2025 e dez/2026, só gráficos; material \"Patria Real Estate\" de 11/12/2026, fotos de galpões sem legenda de imóvel, não ligadas por falta de certeza).",
+      "ficha": {
+        "sobre": "Galpão logístico classe A na Rodovia Anhanguera (km 43), em Cajamar (SP), um dos polos logísticos da Grande São Paulo, com cerca de 34 mil m² de área locável e 6,1% da receita. Tem mais de um inquilino, de setores farmacêutico, logística e energia. Ponto forte: prazo médio de 5,6 anos e localização; ponto fraco: peso pequeno na carteira. Desde 14/12/2026 integra a carteira do HGLG11, que incorporou o LVBI11.",
+        "contrato": {
+          "vencimento": "prazo médio de 5,6 anos (sem data de vencimento publicada por imóvel)",
+          "leitura": "Prazo médio de 5,6 anos, sem vencimento imediato."
+        },
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Farmacêutica",
+            "pct": 44.66
+          },
+          {
+            "nome": null,
+            "setor": "Energia",
+            "pct": 28.77
+          },
+          {
+            "nome": null,
+            "setor": "Logística",
+            "pct": 26.57
+          }
+        ]
+      }
     },
     {
       "nome": "Pirituba",
@@ -639,7 +740,21 @@
         "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/",
         "data": "2026-09-30"
       },
-      "fotoNota": "o fundo não pública foto deste imóvel (procurado em: relatórios gerenciais nov/25, set/26 e nov/26, que repetem as mesmas 5 imagens da página de carteira; carta e material de apoio da fusão de dez/2025 e dez/2026, só gráficos; material \"Patria Real Estate\" de 11/12/2026, fotos de galpões sem legenda de imóvel, não ligadas por falta de certeza)."
+      "fotoNota": "o fundo não pública foto deste imóvel (procurado em: relatórios gerenciais nov/25, set/26 e nov/26, que repetem as mesmas 5 imagens da página de carteira; carta e material de apoio da fusão de dez/2025 e dez/2026, só gráficos; material \"Patria Real Estate\" de 11/12/2026, fotos de galpões sem legenda de imóvel, não ligadas por falta de certeza).",
+      "ficha": {
+        "sobre": "Galpão logístico classe A no bairro de Pirituba, na capital paulista, com 12,3 mil m² de área locável e 3,8% da receita. É o imóvel mais caro por m² da carteira (avaliação de R$ 6.110/m²) por estar dentro da cidade, perto do consumidor final. O inquilino é do setor de bens de capital (100%); o porte pequeno limita o peso no fundo. Desde 14/12/2026 integra a carteira do HGLG11, que incorporou o LVBI11.",
+        "contrato": {
+          "vencimento": "prazo médio de 4,2 anos (sem data de vencimento publicada por imóvel)",
+          "leitura": "Prazo médio de 4,2 anos; avaliação subiu 1,7% em nov/26."
+        },
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Bens de capital",
+            "pct": 100
+          }
+        ]
+      }
     }
   ],
   "naoConfirmadoImovel": "O relatório gerencial não abre os inquilinos por imóvel (só o total do fundo, página 13); o campo locatarios[] segue omitido nos imóveis: o fundo não informa (procurado em: relatórios gerenciais, informes da CVM, demonstrações de 30/06/2026). Em Extrema e Aratu há só nomes citados em movimentações (locatariosCitados). Resolvido em 26/12/2026: cidade, UF e endereço de 8 dos 9 imóveis (demonstração financeira de 30/06/2026, KPMG, protocolo 1378768) e setor por imóvel (informe trimestral). SBC: o fundo não informa cidade/endereço.",

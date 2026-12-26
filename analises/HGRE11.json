@@ -148,6 +148,18 @@
         "pagina": 19,
         "legenda": "Chucri Zaidan (p. 19 do relatório)",
         "arquivo": "p19_Image226.jpg"
+      },
+      "ficha": {
+        "sobre": "Prédio A na Chucri Zaidan, em São Paulo, com 22,8 mil m² e 100% do fundo, 100% ocupado por uma empresa de telecomunicação. Ponto forte: contrato com prazo médio de 4,6 anos. Ponto fraco: um só inquilino.",
+        "locatarios": [
+          {
+            "setor": "Telecomunicações",
+            "pct": 100
+          }
+        ],
+        "contrato": {
+          "tipo": "típico"
+        }
       }
     },
     {
@@ -174,6 +186,22 @@
         "pagina": 19,
         "legenda": "Martiniano (p. 19 do relatório)",
         "arquivo": "p19_Image227.jpg"
+      },
+      "ficha": {
+        "sobre": "Prédio A na região da Paulista, com 20 mil m² e 100% do fundo, 96% da receita vem de saúde. Vacância física de 3,7% e prazo médio de 5,7 anos. Há um processo sobre a documentação municipal do prédio, de valor pequeno.",
+        "locatarios": [
+          {
+            "setor": "Saúde",
+            "pct": 95.7
+          },
+          {
+            "setor": "Demais",
+            "pct": 4.3
+          }
+        ],
+        "contrato": {
+          "tipo": "típico"
+        }
       }
     },
     {
@@ -200,6 +228,22 @@
         "pagina": 19,
         "legenda": "Sêneca (p. 19 do relatório)",
         "arquivo": "p19_Image225.jpg"
+      },
+      "ficha": {
+        "sobre": "Prédio AAA em Santana, Zona Norte de São Paulo, com 27 mil m² e 100% do fundo, 94,5% da receita de tecnologia da informação. Prazo médio de 6,7 anos e vacância de 1,9%. Ponto de atenção: região fora dos eixos prime.",
+        "locatarios": [
+          {
+            "setor": "Tecnologia da informação",
+            "pct": 94.5
+          },
+          {
+            "setor": "Demais",
+            "pct": 5.5
+          }
+        ],
+        "contrato": {
+          "tipo": "típico"
+        }
       }
     },
     {
@@ -226,6 +270,19 @@
         "pagina": 19,
         "legenda": "Paulista Star (p. 19 do relatório)",
         "arquivo": "p19_Image228.jpg"
+      },
+      "ficha": {
+        "sobre": "Prédio A na Alameda Campinas, perto da Paulista, com 13,7 mil m² e 100% do fundo, alugado a uma empresa de viagens. O prazo médio é só 0,3 ano: o contrato está perto do vencimento, o ponto que mais merece atenção.",
+        "locatarios": [
+          {
+            "setor": "Viagens",
+            "pct": 100
+          }
+        ],
+        "contrato": {
+          "tipo": "típico",
+          "leitura": "Prazo médio de 0,3 ano: renovação ou saída muda o resultado do prédio em breve."
+        }
       }
     },
     {
@@ -252,6 +309,15 @@
         "pagina": 20,
         "legenda": "IPO (p. 20 do relatório; imagem tem aspecto de projeção/render, não de foto)",
         "arquivo": "p20_Image259.jpg"
+      },
+      "ficha": {
+        "sobre": "Prédio A novo no Itaim Bibi (Faria Lima), entregue em out/26, com 5,8 mil m². Está vago e o vendedor garante renda mínima de R$ 205 por m² por 12 meses. Ponto forte: endereço prime. Ponto fraco: depende de alugar.",
+        "locatarios": [],
+        "contrato": {
+          "tipo": "típico",
+          "aluguelM2": 205,
+          "leitura": "O aluguel de R$ 205 por m² é a renda mínima garantida por 12 meses, não aluguel de inquilino; depois disso depende da locação."
+        }
       }
     },
     {
@@ -277,6 +343,64 @@
         "pagina": 20,
         "legenda": "JMA (p. 20 do relatório)",
         "arquivo": "p20_Image257.jpg"
+      },
+      "ficha": {
+        "sobre": "Prédio A em Pinheiros, comprado em nov/26 por R$ 205 mi, com 7,6 mil m², 100% locado a 9 inquilinos, como Playtech, Paladium e Open Finance. Ponto forte: contratos até 2035. Ponto de atenção: Playtech e Paladium juntas ocupam 46% da área.",
+        "locatarios": [
+          {
+            "nome": "Playtech",
+            "setor": "Tecnologia/jogos",
+            "pct": 28,
+            "pctBase": "área"
+          },
+          {
+            "nome": "Paladium",
+            "setor": "Serviços",
+            "pct": 18,
+            "pctBase": "área"
+          },
+          {
+            "nome": "Open Finance",
+            "setor": "Financeiro",
+            "pct": 9,
+            "pctBase": "área"
+          },
+          {
+            "nome": "Grupo Entain",
+            "setor": "Jogos",
+            "pct": 9,
+            "pctBase": "área"
+          },
+          {
+            "nome": "Canary VC",
+            "setor": "Gestão de investimentos",
+            "pct": 9,
+            "pctBase": "área"
+          },
+          {
+            "nome": "Alta Vista",
+            "pct": 9,
+            "pctBase": "área"
+          },
+          {
+            "nome": "NetBiis",
+            "setor": "Tecnologia",
+            "pct": 9,
+            "pctBase": "área"
+          },
+          {
+            "nome": "Azos Seguros",
+            "setor": "Seguros",
+            "pct": 8,
+            "pctBase": "área"
+          }
+        ],
+        "contrato": {
+          "tipo": "típico",
+          "vencimento": "contratos entre 2030 e 2035",
+          "aluguelM2": 179,
+          "leitura": "Aluguel de R$ 179 por m². O gestor informa que 73% da receita vence a partir de 2031, o que dá previsibilidade; o aluguel está abaixo dos R$ 205 do IPO, ao lado."
+        }
       }
     },
     {
@@ -303,6 +427,34 @@
         "pagina": 20,
         "legenda": "Berrini One (p. 20 do relatório)",
         "arquivo": "p20_Image256.jpg"
+      },
+      "ficha": {
+        "sobre": "Prédio AA na Berrini, com 6 mil m² (21% do prédio é do fundo), 100% ocupado, com energia, seguros, logística, alimentação e mídia. Prazo médio de 1,8 ano: perto da renovação.",
+        "locatarios": [
+          {
+            "setor": "Energia",
+            "pct": 25.7
+          },
+          {
+            "setor": "Alimentação",
+            "pct": 25.6
+          },
+          {
+            "setor": "Seguros",
+            "pct": 22.3
+          },
+          {
+            "setor": "Logística",
+            "pct": 15.8
+          },
+          {
+            "setor": "Mídia",
+            "pct": 10.5
+          }
+        ],
+        "contrato": {
+          "tipo": "típico"
+        }
       }
     },
     {
@@ -323,7 +475,43 @@
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407805 (página 19)",
       "data": "2026-11",
       "pctReceitaContratada": 4.2,
-      "fotoObs": "O relatório não traz foto deste imóvel."
+      "fotoObs": "O relatório não traz foto deste imóvel.",
+      "ficha": {
+        "sobre": "Prédio B no Leblon, no Rio de Janeiro, comprado em nov/26 por R$ 100 mi, com 2,6 mil m² e 7 inquilinos. Ponto forte: aluguel alto, R$ 250 por m². Ponto de atenção: 61% da receita entra em revisional em 2026 e a energia pesa 63%.",
+        "locatarios": [
+          {
+            "setor": "Energia",
+            "pct": 63,
+            "pctBase": "conforme o fato relevante"
+          },
+          {
+            "setor": "Gestora",
+            "pct": 13,
+            "pctBase": "conforme o fato relevante"
+          },
+          {
+            "setor": "Advocacia",
+            "pct": 13,
+            "pctBase": "conforme o fato relevante"
+          },
+          {
+            "setor": "Resseguros",
+            "pct": 7,
+            "pctBase": "conforme o fato relevante"
+          },
+          {
+            "setor": "Música",
+            "pct": 5,
+            "pctBase": "conforme o fato relevante"
+          }
+        ],
+        "contrato": {
+          "tipo": "típico",
+          "aluguelM2": 250,
+          "revisional": "2026 (61% da receita)",
+          "leitura": "Prazo médio de 3,7 anos e 61% da receita em revisional em 2026: pode subir ou cair conforme o aluguel de mercado do Leblon."
+        }
+      }
     },
     {
       "nome": "Módulo Rebouças",
@@ -348,6 +536,22 @@
         "pagina": 20,
         "legenda": "Módulo Rebouças (p. 20 do relatório)",
         "arquivo": "p20_Image258.jpg"
+      },
+      "ficha": {
+        "sobre": "Prédio A em Pinheiros, onde o fundo tem 68% (compra em duas etapas), 100% alugado ao Nubank (Nu Pagamentos) com contrato renovado até 2030. Ponto forte: inquilino de peso. Ponto fraco: um só inquilino.",
+        "locatarios": [
+          {
+            "nome": "Nu Pagamentos",
+            "setor": "Fintech",
+            "pct": 100
+          }
+        ],
+        "contrato": {
+          "tipo": "típico",
+          "vencimento": "2030",
+          "aluguelM2": 136,
+          "leitura": "Aluguel de R$ 136 por m², bem abaixo dos R$ 179 a R$ 215 dos prédios vizinhos comprados pelo fundo: pode haver espaço na revisão."
+        }
       }
     },
     {
@@ -369,7 +573,35 @@
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407805 (página 19)",
       "data": "2026-11",
       "pctReceitaContratada": 4.1,
-      "fotoObs": "O relatório não traz foto deste imóvel."
+      "fotoObs": "O relatório não traz foto deste imóvel.",
+      "ficha": {
+        "sobre": "Prédio A em Alphaville (Barueri), com 16,7 mil m², metade do fundo. Vacância física de 23,2%, a maior entre os prédios relevantes. Há negociação em andamento com um ocupante de grande porte, que pode reduzir a vacância.",
+        "locatarios": [
+          {
+            "setor": "Transporte aéreo",
+            "pct": 50.4
+          },
+          {
+            "setor": "Assessoria",
+            "pct": 12.0
+          },
+          {
+            "setor": "Marketing",
+            "pct": 10.5
+          },
+          {
+            "setor": "Banco",
+            "pct": 10.5
+          },
+          {
+            "setor": "Demais",
+            "pct": 16.6
+          }
+        ],
+        "contrato": {
+          "tipo": "típico"
+        }
+      }
     },
     {
       "nome": "Pátio São Paulo",
@@ -388,7 +620,16 @@
       "tipo": "Laje corporativa em construção (permuta física)",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407805 (página 20)",
       "data": "2026-11",
-      "fotoObs": "O relatório não traz foto deste imóvel."
+      "fotoObs": "O relatório não traz foto deste imóvel.",
+      "ficha": {
+        "sobre": "Edifício AAA em construção em Pinheiros (entrega em out/28), no qual o fundo recebeu duas lajes (7º e 8º andares, 3,8 mil m²) como pagamento de crédito. Ainda não há inquilino; o aluguel negociado é de cerca de R$ 215 por m². Risco: obra e locação.",
+        "locatarios": [],
+        "contrato": {
+          "tipo": "típico",
+          "aluguelM2": 215,
+          "leitura": "O aluguel de R$ 215 por m² é o negociado, ainda sem inquilino; a renda só começa depois da entrega."
+        }
+      }
     },
     {
       "nome": "One Eleven",
@@ -408,7 +649,23 @@
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407805 (página 20)",
       "data": "2026-11",
       "pctReceitaContratada": 3.2,
-      "fotoObs": "O relatório não traz foto deste imóvel."
+      "fotoObs": "O relatório não traz foto deste imóvel.",
+      "ficha": {
+        "sobre": "Prédio B na Vila Olímpia, comprado em nov/26 por R$ 73,5 mi, com 3,8 mil m² e 84% do prédio no fundo. Alugado 100% à WeWork até 29/06/2038. Ponto forte: contrato muito longo. Ponto fraco: um só inquilino de coworking.",
+        "locatarios": [
+          {
+            "nome": "WeWork",
+            "setor": "Coworking",
+            "pct": 100
+          }
+        ],
+        "contrato": {
+          "tipo": "típico",
+          "vencimento": "29/06/2038",
+          "aluguelM2": 126,
+          "leitura": "Aluguel de R$ 126 por m², contrato de 12 anos: dá renda previsível, mas o fundo só reavalia o preço no longo prazo."
+        }
+      }
     },
     {
       "nome": "Guaíba",
@@ -428,7 +685,31 @@
       "tipo": "Laje corporativa",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407805 (página 20)",
       "data": "2026-11",
-      "fotoObs": "O relatório não traz foto deste imóvel."
+      "fotoObs": "O relatório não traz foto deste imóvel.",
+      "ficha": {
+        "sobre": "Prédio BB em Porto Alegre (Praia de Belas), com 10,7 mil m² e 100% do fundo. Vacância de 13,6% e prazo médio de 1,5 ano. Ponto de atenção: a SEDUC assinou expansão de 807 m².",
+        "locatarios": [
+          {
+            "setor": "Engenharia",
+            "pct": 39.9
+          },
+          {
+            "setor": "Serviço público",
+            "pct": 35.3
+          },
+          {
+            "setor": "Telecomunicações",
+            "pct": 17.9
+          },
+          {
+            "setor": "Demais",
+            "pct": 6.9
+          }
+        ],
+        "contrato": {
+          "tipo": "típico"
+        }
+      }
     },
     {
       "nome": "Taboão",
@@ -448,7 +729,19 @@
       "tipo": "Laje corporativa",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407805 (página 20)",
       "data": "2026-11",
-      "fotoObs": "O relatório não traz foto deste imóvel."
+      "fotoObs": "O relatório não traz foto deste imóvel.",
+      "ficha": {
+        "sobre": "Prédio BB em Taboão da Serra (SP), com 16,5 mil m² e 100% do fundo, 100% alugado a uma empresa de telecomunicação, prazo médio de 4,3 anos. Fica fora dos eixos prime.",
+        "locatarios": [
+          {
+            "setor": "Telecomunicações",
+            "pct": 100
+          }
+        ],
+        "contrato": {
+          "tipo": "típico"
+        }
+      }
     },
     {
       "nome": "Roberto Sampaio Ferreira",
@@ -468,7 +761,27 @@
       "tipo": "Laje corporativa",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407805 (página 20)",
       "data": "2026-11",
-      "fotoObs": "O relatório não traz foto deste imóvel."
+      "fotoObs": "O relatório não traz foto deste imóvel.",
+      "ficha": {
+        "sobre": "Prédio BB na Berrini, com 3,5 mil m² (40% do fundo), 100% ocupado. Há minuta de renovação em negociação. Prazo médio de 1,7 ano.",
+        "locatarios": [
+          {
+            "setor": "Previdência e seguros",
+            "pct": 46.9
+          },
+          {
+            "setor": "Energia",
+            "pct": 33.2
+          },
+          {
+            "setor": "Associação",
+            "pct": 19.9
+          }
+        ],
+        "contrato": {
+          "tipo": "típico"
+        }
+      }
     },
     {
       "nome": "Teleporto",
@@ -488,7 +801,23 @@
       "tipo": "Laje corporativa",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407805 (página 20)",
       "data": "2026-11",
-      "fotoObs": "O relatório não traz foto deste imóvel."
+      "fotoObs": "O relatório não traz foto deste imóvel.",
+      "ficha": {
+        "sobre": "Prédio BB no Rio Comprido (Rio de Janeiro), com 2,3 mil m² e 6% do fundo. Vacância de 19,8%; coworking responde por 80% da receita.",
+        "locatarios": [
+          {
+            "setor": "Coworking",
+            "pct": 80.1
+          },
+          {
+            "setor": "Convênio médico",
+            "pct": 19.9
+          }
+        ],
+        "contrato": {
+          "tipo": "típico"
+        }
+      }
     },
     {
       "nome": "Cenesp Panamby",
@@ -508,7 +837,19 @@
       "tipo": "Laje corporativa",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407805 (página 20)",
       "data": "2026-11",
-      "fotoObs": "O relatório não traz foto deste imóvel."
+      "fotoObs": "O relatório não traz foto deste imóvel.",
+      "ficha": {
+        "sobre": "Prédio BB no Morumbi, com 3,1 mil m² e 1% do fundo, 100% alugado a uma instituição financeira, prazo médio de 3,8 anos.",
+        "locatarios": [
+          {
+            "setor": "Instituição financeira",
+            "pct": 100
+          }
+        ],
+        "contrato": {
+          "tipo": "típico"
+        }
+      }
     },
     {
       "nome": "Transatlântico",
@@ -528,7 +869,19 @@
       "tipo": "Laje corporativa",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407805 (página 20)",
       "data": "2026-11",
-      "fotoObs": "O relatório não traz foto deste imóvel."
+      "fotoObs": "O relatório não traz foto deste imóvel.",
+      "ficha": {
+        "sobre": "Pequeno prédio BB na Chácara Santo Antônio, com 1,1 mil m² e 5% do fundo. Vacância de 50% e prazo médio de 0,8 ano; há minuta de renovação em negociação com o inquilino de tecnologia.",
+        "locatarios": [
+          {
+            "setor": "Tecnologia da informação",
+            "pct": 100
+          }
+        ],
+        "contrato": {
+          "tipo": "típico"
+        }
+      }
     },
     {
       "nome": "Alegria",
@@ -547,7 +900,14 @@
       "tipo": "Edifício vendido (parcelas a receber)",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407805 (página 20)",
       "data": "2026-11",
-      "fotoObs": "O relatório não traz foto deste imóvel."
+      "fotoObs": "O relatório não traz foto deste imóvel.",
+      "ficha": {
+        "sobre": "Prédio no Centro de São Paulo já vendido; o fundo ainda o mantém na carteira até as condições do negócio se cumprirem. Há R$ 5,5 mi a receber na assinatura e R$ 110 mi em 5 parcelas anuais com IPCA. Não gera aluguel.",
+        "locatarios": [],
+        "contrato": {
+          "tipo": "típico"
+        }
+      }
     }
   ],
   "contratos": {

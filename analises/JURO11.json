@@ -109,6 +109,18 @@
     "valor": "R$ 101.49 em 22/12/2026",
     "frase": "Informe diário oficial; contra R$ 100.10 em 30/11. P/VP com esse VP e o preço de 93.30 (fonte não oficial): 0.919.",
     "fonte": "Informe diário da CVM, dezembro/2026"
+   },
+   {
+    "nome": "Regras do regulamento: distribuição",
+    "valor": "Mensal, a pedido do gestor, no 10º dia útil, por amortização compulsória de cotas; amortização extraordinária a qualquer tempo",
+    "frase": "O regulamento NÃO traz a regra de preservar a cota perto de R$ 100 nem exige reserva acumulada: essa é a política da gestora descrita no relatório mensal. Para o cotista, é decisão do gestor mês a mês.",
+    "fonte": "Regulamento JURO11, cap. 3 (3.7 e 3.8)"
+   },
+   {
+    "nome": "Regras do regulamento: taxas e meta",
+    "valor": "1,0% a.a. (máx. 1,25% com os fundos investidos); sem performance, ingresso ou saída; meta IMA-B 5 + 2% a.a.",
+    "frase": "Mínimo de 95% em cotas de FI-Infra; fundo fechado, prazo indeterminado.",
+    "fonte": "Regulamento JURO11, caps. 5 e 6"
    }
   ],
   "gordonFrases": [
@@ -837,6 +849,11 @@
    "nome": "CDA de fundos da CVM, novembro/2026 (dados abertos)",
    "url": "https://dados.cvm.gov.br/dados/FI/DOC/CDA/DADOS/cda_fi_202611.zip",
    "data": "2026-12-26"
+  },
+  {
+   "nome": "Regulamento do JURO11 (ANBIMA Data)",
+   "url": "https://data-api.prd.anbima.com.br/web-bff/v2/fundos/F0000627127/documentos/57db163e-6b62-4795-b02b-3b888362ed19.pdf",
+   "data": "2026-12-26"
   }
  ],
  "pdfsLidos": [
@@ -846,6 +863,13 @@
    "data": "2026-11 (dados de 30/11/2026)",
    "paginasLidas": "1 a 25 (25 páginas; texto de todas)",
    "naoConseguiLer": "Não consegui ver as imagens das páginas dos gráficos (rating e setor) pelo leitor de páginas: li o texto de todas as páginas e conferi os gráficos pelos números impressos; a tabela de ativos das páginas 7 a 19 foi lida por extração das linhas, uma a uma, e conferida com o total de 100,0% do PL."
+  },
+  {
+   "documento": "Regulamento do JURO11 (versão vigente no ANBIMA Data em 26/12/2026 (data da versão não consta no texto))",
+   "url": "https://data-api.prd.anbima.com.br/web-bff/v2/fundos/F0000627127/documentos/57db163e-6b62-4795-b02b-3b888362ed19.pdf",
+   "data": "2026-12-26",
+   "paginasLidas": "1 a 27 (texto inteiro lido por pdftotext)",
+   "naoConseguiLer": "Não consegui ver a imagem das páginas; li o texto. O PDF foi baixado do ANBIMA Data, mesmo regulamento arquivado pelo administrador."
   }
  ],
  "naoConfirmado": [
@@ -857,10 +881,11 @@
   "A empresa/o fundo não informa isso (procurado em: relatório mensal nov/26, cadastro e informe diário da CVM, site da gestora): compras e vendas de cotas pela gestora e partes ligadas.",
   "A gestora não informa o vencimento, as garantias e os covenants por debênture no relatório mensal (procurado nas 24/25 páginas). Escrituras ficam nos documentos de cada emissão (CVM/B3), não lidos.",
   "Distribuição e valor patrimonial FINAL de dezembro: saem no relatório de janeiro; o informe diário da CVM já traz a cota até 22/12 (resolvido em parte).",
-  "Fundos.NET: a busca por CNPJ devolveu zero documentos; nenhuma ata, regulamento ou fato relevante lido. O dono pode salvar a lista de documentos do fundo no portal da B3.",
   "Fotos: nenhuma (FI-Infra não tem imóvel).",
   "Posições por debênture e vencimento: o CDA oficial da CVM (nov/26) mostra só títulos públicos e cotas nos fundos Master; as debêntures ficam em posições sob sigilo temporário (arquivo de sigilo traz só valores agregados). Procurado em: dados abertos da CVM (CDA, perfil mensal, informe diário, cadastro), relatório da gestora e site de RI. Não há fonte aberta com vencimento por papel.",
-  "Master V do JURO11: o relatório de nov/26 o cita, mas o cadastro da CVM mostra cancelamento em 02/09/2026 e o CDA não o traz; conferir com a gestora."
+  "Master V do JURO11: o relatório de nov/26 o cita, mas o cadastro da CVM mostra cancelamento em 02/09/2026 e o CDA não o traz; conferir com a gestora.",
+  "Regulamento lido: a regra de cota perto de R$ 100 e de reserva acumulada citada pelo relatório mensal não está no regulamento; é política do gestor. A distribuição é decidida pelo gestor (cap. 3.7).",
+  "Fundos.NET: a busca por CNPJ devolveu zero documentos; o regulamento veio do ANBIMA Data. Atas de assembleia e demonstrações financeiras continuam sem leitura."
  ],
  "fontesNaoOficiais": [
   {
@@ -882,7 +907,7 @@
  "dossie": {
   "quemManda": "Gestora: Sparta Administradora de Recursos Ltda. (CNPJ 72.745.714/0001-30; cadastro da CVM). Administradora: BTG Pactual Serviços Financeiros S.A. DTVM (CNPJ 59.281.253/0001-23). Diretor responsável do fundo perante a CVM: Gustavo Cotta Piersanti (cadastro da CVM). Equipe publicada no site da gestora: CEO Ulisses Nehmi; diretor de gestão Felipe Vidal; diretor de operações e compliance Vitor Nagata; gestores Victor Nehmi, Artur Nehmi, Caio Palma e Márcio Takaya; 38 profissionais, 13 deles sócios (texto de 15/06/2026). Trocas recentes: nenhuma publicada nas fontes que li; o site afirma 'baixíssima rotatividade'. Não comparei com versões antigas da equipe.",
   "negociacoes": "O formulário mensal 'Valores Mobiliários negociados e detidos' é de companhia aberta e não existe para fundo de investimento. Procurei: cadastro da CVM, informe diário (traz só cotas, patrimônio, cotistas, captação e resgate) e relatório mensal da gestora. Nenhum deles informa compras ou vendas de cotas pela gestora, sócios ou partes ligadas. O fundo não informa isso. Dado oficial adicional existente e não lido: o informe mensal e a composição da carteira (CDA) na CVM, que mostram se a gestora detém cotas; o CDA não foi baixado nesta rodada.",
-  "atas": "Fundo não tem Conselho de Administração. As decisões do cotista vão em assembleia de cotistas, publicada na página do fundo na B3 (Fundos.NET). A busca por CNPJ no Fundos.NET devolveu zero documentos nesta rodada, embora a B3 liste o fundo; não li nenhuma ata nem regulamento. O dono pode salvar a lista de documentos do fundo no portal da B3 para eu ler.",
+  "atas": "Fundo não tem Conselho de Administração. As decisões do cotista vão em assembleia de cotistas, publicada na página do fundo na B3 (Fundos.NET). A busca por CNPJ no Fundos.NET devolveu zero documentos nesta rodada, embora a B3 liste o fundo; não li nenhuma ata nem regulamento. O dono pode salvar a lista de documentos do fundo no portal da B3 para eu ler. O regulamento vigente foi lido (ver pdfsLidos); atas de assembleia seguem sem leitura.",
   "partesRelacionadas": "Fundo investe em cotas de fundos Master da mesma gestora (mesmo administrador, mesmo auditor): a camada extra de custo é a taxa de 1,0% informada pelo relatório; não há taxa de performance. Conflito de interesse por gestora ligada a emissores: o relatório não informa; procurei na lista de devedores e não vi emissor ligado à gestora (não é prova).",
   "auditor": "Auditor das classes Sparta: Ernst & Young Auditores Independentes S/S Ltda. (CNPJ 61.366.936/0001-25), conforme o cadastro da CVM. Não li as demonstrações financeiras do fundo; ressalva e troca de auditor: não verificadas (as demonstrações estão no Fundos.NET, que não devolveu documentos).",
   "processos": "Procurei processo sancionador da CVM contra a Sparta Administradora de Recursos em busca na web e na lista de relatórios sancionadores: não achei nenhum. Isso não é certeza: a busca na base oficial de processos sancionadores da CVM não foi feita nesta rodada.",
@@ -968,12 +993,6 @@
   "data": "2026-12-26"
  },
  "pdfsParaODono": [
-  {
-   "documento": "Regulamento vigente do JURO11",
-   "data": "última versão",
-   "ondeFica": "https://fnet.bmfbovespa.com.br/fnet/publico/abrirGerenciadorDocumentosCVM (Fundos.NET, buscar pelo ticker)",
-   "porQue": "Fundos.NET devolveu zero documentos pela busca automática do CNPJ. O regulamento diz a regra de distribuição, taxas, público-alvo e limites de crédito."
-  },
   {
    "documento": "Ata/edital da última assembleia de cotistas do JURO11",
    "data": "últimos 12 meses",

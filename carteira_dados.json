@@ -7678,6 +7678,31 @@
                                       "https://finance.yahoo.com/quote/SNAG11.SA"
                                   ],
                        "advogado":  "Fiagro de CDI pulverizado com inadimplencia zero e recompra, mas desconto pequeno (P/VP 0,94) e renda que cai com a Selic; so ate R$ 8,57."
+                   },
+                   {
+                       "id":  "ideia-comparacao-GOLD11-BIAU39-2026-12-26",
+                       "tipo":  "comparacao",
+                       "data":  "2026-12-26",
+                       "ticker":  "BIAU39",
+                       "ativoDoDono":  "GOLD11",
+                       "classe":  "etfs",
+                       "setor":  "Ouro (ETF/BDR)",
+                       "olheiro":  "Meridiano",
+                       "oQue":  "BDR do IAU (iShares Gold Trust): o mesmo ouro físico em dólar que o GOLD11 carrega por dentro, sem a taxa de 0,30% da camada local do GOLD11.",
+                       "porQueAgora":  "Comparação mensal (regra de 26/12/2026): taxa total 0,25% contra 0,55% do GOLD11, 0,30 ponto por ano a menos (limite da regra: 0,2). Retorno de 12 meses −18,00% contra −18,21% (ETFs Brasil, 23/12/2026).",
+                       "melhoraFrente":  "Menor custo no mesmo ouro. Economia: R$ 3,00 por ano a cada R$ 1.000 aplicados.",
+                       "risco":  "Custo do emissor/depositário do BDR e tributação do BDR de ETF NÃO confirmados; liquidez de dia comum bem menor que a do GOLD11 (mediana ~R$ 3,2 mi contra R$ 12 a 36 mi); oscila mais (30,64% contra 27,90%). Trocar gera IR sobre o ganho do GOLD11. A divisão 20/12/68 é decisão do dono e não muda.",
+                       "preco":  95.83,
+                       "dataPreco":  "2026-12-23",
+                       "multiplos":  "Taxa 0,25% (só IAU) contra 0,55% | 12m −18,00% contra −18,21% | queda máxima −30,34% contra −28,90%",
+                       "cerrado":  "n/a (ETF)",
+                       "fontes":  [
+                           "https://www.etfsbrasil.com.br/comparador/gold11/biau39/gldx11",
+                           "https://www.ishares.com/us/products/239561/ishares-gold-trust-fund",
+                           "https://finservices.b3.com.br/documents/823983/1006460/Programa_BRBIAUBDR008.pdf",
+                           "analises/GOLD11.json"
+                       ],
+                       "advogado":  "Dica de acompanhamento, nunca ordem de troca: a vantagem some se o custo do BDR passar de 0,05% e a liquidez do dia comum é menor; o dono decide."
                    }
                ]
 }

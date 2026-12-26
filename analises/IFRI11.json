@@ -109,6 +109,18 @@
     "valor": "R$ 91,84 em 23/12/2026",
     "frase": "Informe diário oficial; contra R$ 92,40 em 30/11. P/VP com esse VP e o preço de 85,50 (fonte não oficial): 0.931.",
     "fonte": "Informe diário da CVM, dezembro/2026"
+   },
+   {
+    "nome": "Regras do regulamento: distribuição",
+    "valor": "Mensal, prioritariamente no 5º dia útil; amortização de principal limitada à menor cotação histórica da cota",
+    "frase": "Há distribuição ordinária de rendimentos e o regulamento limita a amortização de principal à menor cotação histórica: protege contra devolver capital abaixo do pior preço já visto.",
+    "fonte": "Regulamento IFRI11, parte geral, itens 4 e 4.3.2"
+   },
+   {
+    "nome": "Regras do regulamento: taxas e limites",
+    "valor": "0,85% a.a. (máx. 0,90% com os fundos investidos); sem performance, ingresso ou saída; FIDC até 20%; derivativos só proteção, até o patrimônio",
+    "frase": "Condomínio fechado, prazo indeterminado, público em geral; exercício de julho a junho; foro: domicílio do cotista.",
+    "fonte": "Regulamento IFRI11, itens 6 a 8 e anexo"
    }
   ],
   "gordonFrases": [
@@ -710,6 +722,11 @@
    "nome": "CDA de fundos da CVM, novembro/2026 (dados abertos)",
    "url": "https://dados.cvm.gov.br/dados/FI/DOC/CDA/DADOS/cda_fi_202611.zip",
    "data": "2026-12-26"
+  },
+  {
+   "nome": "Regulamento do IFRI11 (ANBIMA Data)",
+   "url": "https://data-api.prd.anbima.com.br/web-bff/v2/fundos/F0000757391/documentos/e241826f-5652-4fbe-b08c-3a17423934d8.pdf",
+   "data": "2026-12-26"
   }
  ],
  "pdfsLidos": [
@@ -719,6 +736,13 @@
    "data": "2026-11 (dados de 30/11/2026)",
    "paginasLidas": "1 a 21 (21 páginas; texto de todas; tabela de ativos das páginas 5 e 6 lida por extração com coordenadas: 113 linhas, soma 91,79% mais FIDC 3,62% = 95,41% contra 95,37% do total impresso)",
    "naoConseguiLer": "Não consegui ver as imagens das páginas (sem leitor de imagem de PDF); o gráfico de rating e de setor da página 7 foi lido por coordenadas das etiquetas e valores; a descrição dos emissores (páginas 8 a 20) foi lida só para os devedores relevantes."
+  },
+  {
+   "documento": "Regulamento do IFRI11 (regulamento datado de 07/11/2025)",
+   "url": "https://data-api.prd.anbima.com.br/web-bff/v2/fundos/F0000757391/documentos/e241826f-5652-4fbe-b08c-3a17423934d8.pdf",
+   "data": "2026-12-26",
+   "paginasLidas": "1 a 27 (texto inteiro lido por pdftotext)",
+   "naoConseguiLer": "Não consegui ver a imagem das páginas; li o texto. O PDF foi baixado do ANBIMA Data, mesmo regulamento arquivado pelo administrador."
   }
  ],
  "naoConfirmado": [
@@ -726,14 +750,14 @@
   "Rating de cerca de 13% do patrimônio (papéis sem rating).",
   "Vencimento, garantias e covenants de cada debênture.",
   "Notícias sobre Águas do Rio, Aegea e CSN vêm de imprensa e do RI da Aegea.",
-  "Resolvido pela CVM: administrador é a Intrag DTVM; público-alvo no cadastro da CVM é 'Público Geral' (a carta traz o rodapé de investidores qualificados; o regulamento não foi lido).",
   "Motivo da queda de 4,6% do preço em dezembro: o fundo não informa isso (procurado em: informe diário da CVM e carta de nov/26). A cota patrimonial caiu só 0,6%.",
   "Motivo da queda de 1,2% da cota patrimonial em 03/12: não informado nas fontes lidas; a carta de dezembro deve explicar.",
   "O fundo não informa o vencimento e as garantias por debênture (procurado nas 21 páginas da carta).",
   "Valor patrimonial final de dezembro e distribuição de dezembro: saem em janeiro; o informe diário traz a cota até 23/12 (R$ 91,84).",
-  "Fundos.NET: a busca por CNPJ devolveu zero documentos; regulamento, atas e fatos relevantes não lidos. O dono pode salvar o regulamento do IFRI11 no portal da B3.",
   "Fotos: nenhuma.",
-  "Posições por debênture e vencimento: o CDA oficial da CVM (nov/26) mostra só títulos públicos e cotas nos fundos Master; as debêntures ficam em posições sob sigilo temporário (arquivo de sigilo traz só valores agregados). Procurado em: dados abertos da CVM (CDA, perfil mensal, informe diário, cadastro), relatório da gestora e site de RI. Não há fonte aberta com vencimento por papel."
+  "Posições por debênture e vencimento: o CDA oficial da CVM (nov/26) mostra só títulos públicos e cotas nos fundos Master; as debêntures ficam em posições sob sigilo temporário (arquivo de sigilo traz só valores agregados). Procurado em: dados abertos da CVM (CDA, perfil mensal, informe diário, cadastro), relatório da gestora e site de RI. Não há fonte aberta com vencimento por papel.",
+  "Regulamento lido (07/11/2025): público-alvo é o público em geral, o que resolve a dúvida do rodapé da carta; FIDC permitido até 20% do patrimônio; derivativos só para proteção.",
+  "Fundos.NET: a busca por CNPJ devolveu zero documentos; o regulamento veio do ANBIMA Data. Atas de assembleia e demonstrações financeiras continuam sem leitura."
  ],
  "fontesNaoOficiais": [
   {
@@ -755,7 +779,7 @@
  "dossie": {
   "quemManda": "Gestora: Itaú Unibanco Asset Management Ltda. (CNPJ 40.430.971/0001-96). Administradora: Intrag DTVM Ltda. (CNPJ 62.418.140/0001-31). Diretora responsável perante a CVM: Roberta Anchieta da Silva (cadastro da CVM). Auditor: Deloitte Touche Tohmatsu Auditores Independentes Ltda. (CNPJ 49.928.567/0001-11). Controladora do grupo: Itaú Unibanco Holding. Trocas recentes de gestor ou diretor: não informadas nas fontes que li.",
   "negociacoes": "O formulário mensal 'Valores Mobiliários negociados e detidos' é de companhia aberta e não existe para fundo de investimento. Procurei: cadastro da CVM, informe diário (traz só cotas, patrimônio, cotistas, captação e resgate) e relatório mensal da gestora. Nenhum deles informa compras ou vendas de cotas pela gestora (Itaú Asset) ou partes ligadas. O fundo não informa isso. Dado oficial adicional existente e não lido: o informe mensal e a composição da carteira (CDA) na CVM, que mostram se a gestora detém cotas; o CDA não foi baixado nesta rodada.",
-  "atas": "Fundo não tem Conselho de Administração; decisões ficam em assembleia de cotistas na B3. A busca por CNPJ no Fundos.NET devolveu zero documentos; a pesquisa na web achou arquivos do fundo no Fundos.NET (prospecto da 2ª emissão e outros), mas não os li. Nenhuma ata ou regulamento lido; o dono pode salvar o regulamento e a última assembleia do portal da B3.",
+  "atas": "Fundo não tem Conselho de Administração; decisões ficam em assembleia de cotistas na B3. A busca por CNPJ no Fundos.NET devolveu zero documentos; a pesquisa na web achou arquivos do fundo no Fundos.NET (prospecto da 2ª emissão e outros), mas não os li. Nenhuma ata ou regulamento lido; o dono pode salvar o regulamento e a última assembleia do portal da B3. O regulamento vigente foi lido (ver pdfsLidos); atas de assembleia seguem sem leitura.",
   "partesRelacionadas": "Fundo de fundos do Itaú: parte da carteira está em cotas de FIDC Pirineus (cerca de 3,6% do patrimônio), geridos pela própria Itaú Asset segundo a carta do gestor (parte relacionada). O relatório não informa o conflito nem a taxa cobrada nas cotas de FIDC.",
   "auditor": "Auditor: Deloitte Touche Tohmatsu (cadastro da CVM). Demonstrações financeiras do fundo não lidas; ressalva e troca de auditor não verificadas.",
   "processos": "Procurei processo sancionador da CVM contra a Itaú Unibanco Asset Management ligado ao IFRI11 na web: não achei. A base oficial de processos sancionadores da CVM não foi consultada nesta rodada.",
@@ -819,12 +843,6 @@
   "data": "2026-12-26"
  },
  "pdfsParaODono": [
-  {
-   "documento": "Regulamento vigente do IFRI11",
-   "data": "última versão",
-   "ondeFica": "https://fnet.bmfbovespa.com.br/fnet/publico/abrirGerenciadorDocumentosCVM (Fundos.NET, buscar pelo ticker)",
-   "porQue": "Fundos.NET devolveu zero documentos pela busca automática do CNPJ. O regulamento diz a regra de distribuição, taxas, público-alvo e limites de crédito."
-  },
   {
    "documento": "Ata/edital da última assembleia de cotistas do IFRI11",
    "data": "últimos 12 meses",

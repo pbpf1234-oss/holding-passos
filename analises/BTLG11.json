@@ -153,6 +153,24 @@
         "pagina": 15,
         "arquivo": "p15_Image7060.jpg",
         "legenda": "BTLG Louveira I"
+      },
+      "ficha": {
+        "sobre": "Grande condomínio logístico em Louveira, na região de Campinas, junto às rodovias Anhanguera e Bandeirantes. Tem 137.255 m² de área locável e responde por cerca de 10% da receita do fundo. Ponto forte: sem vacância e com 5 inquilinos, sendo o maior galpão da carteira. Ponto fraco: está fora do raio de 30 km da capital.",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Comércio e Distribuição",
+            "pct": 78.5
+          },
+          {
+            "nome": null,
+            "setor": "Outros",
+            "pct": 21.5
+          }
+        ],
+        "contrato": {
+          "leitura": "O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
       }
     },
     {
@@ -192,6 +210,24 @@
         "pagina": 15,
         "arquivo": "p15_Image7061.jpg",
         "legenda": "BTLG Itapevi"
+      },
+      "ficha": {
+        "sobre": "Galpão em Itapevi, na região oeste da Grande São Paulo, perto da Castelo Branco e do Rodoanel. Tem 73.242 m² de área locável e responde por cerca de 7% da receita do fundo. Ponto forte: sem vacância e perto da capital. Ponto fraco: só 2 inquilinos, com forte peso do setor médico-hospitalar.",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Serviços Médico - Hospitalares",
+            "pct": 59.1
+          },
+          {
+            "nome": null,
+            "setor": "Comércio e Distribuição",
+            "pct": 26.3
+          }
+        ],
+        "contrato": {
+          "leitura": "O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
       }
     },
     {
@@ -236,7 +272,30 @@
         "arquivo": "p14_Image6846.jpg",
         "legenda": "BTLG Mauá I"
       },
-      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)"
+      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)",
+      "ficha": {
+        "sobre": "Galpão em Mauá, no ABC paulista, ligado ao porto de Santos e à região metropolitana. Tem 88.774 m² de área locável e responde por cerca de 6% da receita do fundo. Ponto forte: localização próxima da capital e sem vacância. Ponto fraco: parte da renda vem de inquilinos de transporte, mais sensíveis ao ciclo da economia.",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Comércio e Distribuição",
+            "pct": 16.2
+          },
+          {
+            "nome": null,
+            "setor": "Transporte",
+            "pct": 53.7
+          },
+          {
+            "nome": null,
+            "setor": "Outros",
+            "pct": 15.9
+          }
+        ],
+        "contrato": {
+          "leitura": "O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
+      }
     },
     {
       "nome": "BTLG Jundiaí",
@@ -275,7 +334,25 @@
         "arquivo": "p14_Image6758.jpg",
         "legenda": "BTLG Jundiaí"
       },
-      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)"
+      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)",
+      "ficha": {
+        "sobre": "Galpão em Jundiaí, no eixo da Anhanguera e Bandeirantes, na rota entre São Paulo e Campinas. Tem 100.028 m² de área locável e responde por cerca de 6% da receita do fundo. Ponto forte: sem vacância e 6 inquilinos. Ponto fraco: parte da receita está em setor não detalhado no informe.",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Outros",
+            "pct": 69.9
+          },
+          {
+            "nome": null,
+            "setor": "Medicamentos e Outros Produtos",
+            "pct": 20.7
+          }
+        ],
+        "contrato": {
+          "leitura": "O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
+      }
     },
     {
       "nome": "BTLG Cajamar II",
@@ -309,7 +386,13 @@
         "arquivo": "p14_Image6685.jpg",
         "legenda": "BTLG Cajamar II"
       },
-      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)"
+      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)",
+      "ficha": {
+        "sobre": "Galpão em Cajamar, polo logístico ao norte de São Paulo, na Anhanguera e no Rodoanel. Tem 78.639 m² de área locável e responde por cerca de 6% da receita do fundo. Ponto forte: sem vacância e localização dentro do raio de 30 km da capital. Ponto fraco: tem um único inquilino, então a saída dele pesa.",
+        "contrato": {
+          "leitura": "O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
+      }
     },
     {
       "nome": "BTLG Campinas II",
@@ -348,7 +431,25 @@
         "arquivo": "p15_Image7064.jpg",
         "legenda": "BTLG Campinas II"
       },
-      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)"
+      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)",
+      "ficha": {
+        "sobre": "Galpão em Campinas, um dos maiores polos de distribuição do interior paulista. Tem 99.592 m² de área locável e responde por cerca de 6% da receita do fundo. Ponto forte: 12 inquilinos, renda bem pulverizada. Ponto fraco: é um dos poucos imóveis com vacância relevante entre os maiores (1% no relatório).",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Comércio e Distribuição",
+            "pct": 44.3
+          },
+          {
+            "nome": null,
+            "setor": "Construção Civil",
+            "pct": 11.3
+          }
+        ],
+        "contrato": {
+          "leitura": "O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
+      }
     },
     {
       "nome": "BTLG Guarulhos I",
@@ -392,7 +493,31 @@
         "arquivo": "p17_Image7968.jpg",
         "legenda": "BTLG Guarulhos I"
       },
-      "locatariosPorImovel": "Lopes Supermercados e M. Dias Branco, segundo o slide de aquisição do Fato Relevante de 26/08/2026 (Fundos.NET 1301321, p. 5 do PDF). Endereço oficial: Guarulhos, Av. Paschoal Thomeu; 95.348 m²; terreno 200.030 m²; ano 2017; pé-direito 12 m; piso 6 ton/m²; sprinklers J4; 64% cross-docking na nave principal; aluguel médio R$ 29,8/m²."
+      "locatariosPorImovel": "Lopes Supermercados e M. Dias Branco, segundo o slide de aquisição do Fato Relevante de 26/08/2026 (Fundos.NET 1301321, p. 5 do PDF). Endereço oficial: Guarulhos, Av. Paschoal Thomeu; 95.348 m²; terreno 200.030 m²; ano 2017; pé-direito 12 m; piso 6 ton/m²; sprinklers J4; 64% cross-docking na nave principal; aluguel médio R$ 29,8/m².",
+      "ficha": {
+        "sobre": "Galpão em Guarulhos, junto ao aeroporto e às rodovias Dutra e Fernão Dias, construído em 2017, com pé-direito de 12 m e 64% da nave principal em cross-docking (carga que entra e sai no mesmo dia). Locatários citados na compra: Lopes Supermercados e M. Dias Branco. Tem 95.348 m² de área locável e responde por cerca de 6% da receita do fundo. Ponto forte: ótima localização e 11 inquilinos. Ponto fraco: a divisão por inquilino não é publicada.",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Automóveis e Motocicletas",
+            "pct": 11.4
+          },
+          {
+            "nome": null,
+            "setor": "Outros",
+            "pct": 51.9
+          },
+          {
+            "nome": null,
+            "setor": "Transporte",
+            "pct": 36.7
+          }
+        ],
+        "contrato": {
+          "leitura": "O aluguel médio publicado na compra é R$ 29,8/m². O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027.",
+          "aluguelM2": 29.8
+        }
+      }
     },
     {
       "nome": "BTLG Louveira V, VI & VII",
@@ -435,7 +560,20 @@
           "arquivo": "p16_Image7578.jpg",
           "legenda": "BTLG Louveira VII"
         }
-      ]
+      ],
+      "ficha": {
+        "sobre": "Três galpões vizinhos em Louveira, alugados a um único inquilino. Tem 87.003 m² de área locável e responde por cerca de 5% da receita do fundo. Ponto forte: sem vacância e contrato com um só locatário (renda previsível). Ponto fraco: concentração em um inquilino.",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Outros",
+            "pct": 100
+          }
+        ],
+        "contrato": {
+          "leitura": "O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
+      }
     },
     {
       "nome": "BTLG Louveira VIII",
@@ -474,6 +612,24 @@
         "pagina": 16,
         "arquivo": "p16_Image7622.jpg",
         "legenda": "BTLG Louveira VIII"
+      },
+      "ficha": {
+        "sobre": "Galpão em Louveira, na região de Campinas. Tem 73.020 m² de área locável e responde por cerca de 5% da receita do fundo. Ponto forte: sem vacância. Ponto fraco: só 2 inquilinos.",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Outros",
+            "pct": 59.3
+          },
+          {
+            "nome": null,
+            "setor": "Comércio e Distribuição",
+            "pct": 40.7
+          }
+        ],
+        "contrato": {
+          "leitura": "O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
       }
     },
     {
@@ -508,7 +664,20 @@
         "arquivo": "p14_Image6641.jpg",
         "legenda": "BTLG Cajamar I"
       },
-      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)"
+      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)",
+      "ficha": {
+        "sobre": "Galpão em Cajamar, ao norte de São Paulo, alugado a um único inquilino do comércio. Tem 57.153 m² de área locável e responde por cerca de 4% da receita do fundo. Ponto forte: sem vacância e perto da capital. Ponto fraco: um único inquilino.",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Comércio",
+            "pct": 100
+          }
+        ],
+        "contrato": {
+          "leitura": "O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
+      }
     },
     {
       "nome": "BTLG SBC I",
@@ -535,6 +704,12 @@
         "pagina": 14,
         "arquivo": "p14_Image6890.jpg",
         "legenda": "BTLG SBC I"
+      },
+      "ficha": {
+        "sobre": "Galpão em São Bernardo do Campo, no ABC paulista, perto da capital e do porto de Santos. Tem 47.752 m² de área locável e responde por cerca de 4% da receita do fundo. Ponto forte: localização muito boa, dentro do raio de 30 km da capital. Ponto fraco: o relatório mostra sem vacância, mas o informe da CVM traz o imóvel (SBC III) 100% vago; vale conferir no próximo relatório.",
+        "contrato": {
+          "leitura": "O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
       }
     },
     {
@@ -569,6 +744,19 @@
         "pagina": 14,
         "arquivo": "p14_Image6936.jpg",
         "legenda": "BTLG Mauá II"
+      },
+      "ficha": {
+        "sobre": "Galpão novo em Mauá (2 anos), com pé-direito de 12 m e 60 docas, comprado em dez/2025. Inquilinos citados na compra: Shopee, Grupo Benassi e UD Log. Tem 48.417 m² de área locável e responde por cerca de 4% da receita do fundo. Ponto forte: construção moderna e comércio eletrônico como inquilino. Ponto fraco: a vacância no informe da CVM chega a 13%, acima do relatório.",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Comércio e Distribuição",
+            "pct": 71.2
+          }
+        ],
+        "contrato": {
+          "leitura": "O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
       }
     },
     {
@@ -618,7 +806,35 @@
         "arquivo": "p14_Image6802.jpg",
         "legenda": "BTLG Ribeirão Preto"
       },
-      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)"
+      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)",
+      "ficha": {
+        "sobre": "Galpão em Ribeirão Preto, junto à Anhanguera, atendendo o interior paulista e o agronegócio. Tem 57.210 m² de área locável e responde por cerca de 4% da receita do fundo. Ponto forte: 12 inquilinos, renda pulverizada entre bebidas, agropecuária e comércio. Ponto fraco: fica distante da capital.",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Agropecuária",
+            "pct": 15.9
+          },
+          {
+            "nome": null,
+            "setor": "Comércio e Distribuição",
+            "pct": 15.8
+          },
+          {
+            "nome": null,
+            "setor": "Bebidas",
+            "pct": 38.9
+          },
+          {
+            "nome": null,
+            "setor": "Outros",
+            "pct": 14.6
+          }
+        ],
+        "contrato": {
+          "leitura": "O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
+      }
     },
     {
       "nome": "BTLG Extrema",
@@ -657,6 +873,24 @@
         "pagina": 16,
         "arquivo": "p16_Image7489.jpg",
         "legenda": "BTLG Extrema"
+      },
+      "ficha": {
+        "sobre": "Galpão em Extrema (MG), na divisa com São Paulo, polo de distribuição na Fernão Dias. Tem 38.000 m² de área locável e responde por cerca de 3% da receita do fundo. Ponto forte: sem vacância e acesso direto a São Paulo e Minas. Ponto fraco: fora de São Paulo e com inquilinos concentrados no comércio.",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Comércio e Distribuição",
+            "pct": 82.2
+          },
+          {
+            "nome": null,
+            "setor": "Comércio",
+            "pct": 17.8
+          }
+        ],
+        "contrato": {
+          "leitura": "O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
       }
     },
     {
@@ -691,7 +925,20 @@
         "arquivo": "p16_Image7484.jpg",
         "legenda": "BRF Fortaleza"
       },
-      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)"
+      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)",
+      "ficha": {
+        "sobre": "Galpão em Itaitinga, região de Fortaleza (CE), ocupado pela BRF, do setor de alimentos. Tem 23.274 m² de área locável e responde por cerca de 3% da receita do fundo. Ponto forte: inquilino grande e conhecido. Ponto fraco: único inquilino e fora do eixo Sudeste.",
+        "locatarios": [
+          {
+            "nome": "BRF",
+            "setor": "Alimentos Processados",
+            "pct": 100
+          }
+        ],
+        "contrato": {
+          "leitura": "O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
+      }
     },
     {
       "nome": "BTLG Cajamar III",
@@ -725,7 +972,20 @@
         "arquivo": "p14_Image6729.jpg",
         "legenda": "BTLG Cajamar III"
       },
-      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)"
+      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)",
+      "ficha": {
+        "sobre": "Galpão em Caieiras (Grande São Paulo), alugado a um único inquilino do comércio. Tem 51.109 m² de área locável e responde por cerca de 3% da receita do fundo. Ponto forte: sem vacância e dentro do raio de 30 km da capital. Ponto fraco: um único inquilino.",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Comércio e Distribuição",
+            "pct": 100
+          }
+        ],
+        "contrato": {
+          "leitura": "O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
+      }
     },
     {
       "nome": "BTLG Louveira II, III, IV e IX",
@@ -812,7 +1072,13 @@
           "arquivo": "p16_Image7492.jpg",
           "legenda": "BTLG Louveira IX"
         }
-      ]
+      ],
+      "ficha": {
+        "sobre": "Quatro galpões em Louveira, cada um com um inquilino de um setor diferente: embalagens, transporte, embalagens e máquinas e equipamentos. Tem 64.644 m² de área locável e responde por cerca de 3% da receita do fundo. Ponto forte: sem vacância e 4 inquilinos de setores variados. Ponto fraco: o fundo não informa quanto cada galpão rende.",
+        "contrato": {
+          "leitura": "O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
+      }
     },
     {
       "nome": "BTLG Osasco",
@@ -851,6 +1117,24 @@
         "pagina": 14,
         "arquivo": "p14_Image7010.jpg",
         "legenda": "BTLG Osasco"
+      },
+      "ficha": {
+        "sobre": "Galpão em Osasco, com 114 docas de cross-docking, na Grande São Paulo; passou por retrofit há 2 anos. Inquilinos citados na compra: Jamef (contrato atípico, ou seja, feito sob medida e com multa de saída maior) e GPA. Tem 35.011 m² de área locável e responde por cerca de 3% da receita do fundo. Ponto forte: sem vacância e dentro do raio de 30 km. Ponto fraco: 90% da renda vem de um único inquilino, do setor de transporte. Os nomes dos locatários não são ligados aos setores pelo fundo.",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Transporte",
+            "pct": 89.9
+          },
+          {
+            "nome": null,
+            "setor": "Comércio e Distribuição",
+            "pct": 10.1
+          }
+        ],
+        "contrato": {
+          "leitura": "Parte da renda (Jamef) é contrato atípico; o vencimento não é aberto por imóvel. O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
       }
     },
     {
@@ -885,7 +1169,20 @@
         "arquivo": "p17_Image7868.jpg",
         "legenda": "BTLG Araçatuba"
       },
-      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)"
+      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)",
+      "ficha": {
+        "sobre": "Galpão em Araçatuba, no oeste paulista, alugado a um inquilino do setor de embalagens. Tem 26.783 m² de área locável e responde por cerca de 2% da receita do fundo. Ponto forte: sem vacância. Ponto fraco: interior distante da capital e um único inquilino.",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Embalagens",
+            "pct": 100
+          }
+        ],
+        "contrato": {
+          "leitura": "O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
+      }
     },
     {
       "nome": "BTLG Hortolândia",
@@ -934,7 +1231,35 @@
         "arquivo": "p17_Image7866.jpg",
         "legenda": "BTLG Hortolândia"
       },
-      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)"
+      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)",
+      "ficha": {
+        "sobre": "Galpão em Hortolândia, na região de Campinas, com 5 inquilinos de máquinas, comércio e agropecuária. Tem 36.024 m² de área locável e responde por cerca de 2% da receita do fundo. Ponto forte: sem vacância e renda diversificada. Ponto fraco: está fora do raio de 30 km da capital.",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Máquinas e Equipamentos",
+            "pct": 38.8
+          },
+          {
+            "nome": null,
+            "setor": "Comércio e Distribuição",
+            "pct": 22.5
+          },
+          {
+            "nome": null,
+            "setor": "Agropecuária",
+            "pct": 18.2
+          },
+          {
+            "nome": null,
+            "setor": "Outros",
+            "pct": 20.5
+          }
+        ],
+        "contrato": {
+          "leitura": "O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
+      }
     },
     {
       "nome": "Natura São Paulo",
@@ -954,7 +1279,20 @@
         "arquivo": "p15_Image7067.jpg",
         "legenda": "Natura São Paulo (1)"
       },
-      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)"
+      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)",
+      "ficha": {
+        "sobre": "Prédio de escritórios em São Paulo, do qual o fundo detém 8,22% por meio de cotas de outro FII. Tem 7.338 m² de área locável e responde por cerca de 2% da receita do fundo. Ponto forte: sem vacância. Ponto fraco: participação indireta e pequena, sem controle sobre o imóvel.",
+        "locatarios": [
+          {
+            "nome": "Natura",
+            "setor": "Corporativo (escritórios)",
+            "pct": 100
+          }
+        ],
+        "contrato": {
+          "leitura": "O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
+      }
     },
     {
       "nome": "BTLG Embu",
@@ -999,7 +1337,30 @@
         "legenda": "BTLG Embu"
       },
       "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)",
-      "observacaoVacancia": "Vacância de 32% confere entre relatório (p. 10) e CVM 3T26 (31,8%, \"BTLG - Regis\"). Fato Relevante de 03/11/2026 (Fundos.NET 1368029): venda de 49% a Tellus Rio Bravo Renda Logística FII por R$ 56,14 mi (R$ 35,93 mi à vista + R$ 20,21 mi em 24 meses com IPCA), com renda mínima garantida de R$ 30/m² sobre os 9.729,76 m² vagos por até 24 meses e earn-out potencial de R$ 3,9 mi; o fundo fica com 51% e o controle. 1ª parcela recebida em 08/12/2026 (id 1403975, lucro R$ 0,12/cota). O mapa (p. 9) mostra dois pinos \"14 BTLG Embu\"; o relatório não explica."
+      "observacaoVacancia": "Vacância de 32% confere entre relatório (p. 10) e CVM 3T26 (31,8%, \"BTLG - Regis\"). Fato Relevante de 03/11/2026 (Fundos.NET 1368029): venda de 49% a Tellus Rio Bravo Renda Logística FII por R$ 56,14 mi (R$ 35,93 mi à vista + R$ 20,21 mi em 24 meses com IPCA), com renda mínima garantida de R$ 30/m² sobre os 9.729,76 m² vagos por até 24 meses e earn-out potencial de R$ 3,9 mi; o fundo fica com 51% e o controle. 1ª parcela recebida em 08/12/2026 (id 1403975, lucro R$ 0,12/cota). O mapa (p. 9) mostra dois pinos \"14 BTLG Embu\"; o relatório não explica.",
+      "ficha": {
+        "sobre": "Galpão em Embu das Artes / Itapecerica da Serra, na Grande São Paulo. Em nov/2026 o fundo vendeu 49% do imóvel ao Tellus Rio Bravo Renda Logística FII e ficou com 51%. Tem 30.592 m² de área locável e responde por cerca de 2% da receita do fundo. Ponto forte: a venda saiu 17,6% acima do laudo e o comprador garante renda mínima de R$ 30/m² nos espaços vagos por até 24 meses. Ponto fraco: vacância de 32%, a maior da carteira.",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Serviços Diversos",
+            "pct": 20.6
+          },
+          {
+            "nome": null,
+            "setor": "Bebidas",
+            "pct": 19.3
+          },
+          {
+            "nome": null,
+            "setor": "Alimentos Processados",
+            "pct": 20.0
+          }
+        ],
+        "contrato": {
+          "leitura": "Renda mínima garantida de R$ 30/m² sobre a área vaga por até 24 meses, paga pelo comprador dos 49%. O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
+      }
     },
     {
       "nome": "BTLG Cotia",
@@ -1033,7 +1394,20 @@
         "arquivo": "p16_Image7491.jpg",
         "legenda": "BTLG Cotia"
       },
-      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)"
+      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)",
+      "ficha": {
+        "sobre": "Galpão pequeno em Cotia, na Grande São Paulo, alugado a um inquilino. Tem 7.538 m² de área locável e responde por cerca de 2% da receita do fundo. Ponto forte: sem vacância e perto da capital. Ponto fraco: tamanho pequeno e um único inquilino.",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Outros",
+            "pct": 100
+          }
+        ],
+        "contrato": {
+          "leitura": "O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
+      }
     },
     {
       "nome": "BTLG Santana de Parnaíba",
@@ -1068,7 +1442,20 @@
         "legenda": "BTLG St. de Parnaíba"
       },
       "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)",
-      "observacaoCidade": "A tabela do relatório (p. 10) traz \"São Paulo\"; é erro de digitação do relatório. O informe trimestral da CVM 3T26 (Av. Charles Goodyear, Cururuquara, Santana de Parnaíba/SP, \"BTLG - Castelo Branco\", 18.940 m²) e o pino 17 do mapa (p. 9) confirmam Santana de Parnaíba."
+      "observacaoCidade": "A tabela do relatório (p. 10) traz \"São Paulo\"; é erro de digitação do relatório. O informe trimestral da CVM 3T26 (Av. Charles Goodyear, Cururuquara, Santana de Parnaíba/SP, \"BTLG - Castelo Branco\", 18.940 m²) e o pino 17 do mapa (p. 9) confirmam Santana de Parnaíba.",
+      "ficha": {
+        "sobre": "Galpão em Santana de Parnaíba, na Grande São Paulo, perto da Castelo Branco. Tem 18.940 m² de área locável e responde por cerca de 1% da receita do fundo. Ponto forte: sem vacância e dentro do raio de 30 km. Ponto fraco: um único inquilino.",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Diversos",
+            "pct": 100
+          }
+        ],
+        "contrato": {
+          "leitura": "O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
+      }
     },
     {
       "nome": "BTLG Queimados",
@@ -1095,6 +1482,12 @@
         "pagina": 16,
         "arquivo": "p16_Image7485.jpg",
         "legenda": "BTLG Queimados"
+      },
+      "ficha": {
+        "sobre": "Galpão em Queimados, na Baixada Fluminense (RJ), alugado a um inquilino. Tem 22.783 m² de área locável e responde por cerca de 1% da receita do fundo. Ponto forte: sem vacância. Ponto fraco: região menos líquida que São Paulo e um único inquilino; o informe da CVM traz área bem maior que a do relatório.",
+        "contrato": {
+          "leitura": "O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
       }
     },
     {
@@ -1129,7 +1522,20 @@
         "arquivo": "p14_Image6966.jpg",
         "legenda": "BTLG Santo André"
       },
-      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)"
+      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)",
+      "ficha": {
+        "sobre": "Galpão em Santo André, no ABC paulista, perto da capital. Tem 40.474 m² de área locável e responde por cerca de 1% da receita do fundo. Ponto forte: localização muito boa. Ponto fraco: vacância de 10% no relatório (o informe da CVM mostra mais) e um único inquilino registrado.",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Comércio",
+            "pct": 87.3
+          }
+        ],
+        "contrato": {
+          "leitura": "O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
+      }
     },
     {
       "nome": "BTLG Cabreúva",
@@ -1173,7 +1579,30 @@
         "arquivo": "p15_Image7063.jpg",
         "legenda": "BTLG Cabreúva"
       },
-      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)"
+      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)",
+      "ficha": {
+        "sobre": "Galpão em Cabreúva, na Rodovia Dom Gabriel Paulino Bueno Couto, entre Jundiaí e Itu. Tem 38.214 m² de área locável e responde por cerca de 1% da receita do fundo. Ponto forte: 3 inquilinos de setores diferentes. Ponto fraco: vacância de 6% no relatório (25% no informe da CVM).",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Transporte",
+            "pct": 35.6
+          },
+          {
+            "nome": null,
+            "setor": "Comércio e Distribuição",
+            "pct": 27.9
+          },
+          {
+            "nome": null,
+            "setor": "Embalagens",
+            "pct": 36.5
+          }
+        ],
+        "contrato": {
+          "leitura": "O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
+      }
     },
     {
       "nome": "BTLG Suape",
@@ -1207,7 +1636,20 @@
         "arquivo": "p16_Image7487.jpg",
         "legenda": "BTLG Suape"
       },
-      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)"
+      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)",
+      "ficha": {
+        "sobre": "Galpão no porto de Suape, em Ipojuca (PE), alugado a um inquilino do setor de transporte. Tem 35.962 m² de área locável e responde por cerca de 1% da receita do fundo. Ponto forte: sem vacância e ligado a um dos principais portos do Nordeste. Ponto fraco: um único inquilino e longe do eixo Sudeste.",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Transporte",
+            "pct": 100
+          }
+        ],
+        "contrato": {
+          "leitura": "O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
+      }
     },
     {
       "nome": "Dengo FL",
@@ -1235,7 +1677,20 @@
         "legenda": "Dengo FL"
       },
       "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)",
-      "observacaoCidade": "São Paulo está correto: informe CVM 3T26 \"Loja Dengo\", Av. Brigadeiro Faria Lima, 186, Pinheiros, São Paulo/SP, 1.685 m²."
+      "observacaoCidade": "São Paulo está correto: informe CVM 3T26 \"Loja Dengo\", Av. Brigadeiro Faria Lima, 186, Pinheiros, São Paulo/SP, 1.685 m².",
+      "ficha": {
+        "sobre": "Loja da Dengo (chocolates) na Avenida Brigadeiro Faria Lima, em Pinheiros, São Paulo. Tem 1.499 m² de área locável e responde por cerca de 1% da receita do fundo. Ponto forte: ponto de varejo na Faria Lima e sem vacância. Ponto fraco: imóvel de varejo, fora da tese de galpões, e com um só inquilino.",
+        "locatarios": [
+          {
+            "nome": "Dengo",
+            "setor": "Varejo (loja)",
+            "pct": 100
+          }
+        ],
+        "contrato": {
+          "leitura": "O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
+      }
     },
     {
       "nome": "BTLG Navegantes",
@@ -1269,7 +1724,13 @@
         "arquivo": "p16_Image7490.jpg",
         "legenda": "BTLG Navegantes"
       },
-      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)"
+      "locatariosPorImovel": "o fundo não informa os nomes dos locatários por imóvel (o relatório traz só a quantidade; o informe da CVM traz só o setor e o peso, em inquilinosPorSetor)",
+      "ficha": {
+        "sobre": "Galpão em Navegantes (SC), perto do porto de Itajaí e do aeroporto. Tem 9.794 m² de área locável e responde por cerca de 0% da receita do fundo. Ponto forte: sem vacância e perto de um porto movimentado. Ponto fraco: imóvel pequeno e um único inquilino.",
+        "contrato": {
+          "leitura": "O fundo não abre vencimento nem revisional por imóvel; no fundo todo, 97% da receita é corrigida pelo IPCA e 28% tem revisional em 2026 e 29% em 2027."
+        }
+      }
     }
   ],
   "fotosOficiais": {

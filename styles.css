@@ -832,3 +832,10 @@ summary.pa-h2 { cursor: pointer; margin-top: var(--s2); }
 .pa-cmp > li { padding: 10px 0; border-bottom: 1px solid var(--line); }
 .pa-cmp > li > b { display: block; margin-bottom: 2px; }
 .pa-cmp > li > small { display: block; color: var(--mut); margin-top: 4px; }
+.pa-fotos { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -4px 12px; padding: 0 4px; }
+.pa-fotos figure { flex: 0 0 86%; margin: 0; scroll-snap-align: start; }
+.pa-fotos img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r-md); background: var(--card2); display: block; }
+.pa-fotos figcaption { font-size: var(--t-xs); color: var(--mut); margin-top: 4px; }
+.pa-sobre { font-size: var(--t-md, 15px); line-height: 1.45; margin: 0 0 12px; }
+.pa-barl > span small { display: block; font-size: var(--t-xs); color: var(--mut); }
+.pa-h2s { margin-top: 18px; }

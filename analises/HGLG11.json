@@ -182,7 +182,27 @@
       ],
       "locatariosFonte": "Tese de Investimento Portfólio II, p. 4, Fato Relevante 27/11/2025 https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1049033 (peso na receita contratada na data da aquisição, nov/2025; pode ter mudado)",
       "tipicidade": "Típico 100%",
-      "aluguelRsM2": 35.41
+      "aluguelRsM2": 35.41,
+      "ficha": {
+        "sobre": "Ativo logístico em Guarulhos/SP, com 105.638 m² de área locável e classificação AAA pelo relatório do fundo. Aparece com 0% de vacância porque os vendedores garantem a renda da parte ainda não locada, com prazo médio dos contratos de 3,9 anos. Ponto fraco: parte do aluguel hoje vem da renda mínima garantida, não de inquilino.",
+        "locatarios": [
+          {
+            "nome": "Tecfil",
+            "pct": 24
+          },
+          {
+            "nome": "Renda mínima garantida dos vendedores",
+            "setor": "parte ainda não locada",
+            "pct": 76
+          }
+        ],
+        "contrato": {
+          "tipo": "tipico",
+          "aluguelM2": 35.41,
+          "waleAnos": 3.9,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        }
+      }
     },
     {
       "nome": "DCB",
@@ -224,7 +244,32 @@
         "legenda": "DCB"
       },
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 17, Carteira de Ativos 4/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em Barueri/SP, com 90.484 m² de área locável e classificação AA pelo relatório do fundo. Está totalmente locado, com prazo médio dos contratos de 3,8 anos. Ponto forte: imóvel de padrão alto, sem vaga. Ponto fraco: depende de um setor (e-commerce, 83,2% da receita).",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Logística",
+            "pct": 16.8
+          },
+          {
+            "nome": null,
+            "setor": "E-commerce",
+            "pct": 83.2
+          }
+        ],
+        "contrato": {
+          "waleAnos": 3.8,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        },
+        "fotos": [
+          {
+            "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/1-3-1-1-scaled-1.webp",
+            "legenda": "DCB"
+          }
+        ]
+      }
     },
     {
       "nome": "HGLG Vinhedo",
@@ -255,7 +300,27 @@
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
       "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 17, Carteira de Ativos 4/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em Vinhedo/SP, com 132.353 m² de área locável e classificação AA pelo relatório do fundo. Está totalmente locado, com prazo médio dos contratos de 7,0 anos. Ponto forte: contratos longos, imóvel de padrão alto, sem vaga. Ponto fraco: depende de um setor (automotivo, 100% da receita).",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Automotivo",
+            "pct": 100
+          }
+        ],
+        "contrato": {
+          "waleAnos": 7.0,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        },
+        "fotos": [
+          {
+            "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/1-scaled-e1738005529728.webp",
+            "legenda": "HGLG Vinhedo"
+          }
+        ]
+      }
     },
     {
       "nome": "DCC",
@@ -296,7 +361,37 @@
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
       "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 17, Carteira de Ativos 4/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em Cajamar/SP, com 102.708 m² de área locável e classificação AA pelo relatório do fundo. Está totalmente locado, com prazo médio dos contratos de 3,4 anos. Ponto forte: imóvel de padrão alto, sem vaga.",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Gestão Empresarial",
+            "pct": 11.0
+          },
+          {
+            "nome": null,
+            "setor": "E-commerce",
+            "pct": 63.0
+          },
+          {
+            "nome": null,
+            "setor": "Logística",
+            "pct": 19.7
+          }
+        ],
+        "contrato": {
+          "waleAnos": 3.4,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        },
+        "fotos": [
+          {
+            "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/2-1-1-1-1-1-1-1-1-1-1-scaled-1.webp",
+            "legenda": "DCC"
+          }
+        ]
+      }
     },
     {
       "nome": "HGLG Simões Filho G100",
@@ -321,7 +416,14 @@
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 17, Carteira de Ativos 4/6)",
       "data": "2026-11",
       "endereco": "Rodovia BA-093, Simões Filho/BA (matrículas 2.522, 2.523 e 2.195 do 1º Ofício de Simões Filho)",
-      "enderecoFonte": "Fato Relevante 07/05/2026 (compra dos 10% restantes de G100 e G200 por R$ 79.221.455,32) https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1182193 e Fato Relevante 07/11/2025 (fração de 11,8% do G100) https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1028981"
+      "enderecoFonte": "Fato Relevante 07/05/2026 (compra dos 10% restantes de G100 e G200 por R$ 79.221.455,32) https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1182193 e Fato Relevante 07/11/2025 (fração de 11,8% do G100) https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1028981",
+      "ficha": {
+        "sobre": "Ativo logístico em Simões Filho/BA, com 86.336 m² de área locável e classificação AAA pelo relatório do fundo. Está totalmente locado, com prazo médio dos contratos de 10,6 anos. Ponto forte: contratos longos, imóvel de padrão alto, sem vaga.",
+        "contrato": {
+          "waleAnos": 10.6,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        }
+      }
     },
     {
       "nome": "DCR",
@@ -357,7 +459,32 @@
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
       "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 17, Carteira de Ativos 4/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em Embu das Artes/SP, com 77.587 m² de área locável e classificação AA pelo relatório do fundo. Tem 13,5% de vacância, com prazo médio dos contratos de 0,7 anos. Ponto fraco: contratos perto do fim (renovação em breve), vacância de 13,5%, depende de um setor (e-commerce, 83% da receita).",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "E-commerce",
+            "pct": 83.0
+          },
+          {
+            "nome": null,
+            "setor": "Logística",
+            "pct": 17.0
+          }
+        ],
+        "contrato": {
+          "waleAnos": 0.7,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        },
+        "fotos": [
+          {
+            "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/1-4-1-1-1-1-1-1-1-1-1-1-1-1-1-scaled-1-1.webp",
+            "legenda": "DCR"
+          }
+        ]
+      }
     },
     {
       "nome": "HGLG Betim II",
@@ -388,7 +515,27 @@
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
       "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 17, Carteira de Ativos 4/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em Betim/MG, com 95.730 m² de área locável e classificação AAA pelo relatório do fundo. Está totalmente locado, com prazo médio dos contratos de 5,7 anos. Ponto forte: contratos longos, imóvel de padrão alto, sem vaga. Ponto fraco: depende de um setor (e-commerce, 100% da receita).",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "E-commerce",
+            "pct": 100
+          }
+        ],
+        "contrato": {
+          "waleAnos": 5.7,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        },
+        "fotos": [
+          {
+            "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/1-1-1-1-2.webp",
+            "legenda": "HGLG Betim II"
+          }
+        ]
+      }
     },
     {
       "nome": "HGLG Serra",
@@ -472,7 +619,42 @@
       ],
       "locatariosFonte": "Tese de Investimento Portfólio I (Porto Canoa LOG, Av. Civit I), https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1047408 (peso na receita contratada na data da aquisição, nov/2025; pode ter mudado)",
       "tipicidade": "Típico",
-      "aluguelRsM2": 24.66
+      "aluguelRsM2": 24.66,
+      "ficha": {
+        "sobre": "Ativo logístico em Serra/ES, com 95.023 m² de área locável e classificação AAA pelo relatório do fundo. Tem 4,2% de vacância, com prazo médio dos contratos de 1,8 anos. Ponto fraco: Boticário: saída prevista (dez/26e).",
+        "locatarios": [
+          {
+            "nome": "Unilog",
+            "pct": 40.6
+          },
+          {
+            "nome": "O Boticário",
+            "pct": 30.9
+          },
+          {
+            "nome": "Nortel",
+            "pct": 11.1
+          },
+          {
+            "nome": "Dimensional",
+            "pct": 7.9
+          },
+          {
+            "nome": "Uno LOG",
+            "pct": 5.5
+          },
+          {
+            "nome": "Fast Shop",
+            "pct": 4.0
+          }
+        ],
+        "contrato": {
+          "tipo": "tipico",
+          "aluguelM2": 24.66,
+          "waleAnos": 1.8,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        }
+      }
     },
     {
       "nome": "HGLG Itupeva G200",
@@ -514,7 +696,32 @@
         "legenda": "ITUPEVA G200"
       },
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 17, Carteira de Ativos 4/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em Itupeva/SP, com 89.976 m² de área locável e classificação AAA pelo relatório do fundo. Está totalmente locado, com prazo médio dos contratos de 5,6 anos. Ponto forte: contratos longos, imóvel de padrão alto, sem vaga.",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Automotivo",
+            "pct": 68.6
+          },
+          {
+            "nome": null,
+            "setor": "Logística",
+            "pct": 31.4
+          }
+        ],
+        "contrato": {
+          "waleAnos": 5.6,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        },
+        "fotos": [
+          {
+            "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/1-3_-1.webp",
+            "legenda": "HGLG Itupeva G200"
+          }
+        ]
+      }
     },
     {
       "nome": "CLE",
@@ -560,7 +767,42 @@
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
       "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 17, Carteira de Ativos 4/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em Embu das Artes/SP, com 66.520 m² de área locável e classificação A pelo relatório do fundo. Tem 4,4% de vacância, com prazo médio dos contratos de 2,1 anos.",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Farmacêutica",
+            "pct": 21.8
+          },
+          {
+            "nome": null,
+            "setor": "E-commerce",
+            "pct": 18.0
+          },
+          {
+            "nome": null,
+            "setor": "Logística",
+            "pct": 39.8
+          },
+          {
+            "nome": null,
+            "setor": "Indústria",
+            "pct": 10.4
+          }
+        ],
+        "contrato": {
+          "waleAnos": 2.1,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        },
+        "fotos": [
+          {
+            "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/1_-e1734614076930-2.webp",
+            "legenda": "CLE"
+          }
+        ]
+      }
     },
     {
       "nome": "HGLG Goiânia",
@@ -615,7 +857,32 @@
         "legenda": "GOIÂNIA"
       },
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 17, Carteira de Ativos 4/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em Goiânia/GO, com 78.223 m² de área locável e classificação A pelo relatório do fundo. Tem 3,6% de vacância, com prazo médio dos contratos de 0,5 anos. Ponto fraco: contratos perto do fim (renovação em breve), Hospcom e LPN: saída (nov/26), Cargill e DF Transp.: saída prevista (dez/26e).",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "E-commerce",
+            "pct": 10.7
+          },
+          {
+            "nome": null,
+            "setor": "Logística",
+            "pct": 65.5
+          }
+        ],
+        "contrato": {
+          "waleAnos": 0.5,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        },
+        "fotos": [
+          {
+            "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/1-2-1_1-1.webp",
+            "legenda": "HGLG Goiânia"
+          }
+        ]
+      }
     },
     {
       "nome": "Parque Torino",
@@ -668,7 +935,42 @@
       ],
       "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 17, Carteira de Ativos 4/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em Betim/MG, com 66.404 m² de área locável e classificação AAA pelo relatório do fundo; o fundo é dono de 48% do ativo. Está totalmente locado, com prazo médio dos contratos de 2,3 anos. Ponto forte: imóvel de padrão alto, sem vaga. Ponto fraco: Transp. Minas: saída prevista (dez/26e).",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Transporte",
+            "pct": 13.7
+          },
+          {
+            "nome": null,
+            "setor": "Logística",
+            "pct": 51.4
+          },
+          {
+            "nome": null,
+            "setor": "Distribuidora",
+            "pct": 15.7
+          },
+          {
+            "nome": null,
+            "setor": "Outros",
+            "pct": 10.9
+          }
+        ],
+        "contrato": {
+          "waleAnos": 2.3,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        },
+        "fotos": [
+          {
+            "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/1-19-1-1.webp",
+            "legenda": "Parque Torino"
+          }
+        ]
+      }
     },
     {
       "nome": "HGLG São Carlos",
@@ -698,7 +1000,27 @@
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
       "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 17, Carteira de Ativos 4/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em São Carlos/SP, com 79.642 m² de área locável e classificação AAA pelo relatório do fundo. Está totalmente locado, com prazo médio dos contratos de 0,7 anos. Ponto forte: imóvel de padrão alto, sem vaga. Ponto fraco: contratos perto do fim (renovação em breve), depende de um setor (eletrôdomésticos, 94,1% da receita).",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Eletrôdomésticos",
+            "pct": 94.1
+          }
+        ],
+        "contrato": {
+          "waleAnos": 0.7,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        },
+        "fotos": [
+          {
+            "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/1-5-1.webp",
+            "legenda": "HGLG São Carlos"
+          }
+        ]
+      }
     },
     {
       "nome": "HGLG Itupeva G300",
@@ -733,7 +1055,26 @@
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
       "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 17, Carteira de Ativos 4/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em Itupeva/SP, com 69.744 m² de área locável e classificação AAA pelo relatório do fundo. Está totalmente locado, com prazo médio dos contratos de 5,9 anos. Ponto forte: contratos longos, imóvel de padrão alto, sem vaga.",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Logística",
+            "pct": 60.7
+          },
+          {
+            "nome": null,
+            "setor": "Farmacêutica",
+            "pct": 39.3
+          }
+        ],
+        "contrato": {
+          "waleAnos": 5.9,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        }
+      }
     },
     {
       "nome": "HGLG Ribeirão Preto",
@@ -781,7 +1122,37 @@
       ],
       "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 18, Carteira de Ativos 5/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em Ribeirão Preto/SP, com 59.872 m² de área locável e classificação AA pelo relatório do fundo. Está totalmente locado, com prazo médio dos contratos de 1,5 anos. Ponto forte: imóvel de padrão alto, sem vaga. Ponto fraco: contratos perto do fim (renovação em breve), Ebamag: saída prevista (dez/26e).",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Embalagens",
+            "pct": 15.6
+          },
+          {
+            "nome": null,
+            "setor": "Varejo digital",
+            "pct": 33.3
+          },
+          {
+            "nome": null,
+            "setor": "Farmacêutica",
+            "pct": 42.1
+          }
+        ],
+        "contrato": {
+          "waleAnos": 1.5,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        },
+        "fotos": [
+          {
+            "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/1-7-1.webp",
+            "legenda": "HGLG Ribeirão Preto"
+          }
+        ]
+      }
     },
     {
       "nome": "HGLG Extrema II",
@@ -824,7 +1195,26 @@
       ],
       "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 18, Carteira de Ativos 5/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em Extrema/MG, com 57.437 m² de área locável e classificação AA pelo relatório do fundo. Tem 8,8% de vacância, com prazo médio dos contratos de 1,1 anos. Ponto fraco: contratos perto do fim (renovação em breve), vacância de 8,8%, StockTech: saída (out/26).",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "E-commerce",
+            "pct": 76.6
+          },
+          {
+            "nome": null,
+            "setor": "Varejista",
+            "pct": 14.6
+          }
+        ],
+        "contrato": {
+          "waleAnos": 1.1,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        }
+      }
     },
     {
       "nome": "HGLG Cone MM2",
@@ -860,7 +1250,21 @@
         "legenda": "CONE MM2"
       },
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 18, Carteira de Ativos 5/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em Cabo de Santo Agostinho/PE, com 58.932 m² de área locável e classificação AAA pelo relatório do fundo; o fundo é dono de 82% do ativo. Está totalmente locado, com prazo médio dos contratos de 7,4 anos. Ponto forte: contratos longos, imóvel de padrão alto, sem vaga. Ponto fraco: depende de um setor (e-commerce, 100% da receita).",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "E-commerce",
+            "pct": 100
+          }
+        ],
+        "contrato": {
+          "waleAnos": 7.4,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        }
+      }
     },
     {
       "nome": "CLCR",
@@ -899,7 +1303,34 @@
         }
       ],
       "locatariosFonte": "Tese de Investimento CLCR, p. 11 a 14, https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1027847 (peso na receita contratada na data da aquisição, nov/2025; pode ter mudado)",
-      "waleNota": "WALE de 7,0 anos informado no material de aquisição do CLCR (nov/2025)"
+      "waleNota": "WALE de 7,0 anos informado no material de aquisição do CLCR (nov/2025)",
+      "ficha": {
+        "sobre": "Ativo logístico em Cariacica/ES, com 57.075 m² de área locável e classificação AAA pelo relatório do fundo; o fundo é dono de 50% do ativo. Aparece com 0% de vacância porque os vendedores garantem a renda da parte ainda não locada, com prazo médio dos contratos de 7,0 anos. Ponto forte: contratos longos. Ponto fraco: parte do aluguel hoje vem da renda mínima garantida, não de inquilino.",
+        "locatarios": [
+          {
+            "nome": "Arezzo",
+            "setor": "contrato sob medida (atípico)",
+            "pct": 58.4
+          },
+          {
+            "nome": "Whirlpool",
+            "pct": 19.6
+          },
+          {
+            "nome": "Suzano",
+            "pct": 8.0
+          },
+          {
+            "nome": "Renda mínima garantida (RMG)",
+            "setor": "parte ainda não locada",
+            "pct": 14.0
+          }
+        ],
+        "contrato": {
+          "waleAnos": 7.0,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        }
+      }
     },
     {
       "nome": "HGLG Betim I",
@@ -934,7 +1365,32 @@
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
       "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 18, Carteira de Ativos 5/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em Betim/MG, com 62.587 m² de área locável e classificação AAA pelo relatório do fundo. Está totalmente locado, com prazo médio dos contratos de 4,4 anos. Ponto forte: imóvel de padrão alto, sem vaga.",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Varejista",
+            "pct": 72.3
+          },
+          {
+            "nome": null,
+            "setor": "Logística",
+            "pct": 27.7
+          }
+        ],
+        "contrato": {
+          "waleAnos": 4.4,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        },
+        "fotos": [
+          {
+            "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/1-6-2.webp",
+            "legenda": "HGLG Betim I"
+          }
+        ]
+      }
     },
     {
       "nome": "HGLG São José dos Campos",
@@ -972,7 +1428,27 @@
       ],
       "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 18, Carteira de Ativos 5/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em São José dos Campos/SP, com 72.487 m² de área locável e classificação B pelo relatório do fundo. Tem 21,7% de vacância, com prazo médio dos contratos de 2,4 anos. Ponto fraco: vacância de 21,7%, padrão construtivo mais simples, depende de um setor (telecom, 80,8% da receita), Bradesco: saída prevista (dez/26e).",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Telecom",
+            "pct": 80.8
+          }
+        ],
+        "contrato": {
+          "waleAnos": 2.4,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        },
+        "fotos": [
+          {
+            "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/2-3-1.webp",
+            "legenda": "HGLG São José dos Campos"
+          }
+        ]
+      }
     },
     {
       "nome": "HGLG Itupeva G100",
@@ -1018,7 +1494,37 @@
         "legenda": "ITUPEVA G100"
       },
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 18, Carteira de Ativos 5/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em Itupeva/SP, com 58.672 m² de área locável e classificação AA pelo relatório do fundo. Está totalmente locado, com prazo médio dos contratos de 4,2 anos. Ponto forte: imóvel de padrão alto, sem vaga.",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Tecnologia",
+            "pct": 15.7
+          },
+          {
+            "nome": null,
+            "setor": "Engenharia e Eletrônica",
+            "pct": 48.1
+          },
+          {
+            "nome": null,
+            "setor": "Automotivo",
+            "pct": 36.2
+          }
+        ],
+        "contrato": {
+          "waleAnos": 4.2,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        },
+        "fotos": [
+          {
+            "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/1-25-1.webp",
+            "legenda": "HGLG Itupeva G100"
+          }
+        ]
+      }
     },
     {
       "nome": "HGLG Louveira",
@@ -1054,7 +1560,27 @@
         "legenda": "LOUVEIRA"
       },
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 18, Carteira de Ativos 5/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em Louveira/SP, com 55.202 m² de área locável e classificação AA pelo relatório do fundo; o fundo é dono de 90% do ativo. Está totalmente locado, com prazo médio dos contratos de 3,1 anos. Ponto forte: imóvel de padrão alto, sem vaga. Ponto fraco: depende de um setor (bebidas, 86,1% da receita).",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Bebidas",
+            "pct": 86.1
+          }
+        ],
+        "contrato": {
+          "waleAnos": 3.1,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        },
+        "fotos": [
+          {
+            "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/1-28-1.webp",
+            "legenda": "HGLG Louveira"
+          }
+        ]
+      }
     },
     {
       "nome": "HGLG Embu",
@@ -1105,7 +1631,34 @@
       ],
       "locatariosFonte": "Tese de Investimento Portfólio II, p. 7, https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1049033 (peso na receita contratada na data da aquisição, nov/2025; pode ter mudado)",
       "tipicidade": "Típico 100%",
-      "aluguelRsM2": 31.94
+      "aluguelRsM2": 31.94,
+      "ficha": {
+        "sobre": "Ativo logístico em Embu das Artes/SP, com 39.475 m² de área locável e classificação AAA pelo relatório do fundo. Está totalmente locado, com prazo médio dos contratos de 2,6 anos. Ponto forte: imóvel de padrão alto, sem vaga.",
+        "locatarios": [
+          {
+            "nome": "Total Química",
+            "pct": 39.9
+          },
+          {
+            "nome": "Inoar",
+            "pct": 11.8
+          },
+          {
+            "nome": "Cubbo",
+            "pct": 12.3
+          },
+          {
+            "nome": "Kingstar",
+            "pct": 36.0
+          }
+        ],
+        "contrato": {
+          "tipo": "tipico",
+          "aluguelM2": 31.94,
+          "waleAnos": 2.6,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        }
+      }
     },
     {
       "nome": "HGLG Blumenau",
@@ -1135,7 +1688,27 @@
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
       "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 18, Carteira de Ativos 5/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em Blumenau/SC, com 65.825 m² de área locável e classificação C pelo relatório do fundo. Está totalmente locado, com prazo médio dos contratos de 8,0 anos. Ponto forte: contratos longos, sem vacância. Ponto fraco: padrão construtivo mais simples, depende de um setor (saúde, 100% da receita).",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Saúde",
+            "pct": 100
+          }
+        ],
+        "contrato": {
+          "waleAnos": 8.0,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        },
+        "fotos": [
+          {
+            "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/AnyConv.com__1-22-1.webp",
+            "legenda": "HGLG Blumenau"
+          }
+        ]
+      }
     },
     {
       "nome": "HGLG Ribeirão das Neves",
@@ -1161,7 +1734,14 @@
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 18, Carteira de Ativos 5/6)",
       "data": "2026-11",
       "endereco": "Avenida José Carlos Costa, nº 688, Vereda, Ribeirão das Neves/MG (matrícula 24.293)",
-      "enderecoFonte": "Fato Relevante 04/05/2026 (conclusão da compra dos ativos do PATL11), p. 1 https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1179548; Proposta do Administrador 01/12/2025, p. 10 https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1051965"
+      "enderecoFonte": "Fato Relevante 04/05/2026 (conclusão da compra dos ativos do PATL11), p. 1 https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1179548; Proposta do Administrador 01/12/2025, p. 10 https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1051965",
+      "ficha": {
+        "sobre": "Ativo logístico em Ribeirão das Neves/MG, com 26.614 m² de área locável e classificação A pelo relatório do fundo. Tem 12,4% de vacância, com prazo médio dos contratos de 0,6 anos. Ponto forte: MBRF entrou em nov/26. Ponto fraco: contratos perto do fim (renovação em breve), vacância de 12,4%.",
+        "contrato": {
+          "waleAnos": 0.6,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        }
+      }
     },
     {
       "nome": "HGLG Itatiaia",
@@ -1193,7 +1773,14 @@
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 18, Carteira de Ativos 5/6)",
       "data": "2026-11",
       "endereco": "Avenida Industrial Alda Bernardes Faria e Silva, nº 1.881, Itatiaia/RJ (45.579 m² de galpão + 60.000 m² de pátio; matrículas 4.988 a 4.998 e 5.016)",
-      "enderecoFonte": "Fato Relevante 04/05/2026 https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1179548. A Proposta do Administrador (1051965) grafa \"Alda Mendes Bernardes\" e \"Município do Rio de Janeiro\": divergência de grafia; vale a escritura do Fato Relevante."
+      "enderecoFonte": "Fato Relevante 04/05/2026 https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1179548. A Proposta do Administrador (1051965) grafa \"Alda Mendes Bernardes\" e \"Município do Rio de Janeiro\": divergência de grafia; vale a escritura do Fato Relevante.",
+      "ficha": {
+        "sobre": "Ativo logístico em Itatiaia/RJ, com 103.486 m² de área locável e classificação A pelo relatório do fundo. Tem 9,1% de vacância, com prazo médio dos contratos de 5,0 anos. Ponto forte: contratos longos, DSV entrou em nov/26. Ponto fraco: vacância de 9,1%.",
+        "contrato": {
+          "waleAnos": 5.0,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        }
+      }
     },
     {
       "nome": "HGLG Extrema I",
@@ -1223,7 +1810,21 @@
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
       "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 18, Carteira de Ativos 5/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em Extrema/MG, com 34.101 m² de área locável e classificação A e AA pelo relatório do fundo. Está totalmente locado, com prazo médio dos contratos de 3,8 anos. Ponto forte: sem vacância. Ponto fraco: depende de um setor (automotivo, 100% da receita).",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Automotivo",
+            "pct": 100
+          }
+        ],
+        "contrato": {
+          "waleAnos": 3.8,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        }
+      }
     },
     {
       "nome": "Betim Business Park",
@@ -1274,7 +1875,29 @@
         }
       ],
       "locatariosFonte": "Tese de Investimento Portfólio I, https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1047408 (peso na receita contratada na data da aquisição, nov/2025; pode ter mudado)",
-      "aluguelRsM2": 19.97
+      "aluguelRsM2": 19.97,
+      "ficha": {
+        "sobre": "Ativo logístico em Betim/MG, com 35.331 m² de área locável e classificação AAA pelo relatório do fundo; o fundo é dono de 72% do ativo. Está totalmente locado, com prazo médio dos contratos de 1,3 anos. Ponto forte: imóvel de padrão alto, sem vaga. Ponto fraco: contratos perto do fim (renovação em breve).",
+        "locatarios": [
+          {
+            "nome": "Ypê",
+            "pct": 66.3
+          },
+          {
+            "nome": "Mastercargas",
+            "pct": 22.9
+          },
+          {
+            "nome": "Corelog",
+            "pct": 10.8
+          }
+        ],
+        "contrato": {
+          "aluguelM2": 19.97,
+          "waleAnos": 1.3,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        }
+      }
     },
     {
       "nome": "HGLG Parque Novo Mundo",
@@ -1318,7 +1941,22 @@
         }
       ],
       "locatariosFonte": "Tese de Investimento Portfólio II, p. 2, https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1049033 (peso na receita contratada na data da aquisição, nov/2025; pode ter mudado)",
-      "tipicidade": "Atípico, vencimento em dezembro de 2031 (slide p. 2; o texto do slide de detalhe diz \"típico\": divergência no próprio material)"
+      "tipicidade": "Atípico, vencimento em dezembro de 2031 (slide p. 2; o texto do slide de detalhe diz \"típico\": divergência no próprio material)",
+      "ficha": {
+        "sobre": "Ativo logístico em São Paulo/SP, com 34.297 m² de área locável e classificação B pelo relatório do fundo. Está totalmente locado, com prazo médio dos contratos de 5,0 anos. Ponto forte: contratos longos, sem vacância. Ponto fraco: padrão construtivo mais simples.",
+        "locatarios": [
+          {
+            "nome": "Mira Transportes",
+            "pct": 100.0
+          }
+        ],
+        "contrato": {
+          "tipo": "atipico",
+          "vencimento": "dez/2031",
+          "waleAnos": 5.0,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        }
+      }
     },
     {
       "nome": "HGLG Extrema III",
@@ -1363,7 +2001,22 @@
       ],
       "locatariosFonte": "Tese de Investimento Portfólio I, https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1047408 (peso na receita contratada na data da aquisição, nov/2025; pode ter mudado)",
       "tipicidade": "Atípico",
-      "aluguelRsM2": 29.17
+      "aluguelRsM2": 29.17,
+      "ficha": {
+        "sobre": "Ativo logístico em Extrema/MG, com 26.774 m² de área locável e classificação AAA pelo relatório do fundo. Está totalmente locado, com prazo médio dos contratos de 0,8 anos. Ponto forte: imóvel de padrão alto, sem vaga. Ponto fraco: contratos perto do fim (renovação em breve), depende de um setor (e-commerce, 100% da receita).",
+        "locatarios": [
+          {
+            "nome": "Privalia",
+            "pct": 100.0
+          }
+        ],
+        "contrato": {
+          "tipo": "atipico",
+          "aluguelM2": 29.17,
+          "waleAnos": 0.8,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        }
+      }
     },
     {
       "nome": "HGLG Osasco",
@@ -1411,7 +2064,31 @@
       ],
       "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 19, Carteira de Ativos 6/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em Osasco/SP, com 24.022 m² de área locável e classificação A pelo relatório do fundo. Tem 24,5% de vacância, com prazo médio dos contratos de 3,3 anos. Ponto fraco: vacância de 24,5%, Enivix: saída prevista (mar/27e).",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Logística",
+            "pct": 14.6
+          },
+          {
+            "nome": null,
+            "setor": "Tecnologia",
+            "pct": 32.6
+          },
+          {
+            "nome": null,
+            "setor": "Varejista",
+            "pct": 47.3
+          }
+        ],
+        "contrato": {
+          "waleAnos": 3.3,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        }
+      }
     },
     {
       "nome": "Master Labs",
@@ -1441,7 +2118,27 @@
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
       "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 19, Carteira de Ativos 6/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em São Paulo/SP, com 14.337 m² de área locável e classificação B pelo relatório do fundo. Tem 14,9% de vacância, com prazo médio dos contratos de 1,7 anos. Ponto fraco: vacância de 14,9%, padrão construtivo mais simples, depende de um setor (saúde, 97,9% da receita).",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Saúde",
+            "pct": 97.9
+          }
+        ],
+        "contrato": {
+          "waleAnos": 1.7,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        },
+        "fotos": [
+          {
+            "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/1-27-1.webp",
+            "legenda": "Master Labs"
+          }
+        ]
+      }
     },
     {
       "nome": "Syslog Galeão",
@@ -1494,7 +2191,42 @@
       ],
       "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 19, Carteira de Ativos 6/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em Duque de Caxias/RJ, com 27.946 m² de área locável e classificação A pelo relatório do fundo; o fundo é dono de 49% do ativo. Tem 6,6% de vacância, com prazo médio dos contratos de 2,1 anos. Ponto fraco: MMC: saída prevista (out/27).",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Concessionária de Água e Esgoto",
+            "pct": 20.0
+          },
+          {
+            "nome": null,
+            "setor": "Logística",
+            "pct": 29.1
+          },
+          {
+            "nome": null,
+            "setor": "Atacadista",
+            "pct": 16.9
+          },
+          {
+            "nome": null,
+            "setor": "Pet",
+            "pct": 14.6
+          }
+        ],
+        "contrato": {
+          "waleAnos": 2.1,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        },
+        "fotos": [
+          {
+            "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/1-4-1-1.webp",
+            "legenda": "Syslog Galeão"
+          }
+        ]
+      }
     },
     {
       "nome": "HGLG Monte Mor",
@@ -1524,7 +2256,27 @@
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
       "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 19, Carteira de Ativos 6/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em Monte Mor/SP, com 24.696 m² de área locável e classificação AA pelo relatório do fundo. Está totalmente locado, com prazo médio dos contratos de 0,4 anos. Ponto forte: imóvel de padrão alto, sem vaga. Ponto fraco: contratos perto do fim (renovação em breve), depende de um setor (embalagens, 100% da receita).",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Embalagens",
+            "pct": 100
+          }
+        ],
+        "contrato": {
+          "waleAnos": 0.4,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        },
+        "fotos": [
+          {
+            "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/3_11-1-1.webp",
+            "legenda": "HGLG Monte Mor"
+          }
+        ]
+      }
     },
     {
       "nome": "HGLG Campo Grande",
@@ -1554,7 +2306,27 @@
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
       "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 19, Carteira de Ativos 6/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em Rio de Janeiro/RJ, com 16.532 m² de área locável e classificação B pelo relatório do fundo. Está totalmente locado, com prazo médio dos contratos de 7,8 anos. Ponto forte: contratos longos, sem vacância. Ponto fraco: padrão construtivo mais simples, depende de um setor (siderurgia, 100% da receita).",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Siderurgia",
+            "pct": 100
+          }
+        ],
+        "contrato": {
+          "waleAnos": 7.8,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        },
+        "fotos": [
+          {
+            "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/1-23-1.webp",
+            "legenda": "HGLG Campo Grande"
+          }
+        ]
+      }
     },
     {
       "nome": "HGLG Duque de Caxias",
@@ -1589,7 +2361,32 @@
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
       "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 19, Carteira de Ativos 6/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em Duque de Caxias/RJ, com 24.502 m² de área locável e classificação A pelo relatório do fundo; o fundo é dono de 51% do ativo. Está totalmente locado, com prazo médio dos contratos de 3,3 anos. Ponto forte: sem vacância.",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Supermercado",
+            "pct": 67.2
+          },
+          {
+            "nome": null,
+            "setor": "Logística",
+            "pct": 16.9
+          }
+        ],
+        "contrato": {
+          "waleAnos": 3.3,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        },
+        "fotos": [
+          {
+            "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/3-1-1.webp",
+            "legenda": "HGLG Duque de Caxias"
+          }
+        ]
+      }
     },
     {
       "nome": "HGLG Cone G06",
@@ -1643,7 +2440,37 @@
         "legenda": "CONE G06"
       },
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 19, Carteira de Ativos 6/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em Cabo de Santo Agostinho/PE, com 19.468 m² de área locável e classificação A pelo relatório do fundo; o fundo é dono de 90% do ativo. Tem 9,1% de vacância, com prazo médio dos contratos de 1,1 anos. Ponto fraco: contratos perto do fim (renovação em breve), vacância de 9,1%, Agemar: saída (nov/26).",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Energia",
+            "pct": 22.2
+          },
+          {
+            "nome": null,
+            "setor": "Logística",
+            "pct": 55.8
+          },
+          {
+            "nome": null,
+            "setor": "Armazém",
+            "pct": 22.0
+          }
+        ],
+        "contrato": {
+          "waleAnos": 1.1,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        },
+        "fotos": [
+          {
+            "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/1-20-1.webp",
+            "legenda": "HGLG Cone G06"
+          }
+        ]
+      }
     },
     {
       "nome": "Techtown",
@@ -1683,7 +2510,37 @@
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
       "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 19, Carteira de Ativos 6/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em Hortolândia/SP, com 8.760 m² de área locável e classificação C pelo relatório do fundo. Está totalmente locado, com prazo médio dos contratos de 1,7 anos. Ponto forte: sem vacância. Ponto fraco: padrão construtivo mais simples.",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Telecom",
+            "pct": 40.4
+          },
+          {
+            "nome": null,
+            "setor": "Farmacêutica",
+            "pct": 32.1
+          },
+          {
+            "nome": null,
+            "setor": "Agrícola",
+            "pct": 27.5
+          }
+        ],
+        "contrato": {
+          "waleAnos": 1.7,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        },
+        "fotos": [
+          {
+            "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/1-18-1.webp",
+            "legenda": "Techtown"
+          }
+        ]
+      }
     },
     {
       "nome": "HGLG Jundiaí I",
@@ -1707,7 +2564,14 @@
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 19, Carteira de Ativos 6/6)",
       "data": "2026-11",
       "endereco": "Gleba 2A, Bairro Capivari/Rio Acima, e Avenida Nossa Senhora Auxiliadora, nº 901, Jundiaí/SP (matrículas 130.150 e 147.592)",
-      "enderecoFonte": "Fato Relevante 04/05/2026 https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1179548 e Proposta 1051965: \"Jundiaí 2\" = 9.177 m². O relatório de nov/26 chama esta área de Jundiaí I; ligação feita pela ÁREA."
+      "enderecoFonte": "Fato Relevante 04/05/2026 https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1179548 e Proposta 1051965: \"Jundiaí 2\" = 9.177 m². O relatório de nov/26 chama esta área de Jundiaí I; ligação feita pela ÁREA.",
+      "ficha": {
+        "sobre": "Ativo logístico em Jundiaí/SP, com 9.177 m² de área locável e classificação A pelo relatório do fundo. Está totalmente locado, com prazo médio dos contratos de 3,8 anos. Ponto forte: sem vacância.",
+        "contrato": {
+          "waleAnos": 3.8,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        }
+      }
     },
     {
       "nome": "HGLG Rio Claro",
@@ -1737,7 +2601,27 @@
       "fonteCvm": "CVM, informe trimestral 3T26 (ref. 30/09/2026, entregue 13/11/2026), inf_trimestral_fii_imovel_2026.csv",
       "locatarios_nota": "o fundo nao informa isso (procurado em: relatório gerencial nov/26, informe trimestral CVM 3T26, informe anual 2025, Fatos Relevantes e materiais de aquisição). Só são abertos os 7 maiores grupos do fundo e os setores dos inquilinos no informe CVM.",
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 19, Carteira de Ativos 6/6)",
-      "data": "2026-11"
+      "data": "2026-11",
+      "ficha": {
+        "sobre": "Ativo logístico em Rio Claro/SP, com 11.492 m² de área locável e classificação C pelo relatório do fundo. Está totalmente locado, com prazo médio dos contratos de 5,7 anos. Ponto forte: contratos longos, sem vacância. Ponto fraco: padrão construtivo mais simples, depende de um setor (materiais diversos, 100% da receita).",
+        "locatarios": [
+          {
+            "nome": null,
+            "setor": "Materiais Diversos",
+            "pct": 100
+          }
+        ],
+        "contrato": {
+          "waleAnos": 5.7,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        },
+        "fotos": [
+          {
+            "url": "https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1398/2025/01/1-26-1.webp",
+            "legenda": "HGLG Rio Claro"
+          }
+        ]
+      }
     },
     {
       "nome": "HGLG Jundiaí II",
@@ -1761,7 +2645,14 @@
       "fonte": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904 (relatório gerencial nov/2026, página 19, Carteira de Ativos 6/6)",
       "data": "2026-11",
       "endereco": "Avenida Nossa Senhora Auxiliadora, nº 831, Bairro dos Fernandes, Jundiaí/SP (matrícula 141.098)",
-      "enderecoFonte": "Fato Relevante 04/05/2026 https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1179548 e Proposta 1051965: \"Jundiaí 1\" = 9.760 m². O relatório de nov/26 numera ao contrário (Jundiaí I = 9.177 m², Jundiaí II = 9.760 m²); a ligação foi feita pela ÁREA."
+      "enderecoFonte": "Fato Relevante 04/05/2026 https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1179548 e Proposta 1051965: \"Jundiaí 1\" = 9.760 m². O relatório de nov/26 numera ao contrário (Jundiaí I = 9.177 m², Jundiaí II = 9.760 m²); a ligação foi feita pela ÁREA.",
+      "ficha": {
+        "sobre": "Ativo logístico em Jundiaí/SP, com 9.760 m² de área locável e classificação A pelo relatório do fundo. Está totalmente locado, com prazo médio dos contratos de 5,1 anos. Ponto forte: contratos longos, sem vacância.",
+        "contrato": {
+          "waleAnos": 5.1,
+          "leitura": "O fundo não publica revisional, reajuste nem aluguel de mercado por imóvel. No conjunto, 17% da receita está com revisional em aberto, 22% em 2027 e 24% em 2028; 88% dos aluguéis são corrigidos pelo IPCA."
+        }
+      }
     }
   ],
   "imoveisEmDesenvolvimento": [
@@ -1810,70 +2701,100 @@
           "abl": 33462.0,
           "endereco": "Km 947.5 Rodovia Fernao Dias,, 947, Minas Gerais, , Extrema/MG, Brasil, 00037-640",
           "vacanciaCvmPct": 0.09,
-          "pctReceitasDoLvbi": 12.27
+          "pctReceitasDoLvbi": 12.27,
+          "ficha": {
+            "sobre": "Galpão logístico em Extrema/MG, com 33.462 m² de área locável, que veio da carteira do LVBI11 quando ele foi incorporado ao HGLG11 em 14/12/2026. Vacância informada à CVM em 30/09/2026: 0,09%. Respondia por 12,3% da receita do antigo LVBI11 (o peso dentro do HGLG11 unificado só sai no relatório de dezembro)."
+          }
         },
         {
           "nome": "Galpao Betim",
           "abl": 33502.0,
           "endereco": "Avenida Juiz Marco Tulio Isaac, 7001, Sem Complemento, Riacho Da Areia, Betim/MG, Brasil, 32671-072",
           "vacanciaCvmPct": 0,
-          "pctReceitasDoLvbi": 9.53
+          "pctReceitasDoLvbi": 9.53,
+          "ficha": {
+            "sobre": "Galpão logístico em Betim/MG, com 33.502 m² de área locável, que veio da carteira do LVBI11 quando ele foi incorporado ao HGLG11 em 14/12/2026. Sem vacância informada à CVM em 30/09/2026. Respondia por 9,5% da receita do antigo LVBI11 (o peso dentro do HGLG11 unificado só sai no relatório de dezembro)."
+          }
         },
         {
           "nome": "Galpao Jandira",
           "abl": 188561.0,
           "endereco": "Estrada Dos Alpes, 320, , Jandira, Barueri/SP, Brasil, 00006-423",
           "vacanciaCvmPct": 0,
-          "pctReceitasDoLvbi": 8.79
+          "pctReceitasDoLvbi": 8.79,
+          "ficha": {
+            "sobre": "Galpão logístico em Jandira (Barueri)/SP, com 188.561 m² de área locável, que veio da carteira do LVBI11 quando ele foi incorporado ao HGLG11 em 14/12/2026. Sem vacância informada à CVM em 30/09/2026. Respondia por 8,8% da receita do antigo LVBI11 (o peso dentro do HGLG11 unificado só sai no relatório de dezembro). Ponto forte: é o maior galpão do antigo LVBI11, com 188.561 m²."
+          }
         },
         {
           "nome": "Galpao Araucaria",
           "abl": 42697,
           "endereco": "Rua Pedro De Alcantara Meira, 1001, Sem Complemento, Fazenda Velha, Araucaria/PR, Brasil, 83704-530",
           "vacanciaCvmPct": 0,
-          "pctReceitasDoLvbi": 8.07
+          "pctReceitasDoLvbi": 8.07,
+          "ficha": {
+            "sobre": "Galpão logístico em Araucária/PR, com 42.697 m² de área locável, que veio da carteira do LVBI11 quando ele foi incorporado ao HGLG11 em 14/12/2026. Sem vacância informada à CVM em 30/09/2026. Respondia por 8,1% da receita do antigo LVBI11 (o peso dentro do HGLG11 unificado só sai no relatório de dezembro)."
+          }
         },
         {
           "nome": "VBI Log Extrema - Galpao G20",
           "abl": 51622.0,
           "endereco": "947.5 Da Rodovia Fernao Dias,, S/n, Extrema, Minas Gerais, , Extrema/MG, Brasil, 37640-000",
           "vacanciaCvmPct": 0,
-          "pctReceitasDoLvbi": 5.21
+          "pctReceitasDoLvbi": 5.21,
+          "ficha": {
+            "sobre": "Galpão logístico em Extrema/MG, com 51.622 m² de área locável, que veio da carteira do LVBI11 quando ele foi incorporado ao HGLG11 em 14/12/2026. Sem vacância informada à CVM em 30/09/2026. Respondia por 5,2% da receita do antigo LVBI11 (o peso dentro do HGLG11 unificado só sai no relatório de dezembro)."
+          }
         },
         {
           "nome": "Galpao Maua",
           "abl": 29718,
           "endereco": "Avenida Papa Joao Xxiii, 3059, Sem Complemento, Loteamento Industrial Coral, Maua/SP, Brasil, 09370-800",
           "vacanciaCvmPct": 0,
-          "pctReceitasDoLvbi": 5.14
+          "pctReceitasDoLvbi": 5.14,
+          "ficha": {
+            "sobre": "Galpão logístico em Mauá/SP, com 29.718 m² de área locável, que veio da carteira do LVBI11 quando ele foi incorporado ao HGLG11 em 14/12/2026. Sem vacância informada à CVM em 30/09/2026. Respondia por 5,1% da receita do antigo LVBI11 (o peso dentro do HGLG11 unificado só sai no relatório de dezembro)."
+          }
         },
         {
           "nome": "Galpao 300 - Cajamar",
           "abl": 45245.0,
           "endereco": "Rodovia Anhanguera, Km 43+420, Fazenda Dos Cristais, Gleba 03, Remanescente 01-a, S/n, Sem Complemento, Empresarial Paoletti (jordanésia), Cajamar/SP, Brasil, 07784-845",
           "vacanciaCvmPct": 0,
-          "pctReceitasDoLvbi": 5.12
+          "pctReceitasDoLvbi": 5.12,
+          "ficha": {
+            "sobre": "Galpão logístico em Cajamar/SP, com 45.245 m² de área locável, que veio da carteira do LVBI11 quando ele foi incorporado ao HGLG11 em 14/12/2026. Sem vacância informada à CVM em 30/09/2026. Respondia por 5,1% da receita do antigo LVBI11 (o peso dentro do HGLG11 unificado só sai no relatório de dezembro)."
+          }
         },
         {
           "nome": "GALPAO EXTREMA 20-A",
           "abl": 15153.0,
           "endereco": "Km 947,5, S/n, Sem Complemento, , Extrema/MG, Brasil, 37640-000",
           "vacanciaCvmPct": 0,
-          "pctReceitasDoLvbi": 4.15
+          "pctReceitasDoLvbi": 4.15,
+          "ficha": {
+            "sobre": "Galpão logístico em Extrema/MG, com 15.153 m² de área locável, que veio da carteira do LVBI11 quando ele foi incorporado ao HGLG11 em 14/12/2026. Sem vacância informada à CVM em 30/09/2026. Respondia por 4,2% da receita do antigo LVBI11 (o peso dentro do HGLG11 unificado só sai no relatório de dezembro)."
+          }
         },
         {
           "nome": "Galpao Pirituba",
           "abl": 12340,
           "endereco": "Avenida Mutinga 4935, 4935, Bairro Pirituba, Pirituba, Sao Paulo/SP, Brasil, 05110-903",
           "vacanciaCvmPct": 0,
-          "pctReceitasDoLvbi": 3.33
+          "pctReceitasDoLvbi": 3.33,
+          "ficha": {
+            "sobre": "Galpão logístico em São Paulo/SP, com 12.340 m² de área locável, que veio da carteira do LVBI11 quando ele foi incorporado ao HGLG11 em 14/12/2026. Sem vacância informada à CVM em 30/09/2026. Respondia por 3,3% da receita do antigo LVBI11 (o peso dentro do HGLG11 unificado só sai no relatório de dezembro)."
+          }
         },
         {
           "nome": "VBI Log Extrema - Galpao G20A",
           "abl": 15153.0,
           "endereco": "Rodovia Fernao Dias, S/n, Km 947,5, Centro, Extrema/MG, Brasil, 37640-001",
           "vacanciaCvmPct": 1,
-          "pctReceitasDoLvbi": 0
+          "pctReceitasDoLvbi": 0,
+          "ficha": {
+            "sobre": "Galpão logístico em Extrema/MG, com 15.153 m² de área locável, que veio da carteira do LVBI11 quando ele foi incorporado ao HGLG11 em 14/12/2026. Vacância informada à CVM em 30/09/2026: 1,00%. O informe lista este galpão sem receita própria e com a mesma área do Galpão Extrema 20-A, possivelmente o mesmo imóvel lançado duas vezes."
+          }
         }
       ],
       "nota": "Lista do informe trimestral do LVBI11 em 30/09/2026 (CVM, entregue 13/11/2026): 10 linhas, duas delas ('Galpão Extrema 20-A' e 'G20A') com a mesma área de 15.153 m², possivelmente o mesmo galpão lançado duas vezes. Percentuais de receita são sobre a receita do LVBI11 e não do HGLG11. A composição do portfólio unificado só sai no relatório gerencial de dez/26.",

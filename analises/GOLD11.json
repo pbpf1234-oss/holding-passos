@@ -1,0 +1,140 @@
+{
+ "ticker": "GOLD11",
+ "data": "2026-12-26",
+ "autor": "Meridiano (especialista de ETFs do Exterior)",
+ "comparacao": {
+  "titulo": "GOLD11 (XP, ouro físico via IAU) × BIAU39 (BDR do IAU) × GLDX11 (Investo), lado a lado",
+  "avisoDoMeridiano": "Isto é só comparação para o dono ver os números, não é pedido de troca. A divisão 20/12/68 do Internacional é decisão do dono e não muda. Os três carregam ouro físico em dólar (ouro + câmbio), mas o BIAU39 é um BDR (outra forma de comprar o mesmo IAU) e o custo do emissor do BDR ainda não foi confirmado: o número de taxa dele é só a do fundo de fora.",
+  "periodo": "Retornos de 12 meses e no ano até 23/12/2026 (mesma data de corte nos três). Taxa: regulamento do GOLD11 (vigente desde 03/06/2026) e site do IAU. Cotação de 23/12/2026.",
+  "precos": {
+   "GOLD11": "R$ 21,20 (23/12/2026)",
+   "BIAU39": "R$ 95,83 (23/12/2026; 1 IAU = 4 BDR)",
+   "GLDX11": "R$ 95,12 (23/12/2026)",
+   "fonte": "ETFs Brasil (agregador, fonte secundária), https://www.etfsbrasil.com.br/comparador/gold11/biau39/gldx11, consulta 26/12/2026"
+  },
+  "linhas": [
+   {
+    "indicador": "Taxa total ao ano",
+    "GOLD11": "0,55% (0,30% do GOLD11 + 0,25% do IAU)",
+    "BIAU39": "0,25% (só a do IAU; custo do emissor/depositário do BDR NÃO confirmado)",
+    "GLDX11": "0,55%",
+    "fonteGOLD11": "Regulamento do GOLD11, item 5.1 (0,30%), vigente desde 03/06/2026; IAU 0,25% no 10-K 2025 (SEC)",
+    "fonteBIAU39": "ETFs Brasil (0,25%); Nord Investimentos 03/06/2026",
+    "fonteGLDX11": "ETFs Brasil",
+    "leitura": "BIAU39 mais barato em 0,30 ponto percentual por ano (limite da regra: 0,2). É o único critério da regra que dispara. Fica a ressalva do custo do BDR."
+   },
+   {
+    "indicador": "Retorno em 12 meses (até 23/12/2026)",
+    "GOLD11": "−18,21%",
+    "BIAU39": "−18,00%",
+    "GLDX11": "−18,41%",
+    "fonteGOLD11": "ETFs Brasil, 23/12/2026",
+    "fonteBIAU39": "ETFs Brasil, 23/12/2026",
+    "fonteGLDX11": "ETFs Brasil, 23/12/2026",
+    "leitura": "BIAU39 à frente por 0,21 ponto, do tamanho da diferença de taxa (0,30). Nada de erro de acompanhamento claramente diferente."
+   },
+   {
+    "indicador": "Retorno no ano (até 23/12/2026)",
+    "GOLD11": "−14,41%",
+    "BIAU39": "−14,52%",
+    "GLDX11": "−14,69%",
+    "fonteGOLD11": "ETFs Brasil",
+    "fonteBIAU39": "ETFs Brasil",
+    "fonteGLDX11": "ETFs Brasil",
+    "leitura": "No ano o GOLD11 ficou ligeiramente à frente do BIAU39 (0,11 ponto): o ruído de horário de fechamento (B3 e Nova York) é maior que a taxa em períodos curtos."
+   },
+   {
+    "indicador": "Oscilação (desvio padrão) em 12 meses",
+    "GOLD11": "27,90%",
+    "BIAU39": "30,64%",
+    "GLDX11": "28,19%",
+    "fonteGOLD11": "ETFs Brasil",
+    "fonteBIAU39": "ETFs Brasil",
+    "fonteGLDX11": "ETFs Brasil",
+    "leitura": "O BIAU39 oscila mais (2,7 pontos). Motivo não confirmado (hipótese: formação de preço do BDR e horário de fechamento)."
+   },
+   {
+    "indicador": "Queda máxima desde o início da série",
+    "GOLD11": "−28,90% (23/10/2026)",
+    "BIAU39": "−30,34% (23/10/2026)",
+    "GLDX11": "−28,97% (23/10/2026)",
+    "fonteGOLD11": "ETFs Brasil",
+    "fonteBIAU39": "ETFs Brasil",
+    "fonteGLDX11": "ETFs Brasil",
+    "leitura": "O BIAU39 caiu 1,4 ponto a mais no pior dia."
+   },
+   {
+    "indicador": "Negociação diária média",
+    "GOLD11": "R$ 28,04 mi",
+    "BIAU39": "R$ 23,62 mi (média); mediana de 02 a 23/12 ~R$ 3,2 mi, 7 de 16 dias abaixo de R$ 2 mi",
+    "GLDX11": "R$ 0,86 mi",
+    "fonteGOLD11": "ETFs Brasil, 23/12/2026",
+    "fonteBIAU39": "ETFs Brasil (média); mediana pelo Quilate (Yahoo, 02 a 23/12/2026)",
+    "fonteGLDX11": "ETFs Brasil",
+    "leitura": "A média do BIAU39 é puxada por dois picos (R$ 24,6 mi e R$ 56,6 mi, 02 e 03/12). No dia comum ele negocia bem menos que o GOLD11. Dois métodos, não confundir."
+   },
+   {
+    "indicador": "Patrimônio e cotistas",
+    "GOLD11": "R$ 1.756,9 mi; 137.342 cotistas",
+    "BIAU39": "não aplicável (BDR; patrimônio do IAU: US$ 53,76 bi, 459,05 t, 24/12/2026)",
+    "GLDX11": "R$ 37,4 mi; 2.884 cotistas",
+    "fonteGOLD11": "ETFs Brasil; CVM",
+    "fonteBIAU39": "iShares, https://www.ishares.com/us/products/239561/ishares-gold-trust-fund",
+    "fonteGLDX11": "ETFs Brasil",
+    "leitura": "O GOLD11 é 47 vezes o GLDX11. O GLDX11 não traz vantagem (mesma taxa, menos liquidez)."
+   },
+   {
+    "indicador": "O que tem dentro / índice",
+    "GOLD11": "IAU 100,03% do PL; índice LBMA Gold Price",
+    "BIAU39": "BDR do IAU (paridade 1 IAU : 4 BDR); LBMA Gold Price",
+    "GLDX11": "Solactive Gold Spot Index; a página do agregador lista como ativo 'VanEck Agribusiness 99,83%', o que parece erro (Quilate registra OUNZ): não confirmado",
+    "fonteGOLD11": "ETFs Brasil, nov/2026; XP",
+    "fonteBIAU39": "B3, programa BRBIAUBDR008",
+    "fonteGLDX11": "ETFs Brasil",
+    "leitura": "GOLD11 e BIAU39 têm o mesmo ouro (IAU). A diferença é a camada local: 0,30% no GOLD11 contra o custo do BDR, que falta confirmar."
+   }
+  ],
+  "leitura": {
+   "ondeBIAU39EstaMelhor": "Taxa: 0,25% contra 0,55% (0,30 ponto por ano a menos), e o retorno de 12 meses acompanha isso (−18,00% contra −18,21%). Sobre o saldo atual do GOLD11 (R$ 106) são R$ 0,32 por ano; a cada R$ 1.000 em ouro, R$ 3,00 por ano.",
+   "ondeGOLD11EstaMelhor": "Liquidez no dia comum (mediana muito maior), 137 mil cotistas e R$ 1,76 bi de patrimônio, oscilação menor (27,90% contra 30,64%), queda máxima menor, e é ETF de ações da B3 com tributação já estudada (15% sobre o ganho, sem isenção).",
+   "porqueNaoEhSoNumero": "O custo do BDR (emissor/depositário) e a tributação do BDR de ETF para o dono não foram confirmados. Se o custo do BDR passar de 0,05% o benefício cai abaixo do limite de 0,2 ponto. Trocar gera IR sobre o ganho do GOLD11, e o GOLD11 vale R$ 106 na carteira (1,8% do patrimônio): a economia é pequena hoje e só cresce se o aporte de 12% ao ouro crescer.",
+   "paraOdono": "Nada neste quadro manda trocar nem muda a divisão 20/12/68 (decisão sua). É um aviso porque a regra de comparação dispara (taxa 0,30 ponto menor em ativo com o mesmo ouro). Antes de qualquer decisão, falta confirmar o custo do BDR e a liquidez de um dia comum. É o mesmo gatilho que o Quilate já tinha anotado (liquidez acima de R$ 5 mi por 3 meses e custo ≤ 0,30%)."
+  },
+  "fontes": [
+   {
+    "nome": "ETFs Brasil, comparador GOLD11 × BIAU39 × GLDX11",
+    "url": "https://www.etfsbrasil.com.br/comparador/gold11/biau39/gldx11",
+    "data": "2026-12-26"
+   },
+   {
+    "nome": "Regulamento do GOLD11 (taxa global 0,30%, vigente desde 03/06/2026)",
+    "url": "https://filemanager-cdn.mziq.com/published/05b6efd8-3a6d-4365-bca7-bd9eee6572eb/b4b1bd83-aa7d-4d68-b76e-a3836882e0e3_37985763000149-REG03062026V01-001211948.pdf",
+    "data": "2026-06-03"
+   },
+   {
+    "nome": "iShares Gold Trust (IAU): taxa 0,25%, US$ 53,76 bi, 459,05 t",
+    "url": "https://www.ishares.com/us/products/239561/ishares-gold-trust-fund",
+    "data": "2026-12-24"
+   },
+   {
+    "nome": "B3, programa BDR BRBIAUBDR008 (1 IAU : 4 BDR)",
+    "url": "https://finservices.b3.com.br/documents/823983/1006460/Programa_BRBIAUBDR008.pdf",
+    "data": "2026-12-26"
+   },
+   {
+    "nome": "Caderno do Quilate, liquidez mediana do BIAU39 (Yahoo, 02 a 23/12/2026)",
+    "url": "conhecimento/ouro.md",
+    "data": "2026-12-26"
+   }
+  ],
+  "data": "2026-12-26",
+  "naoConfirmado": [
+   "Custo do emissor/depositário do BIAU39 (se somar mais de 0,05% à taxa de 0,25%, a vantagem cai abaixo do limite de 0,2 ponto)",
+   "Tributação do BDR de ETF para o dono (o GOLD11 paga 15% sobre o ganho, sem isenção)",
+   "Erro de acompanhamento oficial de 12 meses (nenhuma gestora publica; só a diferença de retorno do agregador)",
+   "Motivo da oscilação maior do BIAU39 (30,64% contra 27,90%)",
+   "Carteira real do GLDX11 (agregador mostra VanEck Agribusiness; Quilate registra OUNZ)",
+   "Liquidez de um dia comum do BIAU39: média de R$ 23,62 mi (ETFs Brasil) contra mediana ~R$ 3,2 mi (Quilate)"
+  ]
+ }
+}
