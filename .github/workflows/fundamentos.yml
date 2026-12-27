@@ -1,0 +1,60 @@
+name: Fundamentos (CVM + Yahoo + BCB -> fundamentos/ e cotacoes_longas.json)
+
+on:
+  schedule:
+    # 1x por mes, dia 2, 09:00 UTC (06:00 BRT)
+    - cron: "0 9 2 * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fundamentos
+  cancel-in-progress: false
+
+jobs:
+  fundamentos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      # Cada script roda por conta propria: se um falhar, os outros seguem e o arquivo anterior fica.
+      # (fundamentos.js sai com codigo 1 ate por falha antiga registrada, entao so avisamos.)
+      - name: Acoes (CVM DFP/ITR + cotacoes)
+        id: acoes
+        continue-on-error: true
+        run: node fundamentos.js
+
+      - name: FIIs (CVM informes + cotacoes)
+        id: fiis
+        continue-on-error: true
+        run: node fundamentos_fii.js
+
+      - name: ETFs, Bitcoin, dolar e S&P 500 (Yahoo)
+        id: etfs
+        continue-on-error: true
+        run: node fundamentos_etf.js
+
+      - name: Testes de fundamentos
+        run: node --test testes/fundamentos.test.js testes/fundamentos_etf.test.js
+
+      - name: Resumo das etapas
+        if: always()
+        run: |
+          echo "acoes=${{ steps.acoes.outcome }} fiis=${{ steps.fiis.outcome }} etfs=${{ steps.etfs.outcome }}"
+          [ "${{ steps.acoes.outcome }}" = success ] && [ "${{ steps.fiis.outcome }}" = success ] && [ "${{ steps.etfs.outcome }}" = success ] || echo "::warning::alguma etapa falhou; o dado anterior foi mantido nela"
+
+      - name: Salvar fundamentos/ e cotacoes_longas.json
+        run: |
+          git config user.name "fundamentos-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fundamentos cotacoes_longas.json
+          if git diff --cached --quiet; then echo "fundamentos inalterado"; exit 0; fi
+          git commit -m "Fundamentos: $(date -u +%Y-%m-%dT%H:%MZ)"
+          ok=0; for i in 1 2 3; do if git pull --rebase && git push; then ok=1; break; fi; sleep 5; done; [ "$ok" = 1 ] || { echo "push falhou 3x"; exit 1; }

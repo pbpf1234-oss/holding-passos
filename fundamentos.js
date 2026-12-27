@@ -452,7 +452,7 @@ async function main(argv) {
   if (!soF && !pedidos.length) {
     let ant = {}; try { ant = JSON.parse(fs.readFileSync(path.join(DIR, 'cotacoes_longas.json'), 'utf8').replace(/^﻿/, '')); } catch (e) { ant = {}; }
     const c = await cotacoesLongas(todos, ant);
-    if (ant.fiis) c.fiis = ant.fiis; if (ant.ifix) c.ifix = ant.ifix; c.falhas = c.falhas.concat((ant.falhas || []).filter(x => /^(FII |IFIX)/.test(x)));   // bloco dos FIIs e do IFIX e do fundamentos_fii.js: nao apagar
+    if (ant.fiis) c.fiis = ant.fiis; if (ant.ifix) c.ifix = ant.ifix; for (const k of ['etfs', 'cripto', 'dolar', 'sp500', 'fonteExtra', 'derivados']) if (ant[k]) c[k] = ant[k]; c.falhas = c.falhas.concat((ant.falhas || []).filter(x => /^(FII |IFIX|ETF\b|CRIPTO\b|DOLAR\b|SP500\b)/.test(x)));   // bloco dos FIIs e do IFIX e do fundamentos_fii.js: nao apagar
     if (!seco) fs.writeFileSync(path.join(DIR, 'cotacoes_longas.json'), JSON.stringify(c), 'utf8');
     log(`cotacoes_longas.json: ${Object.keys(c.acoes).length} acoes, ibov ${c.ibov ? Object.keys(c.ibov).length : 0} meses, cdi ${c.cdi ? Object.keys(c.cdi).length : 0}, ipca ${c.ipca ? Object.keys(c.ipca).length : 0}, falhas ${c.falhas.length}${seco ? ' [seco]' : ''}`);
     c.falhas.forEach(f => log('    - ' + f));

@@ -1,0 +1,242 @@
+{
+ "ticker": "BTC",
+ "data": "2026-12-26",
+ "autor": "Bloco (especialista de Bitcoin)",
+ "aviso": "Material de estudo, não é recomendação de compra, venda ou troca. A meta de 3% (banda 2–4%) é decisão do dono. Código de IR fica com o Leão e o Fisco: aqui não há.",
+ "ficha": {
+  "ofertaMaxima": {
+   "valor": "21.000.000 BTC",
+   "fonte": "Whitepaper e regra de consenso do protocolo (subsídio cai pela metade a cada 210.000 blocos). Whitepaper: https://bitcoin.org/bitcoin.pdf",
+   "data": "2008-10-31 (whitepaper); regra conferida em 2026-12-26",
+   "observacao": "O último subsídio sai por volta do ano 2140 (cálculo do Bloco a partir da regra; não é previsão de data exata)."
+  },
+  "emitidos": {
+   "valor": "20.130.556,25 BTC pela regra (95,86% do teto), no bloco 981.777",
+   "fonte": "Cálculo do Bloco: 210.000×(50+25+12,5+6,25) + 141.778 blocos×3,125, com a altura do bloco em https://mempool.space/api/blocks/tip/height",
+   "data": "2026-12-26",
+   "observacao": "A CoinGecko mostra 20.124.390,6 BTC em circulação (https://api.coingecko.com/api/v3/coins/bitcoin, fonte não oficial, 2026-12-26). A diferença de cerca de 6.166 BTC é a recompensa que mineradores deixaram de reclamar e o BTC do bloco 0 que não pode ser gasto; a decomposição exata: não confirmado."
+  },
+  "proximoHalving": {
+   "dataEstimada": {
+    "valor": "entre ~13/04/2028 (10 min por bloco) e ~mai/2028 (ritmo atual de ~640 s por bloco); é projeção aritmética, não data garantida",
+    "fonte": "Cálculo do Bloco: 68.223 blocos que faltam ÷ 144 por dia no ritmo-alvo; ritmo atual de https://mempool.space/api/v1/difficulty-adjustment (média de ~638 s por bloco)",
+    "data": "2026-12-26"
+   },
+   "bloco": {
+    "valor": "1.050.000 (faltam 68.223 blocos desde o bloco 981.777)",
+    "fonte": "Regra do protocolo (3º halving no bloco 630.000 e 4º no 840.000, a cada 210.000); altura atual em https://mempool.space/api/blocks/tip/height",
+    "data": "2026-12-26"
+   }
+  },
+  "recompensaPorBloco": {
+   "valor": "3,125 BTC hoje; cai para 1,5625 BTC no bloco 1.050.000",
+   "fonte": "Protocolo; início do subsídio atual no bloco 840.000, timestamp em https://mempool.space/api/block/<hash do bloco 840000> = 2024-04-20 00:09 UTC",
+   "data": "2026-12-26",
+   "observacao": "Equivale a ~450 BTC novos por dia (144 blocos × 3,125) e ~0,82% ao ano da oferta. Taxas de rede somam ao minerador, mas hoje são mínimas (1 sat/vB, mempool vazia, mempool.space, 26/12/2026)."
+  },
+  "hashrate": {
+   "valor": "869,6 EH/s (estimado pela dificuldade); pico de 12 meses de 1.242,1 EH/s em 16/02/2026 (média diária), ou seja, cerca de −30% desde o pico",
+   "fonte": "mempool.space, https://mempool.space/api/v1/mining/hashrate/3d (campo currentHashrate) e série de 12 meses",
+   "data": "2026-12-26",
+   "observacao": "Hashrate não é medido diretamente: é estimado pela dificuldade e pelo tempo dos blocos. Próximo ajuste de dificuldade estimado em −5,98% no bloco 981.792 (~27/12/2026), mesma fonte."
+  },
+  "valorDeMercado": {
+   "valor": "US$ 992,9 bilhões, a US$ 49.337 por BTC",
+   "fonte": "CoinGecko, https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin (fonte não oficial: não existe emissor)",
+   "data": "2026-12-26",
+   "observacao": "Valor de mercado = preço × oferta em circulação da CoinGecko. Pico: US$ 126.080 em 06/10/2025 (CoinGecko, intradiário); preço atual −60,9% do pico."
+  },
+  "quedaMaxima": {
+   "valor": "−93,2%: de US$ 33,80 (11/06/2011) a US$ 2,30 (22/11/2011), preço médio diário. Maiores quedas depois: −84,9% (US$ 1.136,90 em 05/12/2013 a US$ 172,00 em 15/01/2015), −83,2% (2017–18) e a atual de −65,5% no fechamento de 05/12/2026 (US$ 124.753 → US$ 43.018), ainda em curso",
+   "fonte": "Blockchain.com, série 'Market Price (USD)', média diária entre corretoras, https://api.blockchain.info/charts/market-price?timespan=all (cálculo do Bloco); ciclos 2017–18 e atual: fechamentos Yahoo BTC-USD (https://finance.yahoo.com/quote/BTC-USD/history)",
+   "data": "2026-12-26",
+   "observacao": "As séries são de fontes privadas (não há fonte oficial de preço). A série do Blockchain.com é preço médio do dia, não fechamento; usada porque o Yahoo só começa em 17/09/2014."
+  }
+ },
+ "conversa": {
+  "oQueE": "Bitcoin é uma moeda digital que funciona sem banco central e sem empresa dona. Cada pessoa pode enviar valor a outra pela internet, e uma rede de computadores espalhada pelo mundo (os mineradores) confere e registra tudo num livro público chamado blockchain. O desenho está no whitepaper de 31/10/2008 e a rede entrou no ar em 03/01/2009 (bloco 0). Ninguém pode criar bitcoin além da regra: o teto é de 21 milhões. (Fontes: https://bitcoin.org/bitcoin.pdf; mempool.space, 26/12/2026.)",
+  "porQueTemValor": "Por escassez e por confiança na regra. A oferta é limitada e previsível: nova emissão cai pela metade a cada 4 anos (~0,82% ao ano hoje) e nenhum governo ou empresa consegue imprimir mais. Quem compra aposta que essa escassez digital, combinada com uma rede aberta que não para e é difícil de censurar, vai manter demanda. Há demanda institucional real: ETFs à vista nos EUA têm ~US$ 54,5 bi sob gestão (The Block/SoSoValue, 12/12/2026) e a Strategy mantém 855.000 BTC (8-K de 21/12/2026). O valor, porém, não vem de lucro nem de dividendo: é só o preço que o mercado paga, por isso não existe valuation (DCF/Bazin) para ele. Não é descorrelacionado: a correlação diária com o S&P 500 foi 0,47 em 2026 (cálculo do Bloco, Yahoo).",
+  "paraQueServeNaCarteira": "Pela política da casa, Bitcoin é a única cripto permitida e ocupa 3% da carteira, com banda de 2% a 4% (01_POLICY.md). Serve como aposta assimétrica de longo prazo: uma fatia pequena que, se a tese se confirmar em 20 anos, pode render muito acima do resto; e, se falhar, o prejuízo fica limitado. Por isso nunca passa de 4%. Não é proteção contra crise (cai junto com as bolsas) e não paga proventos. Hoje a posição do dono é cerca de 1,0% do patrimônio (R$ 60,91; carteira_dados.json, 26/12/2026), abaixo da banda mínima de 2%, e o rebalanceamento é só por aporte, nunca vendendo. Isto descreve a regra: a decisão de comprar ou o tamanho do aporte é do motor de aporte e do dono.",
+  "riscos": [
+   "Preço muito volátil: vol. de ~50% ao ano em 2026 e quedas de −83% (2017–18) e −77% (2021–22) nos ciclos anteriores; o ciclo atual está em −65,5% no fechamento do fundo de 05/12/2026 (Yahoo, cálculo do Bloco).",
+   "Pode render pouco por anos: em 5 anos (de 26/12/2021 a 26/12/2026) o retorno anualizado em dólar foi −0,8% ao ano (Yahoo, cálculo do Bloco).",
+   "Demanda dos ETFs pode virar saída: 2026 é o primeiro ano de saída líquida (−US$ 6,64 bi até 11/12/2026, The Block/SoSoValue).",
+   "Venda forçada de grandes detentores: a Strategy está com prejuízo não realizado de ~US$ 22,6 bi e paga dividendos vendendo ações (8-K de 21/12/2026); sem sinal de venda de BTC hoje.",
+   "Segurança da rede depende do subsídio: o hashrate caiu cerca de 30% do pico e o subsídio cai pela metade em 2028; taxas hoje são mínimas (mempool.space, 26/12/2026).",
+   "Risco quântico: um computador quântico poderia, no futuro, quebrar as assinaturas atuais. A proposta BIP-360 está em rascunho (Draft) e nada foi quebrado; é risco de cauda a monitorar (repositório de BIPs, 26/12/2026).",
+   "Regulação e tributação podem mudar: marco legal no Brasil (Lei 14.478/2022; Resoluções BCB 519, 520 e 521) em fase de transição; minuta de IOF sobre cripto ainda não confirmada em fonte oficial.",
+   "Risco de quem guarda para você: se a corretora quebrar, houver fraude ou bloqueio, o acesso ao BTC fica em risco (a Res. BCB 520 exige segregação do patrimônio dos clientes, o que reduz mas não elimina o risco).",
+   "Perda de acesso: na carteira própria, quem perde a chave privada perde o BTC, sem recuperação possível."
+  ],
+  "oQueAcompanhar": [
+   "Fluxo semanal dos ETFs de BTC nos EUA (alerta: saídas > US$ 2 bi por várias semanas seguidas).",
+   "8-K semanal da Strategy (CIK 1050446) em sec.gov: qualquer venda de BTC ou reserva em dólar curta.",
+   "Hashrate e ajustes de dificuldade em mempool.space (alerta: queda > 40% do pico ou 3 ajustes negativos seguidos).",
+   "Halving no bloco 1.050.000 (~abr–mai/2028).",
+   "Regulação no Brasil: lista do BCB de instituições que atuam com ativos virtuais e decreto de IOF sobre cripto; nos EUA, o CLARITY Act (parado no Senado desde 15/09/2026).",
+   "Mudanças no IR de cripto (pergunta ao Leão e ao Fisco).",
+   "Evolução do BIP-360 e de outras propostas pós-quânticas no repositório oficial de BIPs.",
+   "Peso real na carteira em relação à banda de 2% a 4%."
+  ],
+  "custodia": {
+   "resumo": "Há duas formas de guardar bitcoin. Na corretora, a empresa guarda as chaves por você: é prático, tem suporte e a venda é imediata, mas você depende de ela não quebrar nem ser hackeada. Na carteira própria, só você tem a chave: ninguém pode bloqueá-la, mas, se perder a chave ou a frase de recuperação, ninguém recupera para você, e a segurança passa a ser sua tarefa. Isto não é recomendação de uma ou outra.",
+   "corretora": "No Brasil, a Lei 14.478/2022 e as Resoluções BCB 519, 520 e 521 (10/11/2025) dão ao Banco Central a supervisão das prestadoras de serviço de ativos virtuais; a Res. 520 exige separar os ativos dos clientes do patrimônio da empresa. Segundo fontes secundárias (Portal do Bitcoin, 06/11/2026; Zayra, 14/12/2026), o BTG Pactual consta na lista do BCB de instituições autorizadas que comunicaram atuar com ativos virtuais; a linha da tabela oficial, razão social/CNPJ e se a custódia é no Brasil ou no exterior: não confirmado.",
+   "carteiraPropria": "A Res. BCB 521 permite transferir de e para carteira autocustodiada, com identificação e comprovação de origem e destino. Quem usa carteira própria é o único responsável pela chave privada. Tributação e declaração mudam conforme o caso: perguntar ao Leão e ao Fisco.",
+   "fontes": "Res. BCB 519/520/521 em https://www.bcb.gov.br/estabilidadefinanceira/buscanormas; listas do BCB em https://www.bcb.gov.br/detalhenoticia/21311/nota e https://www.bcb.gov.br/detalhenoticia/21358/noticia (a tabela é JavaScript e não foi lida)."
+  }
+ },
+ "ciclos": {
+  "descricao": "Os quatro halvings (corte pela metade do subsídio por bloco). Data e bloco vêm do timestamp do bloco na rede (mempool.space); o preço é o fechamento em US$ do dia, exceto onde marcado.",
+  "halvings": [
+   {
+    "n": 1,
+    "data": "2012-11-28",
+    "bloco": 210000,
+    "subsidioApos": "25 BTC",
+    "precoDia": {
+     "valor": "US$ 12,50 (média diária entre corretoras, não fechamento: o Yahoo não tem dados antes de 09/2014)",
+     "fonte": "Blockchain.com market-price, https://api.blockchain.info/charts/market-price?timespan=all",
+     "data": "2012-11-28"
+    },
+    "fonteBloco": "https://mempool.space/api/block-height/210000"
+   },
+   {
+    "n": 2,
+    "data": "2016-07-09",
+    "bloco": 420000,
+    "subsidioApos": "12,5 BTC",
+    "precoDia": {
+     "valor": "US$ 650,96 (fechamento)",
+     "fonte": "Yahoo Finance BTC-USD, https://finance.yahoo.com/quote/BTC-USD/history; conferência: média diária Blockchain.com US$ 663,00",
+     "data": "2016-07-09"
+    },
+    "fonteBloco": "https://mempool.space/api/block-height/420000"
+   },
+   {
+    "n": 3,
+    "data": "2020-05-11",
+    "bloco": 630000,
+    "subsidioApos": "6,25 BTC",
+    "precoDia": {
+     "valor": "US$ 8.602 (fechamento)",
+     "fonte": "Yahoo Finance BTC-USD; conferência: média diária Blockchain.com US$ 8.754,46",
+     "data": "2020-05-11"
+    },
+    "fonteBloco": "https://mempool.space/api/block-height/630000"
+   },
+   {
+    "n": 4,
+    "data": "2024-04-20",
+    "bloco": 840000,
+    "subsidioApos": "3,125 BTC",
+    "precoDia": {
+     "valor": "US$ 64.994 (fechamento)",
+     "fonte": "Yahoo Finance BTC-USD; conferência: média diária Blockchain.com US$ 63.823,55",
+     "data": "2024-04-20"
+    },
+    "fonteBloco": "https://mempool.space/api/block-height/840000"
+   },
+   {
+    "n": 5,
+    "data": "estimado entre abr e mai/2028",
+    "bloco": 1050000,
+    "subsidioApos": "1,5625 BTC",
+    "precoDia": {
+     "valor": "ainda não ocorreu",
+     "fonte": "cálculo do Bloco (ver ficha.proximoHalving)",
+     "data": "2026-12-26"
+    }
+   }
+  ],
+  "topoEFundoPorCiclo": [
+   {
+    "ciclo": "2017–18",
+    "topo": "US$ 19.497 (16/12/2017)",
+    "fundo": "US$ 3.237 (15/12/2018)",
+    "queda": "−83,4%",
+    "fonte": "Yahoo BTC-USD, fechamentos"
+   },
+   {
+    "ciclo": "2021–22",
+    "topo": "US$ 67.567 (08/11/2021)",
+    "fundo": "US$ 15.787 (21/11/2022)",
+    "queda": "−76,6%",
+    "fonte": "Yahoo BTC-USD, fechamentos"
+   },
+   {
+    "ciclo": "2025–26 (em curso)",
+    "topo": "US$ 124.753 (06/10/2025)",
+    "fundo": "US$ 43.018 (05/12/2026), até agora",
+    "queda": "−65,5%",
+    "fonte": "Yahoo BTC-USD, fechamentos"
+   }
+  ],
+  "leitura": "Em 2018 e 2022 o fundo ficou acima do preço do halving anterior (5x e 1,8x). Agora o fundo de US$ 43.018 ficou 34% abaixo dos US$ 64.994 do halving de 20/04/2024: é a primeira vez. O padrão de tempo (topo ~18 meses depois do halving) repetiu, mas a tese de que o halving, sozinho, garante alta perdeu força. Cálculo do Bloco sobre Yahoo, 26/12/2026."
+ },
+ "fontes": [
+  {
+   "nome": "Whitepaper do Bitcoin (Satoshi Nakamoto)",
+   "url": "https://bitcoin.org/bitcoin.pdf",
+   "data": "2008-10-31"
+  },
+  {
+   "nome": "mempool.space: altura do bloco, blocos de halving, hashrate e ajuste de dificuldade (dados da própria rede)",
+   "url": "https://mempool.space/api/",
+   "data": "2026-12-26"
+  },
+  {
+   "nome": "Banco Central do Brasil: Res. BCB 519, 520 e 521",
+   "url": "https://www.bcb.gov.br/estabilidadefinanceira/buscanormas",
+   "data": "2025-11-10 (lidas em 2026-12-26)"
+  },
+  {
+   "nome": "Banco Central do Brasil: nota e notícia sobre as listas de prestadoras de ativos virtuais",
+   "url": "https://www.bcb.gov.br/detalhenoticia/21358/noticia",
+   "data": "2026-12-14"
+  },
+  {
+   "nome": "Strategy, 8-K (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001050446/000119312526504333/mstr-20261221.htm",
+   "data": "2026-12-21"
+  },
+  {
+   "nome": "SEC: declaração sobre ETPs de BTC à vista",
+   "url": "https://www.sec.gov/newsroom/speeches-statements/gensler-statement-spot-bitcoin-011023",
+   "data": "2024-01-10"
+  },
+  {
+   "nome": "Casa Branca: ordem executiva da Reserva Estratégica de Bitcoin",
+   "url": "https://www.whitehouse.gov/presidential-actions/2025/03/establishment-of-the-strategic-bitcoin-reserve-and-united-states-digital-asset-stockpile/",
+   "data": "2025-03-06"
+  },
+  {
+   "nome": "Repositório oficial de BIPs: BIP-360 (rascunho, risco quântico)",
+   "url": "https://raw.githubusercontent.com/bitcoin/bips/master/bip-0360.mediawiki",
+   "data": "2026-12-26"
+  },
+  {
+   "nome": "carteira_dados.json: posição do dono e metas da casa",
+   "url": "carteira_dados.json (repositório)",
+   "data": "2026-12-26"
+  }
+ ],
+ "naoConfirmado": [
+  "Data exata do próximo halving (só projeção aritmética entre 13/04/2028 e ~mai/2028).",
+  "Composição exata da diferença entre a oferta pela regra (20.130.556,25) e a circulante da CoinGecko (20.124.390,6).",
+  "BTC dentro dos ETFs e saldo de BTC em corretoras (nenhuma fonte primária acessada).",
+  "Linha do BTG Pactual na tabela oficial do BCB (razão social, CNPJ), se a custódia é no Brasil ou no exterior e o spread cobrado.",
+  "Preço de fechamento do dia do 1º halving (28/11/2012): o Yahoo não tem dados antes de 09/2014; vale a média diária do Blockchain.com.",
+  "Publicação do decreto de IOF sobre cripto.",
+  "Saldo e eventuais compras da Reserva Estratégica de Bitcoin dos EUA (nenhuma compra confirmada; saldo sem auditoria pública).",
+  "Fluxo de ETFs: o acumulado e o fluxo de 2026 vêm de The Block/SoSoValue (secundárias); fonte primária por emissor não consolidada.",
+  "Pico do ETFs (~US$ 63 bi em out/2025) só em CryptoSlate (secundária)."
+ ],
+ "fontesNaoOficiais": [
+  "CoinGecko (preço, valor de mercado, oferta circulante) — não existe fonte oficial de preço.",
+  "Blockchain.com market-price (série histórica de preço médio).",
+  "Yahoo Finance BTC-USD (fechamentos e cálculos de queda, volatilidade e correlação).",
+  "The Block / SoSoValue, Bitbo, CryptoSlate (fluxo de ETFs).",
+  "Portal do Bitcoin e Zayra (BTG nas listas do BCB, enquanto a tabela oficial não foi lida).",
+  "American Banker (CLARITY Act, placar no Senado)."
+ ]
+}
