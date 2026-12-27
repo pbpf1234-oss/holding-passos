@@ -223,6 +223,30 @@
         ${P.map(([k, n]) => { const x = b.pilares[k]; return `<div class="pa-bar"><span>${esc(n)}</span><div><i style="width:${num(x) ? x * 10 : 0}%"></i></div><b>${num(x) ? nf(x, 0) : '—'}</b></div>`; }).join('')}
         ${b.porque ? `<details class="more"><summary>Por que o Comitê diz ${esc(b.recomendacaoQualitativa || '')}</summary><p class="sm">${esc(b.porque)}</p></details>` : ''}${fonteHTML('Mesa 02 (Buffett e Cerrado)')}</div>`;
     } else h += semDadoCard('Buffett', 'Sem a nota dos 6 pilares.');
+    return h + cardMagicaLivro(ctx);
+  }
+
+  // Fórmula Mágica do livro (Greenblatt), só consulta (pedido do dono, 27/12/2026): números de formula_magica_livro.json
+  // (Prumo, conferido pelo Esquadro); aqui só se lê e se ordena para mostrar. Não muda nota, recomendação nem a Mágica da Nota Final.
+  function cardMagicaLivro(ctx) {
+    const j = ctx.fm, A = j && j.ativos, x = A && A[ctx.a.ticker], tit = 'Fórmula Mágica do livro (Greenblatt)';
+    if (!x) return semDadoCard(tit, 'O cálculo desta ação ainda não foi gravado.');
+    const ROT = { 'passa': ['ok', '✓', 'Passa'], 'nao passa': ['bad', '✗', 'Não passa'], 'nao se aplica': ['nd', '◌', 'Não se aplica'], 'sem dado': ['nd', '◌', 'Sem dado'] };
+    const rot = y => ROT[y.resultado] || ['nd', '◌', y.resultado || '—'];
+    const dBR = d => /^\d{4}-\d{2}-\d{2}/.test(d || '') ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : '—';
+    const pct = y => y.resultado !== 'sem dado' && num((y.roa || {}).v) ? nf(y.roa.v, 2) + '%' : '—', plTx = y => num((y.pl || {}).v) ? nf(y.pl.v, 1) : '—';
+    const r = rot(x), roa = x.roa || {}, pl = x.pl || {}, plC = (KV(ctx.a) || {}).pl, nR = Array.isArray(j.ranking) ? j.ranking.length : 0;
+    const mudou = num(plC) && num(pl.v) && Math.abs(plC - pl.v) >= 0.05;
+    const vRoa = y => num((y.roa || {}).v) ? y.roa.v : -1e9;
+    const lin = Object.values(A).filter(y => y && y.resultado !== 'nao se aplica').sort((p, q) => vRoa(q) - vRoa(p));
+    const fora = Object.values(A).filter(y => y && y.resultado === 'nao se aplica').map(y => y.ticker);
+    let h = `<div class="card"><div class="pa-h2">${tit} ${iBtn('magicaLivro')}</div><ul class="pa-check"><li class="${r[0]}"><span>${r[1]}</span><b>${esc(r[2])}</b></li></ul>`;
+    if (x.resultado === 'passa' || x.resultado === 'nao passa') h += `<div class="pa-tiles"><div class="pa-tile"><span>Retorno sobre os ativos (ROA)</span><b>${num(roa.v) ? nf(roa.v, 2) + '%' : sd()}</b><small>mínimo do livro: 25% · 12 meses até ${esc(dBR(roa.dtFim))}</small></div><div class="pa-tile"><span>P/L</span><b>${num(pl.v) ? nf(pl.v, 1) : sd()}</b><small>do Comitê de ${esc(dBR(pl.dataBase))}${x.posicao ? ' · ' + x.posicao + 'º menor P/L entre as ' + nR + ' que passam' : ''}</small></div></div>`;
+    h += `<p class="sm">${esc(x.motivo || '')}</p>`;
+    if (x.desconfiar) h += `<p class="sm" style="border-left:3px solid var(--warn);padding-left:8px">P/L de 5 ou menos: o livro manda desconfiar e tirar da lista.</p>`;
+    if (mudou) h += `<p class="sm mut">O P/L do Comitê mudou desde este cálculo (agora ${nf(plC, 1)}); o quadro atualiza na próxima rodada.</p>`;
+    if (lin.length) h += `<details class="more"><summary>Como ficaram as suas ações</summary><div class="pa-tw"><table class="pa-tab"><tr><th>Ação</th><th>ROA</th><th>P/L</th><th>Resultado</th></tr>${lin.map(y => `<tr><th>${esc(y.ticker)}</th><td>${pct(y)}</td><td>${plTx(y)}</td><td>${esc(rot(y)[2])}</td></tr>`).join('')}</table></div>${fora.length ? `<p class="sm mut">Não se aplica (financeiras e utilidades públicas): ${esc(fora.join(', '))}.</p>` : ''}</details>`;
+    h += `<p class="sm mut">Só consulta: não muda a nota nem a recomendação. A Fórmula Mágica que vale 10% da Nota Final continua a do Comitê (ROIC e EV/EBIT).</p>${fonteHTML('ROA: balanço consolidado na CVM; P/L: Comitê. Conta do Prumo, conferida pelo Esquadro')}</div>`;
     return h;
   }
 
@@ -780,9 +804,10 @@
       const T = a.ticker;
       const [f, cl, an, ex, ev, co, ag] = await Promise.all([carregar('fundamentos/' + T + '.json'), carregar('cotacoes_longas.json'), carregar('analises/' + T + '.json'), carregar('explicacoes.json'), carregar('proventos_eventos.json'), carregar('comunicados/' + T + '.json'), carregar('agenda_eventos.json')]);
       const xc = etf ? await carregar('exterior_composicao.json') : null;
+      const fm = !fii && !etf && !btc ? await carregar('formula_magica_livro.json') : null;
       if (perfisCarregar) { try { perfisCarregar(); } catch (e) { } }
       const seguro = (fn, x) => { try { return fn(x); } catch (e) { return null; } };
-      const ctx = { a, f: seguro(norm, f), cl: seguro(normCot, cl), an, ex, ev, co, ag, xc, aba: abaIni || 'geral', perCot: 1, perComp: 5, indSel: 'lucro' };
+      const ctx = { a, f: seguro(norm, f), cl: seguro(normCot, cl), an, ex, ev, co, ag, xc, fm, aba: abaIni || 'geral', perCot: 1, perComp: 5, indSel: 'lucro' };
       if (etf || btc) seguro(refsDe, ctx);
       const corpo = $('.pa-corpo', box), nav = $('.pa-abas', box), topo = box.closest('.addpg') && $('.add-top', box.closest('.addpg'));
       if (topo) nav.style.top = topo.offsetHeight + 'px';   // abas grudam logo abaixo do cabeçalho (não cobrem o Voltar)

@@ -16,15 +16,16 @@
   //  - Perguntas e Respostas IRPF 2026 v1.00 (23/04/2026): BTC 08/01 (pergunta 473, p. 219), conta 06/01 (pergunta 469), DARF 6015 (pergunta 730).
   //  - Lei 14.754/2023 (exterior): rendimentos e ganhos no proprio bem (quadro "Aplicacao Financeira"), 15% no ajuste anual; sem DARF mensal.
   // A CONFERIR (os dois nao fecharam): ETF da B3 (candidato 07/06, depende de o fundo ser "entidade de investimento" - confira no informe do
-  // administrador) e ETF no exterior (07/99 ou 04/99: textos oficiais divergem). Edicao 2027 (ano-base 2026) ainda nao saiu: conferir de novo.
+  // administrador) e ETF no exterior (07/99 pelo Fisco; um texto oficial cita 04/99). 27/12/2026: o app mostra esses dois como "sugerido" (Leao/Fisco +
+  // print do Investidor10 enviado pelo dono, fonte nao oficial), com grupo/codigo ainda null ate a confirmacao dupla na fonte oficial. Edicao 2027 (ano-base 2026) ainda nao saiu: conferir de novo.
   const FONTE = {
     url: 'https://downloadirpf.receita.fazenda.gov.br/irpf/2026/irpf/arquivos/IRPF2026-1.5.zip',
     consultadoEm: '2026-12-26', documento: 'Programa IRPF 2026 v1.5 (tabela de Bens e Direitos e Ajuda do programa) + Perguntas e Respostas IRPF 2026 v1.00'
   };
   const CODIGOS = { // por classe do app; null = nao confirmado pelos dois na fonte oficial
     acoes: { grupo: '03', codigo: '01' }, fiis: { grupo: '07', codigo: '03' },
-    etfs: { grupo: null, codigo: null, candidato: '07/06 (ETF da B3: confirme no informe do administrador)' },
-    etfsExterior: { grupo: null, codigo: null, candidato: '07/99 ou 04/99 (textos oficiais divergem)' },
+    etfs: { grupo: null, codigo: null, candidato: '07/06 (indicado pelo Leao e pelo print do Investidor10 que o dono mandou; vale se o fundo for "entidade de investimento": confirme no informe de rendimentos do administrador antes de declarar)' },
+    etfsExterior: { grupo: null, codigo: null, candidato: '07/99 (indicado pelo Fisco e pelo print do Investidor10 que o dono mandou; um texto oficial cita 04/99: confirme antes de declarar)' },
     tesouro: { grupo: '04', codigo: '02' }, cripto: { grupo: '08', codigo: '01' },
     fiInfra: { grupo: null, codigo: null, candidato: null }   // FI-Infra/Fiagro (cadastrados como fiis): sem confirmacao dupla ainda
   };

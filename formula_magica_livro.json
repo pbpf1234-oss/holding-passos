@@ -1,0 +1,259 @@
+{
+  "geradoEm": "2026-12-27T05:20:02.971Z",
+  "aviso": "Só consulta: não altera nota, recomendação, Nota Final nem regra do Comitê. Independente da Fórmula Mágica do motor (ROIC + EV/EBIT, 10% da Nota Final).",
+  "regras": [
+    "1. Retorno sobre os ativos (ROA = lucro líquido 12 meses ÷ ativo total) de no mínimo 25%.",
+    "2. Entre as que passam no ROA, ordenar pelo menor P/L (posição 1 = menor P/L).",
+    "3. Ficam de fora financeiras e utilidades públicas: Bancos (inclui ITSA4), Seguros, Energia Elétrica e Saneamento = \"nao se aplica\".",
+    "4. P/L de 5 ou menos: o livro manda desconfiar (dado errado ou algo fora do normal) e tirar da lista; fica marcado (desconfiar = true), sem posição."
+  ],
+  "escolhaLucro": "Lucro líquido CONSOLIDADO (ttm.lucroConsolidado), não o dos controladores: o ativo total da CVM é consolidado (inclui a parte dos sócios minoritários das controladas), então lucro e ativo precisam ser do mesmo perímetro para o ROA fazer sentido. O lucro dos controladores dividido pelo ativo consolidado subestimaria o retorno de quem tem muito minoritário (ex.: KLBN4, VALE3). O P/L continua o do Comitê (preço ÷ LPA dos controladores) porque é o número canônico da carteira.",
+  "base": {
+    "dataBaseCarteira": "2026-12-26",
+    "periodoDemonstracoes": "últimos 12 meses até o último ITR/DFP na CVM (campo dtFim de cada ativo)"
+  },
+  "coerenciaRegra": "Trava geral: se o LPA 12m dos controladores da CVM (fundamentos ttm.lpa) diferir do LPA do Comitê (premissas) em mais de 50% (diferença sobre o valor da CVM), resultado = sem dado. Gravada em coerencia nas ações que não ficam de fora.",
+  "arredondamento": "AwayFromZero; ROA em % com 2 casas, comparado ao mínimo com o valor sem arredondar",
+  "ranking": [],
+  "ativos": {
+    "KLBN4": {
+      "ticker": "KLBN4",
+      "setor": "Papel e Celulose",
+      "coerencia": {
+        "lpaFundamentos": 0.011349,
+        "lpaComite": 0.011,
+        "diferencaPct": 3.1
+      },
+      "pl": {
+        "v": 255.5,
+        "f": "P/L do Comitê (a.val.pl = preço ÷ LPA 12m do Comitê, carteira_dados.json)",
+        "dataBase": "2026-12-26"
+      },
+      "roa": {
+        "v": 0.7,
+        "conta": "lucro líquido consolidado 12m ÷ ativo total",
+        "lucro": 451225000,
+        "ativoTotal": 64453080000,
+        "f": "lucro: calculado: + 2025 [dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2025-01-01 a 2025-12-31 · versao 1 · entregue em 2026-02-11] + 9m2026 [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2026-01-01 a 2026-09-30 · versao 1 · entregue em 2026-10-28] - 9m2025 [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-11-04] | ativo total: itr_cia_aberta_2026.zip > itr_cia_aberta_BPA_con_2026.csv · conta 1 (Ativo Total) · em 2026-09-30 · versao 1 · entregue em 2026-10-28",
+        "dtFim": "2026-09-30"
+      },
+      "resultado": "nao passa",
+      "posicao": null,
+      "desconfiar": false,
+      "motivo": "Não passa: a empresa ganhou 0,7% do que tem em ativos nos últimos 12 meses; o livro exige no mínimo 25%."
+    },
+    "CMIG4": {
+      "ticker": "CMIG4",
+      "setor": "Energia Elétrica",
+      "roa": null,
+      "pl": null,
+      "resultado": "nao se aplica",
+      "posicao": null,
+      "desconfiar": false,
+      "motivo": "Não se aplica: energia elétrica (utilidade pública): o livro deixa de fora utilidades públicas."
+    },
+    "BBAS3": {
+      "ticker": "BBAS3",
+      "setor": "Bancos",
+      "roa": null,
+      "pl": null,
+      "resultado": "nao se aplica",
+      "posicao": null,
+      "desconfiar": false,
+      "motivo": "Não se aplica: banco (financeira): o livro deixa de fora financeiras."
+    },
+    "WEGE3": {
+      "ticker": "WEGE3",
+      "setor": "Bens de Capital",
+      "coerencia": {
+        "lpaFundamentos": 1.494056,
+        "lpaComite": 1.49,
+        "diferencaPct": 0.3
+      },
+      "pl": {
+        "v": 31.6,
+        "f": "P/L do Comitê (a.val.pl = preço ÷ LPA 12m do Comitê, carteira_dados.json)",
+        "dataBase": "2026-12-26"
+      },
+      "roa": {
+        "v": 14.66,
+        "conta": "lucro líquido consolidado 12m ÷ ativo total",
+        "lucro": 6690278000,
+        "ativoTotal": 45635446000,
+        "f": "lucro: calculado: + 2025 [dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2025-01-01 a 2025-12-31 · versao 1 · entregue em 2026-02-25] + 9m2026 [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2026-01-01 a 2026-09-30 · versao 1 · entregue em 2026-10-21] - 9m2025 [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-22] | ativo total: itr_cia_aberta_2026.zip > itr_cia_aberta_BPA_con_2026.csv · conta 1 (Ativo Total) · em 2026-09-30 · versao 1 · entregue em 2026-10-21",
+        "dtFim": "2026-09-30"
+      },
+      "resultado": "nao passa",
+      "posicao": null,
+      "desconfiar": false,
+      "motivo": "Não passa: a empresa ganhou 14,66% do que tem em ativos nos últimos 12 meses; o livro exige no mínimo 25%."
+    },
+    "ITSA4": {
+      "ticker": "ITSA4",
+      "setor": "Bancos",
+      "roa": null,
+      "pl": null,
+      "resultado": "nao se aplica",
+      "posicao": null,
+      "desconfiar": false,
+      "motivo": "Não se aplica: banco (financeira): o livro deixa de fora financeiras."
+    },
+    "ABEV3": {
+      "ticker": "ABEV3",
+      "setor": "Bebidas",
+      "coerencia": {
+        "lpaFundamentos": 1.02145,
+        "lpaComite": 1.02,
+        "diferencaPct": 0.1
+      },
+      "pl": {
+        "v": 14.7,
+        "f": "P/L do Comitê (a.val.pl = preço ÷ LPA 12m do Comitê, carteira_dados.json)",
+        "dataBase": "2026-12-26"
+      },
+      "roa": {
+        "v": 11.48,
+        "conta": "lucro líquido consolidado 12m ÷ ativo total",
+        "lucro": 16256056000,
+        "ativoTotal": 141574699000,
+        "f": "lucro: calculado: + 2025 [dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2025-01-01 a 2025-12-31 · versao 1 · entregue em 2026-02-12] + 9m2026 [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2026-01-01 a 2026-09-30 · versao 1 · entregue em 2026-10-29] - 9m2025 [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30] | ativo total: itr_cia_aberta_2026.zip > itr_cia_aberta_BPA_con_2026.csv · conta 1 (Ativo Total) · em 2026-09-30 · versao 1 · entregue em 2026-10-29",
+        "dtFim": "2026-09-30"
+      },
+      "resultado": "nao passa",
+      "posicao": null,
+      "desconfiar": false,
+      "motivo": "Não passa: a empresa ganhou 11,48% do que tem em ativos nos últimos 12 meses; o livro exige no mínimo 25%."
+    },
+    "BBDC3": {
+      "ticker": "BBDC3",
+      "setor": "Bancos",
+      "roa": null,
+      "pl": null,
+      "resultado": "nao se aplica",
+      "posicao": null,
+      "desconfiar": false,
+      "motivo": "Não se aplica: banco (financeira): o livro deixa de fora financeiras."
+    },
+    "VALE3": {
+      "ticker": "VALE3",
+      "setor": "Mineração",
+      "coerencia": {
+        "lpaFundamentos": 0.53728,
+        "lpaComite": 6.13,
+        "diferencaPct": 1040.9
+      },
+      "pl": {
+        "v": 9,
+        "f": "P/L do Comitê (a.val.pl = preço ÷ LPA 12m do Comitê, carteira_dados.json)",
+        "dataBase": "2026-12-26"
+      },
+      "roa": null,
+      "resultado": "sem dado",
+      "posicao": null,
+      "desconfiar": false,
+      "motivo": "Sem dado: o lucro dos últimos 12 meses que a CVM mostra não fecha com o lucro por ação usado pelo Comitê (diferença de mais de 50%); até alguém conferir, o livro não é aplicado aqui."
+    },
+    "EGIE3": {
+      "ticker": "EGIE3",
+      "setor": "Energia Elétrica",
+      "roa": null,
+      "pl": null,
+      "resultado": "nao se aplica",
+      "posicao": null,
+      "desconfiar": false,
+      "motivo": "Não se aplica: energia elétrica (utilidade pública): o livro deixa de fora utilidades públicas."
+    },
+    "FLRY3": {
+      "ticker": "FLRY3",
+      "setor": "Saúde",
+      "coerencia": {
+        "lpaFundamentos": 1.441612,
+        "lpaComite": 1.44,
+        "diferencaPct": 0.1
+      },
+      "pl": {
+        "v": 15.2,
+        "f": "P/L do Comitê (a.val.pl = preço ÷ LPA 12m do Comitê, carteira_dados.json)",
+        "dataBase": "2026-12-26"
+      },
+      "roa": {
+        "v": 5.29,
+        "conta": "lucro líquido consolidado 12m ÷ ativo total",
+        "lucro": 775647000,
+        "ativoTotal": 14663595000,
+        "f": "lucro: calculado: + 2025 [dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2025-01-01 a 2025-12-31 · versao 1 · entregue em 2026-03-05] + 9m2026 [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2026-01-01 a 2026-09-30 · versao 1 · entregue em 2026-11-05] - 9m2025 [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-11-06] | ativo total: itr_cia_aberta_2026.zip > itr_cia_aberta_BPA_con_2026.csv · conta 1 (Ativo Total) · em 2026-09-30 · versao 1 · entregue em 2026-11-05",
+        "dtFim": "2026-09-30"
+      },
+      "resultado": "nao passa",
+      "posicao": null,
+      "desconfiar": false,
+      "motivo": "Não passa: a empresa ganhou 5,29% do que tem em ativos nos últimos 12 meses; o livro exige no mínimo 25%."
+    },
+    "PSSA3": {
+      "ticker": "PSSA3",
+      "setor": "Seguros",
+      "roa": null,
+      "pl": null,
+      "resultado": "nao se aplica",
+      "posicao": null,
+      "desconfiar": false,
+      "motivo": "Não se aplica: seguradora (financeira): o livro deixa de fora financeiras."
+    },
+    "PETR4": {
+      "ticker": "PETR4",
+      "setor": "Petróleo e Gás",
+      "coerencia": {
+        "lpaFundamentos": 10.894865,
+        "lpaComite": 7.91,
+        "diferencaPct": 27.4
+      },
+      "pl": {
+        "v": 5.2,
+        "f": "P/L do Comitê (a.val.pl = preço ÷ LPA 12m do Comitê, carteira_dados.json)",
+        "dataBase": "2026-12-26"
+      },
+      "roa": {
+        "v": 10.61,
+        "conta": "lucro líquido consolidado 12m ÷ ativo total",
+        "lucro": 140692000000,
+        "ativoTotal": 1326467000000,
+        "f": "lucro: calculado: + 2025 [dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2025-01-01 a 2025-12-31 · versao 1 · entregue em 2026-03-05] + 9m2026 [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2026-01-01 a 2026-09-30 · versao 1 · entregue em 2026-11-10] - 9m2025 [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-11-06] | ativo total: itr_cia_aberta_2026.zip > itr_cia_aberta_BPA_con_2026.csv · conta 1 (Ativo Total) · em 2026-09-30 · versao 1 · entregue em 2026-11-10",
+        "dtFim": "2026-09-30"
+      },
+      "resultado": "nao passa",
+      "posicao": null,
+      "desconfiar": false,
+      "motivo": "Não passa: a empresa ganhou 10,61% do que tem em ativos nos últimos 12 meses; o livro exige no mínimo 25%."
+    },
+    "BBSE3": {
+      "ticker": "BBSE3",
+      "setor": "Seguros",
+      "roa": null,
+      "pl": null,
+      "resultado": "nao se aplica",
+      "posicao": null,
+      "desconfiar": false,
+      "motivo": "Não se aplica: seguradora (financeira): o livro deixa de fora financeiras."
+    },
+    "SAPR4": {
+      "ticker": "SAPR4",
+      "setor": "Saneamento",
+      "roa": null,
+      "pl": null,
+      "resultado": "nao se aplica",
+      "posicao": null,
+      "desconfiar": false,
+      "motivo": "Não se aplica: saneamento (utilidade pública): o livro deixa de fora utilidades públicas."
+    },
+    "ALUP4": {
+      "ticker": "ALUP4",
+      "setor": "Energia Elétrica",
+      "roa": null,
+      "pl": null,
+      "resultado": "nao se aplica",
+      "posicao": null,
+      "desconfiar": false,
+      "motivo": "Não se aplica: energia elétrica (utilidade pública): o livro deixa de fora utilidades públicas."
+    }
+  }
+}
