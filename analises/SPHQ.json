@@ -1,0 +1,179 @@
+{
+ "ticker": "SPHQ",
+ "data": "2026-12-26",
+ "autor": "Meridiano (especialista de ETFs do Exterior)",
+ "ficha": {
+  "nomeOficial": {
+   "valor": "Invesco S&P 500® Quality ETF (SPHQ), negociado na NYSE Arca; série do Invesco Exchange-Traded Fund Trust",
+   "fonte": "Resumo do prospecto de 28/08/2026, https://www.sec.gov/Archives/edgar/data/1209466/000119312526372173/d177078d497k.htm",
+   "data": "2026-08-28"
+  },
+  "gestora": {
+   "valor": "Invesco Capital Management LLC (Adviser); distribuidor: Invesco Distributors, Inc. Gestores: Peter Hubbard (desde 2007), Pratik Doshi (2020), Michael Jeanette (2008)",
+   "fonte": "Resumo do prospecto, https://www.sec.gov/Archives/edgar/data/1209466/000119312526372173/d177078d497k.htm",
+   "data": "2026-08-28"
+  },
+  "administrador": {
+   "valor": "sem dado",
+   "fonte": "O resumo do prospecto não nomeia o administrador/custodiante; o prospecto completo e o SAI não foram lidos",
+   "data": "2026-12-26"
+  },
+  "indice": {
+   "valor": "S&P 500® Quality Index, calculado e mantido pela S&P Dow Jones Indices LLC. Escolhe as 100 ações do S&P 500 com maior nota de qualidade (retorno sobre o patrimônio, razão de accruals e alavancagem; para financeiras e imobiliárias só ROE e alavancagem) e pondera por nota × valor de mercado. Rebalanceamento semestral (junho e dezembro, último em 18/12/2026, conferido pelo Meridiano na 2ª passada de 26/12/2026).",
+   "fonte": "Resumo do prospecto, https://www.sec.gov/Archives/edgar/data/1209466/000119312526372173/d177078d497k.htm; semestral: S&P DJI https://www.spglobal.com/spdji/en/documents/methodologies/methodology-sp-quality-indices.pdf (conferido na 2ª passada)",
+   "data": "2026-08-28"
+  },
+  "taxaTotalAno": {
+   "valor": "0,15% ao ano líquida (0,15% de gestão + 0,05% de outras = 0,20% bruta; a Invesco devolve 0,05% por contrato até pelo menos 31/08/2028, com possibilidade de recuperar por 3 anos depois). Custo extra do dono: nenhum fundo de fora, mas corretagem e IOF de câmbio na remessa.",
+   "fonte": "Resumo do prospecto, https://www.sec.gov/Archives/edgar/data/1209466/000119312526372173/d177078d497k.htm",
+   "data": "2026-08-28"
+  },
+  "inicio": {
+   "valor": "06/12/2005",
+   "fonte": "StockAnalysis, https://stockanalysis.com/etf/sphq/ (fonte não oficial)",
+   "data": "2026-12-24"
+  },
+  "patrimonio": {
+   "valor": "US$ 20,28 bilhões",
+   "fonte": "StockAnalysis, https://stockanalysis.com/etf/sphq/ (fonte não oficial)",
+   "data": "2026-12-24"
+  },
+  "moedaExposicao": {
+   "valor": "Dólar americano direto: o dono compra o fundo americano em dólar, em conta no exterior, sem proteção cambial",
+   "fonte": "Resumo do prospecto (fundo em US$ na NYSE Arca) e posição do dono",
+   "data": "2026-12-24"
+  },
+  "replicacao": {
+   "valor": "Física completa ('full replication'): compra as 100 ações do índice nos mesmos pesos. Deve manter 80% em componentes do índice. Criação e resgate de cotas só por participantes autorizados em blocos de 10.000 cotas.",
+   "fonte": "Resumo do prospecto, https://www.sec.gov/Archives/edgar/data/1209466/000119312526372173/d177078d497k.htm",
+   "data": "2026-08-28"
+  },
+  "proventos": {
+   "valor": "Distribui, a cada trimestre (última data-ex 21/12/2026; US$ 0,89 em 12 meses = 1,05%). Dividendo pago ao dono perde 30% de imposto retido nos EUA, segundo conhecimento do Meridiano (reciprocidade/tratado a confirmar).",
+   "fonte": "StockAnalysis, https://stockanalysis.com/etf/sphq/ (fonte não oficial)",
+   "data": "2026-12-24"
+  },
+  "numeroDeAtivos": {
+   "valor": "100 ações no índice em 30/06/2026 (valor de mercado de US$ 7 bi a US$ 4,3 tri); o site agregador mostra 115 posições com caixa e derivativos",
+   "fonte": "Resumo do prospecto, https://www.sec.gov/Archives/edgar/data/1209466/000119312526372173/d177078d497k.htm; StockAnalysis (115)",
+   "data": "2026-06-30"
+  },
+  "negociacaoMediaDia": {
+   "valor": "sem dado",
+   "fonte": "média de volume não obtida em fonte oficial; no pregão de 24/12/2026 foram negociadas 660.345 cotas (StockAnalysis, fonte não oficial; dia curto)",
+   "data": "2026-12-26"
+  },
+  "linkRegulamento": {
+   "valor": "Prospecto e SAI: www.invesco.com/etfprospectus (citado no resumo do prospecto)",
+   "fonte": "Resumo do prospecto, https://www.sec.gov/Archives/edgar/data/1209466/000119312526372173/d177078d497k.htm",
+   "data": "2026-08-28"
+  },
+  "linkLamina": {
+   "valor": "https://www.sec.gov/Archives/edgar/data/1209466/000119312526372173/d177078d497k.htm",
+   "fonte": "SEC EDGAR, resumo do prospecto (Summary Prospectus) de 28/08/2026",
+   "data": "2026-08-28"
+  }
+ },
+ "conversa": {
+  "oQueE": "É um ETF americano da Invesco que compra só 100 empresas do S&P 500, as que têm o balanço mais forte: lucro alto sobre o patrimônio, pouca dívida e lucro 'de verdade' (não de contabilidade). Entre as maiores: Broadcom, Visa, Mastercard e Apple. O dono tem uma fração de cota (0,6714) na conta do exterior e não faz aporte novo nele.",
+  "comoGanha": "Ganha com as empresas de qualidade crescerem e valerem mais, e com o dólar subindo. Também paga dividendo a cada trimestre (cerca de 1% ao ano), mas 30% disso fica retido nos EUA. A cota em reais depende do dólar.",
+  "paraQueServeNaCarteira": "Ficou na carteira por decisão do dono (não é perda de fundamento): é uma aposta em qualidade, com quase nenhuma gigante de tecnologia (só a Apple, 4,8%). Dá um 'sabor' diferente do S&P 500 comum. Hoje é 23,5% do bloco Internacional, mas os aportes novos vão só para GPUS11, GOLD11 e MUND11.",
+  "riscos": [
+   "Concentração: as 10 maiores são 41% do fundo (Broadcom 6,14%, Visa 4,78%, Mastercard 4,73%; StockAnalysis, 24/12/2026).",
+   "O prospecto avisa que o fundo pode ficar concentrado em tecnologia e em um só setor, pois segue o índice.",
+   "Estilo fora de moda: o fator 'qualidade' pode ficar anos atrás do mercado. Em 12 meses o SPHQ ganhou (+12,50% contra +8,85% do VOO), mas isso não se repete sozinho.",
+   "Imposto: dividendo perde 30% nos EUA, sem crédito claro no Brasil, e o ganho paga 15% por ano pela Lei 14.754 inclusive sobre a variação do dólar.",
+   "Imposto sobre herança americano para estrangeiros: vale a partir de US$ 60 mil de ativos nos EUA (IRS). A posição do dono (cerca de US$ 78) está muito abaixo, então o risco é teórico hoje.",
+   "Vale também o corte de taxa: a Invesco devolve 0,05% da taxa até 31/08/2028; depois disso a taxa pode subir para 0,20%."
+  ],
+  "oQueAcompanhar": [
+   "Taxa efetiva acima de 0,15% depois de 31/08/2028.",
+   "Peso das 10 maiores acima de 45%.",
+   "Retorno de 12 meses contra o VOO (hoje +3,65 pontos a favor do SPHQ)."
+  ]
+ },
+ "comparacao": {
+  "titulo": "SPHQ × QUAL (vizinho de fator qualidade, outro índice) × VOO",
+  "avisoDoMeridiano": "Só comparação. SPHQ e VOO não recebem aporte novo por decisão do dono. Não existe outro ETF no mesmo índice S&P 500 Quality.",
+  "periodo": "24/12/2026.",
+  "linhas": [
+   {
+    "indicador": "Taxa",
+    "SPHQ": "0,15% (líquida)",
+    "QUAL": "0,15%",
+    "VOO": "0,03%",
+    "fonteSPHQ": "Resumo do prospecto",
+    "fonteOutros": "StockAnalysis https://stockanalysis.com/etf/compare/sphq-vs-qual-vs-splg/ (fonte não oficial)",
+    "leitura": "O SPHQ custa 5 vezes o VOO."
+   },
+   {
+    "indicador": "Retorno em 12 meses",
+    "SPHQ": "12,50%",
+    "QUAL": "10,07%",
+    "VOO": "8,85%",
+    "fonteSPHQ": "StockAnalysis (fonte não oficial)",
+    "fonteOutros": "StockAnalysis (fonte não oficial)",
+    "leitura": "Qualidade ganhou nos últimos 12 meses; um ano só não prova nada."
+   },
+   {
+    "indicador": "Patrimônio",
+    "SPHQ": "US$ 20,3 bi",
+    "QUAL": "US$ 45,6 bi",
+    "VOO": "US$ 1,07 tri",
+    "fonteSPHQ": "StockAnalysis (fonte não oficial)",
+    "fonteOutros": "StockAnalysis (fonte não oficial)",
+    "leitura": "Todos são grandes e líquidos."
+   }
+  ],
+  "leitura": {
+   "paraOdono": "Nada manda trocar. O SPHQ já está em carteira e vender geraria imposto."
+  },
+  "fontes": [
+   {
+    "nome": "StockAnalysis, comparador",
+    "url": "https://stockanalysis.com/etf/compare/sphq-vs-qual-vs-splg/",
+    "data": "2026-12-24"
+   }
+  ]
+ },
+ "fontes": [
+  {
+   "nome": "Resumo do prospecto (Summary Prospectus) do SPHQ, 28/08/2026 (SEC EDGAR)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1209466/000119312526372173/d177078d497k.htm",
+   "data": "2026-08-28"
+  },
+  {
+   "nome": "StockAnalysis, SPHQ (fonte não oficial)",
+   "url": "https://stockanalysis.com/etf/sphq/",
+   "data": "2026-12-24"
+  },
+  {
+   "nome": "Invesco, página do SPHQ",
+   "url": "https://www.invesco.com/us/en/financial-products/etfs/invesco-sp-500-quality-etf.html",
+   "data": "2026-12-26"
+  },
+  {
+   "nome": "S&P DJI, metodologia dos índices de qualidade",
+   "url": "https://www.spglobal.com/spdji/en/documents/methodologies/methodology-sp-quality-indices.pdf",
+   "data": "2026-12-26"
+  },
+  {
+   "nome": "IRS, estate tax para não residentes (US$ 60.000)",
+   "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estate-tax-for-nonresidents-not-citizens-of-the-united-states",
+   "data": "2026-12-26"
+  }
+ ],
+ "naoConfirmado": [
+  "Data de início, patrimônio, dividendo e volume vêm de agregador (StockAnalysis), não do Invesco: o site da Invesco carrega os números por script e a ficha oficial (fact sheet) não foi aberta.",
+  "Administrador e custodiante do SPHQ (o resumo do prospecto não os cita; o prospecto completo e o SAI não foram lidos).",
+  "Volume médio diário oficial.",
+  "Retenção de 30% sobre dividendos e crédito no Brasil: baseada no conhecimento do Meridiano e no tratado/reciprocidade (Ato Declaratório SRF 28/2000, não reconferido).",
+  "Taxa depois de 31/08/2028."
+ ],
+ "pdfsLidos": [
+  "Resumo do prospecto do SPHQ (Summary Prospectus), 28/08/2026, SEC EDGAR: lido o texto da página inteira (o pdf_oficial.py é só para PDF; este documento é HTML). O prospecto completo e o SAI não foram lidos."
+ ],
+ "fontesNaoOficiais": [
+  "StockAnalysis (início, patrimônio, dividendo, volume, retornos)"
+ ]
+}

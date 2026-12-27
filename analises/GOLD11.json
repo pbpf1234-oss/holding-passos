@@ -136,5 +136,133 @@
    "Carteira real do GLDX11 (agregador mostra VanEck Agribusiness; Quilate registra OUNZ)",
    "Liquidez de um dia comum do BIAU39: média de R$ 23,62 mi (ETFs Brasil) contra mediana ~R$ 3,2 mi (Quilate)"
   ]
- }
+ },
+ "ficha": {
+  "nomeOficial": {
+   "valor": "Trend ETF LBMA Ouro Classe de Índice – Investimento no Exterior (ETF GOLD11; CNPJ 37.985.763/0001-49)",
+   "fonte": "Regulamento vigente desde 03/06/2026, https://filemanager-cdn.mziq.com/published/05b6efd8-3a6d-4365-bca7-bd9eee6572eb/b4b1bd83-aa7d-4d68-b76e-a3836882e0e3_37985763000149-REG03062026V01-001211948.pdf",
+   "data": "2026-06-03"
+  },
+  "gestora": {
+   "valor": "XP Allocation Asset Management Ltda. (CNPJ 37.918.829/0001-88)",
+   "fonte": "Regulamento, item 2.2, https://filemanager-cdn.mziq.com/published/05b6efd8-3a6d-4365-bca7-bd9eee6572eb/b4b1bd83-aa7d-4d68-b76e-a3836882e0e3_37985763000149-REG03062026V01-001211948.pdf",
+   "data": "2026-06-03"
+  },
+  "administrador": {
+   "valor": "Banco BNP Paribas Brasil S.A. (administrador e custodiante). O gestor não atua como formador de mercado.",
+   "fonte": "Regulamento, itens 2.1 e 2.3, https://filemanager-cdn.mziq.com/published/05b6efd8-3a6d-4365-bca7-bd9eee6572eb/b4b1bd83-aa7d-4d68-b76e-a3836882e0e3_37985763000149-REG03062026V01-001211948.pdf; CVM Dados Abertos (conhecimento do Quilate)",
+   "data": "2026-06-03"
+  },
+  "indice": {
+   "valor": "LBMA Gold Price (preço do ouro em Londres, leilão eletrônico), provido pela ICE Benchmark Administration Limited (IBA). Não há rebalanceamento: é preço de um só ativo.",
+   "fonte": "Regulamento, Anexo, item 3.1, https://filemanager-cdn.mziq.com/published/05b6efd8-3a6d-4365-bca7-bd9eee6572eb/b4b1bd83-aa7d-4d68-b76e-a3836882e0e3_37985763000149-REG03062026V01-001211948.pdf",
+   "data": "2026-06-03"
+  },
+  "taxaTotalAno": {
+   "valor": "0,55% ao ano = 0,30% do GOLD11 (Taxa Global; teto de 0,57% para a soma com fundos investidos) + 0,25% do IAU. Custódia máxima 0,03%; sem taxa de performance e sem taxa de distribuição.",
+   "fonte": "Regulamento, Anexo, itens 5.1 a 5.5, https://filemanager-cdn.mziq.com/published/05b6efd8-3a6d-4365-bca7-bd9eee6572eb/b4b1bd83-aa7d-4d68-b76e-a3836882e0e3_37985763000149-REG03062026V01-001211948.pdf; iShares IAU https://www.ishares.com/us/products/239561/ishares-gold-trust-fund (0,25%)",
+   "data": "2026-06-03"
+  },
+  "inicio": {
+   "valor": "Constituído em 01/12/2020; listado na B3 em 11/12/2020 (primeiro ETF de ouro da B3); adaptado à Resolução CVM 175 em 25/10/2024",
+   "fonte": "CVM Dados Abertos (registro_fundo_classe), conferido pelo Quilate em 26/12/2026",
+   "data": "2026-12-26"
+  },
+  "patrimonio": {
+   "valor": {
+    "valor": "R$ 1.762.828.270,51",
+    "cotaPatrimonial": "R$ 21,24"
+   },
+   "fonte": "XP Asset, https://www.xpasset.com.br/fundos/gold11/ (carteira de 24/12/2026); CVM registrava R$ 1.753.795.428,68 em 22/12/2026",
+   "data": "2026-12-24"
+  },
+  "moedaExposicao": {
+   "valor": "Dólar americano, sem proteção cambial: a cota é o IAU (em dólar) convertido para reais todo dia. O regulamento lista 'risco de moeda'; o rastreamento medido pelo Quilate (13,27% a.a. contra 13,63% a.a. do IAU × PTAX, desde 2020) confirma que não há hedge.",
+   "fonte": "Regulamento, item 5.2 b), https://filemanager-cdn.mziq.com/published/05b6efd8-3a6d-4365-bca7-bd9eee6572eb/b4b1bd83-aa7d-4d68-b76e-a3836882e0e3_37985763000149-REG03062026V01-001211948.pdf; conhecimento/ouro.md (cálculo próprio, Yahoo e BCB)",
+   "data": "2026-12-23"
+  },
+  "replicacao": {
+   "valor": "Física, por cota de outro ETF: aplica quase tudo no iShares Gold Trust (IAU, EUA, gestor BlackRock; ISIN US4642852044), que guarda ouro físico em barras (459,05 toneladas em 24/12/2026; custodiante JPMorgan Londres). O regulamento proíbe fundo alavancado, inverso ou sintético; exige 95% do patrimônio no índice, em futuros líquidos ou em outros ETFs do índice; carteira de 24/12: 4.578.942 cotas do IAU (99,98%) + caixa (0,01%).",
+   "fonte": "Regulamento, Anexo, itens 3.2, 3.3 e 3.7, https://filemanager-cdn.mziq.com/published/05b6efd8-3a6d-4365-bca7-bd9eee6572eb/b4b1bd83-aa7d-4d68-b76e-a3836882e0e3_37985763000149-REG03062026V01-001211948.pdf; XP Asset 24/12/2026; iShares 24/12/2026; custodiante em conhecimento/ouro.md",
+   "data": "2026-12-24"
+  },
+  "proventos": {
+   "valor": "Acumula. Regulamento: 'os resultados oriundos dos ativos financeiros da carteira serão incorporados ao patrimônio'. Ouro não paga rendimento.",
+   "fonte": "Regulamento, item 12.2, https://filemanager-cdn.mziq.com/published/05b6efd8-3a6d-4365-bca7-bd9eee6572eb/b4b1bd83-aa7d-4d68-b76e-a3836882e0e3_37985763000149-REG03062026V01-001211948.pdf",
+   "data": "2026-06-03"
+  },
+  "numeroDeAtivos": {
+   "valor": "1 (cotas do IAU)",
+   "fonte": "XP Asset, carteira de 24/12/2026",
+   "data": "2026-12-24"
+  },
+  "negociacaoMediaDia": {
+   "valor": "R$ 30,55 milhões por dia (média de 6 meses) e 7.972 negócios por dia",
+   "fonte": "B3 Bora Investir, https://borainvestir.b3.com.br/cotacoes/etfs/GOLD11/ (23/12/2026), conferido pelo Quilate",
+   "data": "2026-12-23"
+  },
+  "linkRegulamento": {
+   "valor": "https://filemanager-cdn.mziq.com/published/05b6efd8-3a6d-4365-bca7-bd9eee6572eb/b4b1bd83-aa7d-4d68-b76e-a3836882e0e3_37985763000149-REG03062026V01-001211948.pdf",
+   "fonte": "XP Asset",
+   "data": "2026-06-03"
+  },
+  "linkLamina": {
+   "valor": "sem dado",
+   "fonte": "Lâmina do GOLD11 não foi localizada; a XP Asset publica a página https://www.xpasset.com.br/fundos/gold11/ (o bloco de taxas de 0,75–0,95% dessa página é resto de modelo de FII: não usar)",
+   "data": "2026-12-26"
+  },
+  "imposto": {
+   "valor": "15% sobre o ganho de capital (ETF de renda variável da B3, sem a isenção das ações). Código e declaração: Leão/Fisco.",
+   "fonte": "conhecimento/etfs-exterior.md e comparacao (a conferir pelo Leão)",
+   "data": "2026-12-26"
+  }
+ },
+ "conversa": {
+  "oQueE": "É um fundo da B3 que compra ouro de verdade, mas de forma indireta: ele compra cotas do IAU, um ETF americano da BlackRock que guarda barras de ouro num cofre em Londres. O preço do GOLD11 acompanha o ouro em dólar, multiplicado pelo valor do dólar em reais. Você compra e vende em reais, como uma ação.",
+  "comoGanha": "Ouro não paga juros nem dividendos: o ganho vem só do preço subir. Como a cota é em dólar, você ganha se o ouro sobe, se o dólar sobe, ou os dois. O fundo não distribui nada; tudo fica na cota. Ao vender, 15% de imposto sobre o lucro.",
+  "paraQueServeNaCarteira": "É a 'proteção' do bloco Internacional (12% de cada aporte novo). O ouro e o dólar costumam ir bem quando a bolsa vai mal: em 3 dos 6 piores meses do Ibovespa desde 2021 o GOLD11 subiu (conhecimento/ouro.md, cálculo próprio). Hoje o GOLD11 vale R$ 106, 1,8% do patrimônio.",
+  "riscos": [
+   "O ouro pode cair muito e ficar muito tempo parado: em 2026 o GOLD11 caiu 14,4% no ano e 18,2% em 12 meses, com queda máxima de 28,9% (ETFs Brasil, 23/12/2026).",
+   "Ouro não rende nada: o juro real alto (Fed subiu para 4,00%–4,25% em 09/12/2026) tira a graça de segurar ouro.",
+   "Custo de 0,55% ao ano, o mesmo do GLDX11 e 0,30 ponto acima do BDR BIAU39 (custo do BDR não confirmado).",
+   "Câmbio vira dos dois lados: se o real se valorizar, o dólar cai e come o ganho do ouro.",
+   "Fundo dentro de fundo: se o IAU ou o custodiante do ouro tiver problema, o GOLD11 sente. O regulamento prevê empréstimo de ativos e lista os riscos de moeda, liquidez e concentração.",
+   "Imposto sobre ganho de 15% sem a isenção de R$ 20 mil/mês que as ações têm."
+  ],
+  "oQueAcompanhar": [
+   "Fato relevante ou assembleia sobre a taxa do GOLD11 (hoje 0,30%, teto 0,57%).",
+   "Diferença do GOLD11 contra IAU × dólar pior que −1,0 ponto por ano em 12 meses (histórico: −0,36 ponto por ano).",
+   "BIAU39: liquidez acima de R$ 5 mi por dia durante 3 meses e custo total confirmado ≤ 0,30%.",
+   "Juro real do Tesouro dos EUA e compras de ouro dos bancos centrais (Conselho Mundial do Ouro)."
+  ]
+ },
+ "fontes": [
+  {
+   "nome": "Regulamento do GOLD11 (vigência 03/06/2026), lido por pdf_oficial.py",
+   "url": "https://filemanager-cdn.mziq.com/published/05b6efd8-3a6d-4365-bca7-bd9eee6572eb/b4b1bd83-aa7d-4d68-b76e-a3836882e0e3_37985763000149-REG03062026V01-001211948.pdf",
+   "data": "2026-06-03"
+  },
+  {
+   "nome": "B3 Bora Investir, GOLD11 (volume médio 6 meses)",
+   "url": "https://borainvestir.b3.com.br/cotacoes/etfs/GOLD11/",
+   "data": "2026-12-23"
+  },
+  {
+   "nome": "XP Asset, página do GOLD11 (carteira de 24/12/2026)",
+   "url": "https://www.xpasset.com.br/fundos/gold11/",
+   "data": "2026-12-24"
+  }
+ ],
+ "naoConfirmado": [
+  "Lâmina do GOLD11: não localizada.",
+  "Data exata do início do patrimônio: CVM registra constituição em 01/12/2020; a listagem em 11/12/2020 vem da B3/Quilate.",
+  "Taxa efetiva cobrada hoje (pode estar abaixo de 0,30%: o regulamento permite reduzir sem aprovação dos cotistas)."
+ ],
+ "pdfsLidos": [
+  "Regulamento do GOLD11, 24 páginas, vigência 03/06/2026 (pdf_oficial.py; texto extraído e lido nos itens de prestadores, estrutura, índice, objetivo, estratégia, vedações, taxas, cotas e distribuição; riscos comuns lidos até o item g, o restante dos fatores de risco e a parte de assembleias/arbitragem só conferidos por busca)"
+ ],
+ "fontesNaoOficiais": [
+  "ETFs Brasil (comparador, retornos e liquidez)",
+  "Conta própria do Quilate com Yahoo e BCB"
+ ]
 }

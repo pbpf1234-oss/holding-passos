@@ -93,6 +93,7 @@
     const ser = o => { const ks = Object.keys(o || {}).sort(); return { d: ks, c: ks.map(k => o[k] ? o[k].c : null), a: ks.map(k => o[k] ? o[k].a : null) }; };
     const idx = o => { const ks = Object.keys(o || {}).sort(); return { m: ks, pct: ks.map(k => o[k]) }; };
     cl.series = {}; for (const t of Object.keys(cl.acoes || {})) cl.series[t] = ser(cl.acoes[t]); for (const t of Object.keys(cl.fiis || {})) cl.series[t] = ser(cl.fiis[t]); if (cl.ibov) cl.series.IBOV = ser(cl.ibov);
+    for (const t of Object.keys(cl.etfs || {})) { const m = mapaP(cl, t); if (m) cl.series[t] = ser(m); } { const m = mapaP(cl, 'BTC'); if (m) cl.series.BTC = ser(m); }
     cl.indices = { cdi: idx(cl.cdi), ipca: idx(cl.ipca) };
     cl.fechamentoAnual = {}; const todas = Object.assign({}, cl.fiis || {}, cl.acoes || {}); for (const t of Object.keys(todas)) { const o = {}; for (const k of Object.keys(todas[t] || {})) { const x = todas[t][k]; if (k.endsWith('-12') && x && num(x.c)) o[+k.slice(0, 4)] = x.c; } cl.fechamentoAnual[t] = o; }
     const F0 = cl.fonte || {}; cl.fonteTxt = 'Fechamento mensal: ' + (F0.acoes || F0.fiis ? 'Yahoo Finance (B3)' : 'cotações gravadas') + (cl.mesParcial ? '; ' + cl.mesParcial.split('-').reverse().join('/') + ' ainda em curso' : '');
@@ -109,7 +110,16 @@
   // Retornos por mês fechado: preço do fim do mês M contra o do fim do mês M-n; CDI/IPCA somam os meses M-n+1..M.
   // Todos os números de uma tabela usam o MESMO mês final (o último fechado em todas as séries usadas); mês faltando = sem dado.
   const mesAdd = (k, n) => { let y = +k.slice(0, 4), m = +k.slice(5, 7) + n; y += Math.floor((m - 1) / 12); m = ((m - 1) % 12 + 12) % 12 + 1; return y + '-' + String(m).padStart(2, '0'); };
-  const mapaP = (cl, T) => (cl && cl.acoes && cl.acoes[T]) || (cl && cl.fiis && cl.fiis[T]) || null;
+  const ETF_USD = new Set(['SPHQ', 'VOO']);
+  // ETF em US$ e S&P 500: preço × dólar (BRL=X) do mesmo mês; mês sem dólar fica fora (nunca estimado)
+  function emReais(cl, o) { if (!o || !cl || !cl.dolar) return null; const out = {}; for (const k of Object.keys(o)) { const d = cl.dolar[k], x = o[k]; if (d && num(d.c) && d.c > 0 && x) out[k] = { c: num(x.c) ? x.c * d.c : null, a: num(x.a) ? x.a * d.c : null }; } return out; }
+  function mapaP(cl, T) {
+    if (!cl) return null;
+    if (cl.acoes && cl.acoes[T]) return cl.acoes[T]; if (cl.fiis && cl.fiis[T]) return cl.fiis[T];
+    if (cl.etfs && cl.etfs[T]) { if (!ETF_USD.has(T)) return cl.etfs[T]; cl._brl = cl._brl || {}; return cl._brl[T] || (cl._brl[T] = emReais(cl, cl.etfs[T])); }
+    if (T === 'BTC' && cl.cripto) return cl.cripto.BTCBRL || null;
+    return null;
+  }
   const mesBR = k => k ? k.slice(5, 7) + '/' + k.slice(0, 4) : '';
   const vPreco = (o, k, aj) => { const x = o && o[k]; const v = x && (aj ? x.a : x.c); return num(v) && v > 0 ? v : null; };
   const vIdx = (o, k) => o && num(o[k]) ? o[k] : null;
@@ -153,7 +163,7 @@
     return h;
   }
   function blocoCot(ctx) {
-    const { a, cl } = ctx, prov = a.classe === 'fiis' ? 'rendimentos' : 'dividendos'; let h = '';
+    const { a, cl } = ctx, prov = a.classe === 'fiis' ? 'rendimentos' : a.classe === 'acoes' ? 'dividendos' : 'proventos', semAj = a.classe === 'cripto', refs = ctx.refs || []; let h = '';
     // gráfico de cotação (mês fechado; o mês corrente fica de fora das contas)
     const mp = mapaP(cl, a.ticker), pts = serie(cl, a.ticker), fimP = mp ? fimComum(cl, [[mp, 'p']]) : null;
     if (pts.length >= 3 && fimP) {
@@ -163,18 +173,18 @@
       h += `<div class="card"><div class="pa-h2">Cotação ${r != null ? `<b class="${r >= 0 ? 'up' : 'dn'}">${pctx(r, 1, 1)}</b>` : ''}</div>
         <div class="pa-seg">${[1, 5, 10].map(k => `<button class="${k === per ? 'on' : ''}" data-per="${k}" ${retPreco(mp, fimP, k * 12) != null ? '' : 'aria-disabled="true"'}>${k}A</button>`).join('')}</div>
         ${svg || ''}<p class="sm mut">${r != null ? `De ${mesBR(ini)} a ${mesBR(fimP)} (fim de cada mês).` : `Série desde ${mesBR(Object.keys(mp).sort()[0])}: ainda não cobre ${per} ano${per > 1 ? 's' : ''}.`}</p>
-        ${fonteHTML(cl.fonteTxt || 'cotações gravadas', null)}</div>`;
+        ${ctx.notaCot ? `<p class="sm mut">${esc(ctx.notaCot)}</p>` : ''}${fonteHTML(ctx.fonteCot || cl.fonteTxt || 'cotações gravadas', null)}</div>`;
       const fim = fimComum(cl, [[mp, 'p'], [cl.cdi, 'i'], [cl.ipca, 'i']]);
-      const lin = [1, 5, 10].map(k => { const ra = retPreco(mp, fim, k * 12); if (ra == null) return ''; const rA = retPreco(mp, fim, k * 12, true), rc = retIndice(cl.cdi, fim, k * 12), ri = retIndice(cl.ipca, fim, k * 12);
+      const lin = [1, 5, 10].map(k => { const ra = retPreco(mp, fim, k * 12); if (ra == null) return ''; const rA = semAj ? null : retPreco(mp, fim, k * 12, true), rc = retIndice(cl.cdi, fim, k * 12), ri = retIndice(cl.ipca, fim, k * 12);
         return `<li><b>${k} ano${k > 1 ? 's' : ''}:</b> R$ 100 viraram <b>${brl(100 * (1 + ra / 100))}</b> só com o preço${rA != null ? `, ou <b>${brl(100 * (1 + rA / 100))}</b> reinvestindo os ${prov}` : ''}${rc != null ? ` · no CDI, ${brl(100 * (1 + rc / 100))}` : ''}${ri != null ? ` · a inflação foi ${pctx(ri, 1)}` : ''}</li>`; }).join('');
-      if (lin) h += `<div class="card"><div class="pa-h2">Se você tivesse investido R$ 100</div><ul class="pa-ul">${lin}</ul><p class="sm mut">Até ${mesBR(fim)}, último mês fechado com CDI e IPCA publicados. "Reinvestindo os ${prov}" usa o preço ajustado por proventos do Yahoo Finance; não é extrato da corretora.</p>${fonteHTML((cl.fonteTxt || 'cotações') + ' · CDI e IPCA: Banco Central')}</div>`;
+      if (lin) h += `<div class="card"><div class="pa-h2">Se você tivesse investido R$ 100</div><ul class="pa-ul">${lin}</ul><p class="sm mut">Até ${mesBR(fim)}, último mês fechado com CDI e IPCA publicados.${semAj ? '' : ` "Reinvestindo os ${prov}" usa o preço ajustado por proventos do Yahoo Finance; não é extrato da corretora.`}</p>${fonteHTML((ctx.fonteCot || cl.fonteTxt || 'cotações') + ' · CDI e IPCA: Banco Central')}</div>`;
       let infl = false; try { infl = localStorage.getItem('hpp_acao_infl') === '1'; } catch (e) { }
       const per2 = [[1, '1M'], [6, '6M'], [12, '1A'], [36, '3A'], [60, '5A'], [120, '10A']];
       const real = (x, m) => { if (x == null) return null; if (!infl) return x; const ri = retIndice(cl.ipca, fim, m); return ri == null ? null : ((1 + x / 100) / (1 + ri / 100) - 1) * 100; };
       const cel = x => x == null ? '<td>—</td>' : `<td><span class="${x >= 0 ? 'up' : 'dn'}">${pctx(x, 1, 1)}</span></td>`;
       if (fim) h += `<div class="card"><div class="pa-h2">Rentabilidade${infl ? ' acima da inflação' : ''}</div><label class="pa-tg"><input type="checkbox" data-painfl ${infl ? 'checked' : ''}> Descontar a inflação</label>
-        <div class="pa-tw"><table class="pa-tab"><tr><th></th>${per2.map(q => `<th>${q[1]}</th>`).join('')}</tr><tr><th>${esc(a.ticker)}</th>${per2.map(q => cel(real(retPreco(mp, fim, q[0]), q[0]))).join('')}</tr><tr><th>CDI</th>${per2.map(q => cel(real(retIndice(cl.cdi, fim, q[0]), q[0]))).join('')}</tr></table></div>
-        <p class="sm mut">Até ${mesBR(fim)}. Só a variação do preço. "—" = a série não cobre o período.</p>${fonteHTML((cl.fonteTxt || 'cotações') + ' · IPCA e CDI: Banco Central')}</div>`;
+        <div class="pa-tw"><table class="pa-tab"><tr><th></th>${per2.map(q => `<th>${q[1]}</th>`).join('')}</tr><tr><th>${esc(a.ticker)}</th>${per2.map(q => cel(real(retPreco(mp, fim, q[0]), q[0]))).join('')}</tr><tr><th>CDI</th>${per2.map(q => cel(real(retIndice(cl.cdi, fim, q[0]), q[0]))).join('')}</tr>${refs.filter(r => r.mapa).map(r => `<tr><th>${esc(r.rot)}</th>${per2.map(q => cel(real(retPreco(r.mapa, fim, q[0]), q[0]))).join('')}</tr>`).join('')}</table></div>
+        <p class="sm mut">Até ${mesBR(fim)}. Só a variação do preço. "—" = a série não cobre o período.</p>${fonteHTML((ctx.fonteCot || cl.fonteTxt || 'cotações') + ' · IPCA e CDI: Banco Central')}</div>`;
     } else h += semDadoCard('Cotação, R$ 100 e rentabilidade', 'Falta a série longa de cotações.');
     return h;
   }
@@ -663,17 +673,117 @@
 
   const RENDER = { geral: abaGeral, ind: abaInd, check: abaCheck, prov: abaProv, res: abaRes, rec: abaRec, comp: abaComp, lxc: abaLxc, sobre: abaSobre, com: abaCom, dossie: abaDossie, comite: abaComite, conversa: abaConversa };
 
+  // ───────────── Página do ETF e do Bitcoin (pedido do dono, 26/12/2026) ─────────────
+  // Conteúdo: Meridiano (ETFs) e Bloco (Bitcoin) em analises/<T>.json; composição em exterior_composicao.json;
+  // séries em cotacoes_longas.json (Rigel). Aqui só se mostra: nenhuma nota, preço justo ou recomendação é calculada.
+  const ABAS_ETF = [['geral', 'Visão geral'], ['compo', 'Composição'], ['cmp', 'Comparação'], ['sobre', 'Sobre'], ['conversa', 'Conversa do analista']];   // sem Comunicados: a lista oficial (CVM/Fundos.NET) ainda não cobre os ETFs
+  const ABAS_BTC = [['geral', 'Visão geral'], ['ciclos', 'Halvings'], ['sobre', 'Sobre'], ['conversa', 'Conversa do analista']];
+  const NOMES_FICHA = {
+    gestora: 'Gestora', administrador: 'Administrador', indice: 'Índice que segue', taxaTotalAno: 'Taxa total ao ano', inicio: 'Início', patrimonio: 'Patrimônio',
+    moedaExposicao: 'Moeda e câmbio', replicacao: 'Como replica', proventos: 'Proventos', numeroDeAtivos: 'Número de ativos', negociacaoMediaDia: 'Negociação média por dia',
+    ofertaMaxima: 'Oferta máxima', emitidos: 'Já emitidos', proximoHalving: 'Próximo halving', recompensaPorBloco: 'Recompensa por bloco', hashrate: 'Poder de mineração (hashrate)',
+    valorDeMercado: 'Valor de mercado', quedaMaxima: 'Maior queda da história'
+  };
+  const ORDEM_ETF = ['taxaTotalAno', 'indice', 'moedaExposicao', 'proventos', 'patrimonio', 'inicio', 'gestora', 'administrador', 'replicacao', 'numeroDeAtivos', 'negociacaoMediaDia'];
+  const ORDEM_BTC = ['ofertaMaxima', 'emitidos', 'proximoHalving', 'recompensaPorBloco', 'hashrate', 'valorDeMercado', 'quedaMaxima'];
+  const LINKS_ETF = [['linkRegulamento', 'Regulamento'], ['linkLamina', 'Lâmina']];
+  // item da ficha: {valor, fonte, data, observacao} ou texto solto; valor pode vir como objeto ({valor, data})
+  function itemFicha(k, x) {
+    if (x == null || x === '') return '';
+    const o = typeof x === 'object' && !Array.isArray(x) ? x : { valor: x };
+    let v = o.valor; if (v && typeof v === 'object' && !Array.isArray(v)) v = [v.valor, v.data ? '(' + v.data + ')' : ''].filter(Boolean).join(' ') || txt(v);
+    const val = v == null || v === '' ? sd() : esc(txt(v)), fz = o.fonte ? fonteCurta(txt(o.fonte)) : '';
+    return `<div class="pa-tile pa-fic"><span>${esc(NOMES_FICHA[k] || rotK(k))}</span><b>${val}</b>${o.observacao ? `<small>${esc(txt(o.observacao))}</small>` : ''}${fz || o.data ? `<small class="pa-fonte">${fz ? 'Fonte: ' + fz : ''}${o.data ? (fz ? ' · ' : '') + esc(String(o.data)) : ''}</small>` : ''}</div>`;
+  }
+  function fichaHTML(an, ordem, titulo) {
+    const fi = an && an.ficha && typeof an.ficha === 'object' ? an.ficha : null;
+    if (!fi) return semDadoCard(titulo, 'O especialista ainda não escreveu a ficha deste ativo.');
+    const ks = ordem.filter(k => fi[k] != null).concat(Object.keys(fi).filter(k => !ordem.includes(k) && !LINKS_ETF.some(l => l[0] === k)));
+    const lk = LINKS_ETF.map(([k, n]) => { const x = fi[k], u = urlOk(x && typeof x === 'object' ? x.valor || x.url : x); return u ? `<a class="btn sm ghost" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${n}</a>` : ''; }).join('');
+    return `<div class="card"><div class="pa-h2">${esc(titulo)}</div><div class="pa-tiles pa-fics">${ks.map(k => itemFicha(k, fi[k])).join('')}</div>${lk ? `<div class="pa-btns">${lk}</div>` : ''}
+      <p class="sm mut">${esc(an.autor || 'Especialista')}, ${esc(String(an.data || ''))}. "sem dado" = não achado em fonte oficial.</p></div>`;
+  }
+  function refsDe(ctx) {
+    const { a, cl } = ctx; if (!cl) return;
+    const parc = cl.mesParcial ? '; ' + cl.mesParcial.split('-').reverse().join('/') + ' ainda em curso' : '';
+    ctx.fonteCot = 'Fechamento mensal: ' + (a.classe === 'cripto' ? 'Yahoo Finance (BTC-USD) × dólar BRL=X' : ETF_USD.has(a.ticker) ? 'Yahoo Finance (Nova York, em US$) × dólar BRL=X' : 'Yahoo Finance (B3)') + '; S&P 500 (^GSPC) × dólar e Ibovespa: Yahoo Finance' + parc;
+    const sp = cl.sp500 ? (cl._brl = cl._brl || {}, cl._brl.SP500 || (cl._brl.SP500 = emReais(cl, cl.sp500))) : null;
+    if (a.classe === 'cripto') { ctx.refs = [{ rot: 'Bitcoin em US$', mapa: cl.cripto && cl.cripto.BTCUSD }, { rot: 'Ibovespa', mapa: cl.ibov }]; ctx.notaCot = (cl.derivados && cl.derivados['cripto.BTCBRL'] ? 'Em reais: fechamento do Bitcoin em US$ × dólar do mesmo mês (o Yahoo não publica BTC em reais). ' : '') + 'Preço do Bitcoin não tem emissor: a fonte é de mercado (Yahoo Finance), não oficial.'; }
+    else { ctx.refs = [{ rot: 'S&P 500 em R$', mapa: sp }, { rot: 'Ibovespa', mapa: cl.ibov }]; if (ETF_USD.has(a.ticker)) ctx.notaCot = 'Negociado em US$ na bolsa de Nova York: a cotação foi convertida para reais pelo dólar do fim de cada mês, para comparar com o CDI.'; }
+  }
+  function abaGeralEtf(ctx) { return fichaHTML(ctx.an, ORDEM_ETF, 'Ficha do ETF') + blocoCot(ctx) + `<div class="card"><button class="btn" data-paaba="conversa">Ler a conversa do analista ↓</button></div>`; }
+  function abaGeralBtc(ctx) { return fichaHTML(ctx.an, ORDEM_BTC, 'Ficha do Bitcoin') + blocoCot(ctx) + `<div class="card"><button class="btn" data-paaba="conversa">Ler a conversa do analista ↓</button></div>`; }
+  function barraLista(L, fmtNome) {
+    const mx = Math.max(...L.map(x => x[1]), 1);
+    return `<ul class="pa-bl">${L.map(([n, v, sub]) => `<li><div class="pa-blt"><span>${fmtNome ? fmtNome(n) : esc(n)}${sub ? ` <small class="mut">${esc(sub)}</small>` : ''}</span><b>${nf(v, 2)}%</b></div><i style="width:${Math.max(1, v / mx * 100).toFixed(1)}%"></i></li>`).join('')}</ul>`;
+  }
+  function abaCompo(ctx) {
+    const x = ctx.xc && ctx.xc.etfs && ctx.xc.etfs[ctx.a.ticker], NP = (ctx.xc && ctx.xc.paises) || {};
+    if (!x) return semDadoCard('Composição', 'A composição oficial deste ETF ainda não foi levantada.');
+    const nomeP = c => esc((NP[c] && NP[c].nome) || (c === 'OUTROS' ? 'Outros (caixa, derivativos e demais)' : c === 'OURO' ? 'Ouro físico' : c));
+    const ps = Object.entries(x.paises || {}).filter(([, v]) => num(v) && v > 0).sort((p, q) => q[1] - p[1]);
+    const emp = Array.isArray(x.empresas) ? x.empresas.filter(e => e && num(e.peso)) : [], lim = ctx.cmpLim || 15;
+    let h = `<div class="card"><div class="pa-h2">${esc(x.nome || ctx.a.ticker)}</div><div class="pa-tiles">
+      <div class="pa-tile"><span>Gestora</span><b>${esc(x.gestora || '—')}</b></div><div class="pa-tile"><span>Índice</span><b>${esc(x.indice || '—')}</b></div>
+      ${x.subjacente ? `<div class="pa-tile"><span>Compra por dentro</span><b>${esc(x.subjacente)}</b></div>` : ''}${num(x.nEmpresas) && x.nEmpresas > 0 ? `<div class="pa-tile"><span>Empresas</span><b>${nf(x.nEmpresas, 0)}</b></div>` : ''}</div>
+      ${x.obs ? `<p class="sm mut">${esc(x.obs)}</p>` : ''}${fonteHTML('carteira publicada em ' + (x.data || 'data não informada'), urlDe(x.fonte))}</div>`;
+    if (ps.length) h += `<div class="card"><div class="pa-h2">Países</div>${barraLista(ps.map(([c, v]) => [c, v]), nomeP)}<p class="sm mut">Classificação de países pelo MSCI. Some 100% com caixa e outros.</p></div>`;
+    if (emp.length) h += `<div class="card"><div class="pa-h2">Maiores empresas</div>${barraLista(emp.slice(0, lim).map(e => [e.nome || e.tk, e.peso, [e.tk, NP[e.pais] ? NP[e.pais].nome : e.pais].filter(Boolean).join(' · ')]))}
+      ${emp.length > lim ? `<button class="btn ghost block sm" data-pacmpmais>Ver mais (${emp.length - lim})</button>` : ''}<p class="sm mut">${num(x.cobertura) ? `As empresas da lista somam ${nf(x.cobertura, 1)}% do fundo. ` : ''}Peso de cada empresa no ETF, pela carteira oficial.</p></div>`;
+    return h;
+  }
+  function abaCmp(ctx) {
+    const c = ctx.an && ctx.an.comparacao;
+    if (!c || typeof c !== 'object') return semDadoCard('Comparação', 'O especialista não fez comparação para este ETF (só onde faz sentido).');
+    const L = Array.isArray(c.linhas) ? c.linhas : [], tk = Object.keys(L[0] || {}).filter(k => /^[A-Z]{3,5}\d{0,2}$/.test(k) && !/^fonte/i.test(k));
+    return `<div class="card"><div class="pa-h2">${esc(c.titulo || 'Comparação')}</div>${c.avisoDoMeridiano || c.aviso ? `<p class="sm mut">${esc(c.avisoDoMeridiano || c.aviso)}</p>` : ''}${c.periodo ? `<p class="sm"><b>Período:</b> ${esc(txt(c.periodo))}</p>` : ''}
+      ${tk.length ? `<ul class="pa-cmp">${L.map(r => `<li><b>${esc(r.indicador || '')}</b>${tk.map(x => `<div class="pa-kv"><span>${esc(x)}</span><b class="pa-kvt">${esc(txt(r[x]))}</b></div>`).join('')}${r.leitura && r.leitura !== '-' ? `<small>${esc(r.leitura)}</small>` : ''}</li>`).join('')}</ul>` : ''}
+      ${c.leitura ? `<div class="pa-msg">${blocoD(c.leitura, 0)}</div>` : ''}${c.precos ? `<details class="more"><summary>Preços usados</summary>${blocoD(c.precos, 0)}</details>` : ''}
+      <p class="sm mut">Só comparação de números; a divisão do Internacional é decisão sua.</p></div>`;
+  }
+  function abaCiclos(ctx) {
+    const an = ctx.an, c = an && an.ciclos, L = c && Array.isArray(c.halvings) ? c.halvings : [];
+    const ph = an && an.ficha && an.ficha.proximoHalving;
+    if (!L.length) return semDadoCard('Halvings', 'O especialista ainda não levantou os halvings.');
+    const pv = p => p && typeof p === 'object' ? `${esc(txt(p.valor))}${p.fonte ? ` <small class="pa-fonte">${fonteCurta(txt(p.fonte))}</small>` : ''}` : esc(txt(p) || '—');
+    return `<div class="card"><div class="pa-h2">Halvings: quando a emissão nova cai pela metade</div>${c.descricao ? `<p class="sm mut">${esc(c.descricao)}</p>` : ''}
+      <ul class="pa-docs">${L.map(x => `<li class="pa-doc"><div><small>${esc(String(x.n || ''))}º halving · bloco ${num(x.bloco) ? nf(x.bloco, 0) : esc(String(x.bloco || '—'))}</small><b>${esc(x.data ? x.data.split('-').reverse().join('/') : '—')} · recompensa passou a ${esc(String(x.subsidioApos || '—'))}</b><small>Preço no dia: ${pv(x.precoDia)}</small></div></li>`).join('')}</ul>
+      ${ph ? `<div class="pa-tiles">${itemFicha('proximoHalving', ph)}</div>` : ''}</div>`;
+  }
+  function abaConversaX(ctx) {
+    const an = ctx.an, a = ctx.a;
+    if (!an || !an.conversa) return semDadoCard('Conversa do analista', 'A análise de ' + a.ticker + ' ainda não foi escrita pelo especialista.');
+    const c = an.conversa, B = (tit, t, cls) => t ? `<div class="pa-msg ${cls || ''}">${tit ? `<b>${tit}</b> ` : ''}${esc(txt(t))}</div>` : '';
+    const lista = L => Array.isArray(L) && L.length ? `<ul>${L.map(x => `<li>${esc(txt(x))}</li>`).join('')}</ul>` : '';
+    let h = `<div class="card"><div class="pa-autor"><span class="pa-av">${esc(String(an.autor || 'A').slice(0, 2).toUpperCase())}</span><div><b>${esc(an.autor || 'Especialista')}</b><small>análise de ${esc(an.data || '')}</small></div></div>
+      ${an.aviso ? `<p class="sm mut">${esc(txt(an.aviso))}</p>` : ''}
+      ${B('', c.oQueE)}${B('Por que tem valor.', c.porQueTemValor)}${B('Como ganha.', c.comoGanha)}${B('Para que serve na carteira.', c.paraQueServeNaCarteira, 'pa-dest')}
+      ${Array.isArray(c.riscos) && c.riscos.length ? `<div class="pa-msg pa-preoc"><b>Riscos</b>${lista(c.riscos)}</div>` : ''}
+      ${Array.isArray(c.oQueAcompanhar) && c.oQueAcompanhar.length ? `<div class="pa-msg"><b>O que acompanhar</b>${lista(c.oQueAcompanhar)}</div>` : ''}
+      ${B('Custódia.', c.custodia)}
+      <div class="pa-msg"><b>O que eu não consegui confirmar</b>${lista(an.naoConfirmado) || '<p>Nada pendente.</p>'}</div>
+      <p class="sm mut">Isto é material de estudo do nosso Comitê, não ordem de compra ou venda; quem decide é você.</p></div>`;
+    if (Array.isArray(an.fontes) && an.fontes.length) h += `<div class="card"><div class="pa-h2">Fontes da análise</div><ul class="pa-ul">${an.fontes.map(fz => `<li>${link(fz.url, fz.nome || fz.url || '')} <small>${esc(fz.data || '')}</small></li>`).join('')}</ul></div>`;
+    if (Array.isArray(an.fontesNaoOficiais) && an.fontesNaoOficiais.length) h += `<div class="card"><details class="more"><summary><b>Fontes não oficiais · ${an.fontesNaoOficiais.length}</b></summary>${blocoD(an.fontesNaoOficiais, 0)}<p class="sm mut">Servem de pista; não sustentam recomendação.</p></details></div>`;
+    return h;
+  }
+  const abaSobreX = ctx => (perfilHTML ? `<div class="card">${perfilHTML(ctx.a.ticker)}</div>` : semDadoCard('Sobre', 'Breve relato ainda não escrito.'));
+  const RENDER_ETF = { geral: abaGeralEtf, compo: abaCompo, cmp: abaCmp, sobre: abaSobreX, conversa: abaConversaX };
+  const RENDER_BTC = { geral: abaGeralBtc, ciclos: abaCiclos, sobre: abaSobreX, conversa: abaConversaX };
+
   async function abrir(a, H, abaIni) {
     ({ getJSON, nf, brl, esc, F, KV, KP, S, sheet, pgAbrir, logoHTML, perfilHTML, perfisCarregar, donutSVG, $, $$, navPush, comiteHTML } = H);
-    const fii = a.classe === 'fiis', ABS = fii ? ABAS_FII : ABAS, REND = fii ? RENDER_FII : RENDER;
+    const fii = a.classe === 'fiis', etf = a.classe === 'etfs', btc = a.classe === 'cripto', ABS = fii ? ABAS_FII : etf ? ABAS_ETF : btc ? ABAS_BTC : ABAS, REND = fii ? RENDER_FII : etf ? RENDER_ETF : btc ? RENDER_BTC : RENDER;
     pgAbrir(a.ticker + ' · página completa', async box => {
-      box.innerHTML = `<div class="pa-top">${logoHTML(a.ticker, 'lg')}<div><b>${esc(a.ticker)}</b><small>${esc(a.nome || '')}${a.setor && a.setor !== '—' ? ' · ' + esc(a.setor) : ''}</small></div><div class="pa-px"><b>${num(a.precoVivo) && a.precoVivo > 0 ? brl(a.precoVivo) : num(a.preco) && a.preco > 0 ? brl(a.preco) : sd()}</b>${a.pesos && num(a.pesos.carteiraAtual) ? `<small>você tem ${nf(a.pesos.carteiraAtual, 1)}% da carteira</small>` : ''}</div></div>
+      box.innerHTML = `<div class="pa-top">${logoHTML(a.ticker, 'lg')}<div><b>${esc(a.ticker)}</b><small>${esc(a.nome || '')}${a.setor && a.setor !== '—' ? ' · ' + esc(a.setor) : ''}</small></div><div class="pa-px"><b>${(px => px ? (a.moeda === 'USD' ? 'US$ ' + nf(px, 2) : brl(px)) : sd())(num(a.precoVivo) && a.precoVivo > 0 ? a.precoVivo : num(a.preco) && a.preco > 0 ? a.preco : null)}</b>${a.pesos && num(a.pesos.carteiraAtual) ? `<small>você tem ${nf(a.pesos.carteiraAtual, 1)}% da carteira</small>` : ''}</div></div>
         <nav class="pa-abas" role="tablist">${ABS.map(([k, n]) => `<button role="tab" data-paaba="${k}">${esc(n)}</button>`).join('')}</nav><div class="pa-corpo"><p class="sm mut">Carregando…</p></div>`;
       const T = a.ticker;
       const [f, cl, an, ex, ev, co, ag] = await Promise.all([carregar('fundamentos/' + T + '.json'), carregar('cotacoes_longas.json'), carregar('analises/' + T + '.json'), carregar('explicacoes.json'), carregar('proventos_eventos.json'), carregar('comunicados/' + T + '.json'), carregar('agenda_eventos.json')]);
+      const xc = etf ? await carregar('exterior_composicao.json') : null;
       if (perfisCarregar) { try { perfisCarregar(); } catch (e) { } }
       const seguro = (fn, x) => { try { return fn(x); } catch (e) { return null; } };
-      const ctx = { a, f: seguro(norm, f), cl: seguro(normCot, cl), an, ex, ev, co, ag, aba: abaIni || 'geral', perCot: 1, perComp: 5, indSel: 'lucro' };
+      const ctx = { a, f: seguro(norm, f), cl: seguro(normCot, cl), an, ex, ev, co, ag, xc, aba: abaIni || 'geral', perCot: 1, perComp: 5, indSel: 'lucro' };
+      if (etf || btc) seguro(refsDe, ctx);
       const corpo = $('.pa-corpo', box), nav = $('.pa-abas', box), topo = box.closest('.addpg') && $('.add-top', box.closest('.addpg'));
       if (topo) nav.style.top = topo.offsetHeight + 'px';   // abas grudam logo abaixo do cabeçalho (não cobrem o Voltar)
       const pintar = () => {
@@ -682,7 +792,7 @@
         corpo.innerHTML = h;
       };
       box.onclick = e => {
-        const t = e.target.closest('[data-paaba],[data-per],[data-pacomp],[data-paind],[data-pai],[data-pacg],[data-pacmais],[data-paim],[data-paportmais],[data-paprovmais]'); if (!t) return;
+        const t = e.target.closest('[data-paaba],[data-per],[data-pacomp],[data-paind],[data-pai],[data-pacg],[data-pacmais],[data-paim],[data-paportmais],[data-paprovmais],[data-pacmpmais]'); if (!t) return;
         if (t.getAttribute('aria-disabled') === 'true') return;
         if (t.dataset.paaba) { ctx.aba = t.dataset.paaba; pintar(); box.parentElement && (box.parentElement.scrollTop = 0); return; }
         if (t.dataset.per) { ctx.perCot = +t.dataset.per; pintar(); return; }
@@ -692,6 +802,7 @@
         if (t.dataset.paim != null) { folhaImovel(ctx, +t.dataset.paim); return; }
         if ('paportmais' in t.dataset) { ctx.portLim = (ctx.portLim || 12) + 20; pintar(); return; }
         if ('paprovmais' in t.dataset) { ctx.provLim = (ctx.provLim || 12) + 24; pintar(); return; }
+        if ('pacmpmais' in t.dataset) { ctx.cmpLim = (ctx.cmpLim || 15) + 25; pintar(); return; }
         if ('pacmais' in t.dataset) { ctx.comLim = (ctx.comLim || 20) + 20; pintar(); return; }
         if (t.dataset.pai) { const x = ctx.ex && ctx.ex[t.dataset.pai]; const el = sheet(x ? x.titulo || t.dataset.pai : 'Explicação', x ? `<p><b>O que é:</b> ${esc(x.oQueE || '')}</p><p><b>Como ler:</b> ${esc(x.comoLer || '')}</p>${x.porQueImporta ? `<p><b>Por que importa para a carteira:</b> ${esc(x.porQueImporta)}</p>` : ''}${x.formula ? `<p class="sm mut">Conta: ${esc(x.formula)}</p>` : ''}` : '<p class="sm mut">Explicação ainda não escrita.</p>', null);
           const tk = sheet.tok, aberta = () => !el.hidden && sheet.tok === tk;   // voltar do celular fecha só a explicação
@@ -701,5 +812,5 @@
       pintar();
     });
   }
-  window.PaginaAcao = { abrir, _t: { linkDoc, ABAS_FII, RENDER_FII, enderecoOficial, imovelCVM, ehPapel, itensPort, linhaSVG, barrasSVG, retornoPeriodo, indiceAcum, serie, mi, norm, normCot, anual, mesAdd, fimComum, retPreco, retIndice, curvaPreco, curvaIndice, urlOk, ini: H => ({ getJSON, nf, brl, esc, F, KV, KP, S, sheet, pgAbrir, logoHTML, perfilHTML, perfisCarregar, donutSVG, $, $$ } = H) } };
+  window.PaginaAcao = { abrir, _t: { ABAS_ETF, RENDER_ETF, ABAS_BTC, RENDER_BTC, mapaP, emReais, refsDe, linkDoc, ABAS_FII, RENDER_FII, enderecoOficial, imovelCVM, ehPapel, itensPort, linhaSVG, barrasSVG, retornoPeriodo, indiceAcum, serie, mi, norm, normCot, anual, mesAdd, fimComum, retPreco, retIndice, curvaPreco, curvaIndice, urlOk, ini: H => ({ getJSON, nf, brl, esc, F, KV, KP, S, sheet, pgAbrir, logoHTML, perfilHTML, perfisCarregar, donutSVG, $, $$ } = H) } };
 })();

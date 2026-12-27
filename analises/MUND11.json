@@ -1,0 +1,222 @@
+{
+ "ticker": "MUND11",
+ "data": "2026-12-26",
+ "autor": "Meridiano (especialista de ETFs do Exterior)",
+ "ficha": {
+  "nomeOficial": {
+   "valor": "Investo FTSE Global All Cap Fundo de Índice (ETF MUND11; CNPJ 69.122.962/0001-10; ISIN BRMUNDCTF008)",
+   "fonte": "Regulamento consolidado, cap. 1 do Anexo I; lâmina https://arquivos-site.investoetf.com.br/documentos/mund11-lamina.pdf",
+   "data": "2026-12-21"
+  },
+  "gestora": {
+   "valor": "Investo Gestão de Recursos Ltda. (CNPJ 37.788.647/0001-30)",
+   "fonte": "Regulamento, Parte geral cap. 1, https://filemanager-cdn.mziq.com/published/02c0bf8f-2988-419f-9a6f-4e116a4bf822/eda5d594-651c-4c31-b330-8ed684a21fa5",
+   "data": "2026-12-21"
+  },
+  "administrador": {
+   "valor": "BTG Pactual Serviços Financeiros S.A. DTVM (CNPJ 59.281.253/0001-23); custódia: Banco BTG Pactual S.A.; formador de mercado: BTG Pactual",
+   "fonte": "Regulamento, https://filemanager-cdn.mziq.com/published/02c0bf8f-2988-419f-9a6f-4e116a4bf822/eda5d594-651c-4c31-b330-8ed684a21fa5; lâmina",
+   "data": "2026-12-21"
+  },
+  "indice": {
+   "valor": "FTSE Global All Cap Index, calculado pela FTSE International Limited / FTSE Russell (grupo LSEG): ações grandes, médias e pequenas de mercados desenvolvidos e emergentes, ponderadas por valor de mercado, cerca de 49 países. O regulamento fala em revisão trimestral; a lâmina diz 'semestral' — divergência não resolvida.",
+   "fonte": "Regulamento, Anexo I cap. 1, https://filemanager-cdn.mziq.com/published/02c0bf8f-2988-419f-9a6f-4e116a4bf822/eda5d594-651c-4c31-b330-8ed684a21fa5; lâmina https://arquivos-site.investoetf.com.br/documentos/mund11-lamina.pdf",
+   "data": "2026-12-21"
+  },
+  "taxaTotalAno": {
+   "valor": "0,22% ao ano = 0,15% (Taxa Global do MUND11) + 0,07% (fundo de fora, VALU). Custódia máxima de 0,03% fica fora da Taxa Global. Mínimo mensal de R$ 5.000 nos 12 primeiros meses e R$ 10.000 a partir do 13º mês (corrigido pelo IGP-M); sem taxa de performance, ingresso ou saída.",
+   "fonte": "Regulamento, Anexo I cap. 10.1, https://filemanager-cdn.mziq.com/published/02c0bf8f-2988-419f-9a6f-4e116a4bf822/eda5d594-651c-4c31-b330-8ed684a21fa5; lâmina https://arquivos-site.investoetf.com.br/documentos/mund11-lamina.pdf",
+   "data": "2026-12-21"
+  },
+  "inicio": {
+   "valor": "Início na lâmina: 29/09/2026; primeira negociação na B3: 30/09/2026 a R$ 100,00 por cota (comunicado B3/BTG, id 1333523). VALU (fundo de fora) criado em 18/08/2026.",
+   "fonte": "Lâmina https://arquivos-site.investoetf.com.br/documentos/mund11-lamina.pdf; https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1333523",
+   "data": "2026-09-30"
+  },
+  "patrimonio": {
+   "valor": {
+    "valor": "R$ 70.428.944,37",
+    "cotaPatrimonial": "R$ 102,07"
+   },
+   "fonte": "Lâmina Investo, https://arquivos-site.investoetf.com.br/documentos/mund11-lamina.pdf",
+   "data": "2026-11-30"
+  },
+  "moedaExposicao": {
+   "valor": "Dólar americano, sem proteção cambial (lâmina: 'Exposição Cambial USD'). Por baixo o fundo tem ações em dezenas de moedas, mas a cota do VALU é em dólar.",
+   "fonte": "Lâmina https://arquivos-site.investoetf.com.br/documentos/mund11-lamina.pdf",
+   "data": "2026-11-30"
+  },
+  "replicacao": {
+   "valor": "Física, por cotas de outro ETF: compra o VALU (Vanguard FTSE Global All-Cap UCITS ETF USD Accumulating, Irlanda, ISIN IE000VAHT5T0), que replica o índice por amostragem (nem todas as ações). O regulamento exige no mínimo 95% do patrimônio em cotas do VALU, ações do índice, futuros ou outros ETFs do índice; até 5% em títulos públicos, renda fixa bancária, compromissadas e derivativos só para controlar risco. Permite empréstimo de ativos e swap (aprovado pela CVM).",
+   "fonte": "Regulamento, Anexo I cap. 1 e 4, https://filemanager-cdn.mziq.com/published/02c0bf8f-2988-419f-9a6f-4e116a4bf822/eda5d594-651c-4c31-b330-8ed684a21fa5",
+   "data": "2026-12-21"
+  },
+  "proventos": {
+   "valor": "Acumula. Regulamento: 'não haverá pagamento de rendimentos, dividendos ou outras receitas' aos cotistas; tudo é reinvestido ou paga despesas.",
+   "fonte": "Regulamento, Anexo I cap. 1.2 e 6.2, https://filemanager-cdn.mziq.com/published/02c0bf8f-2988-419f-9a6f-4e116a4bf822/eda5d594-651c-4c31-b330-8ed684a21fa5",
+   "data": "2026-12-21"
+  },
+  "numeroDeAtivos": {
+   "valor": "6.977 na lâmina (30/11/2026); 7.047 no índice pela Vanguard (30/11/2026, usado no exterior_composicao.json)",
+   "fonte": "Lâmina https://arquivos-site.investoetf.com.br/documentos/mund11-lamina.pdf; exterior_composicao.json",
+   "data": "2026-11-30"
+  },
+  "negociacaoMediaDia": {
+   "valor": "R$ 2,70 milhões por dia (fonte secundária; a B3 não tem a página do MUND11 no ar)",
+   "fonte": "ETFs Brasil, https://www.etfsbrasil.com.br/comparador/mund11/wrld11/acwi11/vwra11 (fonte não oficial)",
+   "data": "2026-12-26"
+  },
+  "linkRegulamento": {
+   "valor": "https://filemanager-cdn.mziq.com/published/02c0bf8f-2988-419f-9a6f-4e116a4bf822/eda5d594-651c-4c31-b330-8ed684a21fa5",
+   "fonte": "Investo / BTG (regulamento consolidado, ato do administrador de 21/12/2026)",
+   "data": "2026-12-21"
+  },
+  "linkLamina": {
+   "valor": "https://arquivos-site.investoetf.com.br/documentos/mund11-lamina.pdf",
+   "fonte": "Investo, https://www.investoetf.com/etf/MUND11/",
+   "data": "2026-11-30"
+  },
+  "imposto": {
+   "valor": "Lâmina: 15% sobre o ganho de capital. Código e declaração são do Leão/Fisco.",
+   "fonte": "Lâmina https://arquivos-site.investoetf.com.br/documentos/mund11-lamina.pdf",
+   "data": "2026-11-30"
+  }
+ },
+ "conversa": {
+  "oQueE": "É um fundo da B3 que compra, em dólar, quase o mundo inteiro da bolsa: mais de 6 mil empresas grandes, médias e pequenas de cerca de 49 países, de EUA, Japão e Europa a Índia e Brasil. Ele compra um ETF da Vanguard na Irlanda (o VALU) e você compra e vende o MUND11 em reais, como uma ação.",
+  "comoGanha": "Não distribui dividendos: o que as empresas pagam é reinvestido dentro do fundo e a cota sobe. Você ganha com o crescimento das empresas do mundo e com o dólar subindo contra o real. Os EUA pesam cerca de 62% (Investo/Vanguard), o resto se espalha pelo mundo. Pago 15% de imposto sobre o lucro ao vender.",
+  "paraQueServeNaCarteira": "É a maior fatia do bloco Internacional: 68% de cada aporte novo (divisão fixa, decisão sua). Com um só ativo você espalha o risco para fora do Brasil e para fora dos EUA, e o regulamento prevê custo de 0,22% por ano, o mais baixo entre os ETFs globais da B3. Por isso o dono decidiu que ele não tem o teto de 10% por ativo.",
+  "riscos": [
+   "Fundo novo e pequeno: começou em 30/09/2026 e tinha R$ 70 milhões em 30/11/2026. Se o patrimônio ficar abaixo de cerca de R$ 80 milhões depois de outubro de 2027, o piso de taxa de R$ 10 mil por mês faz o custo passar de 0,15%. Fundo muito pequeno também pode ser encerrado ou incorporado.",
+   "Ainda pesa EUA: cerca de 62% do fundo e 18,4% nas 7 gigantes de tecnologia (exterior_composicao.json, 30/11/2026). Não é tão diversificado quanto parece.",
+   "Câmbio: o dólar a R$ 5,6779 está acima da média de 5 anos. Se cair, o fundo perde em reais.",
+   "Estrutura em duas camadas: o regulamento diz que a Taxa Global não inclui a taxa do VALU, mas a 'Taxa Máxima Global' fala em no máximo 0,15% incluindo fundos investidos — texto ambíguo; a lâmina soma 0,15% + 0,07%.",
+   "Caixa e títulos públicos dentro do fundo: em nov/2026 o MUND11 mostrava NTN-B de 8,18% e 'outros' de −7,24% (ETFs Brasil, fonte não oficial). O limite do regulamento é 5%; o motivo não foi confirmado.",
+   "Como o índice e o VALU têm amostragem, a cota pode se afastar do índice (erro de aderência). O regulamento lista esse risco; só dá para medir com 12 meses de vida (set/2027).",
+   "Risco de mudança de imposto: alíquota de 15% pode mudar por lei."
+  ],
+  "oQueAcompanhar": [
+   "Patrimônio do MUND11 abaixo de R$ 50 milhões, ou fato relevante da Investo sobre MUND11/WRLD11 (incorporação, troca do fundo de fora).",
+   "Taxa total diferente de 0,22%, ou patrimônio abaixo de R$ 80 milhões após out/2027.",
+   "Ágio da cota sobre o valor patrimonial acima de 0,5% (22/12: +0,40%).",
+   "Posição de caixa/NTN-B acima de 5% do patrimônio.",
+   "Retorno de 12 meses contra WRLD11 e VWRA11 em set/2027."
+  ]
+ },
+ "comparacao": {
+  "titulo": "MUND11 × WRLD11 × VWRA11 × ACWI11 — ETFs de ações globais da B3",
+  "avisoDoMeridiano": "Só comparação para o dono ver números. A divisão 20/12/68 é sua decisão. O MUND11 tem 3 meses de vida: não há retorno de 12 meses comparável.",
+  "periodo": "Taxas pelos regulamentos e lâminas; patrimônio, cotistas e retorno do agregador em 26/12/2026.",
+  "linhas": [
+   {
+    "indicador": "Taxa total ao ano",
+    "MUND11": "0,22% (0,15% + 0,07%)",
+    "WRLD11": "0,36% (0,30% + 0,06%)",
+    "VWRA11": "0,44% (0,30% + 0,14%)",
+    "ACWI11": "0,62%",
+    "fonteMUND11": "Regulamento do MUND11 (Anexo I, cap. 10.1) e lâmina",
+    "fonteOutros": "Lâmina WRLD11 de 30/09/2026; Suno 01/12/2026 (VWRA11); ETFs Brasil (ACWI11)",
+    "leitura": "O MUND11 é o mais barato do grupo, 0,14 ponto abaixo do WRLD11, que tem o mesmo índice."
+   },
+   {
+    "indicador": "Ativo de fora / imposto retido nos dividendos americanos",
+    "MUND11": "VALU (Irlanda): 15%",
+    "WRLD11": "VT (EUA): 30%",
+    "VWRA11": "VWRA (Irlanda): 15%",
+    "ACWI11": "ACWI (EUA): 30%",
+    "fonteMUND11": "Regulamento",
+    "fonteOutros": "ETFs Brasil, 26/12/2026",
+    "leitura": "Mesma estrutura de imposto do VWRA11, melhor que WRLD11 e ACWI11."
+   },
+   {
+    "indicador": "Cobertura do índice",
+    "MUND11": "FTSE Global All Cap, com pequenas empresas, ~49 países",
+    "WRLD11": "Mesmo índice",
+    "VWRA11": "FTSE All-World, sem pequenas",
+    "ACWI11": "Bloomberg World Large & Mid Cap",
+    "fonteMUND11": "Regulamento",
+    "fonteOutros": "ETFs Brasil",
+    "leitura": "MUND11 e WRLD11 são os mais amplos."
+   },
+   {
+    "indicador": "Patrimônio, cotistas, liquidez diária",
+    "MUND11": "R$ 93,9 mi; 7.276; R$ 2,70 mi",
+    "WRLD11": "R$ 1,54 bi; 81.609; R$ 11,75 mi",
+    "VWRA11": "R$ 197,4 mi; 10.382; R$ 1,31 mi",
+    "ACWI11": "R$ 411,4 mi; 20.039; R$ 7,06 mi",
+    "fonteMUND11": "ETFs Brasil (fonte não oficial)",
+    "fonteOutros": "ETFs Brasil (fonte não oficial)",
+    "leitura": "O MUND11 é 16 vezes menor que o WRLD11; é o ponto fraco."
+   },
+   {
+    "indicador": "Retorno em 12 meses",
+    "MUND11": "não existe (fundo novo)",
+    "WRLD11": "8,78%",
+    "VWRA11": "9,20%",
+    "ACWI11": "8,75%",
+    "fonteMUND11": "—",
+    "fonteOutros": "ETFs Brasil, 26/12/2026",
+    "leitura": "Impossível comparar; reavaliar em set/2027."
+   }
+  ],
+  "leitura": {
+   "ondeMUND11EstaMelhor": "Custo e estrutura de imposto.",
+   "ondeEstaPior": "Tamanho e liquidez, e falta histórico.",
+   "paraOdono": "Nenhum concorrente é claramente melhor. Não muda a divisão."
+  },
+  "fontes": [
+   {
+    "nome": "ETFs Brasil, comparador",
+    "url": "https://www.etfsbrasil.com.br/comparador/mund11/wrld11/acwi11/vwra11",
+    "data": "2026-12-26"
+   }
+  ]
+ },
+ "fontes": [
+  {
+   "nome": "Regulamento consolidado do MUND11 (Anexo I, ato do administrador de 21/12/2026)",
+   "url": "https://filemanager-cdn.mziq.com/published/02c0bf8f-2988-419f-9a6f-4e116a4bf822/eda5d594-651c-4c31-b330-8ed684a21fa5",
+   "data": "2026-12-21"
+  },
+  {
+   "nome": "Lâmina do MUND11 (data-base 30/11/2026)",
+   "url": "https://arquivos-site.investoetf.com.br/documentos/mund11-lamina.pdf",
+   "data": "2026-11-30"
+  },
+  {
+   "nome": "Comunicado BTG/B3 de início da negociação",
+   "url": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1333523",
+   "data": "2026-09-24"
+  },
+  {
+   "nome": "Página do MUND11 na Investo",
+   "url": "https://www.investoetf.com/etf/MUND11/",
+   "data": "2026-12-26"
+  },
+  {
+   "nome": "ETFs Brasil, comparador (fonte secundária)",
+   "url": "https://www.etfsbrasil.com.br/comparador/mund11/wrld11/acwi11/vwra11",
+   "data": "2026-12-26"
+  },
+  {
+   "nome": "exterior_composicao.json (Vanguard, 30/11/2026)",
+   "url": "exterior_composicao.json",
+   "data": "2026-11-30"
+  }
+ ],
+ "naoConfirmado": [
+  "Rebalanceamento do índice: o regulamento diz a cada 3 meses, a lâmina diz 'semestral'. Não resolvido.",
+  "Motivo da NTN-B de 8,18% e 'outros' −7,24% em nov/2026 (limite do regulamento é 5% para títulos e derivativos de risco).",
+  "Leitura da cláusula 'Taxa Máxima Global' de 0,15%: se inclui ou não os 0,07% do VALU (a lâmina soma os dois = 0,22%).",
+  "Patrimônio e liquidez atualizados: R$ 70,4 mi (30/11, lâmina) e R$ 93,9 mi (agregador, não oficial).",
+  "Dados do VALU no site da Vanguard (taxa, patrimônio, data de início): acesso bloqueado nesta sessão.",
+  "Erro de acompanhamento do índice (fundo novo)."
+ ],
+ "pdfsLidos": [
+  "Lâmina do MUND11, 3 páginas, 30/11/2026 (pdf_oficial.py, lida inteira)",
+  "Regulamento consolidado do MUND11, 36 páginas (pdf_oficial.py; texto extraído e lido nos capítulos de fundo, índice, política de investimentos, distribuição, prestadores, remuneração; riscos e tributação só conferidos por busca, não lidos linha a linha)"
+ ],
+ "fontesNaoOficiais": [
+  "ETFs Brasil (liquidez, cotistas, concorrentes, composição de nov/2026)"
+ ]
+}

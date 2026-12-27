@@ -1,0 +1,173 @@
+{
+ "ticker": "VOO",
+ "data": "2026-12-26",
+ "autor": "Meridiano (especialista de ETFs do Exterior)",
+ "ficha": {
+  "nomeOficial": {
+   "valor": "Vanguard S&P 500 ETF (VOO), classe de cotas negociável em bolsa do Vanguard 500 Index Fund, NYSE Arca",
+   "fonte": "Resumo do prospecto de 28/04/2026, https://www.sec.gov/Archives/edgar/data/36405/000003640526000183/f44783d1.htm",
+   "data": "2026-04-28"
+  },
+  "gestora": {
+   "valor": "The Vanguard Group (Vanguard 500 Index Fund)",
+   "fonte": "Resumo do prospecto, https://www.sec.gov/Archives/edgar/data/36405/000003640526000183/f44783d1.htm",
+   "data": "2026-04-28"
+  },
+  "administrador": {
+   "valor": "sem dado",
+   "fonte": "O resumo do prospecto não nomeia o custodiante; prospecto completo e SAI não foram lidos",
+   "data": "2026-12-26"
+  },
+  "indice": {
+   "valor": "S&P 500 Index, calculado pela S&P Dow Jones Indices LLC (divisão da S&P Global) e licenciado à Vanguard",
+   "fonte": "Resumo do prospecto, https://www.sec.gov/Archives/edgar/data/36405/000003640526000183/f44783d1.htm",
+   "data": "2026-04-28"
+  },
+  "taxaTotalAno": {
+   "valor": "0,03% ao ano (0,02% de gestão + 0,01% de outras; sem taxa 12b-1)",
+   "fonte": "Resumo do prospecto, https://www.sec.gov/Archives/edgar/data/36405/000003640526000183/f44783d1.htm",
+   "data": "2026-04-28"
+  },
+  "inicio": {
+   "valor": "07/09/2010 (data do site agregador; a Vanguard não foi consultada, o site dela bloqueou o acesso)",
+   "fonte": "StockAnalysis, https://stockanalysis.com/etf/voo/ (fonte não oficial)",
+   "data": "2026-12-24"
+  },
+  "patrimonio": {
+   "valor": "US$ 1,07 trilhão",
+   "fonte": "StockAnalysis, https://stockanalysis.com/etf/voo/ (fonte não oficial)",
+   "data": "2026-12-24"
+  },
+  "moedaExposicao": {
+   "valor": "Dólar americano direto: compra em dólar, em conta no exterior, sem proteção cambial",
+   "fonte": "Resumo do prospecto (cotas em US$ na NYSE Arca) e posição do dono",
+   "data": "2026-12-24"
+  },
+  "replicacao": {
+   "valor": "Física completa: investe 'todos ou substancialmente todos' os ativos nos pesos do índice; mínimo de 80% do patrimônio em ações do índice. Giro de carteira de 2% no último ano.",
+   "fonte": "Resumo do prospecto, https://www.sec.gov/Archives/edgar/data/36405/000003640526000183/f44783d1.htm",
+   "data": "2026-04-28"
+  },
+  "proventos": {
+   "valor": "Distribui, a cada trimestre (última data-ex 21/12/2026; US$ 7,70 em 12 meses = 1,13%). Retenção de 30% nos EUA para o dono (conhecimento do Meridiano, a reconferir).",
+   "fonte": "StockAnalysis, https://stockanalysis.com/etf/voo/ (fonte não oficial)",
+   "data": "2026-12-24"
+  },
+  "numeroDeAtivos": {
+   "valor": "500 empresas no índice (o agregador mostra 511 posições com caixa e derivativos)",
+   "fonte": "exterior_composicao.json (Vanguard, 30/11/2026); StockAnalysis",
+   "data": "2026-11-30"
+  },
+  "negociacaoMediaDia": {
+   "valor": "sem dado",
+   "fonte": "média de volume não obtida em fonte oficial; em 24/12/2026 (dia curto) foram negociadas 4.304.560 cotas (StockAnalysis, fonte não oficial)",
+   "data": "2026-12-26"
+  },
+  "linkRegulamento": {
+   "valor": "Prospecto e SAI: www.vanguard.com/prospectus (citado no resumo do prospecto)",
+   "fonte": "Resumo do prospecto, https://www.sec.gov/Archives/edgar/data/36405/000003640526000183/f44783d1.htm",
+   "data": "2026-04-28"
+  },
+  "linkLamina": {
+   "valor": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000183/f44783d1.htm",
+   "fonte": "SEC EDGAR, resumo do prospecto de 28/04/2026",
+   "data": "2026-04-28"
+  }
+ },
+ "conversa": {
+  "oQueE": "É o ETF de S&P 500 da Vanguard, um dos maiores do mundo (cerca de US$ 1 trilhão): compra as 500 maiores empresas dos EUA nos mesmos pesos do índice. O dono tem 0,0381 cota na conta do exterior e não faz aporte novo.",
+  "comoGanha": "Pelas empresas americanas valerem mais e pelo dólar subir. Paga dividendo a cada trimestre (cerca de 1,1% ao ano); 30% fica retido nos EUA. Na venda, 15% de imposto sobre o ganho pela Lei 14.754, inclusive sobre a alta do dólar.",
+  "paraQueServeNaCarteira": "Ficou em carteira porque o dono decidiu mantê-lo no exterior; não é perda de fundamento. Ele é quase igual ao GPUS11 (mesmo índice), mas fundo com sede nos EUA paga 30% de imposto sobre dividendos contra 15% do fundo irlandês, e vale a regra americana de imposto sobre herança. Por isso não cresce.",
+  "riscos": [
+   "Concentração: as 10 maiores são 36,9% e as 7 gigantes de tecnologia, 32,7% (StockAnalysis 24/12 e Vanguard 30/11/2026).",
+   "Bolsa americana cara: o P/L projetado de 16,9 (FactSet 18/12/2026) só está barato porque o lucro projetado subiu; margem recorde pode não se sustentar.",
+   "Dólar: queda contra o real come o ganho.",
+   "Imposto: 30% retido nos dividendos; imposto de herança dos EUA para estrangeiros (piso de US$ 60 mil, IRS); venda paga 15% sobre o ganho inclusive câmbio, sem isenção de pequeno valor (Solução de Consulta Cosit 130/2026).",
+   "O prospecto lembra que o fundo pode ficar não diversificado ou concentrado em um setor se o índice ficar assim."
+  ],
+  "oQueAcompanhar": [
+   "Valor da posição: se passar de US$ 60 mil, o imposto de herança dos EUA passa a importar.",
+   "Mudança de taxa (0,03%).",
+   "P/L projetado do S&P 500 acima de 22 (FactSet)."
+  ]
+ },
+ "comparacao": {
+  "titulo": "VOO × IVV × SPLG — S&P 500 negociados nos EUA",
+  "avisoDoMeridiano": "Só comparação. Nenhuma troca é sugerida: o VOO não recebe aporte novo e a venda geraria imposto.",
+  "periodo": "24/12/2026.",
+  "linhas": [
+   {
+    "indicador": "Taxa",
+    "VOO": "0,03%",
+    "IVV": "0,03%",
+    "SPLG": "não confirmado",
+    "fonteVOO": "Resumo do prospecto",
+    "fonteOutros": "StockAnalysis https://stockanalysis.com/etf/compare/voo-vs-ivv-vs-splg/ (fonte não oficial)",
+    "leitura": "Empate."
+   },
+   {
+    "indicador": "Retorno em 12 meses",
+    "VOO": "8,85%",
+    "IVV": "8,83%",
+    "SPLG": "não confirmado",
+    "fonteVOO": "StockAnalysis (fonte não oficial)",
+    "fonteOutros": "StockAnalysis (fonte não oficial)",
+    "leitura": "Empate."
+   },
+   {
+    "indicador": "Patrimônio",
+    "VOO": "US$ 1,07 tri",
+    "IVV": "US$ 870 bi",
+    "SPLG": "não confirmado",
+    "fonteVOO": "StockAnalysis (fonte não oficial)",
+    "fonteOutros": "StockAnalysis (fonte não oficial)",
+    "leitura": "Todos enormes e líquidos."
+   }
+  ],
+  "leitura": {
+   "paraOdono": "Nada manda trocar."
+  },
+  "fontes": [
+   {
+    "nome": "StockAnalysis, comparador",
+    "url": "https://stockanalysis.com/etf/compare/voo-vs-ivv-vs-splg/",
+    "data": "2026-12-24"
+   }
+  ]
+ },
+ "fontes": [
+  {
+   "nome": "Resumo do prospecto (Summary Prospectus) do Vanguard S&P 500 ETF, 28/04/2026 (SEC EDGAR)",
+   "url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000183/f44783d1.htm",
+   "data": "2026-04-28"
+  },
+  {
+   "nome": "StockAnalysis, VOO (fonte não oficial)",
+   "url": "https://stockanalysis.com/etf/voo/",
+   "data": "2026-12-24"
+  },
+  {
+   "nome": "FactSet Earnings Insight",
+   "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121826.pdf",
+   "data": "2026-12-18"
+  },
+  {
+   "nome": "IRS, estate tax para não residentes",
+   "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estate-tax-for-nonresidents-not-citizens-of-the-united-states",
+   "data": "2026-12-26"
+  }
+ ],
+ "naoConfirmado": [
+  "Data de início, patrimônio, dividendo, volume e retorno vêm de agregador: investor.vanguard.com e advisors.vanguard.com bloquearam o acesso nesta sessão.",
+  "Custodiante e prospecto completo/SAI (não lidos).",
+  "Volume médio oficial.",
+  "Taxa do SPLG.",
+  "Retenção de 30% sobre dividendos e dedução no Brasil (reciprocidade, Ato Declaratório SRF 28/2000, não reconferido)."
+ ],
+ "pdfsLidos": [
+  "Resumo do prospecto do VOO, 28/04/2026, SEC EDGAR: texto da página lido (HTML, não PDF). O prospecto completo e o SAI não foram lidos."
+ ],
+ "fontesNaoOficiais": [
+  "StockAnalysis (início, patrimônio, dividendo, volume, retornos, comparador)"
+ ]
+}

@@ -1,0 +1,210 @@
+{
+ "ticker": "GPUS11",
+ "data": "2026-12-26",
+ "autor": "Meridiano (especialista de ETFs do Exterior)",
+ "ficha": {
+  "nomeOficial": {
+   "valor": "Investo S&P 500 Fundo de Índice (ETF GPUS11; CNPJ 60.832.345/0001-33; ISIN BRGPUSCTF003)",
+   "fonte": "Lâmina Investo, https://api.mziq.com/mzfilemanager/v2/d/02c0bf8f-2988-419f-9a6f-4e116a4bf822/0b5733ec-ce4f-8758-0763-25346d0b9cd4?origin=2",
+   "data": "2026-11-30"
+  },
+  "gestora": {
+   "valor": "Investo Gestão de Recursos Ltda.",
+   "fonte": "Lâmina Investo (rodapé) e https://www.investoetf.com/etf/GPUS11/",
+   "data": "2026-12-26"
+  },
+  "administrador": {
+   "valor": "BTG Pactual (administrador e custodiante); formador de mercado: BTG Pactual",
+   "fonte": "Lâmina Investo, https://api.mziq.com/mzfilemanager/v2/d/02c0bf8f-2988-419f-9a6f-4e116a4bf822/0b5733ec-ce4f-8758-0763-25346d0b9cd4?origin=2",
+   "data": "2026-11-30"
+  },
+  "indice": {
+   "valor": "S&P 500 Net Total Return, calculado pela S&P Dow Jones Indices (lâmina: 'Administrador do Índice: S&P'). Rebalanceamento trimestral.",
+   "fonte": "Lâmina Investo, https://api.mziq.com/mzfilemanager/v2/d/02c0bf8f-2988-419f-9a6f-4e116a4bf822/0b5733ec-ce4f-8758-0763-25346d0b9cd4?origin=2",
+   "data": "2026-11-30"
+  },
+  "taxaTotalAno": {
+   "valor": "0,25% ao ano = 0,18% do GPUS11 + 0,07% do fundo de fora (VUAA)",
+   "fonte": "Lâmina Investo, https://api.mziq.com/mzfilemanager/v2/d/02c0bf8f-2988-419f-9a6f-4e116a4bf822/0b5733ec-ce4f-8758-0763-25346d0b9cd4?origin=2; página https://www.investoetf.com/etf/GPUS11/ confirma 0,07% do fundo investido",
+   "data": "2026-11-30"
+  },
+  "inicio": {
+   "valor": "28/05/2025 (data de início na lâmina); negociação na B3 desde 02/06/2025 (conhecimento do Meridiano, conferido antes)",
+   "fonte": "Lâmina Investo, https://api.mziq.com/mzfilemanager/v2/d/02c0bf8f-2988-419f-9a6f-4e116a4bf822/0b5733ec-ce4f-8758-0763-25346d0b9cd4?origin=2",
+   "data": "2026-11-30"
+  },
+  "patrimonio": {
+   "valor": {
+    "valor": "R$ 384.336.023,45",
+    "cotaPatrimonial": "R$ 123,58"
+   },
+   "fonte": "Lâmina Investo, https://api.mziq.com/mzfilemanager/v2/d/02c0bf8f-2988-419f-9a6f-4e116a4bf822/0b5733ec-ce4f-8758-0763-25346d0b9cd4?origin=2",
+   "data": "2026-11-30"
+  },
+  "moedaExposicao": {
+   "valor": "Dólar americano, sem proteção cambial (lâmina: 'Exposição Cambial USD'). O fundo compra cotas em dólar e a cota em reais sobe ou cai com o câmbio.",
+   "fonte": "Lâmina Investo, https://api.mziq.com/mzfilemanager/v2/d/02c0bf8f-2988-419f-9a6f-4e116a4bf822/0b5733ec-ce4f-8758-0763-25346d0b9cd4?origin=2",
+   "data": "2026-11-30"
+  },
+  "replicacao": {
+   "valor": "Física, por cotas de outro ETF: o GPUS11 compra o VUAA (Vanguard S&P 500 UCITS ETF, Irlanda, acumulação), que por sua vez compra as ações do S&P 500. A lâmina chama o GPUS11 de 'primeiro ETF do Brasil que investe em ETF UCITS'. Taxa do fundo de fora é paga além da taxa do GPUS11.",
+   "fonte": "Lâmina Investo, https://api.mziq.com/mzfilemanager/v2/d/02c0bf8f-2988-419f-9a6f-4e116a4bf822/0b5733ec-ce4f-8758-0763-25346d0b9cd4?origin=2",
+   "data": "2026-11-30"
+  },
+  "proventos": {
+   "valor": "Não distribui no CPF do dono: acumula. Fonte: FAQ geral do site da Investo ('ETFs brasileiros não distribuem dividendos; rendimentos são reinvestidos'). A frase do regulamento do GPUS11 NÃO foi lida (documento não localizado).",
+   "fonte": "https://www.investoetf.com/etf/GPUS11/ (FAQ geral; não é o regulamento)",
+   "data": "2026-12-26"
+  },
+  "numeroDeAtivos": {
+   "valor": "504",
+   "fonte": "Lâmina Investo, https://api.mziq.com/mzfilemanager/v2/d/02c0bf8f-2988-419f-9a6f-4e116a4bf822/0b5733ec-ce4f-8758-0763-25346d0b9cd4?origin=2",
+   "data": "2026-11-30"
+  },
+  "negociacaoMediaDia": {
+   "valor": "R$ 1,90 milhão por dia (média de 6 meses) e 638 negócios por dia",
+   "fonte": "B3 Bora Investir, https://borainvestir.b3.com.br/cotacoes/etfs/GPUS11 (atualizado 23/12/2026)",
+   "data": "2026-12-23"
+  },
+  "linkRegulamento": {
+   "valor": "sem dado",
+   "fonte": "O botão 'Regulamento' existe em https://www.investoetf.com/etf/GPUS11/, mas o endereço do PDF é carregado por script e não apareceu na leitura; o regulamento do GPUS11 não foi lido",
+   "data": "2026-12-26"
+  },
+  "linkLamina": {
+   "valor": "https://api.mziq.com/mzfilemanager/v2/d/02c0bf8f-2988-419f-9a6f-4e116a4bf822/0b5733ec-ce4f-8758-0763-25346d0b9cd4?origin=2",
+   "fonte": "Investo, https://www.investoetf.com/etf/GPUS11/",
+   "data": "2026-11-30"
+  },
+  "imposto": {
+   "valor": "Lâmina: 15% sobre o ganho de capital (sem a isenção de R$ 20 mil/mês das ações). Código e forma de declarar são do Leão/Fisco, não daqui.",
+   "fonte": "Lâmina Investo, https://api.mziq.com/mzfilemanager/v2/d/02c0bf8f-2988-419f-9a6f-4e116a4bf822/0b5733ec-ce4f-8758-0763-25346d0b9cd4?origin=2",
+   "data": "2026-11-30"
+  }
+ },
+ "conversa": {
+  "oQueE": "É um fundo listado na B3 que compra, em dólar, as 500 maiores empresas dos EUA (índice S&P 500) — mas não compra as ações direto. Ele compra cotas de outro ETF, o VUAA da Vanguard, que mora na Irlanda. Você compra e vende o GPUS11 em reais, pelo seu home broker, como se fosse uma ação.",
+  "comoGanha": "Não paga dividendos para você. O que as empresas pagam fica dentro do fundo e é reinvestido, então a cota sobe. Você ganha de duas formas ao mesmo tempo: (1) as empresas americanas crescerem e valerem mais; (2) o dólar subir contra o real. Quando você vende, paga 15% de imposto sobre o lucro.",
+  "paraQueServeNaCarteira": "É a parte 'EUA' do bloco Internacional (20% de cada aporte novo, divisão fixa que você decidiu). Serve para ter renda em dólar e participação nas maiores empresas do mundo, sem precisar mandar dinheiro para fora. Fundo irlandês paga 15% de imposto sobre dividendo americano; fundo sediado nos EUA paga 30%. Por isso o GPUS11 tem uma pequena vantagem sobre quem compra um ETF americano.",
+  "riscos": [
+   "Concentração: as 10 maiores empresas são 38,5% do fundo e as 7 gigantes de tecnologia (Apple, Microsoft, NVIDIA, Alphabet, Amazon, Meta, Tesla) somam 32,6% (Vanguard, 30/11/2026). Se elas caírem, o fundo cai junto.",
+   "Preço já alto: o lucro projetado dos próximos 12 meses está em 16,9 vezes o preço, abaixo da média de 10 anos (19,1), mas só porque o lucro explodiu; o risco passou a ser a margem recorde não se sustentar (FactSet, 18/12/2026).",
+   "Câmbio: o dólar pode cair contra o real e comer o ganho em dólar. O dólar a R$ 5,6779 está 7,6% acima da média de 5 anos (BCB, 24/12/2026).",
+   "Fundo pequeno e pouco negociado: R$ 1,90 milhão por dia na B3. Em dia ruim a diferença entre preço e valor da cota pode passar de 0,5%; confira a cota estimada no site da Investo antes de comprar.",
+   "Duas camadas de custo e de risco de estrutura: se a Investo ou o BTG falharem, ou se a lei mudar o imposto de 15%, o dono sente. A MP 1.303 tentou 17,5% em 2025 e perdeu a validade.",
+   "Aderência ao índice não confirmada: nenhuma gestora publica a diferença contra o índice; usamos só a comparação com os concorrentes."
+  ],
+  "oQueAcompanhar": [
+   "Taxa total diferente de 0,25% (0,18% + 0,07%).",
+   "Ágio da cota sobre o valor patrimonial acima de 0,5% no dia da compra.",
+   "Diferença de retorno de 12 meses contra SPXI11/IVVB11 pior que −0,3 ponto.",
+   "P/L projetado do S&P 500 acima de 22 ou abaixo de 15; margem líquida caindo do recorde de 16,4%.",
+   "Fato relevante da Investo (incorporação, troca do fundo de fora, mudança de taxa)."
+  ]
+ },
+ "comparacao": {
+  "titulo": "GPUS11 (Investo, via VUAA da Irlanda) × IVVB11 × SPXI11 × SPXB11 — ETFs de S&P 500 da B3",
+  "avisoDoMeridiano": "Só comparação para o dono ver números. Não é pedido de troca: a divisão 20/12/68 é decisão sua e trocar gera imposto sobre o ganho.",
+  "periodo": "Retornos até 23/12/2026 (mesma data para todos); cotação de 23/12/2026.",
+  "linhas": [
+   {
+    "indicador": "Taxa total ao ano",
+    "GPUS11": "0,25% (0,18% + 0,07%)",
+    "IVVB11": "0,23%",
+    "SPXI11": "0,2455% (Itaú, 23/12/2026)",
+    "SPXB11": "0,23%",
+    "fonteGPUS11": "Lâmina Investo 30/11/2026",
+    "fonteOutros": "ETFs Brasil https://www.etfsbrasil.com.br/comparador/gpus11/ivvb11/spxi11/spxb11 (26/12/2026); SPXI11: https://www.itnow.com.br/spxi11/",
+    "leitura": "Nenhum concorrente é 0,2 ponto mais barato: diferença máxima de 0,02 ponto."
+   },
+   {
+    "indicador": "Ativo de fora e imposto retido nos dividendos",
+    "GPUS11": "VUAA (Irlanda): 15%",
+    "IVVB11": "IVV (EUA): 30%",
+    "SPXI11": "VUAA (Irlanda), desde 2026",
+    "SPXB11": "Vanguard S&P 500 (EUA)",
+    "fonteGPUS11": "Lâmina Investo",
+    "fonteOutros": "ETFs Brasil, 26/12/2026",
+    "leitura": "GPUS11 e SPXI11 têm a melhor estrutura de imposto."
+   },
+   {
+    "indicador": "Retorno em 12 meses",
+    "GPUS11": "9,85%",
+    "IVVB11": "9,55%",
+    "SPXI11": "10,02%",
+    "SPXB11": "9,71%",
+    "fonteGPUS11": "ETFs Brasil, 23/12/2026",
+    "fonteOutros": "ETFs Brasil, 23/12/2026",
+    "leitura": "GPUS11 +0,30 ponto sobre o IVVB11 (efeito do imposto de 15%), −0,17 ponto sobre o SPXI11: dentro do ruído."
+   },
+   {
+    "indicador": "Patrimônio e liquidez diária",
+    "GPUS11": "R$ 422,8 mi; R$ 2,89 mi/dia",
+    "IVVB11": "R$ 9,10 bi; R$ 138,3 mi/dia",
+    "SPXI11": "R$ 2,16 bi; R$ 28,6 mi/dia",
+    "SPXB11": "R$ 479,9 mi; R$ 2,67 mi/dia",
+    "fonteGPUS11": "ETFs Brasil (a B3 dá R$ 1,90 mi/dia em média de 6 meses)",
+    "fonteOutros": "ETFs Brasil",
+    "leitura": "O GPUS11 é o menos líquido do grupo (10 vezes menos que o SPXI11)."
+   }
+  ],
+  "leitura": {
+   "ondeGPUS11EstaMelhor": "Estrutura de imposto (15%) igual à do SPXI11 e melhor que a do IVVB11; retorno de 12 meses acima do IVVB11.",
+   "ondeEstaPior": "Liquidez bem menor que SPXI11 e IVVB11; retorno de 12 meses ligeiramente abaixo do SPXI11.",
+   "paraOdono": "Empate técnico com o SPXI11. Não manda trocar nada: serve de régua para cobrar do GPUS11 a aderência ao índice."
+  },
+  "fontes": [
+   {
+    "nome": "ETFs Brasil, comparador",
+    "url": "https://www.etfsbrasil.com.br/comparador/gpus11/ivvb11/spxi11/spxb11",
+    "data": "2026-12-26"
+   }
+  ]
+ },
+ "fontes": [
+  {
+   "nome": "Lâmina do GPUS11 (Investo), data-base 30/11/2026",
+   "url": "https://api.mziq.com/mzfilemanager/v2/d/02c0bf8f-2988-419f-9a6f-4e116a4bf822/0b5733ec-ce4f-8758-0763-25346d0b9cd4?origin=2",
+   "data": "2026-11-30"
+  },
+  {
+   "nome": "Página do GPUS11 na Investo",
+   "url": "https://www.investoetf.com/etf/GPUS11/",
+   "data": "2026-12-26"
+  },
+  {
+   "nome": "B3 Bora Investir, GPUS11 (volume médio de 6 meses)",
+   "url": "https://borainvestir.b3.com.br/cotacoes/etfs/GPUS11",
+   "data": "2026-12-23"
+  },
+  {
+   "nome": "FactSet Earnings Insight (P/L projetado 16,9; margem 16,4%)",
+   "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121826.pdf",
+   "data": "2026-12-18"
+  },
+  {
+   "nome": "BCB, dólar PTAX (série 1)",
+   "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados/ultimos/15?formato=json",
+   "data": "2026-12-24"
+  },
+  {
+   "nome": "ETFs Brasil, comparador (fonte secundária)",
+   "url": "https://www.etfsbrasil.com.br/comparador/gpus11/ivvb11/spxi11/spxb11",
+   "data": "2026-12-26"
+  }
+ ],
+ "naoConfirmado": [
+  "Regulamento do GPUS11: o PDF não foi localizado (carregado por script no site da Investo); objetivo, regra de distribuição, limite de 'Investimentos Permitidos' e empréstimo de ativos do GPUS11 não foram lidos. O comportamento de acumulação vem do FAQ do site, não do regulamento.",
+  "Patrimônio e cota mais recentes que 30/11/2026 (valores de dezembro estão no parecer do Comitê, sem PDF).",
+  "Dados do VUAA no site da Vanguard (taxa OCF, patrimônio, data de início): o site bloqueou o acesso nesta sessão; o que consta vem da Investo (0,07%; 'mais de US$ 89 bi', 31/10/2026).",
+  "Erro de acompanhamento do índice (nenhuma gestora publica).",
+  "Motivo da NTN-B e do 'Outros' negativo na carteira (padrão também no SPXI11)."
+ ],
+ "pdfsLidos": [
+  "Lâmina do GPUS11, 3 páginas, data-base 30/11/2026 (pdf_oficial.py, lida inteira)"
+ ],
+ "fontesNaoOficiais": [
+  "ETFs Brasil (comparador, retornos e liquidez dos concorrentes)",
+  "Conta própria do Meridiano com dados da FactSet e do BCB"
+ ]
+}

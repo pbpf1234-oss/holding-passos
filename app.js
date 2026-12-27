@@ -15,6 +15,8 @@ const addMonths = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setMonth(d.
 const dBR = s => s && s !== '—' ? s.split('-').reverse().join('/') : '—';
 const daysTo = s => Math.round((new Date(s + 'T12:00:00') - new Date(today() + 'T12:00:00')) / 864e5);
 const isAcao = a => a.classe === 'acoes', isFII = a => a.classe === 'fiis';
+// página completa: ações, FIIs, ETFs fora do radar e Bitcoin (pedido do dono, 26/12/2026)
+const temPagina = a => isAcao(a) || isFII(a) || (a.classe === 'etfs' && !a.radar) || a.classe === 'cripto';
 // ── CAMPOS CANÔNICOS ────────────────────────────────────────────────────────────────────────
 // REGRA DA CASA: todo número de valuation (P/L, P/VP, DCF, preço máx., Bazin, Graham, DY, ROE, cobertura...) é calculado
 // UMA ÚNICA VEZ pelo valuation.ps1 e lido daqui de carteira_dados.json (a.val). O frontend NUNCA recalcula nem sobrescreve
@@ -729,7 +731,7 @@ function abrirAtivo(id) {
   const body = `<div class="dh">${logoHTML(a.ticker, 'lg')}<div><b>${esc(a.ticker)}</b><small>${esc(nomeCl)}${a.setor && a.setor !== '—' ? ' · ' + esc(a.setor) : ''}</small></div><div style="margin-left:auto">${badgeHTML(a)}</div></div>
     ${perfilHTML(a.ticker)}
     ${detPosicaoHTML(a, T)}
-    ${pesosHTML(a)}${val}${valHTML(a)}`;
+    ${pesosHTML(a)}${val}${valHTML(a)}${temPagina(a) ? `<button class="btn block" data-pagacao style="margin-top:10px">Página completa ${a.classe === 'cripto' ? 'do Bitcoin' : a.classe === 'etfs' ? 'do ETF' : isFII(a) ? 'do FII' : 'da ação'} ›</button>` : ''}`;
   const sh = sheet('Detalhes da posição', body, null); detBind(sh, a);
   const bp = $('[data-pagacao]', sh); if (bp) bp.onclick = () => abrirPaginaAcao(a);
 }
@@ -945,7 +947,7 @@ function rTabela(el) {
 }
 function menuAtivo(id) {
   const a = S.ativos.find(k => k.id === id); if (!a) return;
-  sheet(a.ticker, `<div class="mnl"><button data-m="det">${svgI('info')} Ver detalhe completo</button><button data-m="lanc">${svgI('plus')} Lançar compra/venda de ${esc(a.ticker)}</button>${isAcao(a) || isFII(a) ? `<button data-m="cer">${svgI('ok')} Ver a análise completa (aba Análise)</button>` : ''}</div>`, null);
+  sheet(a.ticker, `<div class="mnl"><button data-m="det">${svgI('info')} Ver detalhe completo</button><button data-m="lanc">${svgI('plus')} Lançar compra/venda de ${esc(a.ticker)}</button>${temPagina(a) ? `<button data-m="cer">${svgI('ok')} Ver a página completa</button>` : ''}</div>`, null);
   const sh = $('#sheet'), fecha = () => { const x = $('[data-x]', sh); if (x) x.click(); };
   $$('[data-m]', sh).forEach(b => b.onclick = () => { const m = b.dataset.m; fecha(); setTimeout(() => m === 'det' ? abrirAtivo(id) : m === 'lanc' ? lancSheet(a.ticker) : (go(3), setTimeout(() => abrirPaginaAcao(a), 120)), 230); });
 }
@@ -2291,7 +2293,7 @@ function aplicarCompras() {
 let fq = '', fc = '';
 function r3() {
   const opts = S.ativos.map(a => `<option>${esc(a.ticker)}</option>`).join('');
-  $('#t4').innerHTML = `<div class="card"><h2>Análise dos ativos</h2><p class="sm mut" style="margin:-6px 0 10px">Toque numa ação ou num FII para abrir a página completa (gráficos, indicadores, portfólio, comunicados e a conversa do analista).</p><div class="g2"><input id="q" type="search" placeholder="Buscar ticker, setor, status…" value="${esc(fq)}"><select id="qc"><option value="">Todas as classes</option>${S.classes.map(c => `<option value="${c.id}" ${fc === c.id ? 'selected' : ''}>${esc(c.nome)}</option>`).join('')}</select></div></div>
+  $('#t4').innerHTML = `<div class="card"><h2>Análise dos ativos</h2><p class="sm mut" style="margin:-6px 0 10px">Toque numa ação, num FII, num ETF ou no Bitcoin para abrir a página completa (gráficos, indicadores, composição, comunicados e a conversa do analista).</p><div class="g2"><input id="q" type="search" placeholder="Buscar ticker, setor, status…" value="${esc(fq)}"><select id="qc"><option value="">Todas as classes</option>${S.classes.map(c => `<option value="${c.id}" ${fc === c.id ? 'selected' : ''}>${esc(c.nome)}</option>`).join('')}</select></div></div>
     <div id="list"></div>
     <div class="card"><h2>Pareceres Bull vs. Bear</h2>
     <div class="g2"><label>Ativo<select id="pT"><option>Geral / Carteira</option>${opts}</select></label><label>Conclusão<input id="pC" placeholder="Comprar / Manter / Evitar…"></label></div>
@@ -2351,7 +2353,7 @@ function lista() {
       body = a.radar ? `<div class="sm mut">Radar anticíclico — sem saldo. ${a.val && a.val.info ? esc(a.val.info) : ''}</div>` : `<div class="g2">${I(a, 'preco', 'Preço atual (' + sym + ')', 4)}${stSel(a)}</div>`;
     }
     const ver = a.val && a.val.veredito ? `<span class="chip ${verCls(a.val.veredito)}">${esc(String(a.val.veredito).split(/[ (—-]/)[0])}</span>` : a.badge ? badgeHTML(a) : '';
-    if (isAcao(a) || isFII(a)) { const v = a.val || {}, nt = v.notaFinal != null ? nf(v.notaFinal, 1) : null;
+    if (temPagina(a)) { const v = a.val || {}, nt = v.notaFinal != null ? nf(v.notaFinal, 1) : null;
       return `<div class="acard an-linha ${stCls(a.status)}" data-id="${esc(a.id)}"><button class="an-row" data-pg>${logoHTML(a.ticker)}<span class="an-m"><b>${esc(a.ticker)}</b><small>${a.setor && a.setor !== '—' ? esc(a.setor) : esc(cn(a.classe))}${a.qtd ? ' · você tem' : ' · radar'}</small></span><span class="an-v">${ver}${nt ? `<small>nota ${nt}</small>` : ''}</span><span class="an-seta" aria-hidden="true">›</span></button></div>`; }
     return `<div class="acard ${stCls(a.status)} ${over ? 'over' : ''}" data-id="${esc(a.id)}"><details${abertosCerr.has(a.id) ? ' open' : ''}><summary class="ac-s">${logoHTML(a.ticker)}<div class="ac-m"><b>${esc(a.ticker)}</b><small>${a.setor !== '—' ? esc(a.setor) : esc(cn(a.classe))}${a.qtd ? ' · ' + brl(vAt(a)) : ' · radar'}</small></div><div class="ac-r"><b>${a.nota != null ? 'Nota ' + nf(a.nota, 1) : ''}</b>${ver}</div></summary>
     <div class="ac-b"><div style="margin:0 0 6px">${badgeHTML(a)}</div>${pesosHTML(a)}${body}${info ? `<div class="sm mut" style="margin:6px 0">${info}</div>` : ''}${over ? '<div class="sm" style="color:var(--warn);margin:2px 0 6px"><i class="dot warn"></i>Preço acima do teto: aguardar</div>' : ''}${valHTML(a)}</div></details></div>`;
