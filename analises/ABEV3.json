@@ -21,7 +21,7 @@
       "Os custos estão subindo mais que a inflação: o custo por hl da cerveja no Brasil subiu 4,5% no 3T26 (5,4% sem depreciação e sem a venda de produtos de terceiros), e a meta de 2026 é alta de 4,5% a 7,5%, mantida. O release cita pressão de commodities e de mix; alumínio e diesel aparecem só na transcrição da teleconferência (fonte de terceiros (fonte não oficial)). A meta de custo de 2027 só sai no resultado do 4T26, em 18/02/2027. O release só informa o hedge (trava) do câmbio real/dólar de 2027; para o alumínio de 2027 não há trava confirmada. (Release do 3T26, p. 3 e 5; calendário do RI)",
       "O Imposto Seletivo pode ficar mais pesado depois de 2027. O projeto de lei com as alíquotas de 2028 sai até 31/05/2027, e a lei prevê subir o imposto aos poucos entre 2029 e 2033. O tamanho disso para a cerveja não está definido. (MP 1.399/2026 e Exposição de Motivos, Planalto)",
       "A concorrente Heineken voltou a crescer no Brasil (3T26: alta de um dígito médio no volume) e tem CEO novo desde 01/10/2026, com revisão estratégica. Pode vir guerra de preço no premium. (InvestNews, 28/10/2026 (fonte não oficial))",
-      "Os dividendos de 2026 foram menores que o esperado: R$ 0,5313 por ação, contra R$ 1,12 em 2025 (fonte não oficial), que teve distribuição extraordinária. Só dividendos e JCP (a outra forma de pagar o acionista, com imposto de 17,5% desde 2026) representam cerca de 52% do lucro (conta que usa o DPA de 2026, fonte não oficial); somando a recompra, cerca de 73% (conta do Lupulo). (6-K 4T25 e 3T26)",
+      "Os dividendos de 2026 foram menores que o esperado: R$ 0,5313 por ação, contra R$ 1,12 em 2025 (fonte não oficial), que teve distribuição extraordinária. Só dividendos e JCP (a outra forma de pagar o acionista, com imposto de 17,5% desde 2026) representam cerca de 52% do lucro; somando a recompra, cerca de 73% (conta do Lupulo). (6-K 4T25 e 3T26)",
       "A Argentina é o principal mercado da América Latina Sul e tem inflação altíssima: o volume caiu um dígito médio no 3T26 (clima ruim e consumo fraco) e a contabilidade de alta inflação tirou R$ 190,7 milhões do lucro ajustado do trimestre (R$ 0,01 por ação). Para o crescimento orgânico, a Ambev limita o reajuste de preços da Argentina em 2% ao mês. A Ambev ainda tem exposição cambial de cerca de US$ 264,8 milhões no país. (Release do 3T26, p. 1, 9, 13 e 15)",
       "Os remédios para emagrecer (GLP-1) podem reduzir o consumo de cerveja no mundo. Nos EUA, medição citada pela Reuters mostra queda de cerca de 13,5% nos gastos com cerveja de lares que usam esses remédios. No Brasil, o efeito na cerveja ainda não foi medido. (Reuters via Star-Advertiser, 23/10/2026 (fonte não oficial))",
       "O hedge do câmbio custa: perdas com derivativos de R$ 207,9 milhões no 3T26, em grande parte o custo de manter travada a exposição de US$ 1,9 bilhão no Brasil, com carrego de cerca de 9,3%. Em troca, o real/dólar de 2027 está travado. (Release do 3T26, p. 13)",
@@ -55,12 +55,12 @@
       {
         "nome": "Dividendos declarados em 2026 (DPA)",
         "valor": "R$ 0,5313 por ação",
-        "fonte": "Proventos declarados em 2026: JCP de R$ 0,0449 (maio), R$ 0,0713 (julho) e, em dezembro, JCP de R$ 0,2270 mais dividendo de R$ 0,1881 (data-com 17/12, pagamento 30/12/2026); fonte secundária BPMoney e Investidor10 (11/12/2026), só como referência de tela (fonte não oficial). O comunicado da Ambev não foi aberto. O release do 3T26 não traz os proventos de dezembro; o aviso aos acionistas de 10/12/2026 está no RAD da CVM, que não devolve o PDF para robô, e não foi lido.",
+        "fonte": "Proventos declarados em 2026: JCP de R$ 0,0449 (maio), R$ 0,0713 (julho) e, em dezembro, JCP de R$ 0,2270 mais dividendo de R$ 0,1881 (data-com 17/12, pagamento 30/12/2026); confirmados no Aviso aos Acionistas e na ata do Conselho de 10/12/2026 (site de RI da Ambev, lidos inteiros). Soma oficial: 0,0449 + 0,0713 + 0,2270 + 0,1881 = R$ 0,5313 por ação, tudo pago em 30/12/2026 (ex-direito 18/12); total bruto aproximado de R$ 8,2 bilhões. O release do 3T26 não traz os proventos de dezembro; o aviso aos acionistas de 10/12/2026 está no RAD da CVM, que não devolve o PDF para robô, e não foi lido.",
         "frase": "Em 2026 a Ambev declarou R$ 0,53 por ação. Em 2025 foram R$ 1,12, com distribuição extraordinária (fonte não oficial): valor de agregador, não conferido no balanço da Ambev. O que ela efetivamente pagou em caixa nos 12 meses até set/2026 foi R$ 12,25 bilhões, ou cerca de R$ 0,79 por ação, porque incluiu dividendos de 2025 pagos em 2026."
       },
       {
         "nome": "Dividend Yield (DY)",
-        "valor": "cerca de 3,5% (fonte não oficial) (depende do DPA)",
+        "valor": "cerca de 3,5%",
         "fonte": "Cálculo do Lupulo: R$ 0,5313 ÷ R$ 14,99; yield médio 2022 a 2026 de 4,55% (Meus Dividendos, fonte secundária (fonte não oficial))",
         "frase": "O DY mostra quanto a ação paga de dividendos por ano em relação ao preço. Aqui, R$ 3,50 para cada R$ 100 aplicados. O critério do Cerrado pede média de 5 anos de pelo menos 5%, e a Ambev não atinge."
       },
@@ -95,7 +95,7 @@
         "frase": "Mede o preço da empresa inteira, descontado o caixa, contra o lucro operacional de um ano. Quanto menor, mais barata. Não separei esse número do cálculo do motor."
       }
     ],
-    "oQueFazer": "AGUARDAR ABEV3. O Comitê de hoje mantém a Ambev com teto de exposição de 5% da carteira (hoje ela pesa cerca de 1,3%; a meta de peso na carteira é de 2,1%), risco baixo, sem venda e sem pressa de comprar. O motivo, nas palavras do consenso: é uma franquia de primeira, com caixa líquido de R$ 19 bilhões e ROIC de 20% (fonte não oficial), sem risco de a empresa quebrar; falta margem de segurança, porque o preço de R$ 14,99 está quase no dobro do preço máximo do motor (R$ 7,62). O fluxo de caixa recorrente maior que o do motor é conta de analista, e o Comitê não sobe o teto até o caixa ser provado por mais de um ano. Não é caso de vender, porque o negócio é sólido; também não é hora de comprar mais a este preço. O DCF do motor é de R$ 8,96 por ação, e o Bazin (a conta pelo dividendo) dá R$ 8,83 (depende do DPA, fonte não oficial; não sustenta a recomendação). O que muda a visão: uma queda forte do preço, a mesa de valuation refazer o DCF com um fluxo de caixa sustentável maior, ou o resultado do 4T26 (18/02/2027) trazer meta de custo de 2027 favorável. O que reduz o teto: projeto de lei de 2028 do Imposto Seletivo com alíquota da cerveja bem acima de 4,2%, duas leituras seguidas de perda de participação ou guerra de preço da Heineken."
+    "oQueFazer": "AGUARDAR ABEV3. O Comitê de hoje mantém a Ambev com teto de exposição de 5% da carteira (hoje ela pesa cerca de 1,3%; a meta de peso na carteira é de 2,1%), risco baixo, sem venda e sem pressa de comprar. O motivo, nas palavras do consenso: é uma franquia de primeira, com caixa líquido de R$ 19 bilhões e ROIC de 20% (fonte não oficial), sem risco de a empresa quebrar; falta margem de segurança, porque o preço de R$ 14,99 está quase no dobro do preço máximo do motor (R$ 7,62). O fluxo de caixa recorrente maior que o do motor é conta de analista, e o Comitê não sobe o teto até o caixa ser provado por mais de um ano. Não é caso de vender, porque o negócio é sólido; também não é hora de comprar mais a este preço. O DCF do motor é de R$ 8,96 por ação, e o Bazin (a conta pelo dividendo) dá R$ 8,83 (usa o DPA de 2026, já confirmado no aviso oficial de 10/12/2026). O que muda a visão: uma queda forte do preço, a mesa de valuation refazer o DCF com um fluxo de caixa sustentável maior, ou o resultado do 4T26 (18/02/2027) trazer meta de custo de 2027 favorável. O que reduz o teto: projeto de lei de 2028 do Imposto Seletivo com alíquota da cerveja bem acima de 4,2%, duas leituras seguidas de perda de participação ou guerra de preço da Heineken."
   },
   "dcfSimples": {
     "frases": [
@@ -213,6 +213,11 @@
       "data": "2026-10-29"
     },
     {
+      "nome": "Aviso aos Acionistas, 10/12/2026 (JCP e dividendos, 2 páginas, site de RI)",
+      "url": "https://filemanager-cdn.mziq.com/published/c8182463-4b7e-408c-9d0f-42797662435e/01c5cd4d-1775-4bab-b658-ddecb7c53b6f",
+      "data": "2026-12-10"
+    },
+    {
       "nome": "Ambev, release de resultados do 3T26 (6-K, SEC)",
       "url": "https://www.sec.gov/Archives/edgar/data/0001565025/000129281426005034/abevpr3q26_6k.htm",
       "data": "2026-10-29"
@@ -281,7 +286,6 @@
   "naoConfirmado": [
     "ROE médio de 5 anos (16,7% na base): não foi reconferido com as cinco demonstrações anuais.",
     "Quanto do capex baixo, do capital de giro e do imposto pago abaixo da DRE se repete: o fluxo de caixa recorrente de R$ 1,34 a R$ 1,44 por ação é conta do Lupulo, não é número da Ambev nem foi adotado pelo Comitê.",
-    "Comunicado oficial dos proventos de dezembro de 2026 (R$ 0,2270 de JCP e R$ 0,1881 de dividendo): confirmei os valores por fonte secundária (BPMoney); o aviso aos acionistas de 10/12/2026 está no RAD da CVM, que devolve página de verificação para robô (não contornei), e o release do 3T26 não o traz.",
     "Hedge (trava) de alumínio para 2027 e meta de custo de 2027: o release só confirma a trava do real/dólar de 2027; o 20-F mostra zero de trava de alumínio para 2027 em 31/12/2025; a meta só sai em 18/02/2027.",
     "Participação de mercado em 2026 (Ambev contra Heineken): só os números da própria Ambev citando a Nielsen; a base da Nielsen e os números da Heineken não foram abertos.",
     "Alíquota do Imposto Seletivo da cerveja de 2028 em diante e a rampa de 2029 a 2033: dependem do projeto de lei de 2027; o tamanho do efeito não está confirmado.",
@@ -301,6 +305,17 @@
         "Aviso aos Acionistas de 10/12/2026 (proventos de dezembro), no RAD da CVM: o site devolve página de verificação para robô e não contornei; baixei só o release do site de RI",
         "Notas explicativas do ITR 3T26 (não precisei: todos os números conferidos estão no release; a nota 1.3.4 sobre a venda de subsidiárias não foi lida)"
       ]
+    },
+    {
+      "rodada": "dossie 26/12/2026",
+      "lidos": [
+        "Aviso aos Acionistas 10/12/2026 (2 p., site de RI)",
+        "Ata do Conselho 10/12/2026 (2 p., site de RI)",
+        "Fato Relevante e ata de 28/10/2026 (1 e 5 p., site de RI)",
+        "Ata 07/10/2026 (2 p.)",
+        "Ata 29/07/2026 (3 p.)",
+        "Ata 13/08/2026 (páginas 1 a 10 de 21; o resto é o manual de negociacao)"
+      ]
     }
   ],
   "fontesNaoOficiais": [
@@ -310,19 +325,9 @@
       "oQueFaltaNoOficial": "O preço de R$ 14,99 já foi conferido na cotação da B3 (cotacao.b3.com.br, consulta de 26/12/2026 14:42), então a recomendação não depende do Fundamentus. As altas de 2025 e 2026 não foram conferidas em série oficial da B3."
     },
     {
-      "trecho": "Dividendos declarados em 2026 de R$ 0,5313 por ação (JCP de R$ 0,0449, R$ 0,0713 e R$ 0,2270; dividendo de R$ 0,1881 em dezembro)",
-      "fonte": "BPMoney e Investidor10 (11/12/2026)",
-      "oQueFaltaNoOficial": "Aviso aos Acionistas e ata do Conselho de 10/12/2026 (RAD da CVM, que devolve verificação de robô e não foi lido) e os avisos de maio e julho de 2026. O release do 3T26 não traz os proventos de dezembro."
-    },
-    {
       "trecho": "Dividendos de R$ 1,12 por ação em 2025",
       "fonte": "agregador de dividendos (Visno, citado no caderno do Lupulo)",
       "oQueFaltaNoOficial": "Soma dos proventos declarados em 2025 nos avisos aos acionistas da Ambev ou na DVA de 2025 (a DVA da CVM traz R$ 10,9 bi declarados em 2025, mas o valor por ação não foi conferido)."
-    },
-    {
-      "trecho": "Dividend Yield de cerca de 3,5% e payout de cerca de 52% só em dividendos e JCP",
-      "fonte": "contas do Lupulo sobre o DPA de R$ 0,5313 (fonte acima)",
-      "oQueFaltaNoOficial": "DPA oficial do aviso aos acionistas. O payout com recompra (73%) usa só números do release e não depende dessa fonte."
     },
     {
       "trecho": "Yield médio de 2022 a 2026 de 4,55%",
@@ -341,8 +346,8 @@
     },
     {
       "trecho": "Bazin de R$ 8,83",
-      "fonte": "carteira_dados.json, que usa o DPA de R$ 0,53 (BPMoney)",
-      "oQueFaltaNoOficial": "DPA oficial (ver acima). O preço máximo de R$ 7,62 vem do DCF (LPA e VPA do release e da CVM) e não depende do DPA."
+      "fonte": "carteira_dados.json; o DPA de 2026 (R$ 0,53) agora é oficial (aviso de 10/12/2026)",
+      "oQueFaltaNoOficial": "Nada: o Bazin usa o DPA de 2026 confirmado. O preço máximo de R$ 7,62 vem do DCF e não depende do DPA."
     },
     {
       "trecho": "Heineken voltou a crescer no Brasil no 3T26, com CEO novo e revisão estratégica",
@@ -363,6 +368,187 @@
       "trecho": "Preços de fechamento de dez/2018 (R$ 10,75 ajustado), dez/2017 (R$ 21,28) e P/L de 22 em dez/2018",
       "fonte": "Yahoo Finance (cotacoes_longas.json)",
       "oQueFaltaNoOficial": "Série de fechamentos oficial da B3. O LPA de 2018 a 2025 vem da CVM (oficial)."
+    }
+  ],
+  "dossie": {
+    "data": "2026-12-26",
+    "autor": "Lupulo (Claude Code), especialista de bebidas e consumo",
+    "quemManda": {
+      "controlador": "Controle definido. Pelo Formulário de Referência (versão 4, entregue em 10/09/2026): Interbrew International BV 54,516% e Ambrew S.à.r.l. 8,316% (ambas ligadas à Anheuser-Busch InBev SA/NV), Fundação Zerrenner 10,397% e demais acionistas 26,330% (o release do 3T26 mostra 62,85% + 10,40% + tesouraria 0,44% + mercado 26,32% em 30/09/2026). O comunicado da recompra diz que a Companhia 'tem controle definido'.",
+      "conselhoDeAdministracao": "Nove membros efetivos (ata de 10/12/2026): Michel Dimitrios Doukeris (presidente), Victorio Carlos De Marchi, Milton Seligman, Fernando Mommensohn Tennenbaum, Ricardo Manuel Frangatos Pires Moreira, Lia Machado de Matos, Fabio Colletti Barbosa e, como independentes, Fernanda Gemael Hoefel e Luciana Pires Dias. Suplentes: David Henrique Galatro de Almeida e Ricardo Tadeu Almeida Cabral de Soares. Mandato até a AGO de 2029 (eleitos em 30/04/2026, posse em 04/05/2026). Comitês: Governança, Gente e Operações e Finanças (De Marchi preside os três).",
+      "conselhoFiscal": "Efetivos: Elidie Palma Bifano e José Ronaldo Vilela Rezende (eleitos pelo controlador) e Fabio de Oliveira Moser (eleito pelos minoritários); suplentes Eduardo Rogatto Luque e Luiz Alfredo Vieira Sales (controlador) e Nilson Martiniano Moreira (minoritários). Mandato até a AGO de 2027. Em 02/04/2026 houve aviso sobre troca de suplente indicado por minoritário (título lido; PDF não aberto).",
+      "diretoria": "Sete diretores desde 01/09/2026, mandato unificado até 31/12/2027 (ata de 07/10/2026): Carlos Eduardo Klutzenschell Lisboa (presidente executivo desde 01/01/2025), Guilherme Fleury de Figueiredo Ferraz Parolari (financeiro e RI, desde 01/04/2025), Guilherme Malik Parente (jurídico e compliance, desde 01/09/2025), Carla Smith de Vasconcellos Crippa Prado (relações corporativas), João Coelho Rua Derbli de Carvalho (comercial, eleito 04/05/2026), Fernando Maffessoni (logística, eleito 15/05/2026, posse 01/09/2026; o cargo ficou vago em agosto, ata de 29/07/2026) e Valdecir Duarte (industrial).",
+      "trocasRecentes": "Pelo formulário de negociações da CVM e pelo Formulário de Referência: a diretoria estatutária caiu de 13 membros pagos em 2025 para 8,92 na previsão de 2026; houve renúncia de diretor em jan/2025 (2 registros), em mar/2026 (renúncia do VP de TI, título da ata de 11/03/2026) e registros de 'destituição' em maio/2026 (5) e agosto/2026 (1). O motivo publicado dessas saídas está nas atas de 05/06/2025, 11/03/2026 e 05/05/2026, que só existem no RAD da CVM (verificação de robô); não li, por isso não afirmo o motivo."
+    },
+    "negociacoes": {
+      "fonte": "Formulário mensal 'Valores Mobiliários negociados e detidos' (VLMO, consolidado), dados abertos da CVM, dez/2025 a nov/2026, última versão de cada mês. O formulário informa por grupo (conselho, diretoria, conselho fiscal, ligados), sem nome de pessoa.",
+      "conselhoDeAdministracao": "Vendas à vista de 3.156.000 ações em 18, 23 e 24/11/2026, entre R$ 16,00 e R$ 16,06 por ação, somando R$ 50,57 milhões em 11 operações (XP e Santa Corretora). Também 468.040 ADRs vendidos (R$ 7,32 milhões, mês não conferido). Em dez/2025 entrou 'transferência de titularidade' de 18.000.000 ações (R$ 1,77 por ação, valor de registro, não é compra no mercado). Saldo em ações do grupo: 12.107.569 em dez/2025 e 30.679.627 no início de nov/2026, antes dessas vendas. Entregas de ações restritas: 592.173 ações.",
+      "diretoria": "Em 12 meses: 2.821.239 ações vendidas à vista em 88 operações (R$ 41,62 milhões), contra 76.472 ações compradas em jan/2026 (R$ 1,06 milhão). Vendas por mês (R$ milhões): dez/25 12,92; jan 9,51; fev 11,97; mar 3,55; mai 2,29; set 0,96; nov 0,43 (abr, jun, jul, ago e out sem venda à vista). Recebeu 3,9 milhões de ações restritas (R$ 55,6 milhões a preço de entrega) e exerceu opções de 466.169 ações. Saldo: 3.783.056 ações em dez/2025 e 3.027.710 no início de nov/2026.",
+      "conselhoFiscal": "Saldo estável de 2.500 ações; sem compra nem venda.",
+      "tesouraria": "Programa aprovado em 28/10/2026: até 190.000.000 ações (cerca de R$ 2,9 bilhões, 15% do caixa), prazo até 28/04/2028, objetivo principal de cancelamento; havia 68.115.193 ações em tesouraria em 28/10/2026, depois do cancelamento de 279.000.000 ações aprovado em 12 e 13/08/2026 (capital passou a 15.484.664.889 ações). O formulário VLMO traz só pessoas ligadas; as compras da própria empresa em novembro e dezembro não foram abertas.",
+      "leitura": "Direção: a diretoria vende em ritmo que caiu de R$ 12 milhões por mês para menos de R$ 1 milhão, em linha com a entrega de ações restritas; o grupo do conselho vendeu R$ 50,6 milhões em uma semana de novembro, quase no mesmo mês em que a empresa aprovou recompra. Isso é um fato a acompanhar, não uma acusação: o formulário não mostra quem vendeu nem por quê."
+    },
+    "atas": [
+      {
+        "data": "2026-12-10",
+        "documento": "Ata do Conselho de Administração",
+        "decisao": "Balanço extraordinário de 30/11/2026; pagamento de JCP de maio (R$ 0,0449) e de julho (R$ 0,0713) e nova distribuição: JCP R$ 0,2270 e dividendo R$ 0,1881 por ação, tudo pago em 30/12/2026. Unanimidade, sem ressalvas.",
+        "oQueMuda": "Fecha o DPA de 2026 em R$ 0,5313 por ação (R$ 8,2 bilhões brutos aprox.).",
+        "link": "https://filemanager-cdn.mziq.com/published/c8182463-4b7e-408c-9d0f-42797662435e/a611a620-3e7a-4d65-b8f2-0727654cefda"
+      },
+      {
+        "data": "2026-10-28",
+        "documento": "Ata do Conselho e fato relevante da recompra",
+        "decisao": "Recompra de até 190 milhões de ações até 28/04/2028, a débito de reservas de capital, via Santander, Ágora e Goldman Sachs; recomendada pelo Comitê de Operações e Finanças em 29/09/2026.",
+        "oQueMuda": "Reduz a quantidade de ações se for executada; só vale o que for efetivamente comprado.",
+        "link": "https://filemanager-cdn.mziq.com/published/c8182463-4b7e-408c-9d0f-42797662435e/de0751cb-a741-442a-8c54-6710799cc36d"
+      },
+      {
+        "data": "2026-10-07",
+        "documento": "Ata do Conselho",
+        "decisao": "Ratifica a posse do VP de Logística e consolida a diretoria de sete membros com mandato até 31/12/2027.",
+        "oQueMuda": "Diretoria enxuta e unificada até o fim de 2027.",
+        "link": "https://filemanager-cdn.mziq.com/published/c8182463-4b7e-408c-9d0f-42797662435e/56f98a3c-efb1-4613-8412-3012bb4286ef"
+      },
+      {
+        "data": "2026-08-13",
+        "documento": "Ata do Conselho (12 e 13/08)",
+        "decisao": "Atualiza o Manual de Divulgação e Política de Negociação de valores mobiliários; cancela 279.000.000 ações em tesouraria sem reduzir o capital social.",
+        "oQueMuda": "Menos ações no total (15.484.664.889); o estatuto será ajustado em assembleia futura.",
+        "link": "https://api.mziq.com/mzfilemanager/v2/d/c8182463-4b7e-408c-9d0f-42797662435e/34fb94ed-f116-7026-30d1-682aee43427a?origin=2"
+      },
+      {
+        "data": "2026-07-29",
+        "documento": "Ata do Conselho",
+        "decisao": "Terceira parcela do JCP de dez/2025 (R$ 0,1185 bruto, pago em 06/10/2026), JCP de julho/2026 (R$ 0,0713) e posse do VP de Logística só em 01/09/2026.",
+        "oQueMuda": "Cargo de logística vago em agosto.",
+        "link": "https://api.mziq.com/mzfilemanager/v2/d/c8182463-4b7e-408c-9d0f-42797662435e/09259a49-4266-469a-3f84-df41e8b80fd3?origin=2"
+      },
+      {
+        "data": "2026-05-05 e 2026-03-11",
+        "documento": "Atas 'Mudança na Administração' e 'Renúncia do VP de TI'",
+        "decisao": "Não li (RAD da CVM).",
+        "oQueMuda": "Ver pdfsParaODono.",
+        "link": ""
+      }
+    ],
+    "partesRelacionadas": "O Formulário de Referência (versão 4) lista 124 saldos com partes ligadas em 31/12/2025: 21 com a controladora (AB InBev N.V.) e 103 com coligadas do grupo. Maiores contas a pagar: AB InBev Procurement R$ 1.930 milhões (serviços e reembolso), Ambrew R$ 294 milhões (dividendos a pagar), Cervecería Modelo de México R$ 268 milhões (royalties) e R$ 240 milhões (compra de produto), AB InBev USA R$ 180 milhões (royalties). A controladora tem R$ 117 milhões a receber de royalties pagos e R$ 216 milhões em serviços. Existe 'Comunicação sobre Transação entre Partes Relacionadas - Contrato BEES' de 22/12/2025 (RAD; não li); a BEES Global aparece com R$ 53,6 milhões a receber da Ambev em 31/12/2025. Observação: o grupo controlador é fornecedor, licenciante e cliente; o preço dessas transações é o ponto a vigiar.",
+    "auditor": "Grant Thornton Auditores Independentes, contratada em 29/01/2024 (serviço desde 01/01/2024); honorários de R$ 4.594.710 em 2025, todos de auditoria e revisões trimestrais (sem serviço extra). O campo de justificativa de troca diz 'não aplicável'. O parecer do auditor sobre as DFs de 2025 (ressalva ou não) não foi lido: está no DFP, no RAD.",
+    "processos": "Não confirmado nesta rodada: as seções de processos do Formulário de Referência e do 20-F de 2025 não foram reabertas; não achei multa nem acordo com a CVM nos avisos e fatos relevantes de 2025 e 2026 listados em comunicados/ABEV3.json. Falta: item 'Legal Proceedings' do 20-F (SEC, 03/03/2026).",
+    "politica": "Não se aplica como estatal. A exposição regulatória é o Imposto Seletivo da cerveja (projeto de lei de 2027), já tratado na conversa.",
+    "entrevistas": [
+      {
+        "data": "2025-12-01",
+        "quem": "Carlos Lisboa, presidente executivo",
+        "onde": "CBN Professional, episódio 320 (54 minutos), e matéria do Valor International de 03/12/2025",
+        "pontos": "Não ouvi o áudio nem li a matéria inteira; só o título e a descrição (carreira e ciclos do negócio). Nenhum número foi tirado daí.",
+        "promessa": "Nenhuma registrada.",
+        "fonte": "fonte não oficial"
+      },
+      {
+        "data": "2026-10-29",
+        "quem": "Diretoria, teleconferência do 3T26",
+        "onde": "Apresentação oficial no site de RI (a transcrição que usei antes é de terceiros)",
+        "pontos": "Já tratados na conversa (mix, custos, hedge de câmbio de 2027).",
+        "promessa": "Meta de custo (CPV) de 2027 só sai com o 4T26, em 18/02/2027: cobrar nessa data.",
+        "fonte": "RI Ambev"
+      }
+    ],
+    "sinais": [
+      {
+        "sinal": "Grupo do conselho vendeu 3,16 milhões de ações (R$ 50,6 milhões) em 18 a 24/11/2026, a R$ 16,00 a R$ 16,06, semanas depois da aprovação da recompra.",
+        "gravidade": "media",
+        "fonte": "VLMO consolidado, CVM dados abertos, ref. nov/2026",
+        "data": "2026-11-24"
+      },
+      {
+        "sinal": "Diretoria é vendedora líquida: R$ 41,6 milhões vendidos contra R$ 1,06 milhão comprado em 12 meses, mas recebeu 3,9 milhões de ações restritas no período e as vendas diminuíram ao longo do ano.",
+        "gravidade": "baixa",
+        "fonte": "VLMO consolidado, CVM dados abertos, dez/2025 a nov/2026",
+        "data": "2026-11-30"
+      },
+      {
+        "sinal": "Diretoria encolheu de 13 para 7 membros, com saídas e destituições em maio e agosto de 2026; motivo não lido (atas só no RAD).",
+        "gravidade": "media",
+        "fonte": "FRE v4 (remuneração por órgão) e VLMO",
+        "data": "2026-08-31"
+      },
+      {
+        "sinal": "Grande volume de contas com o grupo controlador (R$ 1,9 bilhão a pagar só à AB InBev Procurement) e contrato BEES com parte relacionada.",
+        "gravidade": "media",
+        "fonte": "FRE v4, partes relacionadas",
+        "data": "2026-09-10"
+      },
+      {
+        "sinal": "Remuneração baseada em ações da diretoria foi R$ 124,7 milhões de R$ 168,4 milhões em 2025 (74%), alinhando gestão à ação mas também gerando vendas recorrentes.",
+        "gravidade": "baixa",
+        "fonte": "FRE v4, remuneração por órgão",
+        "data": "2026-09-10"
+      },
+      {
+        "sinal": "Auditor trocado em 2024 (Grant Thornton); parecer de 2025 não lido.",
+        "gravidade": "baixa",
+        "fonte": "FRE v4, auditor",
+        "data": "2026-09-10"
+      }
+    ],
+    "fontes": [
+      {
+        "rotulo": "Aviso aos Acionistas 10/12/2026",
+        "url": "https://filemanager-cdn.mziq.com/published/c8182463-4b7e-408c-9d0f-42797662435e/01c5cd4d-1775-4bab-b658-ddecb7c53b6f"
+      },
+      {
+        "rotulo": "Ata do Conselho 10/12/2026",
+        "url": "https://filemanager-cdn.mziq.com/published/c8182463-4b7e-408c-9d0f-42797662435e/a611a620-3e7a-4d65-b8f2-0727654cefda"
+      },
+      {
+        "rotulo": "Fato Relevante recompra 28/10/2026",
+        "url": "https://filemanager-cdn.mziq.com/published/c8182463-4b7e-408c-9d0f-42797662435e/1e763994-5cbb-43f1-8afc-544956754715"
+      },
+      {
+        "rotulo": "VLMO 2026 (CVM dados abertos)",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/VLMO/DADOS/vlmo_cia_aberta_2026.zip"
+      },
+      {
+        "rotulo": "VLMO 2025 (CVM dados abertos)",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/VLMO/DADOS/vlmo_cia_aberta_2025.zip"
+      },
+      {
+        "rotulo": "Formulário de Referência 2026 (CVM dados abertos)",
+        "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FRE/DADOS/fre_cia_aberta_2026.zip"
+      }
+    ]
+  },
+  "pdfsParaODono": [
+    {
+      "documento": "Ata do Conselho de Administração, 'Mudança na Administração' e JCP",
+      "data": "2026-05-05",
+      "ondeFica": "RAD da CVM, Empresas.NET, Ambev, Documentos IPE, Reunião da Administração (protocolo 1515585)",
+      "porQue": "Explica a saída de diretores em maio/2026 (5 registros de destituição, diretoria de 13 para 7); não está no site de RI nem nos dados abertos."
+    },
+    {
+      "documento": "Ata do Conselho, renúncia do Diretor VP de Tecnologia da Informação",
+      "data": "2026-03-11",
+      "ondeFica": "RAD da CVM, Reunião da Administração (protocolo 1489124)",
+      "porQue": "Motivo publicado da renúncia; só existe no RAD."
+    },
+    {
+      "documento": "Ata do Conselho, 'Mudança na Administração'",
+      "data": "2025-06-05",
+      "ondeFica": "RAD da CVM, Reunião da Administração (protocolo 1387518)",
+      "porQue": "Troca de diretoria em 2025 que antecede a posse do VP Jurídico (ratificada em 18/08/2025)."
+    },
+    {
+      "documento": "Comunicação sobre Transação entre Partes Relacionadas - Contrato BEES",
+      "data": "2025-12-22",
+      "ondeFica": "RAD da CVM, Comunicação sobre Transação entre Partes Relacionadas (protocolo 1460665)",
+      "porQue": "Preço e prazo do contrato com a BEES Global, do grupo controlador; os dados abertos só trazem o saldo."
+    },
+    {
+      "documento": "Demonstrações Financeiras Padronizadas (DFP) 2025 com parecer do auditor",
+      "data": "2026-02-12",
+      "ondeFica": "RAD da CVM, Dados Econômico-Financeiros (ou o PDF das DFs no site de RI, Central de Resultados)",
+      "porQue": "Ver se há ressalva ou ênfase do auditor (Grant Thornton); os dados abertos só trazem os números."
     }
   ]
 }

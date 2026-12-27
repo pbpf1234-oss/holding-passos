@@ -178,3 +178,10 @@ Fontes: [MP 1.399, de 04/11/2026 (Planalto)](https://www.planalto.gov.br/ccivil_
   - **Achado:** o payout "72%" (Itaú BBA) provavelmente inclui recompra (R$ 11,6 bi ÷ R$ 15,75 bi = 73%); só dividendos e JCP dão ~52% (conta minha; metodologia do banco não confirmada).
   - **Continua sem fonte:** parte sustentável do capex baixo e do imposto abaixo da DRE, hedge de alumínio 2027, PL do IS 2028 e rampa 2029–2033, GLP-1 no Brasil, Petrópolis em 2026.
   - **Recomendação:** AGUARDAR ABEV3; teto 5% mantido; comprar até R$ 10,00 (ou DCF refeito pela 03 com FCF ≥ R$ 1,08, ou 4T26 em 18/02/2027 benigno).
+
+### Diario 26/12/2026 (dossie de gestao ABEV3, ordem do dono)
+- Proventos de dezembro CONFIRMADOS no oficial (site de RI, aviso e ata de 10/12/2026): JCP 0,2270 + dividendo 0,1881; com JCP de maio 0,0449 e julho 0,0713 o DPA 2026 fecha em R$ 0,5313, pago em 30/12 (ex 18/12). Saiu de naoConfirmado e de fontesNaoOficiais.
+- Dados abertos da CVM funcionam sem robo: VLMO (dados.cvm.gov.br/.../VLMO/DADOS/vlmo_cia_aberta_AAAA.zip, arquivo _con_ = consolidado, usar ultima Versao do mes) e FRE (.../FRE/DADOS/fre_cia_aberta_2026.zip: auditor, partes relacionadas, remuneracao, posicao acionaria, administradores). RAD (rad.cvm.gov.br) tem verificacao de robo: nao contornar, nem via Firecrawl (o dono recusou).
+- Site de RI (ri.ambev.com.br/noticias/) tem os PDFs de atas/avisos com link direto filemanager-cdn.mziq.com; baixa com pdf_oficial.py. Atas de maio/2026, marco/2026 e jun/2025 e contrato BEES nao estao la: so RAD (pdfsParaODono).
+- Conselho vendeu 3.156.000 acoes (R$ 50,57 mi) em 18-24/11/2026 a R$ 16,00-16,06; diretoria R$ 41,6 mi em 12 meses vs compra R$ 1,06 mi. Diretoria foi de 13 para 7 membros. Auditor: Grant Thornton desde 29/01/2024.
+- Erro meu: o CEO disse que o dossie ja estava publicado, mas o analises/ABEV3.json nao tinha o campo dossie ate hoje; gravei agora. Processos (20-F item Legal Proceedings) e ROE 5 anos continuam por conferir.
