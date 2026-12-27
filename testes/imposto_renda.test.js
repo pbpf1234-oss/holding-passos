@@ -181,15 +181,16 @@ test('[IR3-exterior] venda de ativo USD com preco e qtd mas sem total: valorUSD 
 });
 
 // ───────── Lince 18 ─────────
-test('[L18-infra] FI-Infra cadastrado como fiis: bem e rendimento sem codigo de FII (07/03 e 99) ate os dois confirmarem', () => {
-  const ativos = [{ ticker: 'CDII11', classe: 'fiis', setor: 'FI-Infra', moeda: 'BRL', qtd: 10, pm: 90, nome: 'Sparta Infra CDI' }, { ticker: 'HGLG11', classe: 'fiis', setor: 'Logística', moeda: 'BRL', qtd: 1, pm: 150 }];
-  const movimentos = [{ data: '2026-01-10', papel: 'CDII11', qtd: 10, tipo: 'compra', preco: 90 }, { data: '2026-01-10', papel: 'HGLG11', qtd: 1, tipo: 'compra', preco: 150 }];
+test('[L18-infra] FI-Infra 07/10 e Fiagro 07/02 (Leao + Fisco, 27/12/2026); rendimento de FI-Infra fora dos totais ate confirmar a ficha', () => {
+  const ativos = [{ ticker: 'CDII11', classe: 'fiis', setor: 'FI-Infra', moeda: 'BRL', qtd: 10, pm: 90, nome: 'Sparta Infra CDI' }, { ticker: 'HGLG11', classe: 'fiis', setor: 'Logística', moeda: 'BRL', qtd: 1, pm: 150 }, { ticker: 'AGRO11', classe: 'fiis', setor: 'Fiagro', moeda: 'BRL', qtd: 1, pm: 10 }];
+  const movimentos = [{ data: '2026-01-10', papel: 'CDII11', qtd: 10, tipo: 'compra', preco: 90 }, { data: '2026-01-10', papel: 'HGLG11', qtd: 1, tipo: 'compra', preco: 150 }, { data: '2026-01-10', papel: 'AGRO11', qtd: 1, tipo: 'compra', preco: 10 }];
   const livroS = { linhas: [{ papel: 'CDII11', classe: 'fiis', tipo: 'RENDIMENTO', status: 'recebido', pagamento: '2026-03-15', liquido: 9 }, { papel: 'HGLG11', classe: 'fiis', tipo: 'RENDIMENTO', status: 'recebido', pagamento: '2026-03-15', liquido: 1.1 }] };
   const r = IR.montar({ dados: { dataBase: '2026-12-31', ativos, movimentos }, livroProventos: livroS, anoBase: 2026 });
-  const b = r.secoes.bens.find(x => x.ticker === 'CDII11'); assert.equal(b.grupo, null); assert.equal(b.codigo, null);
+  const b = r.secoes.bens.find(x => x.ticker === 'CDII11'); assert.equal(b.grupo, '07'); assert.equal(b.codigo, '10');
+  const g = r.secoes.bens.find(x => x.ticker === 'AGRO11'); assert.equal(g.grupo, '07'); assert.equal(g.codigo, '02');
   assert.equal(r.secoes.bens.find(x => x.ticker === 'HGLG11').grupo, '07');
   assert.ok(!r.secoes.isentos.some(x => x.ticker === 'CDII11')); assert.ok(r.secoes.isentos.some(x => x.ticker === 'HGLG11' && x.codigo === '99'));
-  assert.ok(r.avisos.some(x => /CDII11: rendimento de FI-Infra/.test(x))); assert.ok(r.avisos.some(x => /FI-Infra\/Fiagro nao confirmado/.test(x)));
+  assert.ok(r.avisos.some(x => /CDII11: rendimento de FI-Infra/.test(x))); assert.ok(!r.avisos.some(x => /(FI-Infra|Fiagro) nao confirmado/.test(x)));
 });
 test('[L18-darf] venda isolada de BTC ou Tesouro: mes pendente SEM codigo 6015; acao no mesmo ano mantem 6015 no proprio mes', () => {
   for (const classe of ['cripto', 'tesouro']) {

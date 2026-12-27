@@ -28,13 +28,13 @@ function monta({ ativos, movimentos, linhas = [], rede = false, cadastro = { ati
   return { ...f(...Object.values(env)), estado };
 }
 
-test('[L19-infra] irDados repassa setor: CDII11 (FI-Infra cadastrado como fiis) fica sem 07/03 e o rendimento fora de Isentos', async () => {
+test('[L19-infra] irDados repassa setor: CDII11 (FI-Infra cadastrado como fiis) vai a 07/10 (nao 07/03) e o rendimento fica fora de Isentos', async () => {
   const ativos = [{ ticker: 'CDII11', classe: 'fiis', setor: 'FI-Infra', tipoF: 'Papel', moeda: 'BRL', qtd: 10, pm: 90 }, { ticker: 'HGLG11', classe: 'fiis', setor: 'Logística', tipoF: 'Tijolo', moeda: 'BRL', qtd: 1, pm: 150 }];
   const movimentos = [{ data: '2026-01-10', papel: 'CDII11', qtd: 10, tipo: 'compra', preco: 90 }, { data: '2026-01-10', papel: 'HGLG11', qtd: 1, tipo: 'compra', preco: 150 }];
   const linhas = [{ papel: 'CDII11', classe: 'fiis', tipo: 'RENDIMENTO', status: 'recebido', pagamento: '2026-03-15', liquido: 9 }, { papel: 'HGLG11', classe: 'fiis', tipo: 'RENDIMENTO', status: 'recebido', pagamento: '2026-03-15', liquido: 1.1 }];
   const A = monta({ ativos, movimentos, linhas });
   const R = A.irDados(2026, await A.irCnpjs());
-  const b = R.secoes.bens.find(x => x.ticker === 'CDII11'); assert.equal(b.grupo, null); assert.equal(b.codigo, null);
+  const b = R.secoes.bens.find(x => x.ticker === 'CDII11'); assert.equal(b.grupo, '07'); assert.equal(b.codigo, '10');
   assert.equal(R.secoes.bens.find(x => x.ticker === 'HGLG11').grupo, '07');
   assert.ok(!R.secoes.isentos.some(x => x.ticker === 'CDII11'));
 });

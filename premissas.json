@@ -798,7 +798,7 @@
                       "qtd":  1,
                       "pm":  61.8,
                       "preco":  55.1,
-                      "lpa":  6.13,
+                      "lpa":  5.08,
                       "vpa":  45.79,
                       "dpa":  2.03,
                       "gIni":  0.02,
@@ -835,15 +835,15 @@
                       "subsetor":  "Minerio de Ferro",
                       "recomendacaoQual":  "AGUARDAR",
                       "porqueQual":  "AGUARDAR VALE3 PORQUE o dividendo encolheu (R$ 2,03, DY 3,7%), a divida expandida de US$ 16,4 bi esta acima dos US$ 15 bi que a empresa citou como linha para extraordinario, o guidance de minerio de 2027 (325-340 Mt) veio menor e o minerio esta em US$ 88,81/t com a oferta nova do Simandou; P/VP de 1,20 nao da margem de seguranca. Nao e Quarentena: lucro e FCF positivos, divida dentro da faixa de US$ 10-20 bi.",
-                      "fontes":  "6-K Vale 3T26 (SEC, 29/10/2026): PL dos acionistas US$ 37,618 bi, lucro atribuivel 3T26 US$ 1,255 bi, 9M26 US$ 4,523 bi, divida liquida expandida US$ 16,4 bi; release 1T26 (4T25 proforma US$ 1,464 bi); PTAX BCB 30/09/2026 R$ 5,1809; acoes 4.255,8 mi (6-K/Yahoo; a base usava 4.439 mi do Fundamentus); VPA 45,79 = US$ 8,84 x 5,18; LPA recorrente 7,29 = US$ 5,987 bi / 4.256 mi x 5,18 (ESTIMATIVA DE CONVERSAO, nao e numero de balanco; com o dolar de 23/12 seria 7,96); lpaNormalizado 6,13 = 1,255 x 4 / 4.256 x 5,18; DPA 2,03 = 1,5687 JCP + 0,4620 dividendo (ex 12/08/2026, Yahoo/B3); preco Yahoo 23/12/2026; EV/EBIT e ROIC Fundamentus 23/12/2026. NAO CONFIRMADO: roe5a 0,327 da base (vai cair com 2021-22 saindo da janela); politica formal de dividendos; cotacao de 24-26/12.",
+                      "fontes":  "CVM dados abertos (fundamentos/VALE3.json): lucro dos controladores 12m ate 30/09/2026 R$ 2,188 bi, LPA contabil R$ 0,537 (DFP 2025 v2 entregue 12/03/2026 + ITR 3T26 v2 entregue 29/10/2026); LPA reportado DFP 2016-2025 (conta 3.99.01): 2,58; 3,39; 4,95; -1,29; 5,21; 24,18; 20,67; 9,15; 7,39; 3,24, mediana 5,08 = lpa e lpaNormalizado (o contabil de 12m NAO entra: ROE 1,2% fica abaixo do gIni e o motor para; media 2021-2025 de 12,93 descartada por embutir o pico do minerio). Release Vale 3T26 e 4T25 (achado da Hematita, lido pelo CEO, nao reaberto pela mesa 03 nesta correcao): lucro atribuivel US$ mi 3T26 1.255, 9M26 4.523, 9M25 6.196, 4T25 -3.844 (impairment US$ 3,5 bi no niquel + US$ 2,8 bi de IR diferido), ano 2025 2.352, 12m US$ 679 mi. 6-K 3T26 (SEC, 29/10/2026): PL dos acionistas US$ 37,618 bi, divida liquida expandida US$ 16,4 bi; PTAX BCB 30/09/2026 R$ 5,1809; VPA 45,79 = US$ 8,84 x 5,18; acoes 4.255,8 mi; DPA 2,03 = 1,5687 JCP + 0,4620 dividendo (ex 12/08/2026, Yahoo/B3); preco Yahoo 23/12/2026; EV/EBIT e ROIC Fundamentus 23/12/2026 (fonte nao oficial; so alimentam a Formula Magica). Removidos: lpa 7,29 (estimativa de conversao cambial) e lpaNormalizado 6,13 (um trimestre anualizado). NAO CONFIRMADO: reconciliacao entre R$ 2,188 bi (CVM) e US$ 679 mi x cambio (R$ 3,52 bi); roe5a 0,327 da base (cai com 2021-22 saindo da janela); politica formal de dividendos; cotacao de 24-26/12. Advogado do Diabo (27/12/2026): ACEITO o LPA 5,08; o \"US$ 15 bi\" de divida para extraordinario nao esta no release (fonte nao oficial, nao sustenta recomendacao).",
                       "naoConfirmado":  true,
                       "status":  "Saudável",
                       "vetoAdvogado":  null,
                       "consenso":  {
                                        "tetoExposicaoPct":  3,
                                        "risco":  "temporario",
-                                       "racional":  "Mineradora de classe mundial com cobre crescendo, mas ciclica: dividendo menor, divida expandida de US$ 16,4 bi acima da linha de US$ 15 bi, minerio em US$ 88 e oferta nova do Simandou. 3%, sem zerar.",
-                                       "divergencia":  "02 e 03: 3, sem divergencia. O LPA recorrente de 7,29 e conversao cambial da 03, nao numero de balanco."
+                                       "racional":  "Mineradora de classe mundial com cobre crescendo, mas ciclica e sem margem de seguranca: preco R$ 55,10 contra preco maximo de cerca de R$ 24 (LPA normalizado R$ 5,08, mediana de 10 anos da CVM). Dividendo caiu de R$ 3,58 para R$ 2,03 por semestre (12 meses R$ 5,61, nao repetivel), minerio perto de US$ 88/t com oferta nova do Simandou e conselho agitado. Lucro e caixa positivos, divida expandida US$ 16,4 bi dentro da faixa de US$ 10-20 bi: nao e Quarentena. 3% como limite, so compra perto do teto de preco.",
+                                       "divergencia":  "02, 03 e 06: 3, sem divergencia. LPA normalizado 5,08 (mediana 10 anos da DFP, mesa 03, aceito pelo 06 em 27/12/2026); o 6,13 (trimestre anualizado) e o 7,29 (conversao cambial) foram removidos."
                                    }
                   },
                   {

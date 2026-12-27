@@ -73,11 +73,13 @@ test('[FM-07] trava de coerencia: LPA da CVM x LPA do Comite com mais de 50% de 
   assert.equal(c.resultado, 'sem dado');
 });
 
-test('[FM-08] dados reais: VALE3 = sem dado (0,537 x 6,13); PETR4 (~27%) continua nao passa; coerencia gravada nas 6 que nao ficam de fora', () => {
+test('[FM-08] dados reais: VALE3 diverge (0,537 x 5,08) mas foi conferida no RI (27/12/2026) = nao passa com ROA real e motivo; PETR4 (~27%) continua nao passa; coerencia gravada nas 6 que nao ficam de fora', () => {
   const v = saida.ativos.VALE3;
-  assert.equal(v.resultado, 'sem dado'); assert.equal(v.posicao, null);
-  assert.equal(v.coerencia.lpaFundamentos, 0.53728); assert.equal(v.coerencia.lpaComite, 6.13);
-  assert.ok(v.coerencia.diferencaPct > 1000);
+  assert.equal(v.resultado, 'nao passa'); assert.equal(v.posicao, null); assert.equal(v.roa.v, 0.12);
+  assert.equal(v.coerencia.lpaFundamentos, 0.53728); assert.equal(v.coerencia.lpaComite, 5.08);
+  assert.ok(v.coerencia.diferencaPct > 50); assert.ok(v.coerencia.conferido); assert.match(v.motivo, /release oficial da Vale/);
+  const x = require('../formula_magica_livro.js').avaliar([{ ticker: 'XXXX3', setor: 'Mineração', lucro: { v: 1 }, ativoTotal: { v: 100 }, pl: { v: 9 }, lpaFundamentos: 0.5, lpaComite: 5 }])[0];
+  assert.equal(x.resultado, 'sem dado');  // sem conferencia no RI a trava continua valendo
   const p = saida.ativos.PETR4;
   assert.equal(p.resultado, 'nao passa'); assert.equal(p.coerencia.diferencaPct, 27.4);  // |7,91 - 10,894865| / 10,894865
   ['KLBN4', 'WEGE3', 'ABEV3', 'FLRY3'].forEach((t) => { assert.equal(saida.ativos[t].resultado, 'nao passa', t); assert.ok(saida.ativos[t].coerencia.diferencaPct <= 50, t); });

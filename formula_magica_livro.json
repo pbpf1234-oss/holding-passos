@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-27T05:20:02.971Z",
+  "geradoEm": "2026-12-27T18:42:03.229Z",
   "aviso": "Só consulta: não altera nota, recomendação, Nota Final nem regra do Comitê. Independente da Fórmula Mágica do motor (ROIC + EV/EBIT, 10% da Nota Final).",
   "regras": [
     "1. Retorno sobre os ativos (ROA = lucro líquido 12 meses ÷ ativo total) de no mínimo 25%.",
@@ -139,19 +139,27 @@
       "setor": "Mineração",
       "coerencia": {
         "lpaFundamentos": 0.53728,
-        "lpaComite": 6.13,
-        "diferencaPct": 1040.9
+        "lpaComite": 5.08,
+        "diferencaPct": 845.5,
+        "conferido": "O lucro de 12 meses foi conferido no release oficial da Vale (3T26 p. 5 e 24; 4T25 p. 3 e 20; Hematita, 27/12/2026): ele é baixo de verdade por causa da baixa contábil do níquel no 4T25; o P/L do Comitê usa o lucro médio do ciclo (mediana de 10 anos)."
       },
       "pl": {
-        "v": 9,
+        "v": 10.8,
         "f": "P/L do Comitê (a.val.pl = preço ÷ LPA 12m do Comitê, carteira_dados.json)",
         "dataBase": "2026-12-26"
       },
-      "roa": null,
-      "resultado": "sem dado",
+      "roa": {
+        "v": 0.12,
+        "conta": "lucro líquido consolidado 12m ÷ ativo total",
+        "lucro": 556000000,
+        "ativoTotal": 458197000000,
+        "f": "lucro: calculado: + 2025 [dfp_cia_aberta_2025.zip > dfp_cia_aberta_DRE_con_2025.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2025-01-01 a 2025-12-31 · versao 2 · entregue em 2026-03-12] + 9m2026 [itr_cia_aberta_2026.zip > itr_cia_aberta_DRE_con_2026.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2026-01-01 a 2026-09-30 · versao 2 · entregue em 2026-10-29] - 9m2025 [itr_cia_aberta_2025.zip > itr_cia_aberta_DRE_con_2025.csv · conta 3.11 (Lucro/Prejuízo Consolidado do Período) · 2025-01-01 a 2025-09-30 · versao 1 · entregue em 2025-10-30] | ativo total: itr_cia_aberta_2026.zip > itr_cia_aberta_BPA_con_2026.csv · conta 1 (Ativo Total) · em 2026-09-30 · versao 2 · entregue em 2026-10-29",
+        "dtFim": "2026-09-30"
+      },
+      "resultado": "nao passa",
       "posicao": null,
       "desconfiar": false,
-      "motivo": "Sem dado: o lucro dos últimos 12 meses que a CVM mostra não fecha com o lucro por ação usado pelo Comitê (diferença de mais de 50%); até alguém conferir, o livro não é aplicado aqui."
+      "motivo": "Não passa: a empresa ganhou 0,12% do que tem em ativos nos últimos 12 meses; o livro exige no mínimo 25%. O lucro de 12 meses foi conferido no release oficial da Vale (3T26 p. 5 e 24; 4T25 p. 3 e 20; Hematita, 27/12/2026): ele é baixo de verdade por causa da baixa contábil do níquel no 4T25; o P/L do Comitê usa o lucro médio do ciclo (mediana de 10 anos)."
     },
     "EGIE3": {
       "ticker": "EGIE3",

@@ -7,6 +7,10 @@ const path = require('path');
 
 const ROA_MIN = 25;        // % minimo
 const COERENCIA_MAX = 50;  // % maximo de diferenca entre o LPA 12m do fundamentos e o do Comite
+// Divergencia ja conferida no documento oficial (RI): a trava nao bloqueia, o ROA real entra e o motivo explica.
+const CONFERIDO_NO_RI = {
+  VALE3: 'O lucro de 12 meses foi conferido no release oficial da Vale (3T26 p. 5 e 24; 4T25 p. 3 e 20; Hematita, 27/12/2026): ele é baixo de verdade por causa da baixa contábil do níquel no 4T25; o P/L do Comitê usa o lucro médio do ciclo (mediana de 10 anos).'
+};
 const PL_DESCONFIAR = 5;   // P/L de 5 ou menos: o livro manda desconfiar
 const SETORES_FORA = {
   'Bancos': 'banco (financeira): o livro deixa de fora financeiras',
@@ -34,7 +38,8 @@ function avaliarUm(e) {
     if (lf === 0) out.coerencia.diferencaPct = lc === 0 ? 0 : null;
     else out.coerencia.diferencaPct = rnd(Math.abs(lc - lf) / Math.abs(lf) * 100, 1);
     const dif = lf === 0 ? (lc === 0 ? 0 : Infinity) : Math.abs(lc - lf) / Math.abs(lf) * 100;
-    if (dif > COERENCIA_MAX) {
+    if (dif > COERENCIA_MAX && CONFERIDO_NO_RI[e.ticker]) out.coerencia.conferido = CONFERIDO_NO_RI[e.ticker];
+    else if (dif > COERENCIA_MAX) {
       out.pl = e.pl ? { v: typeof e.pl.v === 'number' ? e.pl.v : null, f: e.pl.f, dataBase: e.pl.dataBase } : null;
       out.roa = null;
       return Object.assign(out, { resultado: 'sem dado', posicao: null, desconfiar: false, motivo: 'Sem dado: o lucro dos últimos 12 meses que a CVM mostra não fecha com o lucro por ação usado pelo Comitê (diferença de mais de ' + COERENCIA_MAX + '%); até alguém conferir, o livro não é aplicado aqui.' });
@@ -67,7 +72,7 @@ function avaliarUm(e) {
 function avaliar(entradas) {
   const r = entradas.map(avaliarUm);
   r.filter((x) => x.resultado === 'passa').sort((a, b) => a.pl.v - b.pl.v || a.ticker.localeCompare(b.ticker)).forEach((x, i) => { x.posicao = i + 1; });
-  r.forEach((x) => { delete x._roaBruto; });
+  r.forEach((x) => { delete x._roaBruto; if (x.coerencia && x.coerencia.conferido && x.resultado !== 'sem dado') x.motivo += ' ' + x.coerencia.conferido; });
   return r;
 }
 
@@ -114,4 +119,4 @@ if (require.main === module) {
   fs.writeFileSync(path.join(__dirname, 'formula_magica_livro.json'), JSON.stringify(saida, null, 2), 'utf8');
   Object.values(saida.ativos).forEach((x) => console.log(x.ticker.padEnd(6), (x.setor || '').padEnd(18), String(x.roa ? x.roa.v : '-').padStart(7), String(x.pl && x.pl.v != null ? x.pl.v : '-').padStart(7), x.resultado, x.posicao || ''));
 }
-module.exports = { avaliar, avaliarUm, gerar, ROA_MIN, PL_DESCONFIAR, COERENCIA_MAX, SETORES_FORA };
+module.exports = { avaliar, avaliarUm, gerar, ROA_MIN, PL_DESCONFIAR, COERENCIA_MAX, CONFERIDO_NO_RI, SETORES_FORA };

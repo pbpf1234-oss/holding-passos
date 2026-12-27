@@ -57,7 +57,7 @@ Tesouro Transparente (PrecoTaxaTesouroDireto.csv), data-base 23/12/2026; ofertad
 | **ABEV3** | AGUARDAR | 5% | 14,99 / 7,62 | FCF recorrente 1,34–1,44 (sensibilidade da 03: máx. ~R$ 10–12) |
 | **EGIE3** | AGUARDAR | 4,5% | 26,19 / 12,19 | diluição de 24% (oferta de jul/26) |
 | **CMIG4** | AGUARDAR | 3,5% | 10,87 / 8,15 | usinas em regime de cotas; dívida +17% |
-| **VALE3** | AGUARDAR | 3% | 55,10 / 30,66 | guidance 2027 menor |
+| **VALE3** | AGUARDAR | 3% | 55,10 / 24,23 | guidance 2027 menor; LPA normalizado R$ 5,08 (mediana 10 anos da DFP, correção de 27/12: o 6,13 era um trimestre anualizado) |
 | **FLRY3** | AGUARDAR | 3% | 21,87 / 8,76 | ROIC 18,7% sem o ágio |
 | **ALUP4** | AGUARDAR | 2,5% | 10,51 / 5,46 | DPA recorrente 0,22 |
 | **KLBN4** | AGUARDAR, sem aporte e sem venda | 2% | 2,81 / 0,02 | 14,5% do patrimônio; DCF degenerado (ROE 0,7%) |
@@ -95,7 +95,7 @@ Os preços máximos dos especialistas de FII (ex.: HGLG11 R$ 153,56) usam P/VP e
 | ITSA4 | 12,82 | 15,49 | 13,17 | 5,85 | 17,90 | Saudável | 17,3% | 10,0 | MANTER |
 | ABEV3 | 14,99 | 8,96 | 7,62 | 8,83 | 11,61 | Saudável | -67,3% | 8,2 | MANTER |
 | BBDC3 | 13,07 | 18,27 | 14,62 | 24,15 | 31,35 | Saudável | 28,4% | 7,6 | COMPRAR |
-| VALE3 | 55,10 | 40,88 | 30,66 | 25,37 | 79,47 | Saudável | -34,8% | 5,9 | MANTER — OBSERVAÇÃO |
+| VALE3 | 55,10 | 32,30 | 24,23 | 25,37 | 72,34 | Saudável | -70,6% | 5,9 | MANTER — OBSERVAÇÃO |
 | EGIE3 | 26,19 | 15,24 | 12,19 | 18,33 | 26,48 | Saudável | -71,9% | 8,8 | MANTER |
 | FLRY3 | 21,87 | 10,95 | 8,76 | 12,02 | 18,06 | Saudável | -99,7% | 7,1 | MANTER |
 | PSSA3 | 40,41 | 39,78 | 33,81 | 50,00 | 50,64 | Saudável | -1,6% | 8,8 | MANTER |

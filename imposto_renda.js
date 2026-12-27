@@ -27,13 +27,17 @@
     etfs: { grupo: null, codigo: null, candidato: '07/06 (indicado pelo Leao e pelo print do Investidor10 que o dono mandou; vale se o fundo for "entidade de investimento": confirme no informe de rendimentos do administrador antes de declarar)' },
     etfsExterior: { grupo: null, codigo: null, candidato: '07/99 (indicado pelo Fisco e pelo print do Investidor10 que o dono mandou; um texto oficial cita 04/99: confirme antes de declarar)' },
     tesouro: { grupo: '04', codigo: '02' }, cripto: { grupo: '08', codigo: '01' },
-    fiInfra: { grupo: null, codigo: null, candidato: null }   // FI-Infra/Fiagro (cadastrados como fiis): sem confirmacao dupla ainda
+    // 27/12/2026: Leao (tributario_2026-12-27_codigos.md) e Fisco (etapa 2, 26/12) confirmaram de forma independente na mesma fonte
+    // (tipoBens.xml e AjudaIRPF p. 184/192 do programa IRPF 2026 v1.5): Fiagro 07/02 e FI-Infra 07/10. A ficha do rendimento do FI-Infra segue a conferir.
+    fiInfra: { grupo: '07', codigo: '10' }, fiagro: { grupo: '07', codigo: '02' }
   };
   // Nomes oficiais (programa IRPF 2026 v1.5, lib/resources/tipoBens.xml, COL5 = grupo e COL2 = codigo; conferido em 26/12/2026).
   // So para os codigos confirmados acima: codigo "a conferir" nao ganha nome, para nao parecer confirmado.
   const NOME_GRUPO = { '01': 'Bens Imóveis', '02': 'Bens Móveis', '03': 'Participações Societárias', '04': 'Aplicações e Investimentos', '05': 'Créditos', '06': 'Depósito à Vista e Numerário', '07': 'Fundos', '08': 'Criptoativos', '99': 'Outros Bens e Direitos' };
   const NOME_CODIGO = { '03/01': 'Ações (inclusive as listadas em bolsa)', '04/02': 'Títulos públicos e privados sujeitos à tributação (Tesouro Direto, CDB, RDB e Outros)', '07/03': 'Fundos de Investimento Imobiliário (FII) - Lei 8.668/1993', '08/01': 'Criptoativo Bitcoin - BTC' };
-  const ehInfra = a => !!a && a.classe === 'fiis' && /infra|fiagro/i.test(String(a.setor || '') + ' ' + String(a.tipo || ''));
+  const txtFii = a => String(a.setor || '') + ' ' + String(a.tipo || '');
+  const ehFiagro = a => !!a && a.classe === 'fiis' && /fiagro/i.test(txtFii(a));
+  const ehInfra = a => !!a && a.classe === 'fiis' && !ehFiagro(a) && /infra/i.test(txtFii(a));
   const CODIGOS_RENDA = { dividendo: { codigo: '09' }, fii: { codigo: '99' }, jcp: { codigo: '10' } };
   const LIMITE_ISENCAO_MES = 20000;
 
@@ -109,9 +113,9 @@
       if (!(q31 > 0) && !(q > 0)) continue;
       if (q31 === 0 && !(q > 0)) continue;
       if (custo31 == null && a.moeda !== 'USD') av(`${a.ticker}: sem preco medio na base - custo de 31/12/${anoBase} nao calculado.`);
-      const chaveCod = a.classe === 'etfs' && a.moeda === 'USD' ? 'etfsExterior' : ehInfra(a) ? 'fiInfra' : a.classe, cc = cod[chaveCod] || { grupo: null, codigo: null };
+      const chaveCod = a.classe === 'etfs' && a.moeda === 'USD' ? 'etfsExterior' : ehFiagro(a) ? 'fiagro' : ehInfra(a) ? 'fiInfra' : a.classe, cc = cod[chaveCod] || { grupo: null, codigo: null };
       const cnpj = cnpjs[a.ticker] || null;
-      if (!cc.grupo || !cc.codigo) av(`Grupo/codigo de Bens e Direitos de ${chaveCod === 'etfsExterior' ? 'ETF no exterior' : chaveCod === 'fiInfra' ? 'FI-Infra/Fiagro' : a.classe === 'etfs' ? 'ETF da B3' : a.classe} nao confirmado na fonte oficial da Receita${cc.candidato ? ' (candidato ' + cc.candidato + ')' : ''} - confira no programa IRPF e informe em opcoes.codigos.`);
+      if (!cc.grupo || !cc.codigo) av(`Grupo/codigo de Bens e Direitos de ${chaveCod === 'etfsExterior' ? 'ETF no exterior' : chaveCod === 'fiInfra' ? 'FI-Infra' : chaveCod === 'fiagro' ? 'Fiagro' : a.classe === 'etfs' ? 'ETF da B3' : a.classe} nao confirmado na fonte oficial da Receita${cc.candidato ? ' (candidato ' + cc.candidato + ')' : ''} - confira no programa IRPF e informe em opcoes.codigos.`);
       if ((a.classe === 'acoes' || a.classe === 'fiis' || a.classe === 'etfs') && !cnpj && a.moeda !== 'USD') av(`${a.ticker}: CNPJ nao informado (mapa cnpjs).`);
       const nome = a.nome || a.ticker;
       const disc = `${qtdTxt(q31 != null ? q31 : q)} ${NOME_CLASSE[a.classe]} ${a.ticker} - ${nome}` + (cnpj ? `, CNPJ ${cnpj}` : '') +
@@ -136,7 +140,7 @@
       const v = l.liquido != null ? l.liquido : null;
       if (v == null) { av(`${l.papel}: provento de ${l.pagamento} sem valor liquido - fora dos totais.`); continue; }
       if (l.tipo === 'JCP') { if (l.liquidoEstimado) jcpEstimado = true; acum(exclusiva, l, codR.jcp, 'Juros sobre capital proprio (valor liquido)', v); }
-      else if (l.tipo === 'RENDIMENTO' && l.classe === 'fiis' && ehInfra(ativos.find(a => a.ticker === l.papel))) av(`${l.papel}: rendimento de FI-Infra/Fiagro - ficha e codigo ainda nao confirmados pelos dois especialistas: fora dos totais, confira no informe do administrador.`);
+      else if (l.tipo === 'RENDIMENTO' && l.classe === 'fiis' && (x => ehInfra(x) || ehFiagro(x))(ativos.find(a => a.ticker === l.papel))) av(`${l.papel}: rendimento de FI-Infra/Fiagro - a ficha do rendimento ainda nao foi confirmada pelos dois especialistas (o codigo do bem ja foi: FI-Infra 07/10, Fiagro 07/02): fora dos totais, confira no informe do administrador.`);
       else if (l.tipo === 'RENDIMENTO' && l.classe === 'fiis') acum(isentos, l, codR.fii, 'Rendimentos de FII', v);
       else if (l.tipo === 'DIVIDENDO' && (ativos.find(a => a.ticker === l.papel) || {}).moeda === 'USD') av(`${l.papel}: dividendo de ativo no exterior NAO e isento: declare no proprio bem (Bens e Direitos, quadro "Aplicacao Financeira", campo Rendimento) - 15% no ajuste anual (Lei 14.754/2023).`);
       else if (l.tipo === 'DIVIDENDO' && (l.classe === 'acoes' || (ativos.find(a => a.ticker === l.papel) || {}).classe === 'acoes')) acum(isentos, l, codR.dividendo, 'Lucros e dividendos recebidos', v);

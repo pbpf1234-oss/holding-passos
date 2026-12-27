@@ -1,5 +1,5 @@
 {
-    "versao":  "2026-12-26T17:25:15-03:00",
+    "versao":  "2026-12-27T15:41:00-03:00",
     "dataBase":  "2026-12-26",
     "aviso":  "Comite Mensal de 01/12/2026: LPA/ROE/DPA recalibrados com os resultados do 3T26 (fontes: noticias); VPA e varios DPA de 12m NAO confirmados nos RIs (mantidos do comite anterior). FIIs: informes de ago-out/2026 via noticias. Confirmar nos RIs/FundosNet antes de qualquer compra.",
     "fx":  5.6487,
@@ -1238,7 +1238,7 @@
                                      "grupo":  "acoes",
                                      "notaPeso":  2.89,
                                      "classeAtual":  37,
-                                     "classeAlvo":  3.4,
+                                     "classeAlvo":  3.5,
                                      "carteiraAtual":  14.9,
                                      "carteiraAlvo":  1.2,
                                      "tetoExposicao":  2
@@ -1430,7 +1430,7 @@
                                      "grupo":  "acoes",
                                      "notaPeso":  6.91,
                                      "classeAtual":  14.3,
-                                     "classeAlvo":  8.2,
+                                     "classeAlvo":  8.3,
                                      "carteiraAtual":  5.7,
                                      "carteiraAlvo":  2.9,
                                      "tetoExposicao":  3.5
@@ -2009,7 +2009,7 @@
                                      "grupo":  "acoes",
                                      "notaPeso":  7.41,
                                      "classeAtual":  3.4,
-                                     "classeAlvo":  8.8,
+                                     "classeAlvo":  8.9,
                                      "carteiraAtual":  1.4,
                                      "carteiraAlvo":  3.1,
                                      "tetoExposicao":  7
@@ -2395,7 +2395,7 @@
                                      "grupo":  "acoes",
                                      "notaPeso":  8.21,
                                      "classeAtual":  2.9,
-                                     "classeAlvo":  9.7,
+                                     "classeAlvo":  9.8,
                                      "carteiraAtual":  1.2,
                                      "carteiraAlvo":  3.4,
                                      "tetoExposicao":  3.5
@@ -2414,9 +2414,9 @@
                        "preco":  55.1,
                        "nota":  5.9,
                        "notaMax":  10,
-                       "teto":  25.37,
-                       "justo":  40.88,
-                       "graham":  79.47,
+                       "teto":  24.23,
+                       "justo":  32.3,
+                       "graham":  72.34,
                        "bazin":  25.37,
                        "d12":  2.03,
                        "dy":  3.7,
@@ -2431,32 +2431,32 @@
                                                      "ke":  0.15,
                                                      "gIni":  0.02,
                                                      "g":  0.03,
-                                                     "roe12m":  0.1339,
+                                                     "roe12m":  0.1109,
                                                      "roe5a":  0.327,
-                                                     "lpa":  6.13,
+                                                     "lpa":  5.08,
                                                      "vpa":  45.79,
                                                      "dpa":  2.03,
                                                      "yBazin":  8
                                                  },
-                                   "dcf":  40.88,
-                                   "pvFluxos":  28.21,
-                                   "pvTerminal":  12.67,
+                                   "dcf":  32.3,
+                                   "pvFluxos":  22.43,
+                                   "pvTerminal":  9.87,
                                    "pesoTerminal":  31,
                                    "fluxos":  [
-                                                  5.318,
-                                                  5.425,
-                                                  5.533,
-                                                  5.644,
-                                                  5.757,
-                                                  5.78,
-                                                  5.813,
-                                                  5.856,
-                                                  5.908,
-                                                  5.97
+                                                  4.247,
+                                                  4.332,
+                                                  4.419,
+                                                  4.507,
+                                                  4.598,
+                                                  4.595,
+                                                  4.6,
+                                                  4.611,
+                                                  4.628,
+                                                  4.652
                                               ],
                                    "alertaDados":  null,
                                    "naoConfirmado":  true,
-                                   "fontes":  "6-K Vale 3T26 (SEC, 29/10/2026): PL dos acionistas US$ 37,618 bi, lucro atribuivel 3T26 US$ 1,255 bi, 9M26 US$ 4,523 bi, divida liquida expandida US$ 16,4 bi; release 1T26 (4T25 proforma US$ 1,464 bi); PTAX BCB 30/09/2026 R$ 5,1809; acoes 4.255,8 mi (6-K/Yahoo; a base usava 4.439 mi do Fundamentus); VPA 45,79 = US$ 8,84 x 5,18; LPA recorrente 7,29 = US$ 5,987 bi / 4.256 mi x 5,18 (ESTIMATIVA DE CONVERSAO, nao e numero de balanco; com o dolar de 23/12 seria 7,96); lpaNormalizado 6,13 = 1,255 x 4 / 4.256 x 5,18; DPA 2,03 = 1,5687 JCP + 0,4620 dividendo (ex 12/08/2026, Yahoo/B3); preco Yahoo 23/12/2026; EV/EBIT e ROIC Fundamentus 23/12/2026. NAO CONFIRMADO: roe5a 0,327 da base (vai cair com 2021-22 saindo da janela); politica formal de dividendos; cotacao de 24-26/12.",
+                                   "fontes":  "CVM dados abertos (fundamentos/VALE3.json): lucro dos controladores 12m ate 30/09/2026 R$ 2,188 bi, LPA contabil R$ 0,537 (DFP 2025 v2 entregue 12/03/2026 + ITR 3T26 v2 entregue 29/10/2026); LPA reportado DFP 2016-2025 (conta 3.99.01): 2,58; 3,39; 4,95; -1,29; 5,21; 24,18; 20,67; 9,15; 7,39; 3,24, mediana 5,08 = lpa e lpaNormalizado (o contabil de 12m NAO entra: ROE 1,2% fica abaixo do gIni e o motor para; media 2021-2025 de 12,93 descartada por embutir o pico do minerio). Release Vale 3T26 e 4T25 (achado da Hematita, lido pelo CEO, nao reaberto pela mesa 03 nesta correcao): lucro atribuivel US$ mi 3T26 1.255, 9M26 4.523, 9M25 6.196, 4T25 -3.844 (impairment US$ 3,5 bi no niquel + US$ 2,8 bi de IR diferido), ano 2025 2.352, 12m US$ 679 mi. 6-K 3T26 (SEC, 29/10/2026): PL dos acionistas US$ 37,618 bi, divida liquida expandida US$ 16,4 bi; PTAX BCB 30/09/2026 R$ 5,1809; VPA 45,79 = US$ 8,84 x 5,18; acoes 4.255,8 mi; DPA 2,03 = 1,5687 JCP + 0,4620 dividendo (ex 12/08/2026, Yahoo/B3); preco Yahoo 23/12/2026; EV/EBIT e ROIC Fundamentus 23/12/2026 (fonte nao oficial; so alimentam a Formula Magica). Removidos: lpa 7,29 (estimativa de conversao cambial) e lpaNormalizado 6,13 (um trimestre anualizado). NAO CONFIRMADO: reconciliacao entre R$ 2,188 bi (CVM) e US$ 679 mi x cambio (R$ 3,52 bi); roe5a 0,327 da base (cai com 2021-22 saindo da janela); politica formal de dividendos; cotacao de 24-26/12. Advogado do Diabo (27/12/2026): ACEITO o LPA 5,08; o \"US$ 15 bi\" de divida para extraordinario nao esta no release (fonte nao oficial, nao sustenta recomendacao).",
                                    "margemExigida":  25,
                                    "buffett":  {
                                                    "nota":  6,
@@ -2473,19 +2473,19 @@
                                                    "recomendacaoQualitativa":  "AGUARDAR",
                                                    "porque":  "AGUARDAR VALE3 PORQUE o dividendo encolheu (R$ 2,03, DY 3,7%), a divida expandida de US$ 16,4 bi esta acima dos US$ 15 bi que a empresa citou como linha para extraordinario, o guidance de minerio de 2027 (325-340 Mt) veio menor e o minerio esta em US$ 88,81/t com a oferta nova do Simandou; P/VP de 1,20 nao da margem de seguranca. Nao e Quarentena: lucro e FCF positivos, divida dentro da faixa de US$ 10-20 bi."
                                                },
-                                   "scoreVal":  4.59,
+                                   "scoreVal":  0.32,
                                    "scoreBazin":  0,
                                    "scoreMagica":  9,
-                                   "notaFinal":  5.09,
-                                   "precoMaxCompra":  30.66,
-                                   "teto":  25.37,
+                                   "notaFinal":  4.24,
+                                   "precoMaxCompra":  24.23,
+                                   "teto":  24.23,
                                    "dy":  3.7,
-                                   "margem":  -34.8,
-                                   "pl":  9,
+                                   "margem":  -70.6,
+                                   "pl":  10.8,
                                    "pvp":  1.2,
                                    "bazin":  25.37,
-                                   "graham":  79.47,
-                                   "margemGraham":  30.7,
+                                   "graham":  72.34,
+                                   "margemGraham":  23.8,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -2560,7 +2560,7 @@
                                    "motivos":  [
                                                    "nota abaixo de 7",
                                                    "acima do teto Bazin R$ 25,37",
-                                                   "sem margem de segurança de 25% no DCF (máx. R$ 30,66)"
+                                                   "sem margem de segurança de 25% no DCF (máx. R$ 24,23)"
                                                ],
                                    "margemBazin":  -53.9,
                                    "dcfValido":  true,
@@ -2580,18 +2580,18 @@
                                    "consenso":  {
                                                     "tetoExposicaoPct":  3,
                                                     "risco":  "temporario",
-                                                    "racional":  "Mineradora de classe mundial com cobre crescendo, mas ciclica: dividendo menor, divida expandida de US$ 16,4 bi acima da linha de US$ 15 bi, minerio em US$ 88 e oferta nova do Simandou. 3%, sem zerar.",
-                                                    "divergencia":  "02 e 03: 3, sem divergencia. O LPA recorrente de 7,29 e conversao cambial da 03, nao numero de balanco."
+                                                    "racional":  "Mineradora de classe mundial com cobre crescendo, mas ciclica e sem margem de seguranca: preco R$ 55,10 contra preco maximo de cerca de R$ 24 (LPA normalizado R$ 5,08, mediana de 10 anos da CVM). Dividendo caiu de R$ 3,58 para R$ 2,03 por semestre (12 meses R$ 5,61, nao repetivel), minerio perto de US$ 88/t com oferta nova do Simandou e conselho agitado. Lucro e caixa positivos, divida expandida US$ 16,4 bi dentro da faixa de US$ 10-20 bi: nao e Quarentena. 3% como limite, so compra perto do teto de preco.",
+                                                    "divergencia":  "02, 03 e 06: 3, sem divergencia. LPA normalizado 5,08 (mediana 10 anos da DFP, mesa 03, aceito pelo 06 em 27/12/2026); o 6,13 (trimestre anualizado) e o 7,29 (conversao cambial) foram removidos."
                                                 }
                                },
                        "badge":  "AGUARDAR",
                        "pesos":  {
                                      "grupo":  "acoes",
-                                     "notaPeso":  5.09,
+                                     "notaPeso":  4.24,
                                      "classeAtual":  2.4,
-                                     "classeAlvo":  6,
+                                     "classeAlvo":  5.1,
                                      "carteiraAtual":  1,
-                                     "carteiraAlvo":  2.1,
+                                     "carteiraAlvo":  1.8,
                                      "tetoExposicao":  3
                                  }
                    },
@@ -2784,7 +2784,7 @@
                                      "classeAtual":  2.3,
                                      "classeAlvo":  5,
                                      "carteiraAtual":  0.9,
-                                     "carteiraAlvo":  1.7,
+                                     "carteiraAlvo":  1.8,
                                      "tetoExposicao":  4.5
                                  }
                    },
@@ -3167,7 +3167,7 @@
                                      "grupo":  "acoes",
                                      "notaPeso":  7.69,
                                      "classeAtual":  1.8,
-                                     "classeAlvo":  9.1,
+                                     "classeAlvo":  9.2,
                                      "carteiraAtual":  0.7,
                                      "carteiraAlvo":  3.2,
                                      "tetoExposicao":  4
@@ -3360,9 +3360,9 @@
                                      "grupo":  "acoes",
                                      "notaPeso":  7.58,
                                      "classeAtual":  1.8,
-                                     "classeAlvo":  9,
+                                     "classeAlvo":  9.1,
                                      "carteiraAtual":  0.7,
-                                     "carteiraAlvo":  3.1,
+                                     "carteiraAlvo":  3.2,
                                      "tetoExposicao":  2
                                  }
                    },
@@ -3552,9 +3552,9 @@
                                      "grupo":  "acoes",
                                      "notaPeso":  7.34,
                                      "classeAtual":  1.6,
-                                     "classeAlvo":  8.7,
+                                     "classeAlvo":  8.8,
                                      "carteiraAtual":  0.6,
-                                     "carteiraAlvo":  3,
+                                     "carteiraAlvo":  3.1,
                                      "tetoExposicao":  5
                                  }
                    },
@@ -3744,9 +3744,9 @@
                                      "grupo":  "acoes",
                                      "notaPeso":  6.37,
                                      "classeAtual":  1.4,
-                                     "classeAlvo":  7.5,
+                                     "classeAlvo":  7.6,
                                      "carteiraAtual":  0.6,
-                                     "carteiraAlvo":  2.6,
+                                     "carteiraAlvo":  2.7,
                                      "tetoExposicao":  3
                                  }
                    },
@@ -3938,7 +3938,7 @@
                                      "grupo":  "acoes",
                                      "notaPeso":  4.26,
                                      "classeAtual":  0.9,
-                                     "classeAlvo":  5,
+                                     "classeAlvo":  5.1,
                                      "carteiraAtual":  0.4,
                                      "carteiraAlvo":  1.8,
                                      "tetoExposicao":  2.5
