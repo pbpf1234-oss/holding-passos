@@ -3646,10 +3646,27 @@
    ],
    "leitura": [],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "RBVA11-fii-2026-07",
+    "ticker": "RBVA11",
+    "data": "2026-12-28",
+    "revisao": "2026-12-28T22:41:13.688Z",
+    "veredito": "NEGATIVO",
+    "manchete": "RBVA11 jul/26: resultado R$ 0,088 com multa do Santander; recorrente ~R$ 0,068; laudo cai 35% nos imóveis vagos e 20% nos do Santander; WAULT 5,9 anos; cota R$ 8,94",
+    "acao": "AGUARDAR",
+    "resumoAviso": "Evolução do RBVA11 (abr a jul/26): o fundo paga R$ 0,09 e gera ~R$ 0,066 a 0,068 por cota de aluguel; o resto vem de multa de inquilino que sai e de venda de imóvel. A gestão já avisou que o recorrente do 2S26 será ~R$ 0,062 (até ~R$ 0,075). Comprou R$ 192 mi em imóveis a ~11%, mas o laudo de julho cortou os vagos em 35% e os do Santander em 20%, e a dívida subiu de 10,7% para ~11,8% do PL. Maior furo: rentabilidade 'acumulada 2026' mostrada com base errada por 3 meses. Risco real de corte do R$ 0,09; sem sinal de calote nem de quebra.",
+    "texto": "1) O QUE ACONTECEU: relatório gerencial de jul/26 (FNET 1294479, entregue em 14/08; li as 30 páginas) e informe mensal (FNET 1294316). Resultado R$ 0,088/cota (R$ 14,52 mi), rendimento R$ 0,09 (p.6 e 10). A DRE inclui R$ 2,75 mi de multa (2ª parcela do Santander/Santo André) e R$ 0,58 mi de lucro de venda (p.10). Nova locação: Geo Cosméticos em Centro Jundiaí, 2.988 m², 10 anos até jul/2036, IPCA, sem obra do fundo, mas o início depende da saída do Santander (p.6). **Reavaliação pela Binswanger (p.7 e 8):** ativos que já estavam em 2025 variaram +0,02%; Caixa +14,5%, Cogna +7,4%, GPA +3,1%, Assaí +0,2%; imóveis vagos −35,2%, ativos do Santander −20,5%, Pernambucanas −1,7%. A área dos imóveis foi revisada de forma 'cadastral'. Guidance repetido: R$ 0,09 mantido; recorrente do 2S26 ~R$ 0,062, até ~R$ 0,075 (p.9).\n2) BOM OU RUIM: ruim. Bom: laudo estável no total, Caixa e Cogna valorizadas, nova locação de 10 anos, vendas a receber de R$ 24,65 mi (R$ 16,66 mi no 2S26, p.8). Ruim: o laudo reconhece que vago e Santander valem bem menos, a cota R$ 8,94 (P/VP 0,84, cálculo do Esquina contra VP de R$ 10,67) desconta risco de corte, e WAULT caiu de 6,5 para 5,9 anos (p.5).\n3) O QUE INFLUENCIA: rendimento (corte), vacância (7,1%, p.5), crédito do Santander (que está saindo), Caixa (maior locatária), dívida.\n4) COMPARAÇÃO jul/26 · jun/26 · jul/25: resultado/cota 0,088 · 0,070 · 0,080 (jul/25 do gráfico da p.10 do relatório de abr/26); rendimento 0,09 nos três; receita de locação R$ 14,17 mi · R$ 14,06 mi; recorrente jul = 14,52 − 2,75 − 0,58 = R$ 11,19 mi ÷ 165,3 mi = R$ 0,068 (cálculo do Esquina), cobertura de 75%; despesas R$ 3,44 mi · R$ 3,47 mi. Acumulado do ano 0,745 contra 0,720 pagos (+0,025, caiu de +0,049 em mai). Vacância física 7,1% · 6,9% · não informa jul/25; inquilinos 29 · 28. DY 12,1% (cota R$ 8,94), valor de mercado R$ 1,47 bi, PL R$ 1,76 bi, cota patrimonial R$ 10,67 (p.5 e 12). Dívida: CRIs R$ 207,9 mi = 11,79% do PL (p.21; informe mensal R$ 208,4 mi). Informe mensal: aluguéis a receber R$ 20,8 mi, vendas a receber R$ 23,2 mi. Rentabilidade da cota: −0,89% no mês, −9,88% em 2026 contra IFIX +1,14% (p.13). Inadimplência: o relatório de jul não informa (o de jun trouxe Goodbe, 0,25% da receita).\n5) O RENDIMENTO CORRE RISCO? Sim: ~R$ 0,068 recorrente contra R$ 0,09; para sustentar o pago no 2S26 a gestão precisa de ~R$ 4,6 mi por mês de ganho de venda (diferença 0,09 − 0,062 × 165,3 mi de cotas; cálculo do Esquina), ou ~R$ 28 mi no semestre. Há R$ 16,66 mi de parcelas de venda já contratadas para o 2S26 (p.8), mas isso é caixa de vendas passadas. Furos: (a) o quadro 'Acumulado 2026' de abr, mai e jun partia de R$ 7,51, 7,51 e 7,44 (+31,28%, +27,02%, +21,23%) e o de jul parte de R$ 9,82 (−9,88%); (b) o resultado de mar/26 teve R$ 0,305 mi movidos de aluguel para lucro de venda entre os relatórios de abr e mai, sem explicação; (c) o texto da p.21 diz que o Estácio entrou em maio e a nota diz junho.\nCONCLUSÃO: aguardar. A gestão é transparente sobre o recorrente, o ativo é barato por m², mas o rendimento de R$ 0,09 só se sustenta com venda de imóvel.",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1294316&cvm=true"
+    ],
+    "origem": "especialista",
+    "autor": "Esquina",
+    "advogado": "RBVA11: concordo com AGUARDAR e com o teto de 1%; o risco é maior do que o 'ainda não' sugere. (1) O recorrente ficou em ~0,066 a 0,074 contra 0,09 pago em todos os meses: cobertura de ~75%. O resto é venda e multa de quem sai (25% do resultado do 1S26), que acaba. Em nov o acumulado do 2S já estava negativo (-0,028, memória) e o guidance do 2S26 é ~0,062. O corte para perto de 0,07 no 1S27 é o cenário base. (2) O gatilho de 0,075 exige alta de ~10% no recorrente com vacância de 6,5% subindo a 9,0% em nov. Gerencial (6,9%) e informe (4,9%) discordam. (3) Santander: saída de Santo André, avisos de desocupação e laudo cortando os ativos dele em 20,5%; educação (Cogna) sobe a 29% da receita. (4) CRIs do GPA (R$ 155 mi) com lastro em aluguel do GPA: o relatório diz 'não vislumbramos risco' sem citar a recuperação extrajudicial. É o ponto mais grave e esquecido. (5) Emissão a ~R$ 10,58 com cota a R$ 9,11 a 9,63 e quadros 'acumulado 2026' com base errada (+31% contra -9,9% real) reduzem a confiança. Decisão sugerida: AGUARDAR, teto 1%, sem aumento antes do guidance do 1S27 e de posição clara da gestora sobre o GPA."
+   },
    "atualizadoEm": "2026-12-26T19:15:33.502Z",
-   "avisadoEm": "2026-12-26T19:19:33.496Z"
+   "avisadoEm": "2026-12-26T19:19:33.496Z",
+   "analisadoEm": "2026-12-28T22:41:57.022Z"
   },
   {
    "id": "RBVA11-fii-2026-06",
@@ -3914,9 +3931,9 @@
    "analisadoEm": "2026-12-28T22:35:59.624Z"
   }
  ],
- "atualizadoEm": "2026-12-28T22:35:59.624Z",
+ "atualizadoEm": "2026-12-28T22:41:57.022Z",
  "ultimaVarredura": {
-  "em": "2026-12-28T22:35:59.624Z",
+  "em": "2026-12-28T22:41:57.022Z",
   "ativos": 25,
   "falhas": []
  },
