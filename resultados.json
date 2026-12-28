@@ -583,7 +583,8 @@
   "fnet:1414583": "2026-12-26",
   "fnet:1414672": "2026-12-26",
   "fnet:1414859": "2026-12-26",
-  "fnet:1421294": "2026-12-28"
+  "fnet:1421294": "2026-12-28",
+  "rad:1604856v2": "2026-12-28"
  },
  "ultimoInforme": {
   "RBVA11": {
@@ -649,6 +650,43 @@
  },
  "itens": [
   {
+   "id": "BBDC3-com-1604856",
+   "ticker": "BBDC3",
+   "classe": "acoes",
+   "tipo": "provento",
+   "nome": "Aviso de proventos",
+   "relevancia": "media",
+   "categoria": "Relatório Proventos",
+   "tipoDoc": " - ",
+   "assunto": "-",
+   "protocolo": "1604856",
+   "periodo": "2026-12-28",
+   "rotulo": "28/12/2026",
+   "detectadoEm": "2026-12-28T18:52:23.613Z",
+   "atualizadoEm": "2026-12-28T18:52:23.613Z",
+   "docs": [
+    {
+     "chave": "rad:1604856v2",
+     "tipo": "provento",
+     "nome": "Aviso de proventos",
+     "assunto": "-",
+     "entregaEm": "2026-12-28T15:11:00-03:00",
+     "fonte": "CVM (RAD)",
+     "protocolo": "1604856",
+     "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1604856",
+     "linkCvm": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1604856&numSequencia=1129562&numVersao=2",
+     "rotuloLink": "Documento",
+     "texto": "resultados_textos/BBDC3-com-1604856__rad_1604856v2.txt"
+    }
+   ],
+   "leitura": [
+    "Data Aprovação Ultimo dia de negociação com Direitos 16/12/2026 28/12/2026"
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null
+  },
+  {
    "id": "HGLG11-fii-2026-10",
    "ticker": "HGLG11",
    "classe": "fiis",
@@ -675,10 +713,29 @@
     "Considerando as movimentações mapeadas, projetamos que a vacância física se eleve para 3,9% em jan/27."
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "HGLG11-fii-2026-10",
+    "ticker": "HGLG11",
+    "data": "2026-12-28",
+    "revisao": "2026-12-28T15:05-03:00",
+    "veredito": "NEUTRO",
+    "manchete": "HGLG11 out/26: pagou R$ 1,17 com resultado de R$ 1,09, dívida foi a 15,1% e vacância projetada a 3,9%; reserva de R$ 0,57 cobre a diferença",
+    "acao": "SEGUIR APORTANDO PELO MOTOR",
+    "texto": "1) O QUE ACONTECEU: relatório de out/26 (versão 2 no Fundos.NET, entregue em 28/12; o documento não diz o que mudou). Resultado de R$ 1,09/cota e rendimento de R$ 1,17 (p.5 e 10); R$ 0,06 veio de venda de FIIs, que não se repete (p.5). A StockTech saiu de Extrema II e a vacância física foi a 2,9% (p.5). O fundo emitiu R$ 502,9 mi em CRI (dívida em título imobiliário) a CDI + 1,8%, com vencimento único em 2031, para pagar parcelas de imóveis e obras; a alavancagem (dívida sobre o patrimônio) saltou de 8,7% para 15,1% (p.5, 6 e 13). A Colliers reavaliou os imóveis em +1,67% (p.8).\n2) BOM OU RUIM: neutro. Bom: aluguel do mês subiu de R$ 1,12 para R$ 1,23/cota (p.10; parte pode ser o repasse de Simões Filho adiado em setembro, set p.5, o fundo não separa), reavaliação positiva e Itupeva G400 com 99,8% da obra (p.22). Ruim: pagou mais do que ganhou, dívida maior e atrelada ao CDI com Selic de 13,75% (p.3) e novas saídas de inquilinos marcadas.\n3) O QUE INFLUENCIA: rendimento (juros do CRI novo pesam a partir de nov); vacância (sobe); emissão (a 12ª seguia em andamento, p.4); dívida (passou do meu gatilho de 15%, mas no relatório de nov/26 já caiu para 12,5%, FNET 1407904 p.4); tese intacta (88% dos aluguéis corrigidos pelo IPCA, p.15).\n4) COMPARAÇÃO out/26 · set/26 · out/25: receita total/cota 1,36 · 1,18 · 1,21; resultado/cota 1,09 · 0,89 · 0,95; rendimento 1,17 · 1,17 · 1,10; reserva 0,57 · 0,65 · 0,35; vacância física 2,9% · 2,7% · 2,8%; financeira 3,2% · 3,0% · 3,1% (out/26 p.6 e 10; set/26 p.6 e 9; out/25 p.4, 5 e 10). Inadimplência: o fundo não informa (procurado nos três relatórios inteiros). Contra set: resultado melhor, vacância e reserva piores. Contra out/25: melhor por cota, com 35% mais cotas (45,6 mi x 33,8 mi, p.2).\n5) O RENDIMENTO CORRE RISCO? Faltaram R$ 0,08/cota (1,17 - 1,09). Sem receitas e despesas não recorrentes o resultado foi R$ 1,03 (p.10). A reserva de R$ 0,57 cobre uns 7 meses dessa diferença (conta do Rota). Vacância projetada: 3,9% em jan/27 (p.20; era 3,5% no relatório de set). Pode baixar o rendimento: juros do CRI, saídas em Goiânia, Cone G06, São José, Ribeirão Preto, Osasco e Serra (p.20), guidance de R$ 1,17 só até dez/26 (p.5) e a fusão com o LVBI, com 25,2% mais cotas e renda menor por cota (FNET 1411895). Alívio: nov/26 teve resultado de R$ 1,31 e reserva de R$ 0,69 (FNET 1407904 p.10).",
+    "cerrado": "não reavaliado",
+    "advogado": "Especialista de logística (Rota); mesa 04 e Advogado do Diabo não acionados (comunicado mensal, regra 4b), salvo se a ação for LEVAR AO COMITÊ",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1421294&cvm=true",
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1348097&cvm=true",
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1040223&cvm=true",
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407904&cvm=true",
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1411895&cvm=true"
+    ]
+   },
    "atualizadoEm": "2026-12-28T17:49:36.256Z",
-   "avisadoEm": "2026-12-28T17:50:11.557Z"
+   "avisadoEm": "2026-12-28T17:50:11.557Z",
+   "analisadoEm": "2026-12-28T18:52:23.613Z"
   },
   {
    "id": "ALZR11-fii-2026-08",
@@ -2901,9 +2958,9 @@
    "avisadoEm": "2026-12-26T19:19:33.315Z"
   }
  ],
- "atualizadoEm": "2026-12-28T17:49:36.256Z",
+ "atualizadoEm": "2026-12-28T18:52:23.613Z",
  "ultimaVarredura": {
-  "em": "2026-12-28T17:49:36.256Z",
+  "em": "2026-12-28T18:52:23.613Z",
   "ativos": 25,
   "falhas": []
  },
