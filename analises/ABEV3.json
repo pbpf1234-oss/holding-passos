@@ -160,7 +160,7 @@
   "receitaPorNegocio": [
     {
       "nome": "Cerveja no Brasil",
-      "pct": 47.0,
+      "pct": 47,
       "fonte": "Release de Resultados do 3T26 da Ambev, PDF do site de RI (29/10/2026), p. 23, 'Informação financeira segmentada' (receita líquida do 3T26: R$ 10.138,9 mi de R$ 21.594,6 mi)"
     },
     {
@@ -332,6 +332,42 @@
         "Ata 07/10/2026 (2 p.)",
         "Ata 29/07/2026 (3 p.)",
         "Ata 13/08/2026 (páginas 1 a 10 de 21; o resto é o manual de negociacao)"
+      ]
+    },
+    {
+      "documento": "Ambev, Release de Resultados do 1T26 (português)",
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/c8182463-4b7e-408c-9d0f-42797662435e/ee2d7895-4d16-9dde-71a7-1f37e0fa321e?origin=2",
+      "data": "2026-05-05",
+      "paginasLidas": "1 a 24 (todas, em 3 partes; texto e imagem da página)",
+      "naoConseguiLer": [
+        "Notas explicativas do ITR 1T26 (RAD da CVM pede verificação de robô, não contornei); a nota 5.1 sobre a desconsolidação em CAC (saída de R$ 2.017,1 mi) não foi lida"
+      ]
+    },
+    {
+      "documento": "Ambev, Release de Resultados do 2T26 (português)",
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/c8182463-4b7e-408c-9d0f-42797662435e/a5d0da58-db95-c9c5-32da-f2741b149048?origin=2",
+      "data": "2026-07-30",
+      "paginasLidas": "1 a 26 (todas, em 3 partes; texto e imagem da página)",
+      "naoConseguiLer": [
+        "ITR 2T26 e notas explicativas (RAD da CVM, não contornei)"
+      ]
+    },
+    {
+      "documento": "Ambev, Apresentação de Resultados do 1T26 (call, português)",
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/c8182463-4b7e-408c-9d0f-42797662435e/226e19cf-e7a9-e9db-d65b-93e1dd576b8f?origin=2",
+      "data": "2026-05-05",
+      "paginasLidas": "1 a 39 (todas, em 4 partes; 70 fotos extraídas, nenhuma ligada a imóvel: não se aplica a ação)",
+      "naoConseguiLer": [
+        "Webcast em áudio do 1T26 (não lido)"
+      ]
+    },
+    {
+      "documento": "Ambev, Apresentação de Resultados do 2T26 (call, português)",
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/c8182463-4b7e-408c-9d0f-42797662435e/7134cfb1-34a9-6ba2-3bd0-79a5ec380498?origin=2",
+      "data": "2026-07-30",
+      "paginasLidas": "1 a 49 (todas, em 5 partes)",
+      "naoConseguiLer": [
+        "Webcast em áudio do 2T26 (não lido)"
       ]
     }
   ],
@@ -573,5 +609,48 @@
       "ondeFica": "RAD da CVM, Dados Econômico-Financeiros (ou o PDF das DFs no site de RI, Central de Resultados)",
       "porQue": "Ver se há ressalva ou ênfase do auditor (Grant Thornton); os dados abertos só trazem os números."
     }
-  ]
+  ],
+  "evolucaoTrimestres": {
+    "data": "2026-12-28",
+    "autor": "Lupulo",
+    "resumo": "A Ambev está bem de verdade no caixa e na margem: caixa líquido de R$ 19,2 bi (set/26) e EBITDA ajustado com margem entre 31,6% e 33,7% nos 3 trimestres. O crescimento vem de preço e de cerveja mais cara; volume anda perto de zero (+0,1%, +1,4%, +0,5%). Atenção: custo por hl da cerveja Brasil ficou acima do guidance no 1º semestre (+9,7% contra +4,5% a +7,5%) e o lucro do 2T26 (+23,3%) teve ajuda de despesa financeira menor. Recomendação mantida: AGUARDAR ABEV3.",
+    "texto": "1T26: volume +0,1% (orgânico), receita R$ 22.464,5 mi (−0,1% reportada, +8,1% orgânica), EBITDA ajustado R$ 7.555,0 mi (+10,1%), margem 33,6%, lucro dos controladores R$ 3.768,3 mi (+2,0%), lucro ajustado +0,3% (financeiro pior em R$ 200 mi). Caixa operacional R$ 3.160,9 mi, o maior 1T em 10 anos. Caixa líquido R$ 16.534,9 mi.\n2T26: volume +1,4%, receita R$ 20.148,9 mi (+0,3% rep., +6,1% org.), EBITDA R$ 6.376,7 mi (+8,9% org., +3,6% rep.), margem 31,6%, lucro dos controladores R$ 3.386,9 mi (+24,6%). O lucro foi ajudado por despesa financeira de R$ 486,1 mi contra R$ 974,0 mi; imposto +37,4%. Recompra de R$ 2.239,2 mi. Caixa líquido R$ 15.397,4 mi.\n3T26 (release já lido, memória): receita R$ 21.594,6 mi, margem 33,7%, lucro R$ 4.366,3 mi (−10,2%; normalizado +14,3%), caixa líquido R$ 19.199,4 mi, dívida bruta R$ 2.714,8 mi. A base do 3T25 não foi relida (conta minha).\nPrometido x entregue: guidance de custo/hl +4,5% a +7,5% mantido; entregue +14,6% (1T), +4,5% (2T), +4,5% (3T); 1S +9,7%. Participação de mercado 'crescendo pelo 4º trimestre' não bate com volume +0,5% do 3T contra indústria maior (sem conciliação no release). Retorno ao acionista cumprido (R$ 4,2 bi de JCP/2025, R$ 1,8 bi de JCP/2026, 95% do programa de 208 mi de ações).\nConclusão: bom negócio, caixa forte e margem estável; crescimento depende de preço/mix e parte do lucro de 2026 veio de financeiro e capital de giro. Mantém AGUARDAR ABEV3; teto 5%. Gatilho: preço até R$ 10,00 ou 4T26 (18/02/2027) com custo/hl dentro do guidance e volume acima de +1%. LEVAR AO COMITÊ (nada alterado): ler a nota 5.1 do ITR 1T26; conferir se o LPA ajustado considera o ganho financeiro do 2T.",
+    "furos": [
+      "Crescimento orgânico muito acima do reportado: receita −0,1% rep. vs +8,1% org. no 1T26 (release 1T p.1) e +0,3% vs +6,1% no 2T26 (release 2T p.1).",
+      "R$ 2.017,1 mi de saída por 'aquisição de subsidiárias' no 1T26 (release 1T p.24; apresentação 1T p.29; apresentação 2T p.42, 'desconsolidação de ativos de CAC'): o release não explica; nota 5.1 do ITR não lida. Não confirmado.",
+      "Custo/hl da cerveja Brasil +14,6% no 1T26 (release 1T p.5; apresentação 1T p.32) e +9,7% no 1S (release 2T p.5) contra guidance de +4,5% a +7,5% mantido.",
+      "Lucro do 2T26 +23,3% ajudado por resultado financeiro R$ 487,9 mi melhor (release 2T p.13) e imposto +37,4% (release 2T p.14); EBITDA reportado só +3,6% (release 2T p.1).",
+      "Lucro ajustado do 1T26 só +0,3% com EBITDA +10,1% (apresentação 1T p.27; release 1T p.13).",
+      "Afirmação de ganho de participação 'pelo quarto trimestre consecutivo' (apresentação 2T p.24) sem número; no 3T26 o volume foi +0,5% contra indústria perto de +4% (Nielsen, memória).",
+      "NAB Brasil −4,4% (30% por saída de canal, apresentação 2T p.32) e LAS −2,9% com Bolívia em queda de dois dígitos (apresentação 2T p.33)."
+    ],
+    "fontes": [
+      {
+        "titulo": "Ambev RI: Release de Resultados do 1T26",
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/c8182463-4b7e-408c-9d0f-42797662435e/ee2d7895-4d16-9dde-71a7-1f37e0fa321e?origin=2",
+        "data": "2026-05-05"
+      },
+      {
+        "titulo": "Ambev RI: Release de Resultados do 2T26",
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/c8182463-4b7e-408c-9d0f-42797662435e/a5d0da58-db95-c9c5-32da-f2741b149048?origin=2",
+        "data": "2026-07-30"
+      },
+      {
+        "titulo": "Ambev RI: Release de Resultados do 3T26",
+        "url": "https://filemanager-cdn.mziq.com/published/c8182463-4b7e-408c-9d0f-42797662435e/3dd87ad9-1e38-4642-9267-a929b8d0a1b8",
+        "data": "2026-10-29"
+      },
+      {
+        "titulo": "Ambev RI: Apresentação do 1T26",
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/c8182463-4b7e-408c-9d0f-42797662435e/226e19cf-e7a9-e9db-d65b-93e1dd576b8f?origin=2",
+        "data": "2026-05-05"
+      },
+      {
+        "titulo": "Ambev RI: Apresentação do 2T26",
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/c8182463-4b7e-408c-9d0f-42797662435e/7134cfb1-34a9-6ba2-3bd0-79a5ec380498?origin=2",
+        "data": "2026-07-30"
+      }
+    ],
+    "advogado": "ABEV3: concordo com AGUARDAR, mas o relato é brando em três pontos. (1) Preço: R$ 14,99 é P/L ~15 e P/VP ~2,5, com DPA declarado de R$ 0,53 (yield ~3,5%), metade do R$ 1,12 de 2025. O gatilho de R$ 10,00 está 33% abaixo: a casa esperaria uma queda grande para comprar, e o relato deveria dizer isso. (2) Participação de mercado: a Ambev diz que ganhou share no 2T, mas o 3T teve volume de +0,5% contra indústria perto de +4% (da memória, Nielsen não conferido). O relato anota 'não bate' e para; se confirmar, a Ambev perdeu share e o crescimento por preço tem limite. (3) O LPA 1,02 inclui o 2T com R$ 488 mi de despesa financeira a menos que no ano anterior, sem repetição garantida. Precisão: o relato diz que o release não explica os R$ 2,0 bi de 'aquisição de subsidiárias' do 1T; a apresentação (p.29) já os liga à desconsolidação de ativos na América Central e Caribe: saída de caixa junto com o negócio, não compra. Falta a nota do ITR. Esquecido: custo por hl em +9,7% no 1S contra guidance de +4,5% a +7,5%; Imposto Seletivo de 2028 em diante não analisado; Bolívia sem número do 3T. Decisão: AGUARDAR, teto 5%."
+  }
 }

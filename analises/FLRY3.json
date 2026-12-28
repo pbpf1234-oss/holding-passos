@@ -371,6 +371,47 @@
       "naoConseguiLer": [
         "Atas de 02/02, 09/02, 13/03, 07/05, 29/05, 10/08 e 01/09 (matching): o link do IPE devolveu página de erro."
       ]
+    },
+    {
+      "documento": "Release de Resultados 1T26 (23 p.)",
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/0b0dbf21-b60a-4ced-a675-18049e9abc9c/3178b8d0-f9ad-b3f8-dc6e-0e613ee541b4?origin=2",
+      "data": "2026-05-07",
+      "paginasLidas": "1-23 (todas; p. 23 só logo)",
+      "naoConseguiLer": [
+        "ITR/DFs não lidos: o release já traz DRE, balanço e fluxo de caixa completos."
+      ],
+      "conferido": true
+    },
+    {
+      "documento": "Release de Resultados 2T26 (23 p.)",
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/0b0dbf21-b60a-4ced-a675-18049e9abc9c/9755d796-e857-bd40-480c-c64bb795ce5a?origin=2",
+      "data": "2026-08-06",
+      "paginasLidas": "1-23 (todas; p. 23 só logo)",
+      "naoConseguiLer": [
+        "Texto da p. 20 saiu embaralhado na extração; a imagem da página está legível e foi lida.",
+        "ITR/DFs não lidos: o release já traz DRE, balanço e fluxo de caixa completos."
+      ],
+      "conferido": true
+    },
+    {
+      "documento": "Transcrição da teleconferência 1T26 (17 p.)",
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/0b0dbf21-b60a-4ced-a675-18049e9abc9c/5c77ae1e-3149-7efc-91ce-c31ab7621d14?origin=2",
+      "data": "2026-05-07",
+      "paginasLidas": "1-17 (todas)",
+      "naoConseguiLer": [
+        "Leitura só do texto e das imagens do PDF; áudio das calls não ouvido (só transcrição)."
+      ],
+      "conferido": true
+    },
+    {
+      "documento": "Transcrição da teleconferência 2T26 (24 p.)",
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/0b0dbf21-b60a-4ced-a675-18049e9abc9c/de9a37d2-5474-7fd2-0b2a-1476128173e6?origin=2",
+      "data": "2026-08-07",
+      "paginasLidas": "1-24 (todas)",
+      "naoConseguiLer": [
+        "Leitura só do texto e das imagens do PDF; áudio das calls não ouvido (só transcrição)."
+      ],
+      "conferido": true
     }
   ],
   "fontesNaoOficiais": [
@@ -668,5 +709,53 @@
       "ondeFica": "RI do Fleury > Apresentações",
       "porQue": "A nota 1 do slide com a fonte do número de R$ 73 bi não saiu na extração de texto; precisa ver a imagem."
     }
-  ]
+  ],
+  "evolucaoTrimestres": {
+    "data": "2026-12-28",
+    "autor": "Pulso",
+    "resumo": "FLRY3 cresce bem: receita bruta +12,6% e lucro +33,1% nos 9M26 (R$ 687,4 mi contra R$ 516,5 mi), com dívida estável em 1,0x a 1,1x o EBITDA. Mas a margem EBITDA ficou parada (27,3%, 26,5%, 27,1%): o lucro sobe por depreciação menor, juros menores e alíquota menor (17,3% no 3T26), não por ganho operacional. Preço por exame cai (−2,3%; B2B −7% a −9%) e o volume compensa. Boa empresa, melhora de lucro mais fraca do que a manchete.",
+    "texto": "1T26: receita bruta R$ 2.410,2 mi (+10,1%), EBITDA R$ 606,0 mi (27,3%), lucro dos controladores R$ 201,2 mi (+12,2%). Caixa operacional caiu 17,9% (conversão 43,7%).\n2T26: receita bruta R$ 2.514,6 mi (+14,4%, orgânico 12,1%), EBITDA R$ 612,9 mi (26,5%), lucro R$ 221,9 mi (+45,7%). Caixa operacional R$ 695,8 mi (+42,9%).\n3T26: receita bruta R$ 2.695,5 mi, EBITDA R$ 672,2 mi (27,1%), lucro R$ 264,3 mi (+42,9%), dívida líquida R$ 2.275,5 mi (1,0x), ROIC 18,7%.\n9M26 contra 9M25: receita bruta R$ 7.620,3 mi (+12,6%); lucro R$ 687,4 mi (+33,1%).\nPrometido x entregue: caixa mais forte depois do 1T (entregue, 2T +42,9%); Femme (fechada em 29/05, entregue); alavancagem estável (1,0x a 1,1x, entregue); capex ~6% da receita (1S26 em R$ 136,3 mi contra R$ 208,3 mi, ainda abaixo; o CFO diz que acelera no 2S); alíquota 21,8% linearizada no ano (não se confirmou: 3T26 saiu 17,3%).\nQualidade do lucro: no 2T26 a margem EBITDA subiu só 18 bps, mas a margem bruta subiu 173 bps, dos quais 131 bps vêm de menor depreciação. Despesa financeira caiu (R$ 111,3 mi contra R$ 118,0 mi). Alíquota de 21,8% contra 23,5%, por Lei do Bem e JCP. Então a alta do lucro é mais contábil/fiscal que operacional.\nPressões: receita por exame −2,3% nos dois trimestres; B2B com volume +21% e preço por exame −7% a −9% (mesma dinâmica da Quest). Pessoal e Serviços Médicos subiu a 30,4% da receita no 1T26 (+176 bps). Contas a receber consumiram R$ 364,5 mi de caixa no 1S26, com prazo de 76-78 dias. A 'dívida líquida' do release não inclui arrendamento (R$ 1.360,9 mi em 30/06).\nConclusão: empresa saudável (dívida baixa, ROIC 17-19%, caixa forte no 2T, volume +17%), mas o lucro de 2026 é mais forte que a operação. Ao preço atual, o preço máximo do Comitê (R$ 17,30) segue valendo: AGUARDAR FLRY3.",
+    "furos": [
+      "Release 2T26 p. 2, 7 e 11: lucro +45,7%, mas margem EBITDA só +18 bps; +131 bps da margem bruta vêm de menor depreciação.",
+      "Release 2T26 p. 7 e 13 e call 2T26 p. 9-10: alíquota de 21,8% 'linearizada' igual à do 1T26; o 3T26 veio com 17,3%, então a previsão do CFO não se confirmou.",
+      "Release 1T26 p. 11: Pessoal e Serviços Médicos +176 bps (30,4% da receita) por custo 'pontual' de plano de saúde e PLR; reversão de contingências de R$ 15,2 mi ajudou o EBITDA (p. 11-12).",
+      "Release 1T26 p. 9-10 e 2T26 p. 9-10: receita por exame −2,3%; B2B −8,8% (1T) e −7,4% (2T) com volume +16% a +21%: preço cai, volume compensa.",
+      "Release 1T26 p. 15: caixa operacional −17,9% (conversão 43,7%); recuperou no 2T26 (p. 15-16), mas contas a receber consumiram R$ 364,5 mi no 1S26.",
+      "Release 2T26 p. 13: dívida líquida exclui arrendamento (R$ 1.360,9 mi em 30/06/2026); custo CDI+1,00% e prazo 2,8 anos (era CDI+0,94% e 3,1 anos), por causa do Femme.",
+      "Release 1T26 p. 4 contra call 1T26 p. 4: a transcrição troca B2C e B2B ('B2B 11,8% orgânico'); o release diz B2C. Erro de transcrição, sem efeito nos números."
+    ],
+    "fontes": [
+      {
+        "titulo": "Fleury, Release de Resultados 1T26",
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/0b0dbf21-b60a-4ced-a675-18049e9abc9c/3178b8d0-f9ad-b3f8-dc6e-0e613ee541b4?origin=2",
+        "data": "2026-05-07"
+      },
+      {
+        "titulo": "Fleury, Release de Resultados 2T26",
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/0b0dbf21-b60a-4ced-a675-18049e9abc9c/9755d796-e857-bd40-480c-c64bb795ce5a?origin=2",
+        "data": "2026-08-06"
+      },
+      {
+        "titulo": "Fleury, Transcrição da call 1T26",
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/0b0dbf21-b60a-4ced-a675-18049e9abc9c/5c77ae1e-3149-7efc-91ce-c31ab7621d14?origin=2",
+        "data": "2026-05-07"
+      },
+      {
+        "titulo": "Fleury, Transcrição da call 2T26",
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/0b0dbf21-b60a-4ced-a675-18049e9abc9c/de9a37d2-5474-7fd2-0b2a-1476128173e6?origin=2",
+        "data": "2026-08-07"
+      },
+      {
+        "titulo": "Fleury, Central de Resultados (RI)",
+        "url": "https://ri.fleury.com.br/informacoes-aos-investidores/central-de-resultados/",
+        "data": "2026-12-28"
+      },
+      {
+        "titulo": "Release 3T26 e call 3T26 (já em pdfsLidos)",
+        "url": "https://ri.fleury.com.br/informacoes-aos-investidores/central-de-resultados/",
+        "data": "2026-11-05"
+      }
+    ],
+    "advogado": "FLRY3: o item procede, mas em reais a alíquota é a menor parte do problema. (1) Conta minha: no 3T, lucro de R$ 264,3 mi a 17,3% implica ~R$ 320 mi antes do imposto; a 21,8% o lucro seria ~R$ 250 mi. O benefício é de ~R$ 14 a 20 mi no trimestre (~R$ 0,03 por ação), cerca de 3% do lucro de 9M; no 2T são só ~R$ 5 mi. Chamar o lucro de 'não limpo' por imposto é exagero: o LPA de 1,44 cairia a ~1,40. (2) O que o relato não quantifica é o resto: EBITDA +12,6% em 9M e lucro +33,1%. Boa parte vem de depreciação menor (131 dos 173 bps de margem bruta no 2T), que acompanha capex baixo (R$ 136 mi no 1S contra R$ 208 mi): quando o capex acelerar no 2S, a depreciação sobe e o ganho se desfaz. É o ponto a levar ao Comitê. (3) O 4T25 implícito no LPA de 12 meses (R$ 783,7 mi menos R$ 687,4 mi = ~R$ 96 mi) está bem abaixo dos outros trimestres; se for evento pontual, o LPA está subestimado; não conferi. (4) A dívida de 1,0x exclui R$ 1,36 bi de arrendamento: com ele, ~1,5x (conta minha). (5) Preço por exame -2,3% e B2B -7% a -9% mostram guerra de preço. O preço de R$ 21,87 está 26% acima do máximo de R$ 17,30. Decisão: AGUARDAR."
+  }
 }
