@@ -426,8 +426,13 @@ async function rodar(opt = {}) {
   const grupos = new Map();
   for (const x of novosAvisos) { const g = grupos.get(x.it.id) || { it: x.it, docs: [], novo: false }; g.docs.push(x.doc); g.novo = g.novo || x.novo; grupos.set(x.it.id, g); }
   const msgs = [];
+  // Aviso unico com a analise (dono, 28/12/2026: "rodou, viu que tem, ja passa para o analista e me notifica depois que o
+  // analista devolver"). Com espera > 0 o documento novo NAO gera aviso seco: fica avisoPendente ate a analise chegar;
+  // passado o prazo sem analise (PC desligado, falha), sai um aviso curto dizendo que o documento saiu e a analise esta pendente.
+  const esperaMin = opt.esperaAnaliseMin != null ? opt.esperaAnaliseMin : (+process.env.RESULTADOS_ESPERA_ANALISE_MIN || 0);
   for (const g of grupos.values()) {
     const it = g.it, fii = it.classe === 'fiis';
+    if (esperaMin > 0 && !it.analise) { if (!it.avisoPendente) it.avisoPendente = agoraISO; continue; }
     const titulo = `${fii ? 'FII' : 'Resultado'}: ${it.ticker} ${it.rotulo} - ${g.docs.map(d => d.nome).join(' + ')}`;
     const L = [];
     for (const d of g.docs) L.push(`${d.nome} publicado ${d.entregaEm ? 'em ' + dBR(d.entregaEm) + ' ' + d.entregaEm.slice(11, 16) : ''} (${d.fonte})${d.assunto && !fii ? ': ' + d.assunto : ''}`);
@@ -437,14 +442,27 @@ async function rodar(opt = {}) {
     L.push('', `Análise completa: robô das 18h30 (${fii ? 'Mesa FIIs' : 'Mesas Ações'} + Advogado do Diabo), também no app em Alertas > Resultados.`);
     msgs.push({ titulo, corpo: L.join('\n'), click: g.docs[0].link, it, tags: fii ? 'office' : 'bar_chart' });
   }
+  if (esperaMin > 0) for (const it of est.itens) {
+    if (!it.avisoPendente || it.analise || agora - Date.parse(it.avisoPendente) < esperaMin * 60e3) continue;
+    const d = (it.docs || [])[0] || {}, fii = it.classe === 'fiis';
+    const L = [`${(it.docs || []).map(x => x.nome).join(' + ') || 'Documento'} publicado${d.entregaEm ? ' em ' + dBR(d.entregaEm) + ' ' + d.entregaEm.slice(11, 16) : ''} (${d.fonte || 'fonte oficial'}).`,
+      '', 'A análise do especialista ainda não ficou pronta; ela chega num novo aviso assim que sair.'];
+    if (it.leitura && it.leitura.length) L.push('', 'Primeira leitura (trechos do documento oficial):', ...it.leitura.slice(0, 3).map(x => '• ' + x));
+    msgs.push({ titulo: `${fii ? 'FII' : 'Resultado'}: ${it.ticker} ${it.rotulo} - análise pendente`, corpo: L.join('\n'), click: d.link || APP, it, tags: fii ? 'office' : 'bar_chart' });
+    delete it.avisoPendente;
+  }
   for (const it of analisesNovas) {
     const an = it.analise, v = String(an.veredito || '').toUpperCase();
-    const titulo = `Analise completa: ${it.ticker} ${it.rotulo}${v ? ' - ' + v : ''}`;
+    delete it.avisoPendente;
+    const nomeDoc = (it.docs || []).map(d => d.nome).join(' + ');
+    const titulo = `${it.ticker} ${it.rotulo}${nomeDoc ? ': ' + nomeDoc : ''} analisado${v ? ' - ' + v : ''}`;
     const L = [];
     if (an.manchete) L.push(an.manchete);
     if (an.acao) L.push('O que fazer: ' + an.acao);
-    if (an.texto) L.push('', String(an.texto).replace(/\*\*/g, ''));
-    if (an.advogado) L.push('', 'Advogado do Diabo: ' + an.advogado);
+    // resumoAviso = conclusao em poucas linhas para o celular; a analise inteira fica no app (toque no aviso)
+    if (an.resumoAviso) L.push('', String(an.resumoAviso).replace(/\*\*/g, ''), '', 'Análise completa no app: Alertas > Resultados (toque no aviso).');
+    else if (an.texto) L.push('', String(an.texto).replace(/\*\*/g, ''));
+    if (an.advogado && !an.resumoAviso) L.push('', 'Advogado do Diabo: ' + an.advogado);
     msgs.push({ titulo, corpo: L.join('\n'), click: APP, it, tags: v === 'NEGATIVO' ? 'warning' : v === 'POSITIVO' ? 'white_check_mark' : 'memo', prioridade: v === 'NEGATIVO' ? 4 : 3 });
   }
 

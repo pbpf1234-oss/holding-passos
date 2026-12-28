@@ -108,7 +108,7 @@ test('[RES-05] analise completa publicada pelo robo das 18h30 vira status analis
   const n0 = net.ntfy.length;
   await rodar(dir, net, '2026-12-26T22:10:00Z');
   assert.equal(net.ntfy.length, n0 + 1);
-  assert.match(net.ntfy.at(-1).titulo, /Analise completa: WEGE3 3T26 - POSITIVO/);
+  assert.match(net.ntfy.at(-1).titulo, /^WEGE3 3T26: .* analisado - POSITIVO$/);
   assert.match(net.ntfy.at(-1).corpo, /O que fazer: MANTER/);
   const est = JSON.parse(fs.readFileSync(path.join(dir, 'resultados.json'), 'utf8'));
   assert.equal(est.itens[0].status, 'analisado'); assert.equal(est.itens[0].analise.veredito, 'POSITIVO');
@@ -235,4 +235,34 @@ test('[COM-05] FII: aviso/informe estruturado (XML) usa exibirDocumento e rotulo
   assert.match(x.link, /exibirDocumento\?id=910001/); assert.equal(x.rotuloLink, 'Documento');
   assert.match(p.link, /downloadDocumento\?id=910002/); assert.equal(p.rotuloLink, 'PDF');
   const corpos = net.avisos.map(a => a.corpo).join('\n'); assert.match(corpos, /Documento: https:\/\/fnet[^\s]*exibirDocumento\?id=910001/); assert.match(corpos, /PDF: https:\/\/fnet[^\s]*downloadDocumento\?id=910002/);
+});
+
+test('[RES-08] aviso unico com a analise: com espera, documento novo nao gera aviso seco; a analise gera UM aviso (resumoAviso no corpo); sem analise no prazo, sai UM aviso curto de pendente', async () => {
+  const rodarE = (dir, net, agora) => R.rodar({ dir, fetch: net.fetch, enviarAtivo: true, enviar: async (t, c) => net.ntfy.push({ titulo: t, corpo: c }), pausaMs: 0, agora: new Date(agora), log: () => {}, esperaAnaliseMin: 120 });
+  const novoDoc = estado => estado.rad.push({ cat: 'Dados Econômico-Financeiros', tipo: 'Press-release', ass: 'Release de Resultados 3T26', ref: '30/09/2026', ent: '26/12/2026 08:01', prot: '1578899', seq: '2' });
+  // 1) analise chega dentro do prazo
+  let dir = pasta(), estado = { rad: [], fnet: [], xml: {} }, net = rede(estado);
+  await rodarE(dir, net, '2026-12-26T12:00:00Z');
+  novoDoc(estado);
+  await rodarE(dir, net, '2026-12-26T12:30:00Z');
+  assert.equal(net.ntfy.length, 0, 'sem aviso seco');
+  const cd = JSON.parse(fs.readFileSync(path.join(dir, 'carteira_dados.json'), 'utf8'));
+  cd.analisesResultados = [{ id: 'WEGE3-res-2026-09-30', ticker: 'WEGE3', data: '2026-12-26', veredito: 'NEUTRO', manchete: 'Trimestre em linha', acao: 'MANTER', texto: 'Analise longa.', resumoAviso: 'Conclusao curta.' }];
+  fs.writeFileSync(path.join(dir, 'carteira_dados.json'), JSON.stringify(cd));
+  await rodarE(dir, net, '2026-12-26T13:00:00Z');
+  assert.equal(net.ntfy.length, 1);
+  assert.match(net.ntfy[0].corpo, /Conclusao curta\./); assert.doesNotMatch(net.ntfy[0].corpo, /Analise longa/);
+  await rodarE(dir, net, '2026-12-26T16:00:00Z');
+  assert.equal(net.ntfy.length, 1, 'nao repete nem manda pendente');
+  // 2) analise nao chega: aviso curto de pendente depois de 120 min, uma vez so
+  dir = pasta(); estado = { rad: [], fnet: [], xml: {} }; net = rede(estado);
+  await rodarE(dir, net, '2026-12-26T12:00:00Z');
+  novoDoc(estado);
+  await rodarE(dir, net, '2026-12-26T12:30:00Z');
+  await rodarE(dir, net, '2026-12-26T14:00:00Z');
+  assert.equal(net.ntfy.length, 0, 'ainda no prazo');
+  await rodarE(dir, net, '2026-12-26T14:40:00Z');
+  assert.equal(net.ntfy.length, 1); assert.match(net.ntfy[0].titulo, /análise pendente/);
+  await rodarE(dir, net, '2026-12-26T15:10:00Z');
+  assert.equal(net.ntfy.length, 1);
 });
