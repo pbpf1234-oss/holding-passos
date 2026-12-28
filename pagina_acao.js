@@ -266,9 +266,17 @@
     return h;
   }
 
+  // Evolucao dos ultimos trimestres lida pelo especialista (regra do dono, 28/12/2026: 3 ultimos trimestres + relatorios periodicos do RI)
+  function evolHTML(ctx) {
+    const e = ctx.an && ctx.an.evolucaoTrimestres; if (!e || !e.texto) return '';
+    const furos = Array.isArray(e.furos) && e.furos.length ? `<div class="pa-h2" style="margin-top:8px">Furos encontrados</div><ul class="sm">${e.furos.map(x => `<li>${esc(String(x))}</li>`).join('')}</ul>` : '';
+    const fontes = Array.isArray(e.fontes) ? e.fontes.filter(f => f && (f.url || f.titulo)).map(f => link(f.url, (f.titulo || 'documento') + (f.data ? ' (' + f.data + ')' : ''))).join(' · ') : '';
+    return `<div class="card"><div class="pa-h2">Evolução dos últimos trimestres (leitura do especialista)</div>${e.resumo ? `<p style="margin:6px 0"><b>${esc(String(e.resumo))}</b></p>` : ''}<div class="sm" style="white-space:pre-wrap">${esc(String(e.texto).replace(/\*\*/g, ''))}</div>${furos}${fontes ? `<small class="pa-fonte">Documentos oficiais lidos: ${fontes}</small>` : ''}<p class="sm mut" style="margin:6px 0 0">${esc(e.autor || 'Especialista')}, ${esc(e.data || '')}. Não muda nota, teto nem plano: o que mudaria vai ao Comitê.</p></div>`;
+  }
+
   function abaRes(ctx) {
-    const anos = anual(ctx.f);
-    if (anos.length < 2) return semDadoCard('Resultados', 'Faltam os demonstrativos anuais da CVM (DFP).');
+    const anos = anual(ctx.f), ev = evolHTML(ctx);
+    if (anos.length < 2) return ev + semDadoCard('Resultados', 'Faltam os demonstrativos anuais da CVM (DFP).');
     const rec = r => campo(r, 'receitaLiquida', 'receita'), luc = r => campo(r, 'lucroLiquidoControlador', 'lucroControlador', 'lucroLiquido');
     const it = anos.slice(-10).map(r => ({ lab: String(r.ano).slice(2), v: rec(r), v2: luc(r) }));
     const linhas = [['Receita líquida', rec], ['Lucro bruto', r => campo(r, 'lucroBruto')], ['EBITDA', r => campo(r, 'ebitda')], ['EBIT', r => campo(r, 'ebit')], ['Lucro do acionista', luc], ['Lucro do grupo (consolidado)', r => campo(r, 'lucroLiquidoConsolidado', 'lucroConsolidado')], ['Margem líquida', r => campo(r, 'margemLiquida')], ['Dívida líquida', r => campo(r, 'dividaLiquida')], ['Caixa', r => campo(r, 'caixa')], ['Patrimônio do acionista', r => campo(r, 'patrimonioControlador', 'plControlador', 'patrimonio')]];
@@ -277,7 +285,7 @@
       <div class="card"><div class="pa-h2">Tabela anual</div><div class="pa-tw"><table class="pa-tab"><tr><th></th>${ctx.f && ctx.f.ltm ? '<th>12 meses</th>' : ''}${ult.map(r => `<th>${esc(String(r.ano))}</th>`).join('')}</tr>
       ${linhas.map(([n, fn]) => { const cel = x => `<td>${num(x) ? (n.startsWith('Margem') ? nf(x, 1) + '%' : mi(x)) : '—'}</td>`; return `<tr><th>${esc(n)}</th>${ctx.f && ctx.f.ltm ? cel(fn(ctx.f.ltm)) : ''}${ult.map(r => cel(fn(r))).join('')}</tr>`; }).join('')}</table></div>
       <p class="sm mut">Lucro do acionista = parte do lucro que fica para quem tem a ação (sem a dos sócios minoritários das controladas).</p>${fonteHTML((ctx.f && ctx.f.fonte) || 'CVM — DFP e ITR')}</div>`;
-    return h;
+    return ev + h;
   }
 
   function abaRec(ctx) {

@@ -321,6 +321,24 @@
       "data": "2026-05-21",
       "paginasLidas": "trechos",
       "naoConseguiLer": []
+    },
+    {
+      "documento": "Cemig, Earnings Release 1T26 (07/05/2026), lido inteiro",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1518344&numSequencia=1043050&numVersao=1",
+      "data": "2026-12-28",
+      "paginasLidas": "1 a 39 (as 39 páginas, em 4 partes)",
+      "naoConseguiLer": [
+        "ITR 1T26 e notas explicativas não abertos (o release bastou); a nota de rating por agência é só grade colorida"
+      ]
+    },
+    {
+      "documento": "Cemig, Earnings Release 2T26 (13/08/2026), lido inteiro",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1557484&numSequencia=1082190&numVersao=1",
+      "data": "2026-12-28",
+      "paginasLidas": "1 a 42 (as 42 páginas, em 5 partes)",
+      "naoConseguiLer": [
+        "ITR 2T26 e notas explicativas não abertos (o release bastou)"
+      ]
     }
   ],
   "fontesNaoOficiais": [
@@ -419,5 +437,37 @@
       "ondeFica": "RAD da CVM, categoria Comunicado ao Mercado, Cemig",
       "porQue": "dizem quem passou de 5% ou saiu de 5% das ações PN; a lista de grandes acionistas já veio do FRE, mas não o movimento"
     }
-  ]
+  ],
+  "evolucaoTrimestres": {
+    "data": "2026-12-28",
+    "autor": "Faisca",
+    "resumo": "Operação boa (perdas e qualidade no melhor nível), mas o lucro recorrente caiu 4% no 1T26 e 15% no 2T26; o 3T26 subiu 18% sobre base fraca. Dívida líquida foi de R$ 17,8 bi para R$ 19,7 bi e o JCP caiu de R$ 658 mi para R$ 200 mi por trimestre. O lucro ajustado do 2T26 manteve um ganho único de R$ 232 mi e tirou a provisão ruim de R$ 190 mi. Empresa sólida, mas a base do dividendo está mais fraca do que o ajustado mostra.",
+    "texto": "Lucro ajustado (R$ mi): 1T26 979,0 (1T25 1.020,5); 2T26 1.116,5 (1.322,3); 3T26 922,8 (781,8). Ebitda ajustado: 1.788,2 / 2.472,4 / 1.992,8. Receita: 10.462,5 / 11.156,2 / 11.163. Dívida líquida: 17.844,0 / 19.358,1 / 19.706,3 (2,45x / 2,58x / 2,43x o Ebitda). JCP declarado: 658 / 630,5 / 200,0. Capex 2026 em ritmo (R$ 5,1 bi em 9 meses de R$ 6,7 bi).\n\nEntregou: perdas abaixo do limite (11,41%, 11,40%, 11,36% contra 11,48%); fim do plano de saúde tirou R$ 80 mi, R$ 80 mi e R$ 55 mi de despesa por trimestre; alongou a dívida (83% vence após 2029). Não entregou: comercialização com Ebitda de −R$ 161 mi no 1T26 e −R$ 371 mi no 2T26 (compra de energia cara); meta de zero vazamento de dados, com 133.581 afetados no 2T26 (2T26 p.36).\n\nFuros: (1) o 2T26 ajustado tira a provisão arbitral de R$ 190,6 mi mas mantém o ganho de R$ 232,2 mi da nova regra de perdas de crédito (p.26-27); sem ele o Ebitda ajustado seria ~R$ 2.240 mi. (2) Dívida líquida de dez/25 com três valores (R$ 16.795,5 / 16.804,0 / 16.812,5 mi). (3) Dívida de R$ 12,2 bi para R$ 19,4 bi em 12 meses sem explicação nos releases (não encontrado; falta ITR 2025). (4) Despesa financeira nova: R$ 168,3 mi de créditos de GD e R$ 123,4 mi de atualização de provisões. (5) 2T25 com +R$ 374,9 mi de subsídios, o que distorce a queda de 15%.\n\nConclusão: empresa sólida que investe recorde com dívida; não é dividend trap, mas o lucro por ação não cresce. Mantém AGUARDAR CMIG4; gatilho: dívida/Ebitda abaixo de 2,3x com JCP estável. LEVAR AO COMITÊ: LPA recorrente 12m de R$ 1,41 inclui ~R$ 153 mi do ganho único (sem ele ~R$ 1,36).",
+    "furos": [
+      "2T26 p.2, 26-27: Ebitda/lucro ajustado exclui a provisão ruim (R$ 190,6 mi) mas mantém o ganho único de R$ 232,2 mi da revisão da PCE",
+      "1T26 p.3 e p.29 e 2T26 p.31: dívida líquida de dez/25 aparece como 16.795,5, 16.804,0 e 16.812,5",
+      "2T26 p.3: dívida líquida R$ 19,4 bi contra R$ 12,2 bi no 2T25 (+58%), sem explicação no release",
+      "2T26 p.36 contra p.33: 133.581 clientes afetados por violação de dados contra a meta de zero até 2030",
+      "2T26 p.29: despesa financeira de R$ 168,3 mi (créditos de GD) e R$ 123,4 mi (atualização de provisões), novas e recorrentes",
+      "2T26 p.26: comparativo 2T25 com +R$ 374,9 mi de subsídios e −R$ 198,9 mi de RBSE",
+      "2T26 p.36 e p.38: tabela ESG com DEC/FEC divergente da p.13 e datas de concessão como números de planilha"
+    ],
+    "fontes": [
+      {
+        "titulo": "Cemig, Earnings Release 1T26 (RAD 1518344)",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1518344&numSequencia=1043050&numVersao=1",
+        "data": "2026-05-07"
+      },
+      {
+        "titulo": "Cemig, Earnings Release 2T26 (RAD 1557484)",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1557484&numSequencia=1082190&numVersao=1",
+        "data": "2026-08-13"
+      },
+      {
+        "titulo": "Cemig, Release de Resultados 3T26",
+        "url": "https://ri.cemig.com.br/docs/Press-release-Cemig-2026-09-30-PzCTndtw.pdf",
+        "data": "2026-11-12"
+      }
+    ]
+  }
 }
