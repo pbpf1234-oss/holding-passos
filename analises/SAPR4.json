@@ -141,7 +141,7 @@
       "roe12m": 0.1474,
       "margemExigidaPct": 20,
       "precoMaxCompraDoMotor": 6.62,
-      "precoMaximoSugeridoNascente": 6.0,
+      "precoMaximoSugeridoNascente": 6,
       "precoMaximoBase": "payout de 30% x LPA ajustado 1,21 = DPA 0,36, dividido por 6% (Bazin perene)",
       "bazinDoMotor": 1.49,
       "grahamDoMotor": 14.95,
@@ -265,6 +265,54 @@
       "data": "2026-12-26",
       "paginasLidas": "inteiros os fatos, comunicados e atas do Conselho; Fiscal e Comitê de Auditoria só por palavras-chave",
       "naoConseguiLer": "Texto apenas; sem imagens"
+    },
+    {
+      "documento": "Release de Resultados 1T26 da Sanepar (14/05/2026)",
+      "url": "https://media.sumaq.report/sanepar-p9wzvs1/docs/Sanepar-2026-03-31-gBB9rHc7.pdf",
+      "data": "2026-05-14",
+      "paginasLidas": "1 a 28 (todas)",
+      "lidoEm": "2026-12-28",
+      "por": "Nascente"
+    },
+    {
+      "documento": "Release de Resultados 2T26 da Sanepar (13/08/2026)",
+      "url": "https://media.sumaq.report/sanepar-p9wzvs1/docs/Sanepar-2026-06-30-LhNKMDPD.pdf",
+      "data": "2026-08-13",
+      "paginasLidas": "1 a 28 (todas)",
+      "lidoEm": "2026-12-28",
+      "por": "Nascente"
+    },
+    {
+      "documento": "Transcrição da teleconferência 1T26 (maio/2026)",
+      "url": "https://media.sumaq.report/sanepar-p9wzvs1/docs/Outros-Sanepar-2026-03-31-8ngPhLjb.pdf",
+      "data": "2026-05-15",
+      "paginasLidas": "1 a 20 (todas)",
+      "lidoEm": "2026-12-28",
+      "por": "Nascente"
+    },
+    {
+      "documento": "Transcrição da teleconferência 2T26 (agosto/2026)",
+      "url": "https://media.sumaq.report/sanepar-p9wzvs1/docs/Outros-Sanepar-2026-08-14-Hw9KzTP9.pdf",
+      "data": "2026-08-14",
+      "paginasLidas": "1 a 17 (todas)",
+      "lidoEm": "2026-12-28",
+      "por": "Nascente"
+    },
+    {
+      "documento": "Apresentação de resultados 1T26",
+      "url": "https://media.sumaq.report/sanepar-p9wzvs1/docs/Comunicado-ao-Mercado-Sanepar-2026-05-15-mTPPH8tw.pdf",
+      "data": "2026-05-15",
+      "paginasLidas": "1 a 16 (todas; texto e tabelas)",
+      "lidoEm": "2026-12-28",
+      "por": "Nascente"
+    },
+    {
+      "documento": "Apresentação de resultados 2T26",
+      "url": "https://media.sumaq.report/sanepar-p9wzvs1/docs/Comunicado-ao-Mercado-Sanepar-2026-08-14-nQBnHQND.pdf",
+      "data": "2026-08-14",
+      "paginasLidas": "1 a 20 (todas; texto e tabelas)",
+      "lidoEm": "2026-12-28",
+      "por": "Nascente"
     }
   ],
   "fontesNaoOficiais": [
@@ -899,5 +947,53 @@
       "ondeFica": "Sistema Empresas.NET da CVM (consulta da companhia) ou pedido ao RI: ri@sanepar.com.br; não estão no site de RI nem na lista pública de documentos",
       "porque": "Não consegui o texto em nenhuma fonte pública. Define se a CVM pediu mudança nas demonstrações do 3T26 e fecha o status das denúncias de 2026."
     }
-  ]
+  ],
+  "evolucaoTrimestres": {
+    "data": "2026-12-28",
+    "autor": "Nascente",
+    "resumo": "O negócio vai bem (receita +7% a +11%, esgoto 83,5%, dívida líquida R$ 1,9–2,6 bi), mas o resultado de 2026 é dominado pelo precatório: a Agepar decidiu em 23/06 que 100% vai ao cliente, gerando prejuízo de R$ 505,2 mi no 2T26 e cancelando o JCP do 1S26. O custo recorrente piora (energia +9,8% → +24,4% → +42,6%; EBITDA ajustado do 3T26 −6,6%; capex −24,6%). Maior furo: lucro ajustado soma R$ 952,7 mi sem imposto (release 2T26, p. 11). Mantém AGUARDAR SAPR4.",
+    "texto": "## 1. Números, trimestre a trimestre (R$ milhões, fonte oficial: release e apresentação de cada trimestre)\n| Item | 1T25 | 1T26 | 2T25 | 2T26 | 3T25 | 3T26 |\n|---|---|---|---|---|---|---|\n| Receita líquida | 1.805,2 | 1.946,4 (+7,8%) | 1.705,4 | 1.901,1 (+11,5%) | ≈ 1.803 (conta minha, 1.940,5 ÷ 1,076) | 1.940,5 (+7,6%) |\n| EBITDA reportado | 1.115,9 | 843,5 (−24,4%) | 536,0 | 540,3 (+0,8%) | ≈ 556 (conta minha, 732,4 ÷ 1,318) | 732,4 (+31,8%) |\n| EBITDA ajustado | 816,2 | 843,5 (+3,3%) | 695,1 | 799,9 (+15,1%) | 784,3 | 732,6 (−6,6%) |\n| Lucro líquido (controladores/total conforme release) | 1.208,0 | 352,7 (−70,8%) | 263,8 | **−505,2** | ≈ 246 (conta minha, 302,6 ÷ 1,228) | 302,6 (+22,8%) |\n| Lucro ajustado | 424,4 | 352,7 (−16,9%) | 331,5 | 447,5 (+35,0%) | ≈ 262 (conta minha, 398,0 ÷ 1,521) | 398,0 (+52,1%) |\n| Margem EBITDA (reportada) | 61,8% | 43,3% | 31,4% | 28,4% | — | 37,7% |\n| Dívida líquida / alavancagem | — (1,5x) | 1.921,4 / 0,7x | 5.302 (jun/25) / 1,7x | 2.587,5 / 1,0x | não lido | 2.422,1 / 0,8x |\n| Caixa (fim do período) | 1.848,6 (cx. do fluxo) | 5.359,5 | 1.396,3 (cx. do fluxo) | 4.662,5 | — | não relido |\n| Capex | 487 | 588,1 (+20,8%) | 612,0 (conta: 1.099 − 487) | 563,8 (−7,9%) | ≈ 765 (conta: 576,7 ÷ 0,754) | 576,7 (−24,6%) |\n| Passivo regulatório (saldo) | — | 3.455,2 (circ.) | — | 4.408,0 | — | 4.503,3 |\n| Dividendo | — | JCP 2025 R$ 585,3 mi (pg. 26/06) | — | JCP 1S26 **cancelado** (24/06) | — | JCP 2S26 R$ 0,0891/PN, data-com 30/12 |\nObservações: (a) os números do 3T25 e do capex do 2T25/3T25 marcados \"conta minha\" saem de variações publicadas e não de tabela lida; (b) caixa do 1T25/2T25 é o do fluxo de caixa (caixa e equivalentes), não \"aplicações\"; (c) o passivo regulatório do 1T26 é só a parte circulante (release 1T26).\n\nDados operacionais (apresentações do RI): cobertura de esgoto 82,6% (mar/26) → 82,9% (jun/26) → 83,5% (3T26); água 100%; volume faturado de água +1,2% (1T) e +5,0% (2T); esgoto +2,4% (1T) e +5,9% (2T); inadimplência acumulada 2,5% → 1,9% → 1,59% (mas o ano anterior era 2,8%, 0,8% e 0,50%); perdas por ligação 221,5 → 216 L/lig/dia no 2T; custo da dívida 12,0% (+0,6 p.p. em 12 meses, apresentação 2T26 p. 16); covenants todos cumpridos com folga (apresentação 2T26 p. 17).\n\n## 2. O que a empresa prometeu e o que entregou\n| Promessa (documento) | Entrega |\n|---|---|\n| \"Não temos nenhum fato relevante extraordinário, tudo dentro da expectativa\" (transcrição 1T26, 14–15/05) | Cinco semanas depois a Agepar fechou 100% do precatório para o cliente (23/06) e a empresa provisionou R$ 952,7 mi (release 2T26, p. 10). |\n| Defender a NT 07/2024 (75/25) \"até a última instância\"; precatório \"evento não recorrente\" (1T26) | Liminar negada, agravo indeferido em 10/08; decisão final do mandado de segurança esperada em \"15 a 20 dias\" (transcrição 2T26) — sem desfecho confirmado nesta leitura. |\n| Plano de investimentos mantido (1T26 e 2T26: \"metas já alcançadas\") | Capex +20,8% no 1T, −7,9% no 2T, −24,6% no 3T; 9M26 ≈ R$ 1,73 bi (−7,3%). Esgoto no 3T26 −38,2%. |\n| Mercado livre de energia reduziria custo (transcrição 1T26) | Energia +9,8%, +24,4%, +42,6%. No 2T26 a empresa admite contratação emergencial por fornecedor em recuperação judicial. |\n| Inadimplência perto de 1,5% no fim do ano (1T26) | 1,59% no 3T26 — no rumo, mas o indicador é acumulado e já era 0,50% um ano antes. |\n| Desconto do precatório na tarifa a partir de 25/07 (2T26) | Na teleconferência do 2T26 o desconto ainda não era aplicado; as contas mostram descontos desde 01/10/2026 (memória de 26/12, ITR 3T26). |\n| JCP pelo Conselho em dezembro, payout 25–50% (2T26) | Cumprido: JCP 2S26 R$ 0,0891/PN aprovado em 17/12. |\n\n## 3. Furos (com página)",
+    "furos": [
+      "Lucro ajustado do 2T26 soma de volta R$ 952,7 mi sem efeito tributário (−505,2 + 952,7 = 447,5) enquanto o imposto de R$ 221,2 mi ficou (release 2T26, p. 11; apresentação p. 10-11).",
+      "Manchete de custos −10,4% no 1T26 compara com 1T25 inflado por PDV de R$ 171,6 mi e PCLD de R$ 32,3 mi; sem eles ≈ +4,6% (conta minha) (release 1T26, pp. 7 e 10).",
+      "Prometeu defender 75/25 'até a última instância' e dizer 'nenhum fato relevante extraordinário' (transcrição 1T26); a Agepar decidiu 100% em 23/06 e houve provisão de R$ 952,7 mi (release 2T26, p. 10).",
+      "Energia +9,8% (1T), +24,4% (2T), +42,6% (3T) contra promessa de economia no mercado livre; contratação emergencial por fornecedor em recuperação judicial (transcrição 2T26, p. 4).",
+      "Alavancagem 0,7x/1,0x/0,8x não inclui o passivo regulatório (R$ 4.503,3 mi no 3T26): com ele ≈ 2,2x o EBITDA ajustado (conta minha) (release 1T26 p. 1; release 2T26 p. 12).",
+      "Capex −7,9% (2T) e −24,6% (3T) com a empresa dizendo que o plano está mantido (transcrição 2T26, p. 3; release 3T26).",
+      "Mesmo trimestre, dois números de energia: +9,8% no release e +10,6% na apresentação do 1T26 (release 1T26 p. 9; apresentação 1T26 p. 9)."
+    ],
+    "fontes": [
+      {
+        "titulo": "Release de Resultados 1T26 da Sanepar (14/05/2026)",
+        "url": "https://media.sumaq.report/sanepar-p9wzvs1/docs/Sanepar-2026-03-31-gBB9rHc7.pdf",
+        "data": "2026-05-14"
+      },
+      {
+        "titulo": "Release de Resultados 2T26 da Sanepar (13/08/2026)",
+        "url": "https://media.sumaq.report/sanepar-p9wzvs1/docs/Sanepar-2026-06-30-LhNKMDPD.pdf",
+        "data": "2026-08-13"
+      },
+      {
+        "titulo": "Transcrição da teleconferência 1T26 (maio/2026)",
+        "url": "https://media.sumaq.report/sanepar-p9wzvs1/docs/Outros-Sanepar-2026-03-31-8ngPhLjb.pdf",
+        "data": "2026-05-15"
+      },
+      {
+        "titulo": "Transcrição da teleconferência 2T26 (agosto/2026)",
+        "url": "https://media.sumaq.report/sanepar-p9wzvs1/docs/Outros-Sanepar-2026-08-14-Hw9KzTP9.pdf",
+        "data": "2026-08-14"
+      },
+      {
+        "titulo": "Apresentação de resultados 1T26",
+        "url": "https://media.sumaq.report/sanepar-p9wzvs1/docs/Comunicado-ao-Mercado-Sanepar-2026-05-15-mTPPH8tw.pdf",
+        "data": "2026-05-15"
+      },
+      {
+        "titulo": "Apresentação de resultados 2T26",
+        "url": "https://media.sumaq.report/sanepar-p9wzvs1/docs/Comunicado-ao-Mercado-Sanepar-2026-08-14-nQBnHQND.pdf",
+        "data": "2026-08-14"
+      }
+    ],
+    "advogado": "SAPR4: os dois itens procedem, e há um furo que o relato não pegou. (1) O LPA 1,21 usa o ajustado de 9M26 de R$ 1.348 mi (premissas), mas os três ajustados trimestrais do próprio relato somam R$ 1.198 mi (352,7 + 447,5 + 398,0): diferença de ~R$ 150 mi, ou ~R$ 0,10 por ação. Com a soma dos trimestres o LPA seria ~1,11. O critério mudou (o 9M25 foi republicado de 1.102 para 1.018) e ninguém explicou. (2) O corte para ~0,96 anualiza a correção do passivo (R$ 95,4 mi × 4) sem imposto; líquido de 34% seria ~1,04: a faixa de 0,96 a 1,04 é mais honesta. (3) Alavancagem: dívida líquida de R$ 2,4 bi (0,8x) está líquida de um caixa de R$ 4,7 a 5,4 bi que provavelmente contém o dinheiro do precatório a devolver ao cliente (a confirmar no ITR). O passivo regulatório de R$ 4,5 bi é corrigido a ~8,5% ao ano; somando, ~2,2x. Não é dívida de covenant, mas é dívida econômica. (4) O DPA 0,0891 é JCP ainda sem data-com (30/12) e sem RAD conferido; dá yield de ~1,4% e payout de ~7% sobre o ajustado. (5) O preço de R$ 6,56 já passa do preço máximo de R$ 6,00. Decisão: AGUARDAR, teto 3%, LPA entre 0,96 e 1,11 até o 4T26 e desfecho do mandado."
+  }
 }
