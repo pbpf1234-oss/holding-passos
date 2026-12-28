@@ -582,7 +582,8 @@
   "fnet:1411076": "2026-12-26",
   "fnet:1414583": "2026-12-26",
   "fnet:1414672": "2026-12-26",
-  "fnet:1414859": "2026-12-26"
+  "fnet:1414859": "2026-12-26",
+  "fnet:1421294": "2026-12-28"
  },
  "ultimoInforme": {
   "RBVA11": {
@@ -647,6 +648,37 @@
   }
  },
  "itens": [
+  {
+   "id": "HGLG11-fii-2026-10",
+   "ticker": "HGLG11",
+   "classe": "fiis",
+   "periodo": "2026-10",
+   "rotulo": "out/2026",
+   "detectadoEm": "2026-12-28T17:49:36.256Z",
+   "docs": [
+    {
+     "chave": "fnet:1421294",
+     "tipo": "relatorio",
+     "nome": "Relatório gerencial",
+     "assunto": "Referência out/2026",
+     "entregaEm": "2026-12-28T14:44:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1421294&cvm=true",
+     "texto": "resultados_textos/HGLG11-fii-2026-10__fnet_1421294.txt"
+    }
+   ],
+   "leitura": [
+    "O Patria Real Estate divulgou Anúncio de Início no dia 17/08 para comunicar o início da 12ª Emissão de Cotas do Patria Log FII (HGLG 11) com montante total de R$ 1,5 bilhão .",
+    "Em outubro, o Fundo apresentou receita total de R$ 1,36/cota¹ e resultado de R$ 1,09/cota¹.",
+    "A distribuição de rendimentos do mês foi de R$ 1,17/cota, a ser pago no dia 16 de novembro de 2026.",
+    "Nesse mês, a StockTech deixou o ativo Extrema II, desta forma a vacância física subiu para 2,9%.",
+    "Considerando as movimentações mapeadas, projetamos que a vacância física se eleve para 3,9% em jan/27."
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null,
+   "atualizadoEm": "2026-12-28T17:49:36.256Z"
+  },
   {
    "id": "ALZR11-fii-2026-08",
    "ticker": "ALZR11",
@@ -2868,9 +2900,9 @@
    "avisadoEm": "2026-12-26T19:19:33.315Z"
   }
  ],
- "atualizadoEm": "2026-12-28T16:55:03.122Z",
+ "atualizadoEm": "2026-12-28T17:49:36.256Z",
  "ultimaVarredura": {
-  "em": "2026-12-28T16:55:03.122Z",
+  "em": "2026-12-28T17:49:36.256Z",
   "ativos": 25,
   "falhas": []
  },
