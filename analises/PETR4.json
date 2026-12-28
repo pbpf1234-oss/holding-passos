@@ -133,7 +133,7 @@
       "lpaReportado12m": 10.89,
       "vpa": 39.16,
       "ke": 0.15,
-      "gIni": 0.0,
+      "gIni": 0,
       "g": 0.025,
       "roe12mNormalizado": 0.202,
       "pvFluxos10a": 39.18,
@@ -282,6 +282,41 @@
       "data": "2026-11-10",
       "paginasLidas": "1 a 43 (43 de 43), texto de cada página, incluindo tabelas 1 a 31 e glossário",
       "naoConseguiLer": "Imagens e gráficos das páginas: o leitor de imagem do Read não funciona neste computador (falta o pdftoppm), então li o texto extraído com pypdf. Páginas 4 e 5 (infográficos de destaques) e os gráficos 1 e 2 da página 9 e 10 vieram só como texto/números soltos; duas fotos extraídas pela ferramenta não foram vistas. ITR/notas explicativas não foram lidos."
+    },
+    {
+      "documento": "Petrobras, Relatório de Desempenho 1T26 (release de resultados)",
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/25fdf098-34f5-4608-b7fa-17d60b2de47d/c59102ba-ab78-db77-c32c-ba5923cfa6ff?origin=2",
+      "data": "2026-12-28",
+      "paginasLidas": "1 a 39 (39 de 39): págs. 1 a 10 pelo leitor de PDF (texto e imagem); págs. 11 a 39 pelo texto extraído (liquidez, dívida, segmentos, EBITDA, demonstrações)",
+      "naoConseguiLer": "Gráficos e fotos das páginas lidas só por texto: só os números escritos foram vistos. ITR/notas explicativas não lidos. Gráficos das págs. 11 a 39 não vistos."
+    },
+    {
+      "documento": "Petrobras, Relatório de Desempenho 2T26 (release de resultados)",
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/25fdf098-34f5-4608-b7fa-17d60b2de47d/857e970b-1bf4-9ea4-093f-b93bfc2bac95?origin=2",
+      "data": "2026-12-28",
+      "paginasLidas": "1 a 42 (42 de 42), texto extraído; tabelas 1 a 12 e demonstrações lidas",
+      "naoConseguiLer": "Gráficos e fotos das páginas lidas só por texto: só os números escritos foram vistos. ITR/notas explicativas não lidos."
+    },
+    {
+      "documento": "Petrobras, Relatório de Produção e Vendas 1T26",
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/25fdf098-34f5-4608-b7fa-17d60b2de47d/fe85d5f8-22ff-a888-114d-4d664edc8c33?origin=2",
+      "data": "2026-12-28",
+      "paginasLidas": "1 a 15 lidas por texto; 16 a 24 (emissões, anexos de vendas e exportação) só conferidas por busca de números",
+      "naoConseguiLer": "Gráficos e fotos não vistos; anexos I, III e IV e emissões não lidos linha a linha."
+    },
+    {
+      "documento": "Petrobras, Relatório de Produção e Vendas 2T26",
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/25fdf098-34f5-4608-b7fa-17d60b2de47d/19a7ace8-ce1a-28a6-ead3-bdc01b7204f7?origin=2",
+      "data": "2026-12-28",
+      "paginasLidas": "1 a 10, 18 e 20 lidas por texto; demais só por busca de números",
+      "naoConseguiLer": "Gráficos e fotos não vistos; págs. 11 a 17 (refino, gás, logística) e anexos I, III não lidos linha a linha."
+    },
+    {
+      "documento": "Petrobras, Relatório de Produção e Vendas 3T26",
+      "url": "https://filemanager-cdn.mziq.com/published/25fdf098-34f5-4608-b7fa-17d60b2de47d/db8de460-958b-47fa-b5a6-d2708cbafc43",
+      "data": "2026-12-28",
+      "paginasLidas": "1 a 11 e 19 lidas por texto; demais só por busca de números",
+      "naoConseguiLer": "Gráficos e fotos não vistos; págs. 12 a 18 e anexos I, III e IV não lidos linha a linha."
     }
   ],
   "fontesNaoOficiais": [
@@ -647,5 +682,54 @@
       "ondeFica": "RAD da CVM, categoria 'Valores Mobiliários Negociados e Detidos' (lista também na B3, Empresas Listadas > Petrobras > Informações relevantes)",
       "porQue": "Diz quem, dentro do grupo controlador, vendeu cerca de R$ 8,9 bi de PN; os dados abertos mostram só 'Controlador ou Vinculado'."
     }
-  ]
+  ],
+  "evolucaoTrimestres": {
+    "data": "2026-12-28",
+    "autor": "Abismo",
+    "resumo": "A Petrobras opera melhor a cada trimestre: produção própria de 3,23 → 3,34 → 3,51 milhões de boe/dia (recordes), lifting de US$ 6,76 → 6,33 → 6,12/boe e dívida líquida/EBITDA de 1,43x → 1,14x → 1,00x. O lucro de 2026 veio ajudado pelo ciclo: Brent US$ 80,6 → 104,5 → 97,0, refino com EBITDA de R$ 30,2 bi no 3T26 (contra ~R$ 6–7 bi por trimestre em 2025) e R$ 26,9 bi de subvenção do governo em 9M26. O lucro 'sem eventos exclusivos' (R$ 127,5 bi em 9M26) ignora perdas que se repetem: imposto de exportação R$ 9,97 bi e contingências R$ 6,66 bi. Proventos R$ 9,0 → 17,4 → 15,3 bi (45% do fluxo de caixa livre, que não desconta os R$ 40,6 bi de arrendamentos). Negócio ótimo; lucro de 2026 inflado. Sem mudança: AGUARDAR, teto 2%.",
+    "texto": "TRIMESTRES (acionistas, R$ mi; 1T26 / 2T26 / 3T26): receita 123.686 / 169.530 / 169.353; lucro 32.663 / 52.445 / 39.750 (+/-: −7,2% / +96,8% / +21,5% contra 2025); sem eventos 23.811 / 55.763 / 47.877; EBITDA aj. 59.643 / 93.843 / 85.822; FCO 43.975 / 61.813 / 61.785; FCL 20.077 / 38.613 / 34.007; dívida líquida US$ 62,1 / 60,4 / 57,8 bi (1,43x / 1,14x / 1,00x); proventos R$ 9,0 / 17,4 / 15,3 bi (45% do FCL). PROMETEU x ENTREGOU: produção 2026 meta 3,1 → 3,3–3,4 mi boe/d (acima); P-79 antes do prazo; dívida bruta abaixo do teto de US$ 75 bi; capex 2026 de US$ 19,4 bi para US$ 24–25,5 bi (+24 a 31%, não cumprido); FCO 2026 US$ 35 → 45–50 bi (9M26 ≈ US$ 32,5 bi); 140 mil bpd de exportação adiada para o 4T26 (em aberto). FUROS: (1) 'eventos exclusivos' negativos todo trimestre: imposto de exportação R$ 9,97 bi e contingências R$ 6,66 bi em 9M26; (2) 1T26 com R$ 12,3 bi de ganho cambial; (3) refino fora do normal; (4) subvenção R$ 26,9 bi e capital de giro −R$ 35,4 bi em 9M26; (5) FCL da política não desconta R$ 40,6 bi de arrendamentos (proventos ≈ 80% do caixa depois deles, conta minha). CONCLUSÃO: operação e balanço muito bons; lucro 2026 inflado por Brent, refino e subvenção; não anualizar 2T/3T26. LEVAR AO COMITÊ: LPA recorrente depois de imposto de exportação e contingências; provento contra FCL depois de arrendamentos; 4T26 forte por exportação adiada. Gatilho: Brent mar/27 abaixo de US$ 80 sustentado ou imposto de exportação renovado após fev/2027.",
+    "furos": [
+      "Eventos exclusivos negativos todo trimestre: imposto de exportação R$ 639 → 4.872 → 4.459 mi (R$ 9.970 mi em 9M26; 1T26 p. 7, 2T26 p. 7, 3T26 p. 8) e contingências R$ 696 → 1.763 → 4.205 mi (R$ 6.664 mi; 3T26 p. 8); o lucro 'sem eventos' de R$ 127,5 bi ignora ambos.",
+      "Lucro do 1T26 inflado por R$ 12.313 mi de ganho cambial e R$ 2.139 mi de reversão de impairment (1T26 p. 7): contábil R$ 32,7 bi contra R$ 23,8 bi sem eventos.",
+      "Refino fora do normal: EBITDA R$ 6,2/6,1/6,9 bi em 1T–3T25 contra R$ 20,2/17,9/30,2 bi em 1T–3T26 (1T26 p. 16, 2T26 p. 17, 3T26 p. 18); ~31% do EBITDA dos segmentos no 3T26.",
+      "Subvenção do governo na receita: R$ 26,9 bi em 9M26 (R$ 15,6 bi no 3T26, 9,2% da receita; 3T26 p. 26) e contas a receber +R$ 9,7 bi (2T26 p. 13) e +R$ 8,8 bi (3T26 p. 14); capital de giro −R$ 35,4 bi em 9M26.",
+      "Fluxo de caixa livre da política não desconta arrendamento (R$ 40.560 mi em 9M26, 3T26 p. 13): proventos de R$ 41,7 bi ≈ 80% do caixa depois de arrendamentos, ≈ 110% com o extraordinário de R$ 15,6 bi (conta do especialista).",
+      "Capex 2026 revisado de US$ 19,4 bi para US$ 24–25,5 bi (+24% a +31%) e FCO de US$ 35 para 45–50 bi, com 9M26 ≈ US$ 32,5 bi (3T26 p. 11 e p. 14).",
+      "Custo de refino subiu para US$ 3,48/barril no 3T26 (+9,4% t/t; +17,2% a/a; 3T26 p. 18), e o custo do 1T26 foi reapresentado de US$ 3,28 para 3,25 (1T26 p. 16 contra 2T26 p. 17).",
+      "Relatório de produção 3T26: texto diz carga processada 1.800 mbpd no 9M26 (p. 6) e a tabela mostra 1.787 de destilação e 1.757 de carga fresca (p. 11)."
+    ],
+    "fontes": [
+      {
+        "titulo": "Relatório de Desempenho 1T26",
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/25fdf098-34f5-4608-b7fa-17d60b2de47d/c59102ba-ab78-db77-c32c-ba5923cfa6ff?origin=2",
+        "data": "2026-05-11 (reapresentado em 13/05; versão lida: a do site de RI hoje)"
+      },
+      {
+        "titulo": "Relatório de Desempenho 2T26",
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/25fdf098-34f5-4608-b7fa-17d60b2de47d/857e970b-1bf4-9ea4-093f-b93bfc2bac95?origin=2",
+        "data": "2026-08-06"
+      },
+      {
+        "titulo": "Relatório de Desempenho 3T26",
+        "url": "https://filemanager-cdn.mziq.com/published/25fdf098-34f5-4608-b7fa-17d60b2de47d/fbcafe5c-10a1-4ea6-b4df-bd03e7aa0366",
+        "data": "2026-11-10"
+      },
+      {
+        "titulo": "Relatório de Produção e Vendas 1T26",
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/25fdf098-34f5-4608-b7fa-17d60b2de47d/fe85d5f8-22ff-a888-114d-4d664edc8c33?origin=2",
+        "data": "2026-04-30"
+      },
+      {
+        "titulo": "Relatório de Produção e Vendas 2T26",
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/25fdf098-34f5-4608-b7fa-17d60b2de47d/19a7ace8-ce1a-28a6-ead3-bdc01b7204f7?origin=2",
+        "data": "2026-07-28 (reapresentado em 31/07; versão lida: a do site de RI hoje)"
+      },
+      {
+        "titulo": "Relatório de Produção e Vendas 3T26",
+        "url": "https://filemanager-cdn.mziq.com/published/25fdf098-34f5-4608-b7fa-17d60b2de47d/db8de460-958b-47fa-b5a6-d2708cbafc43",
+        "data": "2026-10-28"
+      }
+    ],
+    "advogado": "PETR4: os dois itens procedem, e o relato ainda é brando. (1) Eventos exclusivos: R$ 9,97 bi de imposto de exportação (~R$ 6,6 bi líquidos de IR, ~5% do lucro, conta do especialista) e R$ 6,66 bi de contingências se repetem em todo trimestre e ficam fora do lucro 'sem eventos' de R$ 127,5 bi. Imposto de exportação é uma cobrança do próprio controlador, prorrogada até fev/27: tratar como custo normal. (2) Arrendamentos: R$ 40,6 bi em 9M26 (~44% do fluxo de caixa livre) não entram na regra dos 45%; com eles os proventos chegam a ~80% do caixa, e a ~110% com o extraordinário. É distribuição acima da geração. (3) Esquecido: capex de 2026 passou de US$ 19,4 bi para 24 a 25,5 bi, com US$ 7 a 9 bi no 4T; a reversão de capital de giro depende de a União pagar a subvenção (R$ 26,9 bi), o mesmo controlador. (4) 'Bem em qualquer preço de petróleo' é exagero: o ROCE de 10,5% é com Brent a US$ 97 e refino em margem rara. (5) O 4T forte (140 mil bpd exportados) vai mascarar isso. Decisão: AGUARDAR, teto 2%, e LPA recorrente e provento medidos depois desses itens e dos arrendamentos."
+  }
 }

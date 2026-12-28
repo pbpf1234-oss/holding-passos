@@ -136,3 +136,12 @@ Fonte [P]: releases 1T26 (RAD 1518344, 39 p.) e 2T26 (RAD 1557484, 42 p.) lidos 
 - Vazamento de dados: 133.581 afetados no 2T26 (p.36) contra meta de zero; não está no texto do release, só na tabela ESG. Olhar a tabela ESG de todo release.
 - Dívida líquida de dez/25 muda de valor entre releases (16.795,5 / 16.804,0 / 16.812,5); o salto de R$ 12,2 bi (2T25) para R$ 19,4 bi (2T26) não é explicado: procurar no ITR 2025 (pendente).
 - Comercialização (Cemig GT/Holding) é o ponto fraco recorrente: Ebitda −161 (1T26), −371 (2T26).
+
+## 2026-12-28 · Histórico de resultados (ordem do CEO / dono): EGIE3 1T26, 2T26, 3T26
+Fonte [P]: releases 1T26 (RAD 1518268) e 2T26 (RAD 1552761), 44 p. em português cada, lidos inteiros; 3T26 já lido em 12/11. Arquivo: `pareceres/especialistas/resultados_hist/EGIE3_evolucao.md`.
+- Lucro ajustado 789 / 694 / 716 (823 / 564 / −2,1% em 2025). Dívida líquida 24.984 / 25.210 / 25.286 (3,2x / 3,1x / 3,1x). ROE aj. 25,8% (1T25) → 19,0% → 18,3% → 18,1%.
+- **Aprendizado:** o ajustado da Engie inclui crédito fiscal judicial de PIS/Cofins (R$ 125 mi + R$ 93 mi de Selic no 2T26, p.22 e 28): sem ele o lucro ajustado do 2T26 cai de +23% para ~−2,5% (cálculo meu, 34%). Olhar sempre a linha "Outros custos operacionais" do release.
+- **Dividendo por ação:** R$ 770,8 mi ÷ 1.416.381.520 ações = R$ 0,5442 (p.3 e 32 do 2T26). Declarado sobre o lucro do 1º semestre (base antiga 1.142,3 mi ações seria R$ 0,6748). A oferta de julho (274 mi ações a R$ 30,50) dilui o DPA de quem já era acionista. LEVAR AO COMITÊ: conferir LPA R$ 2,07 e DPA R$ 1,10 das premissas contra a base nova de ações.
+- Curto prazo (CCEE) foi o motor do Ebitda do 1T26 (R$ 158 mi de R$ 204 mi de alta); no 2T26 só R$ 15 mi. Não tratar o 1T26 como recorrente.
+- Dívida líquida de R$ 25,2 bi não contém o UBP a pagar (R$ 2,33 bi no curto prazo em jun/26), pago em 20/07.
+- Pendente de conferência: fact sheet mostra "1,8x" de dívida líquida/Ebitda; corpo do release 3,1x. Abrir o gráfico original no RI para ver qual conta (não encontrado no texto).

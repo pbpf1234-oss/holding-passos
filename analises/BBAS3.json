@@ -323,6 +323,69 @@
       "naoConseguiLer": [
         "Trechos omitidos pelo próprio extrato (\"(...)\"): não publicados pelo BB"
       ]
+    },
+    {
+      "rodada": "evolucao trimestres 28/12/2026 (Basalto)",
+      "documento": "Análise do Desempenho 1T26 (BB), protocolo IPE 1521600",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1521600&numSequencia=1046306&numVersao=1",
+      "data": "2026-05-13",
+      "paginasLidas": "301 páginas: texto extraído de todas; lido sumário, guidance, DRE (p. 11-18), crédito agro (p. 85) e relatório da administração (p. 135); figura do guidance (p. 14) vista como imagem",
+      "naoConseguiLer": [
+        "Gráficos e notas explicativas (p. 122-301) não lidos linha a linha"
+      ]
+    },
+    {
+      "rodada": "evolucao trimestres 28/12/2026 (Basalto)",
+      "documento": "Análise do Desempenho 2T26 (BB), protocolo IPE 1558772 v2",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1558772&numSequencia=1083478&numVersao=2",
+      "data": "2026-08-17",
+      "paginasLidas": "309 páginas: texto extraído de todas; lido sumário, guidance, DRE (p. 11-17), agro (p. 83) e relatório da administração",
+      "naoConseguiLer": [
+        "Gráficos e notas explicativas não lidos linha a linha"
+      ]
+    },
+    {
+      "rodada": "evolucao trimestres 28/12/2026 (Basalto)",
+      "documento": "Análise do Desempenho 3T26 (BB), protocolo IPE 1589018 v2",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1589018&numSequencia=1113724&numVersao=2",
+      "data": "2026-11-13",
+      "paginasLidas": "300 páginas: texto extraído de todas; lido sumário, DRE (p. 11-17), outras despesas (p. 43), agro (p. 82); lido por inteiro também em 26/12 (ver conhecimento)",
+      "naoConseguiLer": [
+        "Gráficos e notas explicativas não lidos linha a linha; a figura do guidance (p. 14) não foi vista como imagem"
+      ]
     }
-  ]
+  ],
+  "evolucaoTrimestres": {
+    "data": "2026-12-28",
+    "autor": "Basalto",
+    "resumo": "O BB piorou a cada trimestre: lucro ajustado R$ 3,43 bi (1T26), R$ 3,91 bi (2T26) e R$ 1,27 bi (3T26). Guidance de lucro cortado duas vezes: R$ 22–26 bi → 18–22 bi (1T26) → 9–11 bi (3T26). Inadimplência 90d 5,05% → 6,08%, cobertura 158% → 138%, Capital Principal 11,59% → 10,80%. O lucro do 3T26 só existe por R$ 3,1 bi de crédito de imposto (antes do imposto: −R$ 832 mi). Não está bem de verdade; o agro é o centro do problema.",
+    "texto": "Lucro ajustado (a/a): 1T26 R$ 3.431 mi (−53,5%), 2T26 R$ 3.908 mi (+3,3%), 3T26 R$ 1.270 mi (−66,5%). Margem financeira bruta R$ 27,4 / 27,5 / 26,0 bi; custo do crédito R$ 18,9 / 18,5 / 21,2 bi (82% da margem no 3T26). Inadimplência 90d 5,05% / 5,61% / 6,08%; cobertura 158,4% / 148,5% / 137,8%. Capital Principal 11,59% / 11,27% / 10,80%; Basileia 14,23% / 13,91% / 13,45%. ROE 7,3% / 8,3% / 2,8%. VPA R$ 32,67 / 31,76 / 31,63. JCP por ação R$ 0,15 / 0,16 / 0,04.\n\nPrometeu x entregou: o guidance de 2026 de lucro era R$ 22–26 bi, foi revisado no próprio 1T26 para R$ 18–22 bi (custo do crédito de R$ 53–58 bi para R$ 65–70 bi), mantido no 2T26 com lucro de 1S de R$ 7,3 bi (o 2º semestre teria de dar R$ 10,7 a 14,7 bi) e cortado para R$ 9–11 bi no 3T26. Payout de 30% (19/01) caiu para 25% (FR 11/11).\n\nConclusão: carteira e margem seguem enormes, mas o custo do crédito (agro) consome quase toda a margem, a cobertura cai todo trimestre e o capital encolhe. Nada nos relatórios sustenta aumentar o teto: compatível com AGUARDAR e teto de 1%. LEVAR AO COMITÊ (sem mudar nada): conferir a nota das R$ 831 mi de provisões operacionais do 3T26; acompanhar o 4T26 (guidance implica R$ 0,4–2,4 bi) e o CET1.\n\nLimite: li o texto extraído de todas as páginas dos três PDFs nas seções de resultado, guidance, capital, crédito e agro; não vi os gráficos nem li linha a linha as notas das 300 páginas. O BB não publica relatório mensal (procurado na lista CVM/IPE; a página do RI não foi reaberta nesta rodada).",
+    "furos": [
+      "Lucro do 3T26 sustentado por imposto: lucro antes do imposto −R$ 832 mi e imposto positivo +R$ 3.124 mi (3T26, p. 17 do PDF); 1T26 +R$ 1.101 mi e 2T26 +R$ 258 mi.",
+      "Agro: novo NPL R$ 7,18 bi (1,77%, 1T26 p. 85) → R$ 5,72 bi (1,37%, 2T26 p. 83) → R$ 14,72 bi (3,49%, 3T26 p. 82); cobertura do novo NPL agro 102,9% → 145,9% → 82,5%; baixa para perda do agro R$ 13,2 bi no 3T26 (p. 82).",
+      "Guidance revisado no próprio 1T26 (p. 14): lucro de R$ 22–26 bi para R$ 18–22 bi e custo do crédito de R$ 53–58 bi para R$ 65–70 bi; novo corte no 3T26 para R$ 9–11 bi.",
+      "Cobertura da inadimplência caiu em todos os trimestres: 158,4% → 148,5% → 137,8% (p. 13 de cada relatório).",
+      "Outras despesas de provisões operacionais R$ 831 mi no 3T26 contra R$ 31 mi no 2T26, sem explicação no texto lido (3T26, p. 43).",
+      "Descontos concedidos de R$ 3,5 bi no 1T26 (+837% a/a, p. 17).",
+      "Capital Principal caiu de 11,59% para 10,80% em dois trimestres sem aumento de capital (p. 13)."
+    ],
+    "fontes": [
+      {
+        "titulo": "BB — Análise do Desempenho 1T26",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1521600&numSequencia=1046306&numVersao=1",
+        "data": "2026-05-13"
+      },
+      {
+        "titulo": "BB — Análise do Desempenho 2T26 (v2)",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1558772&numSequencia=1083478&numVersao=2",
+        "data": "2026-08-17"
+      },
+      {
+        "titulo": "BB — Análise do Desempenho 3T26 (v2)",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1589018&numSequencia=1113724&numVersao=2",
+        "data": "2026-11-13"
+      }
+    ],
+    "advogado": "BBAS3: concordo com AGUARDAR e o teto de 1%, mas o relato ainda trata como calibragem o que pode ser Quarentena. (1) O 3T26 teve lucro antes do imposto de -R$ 832 mi; o lucro de R$ 1,27 bi veio de R$ 3,1 bi de crédito de imposto. Sem ele há prejuízo operacional. (2) O novo NPL do agro foi de 1,37% para 3,49% da carteira em um trimestre, com cobertura de 82,5% e baixa de R$ 13,2 bi; a colheita do 4T e do 1T27 decide, e não há motivo para crer que a pior parte passou. A gestora errou o guidance duas vezes. (3) O CET1 caiu 79 pb em dois trimestres para 10,80%, sem meta interna divulgada e sem plano de capital. (4) O P/VP de 0,5 não é margem de segurança: o VPA de R$ 31,63 depende de provisão que ainda sobe. (5) O dividendo de 25% de R$ 9 a 11 bi dá cerca de R$ 0,40 a 0,50 por ação, pouco, e o DPA/LPA da premissa está desatualizado. (6) As R$ 831 mi de outras provisões do 3T seguem sem explicação. Decisão sugerida: AGUARDAR e teto 1%, com o Comitê decidindo se é o caso de Quarentena (regra do 'bicho pegou') se o 4T repetir o agro."
+  }
 }

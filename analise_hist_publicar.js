@@ -47,6 +47,12 @@ if (require.main === module) {
   const ler = a => JSON.parse(fs.readFileSync(a, 'utf8'));
   const advogados = {};
   for (const f of fs.readdirSync(PASTA).filter(f => /_advogado\.json$/.test(f))) { try { const a = ler(path.join(PASTA, f)); if (a && a.ticker && typeof a.advogado === 'string') advogados[a.ticker] = a.advogado; } catch (e) { } }
+  // acoes: contraponto do 06 vai para analises/<T>.json -> evolucaoTrimestres.advogado
+  for (const [t, txt] of Object.entries(advogados)) {
+    const arq = path.join(RAIZ, 'analises', t + '.json'); if (!fs.existsSync(arq)) continue;
+    try { const a = ler(arq); const e = a.evolucaoTrimestres; const lim = G.limparTexto(txt, 1500);
+      if (e && lim && e.advogado !== lim) { e.advogado = lim; fs.writeFileSync(arq, JSON.stringify(a, null, 2) + '\n', 'utf8'); console.log(`${t}: contraponto do 06 na evolucao dos trimestres`); } } catch (er) { console.log(`${t}: analises ilegivel (${er.message})`); }
+  }
   const arquivos = fs.readdirSync(PASTA).filter(f => /\.json$/.test(f) && !/_advogado\.json$/.test(f)).map(f => { try { return [f, ler(path.join(PASTA, f))]; } catch (e) { return [f, null]; } });
   const arqDados = path.join(RAIZ, 'carteira_dados.json');
   const r = publicar({ resultados: ler(path.join(RAIZ, 'resultados.json')), dados: ler(arqDados), arquivos, advogados, org: ler(path.join(RAIZ, 'especialistas', 'org.json')) });

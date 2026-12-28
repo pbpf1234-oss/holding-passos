@@ -286,6 +286,54 @@
       "url": "https://dados.cvm.gov.br/",
       "paginas": "CSV",
       "lido": "2026-12-26"
+    },
+    {
+      "documento": "Porto, Release de Resultados 1T26, 44 páginas",
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/b77a3922-d280-4451-b3ee-0afec4577834/5885e5b1-9d56-0be0-03dd-55f990ae4862?origin=2",
+      "data": "2026-05-07",
+      "paginasLidas": "1 a 10 e projeções/balanço pelo texto extraído; demais por busca; 28 fotos extraídas, imagens não vistas",
+      "naoConseguiLer": "imagens e gráficos",
+      "lido": "2026-12-28"
+    },
+    {
+      "documento": "Porto, Release de Resultados 2T26, 44 páginas",
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/b77a3922-d280-4451-b3ee-0afec4577834/4432e300-316c-530a-bf34-b5ac18038e09?origin=2",
+      "data": "2026-08-07",
+      "paginasLidas": "3 a 6, 14, 31 e verticais pelo texto extraído (tabelas com colunas invertidas, conferidas com o texto corrido); 171 fotos extraídas, imagens não vistas",
+      "naoConseguiLer": "imagens e gráficos",
+      "lido": "2026-12-28"
+    },
+    {
+      "documento": "Porto, Release de Resultados 3T26 (reaberto: projeções p. 31, saúde p. 14, balanço p. 37)",
+      "url": "https://filemanager-cdn.mziq.com/published/b77a3922-d280-4451-b3ee-0afec4577834/0bc9a5a3-01e1-4c3f-ae12-9d086e7ad1f7",
+      "data": "2026-11-05",
+      "paginasLidas": "31, 14, 37 (e 6)",
+      "naoConseguiLer": null,
+      "lido": "2026-12-28"
+    },
+    {
+      "documento": "Porto, Reporte Setorial Mensal (Susep) Setembro/26, 2 páginas",
+      "url": "https://filemanager-cdn.mziq.com/published/b77a3922-d280-4451-b3ee-0afec4577834/e56f14d2-ea60-4637-b48e-f32e233662d8",
+      "data": "2026-11-10",
+      "paginasLidas": "1 e 2 (inteiro)",
+      "naoConseguiLer": null,
+      "lido": "2026-12-28"
+    },
+    {
+      "documento": "Porto, Reporte Setorial Mensal (Susep) Agosto/26, 2 páginas",
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/b77a3922-d280-4451-b3ee-0afec4577834/2a70b5d8-eff8-9456-d841-4f824f83179d?origin=2",
+      "data": "2026-10-16",
+      "paginasLidas": "1 e 2 (inteiro)",
+      "naoConseguiLer": null,
+      "lido": "2026-12-28"
+    },
+    {
+      "documento": "Porto, Reporte Setorial Mensal (Susep) Outubro/25 (mesmo mês do ano anterior)",
+      "url": "https://ri.portoseguro.com.br/informacoes-aos-acionistas/informativo-de-desempenho-mensal/",
+      "data": "2025-12-22 (aprox.)",
+      "paginasLidas": "0",
+      "naoConseguiLer": "PDF de out/25 não encontrado (aba 2025 do RI não carregou, busca sem resultado); usei a série de 2025 impressa nos reportes de ago/26 e set/26, também oficiais",
+      "lido": "2026-12-28"
     }
   ],
   "fontesNaoOficiais": [
@@ -460,5 +508,51 @@
       "CVM dados abertos VLMO"
     ]
   },
-  "pdfsParaODono": []
+  "pdfsParaODono": [],
+  "evolucaoTrimestres": {
+    "data": "2026-12-28",
+    "autor": "Ancora",
+    "resumo": "Lucro recorrente da Porto: R$ 958 mi (1T26, +15%), R$ 889 mi (2T26, +1%), R$ 713 mi (3T26, -14,3%). O núcleo de seguro segue excelente (ROAE 33,8% / ~33% / 31,7%; auto com sinistralidade 56,7% a 59,1%, bem melhor que o mercado). O que quebrou a sequência foi a saúde (sinistralidade 68,9% → 76,9% → 82,0%) e o Porto Bank (perdas de crédito +44%, +67%, +47%). O guidance foi revisto em pedaços (2T e 3T): perdas do Bank de -2,7/-3,1 bi para -3,4/-3,8 bi; resultado financeiro de R$ 1,4/1,8 bi para R$ 1,1/1,5 bi. Tese inalterada: AGUARDAR com dose pequena.",
+    "texto": "NÚMEROS (releases 1T26, 2T26, 3T26). Lucro recorrente: R$ 958,3 mi (+15,1%), ~R$ 889 mi (+1%), R$ 712,7 mi (-14,3%); ROAE recorrente 24,7%, 22,3%, 17,6%. Lucro total: R$ 1.134 mi (+36%, com reversão de R$ 185 mi de imposto diferido da ISAR), R$ 879,4 mi (+0,2%), R$ 839 mi. Receita total R$ 10,6 bi (+8,8%), R$ 10,9 bi (+10,4%), ~R$ 11 bi (+10%). Seguro: lucro R$ 467 / 456 / 443 mi; sinistralidade 51,1% / ~49% / 51,9%; auto 58,5% / 56,7% / 59,1%. Saúde: lucro R$ 216 / 144 / 84 mi; sinistralidade 68,9% / 76,9% / 82,0%. Bank: lucro R$ 212 / 138 / 171 mi; perdas de crédito R$ 726 / 867 / 841 mi (9M R$ 2.434 mi, +52,7%). Caixa R$ 2.450 mi em 30/09/26 (R$ 1.898 mi em dez/25). JCP 2026 até set R$ 1.009 mi (R$ 1,55/ação); 4T26 R$ 0,5308/ação bruto.\nMENSAL (Susep): auto prêmio direto R$ 1,34 bi (out/25), 1,49 bi (ago/26, +8,6%), 1,44 bi (set/26, +9,5%), 1,39 bi (out/26, +4,1%); sinistralidade 59,1% (out/25), 58,2% (ago), 58,0% (set; mercado 65,7%), 60,9% (out). Patrimonial+transporte e vida com sinistralidade mais alta que em 2025 em ago e set.\nPROMETIDO x ENTREGUE: crescimento de lucro recorrente de dois dígitos pelo 5º trimestre (1T) → +1% (2T) e -14,3% (3T); ROAE acima de 20% pelo 8º trimestre (2T) → 17,6% (3T). Guidance: seguro (sinistralidade 50-54%) dentro; saúde sinistralidade 72-77% mantida com 3T em 82,0% (4T precisa vir abaixo de ~80%, conta minha); Bank perdas de crédito revisadas duas vezes (+R$ 0,7 bi no teto), eficiência 'melhorou' por mudança de método; resultado financeiro cortado só no 3T; taxa efetiva 17-21% por reversão de imposto diferido.\nCONCLUSÃO: seguro (auto/patrimonial/vida) está bem de verdade; saúde e crédito do banco pioraram e a diretoria foi revisando aos poucos. O preço paga o ROAE de 17,6%. AGUARDAR com dose pequena; virada = saúde abaixo de 80% e perdas do Bank abaixo de R$ 850 mi por trimestre (resultado de 04/02/2027); saída = auto acima de 62% por dois meses.",
+    "furos": [
+      "Guidance de saúde mantido em 72-77% com o 3T em 82,0% (release 3T26, p. 31 e p. 14); o 4T precisa ficar abaixo de ~80% (conta minha, pesos iguais).",
+      "Perdas de crédito do Bank: faixa subiu R$ 0,7 bi no teto em duas revisões (release 2T26 p. 31 e 3T26 p. 31); eficiência 'melhorou' por mudança de método (nota 3, p. 31).",
+      "Lucro recorrente +15% no 1T26 mistura 'Controladora e Demais' (R$ 93,5 mi → ~R$ 10,9 mi recorrente, release 1T26 p. 6): os 4 negócios cresceram +28% e a controladora tirou ~R$ 83 mi.",
+      "Resultado financeiro -19,8% no 1T26 (carteira a 73% do CDI, release 1T26 p. 4) e guidance cortado só no 3T26 (R$ 1,4/1,8 bi → R$ 1,1/1,5 bi, p. 31) com o 1S26 já -8,5%.",
+      "Alíquota efetiva artificialmente baixa: 13,8% no 1T26 (release 1T26 p. 6) pela reversão de R$ 185 mi de imposto diferido da ISAR; olhar só o recorrente."
+    ],
+    "fontes": [
+      {
+        "titulo": "Release de Resultados 1T26 Porto",
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/b77a3922-d280-4451-b3ee-0afec4577834/5885e5b1-9d56-0be0-03dd-55f990ae4862?origin=2",
+        "data": "2026-05-07"
+      },
+      {
+        "titulo": "Release de Resultados 2T26 Porto",
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/b77a3922-d280-4451-b3ee-0afec4577834/4432e300-316c-530a-bf34-b5ac18038e09?origin=2",
+        "data": "2026-08-07"
+      },
+      {
+        "titulo": "Release de Resultados 3T26 Porto",
+        "url": "https://filemanager-cdn.mziq.com/published/b77a3922-d280-4451-b3ee-0afec4577834/0bc9a5a3-01e1-4c3f-ae12-9d086e7ad1f7",
+        "data": "2026-11-05"
+      },
+      {
+        "titulo": "Reporte Setorial Mensal set/2026",
+        "url": "https://filemanager-cdn.mziq.com/published/b77a3922-d280-4451-b3ee-0afec4577834/e56f14d2-ea60-4637-b48e-f32e233662d8",
+        "data": "2026-11-10"
+      },
+      {
+        "titulo": "Reporte Setorial Mensal ago/2026",
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/b77a3922-d280-4451-b3ee-0afec4577834/2a70b5d8-eff8-9456-d841-4f824f83179d?origin=2",
+        "data": "2026-10-16"
+      },
+      {
+        "titulo": "Reporte Setorial Mensal out/2026",
+        "url": "https://filemanager-cdn.mziq.com/published/b77a3922-d280-4451-b3ee-0afec4577834/0f5bf7db-60ed-4c8d-85cb-faa179484d9d",
+        "data": "2026-12-14"
+      }
+    ],
+    "advogado": "PSSA3: o item saúde 82% procede, mas está dimensionado só pela metade. (1) Saúde explica cerca de um terço da queda do lucro recorrente do 3T (de ~R$ 127 mi para R$ 84 mi, de ~R$ 832 mi para R$ 713 mi); o resto é Porto Bank (perdas de crédito +52,7% em 9M, guidance subido em R$ 0,7 bi em duas revisões) e resultado financeiro (guidance cortado para R$ 1,1 a 1,5 bi). Tratar como problema de saúde subestima o crédito. (2) A sinistralidade de saúde foi 68,9, 76,9 e 82,0% e a empresa mantém a faixa de 72 a 77%: o 4T precisa vir abaixo de ~80% (conta do especialista, com pesos iguais), e nenhum dado mostra tendência para isso. A faixa já não tem crédito. (3) A taxa efetiva despencou (13,8% no 1T, 6,7% no 3T): conferir se o lucro recorrente está limpo desse benefício; se não, o núcleo é pior. (4) O método novo de eficiência do Bank melhora o número sem melhorar o negócio. (5) O auto, com out/26 em 60,9%, é o último pilar. Decisão: AGUARDAR com teto 3% desde já, não só depois do 4T; 4% só se o 4T de saúde vier abaixo de 80% e as perdas do Bank abaixo de R$ 850 mi."
+  }
 }

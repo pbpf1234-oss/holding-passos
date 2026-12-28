@@ -318,6 +318,50 @@
       "data": "2026-12-26",
       "paginasLidas": "Política: 1 a 2 (inteira); ofício e carta: 1 a 5 (inteiros); Formulário de Referência: 1 a 10 em imagem e 18 a 20 em texto (11 a 17 e 21 a 25 não lidas)",
       "naoConseguiLer": []
+    },
+    {
+      "documento": "Vale, 1Q26 Quarterly Results (release 'Vale's performance in 1Q26', 6-K na SEC; mesmo texto do release do RI)",
+      "url": "https://www.sec.gov/Archives/edgar/data/917851/000129281426002648/vale20260428_6k.htm",
+      "data": "2026-04-28",
+      "paginasLidas": "1 a 18 do release e inicio do Anexo 1 (demonstracao de resultado e balanco) em texto; sem graficos",
+      "naoConseguiLer": [
+        "PDF do RI (link mziq do 1T26 nao localizado; RAD da CVM bloqueia robo e nao foi contornado)",
+        "Anexos finais: balanco completo, fluxo de caixa, Annexes 2 a 5"
+      ]
+    },
+    {
+      "documento": "Vale, Production and sales in 1Q26 (relatorio periodico de producao e vendas, 6-K na SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/917851/000129281426002376/vale20260416_6k.htm",
+      "data": "2026-04-16",
+      "paginasLidas": "1 a 7 (inteiro), em texto",
+      "naoConseguiLer": []
+    },
+    {
+      "documento": "Vale, 2Q26 Quarterly Results (release 'Vale's performance in 2Q26', 6-K na SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/917851/000129281426004002/valepr2q26_6k.htm",
+      "data": "2026-07-30",
+      "paginasLidas": "1 a 17 (inteiro ate o aviso de webcast), em texto; anexos finais so por busca",
+      "naoConseguiLer": [
+        "PDF do RI do 2T26 nao localizado",
+        "Nota explicativa do item nao recorrente de US$ 289 mi (nao esta no release)",
+        "Anexos finais (balanco, fluxo de caixa)"
+      ]
+    },
+    {
+      "documento": "Vale, Production and sales in 2Q26 (relatorio periodico, PDF do RI)",
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/53207d1c-63b4-48f1-96b7-19869fae19fe/3504ebb3-c840-f0e9-aaff-0ff96c7b8222?origin=2",
+      "data": "2026-07-21",
+      "paginasLidas": "1 a 7 (todas), texto e imagem de cada pagina",
+      "naoConseguiLer": []
+    },
+    {
+      "documento": "Vale, 3Q26 Quarterly Results (reabertas p.1 a 9, 13 e 26 em texto para a comparacao dos 3 trimestres; PDF ja lido inteiro em 26/12)",
+      "url": "https://filemanager-cdn.mziq.com/published/53207d1c-63b4-48f1-96b7-19869fae19fe/d6380270-e9d2-4f58-ab93-aad98a9fe123",
+      "data": "2026-10-29",
+      "paginasLidas": "p.1-9, 13, 26 (releitura); demais ja em 26/12",
+      "naoConseguiLer": [
+        "Nao existe relatorio de producao e vendas separado do 3T26: a Vale passou a reunir operacao, vendas e financas no Performance Report a partir do 3T26 (vale.com/w/vale-3q26-results-release-october-29)"
+      ]
     }
   ],
   "fontesNaoOficiais": [
@@ -677,5 +721,49 @@
       "ondeFica": "CVM/RAD, Vale, categoria Calendário de Eventos Corporativos (5 documentos); ou site de RI da Vale, calendário",
       "porQue": "Para dar as datas certas do resultado e da produção do 4T26 (hoje só estimadas em janeiro e fevereiro de 2027)."
     }
-  ]
+  ],
+  "evolucaoTrimestres": {
+    "data": "2026-12-28",
+    "autor": "Hematita",
+    "resumo": "A operacao foi bem, o lucro nao: lucro dos controladores US$ 1,89 bi (1T26), 1,38 bi (2T26) e 1,26 bi (3T26, -53% a/a); margem EBITDA proforma 42%, 39% e 33%. A Vale prometeu custo e nao entregou: C1 'perto do topo' de US$ 20-21,5/t em 28/04 com o trimestre em 23,6; em 30/07 o guidance subiu para 22,5-23,5 e o all-in de 52-56 para 58-62. Entregou projetos (Serra Sul +20, Thompson, Bacaba adiantado) e cortou a divida expandida de 17,8 para 16,4 bi. Furo central: o minerio precisa de 92,7 Mt no 4T para o piso de 335 Mt (conta minha) contra 88,4 Mt no 3T. Operacionalmente bem, de resultado nao: mantem AGUARDAR.",
+    "texto": "NUMEROS (US$ mi; 1T / 2T / 3T de 2026; entre parenteses o mesmo trimestre de 2025). Receita 9.258 (8.119) / 10.498 (8.804) / 10.599 (10.420). EBITDA proforma 3.895 (3.212) / 4.066 (3.424) / 3.508 (4.399); margem 42% / 39% / 33% (conta minha). Lucro dos controladores 1.893 (1.394) / 1.375 (2.117) / 1.255 (2.685). Caixa livre recorrente 813 / 1.505 / 1.373. Divida liquida 13.558 / 13.173 / 13.097; expandida 17.792 / 16.677 / 16.413. Dividendos pagos 2.745 / 0 / 1.676; recompra 74 / 140 / 0. Fontes: releases 1T26 p.1-7, 2T26 p.1-7, 3T26 p.1-9.\n\nOPERACAO. Minerio 69,7 / 84,3 / 88,4 Mt (3T25: 94,4); preco realizado do fino US$ 95,8 / 95,0 / 85,1/t; C1 23,6 / 24,1 / 23,1; all-in 55,4 / 61,6 / 60,4 (3T25: 50,1). Cobre 102,3 / 98,4 / 85,5 kt com all-in negativo; niquel 49,3 / 42,0 / 49,7 kt, all-in 8.184 / 10.340 / 14.552.\n\nPROMETEU x ENTREGOU. Nao entregou: custo C1 e all-in (guidance revisto em 30/07), recompra (novo programa de ate 100 mi de acoes e zero recompra no 3T). Entregou ou adiantou: Serra Sul +20 (julho), Compact Crushing, Bacaba (3T27, antes 1S28), Thompson (outubro), retomada de Oman (fim de junho), capex na ponta baixa, dividendo de US$ 1,701 bi. Em risco: minerio 335-345 Mt (ponta baixa) e niquel na metade superior.\n\nCONCLUSAO. Cobre e divida vao bem; o minerio de ferro (cerca de 73% da receita) perdeu margem por preco menor, custo em dolar maior (cambio e diesel) e Serra Norte -31% a/a no 3T. Sem sinal de fraude ou quebra: e ciclo e custo. A recomendacao segue AGUARDAR VALE3. LEVAR AO COMITE: conferir se o DCF usa custo coerente com C1 22,5-23,5 e all-in 58-62 (as premissas antigas eram 20-21,5 e 52-56); vigiar a producao do 4T26 (janeiro/2027).",
+    "furos": [
+      "Custo: o release de 28/04 diz que o C1 caminha para o topo de US$ 20-21,5/t com o trimestre ja em 23,6 (1T26 p.11); guidance revisto para 22,5-23,5 em 30/07 (2T26 p.11) e all-in de 52-56 para 58-62 (2T26 p.12)",
+      "Minerio: para o piso de 335 Mt faltam 92,7 Mt no 4T (conta minha; 3T26 p.3) contra 88,4 Mt no 3T e 90,4 no 4T25 (producao 1T26 p.1); Serra Norte -31% a/a no 3T (3T26 p.3)",
+      "Lucro e margem: 3T26 com lucro -53% e margem EBITDA proforma 33% (3T26 p.1 e 5); minerio -US$ 673 mi, custos -532 e frete -275 (3T26 p.6)",
+      "Niquel 'metade superior' (192,5 kt+) exige 51,5 kt no 4T, acima do melhor trimestre de 2026 (49,7) (conta minha; 3T26 p.1 e 3)",
+      "Caixa livre do 3T26 de US$ 2,23 bi inclui US$ 857 mi nao recorrentes de incentivos fiscais; recorrente 1,37 bi, -12% (3T26 p.8)",
+      "US$ 289 mi de despesa nao recorrente no 2T26 tratada como provisao, natureza nao explicada no release (2T26 p.3 e 4); nao encontrado (procurado no release 2T26)",
+      "Passivos: Brumadinho e descaracterizacao US$ 30 mi para 181 mi (+503%) e ajuste de US$ 322 mi na provisao da Samarco no 3T (3T26 p.5 e 6)",
+      "Recompra zerada no 3T26 apesar do novo programa aprovado em julho (2T26 p.2; 3T26 p.26); custo da divida 5,3% para 5,9% (3T26 p.9)"
+    ],
+    "fontes": [
+      {
+        "titulo": "Vale, release 1T26 (6-K SEC)",
+        "url": "https://www.sec.gov/Archives/edgar/data/917851/000129281426002648/vale20260428_6k.htm",
+        "data": "2026-04-28"
+      },
+      {
+        "titulo": "Vale, producao e vendas 1T26 (6-K SEC)",
+        "url": "https://www.sec.gov/Archives/edgar/data/917851/000129281426002376/vale20260416_6k.htm",
+        "data": "2026-04-16"
+      },
+      {
+        "titulo": "Vale, release 2T26 (6-K SEC)",
+        "url": "https://www.sec.gov/Archives/edgar/data/917851/000129281426004002/valepr2q26_6k.htm",
+        "data": "2026-07-30"
+      },
+      {
+        "titulo": "Vale, producao e vendas 2T26 (PDF do RI)",
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/53207d1c-63b4-48f1-96b7-19869fae19fe/3504ebb3-c840-f0e9-aaff-0ff96c7b8222?origin=2",
+        "data": "2026-07-21"
+      },
+      {
+        "titulo": "Vale, release 3T26 (PDF do RI)",
+        "url": "https://filemanager-cdn.mziq.com/published/53207d1c-63b4-48f1-96b7-19869fae19fe/d6380270-e9d2-4f58-ab93-aad98a9fe123",
+        "data": "2026-10-29"
+      }
+    ],
+    "advogado": "VALE3: o item do Comitê procede e o impacto é relevante. Se o DCF ainda usa custo do guidance antigo (C1 de US$ 20 a 21,5; all-in de US$ 52 a 56), a diferença para o atual (C1 22,5 a 23,5; all-in 58 a 62) é de ~US$ 6 por tonelada. Sobre ~335 Mt, é ~US$ 2 bi por ano, perto de 13% do EBITDA (conta minha, com EBITDA de ~US$ 15,5 bi): o preço justo estaria inflado nessa ordem. Conferir também o preço do minério usado (US$ 85 realizado no 3T). Esquecidos pelo relato: (1) os US$ 4,6 bi pagos aos acionistas em 9M superam o caixa livre recorrente de US$ 3,7 bi, e o 3T tem US$ 857 mi de incentivo fiscal único; o dividendo não se repete sem preço melhor. (2) A recompra foi zerada no 3T, apesar do programa novo. (3) O piso de 335 Mt exige 92,7 Mt no 4T com Serra Norte -31% e níquel pede trimestre recorde. (4) Passivos de Brumadinho e Samarco subiram. (5) A tese de cobre 'dobrando até 2035' não tem fonte nas páginas lidas. Decisão: AGUARDAR, teto 3%, DCF refeito com o custo atual antes de qualquer aporte."
+  }
 }

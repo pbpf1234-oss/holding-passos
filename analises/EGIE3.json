@@ -113,7 +113,7 @@
       "bazin": 18.33,
       "graham": 26.48,
       "dcfValido": true,
-      "precoMaximoEspecialista": 13.0,
+      "precoMaximoEspecialista": 13,
       "precoMaximoBase": "valor justo pelo patrimônio (VPA x ROE 12m ÷ ke) com margem, cálculo do especialista; não é a régua oficial do motor"
     }
   },
@@ -228,6 +228,24 @@
       "data": "2026-12-26",
       "paginasLidas": "tabelas posição acionária e auditor, linhas da empresa",
       "naoConseguiLer": []
+    },
+    {
+      "documento": "ENGIE Brasil Energia, Release de Resultados 1T26 (07/05/2026), lido inteiro",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1518268&numSequencia=1042974&numVersao=1",
+      "data": "2026-12-28",
+      "paginasLidas": "1 a 44 em português (p.45 a 89 são a tradução em inglês, não relidas)",
+      "naoConseguiLer": [
+        "gráficos das páginas 16, 17, 20, 23, 29, 31, 32 e fact sheet (só o texto extraído; números conferidos nas tabelas)"
+      ]
+    },
+    {
+      "documento": "ENGIE Brasil Energia, Release de Resultados 2T26 (05/08/2026), lido inteiro",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1552761&numSequencia=1077467&numVersao=1",
+      "data": "2026-12-28",
+      "paginasLidas": "1 a 44 em português (p.45 a 89 são a tradução em inglês, não relidas)",
+      "naoConseguiLer": [
+        "gráficos das páginas 15, 16, 19, 22, 28, 29, 31, 32 e fact sheet (só o texto extraído; números conferidos nas tabelas)"
+      ]
     }
   ],
   "fontesNaoOficiais": [
@@ -328,5 +346,34 @@
       "ondeFica": "RAD da CVM, categoria Comunicado ao Mercado, Engie Brasil Energia (ou engie.com.br/investidores > Últimos arquivos)",
       "porQue": "é a única troca de conselheiro em 2026 e o motivo não foi lido"
     }
-  ]
+  ],
+  "evolucaoTrimestres": {
+    "data": "2026-12-28",
+    "autor": "Faisca",
+    "resumo": "Vai bem no operacional (usinas disponíveis, transmissão entregando, leilões ganhos, Jirau trazida para dentro), mas o lucro por ação anda de lado: ajustado −4,1% no 1T26, +23% no 2T26 (com crédito fiscal único de R$ 125 mi) e −2,1% no 3T26. Dívida líquida de R$ 25,0 bi para R$ 25,3 bi (3,1x o Ebitda); ROE de 25,8% para 18,1%. A emissão de 274 mi de ações (+24%) em julho fez o dividendo do 1º semestre sair a R$ 0,5442 por ação, 19% abaixo do que seria na base antiga. Sólida, mas diluída e com preço de venda em queda.",
+    "texto": "Receita (R$ mi): 3.409 / 3.511 / 3.670 (1T26 / 2T26 / 3T26). Ebitda ajustado: 2.244 / 2.179 / 1.948. Lucro ajustado: 789 / 694 / 716 contra 823 / 564 e −2,1% no 3T25. Dívida líquida: 24.984 / 25.210 / 25.286 (3,2x / 3,1x / 3,1x). Caixa: 6.465 / 6.449 / 4.347. Dividendos: R$ 557,8 mi (R$ 0,4883/ação, de 2025) e R$ 770,8 mi (R$ 0,5442/ação, 1º sem. 2026).\n\nEntregou: payout de 55%; Jirau transferida em 17/07/2026 (R$ 8,36 bi, sendo R$ 2,62 bi de dinheiro novo); UBP quitado (R$ 2,23 bi); Asa Branca com licença completa; Jaguara no leilão de potência (R$ 270,4 mi/ano de 2030); Colibri assinada. Não entregou: preço médio de venda (−4,0% no 2T26; −4,9% sem ressarcimentos), ROE e ROIC em queda, curtailment de 20% no 2T26.\n\nFuros: (1) crédito de PIS/Cofins de R$ 125 mi (mais R$ 93 mi de Selic no financeiro) dentro do ajustado do 2T26; sem ele Ebitda aj. ~R$ 2.054 mi (+10,1%) e lucro aj. ~R$ 550 mi (−2,5%) (cálculo meu, imposto 34%). (2) Tabela do 2T26 chama de 'recorrente' o lucro com R$ 1.268 mi de ganho único. (3) 1T26: R$ 158 mi dos R$ 204 mi de alta do Ebitda vieram do curto prazo (PLD NE R$ 289,80 contra R$ 58,91). (4) Dividendo/ação diluído: R$ 770,8 mi ÷ 1.416.381.520 ações = R$ 0,5442 (R$ 0,6748 na base antiga). (5) Dívida líquida exclui R$ 2.333,6 mi de UBP a pagar. (6) TAG: equivalência −20,4% e −34,7%.\n\nConclusão: boa empresa, operação sólida, mas lucro por ação sem crescimento recorrente e acionista diluído. Mantém AGUARDAR EGIE3; gatilho: lucro ajustado recorrente por ação acima de R$ 2,3 e dívida/Ebitda abaixo de 3,0x. LEVAR AO COMITÊ: conferir LPA (R$ 2,07) e DPA (R$ 1,10) das premissas contra as 1.416.381.520 ações.",
+    "furos": [
+      "2T26 p.22, 28, 29: Ebitda/lucro ajustado inclui R$ 125 mi de crédito de PIS/Cofins judicial (mais R$ 93 mi de Selic no financeiro) sem tratá-lo como não recorrente",
+      "2T26 p.29: 'Lucro líquido recorrente' de R$ 1.962 mi contém R$ 1.268 mi de ganho único do UBP",
+      "1T26 p.26-27 e 29: R$ 158 mi dos R$ 204 mi de alta do Ebitda vieram de transações de curto prazo (PLD Nordeste R$ 289,80 contra R$ 58,91); no 2T26 o item rendeu R$ 15 mi (p.25)",
+      "2T26 p.3, 32 e 36: dividendo do 1º semestre de R$ 0,5442/ação calculado sobre 1.416.381.520 ações (R$ 0,6748 na base de 1.142.298.836)",
+      "2T26 p.31 e 39: dívida líquida de R$ 25.210 mi não inclui R$ 2.333,6 mi de concessões a pagar (UBP) no curto prazo",
+      "1T26 p.26-27 e 2T26 p.25-26: equivalência patrimonial da TAG −20,4% e −34,7% por falta de receita máxima definida na Malha Nordeste",
+      "1T26 p.35 e 2T26 p.35: taxa de acidentes (prestadores 1,41 no 2T26 contra 0,24; próprios 3,19 no 1T26 contra 0)",
+      "1T26 p.43 e 2T26 p.43: fact sheet mostra 'dívida líquida/Ebitda 1,8x' contra 3,2x e 3,1x no corpo do release (não confirmado qual conta)"
+    ],
+    "fontes": [
+      {
+        "titulo": "ENGIE Brasil Energia, Release de Resultados 1T26 (RAD 1518268)",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1518268&numSequencia=1042974&numVersao=1",
+        "data": "2026-05-07"
+      },
+      {
+        "titulo": "ENGIE Brasil Energia, Release de Resultados 2T26 (RAD 1552761)",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1552761&numSequencia=1077467&numVersao=1",
+        "data": "2026-08-05"
+      }
+    ],
+    "advogado": "EGIE3: a conferência do LPA e do DPA procede, e o problema não é só a base de ações. (1) LPA 2,07 = R$ 2.926 mi ÷ 1.416,4 mi de ações já está na base nova (conferido nas premissas). Mas o numerador tem R$ 144 mi do crédito único de PIS/Cofins e Selic do 2T; sem ele sai ~R$ 1,96. E o 4T25 (R$ 727 mi) vem de imprensa, não de fonte oficial. (2) Descasamento: o denominador tem as 274 mi de ações novas, mas o lucro de 12 meses só tem Jirau no 3T26. Portanto o LPA histórico subestima o lucro pro forma, e quem usar o número como 'recorrente' erra para os dois lados. Falta o lucro da Jirau no ano. (3) DPA 1,10: 1S foi R$ 0,5442; 1,10 supõe 2S de ~R$ 0,55, ou seja ~R$ 780 mi, e o 1S foi 52% do lucro ajustado do semestre (conta minha), abaixo do 55% prometido; não conferi a base do payout. (4) A dívida/Ebitda de 3,1x no 2T excluía R$ 2,33 bi de UBP; com ele seria ~3,4x (conta minha). (5) O P/VP 1,74 já paga recontratação que o preço médio de venda (-4%) não mostra. Decisão: AGUARDAR; LPA ajustado de ~R$ 1,96 e DPA a conferir com o 4T e o lucro da Jirau antes de qualquer revisão de preço justo."
+  }
 }

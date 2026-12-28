@@ -271,7 +271,7 @@
     const e = ctx.an && ctx.an.evolucaoTrimestres; if (!e || !e.texto) return '';
     const furos = Array.isArray(e.furos) && e.furos.length ? `<div class="pa-h2" style="margin-top:8px">Furos encontrados</div><ul class="sm">${e.furos.map(x => `<li>${esc(String(x))}</li>`).join('')}</ul>` : '';
     const fontes = Array.isArray(e.fontes) ? e.fontes.filter(f => f && (f.url || f.titulo)).map(f => link(f.url, (f.titulo || 'documento') + (f.data ? ' (' + f.data + ')' : ''))).join(' · ') : '';
-    return `<div class="card"><div class="pa-h2">Evolução dos últimos trimestres (leitura do especialista)</div>${e.resumo ? `<p style="margin:6px 0"><b>${esc(String(e.resumo))}</b></p>` : ''}<div class="sm" style="white-space:pre-wrap">${esc(String(e.texto).replace(/\*\*/g, ''))}</div>${furos}${fontes ? `<small class="pa-fonte">Documentos oficiais lidos: ${fontes}</small>` : ''}<p class="sm mut" style="margin:6px 0 0">${esc(e.autor || 'Especialista')}, ${esc(e.data || '')}. Não muda nota, teto nem plano: o que mudaria vai ao Comitê.</p></div>`;
+    return `<div class="card"><div class="pa-h2">Evolução dos últimos trimestres (leitura do especialista)</div>${e.resumo ? `<p style="margin:6px 0"><b>${esc(String(e.resumo))}</b></p>` : ''}<div class="sm" style="white-space:pre-wrap">${esc(String(e.texto).replace(/\*\*/g, ''))}</div>${furos}${e.advogado ? `<p class="sm" style="margin:6px 0 0"><b>Advogado do Diabo:</b> ${esc(String(e.advogado))}</p>` : ''}${fontes ? `<small class="pa-fonte">Documentos oficiais lidos: ${fontes}</small>` : ''}<p class="sm mut" style="margin:6px 0 0">${esc(e.autor || 'Especialista')}, ${esc(e.data || '')}. Não muda nota, teto nem plano: o que mudaria vai ao Comitê.</p></div>`;
   }
 
   function abaRes(ctx) {

@@ -95,7 +95,7 @@ function conferir(an, item, agoraISO) {
   if (an.ticker !== item.ticker) erros.push('ticker diferente do item');
   const v = String(an.veredito || '').toUpperCase().trim(); if (!VEREDITOS.includes(v)) erros.push('veredito invalido');
   const acao = ACOES[String(an.acao || '').toUpperCase().trim()]; if (!acao) erros.push('acao invalida');
-  const gerencial = item.classe === 'fiis' && (item.docs || []).some(d => d.tipo === 'relatorio');
+  const gerencial = item.classe === 'fiis'; // FII: relatorio gerencial ou informe trimestral seguem o roteiro fixo (ate 5.000)
   const manchete = limparTexto(an.manchete, 240); if (!manchete) erros.push('manchete vazia ou longa');
   const resumoAviso = limparTexto(an.resumoAviso, 900); if (!resumoAviso) erros.push('resumoAviso vazio ou longo');
   const texto = limparTexto(an.texto, gerencial ? 5600 : 3000); if (!texto) erros.push('texto vazio ou longo');
