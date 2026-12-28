@@ -266,3 +266,20 @@ test('[RES-08] aviso unico com a analise: com espera, documento novo nao gera av
   await rodarE(dir, net, '2026-12-26T15:10:00Z');
   assert.equal(net.ntfy.length, 1);
 });
+
+test('[RES-09] analise antiga com semAviso entra no app (resultados.json) sem aviso no celular; a mais nova do fundo avisa', async () => {
+  const rodarS = (dir, net, agora) => R.rodar({ dir, fetch: net.fetch, enviarAtivo: true, enviar: async (t, c) => net.ntfy.push({ titulo: t, corpo: c }), pausaMs: 0, agora: new Date(agora), log: () => {}, esperaAnaliseMin: 120 });
+  const dir = pasta(), estado = { rad: [], fnet: [], xml: {} }, net = rede(estado);
+  await rodarS(dir, net, '2026-12-26T12:00:00Z');
+  estado.rad.push({ cat: 'Dados Econômico-Financeiros', tipo: 'Press-release', ass: 'Release de Resultados 3T26', ref: '30/09/2026', ent: '26/12/2026 08:01', prot: '1578899', seq: '2' });
+  await rodarS(dir, net, '2026-12-26T12:30:00Z');
+  const cd = JSON.parse(fs.readFileSync(path.join(dir, 'carteira_dados.json'), 'utf8'));
+  cd.analisesResultados = [{ id: 'WEGE3-res-2026-09-30', ticker: 'WEGE3', data: '2026-12-26', veredito: 'NEUTRO', manchete: 'Antigo', acao: 'MANTER', texto: 'Analise antiga.', resumoAviso: 'x', semAviso: true }];
+  fs.writeFileSync(path.join(dir, 'carteira_dados.json'), JSON.stringify(cd));
+  await rodarS(dir, net, '2026-12-26T13:00:00Z');
+  await rodarS(dir, net, '2026-12-26T16:00:00Z');
+  assert.equal(net.ntfy.length, 0, 'sem aviso, nem o de pendente');
+  const rs = JSON.parse(fs.readFileSync(path.join(dir, 'resultados.json'), 'utf8'));
+  const it = rs.itens.find(i => i.id === 'WEGE3-res-2026-09-30');
+  assert.equal(it.status, 'analisado'); assert.equal(it.analise.manchete, 'Antigo'); assert.ok(!it.avisoPendente);
+});

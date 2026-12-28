@@ -419,6 +419,9 @@ async function rodar(opt = {}) {
     const rev = an.revisao || an.data || '';
     if (it.analise && (it.analise.revisao || it.analise.data || '') === rev) continue;
     it.analise = an; it.status = 'analisado'; it.analisadoEm = agoraISO; delete it.reanalisar;
+    // semAviso (dono, 28/12/2026: relatorios antigos lidos para o especialista conhecer a evolucao): entra no app sem aviso;
+    // o aviso do fundo sai uma vez, na analise mais nova, com o resumo da evolucao
+    if (an.semAviso) { delete it.avisoPendente; continue; }
     analisesNovas.push(it);
   }
 

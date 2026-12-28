@@ -2813,10 +2813,10 @@ function resultadoHTML(it) {
   return `<details class="more-card res-it" data-rid="${esc(it.id || '')}"${it.id && it.id === resAlvo ? ' open' : ''}><summary><span><b>${esc(it.ticker)}</b> <span class="sm mut">${esc(it.rotulo || '')} · ${it.classe === 'fiis' ? 'FII' : 'resultado'}</span></span>${chip}</summary>${corpo}${sinais}${leit}<div style="margin-top:6px">${docs}</div></details>`;
 }
 function resultadosCard() {
-  const itens = RS ? RS.itens.slice(0, 10) : [];
+  const todos = RS ? RS.itens : [], itens = resTodos ? todos.slice() : todos.slice(0, 10);
   if (RS && resAlvo && !itens.some(i => i.id === resAlvo)) { const x = RS.itens.find(i => i.id === resAlvo); if (x) itens.unshift(x); }
   const vazio = RS ? `<p class="sm mut">Nenhum resultado novo desde que o robô começou${RS.criadoEm ? ' (' + esc(dISO(RS.criadoEm)) + ')' : ''}. O próximo aviso chega quando a CVM ou o Fundos.NET publicar.</p>` : '<p class="sm mut">O robô de resultados ainda não publicou nada.</p>';
-  return `<div class="card"><h2>Resultados das empresas e FIIs</h2><p class="sm mut" style="margin:-6px 0 6px">Aviso no celular assim que a CVM ou o Fundos.NET publica (checagem a cada 30 min) e de novo quando a análise do especialista fica pronta. Toque no aviso do app para abrir o item aqui.</p><button class="btn ghost block" data-comunic style="margin-bottom:8px">Ver todos os comunicados das empresas e fundos ›</button>${itens.length ? itens.map(resultadoHTML).join('') : vazio}</div>`;
+  return `<div class="card"><h2>Resultados das empresas e FIIs</h2><p class="sm mut" style="margin:-6px 0 6px">Aviso no celular assim que a CVM ou o Fundos.NET publica (checagem a cada 30 min) e de novo quando a análise do especialista fica pronta. Toque no aviso do app para abrir o item aqui.</p><button class="btn ghost block" data-comunic style="margin-bottom:8px">Ver todos os comunicados das empresas e fundos ›</button>${itens.length ? itens.map(resultadoHTML).join('') : vazio}${todos.length > 10 ? `<button class="btn ghost block" data-restodos style="margin-top:8px">${resTodos ? 'Mostrar só os 10 mais recentes' : `Ver todos os resultados e análises (${todos.length}) ›`}</button>` : ''}</div>`;
 }
 
 // ───────────────────────── COMUNICADOS DE TODOS OS ATIVOS (pedido do dono, 26/12/2026) ─────────────────────────
@@ -2913,6 +2913,7 @@ function r4() {
   <div class="card"><h2>Lembretes mensais</h2>${S.lembretes.map(l => `<div class="row sp" style="margin-bottom:6px"><span>${esc(l.texto)} <span class="mut sm">· dia ${l.dia}</span></span><button class="btn ghost sm" data-l="${l.id}" aria-label="Apagar lembrete">${svgI('trash')}</button></div>`).join('')}
     <div class="g2" style="margin-top:8px"><input id="lT" placeholder="Novo lembrete"><input id="lD" inputmode="numeric" placeholder="Dia do mês (1–28)"></div><button class="btn ghost block" id="lA" style="margin-top:6px">Adicionar lembrete</button></div>`;
   { const bc = $('#t5 [data-comunic]'); if (bc) bc.onclick = () => pgAbrir('Comunicados', pComunicados); }
+  { const bt = $('#t5 [data-restodos]'); if (bt) bt.onclick = () => { resTodos = !resTodos; renderTab(tab); }; }
   $$('[data-c]').forEach(b => b.onclick = () => { S.custom = S.custom.filter(c => c.id != b.dataset.c); changed(); });
   $$('[data-w]').forEach(b => b.onclick = () => { const e = S.eventos.find(x => x.id === b.dataset.w); const u = /^https?:\/\//.test(e.webcast || '') ? e.webcast : 'https://www.google.com/search?q=' + encodeURIComponent(e.ticker + ' webcast teleconferência resultados RI'); window.open(u, '_blank', 'noopener'); });
   $$('[data-ed2]').forEach(b => b.onclick = () => { S.eventos = S.eventos.filter(x => x.id !== b.dataset.ed2); changed(); });
@@ -3429,7 +3430,7 @@ function envPintar() {
 // ───────────────────────── AVISO DO PRÓPRIO APP (Web Push; pedido do dono, 28/12/2026) ─────────────────────────
 // O celular se inscreve no serviço de push do navegador; o pedido sai cifrado com a chave do canal (cofre) e vai pela
 // Action push_inscricao.yml (mesma chave do GitHub dos lançamentos). Os robôs (resultados.yml) mandam o aviso com a análise.
-let resAlvo = null;
+let resAlvo = null, resTodos = false;
 const PUSH_KEY = 'hpp_push';
 const pushSuporte = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 const pushHash = async t => LancCanal.b64u(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))).slice(0, 16);
