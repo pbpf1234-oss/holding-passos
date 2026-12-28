@@ -128,31 +128,31 @@
       "bazin": 3.67,
       "graham": 15.13,
       "dcfValido": true,
-      "precoMaximoEspecialista": 7.0,
+      "precoMaximoEspecialista": 7,
       "precoMaximoBase": "valor justo pelo patrimônio (VPA x ROE ÷ ke) entre R$ 7,4 e R$ 9,2 com margem, cálculo do especialista; não é a régua oficial do motor"
     }
   },
   "receitaPorNegocio": [
     {
       "nome": "Transmissão de energia",
-      "pct": 79.0,
+      "pct": 79,
       "fonte": "Release de Resultados 3T26 da Alupar (Earnings Release 3Q26, 05/11/2026), p. 8 e 31: receita líquida regulatória de R$ 775,0 mi de R$ 981,3 mi somados entre os segmentos (a holding tem R$ 17,7 mi, eliminados na consolidação). Pelo Ebitda regulatório a transmissão pesa 88% (R$ 681,4 mi de R$ 773,2 mi, p. 37)"
     },
     {
       "nome": "Geração e comercialização de energia",
-      "pct": 21.0,
+      "pct": 21,
       "fonte": "Release de Resultados 3T26 da Alupar (Earnings Release 3Q26, 05/11/2026), p. 23 e 31: receita líquida de R$ 206,3 mi de R$ 981,3 mi (pelo Ebitda, R$ 107,5 mi ou 14%). Inclui usinas hidrelétricas, eólicas e solares e a Alupar Comercializadora, já sem as vendas entre empresas do grupo"
     }
   ],
   "receitaPorPais": [
     {
       "nome": "Brasil",
-      "pct": 96.0,
+      "pct": 96,
       "fonte": "Release de Resultados 3T26 da Alupar (Earnings Release 3Q26, 05/11/2026), p. 50: RAP operacional de transmissão do ciclo 2026/27, R$ 3.641,5 mi de R$ 3.792,1 mi. Medida de RAP (100% de cada SPE), não de receita contábil. A receita das usinas por país não está no release"
     },
     {
       "nome": "Colômbia",
-      "pct": 4.0,
+      "pct": 4,
       "fonte": "Release de Resultados 3T26 da Alupar (Earnings Release 3Q26, 05/11/2026), p. 50: RAP operacional da TCE (Colômbia), R$ 150,6 mi de R$ 3.792,1 mi. Chile e Peru ainda não têm RAP em operação (R$ 764,1 mi em construção); as usinas La Virgen (Peru) e Morro Azul (Colômbia) não têm receita aberta por país no release"
     }
   ],
@@ -257,6 +257,27 @@
       "data": "2026-12-26",
       "paginasLidas": "tabelas posição acionária e auditor, linhas da empresa",
       "naoConseguiLer": []
+    },
+    {
+      "documento": "Alupar, Release de Resultados 1T26 (07/05/2026), lido inteiro",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1518220&numSequencia=1042926&numVersao=1",
+      "data": "2026-12-28",
+      "paginasLidas": "1 a 50 (as 50 páginas, em 5 partes; texto extraído e tabelas)",
+      "naoConseguiLer": [
+        "gráficos e fotos (6 fotos); só o texto extraído, números conferidos nas tabelas",
+        "tabelas de projetos da p.20 com cabeçalho desalinhado no texto extraído; página não vista como imagem (render de PDF não instalado)"
+      ]
+    },
+    {
+      "documento": "Alupar, Release de Resultados 2T26 (06/08/2026), lido inteiro",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1553671&numSequencia=1078377&numVersao=1",
+      "data": "2026-12-28",
+      "paginasLidas": "1 a 50 (as 50 páginas, em 5 partes; texto extraído e tabelas)",
+      "naoConseguiLer": [
+        "gráficos e fotos (5 fotos); só o texto extraído, números conferidos nas tabelas",
+        "gráficos de balanço de energia e curtailment das p.5 e 7 sem rótulos no texto extraído",
+        "tabelas de projetos das p.20-21 com cabeçalho desalinhado; página não vista como imagem"
+      ]
     }
   ],
   "fontesNaoOficiais": [
@@ -346,5 +367,40 @@
       "ondeFica": "RAD da CVM, categoria Comunicado ao Mercado, Alupar",
       "porQue": "mostram quem mexeu em participação relevante (acima ou abaixo de 5%) logo antes do resultado"
     }
-  ]
+  ],
+  "evolucaoTrimestres": {
+    "data": "2026-12-28",
+    "autor": "Faisca",
+    "resumo": "A parte regulada cresce, mas desacelera: Ebitda regulatório +15,9% (1T26), +6,5% (2T26), +4,0% (3T26). O lucro regulatório dos acionistas fica parado (R$ 148,9 mi, R$ 159,0 mi, R$ 214,2 mi; −14,6% no 2T26). O lucro contábil (societário) oscila de −33,7% para +187,6% e −72,7%, por correção monetária sem caixa e acerto da TNE em 2025; não serve para julgar a empresa. A dívida líquida sobe todo trimestre (R$ 9,30 bi, R$ 9,50 bi, R$ 9,70 bi; 3,2x o Ebitda regulatório) para tocar R$ 9,1 bi de obras até 2029, e o dividendo fica em R$ 0,21 por unit por trimestre. Conclusão: AGUARDAR ALUP4.",
+    "texto": "Regulatório (R$ mi, 1T26 / 2T26 / 3T26): receita líquida 996,8 / 946,1 / 980,3; Ebitda 794,7 / 724,7 / 773,2 (+15,9% / +6,5% / +4,0%); margem 79,7% / 76,6% / 78,9%; lucro Alupar 148,9 / 159,0 / 214,2 contra 140,1 / 186,1 / −2,6% no 3T25; LPA por unit 0,45 / 0,48 / ≈0,65 (cálculo meu). Societário: lucro Alupar 198,1 / 416,6 / 133,5 contra 298,8 / 144,9 / −72,7%. Dívida líquida 9.303,8 / 9.499,5 / 9.701,2 (3,2x regulatório nos três). Ponte de R$ 297,7 mi para R$ 400,2 mi. Dividendo declarado R$ 69,2 mi (R$ 0,21 por unit) em cada trimestre, 46,5% / 43,5% / 32,3% do lucro regulatório (cálculo meu).\n\nEntregou: crescimento da RAP por TCE, ELTE, TBO e reajuste (+15,7% e +14,7% de receita de transmissão); obras andando (TECP 31,6% para 45%; TCN 28,0% para 79%); licença de instalação da TAP em 10/07/2026; Lote 7 do leilão 01/2026 (RAP R$ 96,7 mi). Não entregou: lucro regulatório por unit crescente; geração melhor (Ebitda −17,6% no 2T26, margem 49,2%).\n\nFuros: (1) lucro societário do 2T26 (+187,6%) inflado por correção monetária de R$ 483,0 mi contra R$ 160,0 mi e por benefício fiscal SUDAM do ENTE de R$ 111,4 mi só no societário (p.15, 18, 12); (2) base fraca do 2T25 (TNE, equivalência −R$ 79,9 mi); (3) lucro regulatório cai com Ebitda subindo (juros +32,5, imposto +20,4, depreciação +12,6); (4) ganho de R$ 39,0 mi com swap na holding (p.32); (5) TSA com capex acumulado caindo de US$ 19,9 mi para US$ 6,4 mi e TCN com US$ 25,0 mi contra US$ 28,1 mi (p.20, 21); (6) RAP/CAPEX de 12,4% do Lote 7 só fecha com corte de capex de cerca de 28%, contra 8,9% sobre o capex da Aneel (p.2).\n\nConclusão: AGUARDAR ALUP4. Gatilho: dívida líquida/Ebitda regulatório abaixo de 3,0x e lucro regulatório por unit acima de R$ 0,60 por trimestre de forma repetida. LEVAR AO COMITÊ (nada alterado): LPA societário de 12 meses (R$ 1,04) inclui R$ 1.009,1 mi únicos da TNE no 3T25; o regulatório de 9 meses anualizado dá cerca de R$ 0,70 por ação (cálculo meu); DPA recorrente R$ 0,22 por ação confere.",
+    "furos": [
+      "2T26 p.15 e p.18: lucro societário +187,6% inclui correção monetária do ativo contratual de R$ 483,0 mi (R$ 160,0 mi no 2T25) e menos R$ 111,4 mi de imposto do ENTE por benefício SUDAM (no regulatório o efeito é −R$ 5,3 mi, p.12); sem caixa",
+      "2T26 p.16 e p.30: base do 2T25 fraca por equivalência da TNE de −R$ 79,9 mi (prejuízo da TNE de R$ 245,5 mi); parte do +187,6% é base",
+      "2T26 p.12 e p.36: lucro regulatório −14,6% com Ebitda +6,5%: resultado financeiro +R$ 32,5 mi, IR/CSLL +R$ 20,4 mi (fim dos benefícios SUDENE e SUDAM), depreciação +R$ 12,6 mi",
+      "2T26 p.32: outras receitas financeiras da holding R$ 39,0 mi contra R$ 18,2 mi por ajuste a valor justo de swap (ganho sem caixa)",
+      "1T26 p.39 e 2T26 p.39: dívida líquida R$ 9.303,8 mi, R$ 9.499,5 mi (e R$ 9.701,2 mi no 3T26) subindo todo trimestre; ponte de R$ 297,7 mi para R$ 400,2 mi (24,9% do curto prazo)",
+      "1T26 p.20 e 2T26 p.20-21: capex realizado acumulado da TSA cai de US$ 19,9 mi para US$ 6,4 mi, e TCN mostra US$ 25,0 mi na p.20 contra US$ 28,1 mi pela soma da tabela histórica da p.21; release não explica; ligação das colunas do exterior não confirmada (página não vista como imagem)",
+      "2T26 p.2: RAP/CAPEX de 12,4% do Lote 7 só sai com capex cerca de 28% menor que o da Aneel; sobre R$ 1.089 mi é 8,9% (cálculo meu); release não diz a base",
+      "2T26 p.7: gráficos de curtailment sem rótulo de qual complexo (34%, 23%, 38%); só texto extraído lido",
+      "Não encontrado (procurado em 1T26 p.2-3, 9-12, 48 e 2T26 p.2-3, 9-12, 20-21): parcela da RAP que pertence à Alupar e prazo médio das concessões; LPA regulatório de 12 meses"
+    ],
+    "fontes": [
+      {
+        "titulo": "Alupar, Release de Resultados 1T26 (07/05/2026, RAD 1518220)",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1518220&numSequencia=1042926&numVersao=1",
+        "data": "2026-05-07"
+      },
+      {
+        "titulo": "Alupar, Release de Resultados 2T26 (06/08/2026, RAD 1553671)",
+        "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1553671&numSequencia=1078377&numVersao=1",
+        "data": "2026-08-06"
+      },
+      {
+        "titulo": "Alupar, Earnings Release 3Q26 (05/11/2026), números de analises/ALUP4.json (leitura de 26/12/2026)",
+        "url": "https://d169uzu5o4xu1k.cloudfront.net/2c93fb35-d1f1-4125-a660-c9b7378d3259/2026/036c98a0-3bf2-4b63-b106-164ceea57348.pdf",
+        "data": "2026-11-05"
+      }
+    ],
+    "advogado": "ALUP4: o item procede, mas a causa não é a que o Comitê descreve. Pela janela de 12 meses até o 3T26, o 3T25 (R$ 1.009 mi da TNE) já saiu; o que está dentro do LPA de R$ 1,04 é o 2T26 contábil: correção monetária de R$ 483 mi contra R$ 160 mi e R$ 111 mi de benefício fiscal da SUDAM, sem caixa. Isso dá ~R$ 0,3 a 0,4 por ação (conta minha, sem imposto sobre a correção) e aproxima o LPA de ~R$ 0,70. Não consegui confirmar o 4T25 que fecha o LPA; se a base ainda for a anterior, a TNE segue dentro e o erro é maior. Esquecidos: (1) a perpetuidade do DCF (g de 3,5%) pressupõe concessão sem fim, e o prazo médio das concessões e a RAP da Alupar não foram encontrados: o valor pode estar inflado. (2) A dívida sobe todo trimestre (R$ 9,3 para 9,7 bi) com ponte de R$ 400 mi e R$ 9,1 bi de obras até 2029; dividendo fixo e queda do payout sobre o regulatório (46% para 32%) indicam que o caixa fica para a obra, e não se descarta emissão. (3) O Lote 7 só rende 12,4% se o capex cair ~28%. (4) A geração piorou (Ebitda -17,6%). (5) O DPA 0,22 está abaixo do ritmo de R$ 0,28 por ação (0,07 × 4); conferir. Decisão: AGUARDAR, teto 2,5%, LPA ~0,70 como referência."
+  }
 }
