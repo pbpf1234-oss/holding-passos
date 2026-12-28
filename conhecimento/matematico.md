@@ -72,6 +72,7 @@ Memória entre sessões. Cada entrada com data e fonte. Acrescentar, não apagar
 
 - 26/12/2026 (5ª rodada): mapa usa valorAjustado; ano sem ajuste fora da média (conta como pagou só com tipo confirmado); DIV+JCP sem líquido (só bruto); só aprovadoEm = mês do pagamento. Nomes `eventoSocietario`/`eventosSocietarios` a confirmar com o Rigel.
 - 28/12/2026 (guerra EUA × Cuba): pesos por ativo/classe/canal = `vAt` do app (base de 26/12 prevalece sobre `cotacoes.json` de 25/12; dólar 5,6483 e BTC 275.564 ao vivo AwesomeAPI) → patrimônio R$ 5.669,28; achado: SPHQ/VOO com preço-base (US$ 80,356 / 641,03) abaixo do fechamento de 24/12 (84,55 / 680,68), −R$ 24,44 no patrimônio. Parecer `pareceres/especialistas/guerra_cuba_matematico_2026-12-28.md`.
+- 28/12/2026 (tarde, ~12h, quadro do Rigel, PTAX 5,6726): base 5.673,10 → corrigida 5.697,55 (SPHQ/VOO 14/12→24/12 +24,45; PSSA3/GOLD11 +0,01) → hoje 5.687,19; dia −10,36 (−0,18%), total +14,09 só pelo preço velho; FIIs −8,03, BTC −3,05; KLBN4 14,82% hoje / 14,80% base corrigida. Parecer `pareceres/especialistas/contas_reacao_cuba_2026-12-28_tarde.md`.
 
 ## PENDÊNCIAS (aguardam o CEO / outras áreas)
 - `app.js`: passar `movimentos: S.dados.movimentos` em todas as chamadas de `PC.resumir` (sem isso VOO/SPHQ ficam fora do YoC); mostrar `yocParcial` ("12m parcial: N meses"); mostrar bruto/IR do período; centavos (Σ das linhas exibidas pode diferir 0,01 do total: usar maior resto ou mostrar a soma exibida).
