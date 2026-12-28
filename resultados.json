@@ -584,7 +584,8 @@
   "fnet:1414672": "2026-12-26",
   "fnet:1414859": "2026-12-26",
   "fnet:1421294": "2026-12-28",
-  "rad:1604856v2": "2026-12-28"
+  "rad:1604856v2": "2026-12-28",
+  "rad:1605020v1": "2026-12-28"
  },
  "ultimoInforme": {
   "RBVA11": {
@@ -649,6 +650,45 @@
   }
  },
  "itens": [
+  {
+   "id": "BBAS3-com-1605020",
+   "ticker": "BBAS3",
+   "classe": "acoes",
+   "tipo": "ata",
+   "nome": "Ata: Conselho de Administração",
+   "relevancia": "media",
+   "categoria": "Reunião da Administração",
+   "tipoDoc": "Conselho de Administração",
+   "assunto": "Extrato da ata da reunião extraordinária do Conselho de Administração do BB de 16.12.2026 | Ata",
+   "protocolo": "1605020",
+   "periodo": "2026-12-28",
+   "rotulo": "28/12/2026",
+   "detectadoEm": "2026-12-28T21:42:11.629Z",
+   "atualizadoEm": "2026-12-28T21:42:11.629Z",
+   "docs": [
+    {
+     "chave": "rad:1605020v1",
+     "tipo": "ata",
+     "nome": "Ata: Conselho de Administração",
+     "assunto": "Extrato da ata da reunião extraordinária do Conselho de Administração do BB de 16.12.2026 | Ata",
+     "entregaEm": "2026-12-28T18:27:00-03:00",
+     "fonte": "CVM (RAD)",
+     "protocolo": "1605020",
+     "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605020",
+     "linkCvm": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1605020&numSequencia=1129726&numVersao=1",
+     "rotuloLink": "Documento",
+     "texto": "resultados_textos/BBAS3-com-1605020__rad_1605020v1.txt"
+    }
+   ],
+   "leitura": [
+    "PLANO DE TRABALHO 2027 DOS COMITÊS DE ASSESSORAMENTO AO CA – aprovou os Planos Anuais de Trabalho do Comitê de Auditoria (Coaud);",
+    "21, XVI, do Estatuto Social, e de acordo com o Parecer Corem 2026/3536, de 08.12.2026, esclarecido que a eleita atende às exigências legais e estatutárias e será investida no cargo nesta data, independentemente de assinatura do termo de posse:",
+    "Programa Global de Sanções Internacionais aprovado pelo Conselho Diretor em 16.12.2026, proposto pela Unidade Segurança Institucional."
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null
+  },
   {
    "id": "BBDC3-com-1604856",
    "ticker": "BBDC3",
@@ -2959,13 +2999,11 @@
    "avisadoEm": "2026-12-26T19:19:33.315Z"
   }
  ],
- "atualizadoEm": "2026-12-28T20:44:38.357Z",
+ "atualizadoEm": "2026-12-28T21:42:11.629Z",
  "ultimaVarredura": {
-  "em": "2026-12-28T20:44:38.357Z",
+  "em": "2026-12-28T21:42:11.629Z",
   "ativos": 25,
-  "falhas": [
-   "KLBN4: HTTP 503"
-  ]
+  "falhas": []
  },
  "comSemeado": {
   "KLBN4": "2026-12-26T19:15:33.502Z",
