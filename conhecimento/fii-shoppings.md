@@ -126,3 +126,12 @@ _Primeiro estudo, 26/12/2026._
 - Achados: (1) operacional por cota 0,135 → 0,139 → 0,126 → 0,143, sempre abaixo do 0,170 pago; o gap veio de lucro de venda (0,029/0,036/0,078) e reserva (0,048 → 0,021 em jun). (2) A 11ª emissão captou R$ 310 mi de R$ 650 mi (48%, abr p.4) e diluiu 11,8% as cotas. (3) Dívida/PL de mar (15,9%) usava PL pro forma da emissão inteira; sobre o PL real era 19,4% (conferido no relatório de abr). (4) Venda do I Fashion fechou em 19/05 mas R$ 20,6 mi do 1S26 foram para o 1S27. (5) Goiabeiras com inadimplência 23–26% e Tivoli subindo de 2,7% a 3,7%.
 - Método útil: `pypdf` extrai o texto completo dos relatórios da Hedge (sem perder tabela) e dá para tirar vacância e inadimplência por shopping de cada página; o relatório do mês M traz os indicadores operacionais de M-1.
 - Correção de leitura minha: a vacância de fev aparece 4,6% no relatório de mar e 4,5% no de abr (o fundo revisou o número, sem avisar).
+
+## 2026-12-28 — Leitura histórica PMLL11 (jun/25 a jul/26)
+- Li inteiros os relatórios gerenciais de mai, jun e jul/26 (FNET 1224798, 1261626, 1297856), os informes mensais e os informes trimestrais de jun/25, dez/25 e jun/26 (XML, FNET 1232251, 1232260, 1290810). 5 itens e evolução em `pareceres/especialistas/resultados_hist/PMLL11_evolucao.md`. Relatórios jun/25–abr/26 e ago–out/26 não estavam no pacote.
+- **Achado principal:** o relatório divide tudo por 13.982.093 cotas, mas os recibos da 7ª emissão já recebem R$ 1,00 (R$ 1,84 mi em jun, R$ 1,93 mi em jul). Na conta total em reais a cobertura foi 82% (mai), 77% (jun) e 98% (jul, sem a parcela do Park Sul), não os 87% e 113% por cota. Sempre conferir em reais: distribuível total contra distribuído total.
+- Reserva: R$ 1,81 (jan/26) → 1,09 (mai) → 0,83 (jun) → 1,14 (jul, soma não fecha: faltam R$ 0,14 de conciliação) → 0,08 (nov). O R$ 1,00 foi pago com reserva e ganho de capital.
+- Alavancagem de 8,1% (jun/jul) é só CRI sobre PL inflado pela emissão; as parcelas de aquisição de R$ 300 mi (set/27, mar/28) nasceram em mar–ago e levaram a conta a ~19,5% em nov.
+- 7ª emissão anunciada em R$ 1,0 bi; final R$ 718,2 mi (72%).
+- Informe trimestral XML da CVM: extrai-se com `xml.etree` (nome de arquivo local não pode ser `xml.py`); traz vacância e inadimplência por imóvel arredondadas e com erro de preenchimento (Tacaruna e Suzano com o mesmo -5,54% em dez/25). Não usar como medida precisa.
+- Os informes trimestrais de jun/25 e dez/25 foram entregues em 29/06/2026 (data do pacote do robô; pode ser reenvio).
