@@ -24,7 +24,8 @@ Cite fonte e data de cada número; se não confirmar, escreva "NÃO CONFIRMADO" 
 
 ## Formato (Markdown)
 Seções `## Macro`, `## ETFs (ranking anticíclico)`, `## Renda Fixa`, `## Bitcoin`, `## Rebalanceamento`, `## Agenda`, `## Riscos e recomendações` e um bloco ```json final com
-`{ "politicaRF": {"ipcaLongoAtual": 0.0, "fonteTaxa": "", "faixa": "", "titulo": ""}, "taxasTesouro": {...}, "etfs": { "GPUS11": {"score":0,"rank":0,"recomendacao":"","porque":""}, "GOLD11": {}, "MUND11": {} }, "fx": {...}, "aporte": {...} }`.
+`{ "politicaRF": {"ipcaLongoAtual": 0.0, "fonteTaxa": "", "faixa": "", "titulo": ""}, "taxasTesouro": {...}, "etfs": { "GPUS11": {"score":0,"rank":0,"recomendacao":"","porque":"","preco":0.0,"precoData":"AAAA-MM-DD (fechamento, fonte)"}, "GOLD11": {}, "MUND11": {}, "SPHQ": {"preco":0.0,"precoData":"AAAA-MM-DD (fechamento, fonte)"}, "VOO": {"preco":0.0,"precoData":"AAAA-MM-DD (fechamento, fonte)"} }, "fx": {...}, "aporte": {...} }`.
+Preco dos ETFs: GPUS11/GOLD11/MUND11 em R$ (fechamento da B3); SPHQ e VOO em US$ (fechamento do ultimo pregao de NY). Sem fechamento confirmado: omita "preco" e "precoData" (nunca 0).
 **A última linha do arquivo deve ser exatamente:** `## FIM DO PARECER`
 
 ## REGRA SUPREMA — CONSENSO HUMANIZADO (OBRIGATÓRIO, ordem do dono 03/12/2026)

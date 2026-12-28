@@ -95,9 +95,9 @@ $info = @{ XLP = 'Consumer Staples Select Sector SPDR - defensivo (consumo basic
 $rE = @(); $oldE = @{}; foreach ($e0 in @($P.radarEtfs)) { if ($e0) { $oldE[$e0.ticker] = $e0 } }
 foreach ($pr in $D5.etfs.PSObject.Properties) {
   $tk = $pr.Name; $d = $pr.Value; $o = $P.outros | Where-Object { $_.ticker -eq $tk }
-  if ($o) { SetP $o 'score' ([double]$d.score); SetP $o 'rank' ([int]$d.rank); SetP $o 'recomendacao' ([string]$d.recomendacao); SetP $o 'porque' ([string]$d.porque)
+  if ($o) { if (Has $d 'score') { SetP $o 'score' ([double]$d.score) }; if (Has $d 'rank') { SetP $o 'rank' ([int]$d.rank) }; if (Has $d 'recomendacao') { SetP $o 'recomendacao' ([string]$d.recomendacao) }; if (Has $d 'porque') { SetP $o 'porque' ([string]$d.porque) }
     if (Has $d 'pesoAnticiclico') { SetP $o 'pesoAnticiclico' ([double]$d.pesoAnticiclico) }
-    if ((Has $d 'preco') -and [double]$d.preco -gt 0 -and [double]$o.qtd -gt 0) { SetP $o 'saldo' ([math]::Round([double]$o.qtd * [double]$d.preco, 2)); SetP $o 'precoData' ([string]$d.precoData) } }
+    if ((Has $d 'preco') -and (Has $d 'precoData') -and [double]$d.preco -gt 0 -and [double]$o.qtd -gt 0) { SetP $o 'saldo' ([math]::Round([double]$o.qtd * [double]$d.preco, 2, [MidpointRounding]::AwayFromZero)); SetP $o 'precoData' ([string]$d.precoData) } }
   else { $rE += [pscustomobject]@{ ticker = $tk; nome = $tk; info = $info[$tk]; score = [double]$d.score; rank = [int]$d.rank; recomendacao = [string]$d.recomendacao; porque = [string]$d.porque; preco = $(if (Has $d 'preco') { [double]$d.preco } elseif ($oldE[$tk]) { $oldE[$tk].preco } else { $null }); precoData = $(if (Has $d 'precoData') { [string]$d.precoData } elseif ($oldE[$tk]) { $oldE[$tk].precoData } else { $null }); pesoAnticiclico = $(if (Has $d 'pesoAnticiclico') { [double]$d.pesoAnticiclico } else { $null }); vetoAdvogado = $(if ($oldE[$tk]) { $oldE[$tk].vetoAdvogado } else { $null }); limiteAporte = $(if ($oldE[$tk]) { $oldE[$tk].limiteAporte } else { $null }) } }
 }
 # ETFs que o parecer nao citou continuam no radar como referencia (sem aporte)

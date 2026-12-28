@@ -442,14 +442,14 @@
                                   },
                       "subsetor":  "Papel e Embalagens",
                       "recomendacaoQual":  "AGUARDAR",
-                      "porqueQual":  "AGUARDAR KLBN4 PORQUE o lucro que sobra ao acionista em 12 meses e R$ 69,4 mi (LPA 0,011, nao 0,08), o caixa livre ajustado e R$ 40 mi, a alavancagem e 3,3x, o ROIC de 7,8% esta abaixo do custo da divida em reais e a caldeira de Otacilio Costa segue parada sem prazo nem seguro confirmados; posicao em 14,5% da carteira, acima do teto de 10%: sem aporte e sem venda. Nao e Quarentena: caixa de R$ 9,5 bi e divida de 82 meses.",
+                      "porqueQual":  "AGUARDAR KLBN4 PORQUE o lucro que sobra ao acionista em 12 meses e R$ 69,4 mi (LPA 0,011, nao 0,08), o caixa livre ajustado e R$ 40 mi, a alavancagem e 3,3x, o ROIC de 7,8% esta abaixo do custo da divida em reais e a caldeira de Otacilio Costa segue parada sem prazo nem seguro confirmados; posicao em cerca de 14,8% da carteira (23/12/2026), acima do teto de 10%: sem aporte e sem venda. Nao e Quarentena: caixa de R$ 9,5 bi e divida de 82 meses.",
                       "fontes":  "Release 3T26 Klabin Anexo 1 e 2 (lido pelo especialista Eucalipto, 26/12/2026: lucro controlador 12m R$ 69,4 mi = 451,2 consolidado - 381,8 minoritarios; PL controlador R$ 9.882,8 mi; EBITDA aj. 12m R$ 7.318 mi; div. liquida R$ 23.977 mi 3,3x; FCL aj. R$ 40 mi); release 4T25 Anexo 1 (lucro controlador 2025 R$ 1.403,1 mi =\u003e LPA 0,22); acoes 6.241,48 mi (Fundamentus 23/12/2026); preco Yahoo KLBN4.SA 23/12/2026; DPA: nenhum com data-com nos 12m (0,1824 pago em 2026 foi declarado em 15/12/2025); EV/EBIT e ROIC Fundamentus 23/12/2026. NAO CONFIRMADO: imprensa chama os R$ 393,1 mi do 3T26 de lucro atribuido a controladores (e o consolidado); contagem de acoes no RAD; lucro recorrente sem ativo biologico; caldeira (prazo, custo, seguro); roe5a 0,289 da base nao reconferido (2025 ~14%, 2026 ~0%).",
                       "naoConfirmado":  true,
                       "vetoAdvogado":  null,
                       "consenso":  {
                                        "tetoExposicaoPct":  2,
                                        "risco":  "temporario",
-                                       "racional":  "Klabin tem florestas proprias, caixa de R$ 9,5 bi e divida de 82 meses, mas o lucro que chega ao acionista e quase zero (LPA 0,011 pela leitura do Anexo 1, ainda nao confirmada: a imprensa chama R$ 393,1 mi do 3T26 de lucro do controlador), a alavancagem e 3,3x, a caldeira esta parada e a posicao ja e 14,5% do patrimonio. 2%: sem aporte novo, sem venda por rebalanceamento e sem Quarentena. Sobe a 4% so com caldeira resolvida, alavancagem abaixo de 3,0x e caixa livre positivo.",
+                                       "racional":  "Klabin tem florestas proprias, caixa de R$ 9,5 bi e divida de 82 meses, mas o lucro que chega ao acionista e quase zero (LPA 0,011 pela leitura do Anexo 1, ainda nao confirmada: a imprensa chama R$ 393,1 mi do 3T26 de lucro do controlador), a alavancagem e 3,3x, a caldeira esta parada e a posicao ja e cerca de 14,8% do patrimonio (23/12/2026). 2%: sem aporte novo, sem venda por rebalanceamento e sem Quarentena. Sobe a 4% so com caldeira resolvida, alavancagem abaixo de 3,0x e caixa livre positivo.",
                                        "divergencia":  "02 e 03: 2. O 06 concorda no peso e avisa que o DCF de R$ 0,02 e artefato do motor (ROE 12m menor que g), nao valor justo."
                                    }
                   },
@@ -2014,7 +2014,7 @@
                        "moeda":  "USD",
                        "qtd":  0.67138758,
                        "investido":  58,
-                       "saldo":  53.95,
+                       "saldo":  56.77,
                        "info":  "Invesco S\u0026P 500 Quality — ações americanas de alta qualidade",
                        "veredito":  "Sem novos aportes (decisao do dono, 21/12/2026).",
                        "score":  8.3,
@@ -2022,12 +2022,12 @@
                        "recomendacao":  "SEM NOVOS APORTES",
                        "porque":  "Mantido no exterior por decisao do dono (21/12/2026): sem novos aportes; nao e perda de fundamento. Conta no peso da classe Internacional.",
                        "pesoAnticiclico":  25,
-                       "precoData":  "2026-12-14 (fechamento, Yahoo)",
+                       "precoData":  "2026-12-24 (fechamento, Yahoo)",
                        "vetoAdvogado":  null,
                        "consenso":  {
                                         "tetoExposicaoPct":  9,
                                         "risco":  "baixo",
-                                        "racional":  "Mantido no exterior por decisao do dono, sem novos aportes; nao e perda de fundamento. Saldo corrigido pela 05 para US$ 56,77 (fechamento de 24/12), ainda nao aplicado na base.",
+                                        "racional":  "Mantido no exterior por decisao do dono, sem novos aportes; nao e perda de fundamento. Saldo de US$ 56,77 = qtd x fechamento de 24/12/2026 (Yahoo), aplicado na base em 28/12/2026.",
                                         "divergencia":  "05: manter sem aporte. Sem divergencia."
                                     }
                    },
@@ -2037,7 +2037,7 @@
                        "moeda":  "USD",
                        "qtd":  0.03814158,
                        "investido":  28,
-                       "saldo":  24.45,
+                       "saldo":  25.96,
                        "info":  "Vanguard S\u0026P 500 — núcleo passivo do exterior",
                        "veredito":  "Sem novos aportes (decisao do dono, 21/12/2026).",
                        "score":  8.6,
@@ -2045,12 +2045,12 @@
                        "recomendacao":  "SEM NOVOS APORTES",
                        "porque":  "Mantido no exterior por decisao do dono (21/12/2026): sem novos aportes; nao e perda de fundamento. Conta no peso da classe Internacional.",
                        "pesoAnticiclico":  29,
-                       "precoData":  "2026-12-14 (fechamento, Yahoo)",
+                       "precoData":  "2026-12-24 (fechamento, Yahoo)",
                        "vetoAdvogado":  null,
                        "consenso":  {
                                         "tetoExposicaoPct":  10,
                                         "risco":  "baixo",
-                                        "racional":  "Mantido no exterior por decisao do dono, sem novos aportes; nao e perda de fundamento. Saldo corrigido pela 05 para US$ 25,96 (fechamento de 24/12), ainda nao aplicado na base.",
+                                        "racional":  "Mantido no exterior por decisao do dono, sem novos aportes; nao e perda de fundamento. Saldo de US$ 25,96 = qtd x fechamento de 24/12/2026 (Yahoo), aplicado na base em 28/12/2026.",
                                         "divergencia":  "05: manter sem aporte. Sem divergencia."
                                     }
                    },

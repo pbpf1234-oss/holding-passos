@@ -1,5 +1,5 @@
 {
-    "versao":  "2026-12-27T15:46:09-03:00",
+    "versao":  "2026-12-28T13:39:57-03:00",
     "dataBase":  "2026-12-26",
     "aviso":  "Comite Mensal de 01/12/2026: LPA/ROE/DPA recalibrados com os resultados do 3T26 (fontes: noticias); VPA e varios DPA de 12m NAO confirmados nos RIs (mantidos do comite anterior). FIIs: informes de ago-out/2026 via noticias. Confirmar nos RIs/FundosNet antes de qualquer compra.",
     "fx":  5.6487,
@@ -911,14 +911,14 @@
                            "cx-LblDQem2XjjclzFV":  "aplicado"
                        },
     "resumo":  {
-                   "total":  5673.1,
+                   "total":  5697.55,
                    "totalUSD":  81.62,
                    "classes":  [
                                    {
                                        "id":  "acoes",
                                        "nome":  "Ações BR",
                                        "valor":  2280.41,
-                                       "pct":  40.2,
+                                       "pct":  40,
                                        "meta":  35,
                                        "st":  "acima"
                                    },
@@ -926,15 +926,15 @@
                                        "id":  "tesouro",
                                        "nome":  "Renda Fixa",
                                        "valor":  735.34,
-                                       "pct":  13,
+                                       "pct":  12.9,
                                        "meta":  15,
                                        "st":  "dentro"
                                    },
                                    {
                                        "id":  "etfs",
                                        "nome":  "Internacional",
-                                       "valor":  1299.19,
-                                       "pct":  22.9,
+                                       "valor":  1323.65,
+                                       "pct":  23.2,
                                        "meta":  25,
                                        "st":  "dentro"
                                    },
@@ -942,7 +942,7 @@
                                        "id":  "fiis",
                                        "nome":  "FIIs",
                                        "valor":  1187.55,
-                                       "pct":  20.9,
+                                       "pct":  20.8,
                                        "meta":  22,
                                        "st":  "dentro"
                                    },
@@ -967,12 +967,12 @@
                                    {
                                        "setor":  "Papel e Celulose",
                                        "valor":  843,
-                                       "pct":  14.9
+                                       "pct":  14.8
                                    },
                                    {
                                        "setor":  "Logística",
                                        "valor":  435.28,
-                                       "pct":  7.7
+                                       "pct":  7.6
                                    },
                                    {
                                        "setor":  "Bancos",
@@ -1012,7 +1012,7 @@
                                    {
                                        "setor":  "Seguros",
                                        "valor":  76.67,
-                                       "pct":  1.4
+                                       "pct":  1.3
                                    },
                                    {
                                        "setor":  "Bebidas",
@@ -1120,7 +1120,7 @@
                                                                },
                                                    "subsetor":  "Papel e Embalagens",
                                                    "recomendacaoQualitativa":  "AGUARDAR",
-                                                   "porque":  "AGUARDAR KLBN4 PORQUE o lucro que sobra ao acionista em 12 meses e R$ 69,4 mi (LPA 0,011, nao 0,08), o caixa livre ajustado e R$ 40 mi, a alavancagem e 3,3x, o ROIC de 7,8% esta abaixo do custo da divida em reais e a caldeira de Otacilio Costa segue parada sem prazo nem seguro confirmados; posicao em 14,5% da carteira, acima do teto de 10%: sem aporte e sem venda. Nao e Quarentena: caixa de R$ 9,5 bi e divida de 82 meses."
+                                                   "porque":  "AGUARDAR KLBN4 PORQUE o lucro que sobra ao acionista em 12 meses e R$ 69,4 mi (LPA 0,011, nao 0,08), o caixa livre ajustado e R$ 40 mi, a alavancagem e 3,3x, o ROIC de 7,8% esta abaixo do custo da divida em reais e a caldeira de Otacilio Costa segue parada sem prazo nem seguro confirmados; posicao em cerca de 14,8% da carteira (23/12/2026), acima do teto de 10%: sem aporte e sem venda. Nao e Quarentena: caixa de R$ 9,5 bi e divida de 82 meses."
                                                },
                                    "scoreVal":  0,
                                    "scoreBazin":  0,
@@ -1229,7 +1229,7 @@
                                    "consenso":  {
                                                     "tetoExposicaoPct":  2,
                                                     "risco":  "temporario",
-                                                    "racional":  "Klabin tem florestas proprias, caixa de R$ 9,5 bi e divida de 82 meses, mas o lucro que chega ao acionista e quase zero (LPA 0,011 pela leitura do Anexo 1, ainda nao confirmada: a imprensa chama R$ 393,1 mi do 3T26 de lucro do controlador), a alavancagem e 3,3x, a caldeira esta parada e a posicao ja e 14,5% do patrimonio. 2%: sem aporte novo, sem venda por rebalanceamento e sem Quarentena. Sobe a 4% so com caldeira resolvida, alavancagem abaixo de 3,0x e caixa livre positivo.",
+                                                    "racional":  "Klabin tem florestas proprias, caixa de R$ 9,5 bi e divida de 82 meses, mas o lucro que chega ao acionista e quase zero (LPA 0,011 pela leitura do Anexo 1, ainda nao confirmada: a imprensa chama R$ 393,1 mi do 3T26 de lucro do controlador), a alavancagem e 3,3x, a caldeira esta parada e a posicao ja e cerca de 14,8% do patrimonio (23/12/2026). 2%: sem aporte novo, sem venda por rebalanceamento e sem Quarentena. Sobe a 4% so com caldeira resolvida, alavancagem abaixo de 3,0x e caixa livre positivo.",
                                                     "divergencia":  "02 e 03: 2. O 06 concorda no peso e avisa que o DCF de R$ 0,02 e artefato do motor (ROE 12m menor que g), nao valor justo."
                                                 }
                                },
@@ -1239,7 +1239,7 @@
                                      "notaPeso":  2.89,
                                      "classeAtual":  37,
                                      "classeAlvo":  3.5,
-                                     "carteiraAtual":  14.9,
+                                     "carteiraAtual":  14.8,
                                      "carteiraAlvo":  1.2,
                                      "tetoExposicao":  2
                                  }
@@ -2396,7 +2396,7 @@
                                      "notaPeso":  8.21,
                                      "classeAtual":  2.9,
                                      "classeAlvo":  9.8,
-                                     "carteiraAtual":  1.2,
+                                     "carteiraAtual":  1.1,
                                      "carteiraAlvo":  3.4,
                                      "tetoExposicao":  3.5
                                  }
@@ -4623,7 +4623,7 @@
                                      "notaPeso":  9.23,
                                      "classeAtual":  9.3,
                                      "classeAlvo":  6,
-                                     "carteiraAtual":  2,
+                                     "carteiraAtual":  1.9,
                                      "carteiraAlvo":  1.3,
                                      "tetoExposicao":  3
                                  }
@@ -6870,7 +6870,7 @@
                                      "notaPeso":  1,
                                      "classeAtual":  100,
                                      "classeAlvo":  25,
-                                     "carteiraAtual":  13,
+                                     "carteiraAtual":  12.9,
                                      "carteiraAlvo":  3.8,
                                      "tetoExposicao":  10
                                  }
@@ -6883,7 +6883,7 @@
                        "moeda":  "USD",
                        "qtd":  0.67138758,
                        "pm":  86.3883,
-                       "preco":  80.356,
+                       "preco":  84.5562,
                        "nota":  null,
                        "notaMax":  10,
                        "teto":  null,
@@ -6893,14 +6893,14 @@
                        "val":  {
                                    "info":  "Invesco S\u0026P 500 Quality — ações americanas de alta qualidade",
                                    "investido":  58,
-                                   "saldo":  53.95,
+                                   "saldo":  56.77,
                                    "veredito":  "Mantido no exterior, sem novos aportes por decisão do dono",
                                    "rank":  2,
                                    "recomendacao":  null,
                                    "tese":  "Mantido no exterior, sem novos aportes por decisão do dono",
                                    "pesoAnticiclico":  25,
                                    "pesoRF":  null,
-                                   "precoData":  "2026-12-14 (fechamento, Yahoo)",
+                                   "precoData":  "2026-12-24 (fechamento, Yahoo)",
                                    "veto":  "",
                                    "consenso":  null,
                                    "notaAUVP":  null,
@@ -6912,9 +6912,9 @@
                        "pesos":  {
                                      "grupo":  "etfs",
                                      "notaPeso":  null,
-                                     "classeAtual":  23.5,
+                                     "classeAtual":  24.2,
                                      "classeAlvo":  null,
-                                     "carteiraAtual":  5.4,
+                                     "carteiraAtual":  5.6,
                                      "carteiraAlvo":  null,
                                      "tetoExposicao":  10
                                  }
@@ -6927,7 +6927,7 @@
                        "moeda":  "USD",
                        "qtd":  0.03814158,
                        "pm":  734.107,
-                       "preco":  641.0327,
+                       "preco":  680.622,
                        "nota":  null,
                        "notaMax":  10,
                        "teto":  null,
@@ -6937,14 +6937,14 @@
                        "val":  {
                                    "info":  "Vanguard S\u0026P 500 — núcleo passivo do exterior",
                                    "investido":  28,
-                                   "saldo":  24.45,
+                                   "saldo":  25.96,
                                    "veredito":  "Mantido no exterior, sem novos aportes por decisão do dono",
                                    "rank":  1,
                                    "recomendacao":  null,
                                    "tese":  "Mantido no exterior, sem novos aportes por decisão do dono",
                                    "pesoAnticiclico":  29,
                                    "pesoRF":  null,
-                                   "precoData":  "2026-12-14 (fechamento, Yahoo)",
+                                   "precoData":  "2026-12-24 (fechamento, Yahoo)",
                                    "veto":  "",
                                    "consenso":  null,
                                    "notaAUVP":  null,
@@ -6956,9 +6956,9 @@
                        "pesos":  {
                                      "grupo":  "etfs",
                                      "notaPeso":  null,
-                                     "classeAtual":  10.6,
+                                     "classeAtual":  11.1,
                                      "classeAlvo":  null,
-                                     "carteiraAtual":  2.4,
+                                     "carteiraAtual":  2.6,
                                      "carteiraAlvo":  null,
                                      "tetoExposicao":  10
                                  }
@@ -7288,7 +7288,7 @@
                        "pesos":  {
                                      "grupo":  "etfs",
                                      "notaPeso":  20,
-                                     "classeAtual":  9.7,
+                                     "classeAtual":  9.5,
                                      "classeAlvo":  20,
                                      "carteiraAtual":  2.2,
                                      "carteiraAlvo":  5,
@@ -7336,7 +7336,7 @@
                        "pesos":  {
                                      "grupo":  "etfs",
                                      "notaPeso":  12,
-                                     "classeAtual":  8.2,
+                                     "classeAtual":  8,
                                      "classeAlvo":  12,
                                      "carteiraAtual":  1.9,
                                      "carteiraAlvo":  3,
@@ -7384,7 +7384,7 @@
                        "pesos":  {
                                      "grupo":  "etfs",
                                      "notaPeso":  68,
-                                     "classeAtual":  48,
+                                     "classeAtual":  47.2,
                                      "classeAlvo":  68,
                                      "carteiraAtual":  11,
                                      "carteiraAlvo":  17,

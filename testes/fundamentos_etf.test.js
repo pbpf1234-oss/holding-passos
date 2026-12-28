@@ -57,3 +57,18 @@ test('ETF-04 cotacoes_longas.json gravado: blocos novos no formato {c,a}, blocos
   }
   assert.ok(Object.keys(c.etfs.MUND11)[0] >= '2026-01', 'MUND11 e novo: serie so desde o inicio');
 });
+
+test('ETF-05 paraSerie: rotulo do mes no fuso da bolsa (meta.exchangeTimezoneName); dolar e BTC nao caem no mes anterior', () => {
+  const r = (tz, isos, cls) => ({ chart: { result: [{ meta: tz ? { exchangeTimezoneName: tz } : undefined, timestamp: isos.map(x => Date.parse(x) / 1000), indicators: { quote: [{ close: cls }] } }] } });
+  // BRL=X (Europe/London): barra de setembro em 31/08 23:00Z (BST), de novembro e dezembro em 00:00Z (GMT); ultima barra = cotacao do dia
+  assert.deepStrictEqual(Object.keys(E.paraSerie(r('Europe/London', ['2026-08-31T23:00:00Z', '2026-11-01T00:00:00Z', '2026-12-01T00:00:00Z', '2026-12-28T15:17:33Z'], [5.2029, 5.5576, 5.6452, 5.6766]))), ['2026-09', '2026-11', '2026-12']);
+  assert.strictEqual(E.paraSerie(r('Europe/London', ['2026-11-01T00:00:00Z'], [5.5576]))['2026-11'].c, 5.5576);
+  // BTC-USD (UTC): 01/11 00:00Z e novembro, nao outubro
+  assert.deepStrictEqual(Object.keys(E.paraSerie(r('UTC', ['2026-11-01T00:00:00Z', '2026-12-01T00:00:00Z'], [59535.66, 49297.64]))), ['2026-11', '2026-12']);
+  // B3 e NY: mesmo rotulo de antes
+  assert.deepStrictEqual(Object.keys(E.paraSerie(r('America/Sao_Paulo', ['2026-11-01T03:00:00Z', '2026-12-01T03:00:00Z'], [123.76, 126.25]))), ['2026-11', '2026-12']);
+  assert.deepStrictEqual(Object.keys(E.paraSerie(r('America/New_York', ['2026-11-01T04:00:00Z', '2026-12-01T05:00:00Z'], [82.54, 84.55]))), ['2026-11', '2026-12']);
+  // sem meta ou fuso invalido: Sao Paulo (comportamento antigo)
+  assert.deepStrictEqual(Object.keys(E.paraSerie(r(null, ['2026-12-01T00:00:00Z'], [1]))), ['2026-11']);
+  assert.strictEqual(E.mesNoFuso(Date.parse('2026-12-01T00:00:00Z') / 1000, 'Fuso/Inexistente'), '2026-11');
+});

@@ -373,9 +373,16 @@ function esclarecer(o) {
 }
 
 // ───────────────────────── cotacoes longas ─────────────────────────
-// o Yahoo marca a barra mensal na meia-noite LOCAL do dia 1 (02:00Z no horario de verao): converte com o fuso de Sao Paulo, nao com -3 h fixo
-const fmtSP = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' });
-const mesBRT = ts => fmtSP.format(new Date(ts * 1000)).slice(0, 7);
+// o Yahoo marca a barra mensal na meia-noite LOCAL do dia 1 da bolsa (02:00Z no horario de verao da B3): converte com o fuso da bolsa
+// (meta.exchangeTimezoneName; sem ele, Sao Paulo), nunca com -3 h fixo. Aqui so entram .SA, ^BVSP e IFIX (Sao Paulo): rotulo igual ao antigo.
+const fmtFuso = {};
+function mesNoFuso(ts, tz) {
+  let z = typeof tz === 'string' && tz ? tz : 'America/Sao_Paulo';
+  if (!fmtFuso[z]) { try { fmtFuso[z] = new Intl.DateTimeFormat('en-CA', { timeZone: z, year: 'numeric', month: '2-digit', day: '2-digit' }); } catch (e) { z = 'America/Sao_Paulo'; } }
+  if (!fmtFuso[z]) fmtFuso[z] = new Intl.DateTimeFormat('en-CA', { timeZone: z, year: 'numeric', month: '2-digit', day: '2-digit' });
+  return fmtFuso[z].format(new Date(ts * 1000)).slice(0, 7);
+}
+const mesBRT = ts => mesNoFuso(ts, 'America/Sao_Paulo');
 async function yahooMensal(sim, tentativas = 4) {
   let ultimo;
   for (let i = 0; i < tentativas; i++) for (const h of ['query1', 'query2']) {
@@ -385,8 +392,8 @@ async function yahooMensal(sim, tentativas = 4) {
         const r = await fetch(`https://${h}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sim)}?range=10y&interval=1mo&events=div%2Csplit`, { headers: { 'User-Agent': UA }, signal: c.signal });
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const j = await r.json(), res = j.chart && j.chart.result && j.chart.result[0]; if (!res || !res.timestamp) throw new Error('sem dados');
-        const cl = res.indicators.quote[0].close, aj = (res.indicators.adjclose && res.indicators.adjclose[0] && res.indicators.adjclose[0].adjclose) || cl, m = {};
-        res.timestamp.forEach((t, k) => { if (cl[k] != null && cl[k] > 0) m[mesBRT(t)] = { c: rnd(cl[k], 4), a: rnd(aj[k] != null ? aj[k] : cl[k], 4) }; });
+        const cl = res.indicators.quote[0].close, aj = (res.indicators.adjclose && res.indicators.adjclose[0] && res.indicators.adjclose[0].adjclose) || cl, m = {}, tz = res.meta && res.meta.exchangeTimezoneName;
+        res.timestamp.forEach((t, k) => { if (cl[k] != null && cl[k] > 0) m[mesNoFuso(t, tz)] = { c: rnd(cl[k], 4), a: rnd(aj[k] != null ? aj[k] : cl[k], 4) }; });
         if (!Object.keys(m).length) throw new Error('serie vazia');
         return m;
       } finally { clearTimeout(to); }
@@ -459,5 +466,5 @@ async function main(argv) {
     if (c.falhas.length) process.exitCode = process.exitCode || 1;
   }
 }
-module.exports = { EMPRESAS, lerZip, lerCsv, indexar, flowYtd, balanco, acoesEm, derivar, derivarBalanco, combinar, montarEmpresa, carregarCvm, cotacoesLongas, yahooMensal, bcbSerie, mesBRT, ehDA, fimYtd };
+module.exports = { EMPRESAS, lerZip, lerCsv, indexar, flowYtd, balanco, acoesEm, derivar, derivarBalanco, combinar, montarEmpresa, carregarCvm, cotacoesLongas, yahooMensal, bcbSerie, mesBRT, mesNoFuso, ehDA, fimYtd };
 if (require.main === module) main(process.argv).catch(e => { console.error(e.message); process.exit(1); });

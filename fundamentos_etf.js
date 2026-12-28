@@ -11,8 +11,16 @@ const DIR = __dirname, ARQ = path.join(DIR, 'cotacoes_longas.json');
 const UA = 'HoldingPassosBot/1.0 (+https://pbpf1234-oss.github.io/holding-passos/; series mensais de cotacao, uso pessoal)';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const rnd = (v, d = 4) => Math.round(v * 10 ** d) / 10 ** d;
-const fmtSP = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' });
-const mesBRT = ts => fmtSP.format(new Date(ts * 1000)).slice(0, 7);
+// Rotulo do mes no fuso da PROPRIA bolsa (meta.exchangeTimezoneName): o Yahoo marca a barra mensal na meia-noite local do dia 1
+// (B3 03:00Z, NY 04:00/05:00Z, BRL=X Europe/London 23:00Z/00:00Z, BTC-USD UTC 00:00Z). Com Sao Paulo fixo, dolar e BTC caiam no
+// mes anterior (correcao Rigel 28/12/2026). Sem meta ou fuso invalido: Sao Paulo (comportamento antigo).
+const fmtFuso = {};
+function mesNoFuso(ts, tz) {
+  let z = typeof tz === 'string' && tz ? tz : 'America/Sao_Paulo';
+  if (!fmtFuso[z]) { try { fmtFuso[z] = new Intl.DateTimeFormat('en-CA', { timeZone: z, year: 'numeric', month: '2-digit', day: '2-digit' }); } catch (e) { z = 'America/Sao_Paulo'; } }
+  if (!fmtFuso[z]) fmtFuso[z] = new Intl.DateTimeFormat('en-CA', { timeZone: z, year: 'numeric', month: '2-digit', day: '2-digit' });
+  return fmtFuso[z].format(new Date(ts * 1000)).slice(0, 7);
+}
 
 // grupo -> { chave: simbolo Yahoo, moeda }
 const ATIVOS = {
@@ -28,7 +36,8 @@ function paraSerie(j) {
   const res = j && j.chart && j.chart.result && j.chart.result[0];
   if (!res || !res.timestamp || !res.indicators || !res.indicators.quote || !res.indicators.quote[0]) throw new Error('sem dados');
   const cl = res.indicators.quote[0].close || [], aj = (res.indicators.adjclose && res.indicators.adjclose[0] && res.indicators.adjclose[0].adjclose) || cl, m = {};
-  res.timestamp.forEach((t, k) => { if (cl[k] != null && cl[k] > 0) m[mesBRT(t)] = { c: rnd(cl[k]), a: rnd(aj[k] != null && aj[k] > 0 ? aj[k] : cl[k]) }; });
+  const tz = res.meta && res.meta.exchangeTimezoneName;
+  res.timestamp.forEach((t, k) => { if (cl[k] != null && cl[k] > 0) m[mesNoFuso(t, tz)] = { c: rnd(cl[k]), a: rnd(aj[k] != null && aj[k] > 0 ? aj[k] : cl[k]) }; });
   if (!Object.keys(m).length) throw new Error('serie vazia');
   return Object.fromEntries(Object.entries(m).sort());
 }
@@ -84,5 +93,5 @@ async function main() {
   console.log(`dolar: ${n(c.dolar)} meses desde ${p(c.dolar)} · sp500: ${n(c.sp500)} meses desde ${p(c.sp500)}${seco ? ' [seco]' : ''}`);
   falhas.forEach(f => console.log('    - ' + f));
 }
-module.exports = { ATIVOS, paraSerie, montar, yahoo };
+module.exports = { ATIVOS, paraSerie, montar, yahoo, mesNoFuso };
 if (require.main === module) main().catch(e => { console.error(e.message); process.exit(1); });

@@ -25,7 +25,8 @@
       "A Argentina é o principal mercado da América Latina Sul e tem inflação altíssima: o volume caiu um dígito médio no 3T26 (clima ruim e consumo fraco) e a contabilidade de alta inflação tirou R$ 190,7 milhões do lucro ajustado do trimestre (R$ 0,01 por ação). Para o crescimento orgânico, a Ambev limita o reajuste de preços da Argentina em 2% ao mês. A Ambev ainda tem exposição cambial de cerca de US$ 264,8 milhões no país. (Release do 3T26, p. 1, 9, 13 e 15)",
       "Os remédios para emagrecer (GLP-1) podem reduzir o consumo de cerveja no mundo. Nos EUA, medição citada pela Reuters mostra queda de cerca de 13,5% nos gastos com cerveja de lares que usam esses remédios. No Brasil, o efeito na cerveja ainda não foi medido. (Reuters via Star-Advertiser, 23/10/2026 (fonte não oficial))",
       "O hedge do câmbio custa: perdas com derivativos de R$ 207,9 milhões no 3T26, em grande parte o custo de manter travada a exposição de US$ 1,9 bilhão no Brasil, com carrego de cerca de 9,3%. Em troca, o real/dólar de 2027 está travado. (Release do 3T26, p. 13)",
-      "Em 9 meses de 2026 a Ambev usou R$ 1,89 bilhão em aquisição de subsidiárias e associadas (demonstração de fluxo de caixa, p. 27), e o saldo de investimentos no balanço subiu de R$ 485,8 milhões para R$ 1.166,9 milhões. O release não explica o que foi comprado."
+      "A linha de R$ 1,89 bilhão negativos em venda/aquisição de subsidiárias e associadas, líquido de caixa, nos 9 meses de 2026 (demonstração de fluxo de caixa, p. 27) não é compra: é puxada pela saída de Cuba do consolidado em janeiro de 2026, que tirou do caixa R$ 2.017,1 milhões que estavam presos lá (ITR 1T26 e ITR 3T26, nota 5.1); o resto da linha soma +R$ 122,2 milhões (conta do Lupulo). O saldo de investimentos em coligadas subiu de R$ 485,8 milhões (31/12/2025) para R$ 1.055,7 milhões (31/03/2026) e R$ 1.166,9 milhões (30/09/2026); os documentos não dizem quanto disso é Cuba.",
+      "Cuba: a Ambev tem, de forma indireta, 50% da Cervecería Bucanero, uma joint venture em que o governo de Cuba é o sócio indireto; a sócia direta na sociedade é a Coralsa (20-F 2025, anexo 8.1 e fatores de risco; ITR 3T26, nota 12.2). O 20-F avisa que Cuba segue sob sanções econômicas amplas dos EUA e que essa operação pode afetar a reputação, a liquidez e o valor das ações da Ambev. Desde janeiro de 2026 a Bucanero é coligada, fora do consolidado (ITR 1T26, nota 5.1); o motivo não é explicado. Já existe uma arbitragem na Câmara de Comércio Internacional, aberta em 2021 pela subsidiária da Ambev (Cerbuco) contra a Coralsa por quebra de obrigações da sociedade: sentença parcial em 24/10/2024, em parte favorável à Ambev, e final em 09/09/2026, com indenização à Cerbuco, sem valor divulgado e sem registro no balanço; a Coralsa pede em Paris a anulação da sentença parcial, e a final também é alvo de pedido de anulação (ITR 3T26, nota 12.2). Peso no valor: se todo o aumento de investimentos em coligadas de 2026 (R$ 681,1 milhões) fosse Cuba e virasse zero, seriam R$ 0,044 por ação, cerca de 0,3% do preço de R$ 14,99 (conta do Lupulo; o documento não atribui esse saldo a Cuba). O risco maior não é contábil e não tem tamanho conhecido: sanção nova dos EUA a sócios estrangeiros do Estado cubano ou processo nos EUA pela lei Helms-Burton (permite processar quem usa bens confiscados pelo governo cubano). Não verificado: se a fábrica tem reclamação de confisco e se a Coralsa está na lista de restrições a Cuba do Departamento de Estado (Cuba Restricted List). Gatilho de vigilância: sanção, inclusão nessa lista ou processo Helms-Burton que cite a Bucanero, a Coralsa ou sócios estrangeiros do Estado cubano, ou baixa (impairment) do investimento no resultado do 4T26 (18/02/2027): o Comitê reabre o consenso da ABEV3 (gatilho válido até 31/03/2027, como no 06). O que mudaria, só se o gatilho disparar e o Comitê aprovar (proposta do Advogado do Diabo, 28/12/2026): teto de 5% para 4%, risco de baixo para temporário e pilar gestão de Buffett de 8 para 7. Hoje nada muda. A arbitragem que a própria Ambev abriu não dispara o gatilho."
     ],
     "indicadores": [
       {
@@ -200,7 +201,7 @@
       "fonte": "Release de Resultados do 3T26 da Ambev, PDF do site de RI (29/10/2026), p. 10 e 23 (R$ 2.638,6 mi)"
     },
     {
-      "pais": "América Central e Caribe (grupo; o release cita República Dominicana e Panamá, mas não separa a receita por país)",
+      "pais": "América Central e Caribe (grupo; o release cita República Dominicana e Panamá, mas não separa a receita por país; Cuba, onde a Ambev tem 50% da Bucanero, saiu do consolidado em jan/2026 e não entra neste número)",
       "pct": 11.9,
       "fonte": "Release de Resultados do 3T26 da Ambev, PDF do site de RI (29/10/2026), p. 8 e 23 (R$ 2.565,7 mi)"
     }
@@ -228,9 +229,24 @@
       "data": "2026-02-12"
     },
     {
-      "nome": "Ambev, 20-F de 2025 (SEC): acionistas e derivativos",
+      "nome": "Ambev, 20-F de 2025 (SEC): acionistas, derivativos e fator de risco de Cuba",
       "url": "https://www.sec.gov/Archives/edgar/data/1565025/000129281426000640/abevform20f_2025.htm",
       "data": "2026-02-18"
+    },
+    {
+      "nome": "Ambev, 20-F de 2025, anexo 8.1 (SEC): lista de subsidiárias, 50% da Cervecería Bucanero (Cuba)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1565025/000129281426000640/ex08-1.htm",
+      "data": "2026-03-03"
+    },
+    {
+      "nome": "Ambev, ITR do 1T26 (6-K, SEC): nota 5.1, Cuba fora do consolidado desde jan/2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1565025/000129281426002771/abevitr1q26_6k.htm",
+      "data": "2026-05-05"
+    },
+    {
+      "nome": "Ambev, ITR do 3T26 (6-K, SEC): notas 5.1 (Cuba) e 12.2 (arbitragem Cerbuco x Coralsa)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1565025/000129281426005033/abevitr3q26_6k.htm",
+      "data": "2026-10-29"
     },
     {
       "nome": "CVM, DFP e ITR consolidados da Ambev (fundamentos/ABEV3.json do repositório)",
@@ -292,7 +308,8 @@
     "Efeito dos remédios GLP-1 no consumo de cerveja no Brasil: nenhuma medição nacional achada.",
     "Receita por país dentro dos grupos América Latina Sul (Argentina, Bolívia e outros) e América Central e Caribe (República Dominicana, Panamá e outros): o release só traz o total de cada grupo.",
     "Situação da Petrópolis (terceira cervejaria do Brasil, em recuperação judicial desde 2023) em 2026 e dívida líquida/EBITDA da AB InBev.",
-    "O que foi comprado com os R$ 1,89 bilhão de aquisição de subsidiárias e associadas nos 9 meses de 2026: o release e a demonstração de fluxo de caixa não explicam.",
+    "Cuba (Bucanero): valor contábil da participação, receita e EBITDA só de Cuba, motivo da desconsolidação de jan/2026 e desde quando existe a sociedade; o 20-F, o ITR 1T26 e o ITR 3T26 não abrem.",
+    "Cuba (Bucanero): se a Coralsa está na Cuba Restricted List do Departamento de Estado ou ligada ao conglomerado militar GAESA, e se há reclamação de confisco ou processo Helms-Burton contra a Ambev ou a AB InBev; não verificado.",
     "ROIC de 21,4% (CVM, cálculo do arquivo de fundamentos) e de 20,7% (Fundamentus): o release do 3T26 não traz ROIC; os dois números não foram reconciliados."
   ],
   "pdfsLidos": [
@@ -434,8 +451,8 @@
     ],
     "partesRelacionadas": "O Formulário de Referência (versão 4) lista 124 saldos com partes ligadas em 31/12/2025: 21 com a controladora (AB InBev N.V.) e 103 com coligadas do grupo. Maiores contas a pagar: AB InBev Procurement R$ 1.930 milhões (serviços e reembolso), Ambrew R$ 294 milhões (dividendos a pagar), Cervecería Modelo de México R$ 268 milhões (royalties) e R$ 240 milhões (compra de produto), AB InBev USA R$ 180 milhões (royalties). A controladora tem R$ 117 milhões a receber de royalties pagos e R$ 216 milhões em serviços. Existe 'Comunicação sobre Transação entre Partes Relacionadas - Contrato BEES' de 22/12/2025 (RAD; não li); a BEES Global aparece com R$ 53,6 milhões a receber da Ambev em 31/12/2025. Observação: o grupo controlador é fornecedor, licenciante e cliente; o preço dessas transações é o ponto a vigiar.",
     "auditor": "Grant Thornton Auditores Independentes, contratada em 29/01/2024 (serviço desde 01/01/2024); honorários de R$ 4.594.710 em 2025, todos de auditoria e revisões trimestrais (sem serviço extra). O campo de justificativa de troca diz 'não aplicável'. O parecer do auditor sobre as DFs de 2025 (ressalva ou não) não foi lido: está no DFP, no RAD.",
-    "processos": "Não confirmado nesta rodada: as seções de processos do Formulário de Referência e do 20-F de 2025 não foram reabertas; não achei multa nem acordo com a CVM nos avisos e fatos relevantes de 2025 e 2026 listados em comunicados/ABEV3.json. Falta: item 'Legal Proceedings' do 20-F (SEC, 03/03/2026).",
-    "politica": "Não se aplica como estatal. A exposição regulatória é o Imposto Seletivo da cerveja (projeto de lei de 2027), já tratado na conversa.",
+    "processos": "Arbitragem de Cuba (ITR 3T26, nota 12.2, ativos contingentes): em 2021 a Cerbuco Brewing, subsidiária da Ambev dona de 50% da Cervecería Bucanero, abriu arbitragem na Câmara de Comércio Internacional contra a sócia Coralsa por quebra de obrigações da joint venture; sentença parcial em 24/10/2024, em parte favorável à Cerbuco, e final em 09/09/2026, com indenização à Cerbuco, sem valor divulgado e sem registro no balanço (ativo contingente). A Coralsa pede em Paris a anulação da sentença parcial (notificada em maio/2025); a final também é alvo de pedido de anulação, e o ITR avisa que vitória da Coralsa pode afetar as duas. Não confirmado nesta rodada: as seções de processos do Formulário de Referência e do 20-F de 2025 não foram reabertas; não achei multa nem acordo com a CVM nos avisos e fatos relevantes de 2025 e 2026 listados em comunicados/ABEV3.json. Falta: item 'Legal Proceedings' do 20-F (SEC, 03/03/2026).",
+    "politica": "Não se aplica como estatal. A exposição regulatória é o Imposto Seletivo da cerveja (projeto de lei de 2027), já tratado na conversa. Fora do Brasil: em Cuba, a coligada Cervecería Bucanero (50% da Ambev, de forma indireta) tem o governo cubano como sócio indireto, e Cuba segue sob sanções amplas dos EUA (20-F 2025, fatores de risco e anexo 8.1). O governo cubano não tem poder sobre a Ambev.",
     "entrevistas": [
       {
         "data": "2025-12-01",
@@ -490,6 +507,12 @@
         "gravidade": "baixa",
         "fonte": "FRE v4, auditor",
         "data": "2026-09-10"
+      },
+      {
+        "sinal": "Sociedade em Cuba com o governo cubano como sócio indireto (Cervecería Bucanero, 50% da Ambev), fora do consolidado desde jan/2026 e em arbitragem com a sócia Coralsa; com o ataque dos EUA a Cuba (28/12/2026, Arauto, fonte não oficial), sanção a sócios estrangeiros do Estado cubano deixa de ser hipótese remota. Vigiar: sanção, Cuba Restricted List ou processo Helms-Burton citando Bucanero ou Coralsa, e baixa do investimento no 4T26 (18/02/2027).",
+        "gravidade": "media",
+        "fonte": "20-F 2025 (fatores de risco e anexo 8.1); ITR 1T26 e ITR 3T26, notas 5.1 e 12.2 (SEC)",
+        "data": "2026-12-28"
       }
     ],
     "fontes": [
