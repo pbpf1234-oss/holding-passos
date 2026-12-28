@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-28T16:46:36.720Z",
+ "geradoEm": "2026-12-28T17:43:14.086Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
@@ -8,34 +8,34 @@
  "saude": {
   "status": "atualizado",
   "rotulo": "Atualizado nas fontes monitoradas",
-  "ultimaExecucao": "2026-12-28T16:46:36.720Z",
-  "ultimaExecucaoOk": "2026-12-28T16:46:36.720Z",
-  "proximaExecucaoPrevista": "2026-12-28T17:00:00.000Z",
+  "ultimaExecucao": "2026-12-28T17:43:14.086Z",
+  "ultimaExecucaoOk": "2026-12-28T17:43:14.086Z",
+  "proximaExecucaoPrevista": "2026-12-28T18:00:00.000Z",
   "ativosMonitorados": 25,
   "fontes": {
    "b3": {
     "ok": true,
     "chamadas": 25,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-28T16:47:10.810Z",
+    "ultimaConsultaOk": "2026-12-28T17:43:51.703Z",
     "ultimoErro": null,
-    "msTotal": 4885
+    "msTotal": 6952
    },
    "cvm_rad": {
     "ok": true,
     "chamadas": 15,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-28T16:46:54.609Z",
+    "ultimaConsultaOk": "2026-12-28T17:43:32.150Z",
     "ultimoErro": null,
-    "msTotal": 4629
+    "msTotal": 4031
    },
    "fundosnet": {
     "ok": true,
     "chamadas": 10,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-28T16:47:10.282Z",
+    "ultimaConsultaOk": "2026-12-28T17:43:51.116Z",
     "ultimoErro": null,
-    "msTotal": 7374
+    "msTotal": 9443
    },
    "yahoo": {
     "ok": null,
@@ -164,7 +164,7 @@
     "historicos": 0,
     "avisosEnviados": 0,
     "falhas": 0,
-    "execucoes": 6
+    "execucoes": 7
    }
   },
   "hoje": {
@@ -175,7 +175,7 @@
    "historicos": 0,
    "avisosEnviados": 0,
    "falhas": 0,
-   "execucoes": 6
+   "execucoes": 7
   },
   "ontem": {
    "novos": 0,
