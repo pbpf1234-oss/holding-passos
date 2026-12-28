@@ -226,3 +226,12 @@ _Dica para ficar de olho. Nunca entra sozinha na carteira nem no plano._
 - O site de RI da WEG não tem seção de atas, governança nem Formulário de Referência (só resultados, comunicados, relatórios anuais, WEG Day, downloads).
 - Ata do Comitê de Auditoria nº 33 (19/10/2026) lida: PwC sem fraude nem deficiência significativa.
 - Pendente ao dono (3 itens, em `pdfsParaODono`): Formulário de Referência completo, atas AGO e CA de 28/04 e 19/05, ata CA 16/09.
+
+## 2026-12-28 · WEGE3: 3 últimos trimestres lidos inteiros (ordem do dono via CEO)
+- **Fontes:** releases 1T26 (29/04) e 2T26 (22/07) e transcrições das teleconferências 1T26 (30/04) e 2T26 (23/07), todos pelo RAD da CVM com `pdf_oficial.py` (o RAD entregou o PDF sem pedir verificação de robô); release 3T26 já lido antes. Os PDFs da WEG são bilíngues (PT + EN): ler só a metade PT e conferir que o resto é cópia. Resultado completo em `pareceres/especialistas/resultados_hist/WEGE3_evolucao.md` e `analises/WEGE3.json → evolucaoTrimestres`.
+- **Números:** receita 9.468,3 / 10.143,6 / 10.860,8 mi (-6,1% / -0,6% / +5,7%); lucro controladores 1.457,2 / 1.558,6 / 1.665,2 mi; margem EBITDA 22,2% / 21,8% / 21,6%; caixa líquido 3.322,1 / 3.740,6 / 2.540,0 mi; capex 622,2 / 794,9 / 905,4 mi; ROIC 33,1% / 33,6% / 33,2%.
+- **Lição de leitura:** a margem do 1T26 tinha ~2,5 pp de ganho não recorrente (transcrição 1T26, p.4; negado no 2T, p.7). Comparar margem sempre depois de tirar "outras receitas operacionais".
+- **Promessa × entrega:** crescimento acelerando = entregue; margem melhor no 2S = não; Betim "meio do ano" = pronta, receita relevante em 2027; México/Colômbia 1T27, ocupação plena em 2028; capex R$ 3,6 bi mantido (9M: R$ 2,32 bi).
+- **Tarifas (transcrição 2T26, p.4-5, 8):** seção 301 de 25% sobre o Brasil desde 22/07/2026 (não cumulativa com a 232); sobretaxa de 12,5% em análise (total até 37,5%); da receita dos EUA, 33% é feita nos EUA, 41% no México, 20-21% no Brasil. Câmbio médio do ano ~R$ 5,18 contra R$ 5,59 do orçamento.
+- **Não encontrado:** carteira de pedidos/book-to-bill (a WEG não publica); relatório periódico adicional no RI (procurado em `comunicados/WEGE3.json` e central de resultados). ITR 1T26/2T26 não lidos (o release bastou).
+- **Gatilhos:** para cima, margem EBITDA ≥ 22% recorrente e tarifa do Brasil ≤ 10%; para baixo, 37,5% de tarifa, ROIC < 30%, capex 2027 > R$ 3,6 bi sem receita. Recomendação inalterada: AGUARDAR, teto 5%. Próximo teste: 4T26 (17-18/02/2027).
