@@ -585,7 +585,9 @@
   "fnet:1414859": "2026-12-26",
   "fnet:1421294": "2026-12-28",
   "rad:1604856v2": "2026-12-28",
-  "rad:1605020v1": "2026-12-28"
+  "rad:1605020v1": "2026-12-28",
+  "rad:1605054v2": "2026-12-28",
+  "fnet:1421822": "2026-12-28"
  },
  "ultimoInforme": {
   "RBVA11": {
@@ -651,6 +653,86 @@
  },
  "itens": [
   {
+   "id": "BTLG11-com-1421822",
+   "ticker": "BTLG11",
+   "classe": "fiis",
+   "tipo": "assembleia",
+   "nome": "Assembleia (AGE)",
+   "relevancia": "media",
+   "categoria": "Assembleia",
+   "tipoDoc": "AGE",
+   "assunto": "Assembleia - AGE",
+   "protocolo": "1421822",
+   "periodo": "2026-12-28",
+   "rotulo": "28/12/2026",
+   "detectadoEm": "2026-12-28T22:19:22.170Z",
+   "atualizadoEm": "2026-12-28T22:19:22.170Z",
+   "docs": [
+    {
+     "chave": "fnet:1421822",
+     "tipo": "assembleia",
+     "nome": "Assembleia (AGE)",
+     "assunto": "Assembleia - AGE",
+     "entregaEm": "2026-12-28T18:53:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "protocolo": "1421822",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1421822",
+     "rotuloLink": "PDF",
+     "visualizar": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1421822&cvm=true",
+     "texto": "resultados_textos/BTLG11-com-1421822__fnet_1421822.txt"
+    }
+   ],
+   "leitura": [
+    "DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS, com sede no município do Rio de Janeiro, Estado do Rio de Janeiro, na Praia de Botafogo, nº 501, Torre",
+    "Corcovado, 5º andar – parte, Botafogo, CEP 22250-040, inscrita no CNPJ sob o nº 59.281.253/0001- 23, na qualidade de instituição administradora da CLASSE ÚNICA DE COTAS DO BTG PACTUAL",
+    "Ainda, autorizar os Prestadores de Serviços Essenciais, observadas suas respectivas atribuições, a praticarem todos os atos necessários à implementação e efetivação da aquisição dos Imóveis, incluindo a negociação e celebração dos respectivos instrumentos definitivos, observados os seguintes…",
+    "O preço da aquisição será determinado com base em Cap Rate de 9,00% a.a., aplicado sobre a receita mensal nominal de locação projetada dos Imóveis, no montante de R$ 5.990.748,59 (cinco milhões, novecentos e noventa mil, setecentos e quarenta e oito reais e cinquenta e nove centavos), definida…"
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null
+  },
+  {
+   "id": "BBAS3-com-1605054",
+   "ticker": "BBAS3",
+   "classe": "acoes",
+   "tipo": "ata",
+   "nome": "Ata: Conselho de Administração",
+   "relevancia": "media",
+   "categoria": "Reunião da Administração",
+   "tipoDoc": "Conselho de Administração",
+   "assunto": "Extratos das atas das reuniões extraordinárias do Conselho de Administração do BB de 16.12.2026 | Ata",
+   "protocolo": "1605054",
+   "periodo": "2026-12-28",
+   "rotulo": "28/12/2026",
+   "detectadoEm": "2026-12-28T22:19:22.170Z",
+   "atualizadoEm": "2026-12-28T22:19:22.170Z",
+   "docs": [
+    {
+     "chave": "rad:1605054v2",
+     "tipo": "ata",
+     "nome": "Ata: Conselho de Administração",
+     "assunto": "Extratos das atas das reuniões extraordinárias do Conselho de Administração do BB de 16.12.2026 | Ata",
+     "entregaEm": "2026-12-28T18:48:00-03:00",
+     "fonte": "CVM (RAD)",
+     "protocolo": "1605054",
+     "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605054",
+     "linkCvm": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1605054&numSequencia=1129760&numVersao=2",
+     "rotuloLink": "Documento",
+     "texto": "resultados_textos/BBAS3-com-1605054__rad_1605054v2.txt"
+    }
+   ],
+   "leitura": [
+    "PLANO DE TRABALHO 2027 DOS COMITÊS DE ASSESSORAMENTO AO CA – aprovou os Planos Anuais de Trabalho do Comitê de Auditoria (Coaud);",
+    "21, XVI, do Estatuto Social, e de acordo com o Parecer Corem 2026/3536, de 08.12.2026, esclarecido que a eleita atende às exigências legais e estatutárias e será investida no cargo nesta data, independentemente de assinatura do termo de posse:",
+    "Programa Global de Sanções Internacionais aprovado pelo Conselho Diretor em 16.12.2026, proposto pela Unidade Segurança Institucional.",
+    "DE PREVIDÊNCIA COMPLEMENTAR (EFPC) – aprovou o planejamento da auditoria das atividades das EFPC que administram planos de benefícios previdenciários patrocinados pelo BB para o exercício 2027."
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null
+  },
+  {
    "id": "BBAS3-com-1605020",
    "ticker": "BBAS3",
    "classe": "acoes",
@@ -686,9 +768,27 @@
     "Programa Global de Sanções Internacionais aprovado pelo Conselho Diretor em 16.12.2026, proposto pela Unidade Segurança Institucional."
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
-   "avisadoEm": "2026-12-28T21:42:36.275Z"
+   "status": "analisado",
+   "analise": {
+    "id": "BBAS3-com-1605020",
+    "ticker": "BBAS3",
+    "data": "2026-12-28",
+    "revisao": "2026-12-28T22:18:27.548Z",
+    "veredito": "NEUTRO",
+    "manchete": "Conselho do BB (16/12) só atualizou políticas de compliance, partes relacionadas e negociação de insiders: nada sobre dividendo, capital ou troca de presidente",
+    "acao": "AGUARDAR",
+    "resumoAviso": "Saiu a ata do Conselho do Banco do Brasil de 16/12: só arrumação de governança (políticas de compliance, partes relacionadas, negociação de ações por executivos, sanções internacionais, planos dos comitês para 2027). Nada sobre dividendo, capital, agro ou troca de presidente; a atual presidente participou normalmente. Neutro: tese segue AGUARDAR, teto 1%, sem aporte e sem venda.",
+    "texto": "O QUE ACONTECEU: extrato da ata da reunião extraordinária do Conselho de Administração de 16/12/2026 (nº 2026/40), publicado na CVM em 28/12/2026 (PDF de 3 páginas lido inteiro). Pauta só de governança e conformidade: (1) criou a Política de Qualidade das Informações e conheceu o diagnóstico da qualidade de informações do BB (Res. Conjunta CMN/BCB 18/2025), p. 1; (2) revisou a Política de Controles Internos e Compliance e o Programa de Compliance e Integridade, p. 1; (3) revisou a Política de Transações com Partes Relacionadas, p. 1-2; (4) revisou a Política de Negociação com Valores Mobiliários do BB (texto enviado à CVM em 22/12, protocolo 1604012) e recebeu o reporte de aderência dos planos de investimento/desinvestimento dos insiders (Res. CVM 44/2024), p. 2-3; (5) revisou as Políticas Gerais; (6) aprovou os planos de trabalho 2027 de Coaud, Coris, Corem, Cosem e Cotei, p. 2; (7) reconduziu Cristina Lino Coelho Stuckert (jornalista) ao Comitê de Sustentabilidade, mandato 2026/2028, vaga dos conselheiros indicados pela União, p. 2; (8) conheceu o Programa Global de Sanções Internacionais aprovado pelo Conselho Diretor em 16/12, p. 3. O extrato omite trechos (\"(...)\"), como é praxe.\nBOM OU RUIM: neutro. Manutenção regulatória; nenhum item sobre dividendo/JCP, capital (CET1 10,80% no 3T26), guidance, provisão do agro, capitalização ou troca de presidente. Leve positivo de governança: partes relacionadas, negociação de insiders e sanções atualizadas (BB tem 8,6% dos ativos no exterior, 3T26). Ponto já conhecido: a vaga no Cosem é de indicação da União (controle estatal; sem juízo sobre a pessoa).\nDOSSIÊ (só público): 8 conselheiros presentes, presidência de Anelize Lenzi Ruas de Almeida; Tarciana Medeiros participou como conselheira em 16/12, logo não há ato formal de troca de presidente até essa data (as notícias de dezembro seguem sem confirmação oficial).\nO QUE INFLUENCIA: nada no dividendo (payout 25% em 2026 e 2027 condicionado a capital, FR 11/11), no capital ou no preço-teto. Tese segue AGUARDAR, teto 1%, sem aporte e sem venda; gatilhos seguem no 4T26 (fev/2027: lucro antes do imposto, CET1 ≥ 10%, agro). Cerrado 11/17 mantido.",
+    "cerrado": "11/17",
+    "fontes": [
+     "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1605020&numSequencia=1129726&numVersao=1",
+     "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605020"
+    ],
+    "origem": "especialista",
+    "autor": "Basalto"
+   },
+   "avisadoEm": "2026-12-28T21:42:36.275Z",
+   "analisadoEm": "2026-12-28T22:19:22.170Z"
   },
   {
    "id": "BBDC3-com-1604856",
@@ -724,9 +824,26 @@
     "Data Aprovação Ultimo dia de negociação com Direitos 16/12/2026 28/12/2026"
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
-   "avisadoEm": "2026-12-28T18:52:47.609Z"
+   "status": "analisado",
+   "analise": {
+    "id": "BBDC3-com-1604856",
+    "ticker": "BBDC3",
+    "data": "2026-12-28",
+    "revisao": "2026-12-28T22:18:27.548Z",
+    "veredito": "NEUTRO",
+    "manchete": "Bradesco reenviou (versão 2) o JCP complementar de R$ 0,3327/ON já cadastrado: nada novo, o dono não recebe nada a mais",
+    "acao": "SEGUIR APORTANDO PELO MOTOR",
+    "resumoAviso": "Bradesco só reenviou à CVM (versão 2) o JCP complementar de 2026 que já está no app: R$ 0,3327 bruto por ação ON, com direito para quem tinha a ação em 28/12/2026, pagamento até 30/07/2027. Nada muda e você não recebe nada a mais: com 5 ações, R$ 1,66 bruto (R$ 1,37 líquido). Valor 2,7% acima do JCP do 3º trimestre e 5,3% abaixo do complementar de 2025; o ano de 2026 fecha em R$ 1,45 por ação, estável. Tese e plano iguais.",
+    "texto": "O QUE ACONTECEU: em 28/12/2026 o Bradesco reenviou à CVM o Relatório de Proventos do JCP complementar de 2026 (provento 1601458, versão 2; PDF de 1 página lido inteiro). Os dados são os mesmos do Fato Relevante de 16/12 já cadastrado: R$ 0,332685438 bruto por ON (PN R$ 0,365953982), RCA de 16/12, último dia com direito 28/12/2026 (ex em 29/12), pagamento à vista até 30/07/2027, exercício 2026, sem atualização. Líquido de IR 17,5%: R$ 0,274465486 por ON (FR 16/12). O formulário não diz o motivo da versão 2; valor, ISIN, data-com e pagamento são idênticos ao cadastro.\nO DONO RECEBE ALGO A MAIS? Não. É o mesmo provento, já no app. Com 5 ON (compra de 02/10/2026, sem venda): R$ 1,66 bruto / R$ 1,37 líquido, até 30/07/2027.\nCOMPARAÇÃO: +2,7% contra o anterior (JCP 3T26, R$ 0,323858718, data-com 13/10/2026); −5,3% contra o complementar de 2025 (R$ 0,351190748, data-com 29/12/2025); +5,6% contra a média dos 4 JCPs grandes dos 12 meses anteriores (R$ 0,315179). Ano 2026 (12 mensais de R$ 0,017249826 + 3 trimestrais + este): R$ 1,4492 bruto por ON, contra R$ 1,4677 nas data-com de 29/12/2025 a 01/12/2026 (−1,3%): estável. A queda por ação coincide com a base maior após o aumento de capital (604,9 mi ações novas); o total em R$ não está no documento (não confirmado).\nACHADO EXTRA: no Relatório de Proventos 1602534 (enviado 17/12/2026, provento 1601471) o JCP mensal de 2027 segue em R$ 0,017249826 por ON (parcela com data-com 01/12/2027, pagamento 03/01/2028; as demais parcelas não aparecem nesse formulário, Aviso aos Acionistas 1601471 não lido). Ainda não está em proventos_eventos.json: fica para o CEO cadastrar.\nBOM OU RUIM: neutro. Confirma JCP de ~R$ 1,45/ação no ano e disciplina de pagamento.\nRISCO DE CAIR: o complementar depende de lucro e capital; inadimplência 90d de 4,6% e subindo e payout bruto de 66% no 9M26 (relatório 3T26) limitam alta. Gatilho: NPL ≥ 5,0% ou ICP < 11% pressionaria o complementar de 2027.\nO QUE INFLUENCIA: nada muda na tese, no DPA da base (1,449) nem no teto (3,5%). Cerrado 13/17 mantido.",
+    "cerrado": "13/17",
+    "fontes": [
+     "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1604856&numSequencia=1129562&numVersao=2"
+    ],
+    "origem": "especialista",
+    "autor": "Basalto"
+   },
+   "avisadoEm": "2026-12-28T18:52:47.609Z",
+   "analisadoEm": "2026-12-28T22:19:22.170Z"
   },
   {
    "id": "HGLG11-fii-2026-10",
@@ -3000,9 +3117,9 @@
    "avisadoEm": "2026-12-26T19:19:33.315Z"
   }
  ],
- "atualizadoEm": "2026-12-28T21:42:11.629Z",
+ "atualizadoEm": "2026-12-28T22:19:22.170Z",
  "ultimaVarredura": {
-  "em": "2026-12-28T21:42:11.629Z",
+  "em": "2026-12-28T22:19:22.170Z",
   "ativos": 25,
   "falhas": []
  },
