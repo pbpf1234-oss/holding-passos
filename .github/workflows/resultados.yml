@@ -43,6 +43,9 @@ jobs:
           RESULTADOS_ENVIAR: ${{ github.event.inputs.simulacao == '1' && '0' || '1' }}
           # grava o estado (commit + push) ANTES de cada aviso no ntfy: se o push falhar, nao envia (evita aviso repetido)
           RESULTADOS_SALVAR_CMD: bash resultados_salvar.sh
+          # aviso do proprio app (Web Push): liga sozinho com a chave VAPID e ao menos um celular inscrito; sem eles, so ntfy
+          LANC_KEY: ${{ secrets.LANC_KEY }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
         run: node resultados.js
 
       - name: Atualizar comunicados/<TICKER>.json (toda rodada, de 30 em 30 min; dono 26/12/2026 "robozinho olhando o dia todo"; CVM IPE + Fundos.NET, sem chave nem secret)

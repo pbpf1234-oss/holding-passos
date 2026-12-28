@@ -1,5 +1,5 @@
 'use strict';
-const V = 'hpp-v82';
+const V = 'hpp-v83';
 const SHELL = ['./', 'index.html', 'styles.css', 'proventos_regras.js', 'proventos_carteira.js', 'rentabilidade.js', 'imposto_renda.js', 'lanc_canal.js', 'pagina_acao.js', 'app.js', 'motor_aporte.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/logo.svg', 'fonts/inter-latin-wght-normal.woff2'];
 // Dados dos robôs: rede primeiro (sempre a versão mais nova), cópia em cache só para uso offline
 const DADOS = { 'cotacoes.json': '/__cotacoes', 'carteira_dados.json': '/__carteira', 'proventos_eventos.json': '/__proveventos', 'resultados.json': '/__resultados', 'historico.json': '/__historico', 'exterior_composicao.json': '/__exterior', 'proventos_cadastro.json': '/__cadastro', 'perfis.json': '/__perfis', 'fii_indexadores.json': '/__fiiix', 'carteiras_recomendadas.json': '/__carteirasrec' };
@@ -33,16 +33,22 @@ self.addEventListener('fetch', e => {
   }));
 });
 
-// Push real (exige servidor com VAPID). Payload JSON: {title, body, tag}. Sem tag = cada push é uma notificação própria.
+// Aviso do proprio app (Web Push com VAPID, enviado pelos robos do GitHub). Payload JSON: {title, body, tag, hash}.
+// hash = onde abrir no app ao tocar (ex.: #resultado=<id>). Sem tag = cada push e uma notificacao propria.
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data && e.data.text() }; }
+  const hash = /^#[A-Za-z0-9=%_.:-]{1,200}$/.test(d.hash || '') ? d.hash : '';
   e.waitUntil(self.registration.showNotification(d.title || 'Holding Paulo Passos', {
-    body: d.body || 'Nova atualização da Holding.', icon: ICON, badge: ICON, tag: d.tag || 'hpp-push-' + Date.now()
+    body: d.body || 'Nova atualização da Holding.', icon: ICON, badge: ICON, tag: d.tag || 'hpp-push-' + Date.now(), data: { hash }
   }));
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
-  e.waitUntil(self.clients.matchAll({ type: 'window' }).then(cs => cs.length ? cs[0].focus() : self.clients.openWindow('./')));
+  const hash = (e.notification.data && e.notification.data.hash) || '';
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async cs => {
+    if (cs.length) { const c = await cs[0].focus(); if (hash) (c || cs[0]).postMessage({ type: 'abrir', hash }); return; }
+    return self.clients.openWindow('./' + hash);
+  }));
 });
 
 // ── Registro de avisos já mostrados (compartilhado com o app via cache 'hpp-data' → '/__shown') ──

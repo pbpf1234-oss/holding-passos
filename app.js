@@ -2810,12 +2810,13 @@ function resultadoHTML(it) {
     : '<p class="sm mut" style="margin:6px 0">A análise completa (especialistas + Advogado do Diabo) sai no robô das 18h30 e chega no celular.</p>';
   const sinais = (it.sinais || []).length ? `<div class="sm" style="color:var(--warn);margin-top:6px">${it.sinais.map(x => '⚠ ' + esc(x)).join('<br>')}</div>` : '';
   const leit = (it.leitura || []).length ? `<details class="more" style="margin-top:6px"><summary>Primeira leitura (trechos do documento oficial)</summary>${lis('', it.leitura)}</details>` : '';
-  return `<details class="more-card res-it"><summary><span><b>${esc(it.ticker)}</b> <span class="sm mut">${esc(it.rotulo || '')} · ${it.classe === 'fiis' ? 'FII' : 'resultado'}</span></span>${chip}</summary>${corpo}${sinais}${leit}<div style="margin-top:6px">${docs}</div></details>`;
+  return `<details class="more-card res-it" data-rid="${esc(it.id || '')}"${it.id && it.id === resAlvo ? ' open' : ''}><summary><span><b>${esc(it.ticker)}</b> <span class="sm mut">${esc(it.rotulo || '')} · ${it.classe === 'fiis' ? 'FII' : 'resultado'}</span></span>${chip}</summary>${corpo}${sinais}${leit}<div style="margin-top:6px">${docs}</div></details>`;
 }
 function resultadosCard() {
   const itens = RS ? RS.itens.slice(0, 10) : [];
+  if (RS && resAlvo && !itens.some(i => i.id === resAlvo)) { const x = RS.itens.find(i => i.id === resAlvo); if (x) itens.unshift(x); }
   const vazio = RS ? `<p class="sm mut">Nenhum resultado novo desde que o robô começou${RS.criadoEm ? ' (' + esc(dISO(RS.criadoEm)) + ')' : ''}. O próximo aviso chega quando a CVM ou o Fundos.NET publicar.</p>` : '<p class="sm mut">O robô de resultados ainda não publicou nada.</p>';
-  return `<div class="card"><h2>Resultados das empresas e FIIs</h2><p class="sm mut" style="margin:-6px 0 6px">Aviso no celular assim que a CVM ou o Fundos.NET publica (checagem a cada 30 min). A análise completa sai no robô das 18h30.</p><button class="btn ghost block" data-comunic style="margin-bottom:8px">Ver todos os comunicados das empresas e fundos ›</button>${itens.length ? itens.map(resultadoHTML).join('') : vazio}</div>`;
+  return `<div class="card"><h2>Resultados das empresas e FIIs</h2><p class="sm mut" style="margin:-6px 0 6px">Aviso no celular assim que a CVM ou o Fundos.NET publica (checagem a cada 30 min) e de novo quando a análise do especialista fica pronta. Toque no aviso do app para abrir o item aqui.</p><button class="btn ghost block" data-comunic style="margin-bottom:8px">Ver todos os comunicados das empresas e fundos ›</button>${itens.length ? itens.map(resultadoHTML).join('') : vazio}</div>`;
 }
 
 // ───────────────────────── COMUNICADOS DE TODOS OS ATIVOS (pedido do dono, 26/12/2026) ─────────────────────────
@@ -2900,6 +2901,7 @@ function r4() {
     <div class="g2" style="margin-top:6px"><label>Evento<input id="eN" value="Balanço 4T"></label><label>Link do webcast (opcional)<input id="eW" placeholder="https://…"></label></div>
     <button class="btn ghost block" id="eA" style="margin-top:8px">Adicionar evento</button>
     <p class="sm mut">A Brapi não fornece calendário de balanços. Sem link, o botão busca “webcast resultado” do ativo no Google.</p></div>
+  ${pushCard()}
   <div class="card"><h2>Notificações no Android</h2><p class="sm mut">Status: <b>${perm === 'granted' ? '✅ ativadas' : perm === 'denied' ? '⛔ bloqueadas (libere nas configurações do site)' : perm === 'unsupported' ? 'não suportado neste navegador' : 'desativadas'}</b></p>
     <div class="row"><button class="btn" id="nOn">${svgI('bell')} Ativar notificações</button><button class="btn ghost" id="nTest">Testar</button></div>
     <p class="sm mut">Com o app instalado: alertas críticos, pagamento de provento <b>confirmado</b> no dia e balanços próximos disparam ao abrir o app e, no Chrome Android, em verificações periódicas (o Android decide a frequência). Cada aviso sai uma vez só, mesmo com várias abas abertas. <b>Anúncios de proventos</b> chegam pelo ntfy do servidor; o app não repete esse aviso e os mostra na Central de proventos (aba Proventos).</p></div>
@@ -2915,6 +2917,7 @@ function r4() {
   $$('[data-w]').forEach(b => b.onclick = () => { const e = S.eventos.find(x => x.id === b.dataset.w); const u = /^https?:\/\//.test(e.webcast || '') ? e.webcast : 'https://www.google.com/search?q=' + encodeURIComponent(e.ticker + ' webcast teleconferência resultados RI'); window.open(u, '_blank', 'noopener'); });
   $$('[data-ed2]').forEach(b => b.onclick = () => { S.eventos = S.eventos.filter(x => x.id !== b.dataset.ed2); changed(); });
   $('#eA').onclick = () => { const d = $('#eD').value; if (!d) return toast('Informe a data'); S.eventos.push({ id: 'e' + Date.now(), ticker: $('#eT').value, data: d, titulo: $('#eN').value.trim() || 'Balanço', webcast: $('#eW').value.trim() }); changed(); };
+  pushLigarBotoes();
   $('#nOn').onclick = ativarNotif; $('#nTest').onclick = () => notify('Teste — Holding Paulo Passos', 'Notificações funcionando ✔', 'teste', true);
   $('#mA').onclick = () => toast(aplicarMaestri($('#mT').value));
   $('#mF').onclick = () => sincronizar(true); $('#mC').onclick = configurar; $('#dRe').onclick = () => carregarDados(true);
@@ -3423,6 +3426,66 @@ function envPintar() {
 }
 
 
+// ───────────────────────── AVISO DO PRÓPRIO APP (Web Push; pedido do dono, 28/12/2026) ─────────────────────────
+// O celular se inscreve no serviço de push do navegador; o pedido sai cifrado com a chave do canal (cofre) e vai pela
+// Action push_inscricao.yml (mesma chave do GitHub dos lançamentos). Os robôs (resultados.yml) mandam o aviso com a análise.
+let resAlvo = null;
+const PUSH_KEY = 'hpp_push';
+const pushSuporte = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const pushHash = async t => LancCanal.b64u(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))).slice(0, 16);
+function pushCard() {
+  const st = lerLS(PUSH_KEY, null), sem = [];
+  if (!pushSuporte()) sem.push('este navegador não recebe aviso de app (no iPhone: instale pelo Safari em "Adicionar à Tela de Início" e abra pelo ícone)');
+  if (!LancCanal.VAPID_PUB) sem.push('falta o Comitê gravar a chave de envio dos avisos');
+  if (!envPar()) sem.push('falta ativar o envio automático ao Comitê (link de pareamento)');
+  if (!envGHon) sem.push('falta a chave do GitHub neste aparelho (aba Lançamentos)');
+  const lig = st && st.ligado && !sem.length;
+  return `<div class="card"><h2>Avisos do app (relatórios e análises)</h2>
+    <p class="sm mut">Status: <b>${lig ? '✅ ligados neste celular' + (st.em ? ' desde ' + esc(dISO(st.em)) : '') : sem.length ? 'ainda não dá para ligar' : 'desligados'}</b></p>
+    ${sem.length ? `<ul class="sm">${sem.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    <div class="row"><button class="btn" id="pOn"${sem.length ? ' disabled' : ''}>${svgI('bell')} ${lig ? 'Ligar de novo' : 'Ligar avisos do app'}</button>${lig ? '<button class="btn ghost" id="pTest">Testar</button><button class="btn ghost" id="pOff">Desligar</button>' : ''}</div>
+    <p class="sm mut">O aviso chega mesmo com o app fechado: relatório gerencial, resultado e comunicado assim que saem, e a análise do especialista quando fica pronta. Tocar no aviso abre o item em Alertas › Resultados. Enquanto você não confirmar que chegou, o aviso pelo ntfy continua de reserva.</p></div>`;
+}
+function pushLigarBotoes() {
+  const on = $('#pOn'), t = $('#pTest'), off = $('#pOff');
+  if (on) on.onclick = () => pushLigar(true); if (t) t.onclick = () => pushPedir('teste'); if (off) off.onclick = pushDesligar;
+}
+async function pushPedir(acao, sub) {
+  const chave = await cofre('readonly', st => st.get('lanc')), gh = await envTokenGH();
+  if (!chave || !gh) throw new Error('canal');
+  await LancCanal.pedirPush({ acao, aparelho: aparelhoId(), em: new Date().toISOString(), ...(sub ? { sub } : {}) }, chave, gh);
+  if (acao === 'teste') toast('Pedido de teste enviado: o aviso chega em cerca de 1 minuto');
+}
+async function pushLigar(manual) {
+  try {
+    if (Notification.permission !== 'granted' && (!manual || await Notification.requestPermission() !== 'granted')) return manual && toast('Sem permissão de notificação: libere nas configurações do site');
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: LancCanal.deb64u(LancCanal.VAPID_PUB) });
+    const j = sub.toJSON(), h = await pushHash(j.endpoint), st = lerLS(PUSH_KEY, null);
+    if (!manual && st && st.h === h) return;   // nada mudou: não reenvia
+    await pushPedir('inscrever', { endpoint: j.endpoint, keys: j.keys });
+    gravarLS(PUSH_KEY, { ligado: true, h, em: new Date().toISOString() });
+    if (manual) { toast('Pedido enviado: em cerca de 1 minuto chega um aviso de confirmação'); renderTab(tab); }
+  } catch (e) { if (manual) toast(e && e.message === 'canal' ? 'Falta o pareamento ou a chave do GitHub neste aparelho' : 'Não consegui ligar os avisos neste navegador'); }
+}
+async function pushDesligar() {
+  if (!confirm('Desligar os avisos do app neste celular?')) return;
+  try { const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); await pushPedir('cancelar'); } catch (e) {}
+  gravarLS(PUSH_KEY, { ligado: false, em: new Date().toISOString() }); renderTab(tab); toast('Avisos do app desligados neste celular');
+}
+// ao abrir: se o navegador trocou a inscrição (acontece), manda a nova sozinho
+function pushConferir() { const st = lerLS(PUSH_KEY, null); if (st && st.ligado && pushSuporte() && LancCanal.VAPID_PUB && Notification.permission === 'granted') pushLigar(false); }
+// toque no aviso: #resultado=<id> abre Alertas › Resultados com o item aberto
+function abrirDoEndereco(hash) {
+  const m = /^#resultado=([^&]+)$/.exec(hash || location.hash); if (!m) return;
+  if (!hash) history.replaceState(null, '', location.pathname + location.search);
+  try { resAlvo = decodeURIComponent(m[1]); } catch (e) { return; }
+  go(4);
+  const mostrar = () => { const el = [...document.querySelectorAll('[data-rid]')].find(x => x.dataset.rid === resAlvo); if (el) { el.open = true; el.scrollIntoView({ block: 'start' }); } };
+  carregarResultados().finally(() => { renderTab(4); setTimeout(mostrar, 60); });
+}
+
 // ───────────────────────── INIT ─────────────────────────
 function init() {
   S = load(); S.settings = { ...seed().settings, ...S.settings }; S.custom = S.custom || []; S.proventos = S.proventos || []; S.eventos = S.eventos || [];
@@ -3430,13 +3493,17 @@ function init() {
   migrarAvisosLegados(); save();
   envLimparLegado();
   envDoEndereco(); envTokenGH();
-  window.addEventListener('hashchange', () => { envDoEndereco(); renderTab(tab); envEnviar(); });
+  window.addEventListener('hashchange', () => { envDoEndereco(); if (/^#resultado=/.test(location.hash)) return abrirDoEndereco(); renderTab(tab); envEnviar(); });
   window.addEventListener('online', () => envEnviar());
   aplicarTema(); if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => aplicarTema());
   buildNav(); $('#gear').onclick = configurar;
   let t = 0; try { t = +localStorage.getItem('hpp_tab') || 0; } catch (e) {}
   go(clamp(t, 0, 4)); refreshHeader();
-  if (navigator.serviceWorker) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(pushAlertsToSW).catch(() => {});
+  if (navigator.serviceWorker) {
+    navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(pushAlertsToSW).then(pushConferir).catch(() => {});
+    navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.type === 'abrir') abrirDoEndereco(String(e.data.hash || '')); });
+  }
+  if (/^#resultado=/.test(location.hash)) setTimeout(() => abrirDoEndereco(), 300);
   // proventos_eventos.json primeiro (migração silenciosa) e só depois os avisos do sistema; reavalia quando dados novos chegam
   carregarProventos(false).finally(() => setTimeout(alertasAoAbrir, 800));
   carregarResultados(); carregarHistorico();

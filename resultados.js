@@ -190,6 +190,36 @@ function enviarNtfyPadrao({ fetch, url, topico }) {
   };
 }
 
+// ───────────── aviso do proprio app (Web Push) ─────────────
+// Liga sozinho quando existem: chave publica (lanc_canal.js VAPID_PUB), secret VAPID_PRIVATE, secret LANC_KEY e ao menos um aparelho inscrito.
+async function prepararPush(opt, dir, log, falhas) {
+  if (opt.push === false) return null;
+  const Canal = require('./lanc_canal.js'), WP = opt.webpush || require('./webpush.js');
+  const pub = opt.vapidPub || Canal.VAPID_PUB, priv = opt.vapidPriv || process.env.VAPID_PRIVATE, chave = opt.lancKey || process.env.LANC_KEY;
+  if (!pub || !priv || !chave) return null;
+  const arq = path.join(dir, 'push_inscricoes.json');
+  let lista; try { lista = await WP.lerInscricoes(arq, chave); } catch (e) { falhas.push('aviso do app: lista de aparelhos ilegível'); return null; }
+  if (!lista.length) return null;
+  const fora = new Set(); let enviados = 0, erros = 0;
+  return {
+    async enviar(m) {
+      let ok = false;
+      const aviso = { title: m.titulo, body: m.corpo, tag: m.it.id, hash: '#resultado=' + encodeURIComponent(m.it.id) };
+      for (const x of lista) {
+        if (fora.has(x)) continue;
+        try { const r = await WP.enviar(x.sub, aviso, { pub, priv, sujeito: APP, fetchFn: opt.fetchPush || opt.fetch || globalThis.fetch }); if (r === 'expirada') fora.add(x); else { ok = true; enviados++; } }
+        catch (e) { erros++; }
+      }
+      return ok;
+    },
+    async fechar() {
+      if (fora.size) await WP.gravarInscricoes(arq, chave, lista.filter(x => !fora.has(x)));
+      if (erros) falhas.push(`aviso do app: ${erros} envio(s) falharam`);
+      log(`aviso do app: ${enviados} entregue(s) ao serviço de push, ${fora.size} aparelho(s) expirado(s), ${erros} falha(s)`);
+    }
+  };
+}
+
 // ───────────── coleta ─────────────
 async function fnetListarTodos(ctx, cnpj, n = 12) {
   const u = `${FNET}pesquisarGerenciadorDocumentosDados?d=1&s=0&l=${n}&o%5B0%5D%5BdataEntrega%5D=desc&tipoFundo=1&idCategoriaDocumento=0&idTipoDocumento=0&idEspecieDocumento=0&cnpjFundo=${cnpj}`;
@@ -446,16 +476,26 @@ async function rodar(opt = {}) {
   // grava ANTES de avisar (se o push falhar, a proxima rodada nao repete; melhor faltar um aviso do que repetir)
   gravarJson(dir, ARQ, est);
   if (opt.salvar) await opt.salvar('reserva');
+  // aviso do proprio app (Web Push) junto com o ntfy; o ntfy fica de reserva ate o dono confirmar que o do app chega (RESULTADOS_NTFY=0 desliga)
+  const app = msgs.length ? await prepararPush(opt, dir, log, falhas) : null;
+  const ntfyLigado = opt.ntfy != null ? opt.ntfy : process.env.RESULTADOS_NTFY !== '0' || !app;
   for (const m of msgs) {
-    try { await enviar(m.titulo, m.corpo, { click: m.click, tags: m.tags, prioridade: m.prioridade }); for (const x of (m.its || [m.it])) x.avisadoEm = new Date().toISOString(); }
-    catch (e) { falhas.push(`ntfy ${m.it.ticker}: ${e.message}`); }
+    let ok = false;
+    if (ntfyLigado) {
+      try { await enviar(m.titulo, m.corpo, { click: m.click, tags: m.tags, prioridade: m.prioridade }); ok = true; }
+      catch (e) { falhas.push(`ntfy ${m.it.ticker}: ${e.message}`); }
+    }
+    const noApp = app ? await app.enviar(m) : false;
+    const em = new Date().toISOString();
+    for (const x of (m.its || [m.it])) { if (ok || noApp) x.avisadoEm = em; if (noApp) x.avisadoAppEm = em; }
   }
+  if (app) await app.fechar();
   gravarJson(dir, ARQ, est);
   log(`resultados: ${semear ? 'SEMEADURA (nada avisado), ' : ''}${novosAvisos.length} documento(s) novo(s), ${comNovos.length} comunicado(s) (${rotinas} de rotina so registrado), ${analisesNovas.length} análise(s) nova(s), ${msgs.length} aviso(s), ${falhas.length} falha(s)${falhas.length ? ': ' + falhas.join(' | ') : ''}`);
   return res;
 }
 
-module.exports = { enviarNtfyPadrao, rodar, comClasse, trechosCom, radTipo, fnetTipo, periodoDe, rotuloTri, rotuloMes, destaques, lerInformeMensal, leituraInforme, sinaisInforme, KW_ACAO, KW_FII };
+module.exports = { enviarNtfyPadrao, prepararPush, rodar, comClasse, trechosCom, radTipo, fnetTipo, periodoDe, rotuloTri, rotuloMes, destaques, lerInformeMensal, leituraInforme, sinaisInforme, KW_ACAO, KW_FII };
 
 if (require.main === module) {
   const { execSync } = require('child_process');

@@ -1,0 +1,54 @@
+name: Aviso do app (inscricao do celular no Web Push)
+
+# Disparado pelo app (chave fine-grained do dono, so este repositorio, so "Actions: read and write").
+# A entrada chega JA CIFRADA com a chave do canal (LANC_KEY). Log publico: so categorias e contagens.
+on:
+  workflow_dispatch:
+    inputs:
+      msg:
+        description: "Pedido cifrado enviado pelo app (HPP1...). Nunca texto claro."
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: push-inscricao
+  cancel-in-progress: false
+
+jobs:
+  inscricao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Testes do aviso do app (falhou = nao grava)
+        run: node --test testes/webpush.test.js
+
+      - name: Gravar o pedido e mandar o aviso de confirmacao
+        env:
+          PUSH_MSG: ${{ inputs.msg }}
+          LANC_KEY: ${{ secrets.LANC_KEY }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+        run: node push_inscricao.js
+
+      - name: Publicar a lista cifrada
+        run: |
+          set -euo pipefail
+          git config user.name "push-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- push_inscricoes.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Nada a publicar."; exit 0; fi
+          git commit -q -m "Aviso do app: lista de aparelhos atualizada (cifrada)"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase -q origin main && git push -q origin HEAD:main; then echo "ok"; exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $(( i * 5 ))
+          done
+          echo "::error::push falhou 5 vezes"; exit 1
