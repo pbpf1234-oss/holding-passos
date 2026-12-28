@@ -3083,10 +3083,29 @@
     "ESCRITÓRIO LOGÍSTICO 67,00% 16,24% 16,76%"
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "KNRI11-fii-2026-04",
+    "ticker": "KNRI11",
+    "data": "2026-12-28",
+    "revisao": "2026-12-28T22:31:39.000Z",
+    "veredito": "NEUTRO",
+    "manchete": "KNRI11 abr/26: pior cobertura da série (resultado R$ 0,85 = 77% do R$ 1,10; sem lucro de venda 71%), receita financeira em R$ 0,02 e Biosquare \"pós-obra\" sem Habite-se confirmado",
+    "acao": "AGUARDAR",
+    "resumoAviso": "KNRI11, evolução out/25–abr/26: fundo de alta qualidade (vacância física ~4%, passivo ~9% do ativo, 60%+ de contratos IPCA), mas o rendimento de R$ 1,10 passou a depender da reserva: o recorrente sem lucro de venda caiu de R$ 0,88 (out) para R$ 0,78 (abr) porque a receita financeira secou depois da compra da Torre Crystal. Em abr/26 a reserva cobriu R$ 0,25 por cota. Promessas pendentes: aluguel do Biosquare (torre pré-locada, sem valor nem data) e Habite-se. Cota passou de P/VP 0,91 para 1,03. Conclusão: bom fundo, rendimento \"ponte\". AGUARDAR.",
+    "texto": "DOCUMENTO: relatório gerencial abr/2026 (Kinea), 16 páginas lidas inteiras (Fundos.NET 1180460), mais informe mensal 04/2026 (1196423) como complemento.\n\nRESULTADO × RENDIMENTO (p. 7): aluguel caixa R$ 25.036.471 (0,89); antecipados R$ 2.526.716 (0,09); financeira R$ 456.701 (0,02; em jan R$ 3.697.616); lucro com venda R$ 1.842.939 (0,07); despesas: condomínio −R$ 457.090, IPTU −R$ 267.899, outras −R$ 5.284.633. RESULTADO R$ 23.853.205 = R$ 0,85. Reserva usada R$ 7.171.246 (0,25), a maior da série. DISTRIBUIÇÃO R$ 31.024.452 = R$ 1,10, paga em 15/05 (p. 1). Mês anterior: R$ 0,97. Mesmo mês de 2025: resultado não informado; vacância abr/25 no gráfico (abaixo).\nCálculo do Mosaico: cobertura 76,9%; sem o lucro de venda R$ 0,780/cota = 70,9%. Saldo líquido retido no ano: R$ 28,9 mi (p. 7); no ritmo de R$ 3,6 a 7,2 mi/mês de uso, dura entre 4 e 8 meses (inferência do Mosaico, não da gestão).\n\nBIOSQUARE (p. 1, 5): \"etapa de pós-obra, foco nos acabamentos finais\"; vídeo com a evolução de março. O Habite-se não é confirmado. Entrega ainda \"1º semestre de 2026\". Aportado R$ 323,1 mi (+R$ 8,8 mi no mês). Início do aluguel, valor e carência da torre: o fundo não informa (procurado no relatório inteiro).\n\nINQUILINOS: \"não tivemos movimentação na carteira imobiliária\" (p. 1). Mais de 150 inquilinos.\n\nVACÂNCIA (p. 1, 4-6): física 4,11% no painel, mas a carta diz \"permaneceu em 4,20%\" e o gráfico mostra 4,20% (inconsistência do relatório); financeira 5,41% (mar 5,44%; abr/25 6,24%); ajustada 5,61% (mar 5,85%). Escritórios 10,89% e 10,49%; logística 2,84% e 1,94%. Por imóvel: Buenos Aires 85,03%, Botafogo 25,28%, Lagoa 23,11%, Joaquim Floriano 21,30%, Crystal 3,25%, Ebony/Marble 3,06%. Inadimplência: não informa no gerencial.\n\nCARTEIRA (p. 3-4): 19 imóveis; prazo remanescente 3,15 anos (logística 3,70); atípicos 47,27%; IPCA 70,21%; escritório 59,01% da receita. Vencimentos 2026: escritório cai para 5% e logística 9%. Carências a vencer: R$ 22 mil/mês em mai e R$ 31 mil/mês a partir de jun.\n\nDÍVIDA E CAIXA: Bradesco R$ 195,3 mi; CRI R$ 100 mi (p. 5-6). Caixa R$ 148,5 mi → R$ 128,2 mi (jan: R$ 167,8 mi); compra de ativo −R$ 10,7 mi, destino não informado (p. 8). RMG R$ 79.499.844, consumo zero (p. 7).\n\nPREÇO: cota R$ 167,88, VP R$ 163,43, P/VP 1,03; liquidez R$ 6,80 mi/dia (p. 1-2).\n\nMERCADO 1T26 (p. 9-15, Kinea/Buildings): logística SP vacância 6,5% (4T25 7,9%; 1T25 8,39%), preço pedido R$ 33,52/m²; escritórios SP vacância 15,02% (1T25 18,95%) e R$ 101,30/m²; Pinheiros ~7,5%; Chucri Zaidan ~13,7%; Rio escritórios 25,45%; BH escritórios 9,52%.\n\nCONCLUSÃO: o mercado ajudou (vacância de laje SP caiu de 18,95% para 15,02% em 12 meses), mas o fundo não repassou isso ao caixa distribuível. Cerrado 9/13.",
+    "cerrado": "9/13",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1180460",
+     "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1196423"
+    ],
+    "origem": "especialista",
+    "autor": "Mosaico",
+    "advogado": "KNRI11: concordo com AGUARDAR, mas o teto de 6% está folgado. (1) O recorrente sem venda ficou abaixo do pago em 7 de 8 meses (0,78 em abr contra 1,10 pago; nov/26 0,905, cobertura de 82%, dado da memória). A ponte é lucro de venda e reserva, e a reserva de R$ 28,9 mi veio toda da venda do Jundiaí, que não se repete sem vender mais ativo bom. (2) A receita financeira caiu de R$ 3,7 mi para R$ 0,46 mi quando o caixa virou obra (Crystal e Biosquare), não renda. (3) O Biosquare atrasou: Habite-se previsto para março, silêncio em março, sem inquilino, aluguel ou carência informados. O financiamento de R$ 195 mi a TR+9,5% sai da carência de 18 meses e pesa no resultado antes do aluguel. (4) Vencimentos de 2027 somam ~33% da receita, com laudos de jun/25 parados em imóveis com 85% de vacância. (5) Preço da Crystal e divergência do CRI Cabreúva (R$ 100 mi contra ~R$ 283 mi no informe) sem explicação. (6) Escritório já é 59% da receita; a vacância financeira melhorou em parte porque se venderam galpões ocupados. Decisão sugerida: AGUARDAR, teto 4%, revisar só com aluguel do Biosquare no resultado."
+   },
    "atualizadoEm": "2026-12-26T19:15:33.502Z",
-   "avisadoEm": "2026-12-26T19:19:33.698Z"
+   "avisadoEm": "2026-12-26T19:19:33.698Z",
+   "analisadoEm": "2026-12-28T22:32:08.867Z"
   },
   {
    "id": "KNRI11-fii-2026-03",
@@ -3133,10 +3152,30 @@
     "ESCRITÓRIO LOGÍSTICO 67,11% 16,17% 16,72%"
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "KNRI11-fii-2026-03",
+    "ticker": "KNRI11",
+    "data": "2026-12-28",
+    "revisao": "2026-12-28T22:31:39.000Z",
+    "veredito": "NEUTRO",
+    "manchete": "KNRI11 mar/26: carta não fala do Biosquare (previsto para março); Joaquim Floriano vai a 21,4% de vacância; resultado de R$ 0,97 contra R$ 1,10 pago (88%)",
+    "acao": "AGUARDAR",
+    "resumoAviso": "KNRI11, mar/2026 (leitura histórica): o relatório não menciona o Habite-se do Biosquare, previsto para março. Joaquim Floriano perde a Skopos (vacância 21,4%); Ebony melhora com expansão do Votorantim. Resultado R$ 0,97 contra R$ 1,10 pago; reserva cobriu R$ 0,13. P/VP 1,03.",
+    "texto": "DOCUMENTO: relatório gerencial mar/2026 (Kinea), lido inteiro (Fundos.NET 1152866), mais informe trimestral do 1T26 (1194688) como complemento.\n\nRESULTADO × RENDIMENTO (p. 7): aluguel caixa R$ 26.977.771 (0,96); antecipados R$ 2.526.716 (0,09); financeira R$ 1.461.018 (0,05); lucro com venda R$ 1.649.601 (0,06); despesas: condomínio −R$ 156.735, IPTU −R$ 437.799, outras −R$ 4.566.295. RESULTADO R$ 27.454.276 = R$ 0,97. Reserva usada R$ 3.570.175 (0,13). DISTRIBUIÇÃO R$ 31.024.452 = R$ 1,10, paga em 15/04 (p. 1). Mês anterior: R$ 0,86. Mesmo mês de 2024: o fundo não informa.\nCálculo do Mosaico: cobertura 88,5%; sem o lucro de venda R$ 0,915/cota = 83,2%. Acumulado do ano (jan–mar): resultado R$ 123,0 mi contra distribuição R$ 86,9 mi, com R$ 36,1 mi retidos na reserva (p. 7), consequência do lucro de venda de janeiro.\n\nBIOSQUARE: a carta não menciona o empreendimento. A p. 5 mantém \"entrega no 1º semestre de 2026\" e aportado R$ 314,3 mi (+R$ 5,2 mi no mês). O Habite-se previsto para março (fev, p. 1) não é confirmado nem adiado: o fundo não informa.\n\nINQUILINOS (p. 1): conclusão da expansão do Banco Votorantim em dois conjuntos da Ebony; no São Luiz sai Blue Health e entra A5X; no Joaquim Floriano a Skopos desocupa um conjunto.\n\nVACÂNCIA (p. 4-6): física 4,20% (fev 4,20%; mar/25 4,60%); financeira 5,44% (fev 5,45%; mar/25 6,25%); ajustada 5,85%. Escritórios 10,89% e 10,56%; logística 2,84% e 1,95%. Por imóvel: Buenos Aires 85,15%, Botafogo 25,47%, Lagoa 23,38%, Joaquim Floriano 21,44% (era 15,26%), Crystal 3,27%, Ebony/Marble 3,07% (era 5,20%). Inadimplência no gerencial: não informa.\n\nCARTEIRA (p. 3-4): 19 imóveis; prazo remanescente 3,15 anos (escritórios 2,72; logística 3,78); atípicos 47,43%; IPCA 70,07%. Vencimentos 2026: 7% + 9%. Carências a vencer: R$ 84 mil/mês em abr e mai e R$ 92 mil/mês de jun em diante (em out/25 o gráfico chegava a R$ 667 mil/mês em jun/26): o incremento de renda esperado das carências quase desapareceu.\n\nDÍVIDA E CAIXA: Bradesco R$ 195,3 mi; CRI R$ 100 mi (p. 5-6). Caixa R$ 160,6 mi → R$ 148,5 mi; compra de ativo −R$ 5,2 mi (p. 8). RMG R$ 79.499.844, consumo zero (p. 7).\n\nPREÇO: cota R$ 167,98, VP R$ 163,53, P/VP 1,03; liquidez R$ 7,26 mi/dia (p. 1-2). Rentabilidade total da 8ª emissão 23,39% contra CDI 22,65% (103%) (p. 2).\n\nCONCLUSÃO: o mês deixa duas perguntas sem resposta: o Habite-se do Biosquare e quando a torre começa a pagar. Entre os ativos pequenos, Joaquim Floriano (laudo R$ 72 mi, 1,6% do PL) acumula vacância de 21% e, no trimestre anterior, inadimplência de 10%. A cobertura melhorou um pouco (88,5%) mas segue dependendo de reserva. Cerrado 9/13.",
+    "cerrado": "9/13",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1152866",
+     "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1162025",
+     "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1194688"
+    ],
+    "origem": "especialista",
+    "autor": "Mosaico",
+    "semAviso": true
+   },
    "atualizadoEm": "2026-12-26T19:15:33.502Z",
-   "avisadoEm": "2026-12-26T19:19:33.672Z"
+   "avisadoEm": "2026-12-26T19:19:33.672Z",
+   "analisadoEm": "2026-12-28T22:32:08.867Z"
   },
   {
    "id": "KNRI11-fii-2026-02",
@@ -3174,10 +3213,29 @@
     "Como resultado da gestão ativa do Fundo e do posicionamento do Biosquare como um projeto icônico, inserido em localização privilegiada, assim como correu com a torre corporativa integralmente pré locada para uma empresa multinacional de tecnologia, tivemos a pré locação de 3 das 4 lojas do…"
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "KNRI11-fii-2026-02",
+    "ticker": "KNRI11",
+    "data": "2026-12-28",
+    "revisao": "2026-12-28T22:31:39.000Z",
+    "veredito": "NEUTRO",
+    "manchete": "KNRI11 fev/26: Biosquare com torre \"integralmente pré-locada\" a multinacional (sem nome, valor ou carência); resultado de R$ 0,86 cobre 78% do R$ 1,10 e a receita financeira cai para R$ 0,05",
+    "acao": "AGUARDAR",
+    "resumoAviso": "KNRI11, fev/2026 (leitura histórica): Biosquare 88% pronto, Habite-se previsto para março e torre pré-locada a multinacional de tecnologia (sem nome, valor ou carência). Distribuiu R$ 1,10, mas o resultado foi R$ 0,86; a reserva cobriu R$ 0,24. Receita financeira caiu de R$ 3,7 mi para R$ 1,3 mi. P/VP 1,03.",
+    "texto": "DOCUMENTO: relatório gerencial fev/2026 (Kinea), lido inteiro (Fundos.NET 1126045).\n\nRESULTADO × RENDIMENTO (p. 8): aluguel caixa R$ 23.997.745 (0,85); antecipados R$ 2.526.716 (0,09); financeira R$ 1.275.219 (0,05; em jan R$ 3.697.616); lucro com venda R$ 1.600.211 (0,06); despesas: condomínio −R$ 313.598, IPTU −R$ 70.052, outras −R$ 4.792.078. RESULTADO R$ 24.224.164 = R$ 0,86. Reserva usada R$ 6.800.288 (0,24). DISTRIBUIÇÃO R$ 31.024.452 = R$ 1,10, paga em 13/03 (p. 1). Mês anterior: resultado de R$ 2,53 com venda; distribuição R$ 0,88. Mesmo mês de 2024: o fundo não informa; fev/25 de vacância no gráfico (abaixo).\nCálculo do Mosaico: cobertura 78,1% com o resultado total; sem o lucro de venda R$ 0,802/cota = 72,9%.\n\nBIOSQUARE (p. 1-2, 6): obra com 88% de avanço; Habite-se \"previsto para março de 2026\"; AVCB e AVS já emitidos para o protocolo. A torre está \"integralmente pré-locada para uma empresa multinacional de tecnologia\": o fundo não informa o nome, o valor do aluguel, o início nem a carência. Varejo cai de 2.700 m² (nov) para cerca de 2.400 m²; 3 de 4 lojas pré-locadas (Ráscal, Starbucks, Pobre Juan). Aportado R$ 309,1 mi (+R$ 3,9 mi no mês).\n\nINQUILINOS (p. 1): Madison: sai Ativore, entra South Capital (meio andar); Ebony: entra Agnes, sai Vifor; Torre C: devolução de três conjuntos pela Senner Setepla; Global Jundiaí: Fitsul amplia, volta a 100% de ocupação. Áreas e preços: o fundo não informa.\n\nVACÂNCIA (p. 5-7): física 4,20% (jan 4,30%; fev/25 4,51%); financeira 5,45% (jan 5,58%; fev/25 5,95%); ajustada 5,88%. Escritórios 10,85% e 10,58%; logística 2,84% e 1,95%. Por imóvel: Buenos Aires 85,15%, Botafogo 25,47%, Lagoa 23,38%, Joaquim Floriano 15,26%, Ebony/Marble 5,20%, Crystal 3,26% (era 1,86%, pela devolução da Senner), Global Jundiaí 0%. Inadimplência: não informa.\n\nCARTEIRA (p. 4-5): 19 imóveis; prazo remanescente 3,23 anos; atípicos 47,43%; IPCA 70,04%; escritório 58,89% da receita. Carências a vencer: R$ 27 mil/mês em mar/26 e R$ 97 mil/mês a partir de jun/26.\n\nDÍVIDA E CAIXA: Bradesco R$ 195,3 mi; CRI R$ 100 mi (p. 6-7). Caixa R$ 167,8 mi → R$ 160,6 mi (p. 9). RMG: saldo sobe de R$ 62.613.000 para R$ 79.499.844 com consumo zero, sem explicação no texto (p. 8); a ordem de grandeza combina com a compra de mais 13% da Crystal, mas o fundo não diz isso.\n\nPREÇO: cota R$ 168,55, VP R$ 164,00, P/VP 1,03; liquidez R$ 6,97 mi/dia (p. 1, 3). Novidade no cabeçalho: botões \"prospecto\" e \"planilha de fundamentos\" (primeira vez); o fundo não diz se há nova oferta.\n\nCONCLUSÃO: a boa notícia (torre do Biosquare pré-locada) vem sem número. A má: o R$ 1,10 depende de reserva (R$ 6,8 mi neste mês) e a receita financeira, que sustentava o recorrente, desabou depois da compra da Crystal. Cota 3% acima do VP. Cerrado 9/13.",
+    "cerrado": "9/13",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1126045",
+     "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1136628"
+    ],
+    "origem": "especialista",
+    "autor": "Mosaico",
+    "semAviso": true
+   },
    "atualizadoEm": "2026-12-26T19:15:33.502Z",
-   "avisadoEm": "2026-12-26T19:19:33.647Z"
+   "avisadoEm": "2026-12-26T19:19:33.647Z",
+   "analisadoEm": "2026-12-28T22:32:08.867Z"
   },
   {
    "id": "KNRI11-fii-2026-01",
@@ -3215,10 +3273,29 @@
     "O portfólio ainda apresenta aproximadamente R$ 700 milhões em lucros potenciais a realizar6, refletindo a diferença entre o custo histórico dos ativos e seus respectivos valores de mercado (laudos de avaliação), o que representa um dos principais vetores de criação de valor do Kinea Renda."
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "KNRI11-fii-2026-01",
+    "ticker": "KNRI11",
+    "data": "2026-12-28",
+    "revisao": "2026-12-28T22:31:39.000Z",
+    "veredito": "NEUTRO",
+    "manchete": "KNRI11 jan/26: fecha a venda do Jundiaí Industrial Park e compra +13% da Torre Crystal (preço não informado); resultado de R$ 2,53 é quase todo lucro de venda, o recorrente é R$ 0,81; cota passa do VP (P/VP 1,01)",
+    "acao": "AGUARDAR",
+    "resumoAviso": "KNRI11, jan/2026 (leitura histórica): concluiu a venda do Jundiaí Industrial Park (lucro R$ 77 mi) e comprou mais 13% da Torre Crystal (de 57% para 70%), sem divulgar o preço. Pagou R$ 0,88 (o extra de dezembro foi descontado). Sem a venda, o resultado foi só R$ 0,81/cota. P/VP subiu para 1,01.",
+    "texto": "DOCUMENTO: relatório gerencial jan/2026 (Kinea), lido inteiro (Fundos.NET 1099777).\n\nRESULTADO × RENDIMENTO (p. 8): aluguel caixa R$ 21.592.500 (0,77); antecipados R$ 2.526.716 (0,09); financeira R$ 3.697.616 (0,13); lucro com venda R$ 48.609.284 (1,72); despesas: condomínio −R$ 235.497, outras −R$ 4.885.009. RESULTADO R$ 71.305.610 = R$ 2,53. Reserva formada de R$ 46.486.049 (−1,65). DISTRIBUIÇÃO R$ 24.819.561 = R$ 0,88 (R$ 1,10 menos o extraordinário de R$ 0,22 pago em dezembro), paga em 13/02 (p. 1-2). Mês anterior: R$ 1,25. Mesmo mês de 2024: o fundo não informa.\nCálculo do Mosaico: sem o lucro de venda, o resultado foi R$ 22,7 mi = R$ 0,805/cota, ou 73% do R$ 1,10 que a gestão promete pagar. Receita não recorrente da competência dez: R$ 43,5 mi (p. 8).\n\nVENDAS E COMPRAS (p. 1): venda do Jundiaí Industrial Park concluída, lucro R$ 77 mi, \"acréscimo recorrente de R$ 0,07/cota, chegando a R$ 1,10 a partir de março\". Compra de 13% adicionais da Torre Crystal \"nos mesmos termos da aquisição de julho de 2024\"; preço: o fundo não informa. O caixa mostra compra de ativo de −R$ 136,6 mi e venda de +R$ 155,4 mi (p. 9). Laudo da Crystal passou de R$ 596,0 mi (57%) para R$ 741,6 mi (70%) (p. 6). Nova promessa da carta: \"R$ 700 milhões de lucros potenciais a realizar\" (nota: não inclui o Biosquare).\n\nVACÂNCIA (p. 5-7): física 4,30% (dez 3,87%; jan/25 2,78%); financeira 5,58% (dez 5,65%; jan/25 5,61%); ajustada 5,92%. A física subiu pela saída da FOAM e pela venda de um galpão. Escritórios 10,85% física e 10,58% financeira; logística 3,09% e 2,21%. Por imóvel: Buenos Aires 85,15%, Botafogo 25,78% (era 36,33%), Lagoa 23,00%, Joaquim Floriano 15,26%, Ebony/Marble 5,22%, Crystal 1,86%, Global Jundiaí 2,90%, PIB Sumaré 100%. Inadimplência: não informa.\n\nINQUILINOS (p. 1-2): Botafogo recebeu AH Eventos (235 m²) e AB2L (823 m²), região \"mais desafiadora de absorção\"; saiu a FOAM de um módulo do Global Jundiaí.\n\nCARTEIRA (p. 4-5): 19 imóveis (12 prédios, 7 galpões); prazo remanescente 3,19 anos; atípicos 47,16%; IPCA 69,87%; escritório sobe para 59,32% da receita (era 54,46% em dez). Vencimentos 2026: 7% + 9%. Carências a vencer: o gráfico cai para R$ 70 mil/mês (era R$ 340 mil em dez).\n\nDÍVIDA E CAIXA: Bradesco R$ 195,3 mi; CRI Cabreúva R$ 100 mi (p. 6-7). Biosquare aportado R$ 305,2 mi (+R$ 12,2 mi no mês, cálculo do Mosaico). Caixa final R$ 167,8 mi. RMG R$ 62.613.000, consumo zero (p. 8).\n\nPREÇO: cota R$ 165,60, VP R$ 163,89, P/VP 1,01; valor de mercado R$ 4,67 bi (p. 1). Cota acima do VP pela primeira vez neste pacote.\n\nCONCLUSÃO: o fundo realizou ganho de verdade e redirecionou o capital para laje AAA, mas (1) não disse quanto pagou pela Crystal, (2) o recorrente caiu a R$ 0,81 e (3) a cota subiu para acima do VP justamente quando a cobertura piorou. Cerrado 9/13 (P/VP 1,01 tira o critério 13).",
+    "cerrado": "9/13",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1099777",
+     "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1111058"
+    ],
+    "origem": "especialista",
+    "autor": "Mosaico",
+    "semAviso": true
+   },
    "atualizadoEm": "2026-12-26T19:15:33.502Z",
-   "avisadoEm": "2026-12-26T19:19:33.621Z"
+   "avisadoEm": "2026-12-26T19:19:33.621Z",
+   "analisadoEm": "2026-12-28T22:32:08.867Z"
   },
   {
    "id": "KNRI11-fii-2025-12",
@@ -3256,10 +3333,29 @@
     "DISTRIBUIÇÃO MENSAL EM 15/01/2026 1,11% a.a."
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "KNRI11-fii-2025-12",
+    "ticker": "KNRI11",
+    "data": "2026-12-28",
+    "revisao": "2026-12-28T22:31:39.000Z",
+    "veredito": "NEUTRO",
+    "manchete": "KNRI11 dez/25: venda do Athenas (lucro de R$ 44,1 mi) e do Jundiaí Industrial Park (R$ 77 mi) turbinam o resultado (R$ 1,71); o rendimento de R$ 1,25 inclui R$ 0,22 extraordinário que será descontado de janeiro",
+    "acao": "AGUARDAR",
+    "resumoAviso": "KNRI11, dez/2025 (leitura histórica): vendeu o Athenas (lucro R$ 44,1 mi) e fechou a venda do Jundiaí Industrial Park (lucro R$ 77 mi). Distribuiu R$ 1,25 (R$ 1,03 + R$ 0,22 extra, descontado de janeiro). Resultado de R$ 1,71 inflado por R$ 0,71 de lucro de venda. Cota R$ 153,80 (P/VP 0,94).",
+    "texto": "DOCUMENTO: relatório gerencial dez/2025 (Kinea), lido inteiro (Fundos.NET 1075381).\n\nRESULTADO × RENDIMENTO (p. 8): aluguel caixa R$ 30.158.198 (1,07; inflado por antecipações do mês de R$ 6,29 mi, contra R$ 2,29 mi em nov); antecipados R$ 2.526.716 (0,09); financeira R$ 3.141.946 (0,11); lucro com venda R$ 20.027.424 (0,71); despesas: condomínio −R$ 1.191.422, IPTU −R$ 518.969, outras −R$ 5.807.083. RESULTADO R$ 48.336.809 = R$ 1,71. Reserva formada de R$ 13.081.750 (−0,46). DISTRIBUIÇÃO R$ 35.255.059 = R$ 1,25 (R$ 1,03 regular + R$ 0,22 extraordinário de aluguéis antecipados, \"deduzido dos rendimentos de janeiro/26\"), pago em 15/01/2026 (p. 1-2). Mês anterior (nov): resultado R$ 0,89 e distribuição R$ 1,00. Mesmo mês de 2024: o fundo não informa.\nCálculo do Mosaico: sem o lucro de venda o resultado seria R$ 28,3 mi = R$ 1,004/cota, mas isso inclui as antecipações extras; contra a distribuição de R$ 1,25 a cobertura recorrente é 80%.\n\nVENDAS (p. 1): Athenas concluída; lucro R$ 44,1 mi; \"acréscimo recorrente de R$ 0,03/cota\". Jundiaí Industrial Park: compromisso de compra e venda assinado, lucro de R$ 77 mi, \"incremento de R$ 0,07/cota a partir da conclusão\", 1ª parcela em janeiro. A carta cita \"comunicado de 05/01/2025\" (data com erro de ano). Uso dos recursos: \"reforçar a estrutura de capital\" e, \"oportunamente\", comprar mais participação ou novos ativos.\n\nVACÂNCIA (p. 1, 5-7): física 3,87% (nov 3,86%; dez/24 2,84%); financeira 5,65% (nov 5,52%; dez/24 5,86%); ajustada 6,47%. Escritórios 11,90% física e 11,25% financeira; logística 2,49% e 1,72%. Por imóvel: Buenos Aires 85,15%, Botafogo 36,33%, Lagoa 22,39%, Joaquim Floriano 15,29%, Ebony/Marble 5,24% (era 3,74%), Crystal 2,67%, PIB Sumaré 100%. Inadimplência: não informa.\n\nINQUILINOS (p. 1): entrada de Centauro Engenharia (330 m², Buenos Aires) e Personal System (418 m², Marble); saída da Avaya (960 m², Ebony). O número de inquilinos caiu de \"mais de 170\" para \"mais de 150\" (p. 4) sem explicação.\n\nCARTEIRA (p. 4): 20 imóveis (12 prédios, 8 galpões); prazo remanescente 3,29 anos; atípicos 45,73%; IPCA 70,47%. Vencimentos 2026: 7% + 9%. Carências a vencer: R$ 183 mil/mês em jan/26 até R$ 340 mil em jun/26.\n\nDÍVIDA: Bradesco R$ 195,3 mi; CRI do Cabreúva aparece agora com volume de R$ 100 mi (era R$ 150 mi) sem explicação (p. 6-7); no informe mensal o passivo de securitização seguia perto de R$ 283 mi (out), o que não bate com o número do gerencial (furo). Biosquare aportado R$ 293,0 mi, entrega 1º sem/26 (p. 6). Caixa R$ 139,8 mi → R$ 166,0 mi, com venda de ativo +R$ 41,3 mi e compra −R$ 12,6 mi (p. 9). RMG R$ 62.613.000, consumo zero (p. 8).\n\nPREÇO: cota R$ 153,80, VP R$ 163,20, P/VP 0,94; liquidez R$ 6,46 mi/dia (p. 1, 3).\n\nCONCLUSÃO: boa reciclagem de portfólio (ganho real, em dinheiro), mas o resultado e o R$ 1,25 não são recorrentes. O aluguel recorrente em dez mal cobria o R$ 1,03. Atenção ao CRI e ao motivo da queda de inquilinos. Cerrado 10/13.",
+    "cerrado": "10/13",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1075381",
+     "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1082083"
+    ],
+    "origem": "especialista",
+    "autor": "Mosaico",
+    "semAviso": true
+   },
    "atualizadoEm": "2026-12-26T19:15:33.502Z",
-   "avisadoEm": "2026-12-26T19:19:33.597Z"
+   "avisadoEm": "2026-12-26T19:19:33.597Z",
+   "analisadoEm": "2026-12-28T22:32:08.867Z"
   },
   {
    "id": "KNRI11-fii-2025-11",
@@ -3297,10 +3393,29 @@
     "Evolução da Vacância Física2/Financeira3 6."
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "KNRI11-fii-2025-11",
+    "ticker": "KNRI11",
+    "data": "2026-12-28",
+    "revisao": "2026-12-28T22:31:39.000Z",
+    "veredito": "NEUTRO",
+    "manchete": "KNRI11 nov/25: carteira parada, resultado de R$ 0,89 contra R$ 1,00 pago (89%); a reserva cobriu R$ 0,11 e as outras despesas subiram para R$ 6,4 mi",
+    "acao": "AGUARDAR",
+    "resumoAviso": "KNRI11, nov/2025 (leitura histórica): sem mudança de inquilinos; vacância física 3,86% e financeira 5,52%. Resultado de R$ 0,89 contra R$ 1,00 distribuído, com R$ 0,05 de lucro de venda e R$ 0,11 vindo da reserva. Cota R$ 150,77 contra VP R$ 163,44 (P/VP 0,92).",
+    "texto": "DOCUMENTO: relatório gerencial nov/2025 (Kinea), lido inteiro (Fundos.NET 1052441), mais informe mensal 11/2025 (1061701) como complemento.\n\nRESULTADO × RENDIMENTO (p. 7): aluguel caixa R$ 25.605.750 (0,91/cota); antecipados R$ 2.526.716 (0,09); receita financeira R$ 2.997.291 (0,11; em out era R$ 3.380.972); lucro com venda R$ 1.270.478 (0,05); despesas condominiais −R$ 536.725, IPTU −R$ 366.836 e outras −R$ 6.427.095 (em set −R$ 4.483.393 e em out −R$ 5.026.685). RESULTADO R$ 25.069.579 = R$ 0,89. Reserva usada R$ 3.134.468 (0,11). DISTRIBUIÇÃO R$ 28.204.047 = R$ 1,00, paga em 12/12 (p. 1). Mês anterior (out): resultado R$ 0,94 (corrigido para R$ 26.562.329). Mesmo mês de 2024: o fundo não informa o resultado (procurado no relatório inteiro).\nCálculo do Mosaico: cobertura do resultado total 88,9%; sem o lucro de venda R$ 0,844/cota = 84,4%. Acumulado do 2S25 (5 meses): resultado R$ 137,1 mi contra distribuição R$ 141,0 mi (97,3%); reserva líquida usada R$ 3,87 mi (p. 7). Saldo da reserva: o fundo não informa.\n\nVACÂNCIA (p. 1-2, 4-6): física 3,86% (out 3,86%; nov/24 2,98%); financeira 5,52% (out 5,53%; nov/24 6,16%); ajustada por carências 6,62% (out 6,75%). Escritórios 11,35% física e 10,71% financeira; logística 2,49% e 1,72%. Por imóvel: Buenos Aires 87,93%, Botafogo 36,33%, Lagoa 22,46%, Joaquim Floriano 15,29%, Ebony/Marble 3,74%, Crystal 2,67%, CD PIB Sumaré 100% vago. O Rio de Janeiro responde por 79% da vacância financeira de escritório (p. 4). Inadimplência: o fundo não informa.\n\nINQUILINOS: \"não houve movimentação na carteira de inquilinos\" (p. 1). Mais de 170 inquilinos; indústria 43%, comércio 22% (p. 4).\n\nCONTRATOS (p. 3): 21 imóveis; prazo remanescente 3,33 anos (escritórios 2,83; logística 3,95); atípicos 44,78%; IPCA 69,74%. Vencimentos 2026: 8% + 9% da receita; 2027: 15% + 16%. Revisionais 2026: 8% + 0%. Carências a vencer: R$ 253 mil/mês em dez/25 até R$ 541 mil/mês em jun/26 (p. 3; em out o gráfico mostrava R$ 379 mil e R$ 667 mil: a projeção encolheu).\n\nBIOSQUARE (p. 1, 5): obra com 77,38% de avanço físico, fachada 80% pronta, entrega \"em março de 2026\" na carta e \"1º semestre de 2026\" na p. 5 (dois textos). Aportado R$ 281,6 mi (out: R$ 278,1 mi). Varejo: 2.700 m² em 4 lojas, negociações avançadas para 3. Inquilino e carência da torre: o fundo não informa.\n\nDÍVIDA E CAIXA: Bradesco R$ 195,3 mi (TR + 9,50%); CRI do Cabreúva R$ 150 mi (IPCA + 7,25%, mar/2036) (p. 5-6). Caixa R$ 152,4 mi → R$ 139,8 mi; compra de ativo −R$ 5,38 mi (destino não informado) (p. 8). RMG: saldo R$ 62.613.000, consumo zero (p. 7). Nenhuma emissão de cotas.\n\nPREÇO: cota R$ 150,77, VP R$ 163,44, P/VP 0,92; valor de mercado R$ 4,25 bi; liquidez R$ 5,57 mi/dia, 7ª do IFIX (2,865%) (p. 1-2). Rentabilidade total da 8ª emissão 7,83% contra CDI 17,84% (44% do CDI) (p. 2).\n\nCONCLUSÃO: mês sem novidade ruim, mas o recorrente caiu (0,884 em out → 0,844 sem venda) com despesas maiores. O R$ 1,00 só se sustenta com reserva. Cerrado 10/13.",
+    "cerrado": "10/13",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1052441",
+     "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1061701"
+    ],
+    "origem": "especialista",
+    "autor": "Mosaico",
+    "semAviso": true
+   },
    "atualizadoEm": "2026-12-26T19:15:33.502Z",
-   "avisadoEm": "2026-12-26T19:19:33.571Z"
+   "avisadoEm": "2026-12-26T19:19:33.571Z",
+   "analisadoEm": "2026-12-28T22:32:08.867Z"
   },
   {
    "id": "KNRI11-fii-2025-10",
@@ -3338,10 +3453,29 @@
     "Evolução da Vacância Física2/Financeira3 6."
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "KNRI11-fii-2025-10",
+    "ticker": "KNRI11",
+    "data": "2026-12-28",
+    "revisao": "2026-12-28T22:31:39.000Z",
+    "veredito": "NEUTRO",
+    "manchete": "KNRI11 out/25: vacância melhora (física 3,86%, financeira 5,53%), mas o resultado recorrente sem lucro de venda (R$ 0,88/cota) cobre só 88% do R$ 1,00 distribuído; o Biosquare ainda não gera renda",
+    "acao": "AGUARDAR",
+    "resumoAviso": "KNRI11, out/2025 (leitura histórica): vacância caiu para 3,86% física e 5,53% financeira (duas locações pequenas no Rochaverá). Resultado de R$ 0,94 contra R$ 1,00 pago, com R$ 0,06 de lucro de venda e R$ 0,06 vindo da reserva. Cota a R$ 148,60 contra VP de R$ 163,34 (P/VP 0,91). Qualidade boa, rendimento sustentado por ganho de capital.",
+    "texto": "DOCUMENTO: relatório gerencial out/2025 (Kinea), 13 páginas lidas inteiras (Fundos.NET 1026899) + informe mensal de out/25 (1038805).\n\nRESULTADO × RENDIMENTO (p. 7): aluguel caixa R$ 24.850.675 (R$ 0,88/cota); aluguéis antecipados R$ 2.526.716 (0,09); receita financeira R$ 3.375.036 (0,12); lucro com venda de ativo R$ 1.621.605 (0,06); despesas condominiais −R$ 441.226, IPTU −R$ 349.728 e outras −R$ 5.026.685 (−0,18). RESULTADO R$ 26.556.394 = R$ 0,94. Reserva usada R$ 1.647.653 (0,06). DISTRIBUIÇÃO R$ 28.204.047 = R$ 1,00, paga em 14/11 (p. 1). Mês anterior (set/25): resultado R$ 29.818.470 (1,06), reserva formada de R$ 1.614.423. Mesmo mês de 2024: o fundo não informa (procurado no relatório inteiro; o gráfico de vacância começa em nov/24).\nRecorrente sem o lucro de venda: R$ 0,884/cota (cobertura 88,4%); resultado total cobre 94,2% (cálculo do Mosaico). Acumulado do 2S25 (4 meses): resultado R$ 112,07 mi contra distribuição R$ 112,82 mi (99,3%), reserva líquida usada R$ 0,74 mi (p. 7). Reserva acumulada: o fundo não informa o saldo.\n\nVACÂNCIA (p. 1, 2, 4): física 3,86% (set 3,89%; ago 4,25%; nov/24 2,98%); financeira 5,53% (set 5,62%; ago 6,14%; nov/24 6,16%); financeira ajustada por carências 6,75% (set 7,27%). Escritórios: física 11,35%, financeira 10,72%; logística: 2,49% e 1,73%. Salto de 2,78% para 4,51% de vacância física em fev/25 (p. 2). Por imóvel (p. 5-6): Buenos Aires 87,93%, Botafogo 36,33%, Lagoa 22,46%, Joaquim Floriano 15,29%, Ebony/Marble 3,74%, Crystal 2,67%; CD PIB Sumaré 100% vago (laudo R$ 19,5 mi). Rochaverá Torre C: vacância não pesa porque há renda mínima garantida (RMG), saldo R$ 62.613.000 e consumo zero no mês (p. 7). Receita potencial de set/25 R$ 31,74 mi, com vacância −R$ 1,68 mi, carências −R$ 0,62 mi (p. 7). Inadimplência do mês: o gerencial não informa (a do trimestre está no informe trimestral).\n\nINQUILINOS: entraram ASSODEERE (440 m², torre Ebony) e Workplace Arquitetura (229 m², torre Crystal) (p. 1). Saídas: o fundo não informa. Mais de 170 inquilinos; indústria 43%, comércio 21%, serviços 14%, financeiro 8% (p. 4).\n\nCONTRATOS (p. 3): 21 imóveis (13 prédios, 8 galpões); prazo remanescente 3,40 anos (escritórios 2,92; logística 4,01); 55,26% típicos e 44,74% atípicos; 69,69% IPCA e 30,31% IGP-M. Vencem em 2026 8% (esc.) + 9% (log.) e em 2027 15% + 16% da receita. Revisionais: 2025 7%+1%, 2026 8%+0%, 2027 5%+3%. Carências a vencer somam R$ 126 mil/mês em nov/25 e chegam a R$ 667 mil/mês em jun/26 (p. 3).\n\nDÍVIDA (p. 5-6, informe): financiamento Bradesco R$ 195,3 mi, TR + 9,50%, carência de juros 18 meses após a obra, amortização em 133 meses; CRI do Cabreúva R$ 150 mi, IPCA + 7,25%, mar/2036. Informe mensal: passivo R$ 448,8 mi em R$ 5.055,6 mi de ativo = 8,9% (cálculo do Mosaico), com R$ 28,2 mi de adiantamento de aluguéis. Biosquare: obra, 41.930 m², entrega 1º sem/2026, R$ 278,1 mi aportados (p. 5). O gerencial não cita inquilino nem receita do Biosquare (o fundo não informa).\n\nCAIXA (p. 8): saldo R$ 126,6 mi → R$ 152,4 mi; venda de ativo R$ 2,58 mi; compra de ativo −R$ 1,8 mi.\n\nPREÇO: cota de mercado R$ 148,60, VP R$ 163,34, P/VP 0,91 (p. 1); liquidez R$ 5,08 mi/dia, 7ª maior do IFIX (p. 2). Taxa de 1,11% a.a. sobre o valor de mercado (p. 1). Mercado (3T25, p. 9-10): logística SP vacância 8,10% e preço pedido R$ 30,27/m²; escritórios SP 17,47% e R$ 98,29/m².\n\nCONCLUSÃO: o ativo é de qualidade, com vacância em queda, mas o rendimento de R$ 1,00 depende de R$ 0,06 de lucro de venda e R$ 0,06 de reserva. Cerrado 10/13 (critério 10 = 0: recorrente abaixo de 100%; critério 13 = 1 com P/VP 0,91). Nada muda no plano.",
+    "cerrado": "10/13",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1026899",
+     "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1038805"
+    ],
+    "origem": "especialista",
+    "autor": "Mosaico",
+    "semAviso": true
+   },
    "atualizadoEm": "2026-12-26T19:15:33.502Z",
-   "avisadoEm": "2026-12-26T19:19:33.546Z"
+   "avisadoEm": "2026-12-26T19:19:33.546Z",
+   "analisadoEm": "2026-12-28T22:32:08.867Z"
   },
   {
    "id": "KNRI11-fii-2025-09",
@@ -3372,10 +3506,29 @@
    ],
    "leitura": [],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "KNRI11-fii-2025-09",
+    "ticker": "KNRI11",
+    "data": "2026-12-28",
+    "revisao": "2026-12-28T22:31:39.000Z",
+    "veredito": "NEUTRO",
+    "manchete": "KNRI11 set/25: balanço limpo (passivo de 8,4% do ativo), mas o aluguel recorrente sem lucro de venda (R$ 0,996) já só empatava com o R$ 1,00 pago; Joaquim Floriano com 10,3% de inadimplência",
+    "acao": "AGUARDAR",
+    "resumoAviso": "KNRI11, set/2025 (leitura histórica): informe mensal e trimestral mostram fundo grande (PL R$ 4,61 bi, VP R$ 163,31) e com passivo baixo (8,4% do ativo). Distribuiu R$ 1,00; o resultado foi R$ 1,06, mas R$ 0,06 era lucro de venda de imóvel. Ponto fraco: Joaquim Floriano com 10,3% de inadimplência.",
+    "texto": "FONTES DESTE ITEM: informe mensal da CVM de set/2025 (Fundos.NET 1013346) e informe trimestral do 3º tri/2025 (1036719). O fundo NÃO publicou relatório gerencial de set/25 neste pacote; a DRE gerencial de set/25 vem da tabela \"Distribuição de resultados\" do gerencial de out/25 (p. 7), usada só como coluna do mês anterior.\n\nBALANÇO (informe mensal 30/09/2025): ativo R$ 5.028,8 mi; PL R$ 4.606,1 mi; VP R$ 163,31/cota; 28.204.047 cotas. Passivo R$ 422,7 mi = 8,4% do ativo (cálculo do Mosaico). Composição: obrigações por securitização de recebíveis R$ 284,4 mi (CRI do CD Cabreúva), outros valores a pagar R$ 95,0 mi (natureza não detalhada), taxa de administração a pagar R$ 4,0 mi, obrigações por aquisição de imóveis R$ 10,8 mi, adiantamento de aluguéis R$ 0,3 mi. Imóveis acabados R$ 4.377,9 mi; a receber por venda de imóveis R$ 151,6 mi; CRI/CRA R$ 275,9 mi; LCI/LCA R$ 124,0 mi; títulos públicos R$ 14,7 mi. Imóveis com ônus: R$ 519,9 mi. Rentabilidade patrimonial do mês 0,036%; dividend yield do mês 0,6125% (informe).\n\nCOTISTAS: 299.591 pessoas físicas, 280 PJ não financeiras, 18 não residentes (informe mensal).\n\nRESULTADO × RENDIMENTO (tabela do gerencial de out/25, p. 7): resultado de set/25 R$ 29.818.470 (R$ 1,06/cota) contra distribuição de R$ 28.204.047 (R$ 1,00). A diferença foi para a reserva (R$ 1.614.423). Dentro do resultado havia R$ 1.724.831 de lucro com venda de ativo (R$ 0,06/cota); sem ele o recorrente é R$ 0,996/cota, cobertura de 99,6% (cálculo do Mosaico). Aluguel caixa R$ 27.752.047, antecipados R$ 2.454.048, financeira R$ 3.207.887. Mês anterior (ago/25): resultado R$ 25.390.561 (R$ 0,90), com reserva de R$ 2.813.486 usada; set foi um mês forte e ajudou a repor reserva.\n\nVACÂNCIA: não consta no informe mensal; o gerencial de out/25 (p. 2) mostra set/25 em 3,89% física e 5,62% financeira (ago/25: 4,25% e 6,14%). Mesmo mês do ano anterior (set/24): o fundo não informa neste pacote (o gráfico começa em nov/24).\n\nINADIMPLÊNCIA (informe trimestral, % da receita do próprio imóvel): Joaquim Floriano 10,35%, Madison 0,83%, Bela Paulista 0,29%, Lagoa Corporate 0,02%; galpões e demais zero. PIB Sumaré sem receita (vago). Concentração (% da receita do fundo): Diogo Moreira 8,5%, Pouso Alegre 8,0%, Santa Cruz 7,3%, Mogi das Cruzes 6,4%.\n\nCONTRATOS, DÍVIDA, EMISSÕES: informe não traz vencimentos nem revisionais (o gerencial de out/25 traz; ver item seguinte). Nenhuma emissão de cotas (28.204.047 cotas, igual ao mês seguinte).\n\nCONCLUSÃO SIMPLES: fundo grande, pouco endividado e diversificado. O resultado do mês cobriu o rendimento, mas só porque houve lucro de venda; o aluguel puro já apenas empatava com R$ 1,00. Cerrado 9/13 (sem o P/VP do mês no pacote; critério 10 = 0 porque o recorrente ficou abaixo de 100%).",
+    "cerrado": "9/13",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1013346",
+     "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1036719"
+    ],
+    "origem": "especialista",
+    "autor": "Mosaico",
+    "semAviso": true
+   },
    "atualizadoEm": "2026-12-26T19:15:33.502Z",
-   "avisadoEm": "2026-12-26T19:19:33.521Z"
+   "avisadoEm": "2026-12-26T19:19:33.521Z",
+   "analisadoEm": "2026-12-28T22:32:08.867Z"
   },
   {
    "id": "RBVA11-fii-2026-07",
@@ -3576,9 +3729,9 @@
    "avisadoEm": "2026-12-26T19:19:33.315Z"
   }
  ],
- "atualizadoEm": "2026-12-28T22:30:35.268Z",
+ "atualizadoEm": "2026-12-28T22:32:08.867Z",
  "ultimaVarredura": {
-  "em": "2026-12-28T22:30:35.268Z",
+  "em": "2026-12-28T22:32:08.867Z",
   "ativos": 25,
   "falhas": []
  },
