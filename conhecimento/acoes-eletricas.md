@@ -122,3 +122,8 @@ Receita líquida regulatória 9M26 R$ 2.133,1 mi (+14,1%); Ebitda regulatório R
 - **Insiders (VLMO, jan-nov/2026):** nada relevante em CMIG4 e EGIE3 (sem venda de ações); ALUP4: venda de 63.900 units a R$ 39,90 (R$ 2,55 mi) por conselheiro ou vinculado em 09/10/2026.
 - **Correção:** o spot de R$ 100/MWh que citei é de dezembro (fonte não oficial); o PLD médio oficial do 3T26 foi R$ 129 (3T25: R$ 240-253).
 - **Pendem para o dono (pdfsParaODono):** CMIG4 ata de 03/12 (motivo da troca de presidente), fato de 27/05 (RBSE), art. 12; EGIE3 release 4T25, aviso de 11/12 e ata de 15/12, renúncia de conselheiro; ALUP4 fato de 04/12 e art. 12.
+
+## Diário 28/12/2026 (Faisca): ataque dos EUA a Cuba
+- Parecer em `pareceres/especialistas/guerra_cuba_acoes-eletricas_2026-12-28.md`: efeito **quase nulo** nas três no cenário base; o único canal real é juros no Brasil (petróleo → IPCA → Copom). Nenhuma mudança proposta de teto/consenso; preços de 23/12 estão 25% (CMIG4), 53% (EGIE3) e 65% (ALUP4) acima dos tetos.
+- Dívida por indexador [P: releases 3T26, PDFs locais]: Cemig 51% IPCA / 43% CDI / 6% US$ (derivativos de R$ 84,3 mi na Cemig D, cobertura NC); Engie 53,1% IPCA / 40,6% CDI / 6,3% TJLP, **sem dólar**, sem térmica a gás (só biomassa Ferrari 72,5 MW), TAG com *ship or pay* (Gasene 46% cesta IGP / 54% PPI americano); Alupar 61,5% IPCA / 22,0% CDI / 14,1% moeda estrangeira (projetos Peru/Colômbia/Chile com RAP em US$; variação cambial da TCE passa pelo resultado).
+- Sensibilidade a juro numa escalada: EGIE3 ≈ CMIG4 > ALUP4. Atenção: as páginas do release da Engie no PDF são a página impressa + 1.

@@ -176,3 +176,7 @@ Fontes primárias lidas hoje: relatórios gerenciais e informes mensais no Fundo
 - Dados abertos da CVM de FII (informe mensal/trimestral) já usados via Fundos.NET; VLMO e FRE são de companhias, não de FII. Ata de assembleia de CRI (Mega Moda) não está em nenhum dos dois: vai em pdfsParaODono.
 - Erro corrigido: no bash o /tmp não é o mesmo do Python no Windows; usar o scratchpad com caminho absoluto.
 
+
+### 28/12/2026 · Ataque dos EUA a Cuba: efeito nos 4 fundos de papel (parecer em `pareceres/especialistas/guerra_cuba_fii-papel_2026-12-28.md`)
+- Conclusão: quase não muda nada (nenhum devedor/imóvel ligado a Caribe/EUA; único item de turismo é o CRI Hilton Copacabana no KNCR11, 0,8% do PL, relatório nov/26 id 1407672). Caminho possível só via petróleo → IPCA (2 meses de atraso) → NTN-B/Selic; Brent fev/27 parado em US$ 90,77 (quadro Rigel, 06h41 BRT). Fundos.NET sem documento novo dos 4 em 28/12 (AFHI11 segue sem gerencial de nov). Consensos 5/2/3/0 mantidos; KNCR11 segue travado (1,017) e, num susto, fundo de CDI tende a ganhar procura, não a abrir.
+- Regra de bolso para choques: +0,2 p.p. de IPCA num mês ≈ +R$ 0,14/cota uma vez no HGCR11, +R$ 0,13 no AFHI11, +R$ 0,010 no KNSC11 (cálculo do Lastro: % do PL em IPCA × choque × VP nov/26); +1 p.p. na NTN-B ≈ −2,4% do VP no KNSC11 (duration 4,2) e até −2,7% no HGCR11 (prazo médio como teto). Pendência: peso oficial da gasolina no IPCA (SIDRA fora do ar em 28/12).
