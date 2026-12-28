@@ -101,8 +101,8 @@ function conferir(an, item, agoraISO) {
   const texto = limparTexto(an.texto, gerencial ? 5600 : 3000); if (!texto) erros.push('texto vazio ou longo');
   const advogado = an.advogado == null ? null : limparTexto(an.advogado, 1500);
   if (an.advogado != null && !advogado) erros.push('advogado longo');
-  const cerrado = an.cerrado == null || an.cerrado === '' ? null : String(an.cerrado).trim();
-  if (cerrado && !/^\d{1,2}\/(13|17)$/.test(cerrado)) erros.push('cerrado fora do formato x/17 ou x/13');
+  // cerrado fora do formato x/17 ou x/13 (ex.: "nao reavaliado") fica de fora, sem recusar a analise
+  const cerrado = /^\d{1,2}\/(13|17)$/.test(String(an.cerrado == null ? '' : an.cerrado).trim()) ? String(an.cerrado).trim() : null;
   const links = new Set((item.docs || []).flatMap(d => [d.link, d.linkCvm, d.pdf]).filter(Boolean));
   let fontes = (Array.isArray(an.fontes) ? an.fontes : []).filter(f => typeof f === 'string' && links.has(f)).slice(0, 8);
   if (!fontes.length) fontes = [...links].slice(0, 1);

@@ -11,7 +11,7 @@ const RAIZ = __dirname, PASTA = path.join(RAIZ, 'pareceres', 'especialistas', 'r
 const MESES = { jan: 1, fev: 2, mar: 3, abr: 4, mai: 5, jun: 6, jul: 7, ago: 8, set: 9, out: 10, nov: 11, dez: 12 };
 const ordem = it => { const m = /^(\w{3})\/(\d{4})$/.exec(it.rotulo || ''); return m ? m[2] + String(MESES[m[1]] || 0).padStart(2, '0') : String(it.detectadoEm || ''); };
 
-function publicar({ resultados, dados, arquivos, org, agoraISO = new Date().toISOString(), log = console.log }) {
+function publicar({ resultados, dados, arquivos, org, advogados = {}, agoraISO = new Date().toISOString(), log = console.log }) {
   const porId = new Map((resultados.itens || []).map(i => [i.id, i]));
   const novas = [], falhas = [];
   for (const [nome, an] of arquivos) {
@@ -21,6 +21,8 @@ function publicar({ resultados, dados, arquivos, org, agoraISO = new Date().toIS
     const e = G.especialistaDe(it.ticker, org);
     const item = { id: it.id, ticker: it.ticker, classe: it.classe, codinome: e ? e.codinome : null,
       docs: (it.docs || []).map(d => ({ tipo: d.tipo, link: d.link, linkCvm: d.linkCvm, pdf: G.urlPdf(d) })) };
+    // relatorio de FII so publica depois do contraponto do 06 (<TICKER>_advogado.json), regra da casa
+    if (it.classe === 'fiis' && !advogados[it.ticker]) { log(`${an.id}: aguardando o 06`); continue; }
     const r = G.conferir(an, item, agoraISO);
     if (r.erros.length) { falhas.push(`${an.id}: ${r.erros.join('; ')}`); continue; }
     r.analise.origem = 'especialista';
@@ -30,6 +32,7 @@ function publicar({ resultados, dados, arquivos, org, agoraISO = new Date().toIS
   const maisNovo = {};
   for (const { it } of novas) if (!maisNovo[it.ticker] || ordem(it) > ordem(maisNovo[it.ticker])) maisNovo[it.ticker] = it;
   for (const x of novas) if (maisNovo[x.it.ticker] !== x.it) x.an.semAviso = true;
+    else if (advogados[x.it.ticker] && !x.an.advogado) { const t = G.limparTexto(advogados[x.it.ticker], 1500); if (t) x.an.advogado = t; }
   const ids = new Set(novas.map(x => x.an.id));
   // tira o que o resultados.js ja copiou (mesma revisao em resultados.json)
   const antes = Array.isArray(dados.analisesResultados) ? dados.analisesResultados : [];
@@ -42,9 +45,11 @@ function publicar({ resultados, dados, arquivos, org, agoraISO = new Date().toIS
 
 if (require.main === module) {
   const ler = a => JSON.parse(fs.readFileSync(a, 'utf8'));
-  const arquivos = fs.readdirSync(PASTA).filter(f => /\.json$/.test(f)).map(f => { try { return [f, ler(path.join(PASTA, f))]; } catch (e) { return [f, null]; } });
+  const advogados = {};
+  for (const f of fs.readdirSync(PASTA).filter(f => /_advogado\.json$/.test(f))) { try { const a = ler(path.join(PASTA, f)); if (a && a.ticker && typeof a.advogado === 'string') advogados[a.ticker] = a.advogado; } catch (e) { } }
+  const arquivos = fs.readdirSync(PASTA).filter(f => /\.json$/.test(f) && !/_advogado\.json$/.test(f)).map(f => { try { return [f, ler(path.join(PASTA, f))]; } catch (e) { return [f, null]; } });
   const arqDados = path.join(RAIZ, 'carteira_dados.json');
-  const r = publicar({ resultados: ler(path.join(RAIZ, 'resultados.json')), dados: ler(arqDados), arquivos, org: ler(path.join(RAIZ, 'especialistas', 'org.json')) });
+  const r = publicar({ resultados: ler(path.join(RAIZ, 'resultados.json')), dados: ler(arqDados), arquivos, advogados, org: ler(path.join(RAIZ, 'especialistas', 'org.json')) });
   if (!process.argv.includes('--simular') && r.novas.length) fs.writeFileSync(arqDados, JSON.stringify(r.dados, null, 2) + '\n', 'utf8');
   process.exit(r.falhas.length && !r.novas.length ? 1 : 0);
 }

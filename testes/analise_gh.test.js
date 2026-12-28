@@ -56,11 +56,13 @@ test('AGH-04 conferir: normaliza, tira link de fora, so fontes do documento, so 
 });
 
 test('AGH-05 conferir: recusa id/ticker trocado, veredito ou acao fora da lista, texto longo, cerrado torto', () => {
-  const casos = [['id', 'OUTRO'], ['ticker', 'BTLG11'], ['veredito', 'COMPRAR'], ['acao', 'VENDER'], ['texto', 'x'.repeat(6000)], ['cerrado', '20/10'], ['resumoAviso', '']];
+  const casos = [['id', 'OUTRO'], ['ticker', 'BTLG11'], ['veredito', 'COMPRAR'], ['acao', 'VENDER'], ['texto', 'x'.repeat(6000)], ['resumoAviso', '']];
   for (const [k, v] of casos) { const an = boa(); an[k] = v; assert.ok(A.conferir(an, base, '2026-12-28T22:10:00Z').erros.length, k); }
   const curto = { ...base, classe: 'acoes', docs: [{ tipo: 'provento', link: 'https://www.rad.cvm.gov.br/x' }] };
   const an = boa(); an.id = curto.id; an.texto = 'y'.repeat(3500);
   assert.ok(A.conferir(an, curto, '2026-12-28T22:10:00Z').erros.length, 'comunicado: ate 3000');
+  const an3 = boa(); an3.cerrado = 'não reavaliado'; const r3 = A.conferir(an3, base, '2026-12-28T22:10:00Z');
+  assert.deepStrictEqual(r3.erros, []); assert.strictEqual(r3.analise.cerrado, undefined, 'cerrado fora do formato fica de fora');
   const an2 = boa(); an2.acao = 'levar ao comite';
   assert.strictEqual(A.conferir(an2, base, '2026-12-28T22:10:00Z').analise.acao, 'LEVAR AO COMITÊ');
 });
