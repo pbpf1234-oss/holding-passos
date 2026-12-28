@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "defaultMode": "dontAsk",
+    "allow": [
+      "Read(./**)",
+      "Glob",
+      "Grep",
+      "Agent",
+      "Task",
+      "Edit(./saida/analise_gh/**)",
+      "Write(./saida/analise_gh/**)"
+    ],
+    "deny": [
+      "Bash",
+      "PowerShell",
+      "WebFetch",
+      "WebSearch",
+      "NotebookEdit",
+      "Read(./.git/**)",
+      "Read(//proc/**)",
+      "Read(//etc/**)",
+      "Read(~/.claude/**)",
+      "Read(~/.config/**)",
+      "Read(./.pdfs/**/*_original.pdf)"
+    ]
+  },
+  "disableAllHooks": true
+}

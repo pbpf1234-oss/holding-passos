@@ -1,0 +1,205 @@
+name: Analise de documento novo pelo especialista (Claude no GitHub)
+
+# Decisao do dono, 28/12/2026 ("Chave sim, pelo GitHub"): quando o robo de resultados acha documento novo,
+# o especialista analisa na hora e a rodada seguinte do robo de resultados manda o aviso ja com a analise.
+# Seguranca (repositorio publico, PDF de fora):
+#  - fila: deterministica, sem IA e sem secret;
+#  - analisar: so a credencial do Claude, sem internet para a IA (sem Bash/WebFetch), so le a pasta do repositorio
+#    e so escreve em saida/analise_gh/; token do GitHub so de leitura e fora do disco;
+#  - gravar: sem a credencial do Claude; confere cada campo (analise_gh.js), roda valuation + validador e so entao grava.
+# Credencial (o dono cria e grava direto nos secrets do GitHub, nunca em chat ou log):
+#   CLAUDE_CODE_OAUTH_TOKEN (token da assinatura, "claude setup-token") ou ANTHROPIC_API_KEY (chave de API paga).
+
+on:
+  workflow_run:
+    workflows: ["Resultados e comunicados (CVM + Fundos.NET -> resultados.json + comunicados/ + ntfy)"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Opcional: ids de resultados.json separados por virgula (teste). Vazio = documentos novos."
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: analise-resultados
+  cancel-in-progress: false
+
+jobs:
+  fila:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      n: ${{ steps.fila.outputs.n }}
+      cred: ${{ steps.cred.outputs.cred }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Credencial do Claude gravada?
+        id: cred
+        env:
+          T1: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          T2: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "$T1$T2" ]; then echo "cred=1" >> "$GITHUB_OUTPUT"; else echo "cred=0" >> "$GITHUB_OUTPUT"; echo "::notice::Credencial do Claude ainda nao gravada (CLAUDE_CODE_OAUTH_TOKEN ou ANTHROPIC_API_KEY): a analise fica para o robo das 18h30."; fi
+
+      - name: Escolher documentos novos (sem IA)
+        id: fila
+        env:
+          ANALISE_IDS: ${{ github.event.inputs.ids }}
+        run: |
+          mkdir -p saida/analise_gh_in
+          node analise_gh.js fila saida/analise_gh_in/fila.json
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ steps.fila.outputs.n != '0' && steps.cred.outputs.cred == '1' }}
+        with:
+          name: fila
+          path: saida/analise_gh_in/fila.json
+          retention-days: 7
+
+  analisar:
+    needs: fila
+    if: ${{ needs.fila.outputs.n != '0' && needs.fila.outputs.cred == '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      LOCALAPPDATA: ${{ github.workspace }}/.pdfs
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: fila
+          path: saida/analise_gh_in
+
+      - name: Baixar e cortar os PDFs oficiais (sem IA, sem secret)
+        run: |
+          python -m pip install --quiet pypdf==7.4.2
+          PYTHON=python node analise_gh.js baixar saida/analise_gh_in/fila.json
+
+      - name: Instalar o Claude Code (versao fixa)
+        run: |
+          npm install -g @anthropic-ai/claude-code@2.1.358
+          echo "DISABLE_AUTOUPDATER=1" >> "$GITHUB_ENV"
+
+      - name: Especialista analisa (sem internet, sem comandos; so escreve em saida/analise_gh/)
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          mkdir -p saida/analise_gh
+          [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ] && unset ANTHROPIC_API_KEY
+          [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ] && unset CLAUDE_CODE_OAUTH_TOKEN
+          sed "s/{{DATA_ISO}}/$(TZ=America/Sao_Paulo date +%F)/g" prompts/analise_gh.md > "$RUNNER_TEMP/prompt.md"
+          claude -p --settings prompts/analise_gh_settings.json --max-turns 150 --output-format text < "$RUNNER_TEMP/prompt.md" | tail -n 40
+          ls -l saida/analise_gh
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: analises
+          path: saida/analise_gh/*.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+  gravar:
+    needs: [fila, analisar]
+    if: ${{ always() && needs.fila.outputs.n != '0' && needs.fila.outputs.cred == '1' }}
+    runs-on: windows-latest   # Windows PowerShell 5.1 para valuation.ps1 e validar_dados.ps1
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - name: Fim de linha e fuso iguais aos da base
+        shell: powershell
+        run: |
+          git config --global core.autocrlf true
+          tzutil /s "E. South America Standard Time"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: fila
+          path: ${{ runner.temp }}/fila
+
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: analises
+          path: ${{ runner.temp }}/analises
+
+      - name: Conferir, validar e publicar
+        id: gravar
+        shell: powershell
+        env:
+          FILA: ${{ runner.temp }}/fila/fila.json
+          ANALISES: ${{ runner.temp }}/analises
+        run: |
+          $ErrorActionPreference = 'Continue'
+          if (-not (Test-Path $env:ANALISES)) { New-Item -ItemType Directory $env:ANALISES | Out-Null }
+          git config user.name "analise-bot"
+          git config user.email "analise-bot@users.noreply.github.com"
+          node --test testes/analise_gh.test.js | Out-Null
+          if ($LASTEXITCODE -ne 0) { Write-Output '::error::testes do analise_gh.js falharam: nada foi gravado'; exit 1 }
+          $ok = $false
+          for ($i = 1; $i -le 4; $i++) {
+            git fetch -q origin main; git reset -q --hard origin/main
+            $saida = node analise_gh.js gravar $env:FILA $env:ANALISES
+            $saida | ForEach-Object { Write-Output $_ }
+            if ($LASTEXITCODE -ne 0) { Write-Output '::error::gravar falhou'; exit 1 }
+            $n = 0; if (($saida -join "`n") -match 'analises gravadas: (\d+)') { $n = [int]$Matches[1] }
+            if ($n -gt 0) {
+              try { & .\valuation.ps1 | Out-Null } catch { Write-Output '::error::valuation.ps1 falhou: nada foi publicado'; exit 1 }
+              try { $val = @(& .\validar_dados.ps1 -SemRelatorio) } catch { Write-Output '::error::validador quebrou: nada foi publicado'; exit 1 }
+              if ($LASTEXITCODE -ne 0 -or -not ($val -ccontains 'RESULTADO: ZERO DIVERGENCIAS')) { Write-Output '::error::validador reprovou: nada foi publicado'; exit 1 }
+            }
+            git add carteira_dados.json analise_gh_estado.json
+            $prontos = @(git diff --cached --name-only)
+            if (@($prontos | Where-Object { $_ -notin 'carteira_dados.json', 'analise_gh_estado.json' }).Count) { Write-Output '::error::arquivos inesperados'; exit 1 }
+            if (-not $prontos.Count) { $ok = $true; break }
+            git commit -q -m "Analise pelo GitHub: $n documento(s) novo(s)"
+            git push -q origin HEAD:main
+            if ($LASTEXITCODE -eq 0) { $ok = $true; break }
+            Start-Sleep 15
+          }
+          if (-not $ok) { Write-Output '::error::push falhou 4 vezes'; exit 1 }
+          "gravadas=$n" | Out-File -Append -Encoding utf8 $env:GITHUB_OUTPUT
+
+      - name: Mandar o aviso ja com a analise (roda o robo de resultados agora)
+        if: ${{ steps.gravar.outputs.gravadas != '0' && steps.gravar.outputs.gravadas != '' }}
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run resultados.yml -R ${{ github.repository }} --ref main

@@ -104,7 +104,7 @@
   }
 
   // Aviso do proprio app (Web Push). Chave PUBLICA do servidor (a privada so no secret VAPID_PRIVATE). Vazia = ainda nao gerada.
-  const VAPID_PUB = '';
+  const VAPID_PUB = 'BMlc-j01XkXecr6rcxGLgMqyWj8wDQW4GCjV0-09P2HpA_91PHq0HbnaPpAEfCZN1UVUAKY7dFA2wrUFHEudFC8';
   const PUSH_WF = 'push_inscricao.yml';
   // Pedido do aparelho (inscrever / cancelar / teste), cifrado com a chave do canal e entregue pela Action push_inscricao.yml
   async function pedirPush(pedido, chave, token, fetchFn) {
