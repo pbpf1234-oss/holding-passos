@@ -20,6 +20,8 @@
  *    P/VP <= 0,90, forca limitada a 0,50 se P/VP < 0,75 (pode ser risco, nao desconto) ; consenso.risco = alto = sem oportunidade (aguarda o Comite). Forca = maior (desconto, jacare) + 25% da menor.
  *    GRADUAL: ativo com oportunidade sobe no maximo 2/3 do espaco ate o teto por aporte (o resto fica para a rodada seguinte), nunca abaixo do que compraria sem oportunidade.
  *    Rotulo honesto: 'oportunidade' so onde a oportunidade AUMENTOU a compra (compara com o mesmo plano sem oportunidade); senao 'completar a meta'.
+ *    ORDEM INVERTIDA (dono, 29/12/2026, "Sim, pode inverter"): 1) piso da banda, 2) oportunidade ate o maximo da banda, 3) meta com o que sobrar
+ *    (antes a meta vinha antes da oportunidade e consumia quase todo aporte pequeno). O dinheiro da oportunidade conta para a meta da classe.
  *  - Rotulos: Nivel 1 (Abaixo do Teto) = preco <= preco-teto (acoes) / P/VP <= 1 ou teto Gordon (FIIs); Nivel 2 (Qualidade Plausivel) = acima do teto,
  *    mas com qualidade; modo estrito = so Nivel 1 e sobra em caixa.
  */
@@ -236,13 +238,14 @@
     }
     // ---------- verba por classe ----------
     const classes = inp.classes, byId = Object.fromEntries(classes.map(c => [c.id, c]));
-    // 1) PISO da banda; 2) completar a meta; 3) oportunidade acima da meta ate o maximo da banda (so classe com ativo em oportunidade)
+    // ORDEM (dono, 29/12/2026, "Sim, pode inverter"): 1) PISO da banda; 2) OPORTUNIDADE ate o maximo da banda (so classe com ativo em oportunidade);
+    // 3) META com o que sobrar. O dinheiro da oportunidade conta para a meta da classe (a meta so pede o que ainda falta depois dele).
     const need = {}, piso = {}, opCl = {}, extraOp = {}; let sumPiso = 0;
     for (const c of classes) {
       if (c.id === 'caixa') continue;
       need[c.id] = Math.max(0, c.meta / 100 * Tn - (clsVal[c.id] || 0));
       piso[c.id] = Math.min(need[c.id], Math.max(0, (c.min != null ? c.min : c.meta) / 100 * Tn - (clsVal[c.id] || 0))); sumPiso += piso[c.id];
-      const room = Math.max(0, (c.max != null ? c.max : c.meta) / 100 * Tn - (clsVal[c.id] || 0) - need[c.id]);
+      const room = Math.max(0, (c.max != null ? c.max : c.meta) / 100 * Tn - (clsVal[c.id] || 0) - piso[c.id]);   // espaco ate o maximo da banda, depois do piso
       const opps = ativos.filter(a => a.classe === c.id && fOp(a) > 0 && classificar(a).ok && (!inp.estrito || abaixoTeto(a)));
       // forca da classe = a maior entre a media (ponderada por qualidade x risco) das forcas dos elegiveis e METADE da maior forca individual:
       // FII quase sempre negocia abaixo do valor patrimonial, entao a media nao deixa a classe inteira virar "oportunidade" sozinha
@@ -253,9 +256,11 @@
     }
     const sPiso = sumPiso > investivel ? investivel / sumPiso : 1, restoPiso = investivel - sumPiso * sPiso;
     const faltaMeta = Object.values(need).reduce((q, x) => q + x, 0) > investivel + 0.5;   // verba nao cobre as metas: ai o piso decide a ordem
-    let sumRest = 0; for (const id in need) sumRest += need[id] - piso[id] + opCl[id];
-    const sRest = sumRest > restoPiso ? restoPiso / sumRest : 1;
-    const verba = {}; for (const id in need) { verba[id] = piso[id] * sPiso + (need[id] - piso[id] + opCl[id]) * sRest; extraOp[id] = opCl[id] * sRest; }
+    let sumOp = 0; for (const id in need) sumOp += opCl[id];
+    const sOp = sumOp > restoPiso ? restoPiso / sumOp : 1, restoOp = restoPiso - sumOp * sOp;
+    const metaRest = {}; let sumMeta = 0; for (const id in need) { metaRest[id] = Math.max(0, need[id] - piso[id] * sPiso - opCl[id] * sOp); sumMeta += metaRest[id]; }
+    const sMeta = sumMeta > restoOp ? restoOp / sumMeta : 1;
+    const verba = {}; for (const id in need) { verba[id] = piso[id] * sPiso + opCl[id] * sOp + metaRest[id] * sMeta; extraOp[id] = opCl[id] * sOp; }
     let sobra = investivel - Object.values(verba).reduce((s, x) => s + x, 0);
     const sobraCl = {};
     // banda Tijolo x Papel na composicao REAL pos-aporte: Papel <= 40% do bloco FIIs (= 2/3 do Tijolo); o excedente de Papel volta ao caixa

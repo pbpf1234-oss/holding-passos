@@ -196,10 +196,12 @@ async function carregarOportunidade() { try { const j = await getJSON('oportunid
 function opBox(P) { // resumo da oportunidade (motor_aporte.js -> auditoria.oportunidade); o app so mostra
   const o = P.auditoria && P.auditoria.oportunidade; if (!o || !o.ligada) return '';
   const at = (o.ativos || []).map(x => x.ticker);
-  return '<div class="alert info" style="margin-bottom:8px"><div><span>' + (at.length ? '<b>Oportunidades de hoje (dado oficial):</b> ' + esc(at.join(', ')) + '. Podem levar a classe acima da meta, até o máximo da banda; o dinheiro extra sai das classes que ficam abaixo da meta, sem sair da banda.' : 'Nenhuma oportunidade real hoje: o aporte completa as metas.') + (OPO ? '' : ' (dado de oportunidade não carregado)') + '</span></div></div>';
+  return '<div class="alert info" style="margin-bottom:8px"><div><span>' + (at.length ? '<b>Oportunidades de hoje (dado oficial):</b> ' + esc(at.join(', ')) + '. Entram logo depois do piso da banda, antes de completar as metas, e podem levar a classe acima da meta até o máximo da banda.' : 'Nenhuma oportunidade real hoje: o aporte completa as metas.') + (OPO ? '' : ' (dado de oportunidade não carregado)') + '</span></div></div>';
 }
-function plan(A) { // fonte unica: motor_aporte.js (pos-aporte: piso da banda, meta, oportunidade ate o maximo da banda); o app so renderiza
-  return MotorAporte.planoAporte({ ativos: ativosComCaixa(), classes: S.classes, fx: S.fx, settings: S.settings, aporte: A, estrito: !!S.settings.estrito, oportunidade: OPO });
+function plan(A, cx) { // fonte unica: motor_aporte.js (pos-aporte: piso da banda, oportunidade ate o maximo da banda, meta); o app so renderiza
+  // cx = saldo livre digitado na tela do aporte: vale ele e so ele (proventos em transito ainda nao recebidos nao entram na verba, 29/12/2026)
+  const at = cx == null ? ativosComCaixa() : S.ativos.map(a => a.id === 'CAIXA' ? { ...a, qtd: 1, preco: cx, precoVivo: null } : a.id === 'TRANSITO' ? { ...a, qtd: 0 } : a);
+  return MotorAporte.planoAporte({ ativos: at, classes: S.classes, fx: S.fx, settings: S.settings, aporte: A, estrito: !!S.settings.estrito, oportunidade: OPO });
 }
 // ───────────────────────── PROVENTOS v2 (proventos_eventos.json + ProvRegras) ─────────────────────────
 // Regra da casa (09/12/2026): DY, YoC, IR, texto de pagamento, classificação e texto do aviso vêm SÓ de proventos_regras.js
@@ -2237,7 +2239,7 @@ function calcular() {
   if (cx == null || cx < 0) { $('#aOut').innerHTML = '<div class="alert warn"><div><b>Digite o saldo livre na corretora (pode ser 0).</b></div></div>'; return; }
   if (Math.abs(cx - (caixaInformado() ? caixaInformado().valor : caixaServidor())) > 0.005) { S.settings.caixaReal = { valor: cx, em: today(), ts: new Date().toISOString(), base: caixaServidor(), rev: S.caixaRev || 0, ap: aparelhoId(), cid: 'cx-' + idAleatorio() }; envEnviar(); }
   S.settings.estrito = !!$('#aStr').checked; S.settings.aporte = A; S.settings.minNota = num($('#aMin').value) ?? 7; S.settings.capSetor = num($('#aCap').value) ?? 15; save();
-  const P = lastPlan = plan(A);
+  const P = lastPlan = plan(A, cx);
   const clRows = P.cl.map(x => `<tr><td>${esc(x.c.nome)}</td><td>${pc(x.pct)}</td><td style="color:var(--${stColor(x.st) === 'ok' ? 'ok' : stColor(x.st)})">${x.st === 'dentro' ? 'ok' : x.st}</td><td><b>${brl(x.apl)}</b></td><td>${pc(x.posPct)}</td></tr>`).join('');
   const comp = P.compras.length ? P.compras.map(c => {
     const a = c.a, sym = a.moeda === 'USD' ? 'US$' : 'R$', qtxt = a.nota1 ? brl(c.valor) : (c.frac ? nf(c.un, 4) : c.un) + ' un.';
