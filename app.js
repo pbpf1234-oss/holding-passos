@@ -1274,14 +1274,32 @@ async function carregarExterior() {
 const EXT_G = ['EUA', 'Desenvolvidos', 'Emergentes', 'Ouro', 'Outros', 'Sem composição'];
 const EXT_GN = { EUA: 'Estados Unidos', Desenvolvidos: 'Desenvolvidos (sem EUA)', Emergentes: 'Emergentes', Ouro: 'Ouro', Outros: 'Caixa e outros', 'Sem composição': 'Sem composição publicada' };
 const EXT_GC = { EUA: '#2f5bd3', Desenvolvidos: '#14a38b', Emergentes: '#e08a1e', Ouro: '#c9a227', Outros: '#94a3b8', 'Sem composição': '#cbd2dc' };
+// Setores (dono, 29/12/2026): classificacao GICS da carteira oficial da gestora (exterior.js, Rigel). So traducao para a tela; nada estimado.
+const GICS_PT = { 'Information Technology': 'Tecnologia', 'Financials': 'Financeiro', 'Industrials': 'Indústria', 'Health Care': 'Saúde', 'Consumer Discretionary': 'Consumo cíclico', 'Communication Services': 'Comunicação e internet', 'Consumer Staples': 'Consumo essencial', 'Energy': 'Energia (petróleo e gás)', 'Materials': 'Materiais e mineração', 'Utilities': 'Utilidades públicas (luz, água, gás)', 'Real Estate': 'Imobiliário' };
+const GICS_GPT = { 'Energy': 'Petróleo, gás e equipamentos de energia', 'Materials': 'Química, mineração, aço, papel e embalagens', 'Capital Goods': 'Bens de capital (máquinas, aviões, construção, defesa)', 'Commercial & Professional Services': 'Serviços comerciais e profissionais', 'Transportation': 'Transporte e logística',
+  'Automobiles & Components': 'Automóveis e autopeças', 'Consumer Durables & Apparel': 'Bens duráveis, roupas e luxo', 'Consumer Services': 'Hotéis, restaurantes e lazer', 'Consumer Discretionary Distribution & Retail': 'Varejo e comércio eletrônico',
+  'Consumer Staples Distribution & Retail': 'Supermercados e varejo essencial', 'Food, Beverage & Tobacco': 'Alimentos, bebidas e tabaco', 'Household & Personal Products': 'Produtos de casa e higiene',
+  'Health Care Equipment & Services': 'Equipamentos, planos e serviços de saúde', 'Pharmaceuticals, Biotechnology & Life Sciences': 'Farmacêuticas e biotecnologia',
+  'Banks': 'Bancos', 'Financial Services': 'Serviços financeiros (pagamentos, bolsas, gestoras)', 'Insurance': 'Seguros',
+  'Software & Services': 'Software e serviços de TI', 'Technology Hardware & Equipment': 'Hardware e equipamentos', 'Semiconductors & Semiconductor Equipment': 'Semicondutores (chips)',
+  'Telecommunication Services': 'Telecomunicações', 'Media & Entertainment': 'Mídia, entretenimento e internet', 'Utilities': 'Energia elétrica, água e gás',
+  'Equity Real Estate Investment Trusts (REITs)': 'REITs (fundos imobiliários)', 'Real Estate Management & Development': 'Incorporação e gestão imobiliária' };
+const EXT_SFORA = ['Caixa, futuros e outros', 'Sem setor na fonte'];
+const setPT = k => GICS_PT[k] || k, grpPT = k => GICS_GPT[k] || k;
 function extAgregar() {
   const ets = S.ativos.filter(a => a.classe === 'etfs' && vAt(a) > 0), P = (EXT && EXT.paises) || {};
   const grupoDe = c => (P[c] && P[c].grupo) || (c === 'OURO' ? 'Ouro' : 'Outros');
-  const out = { total: 0, g: {}, pais: {}, emp: {}, etfs: [], cobG: {} };
+  const out = { total: 0, g: {}, pais: {}, emp: {}, etfs: [], cobG: {}, set: {}, gi: {}, setFora: {} };
   for (const a of ets) {
     const v = vAt(a), C = EXT && EXT.etfs ? EXT.etfs[a.ticker] : null; out.total += v;
     const e = { tk: a.ticker, v, C, g: {} };
     if (!C) { out.g['Sem composição'] = (out.g['Sem composição'] || 0) + v; e.g['Sem composição'] = v; out.etfs.push(e); continue; }
+    if (C.tipo !== 'ouro') {   // setor: totais do ETF inteiro (C.setores fecha 100% com caixa e "sem setor"); ouro fica fora (nao e setor de acoes)
+      const SE = C.setores && typeof C.setores === 'object' ? C.setores : null;
+      if (!SE) out.setFora['Sem setor na fonte'] = (out.setFora['Sem setor na fonte'] || 0) + v;
+      else { for (const [k, w] of Object.entries(SE)) { const rr = v * (+w || 0) / 100; if (EXT_SFORA.includes(k) || k === 'Ouro') out.setFora[k] = (out.setFora[k] || 0) + rr; else out.set[k] = (out.set[k] || 0) + rr; }
+        for (const [k, w] of Object.entries(C.gruposInd || {})) out.gi[k] = (out.gi[k] || 0) + v * (+w || 0) / 100; }
+    }
     const paises = C.tipo === 'ouro' ? { OURO: 100 } : (C.paises || {});
     for (const [c, w] of Object.entries(paises)) {
       const r = v * w / 100, g = grupoDe(c);
@@ -1290,6 +1308,7 @@ function extAgregar() {
     }
     for (const m of C.empresas || []) {
       const r = v * m.peso / 100, x = out.emp[m.k] || (out.emp[m.k] = { k: m.k, tk: m.tk, nome: m.nome, pais: m.pais, g: grupoDe(m.pais), v: 0, etfs: [] });
+      if (!x.setor && m.setor) { x.setor = m.setor; x.grupoInd = m.grupoInd || null; }
       x.v += r; if (!x.etfs.includes(a.ticker)) x.etfs.push(a.ticker); x.porEtf = x.porEtf || {}; x.porEtf[a.ticker] = (x.porEtf[a.ticker] || 0) + r;
     }
     out.etfs.push(e);
@@ -1314,6 +1333,30 @@ function extEmpresasHTML(X, filtro, titulo) {
 }
 const EXT_REG = ['EUA', 'Desenvolvidos', 'Emergentes'];
 // Consolidado de todo o exterior: a mesma empresa em mais de um ETF já vem somada (chave "k" em extAgregar)
+function extSetoresCardHTML(X) {
+  const sv = Object.values(X.set).reduce((s, v) => s + v, 0); if (!(sv > 0)) return '<div class="card"><h2>Ações no exterior por setor</h2><p class="sm mut">sem dado: a composição publicada ainda não traz o setor das empresas.</p></div>';
+  const fora = Object.entries(X.setFora).filter(([, v]) => v > 0.005).map(([k, v]) => esc(k === 'Ouro' ? 'Ouro' : k) + ' ' + brl(v)).join(' · ');
+  const cl = X.etfs.filter(e => e.C && e.C.tipo !== 'ouro').map(e => esc(e.tk) + ' ' + (Number.isFinite(+e.C.coberturaSetor) ? pc(+e.C.coberturaSetor) : 'sem dado')).join(' · ');
+  return `<div class="card"><div class="row sp"><h2 style="margin:0">Ações no exterior por setor</h2><span class="sm mut">${brl(sv)}</span></div>
+    <p class="sm mut" style="margin:6px 0 4px">Todas as regiões juntas (EUA, desenvolvidos e emergentes). Toque num setor para ver os grupos e as empresas, da maior para a menor.</p><div id="dnExtS"></div>
+    <p class="sm mut">% = peso nas suas ações no exterior. Setor pela classificação GICS da carteira oficial de cada gestora (cobertura por ETF: ${cl}).${fora ? ' Fora dos setores: ' + fora + ' (ouro e caixa ficam à parte).' : ''}</p></div>`;
+}
+function extSetorItens(X) { const L = Object.entries(X.set).filter(([, v]) => v > 0.004).sort((a, b) => b[1] - a[1]); return L.map(([k, v], i) => ({ k, nome: setPT(k), val: v, cor: PAL_AT[i % PAL_AT.length], ic: 'etfs' })); }
+function extSetorHTML(X, setor) {
+  const sv = Object.values(X.set).reduce((s, v) => s + v, 0), v = X.set[setor] || 0, gi = extNav.gi || null;
+  const G = Object.entries(X.gi).filter(([k, x]) => k.split(' | ')[0] === setor && x > 0.004).map(([k, x]) => [k.split(' | ').slice(1).join(' | '), x]).sort((a, b) => b[1] - a[1]);
+  const grp = G.length > 1 ? `<div class="card"><h2>Grupos dentro de ${esc(setPT(setor))}</h2><div class="legs">${G.map(([k, x]) => `<button class="alr${gi === k ? ' on' : ''}" data-extgi="${esc(k)}"><span class="alr-n"><b>${esc(grpPT(k))}</b><span class="ext-bar" style="margin-top:4px"><i style="width:${(x / (v || 1) * 100).toFixed(2)}%;background:var(--em)"></i></span></span><span class="alr-v"><b>${pc(x / (v || 1) * 100)}</b><small>${brl(x)}</small></span></button>`).join('')}</div>
+    <p class="sm mut">% = peso dentro do setor. ${gi ? 'Mostrando só ' + esc(grpPT(gi)) + ': toque de novo para ver o setor inteiro.' : 'Toque num grupo para filtrar as empresas.'}</p></div>` : '';
+  const L = Object.values(X.emp).filter(m => m.setor === setor && (!gi || m.grupoInd === gi)).sort((a, b) => b.v - a.v), vis = L.slice(0, extNav.nAll), cob = L.reduce((s, m) => s + m.v, 0);
+  const base = gi ? (X.gi[setor + ' | ' + gi] || 0) : v;
+  const emp = L.length ? `<div class="card"><div class="row sp"><h2 style="margin:0">Empresas${gi ? ' · ' + esc(grpPT(gi)) : ''}</h2><span class="sm mut">${L.length} empresa${L.length > 1 ? 's' : ''}</span></div>
+    <div class="ativos" style="margin-top:8px">${vis.map((m, i) => `<div class="ativo" data-emp="${esc(m.k)}" role="button" tabindex="0"><span class="ext-n">${i + 1}</span>${extLogo(m)}<div class="at-l"><div class="at-t"><b>${esc(m.tk || m.nome)}</b><span class="at-p">${esc(((EXT.paises || {})[m.pais] || {}).nome || m.pais || '')}</span></div><div class="at-s">${esc(m.nome)} · ${esc(grpPT(m.grupoInd || ''))} · via ${m.etfs.map(esc).join(', ')}</div></div>
+      <div class="at-r"><b>${pc(sv ? m.v / sv * 100 : 0)}</b><span class="sm mut">${brl(m.v)}</span></div></div>`).join('')}</div>
+    <div class="row" style="gap:8px;margin-top:8px">${L.length > vis.length ? `<button class="btn ghost sm" data-extmais style="flex:1">Ver mais ${Math.min(50, L.length - vis.length)}</button>` : ''}${extNav.nAll > 10 ? '<button class="btn ghost sm" data-extmenos style="flex:1">Ver só as 10 maiores</button>' : ''}</div>
+    <p class="sm mut">% = peso nas suas ações no exterior. As empresas listadas pelas gestoras somam ${pc(base ? Math.min(100, cob / base * 100) : 0)} ${gi ? 'deste grupo' : 'deste setor'} (${brl(cob)} de ${brl(base)}); o resto são empresas menores fora da lista publicada.</p></div>`
+    : '<div class="card"><p class="sm mut">sem dado: a lista publicada não traz empresas deste setor.</p></div>';
+  return `<div class="card"><h2>${esc(setPT(setor))}</h2><p class="sm mut" style="margin:-4px 0 0">${brl(v)} · ${pc(sv ? v / sv * 100 : 0)} das suas ações no exterior</p></div>` + grp + emp;
+}
 function extConsolidadoHTML(X) {
   const T = X.total || 1, acoesV = EXT_REG.reduce((s, g) => s + (X.g[g] || 0), 0);
   const reg = EXT_REG.filter(g => X.g[g] > 0).map(g => `<button class="alr" data-extr="${g}"><i style="background:${EXT_GC[g]}"></i><span class="alr-n"><b>${esc(EXT_GN[g])}</b><span class="ext-bar" style="margin-top:4px"><i style="width:${(X.g[g] / (acoesV || 1) * 100).toFixed(2)}%;background:${EXT_GC[g]}"></i></span></span><span class="alr-v"><b>${pc(X.g[g] / T * 100)}</b><small>${brl(X.g[g])}</small></span></button>`).join('');
@@ -1330,7 +1373,8 @@ function extConsolidadoHTML(X) {
     <div class="card"><div class="row sp"><h2 style="margin:0">Empresas</h2><span class="sm mut">${E.length} empresas</span></div>
       <div class="ativos" style="margin-top:8px">${eVis.map((m, i) => `<div class="ativo" data-emp="${esc(m.k)}" role="button" tabindex="0"><span class="ext-n">${i + 1}</span>${extLogo(m)}<div class="at-l"><div class="at-t"><b>${esc(m.tk || m.nome)}</b><span class="at-p">${esc(((EXT.paises || {})[m.pais] || {}).nome || m.pais || '')}</span></div><div class="at-s">${esc(m.nome)}${m.etfs.length > 1 ? ' · em ' + m.etfs.map(esc).join(', ') : ''}</div></div><div class="at-r"><b>${pc(m.v / T * 100)}</b><span class="sm mut">${brl(m.v)}</span></div></div>`).join('')}</div>
       <div class="row" style="gap:8px;margin-top:8px">${E.length > eVis.length ? `<button class="btn ghost sm" data-extmais style="flex:1">Ver mais ${Math.min(50, E.length - eVis.length)}</button>` : ''}${extNav.nAll > 10 ? '<button class="btn ghost sm" data-extmenos style="flex:1">Ver só as 10 maiores</button>' : ''}</div>
-      <p class="sm mut">Mesma empresa em mais de um ETF aparece uma vez, somada. A composição publicada pelas gestoras lista empresas que somam ${pc(acoesV ? cobE / acoesV * 100 : 0)} das suas ações no exterior (${brl(cobE)} de ${brl(acoesV)}); o resto são empresas menores fora da lista publicada. ${porEtf ? 'Por ETF: ' + porEtf + '.' : ''}</p></div>`;
+      <p class="sm mut">Mesma empresa em mais de um ETF aparece uma vez, somada. A composição publicada pelas gestoras lista empresas que somam ${pc(acoesV ? cobE / acoesV * 100 : 0)} das suas ações no exterior (${brl(cobE)} de ${brl(acoesV)}); o resto são empresas menores fora da lista publicada. ${porEtf ? 'Por ETF: ' + porEtf + '.' : ''}</p></div>
+    ${extSetoresCardHTML(X)}`;
 }
 // níveis: Exterior (ações no exterior × ouro × outros) → Ações no exterior (EUA/Desenv./Emerg.) → região (países) → país (empresas)
 function pExt(box) {
@@ -1352,6 +1396,10 @@ function pExt(box) {
       <p class="sm mut" style="margin:0 4px 12px">Composição oficial: ${fontes}. Países por ${esc(EXT.classificacao || '—')}.</p>`;
     dnMontar('dnExt', itens, { titulo: 'Exterior', sub: pc(X.total / (resumo().total || 1) * 100) + ' da carteira' });
     bindDn('dnExt', itens, k => extIr(k, null));
+    { const iS = extSetorItens(X); if (iS.length && $('#dnExtS', box)) { dnMontar('dnExtS', iS, { titulo: 'Setores', total: iS.reduce((s2, x) => s2 + x.val, 0) }); bindDn('dnExtS', iS, k => { extNav.gi = null; extNav.nAll = 10; extIr('SETOR', k); }); } }
+  } else if (g === 'SETOR') {
+    box.innerHTML = voltar('Exterior', X.set[extNav.p] || 0) + extSetorHTML(X, extNav.p);
+    $$('[data-extgi]', box).forEach(b2 => b2.onclick = () => { extNav.gi = extNav.gi === b2.dataset.extgi ? null : b2.dataset.extgi; extNav.nAll = 10; pExt(box); });
   } else if (g === 'ACOES') {
     const itens = EXT_REG.filter(r => X.g[r] > 0.004).map(r => ({ k: r, nome: EXT_GN[r], val: X.g[r], cor: EXT_GC[r], ic: r === 'EUA' ? 'acoes' : 'etfs' }));
     box.innerHTML = voltar('Exterior', acoesV) + `<div class="card"><h2>Ações no exterior por região</h2><p class="sm mut" style="margin:-4px 0 4px">Toque numa região para ver os países e as empresas.</p><div id="dnExtR"></div></div>`
