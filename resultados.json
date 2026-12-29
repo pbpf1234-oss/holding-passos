@@ -587,7 +587,62 @@
   "rad:1604856v2": "2026-12-28",
   "rad:1605020v1": "2026-12-28",
   "rad:1605054v2": "2026-12-28",
-  "fnet:1421822": "2026-12-28"
+  "fnet:1421822": "2026-12-28",
+  "rad:1605223v1": "2026-12-29",
+  "fnet:1084892": "2026-12-29",
+  "fnet:1091252": "2026-12-29",
+  "fnet:1116010": "2026-12-29",
+  "fnet:1119129": "2026-12-29",
+  "fnet:1137467": "2026-12-29",
+  "fnet:1137655": "2026-12-29",
+  "fnet:1164642": "2026-12-29",
+  "fnet:1166275": "2026-12-29",
+  "fnet:1189521": "2026-12-29",
+  "fnet:1196257": "2026-12-29",
+  "fnet:1199413": "2026-12-29",
+  "fnet:1200514": "2026-12-29",
+  "fnet:1218341": "2026-12-29",
+  "fnet:1222377": "2026-12-29",
+  "fnet:1246185": "2026-12-29",
+  "fnet:1250325": "2026-12-29",
+  "fnet:1287331": "2026-12-29",
+  "fnet:1287666": "2026-12-29",
+  "fnet:1316896": "2026-12-29",
+  "fnet:1320853": "2026-12-29",
+  "fnet:1321556": "2026-12-29",
+  "fnet:1348101": "2026-12-29",
+  "fnet:1352318": "2026-12-29",
+  "fnet:1381945": "2026-12-29",
+  "fnet:1384727": "2026-12-29",
+  "fnet:1386269": "2026-12-29",
+  "fnet:1407802": "2026-12-29",
+  "fnet:1413833": "2026-12-29",
+  "fnet:1073787": "2026-12-29",
+  "fnet:1098045": "2026-12-29",
+  "fnet:1124349": "2026-12-29",
+  "fnet:1150560": "2026-12-29",
+  "fnet:1150660": "2026-12-29",
+  "fnet:1151566": "2026-12-29",
+  "fnet:1168454": "2026-12-29",
+  "fnet:1168455": "2026-12-29",
+  "fnet:1177309": "2026-12-29",
+  "fnet:1204285": "2026-12-29",
+  "fnet:1204287": "2026-12-29",
+  "fnet:1204289": "2026-12-29",
+  "fnet:1207993": "2026-12-29",
+  "fnet:1235528": "2026-12-29",
+  "fnet:1272139": "2026-12-29",
+  "fnet:1272490": "2026-12-29",
+  "fnet:1305804": "2026-12-29",
+  "fnet:1336016": "2026-12-29",
+  "fnet:1337920": "2026-12-29",
+  "fnet:1338099": "2026-12-29",
+  "fnet:1338219": "2026-12-29",
+  "fnet:1354514": "2026-12-29",
+  "fnet:1365804": "2026-12-29",
+  "fnet:1397200": "2026-12-29",
+  "fnet:1402624": "2026-12-29",
+  "fnet:1409268": "2026-12-29"
  },
  "ultimoInforme": {
   "RBVA11": {
@@ -649,9 +704,895 @@
    "vpCota": 10.540281,
    "pl": 1730814141.48,
    "dyMes": 0
+  },
+  "HGCR11": {
+   "competencia": "2026-11",
+   "vpCota": 98.7373727810666,
+   "pl": 1522343279.7,
+   "dyMes": 0.010137
   }
  },
  "itens": [
+  {
+   "id": "HGCR11-fii-2026-11",
+   "ticker": "HGCR11",
+   "classe": "fiis",
+   "periodo": "2026-11",
+   "rotulo": "nov/2026",
+   "detectadoEm": "2026-12-29T16:52:17.959Z",
+   "docs": [
+    {
+     "chave": "fnet:1407802",
+     "tipo": "relatorio",
+     "nome": "Relatório gerencial",
+     "assunto": "Referência nov/2026",
+     "entregaEm": "2026-12-10T19:40:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407802&cvm=true",
+     "texto": "resultados_textos/HGCR11-fii-2026-11__fnet_1407802.txt"
+    },
+    {
+     "chave": "fnet:1413833",
+     "tipo": "informe_mensal",
+     "nome": "Informe mensal (CVM)",
+     "assunto": "Competência nov/2026",
+     "entregaEm": "2026-12-15T20:04:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1413833&cvm=true",
+     "numeros": {
+      "competencia": "2026-11-30",
+      "pl": 1522343279.7,
+      "cotas": 15418106,
+      "vpCota": 98.7373727810666,
+      "rentPatrimonial": 0.000932,
+      "dyMes": 0.010137,
+      "rentTotal": 0.011069,
+      "cotistas": 103804,
+      "ativo": 1538688550.16,
+      "preco": 89.12
+     }
+    }
+   ],
+   "leitura": [
+    "Valor patrimonial: R$ 98,74 por cota (+1,12% vs. out/2026)",
+    "P/VP 0,90 com a cota a R$ 89,12 (abaixo do patrimonial)",
+    "Rendimento distribuído no mês: 1,01% sobre o patrimônio",
+    "Variação patrimonial no mês: 0,09%",
+    "Patrimônio líquido: R$ 1.522,3 mi · 103.804 cotistas",
+    "O Fundo tem por objeto proporcionar a seus cotistas a valorização e a rentabilidade de suas cotas no longo prazo, conforme a política de investimentos do Fundo, preponderantemente pelo investimento nos Ativos (conforme definidos no artigo 6º do Regulamento), buscando o aumento do valor…",
+    "HGCR11 – High Grade Misto (Inflação e CDI +)",
+    "Em novembro, o Fundo apresentou um resultado distribuível de R$ 0,96/cota, sem impactos não recorrentes relevantes no período, e anunciou a distribuição de rendimentos de R$ 1,00/cota, a ser pago aos cotistas em 14 de dezembro de 2026."
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null,
+   "atualizadoEm": "2026-12-29T16:52:17.959Z",
+   "numeros": {
+    "competencia": "2026-11-30",
+    "pl": 1522343279.7,
+    "cotas": 15418106,
+    "vpCota": 98.7373727810666,
+    "rentPatrimonial": 0.000932,
+    "dyMes": 0.010137,
+    "rentTotal": 0.011069,
+    "cotistas": 103804,
+    "ativo": 1538688550.16,
+    "preco": 89.12
+   }
+  },
+  {
+   "id": "HGCR11-fii-2026-10",
+   "ticker": "HGCR11",
+   "classe": "fiis",
+   "periodo": "2026-10",
+   "rotulo": "out/2026",
+   "detectadoEm": "2026-12-29T16:52:17.959Z",
+   "docs": [
+    {
+     "chave": "fnet:1384727",
+     "tipo": "relatorio",
+     "nome": "Relatório gerencial",
+     "assunto": "Referência out/2026",
+     "entregaEm": "2026-11-13T18:39:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1384727&cvm=true",
+     "texto": "resultados_textos/HGCR11-fii-2026-10__fnet_1384727.txt"
+    },
+    {
+     "chave": "fnet:1386269",
+     "tipo": "informe_mensal",
+     "nome": "Informe mensal (CVM)",
+     "assunto": "Competência out/2026",
+     "entregaEm": "2026-11-13T23:01:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1386269&cvm=true",
+     "numeros": {
+      "competencia": "2026-10-30",
+      "pl": 1505507047.73,
+      "cotas": 15418106,
+      "vpCota": 97.6453948189226,
+      "rentPatrimonial": -0.009961,
+      "dyMes": 0.010139,
+      "rentTotal": 0.000178,
+      "cotistas": 103517,
+      "ativo": 1522044361.94,
+      "preco": 89.12
+     }
+    }
+   ],
+   "leitura": [
+    "Valor patrimonial: R$ 97,65 por cota (-1,00% vs. set/2026)",
+    "P/VP 0,91 com a cota a R$ 89,12 (abaixo do patrimonial)",
+    "Rendimento distribuído no mês: 1,01% sobre o patrimônio",
+    "Variação patrimonial no mês: -1,00%",
+    "Patrimônio líquido: R$ 1.505,5 mi · 103.517 cotistas",
+    "O Fundo tem por objeto proporcionar a seus cotistas a valorização e a rentabilidade de suas cotas no longo prazo, conforme a política de investimentos do Fundo, preponderantemente pelo investimento nos Ativos (conforme definidos no artigo 6º do Regulamento), buscando o aumento do valor…",
+    "HGCR11 – High Grade Misto (Inflação e CDI +)",
+    "No mês de outubro de 2026, o Fundo apresentou um resultado distribuível de R$ 1,07/cota, com impacto não recorrente de vendas e resgate antecipado de ativos, abaixo detalhados, e anunciou a distribuição de rendimentos de R$ 1,00/cota, a ser pago aos cotistas no dia 16 de novembro de 2026."
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null,
+   "atualizadoEm": "2026-12-29T16:52:17.959Z",
+   "numeros": {
+    "competencia": "2026-10-30",
+    "pl": 1505507047.73,
+    "cotas": 15418106,
+    "vpCota": 97.6453948189226,
+    "rentPatrimonial": -0.009961,
+    "dyMes": 0.010139,
+    "rentTotal": 0.000178,
+    "cotistas": 103517,
+    "ativo": 1522044361.94,
+    "preco": 89.12
+   }
+  },
+  {
+   "id": "HGCR11-fii-2026-09",
+   "ticker": "HGCR11",
+   "classe": "fiis",
+   "periodo": "2026-09",
+   "rotulo": "set/2026",
+   "detectadoEm": "2026-12-29T16:52:17.959Z",
+   "docs": [
+    {
+     "chave": "fnet:1348101",
+     "tipo": "relatorio",
+     "nome": "Relatório gerencial",
+     "assunto": "Referência set/2026",
+     "entregaEm": "2026-10-13T19:26:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1348101&cvm=true",
+     "texto": "resultados_textos/HGCR11-fii-2026-09__fnet_1348101.txt"
+    },
+    {
+     "chave": "fnet:1352318",
+     "tipo": "informe_mensal",
+     "nome": "Informe mensal (CVM)",
+     "assunto": "Competência set/2026",
+     "entregaEm": "2026-10-15T17:57:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1352318&cvm=true",
+     "numeros": {
+      "competencia": "2026-09-30",
+      "pl": 1520653870.85,
+      "cotas": 15418106,
+      "vpCota": 98.6277997342864,
+      "rentPatrimonial": 0.00807,
+      "dyMes": 0.010221,
+      "rentTotal": 0.018291,
+      "cotistas": 100853,
+      "ativo": 1537149690.87,
+      "preco": 89.12
+     }
+    },
+    {
+     "chave": "fnet:1381945",
+     "tipo": "informe_trimestral",
+     "nome": "Informe trimestral (CVM)",
+     "assunto": "Referência 30/09/2026",
+     "entregaEm": "2026-11-13T11:40:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1381945&cvm=true"
+    }
+   ],
+   "leitura": [
+    "Valor patrimonial: R$ 98,63 por cota (+0,81% vs. ago/2026)",
+    "P/VP 0,90 com a cota a R$ 89,12 (abaixo do patrimonial)",
+    "Rendimento distribuído no mês: 1,02% sobre o patrimônio",
+    "Variação patrimonial no mês: 0,81%",
+    "Patrimônio líquido: R$ 1.520,7 mi · 100.853 cotistas",
+    "O Fundo tem por objeto proporcionar a seus cotistas a valorização e a rentabilidade de suas cotas no longo prazo, conforme a política de investimentos do Fundo, preponderantemente pelo investimento nos Ativos (conforme definidos no artigo 6º do Regulamento), buscando o aumento do valor…",
+    "HGCR11 – High Grade Misto (Inflação e CDI +)",
+    "No mês de setembro de 2026, o Fundo apresentou um resultado distribuível de R$ 1,02/cota, com impacto não recorrente de vendas de ativos e de recebimento de prêmio, abaixo detalhados, e anunciou a distribuição de rendimentos de R$ 1,00/cota, a ser pago aos cotistas no dia 15 de outubro de 2026."
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null,
+   "atualizadoEm": "2026-12-29T16:52:17.959Z",
+   "numeros": {
+    "competencia": "2026-09-30",
+    "pl": 1520653870.85,
+    "cotas": 15418106,
+    "vpCota": 98.6277997342864,
+    "rentPatrimonial": 0.00807,
+    "dyMes": 0.010221,
+    "rentTotal": 0.018291,
+    "cotistas": 100853,
+    "ativo": 1537149690.87,
+    "preco": 89.12
+   }
+  },
+  {
+   "id": "HGCR11-fii-2026-08",
+   "ticker": "HGCR11",
+   "classe": "fiis",
+   "periodo": "2026-08",
+   "rotulo": "ago/2026",
+   "detectadoEm": "2026-12-29T16:52:17.959Z",
+   "docs": [
+    {
+     "chave": "fnet:1316896",
+     "tipo": "relatorio",
+     "nome": "Relatório gerencial",
+     "assunto": "Referência ago/2026",
+     "entregaEm": "2026-09-11T20:06:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1316896&cvm=true",
+     "texto": "resultados_textos/HGCR11-fii-2026-08__fnet_1316896.txt"
+    },
+    {
+     "chave": "fnet:1321556",
+     "tipo": "informe_mensal",
+     "nome": "Informe mensal (CVM)",
+     "assunto": "Competência ago/2026",
+     "entregaEm": "2026-09-15T20:32:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1321556&cvm=true",
+     "numeros": {
+      "competencia": "2026-08-31",
+      "pl": 1508480185.02,
+      "cotas": 15418106,
+      "vpCota": 97.8382289640504,
+      "rentPatrimonial": 0.003784,
+      "dyMes": 0.01026,
+      "rentTotal": 0.014044,
+      "cotistas": 100918,
+      "ativo": 1524909226.04,
+      "preco": 89.12
+     }
+    }
+   ],
+   "leitura": [
+    "Valor patrimonial: R$ 97,84 por cota (+0,45% vs. jul/2026)",
+    "P/VP 0,91 com a cota a R$ 89,12 (abaixo do patrimonial)",
+    "Rendimento distribuído no mês: 1,03% sobre o patrimônio",
+    "Variação patrimonial no mês: 0,38%",
+    "Patrimônio líquido: R$ 1.508,5 mi · 100.918 cotistas",
+    "O Fundo tem por objeto proporcionar a seus cotistas a valorização e a rentabilidade de suas cotas no longo prazo, conforme a política de investimentos do Fundo, preponderantemente pelo investimento nos Ativos (conforme definidos no artigo 6º do Regulamento), buscando o aumento do valor…",
+    "Focus indica IPCA de 5,01% em 2026 e 4,28% em 2027, ambos acima da meta, com expectativa do mercado de Selic de 13,75% ao fim deste ano.",
+    "HGCR11 – High Grade Misto (Inflação e CDI +)"
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null,
+   "atualizadoEm": "2026-12-29T16:52:17.959Z",
+   "numeros": {
+    "competencia": "2026-08-31",
+    "pl": 1508480185.02,
+    "cotas": 15418106,
+    "vpCota": 97.8382289640504,
+    "rentPatrimonial": 0.003784,
+    "dyMes": 0.01026,
+    "rentTotal": 0.014044,
+    "cotistas": 100918,
+    "ativo": 1524909226.04,
+    "preco": 89.12
+   }
+  },
+  {
+   "id": "HGCR11-fii-2026-07",
+   "ticker": "HGCR11",
+   "classe": "fiis",
+   "periodo": "2026-07",
+   "rotulo": "jul/2026",
+   "detectadoEm": "2026-12-29T16:52:17.959Z",
+   "docs": [
+    {
+     "chave": "fnet:1287331",
+     "tipo": "relatorio",
+     "nome": "Relatório gerencial",
+     "assunto": "Referência jul/2026",
+     "entregaEm": "2026-08-12T19:42:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1287331&cvm=true",
+     "texto": "resultados_textos/HGCR11-fii-2026-07__fnet_1287331.txt"
+    },
+    {
+     "chave": "fnet:1320853",
+     "tipo": "informe_mensal",
+     "nome": "Informe mensal (CVM)",
+     "assunto": "Competência jul/2026",
+     "entregaEm": "2026-09-15T17:41:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1320853&cvm=true",
+     "numeros": {
+      "competencia": "2026-07-31",
+      "pl": 1501746013.56,
+      "cotas": 15418106,
+      "vpCota": 97.4014586201444,
+      "rentPatrimonial": -0.000697,
+      "dyMes": 0.01026,
+      "rentTotal": 0.009563,
+      "cotistas": 104326,
+      "ativo": 1518280843.95,
+      "preco": 89.12
+     }
+    }
+   ],
+   "leitura": [
+    "Valor patrimonial: R$ 97,40 por cota (-0,07% vs. jun/2026)",
+    "P/VP 0,91 com a cota a R$ 89,12 (abaixo do patrimonial)",
+    "Rendimento distribuído no mês: 1,03% sobre o patrimônio",
+    "Variação patrimonial no mês: -0,07%",
+    "Patrimônio líquido: R$ 1.501,7 mi · 104.326 cotistas",
+    "O Fundo tem por objeto proporcionar a seus cotistas a valorização e a rentabilidade de suas cotas no longo prazo, conforme a política de investimentos do Fundo, preponderantemente pelo investimento nos Ativos (conforme definidos no artigo 6º do Regulamento), buscando o aumento do valor…",
+    "As expectativas para 2026 apuradas pelo Relatório Focus seguem em 5,03%, acima do teto da meta de 4,5%, e o IPCAacumulado em 12 meses atingiu 4,64%",
+    "Entre os fundos de papel, CRIs (-0,0%) e FoFs (-0,8%) tiveram contribuição marginal."
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null,
+   "atualizadoEm": "2026-12-29T16:52:17.959Z",
+   "numeros": {
+    "competencia": "2026-07-31",
+    "pl": 1501746013.56,
+    "cotas": 15418106,
+    "vpCota": 97.4014586201444,
+    "rentPatrimonial": -0.000697,
+    "dyMes": 0.01026,
+    "rentTotal": 0.009563,
+    "cotistas": 104326,
+    "ativo": 1518280843.95,
+    "preco": 89.12
+   }
+  },
+  {
+   "id": "HGCR11-fii-2026-06",
+   "ticker": "HGCR11",
+   "classe": "fiis",
+   "periodo": "2026-06",
+   "rotulo": "jun/2026",
+   "detectadoEm": "2026-12-29T16:52:17.959Z",
+   "docs": [
+    {
+     "chave": "fnet:1246185",
+     "tipo": "relatorio",
+     "nome": "Relatório gerencial",
+     "assunto": "Referência jun/2026",
+     "entregaEm": "2026-07-13T19:36:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1246185&cvm=true",
+     "texto": "resultados_textos/HGCR11-fii-2026-06__fnet_1246185.txt"
+    },
+    {
+     "chave": "fnet:1250325",
+     "tipo": "informe_mensal",
+     "nome": "Informe mensal (CVM)",
+     "assunto": "Competência jun/2026",
+     "entregaEm": "2026-07-15T19:57:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1250325&cvm=true",
+     "numeros": {
+      "competencia": "2026-06-30",
+      "pl": 1502794080.27,
+      "cotas": 15418106,
+      "vpCota": 97.469434979238,
+      "rentPatrimonial": -0.01014,
+      "dyMes": 0.009648,
+      "rentTotal": -0.000492,
+      "cotistas": 104265,
+      "ativo": 1518469089.65,
+      "preco": 89.12
+     }
+    },
+    {
+     "chave": "fnet:1287666",
+     "tipo": "informe_trimestral",
+     "nome": "Informe trimestral (CVM)",
+     "assunto": "Referência 30/06/2026",
+     "entregaEm": "2026-08-13T10:00:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1287666&cvm=true"
+    }
+   ],
+   "leitura": [
+    "Valor patrimonial: R$ 97,47 por cota (-1,01% vs. mai/2026)",
+    "P/VP 0,91 com a cota a R$ 89,12 (abaixo do patrimonial)",
+    "Rendimento distribuído no mês: 0,96% sobre o patrimônio",
+    "Variação patrimonial no mês: -1,01%",
+    "Patrimônio líquido: R$ 1.502,8 mi · 104.265 cotistas",
+    "O Fundo tem por objeto proporcionar a seus cotistas a valorização e a rentabilidade de suas cotas no longo prazo, conforme a política de investimentos do Fundo, preponderantemente pelo investimento nos Ativos (conforme definidos no artigo 6º do Regulamento), buscando o aumento do valor…",
+    "Entre os fundos de papel, CRIs (-0,4%) e FoFs (-1,9%) contribuíram com 0,1% e 0,2% de queda respectivamente.",
+    "No mês de junho de 2026, o Fundo apresentou um resultado distribuível de R$ 1,10/cota, e manteve a distribuição dos rendimentos no valor de R$ 0,95/cota, a ser pago aos cotistas no dia 14 de julho de 2026, em linha com o informado no relatório de janeiro de 2026."
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null,
+   "atualizadoEm": "2026-12-29T16:52:17.959Z",
+   "numeros": {
+    "competencia": "2026-06-30",
+    "pl": 1502794080.27,
+    "cotas": 15418106,
+    "vpCota": 97.469434979238,
+    "rentPatrimonial": -0.01014,
+    "dyMes": 0.009648,
+    "rentTotal": -0.000492,
+    "cotistas": 104265,
+    "ativo": 1518469089.65,
+    "preco": 89.12
+   }
+  },
+  {
+   "id": "HGCR11-fii-2026-05",
+   "ticker": "HGCR11",
+   "classe": "fiis",
+   "periodo": "2026-05",
+   "rotulo": "mai/2026",
+   "detectadoEm": "2026-12-29T16:52:17.959Z",
+   "docs": [
+    {
+     "chave": "fnet:1218341",
+     "tipo": "relatorio",
+     "nome": "Relatório gerencial",
+     "assunto": "Referência mai/2026",
+     "entregaEm": "2026-06-11T19:59:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1218341&cvm=true",
+     "texto": "resultados_textos/HGCR11-fii-2026-05__fnet_1218341.txt"
+    },
+    {
+     "chave": "fnet:1222377",
+     "tipo": "informe_mensal",
+     "nome": "Informe mensal (CVM)",
+     "assunto": "Competência mai/2026",
+     "entregaEm": "2026-06-15T23:08:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1222377&cvm=true",
+     "numeros": {
+      "competencia": "2026-05-29",
+      "pl": 1518188028.49,
+      "cotas": 15418106,
+      "vpCota": 98.4678681343869,
+      "rentPatrimonial": -0.002057,
+      "dyMes": 0.009628,
+      "rentTotal": 0.007571,
+      "cotistas": 103812,
+      "ativo": 1533826039.24,
+      "preco": 89.12
+     }
+    }
+   ],
+   "leitura": [
+    "Valor patrimonial: R$ 98,47 por cota (-0,21% vs. abr/2026)",
+    "P/VP 0,91 com a cota a R$ 89,12 (abaixo do patrimonial)",
+    "Rendimento distribuído no mês: 0,96% sobre o patrimônio",
+    "Variação patrimonial no mês: -0,21%",
+    "Patrimônio líquido: R$ 1.518,2 mi · 103.812 cotistas",
+    "O Fundo tem por objeto proporcionar a seus cotistas a valorização e a rentabilidade de suas cotas no longo prazo, conforme a política de investimentos do Fundo, preponderantemente pelo investimento nos Ativos (conforme definidos no artigo 6º do Regulamento), buscando o aumento do valor…",
+    "Nos fundos de papel, o desempenho foi relativamente melhor, com Fundos de CRI registrando queda marginal (-0,3%) devido ao suporte de inflação e juros mais elevados, enquanto Fundos de Fundos recuaram -2,0%, refletindo maior exposição à marcação a mercado.",
+    "No mês de maio de 2026, o Fundo apresentou um resultado distribuível de R$ 0,92/cota, e manteve a distribuição dos rendimentos no valor de R$ 0,95/cota, a ser pago aos cotistas no dia 15 de junho de 2026, em linha com o informado no relatório de janeiro de 2026."
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null,
+   "atualizadoEm": "2026-12-29T16:52:17.959Z",
+   "numeros": {
+    "competencia": "2026-05-29",
+    "pl": 1518188028.49,
+    "cotas": 15418106,
+    "vpCota": 98.4678681343869,
+    "rentPatrimonial": -0.002057,
+    "dyMes": 0.009628,
+    "rentTotal": 0.007571,
+    "cotistas": 103812,
+    "ativo": 1533826039.24,
+    "preco": 89.12
+   }
+  },
+  {
+   "id": "HGCR11-fii-2026-04",
+   "ticker": "HGCR11",
+   "classe": "fiis",
+   "periodo": "2026-04",
+   "rotulo": "abr/2026",
+   "detectadoEm": "2026-12-29T16:52:17.959Z",
+   "docs": [
+    {
+     "chave": "fnet:1189521",
+     "tipo": "relatorio",
+     "nome": "Relatório gerencial",
+     "assunto": "Referência abr/2026",
+     "entregaEm": "2026-05-13T18:06:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1189521&cvm=true",
+     "texto": "resultados_textos/HGCR11-fii-2026-04__fnet_1189521.txt"
+    },
+    {
+     "chave": "fnet:1196257",
+     "tipo": "informe_mensal",
+     "nome": "Informe mensal (CVM)",
+     "assunto": "Competência abr/2026",
+     "entregaEm": "2026-05-15T19:10:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1196257&cvm=true",
+     "numeros": {
+      "competencia": "2026-04-30",
+      "pl": 1521317478.26,
+      "cotas": 15418106,
+      "vpCota": 98.6708405208785,
+      "rentPatrimonial": 0.000192,
+      "dyMes": 0.00963,
+      "rentTotal": 0.009822,
+      "cotistas": 103812,
+      "ativo": 1537028900.6,
+      "preco": 89.12
+     }
+    }
+   ],
+   "leitura": [
+    "Valor patrimonial: R$ 98,67 por cota (+0,02% vs. mar/2026)",
+    "P/VP 0,90 com a cota a R$ 89,12 (abaixo do patrimonial)",
+    "Rendimento distribuído no mês: 0,96% sobre o patrimônio",
+    "Variação patrimonial no mês: 0,02%",
+    "Patrimônio líquido: R$ 1.521,3 mi · 103.812 cotistas",
+    "O Fundo tem por objeto proporcionar a seus cotistas a valorização e a rentabilidade de suas cotas no longo prazo, conforme a política de investimentos do Fundo, preponderantemente pelo investimento nos Ativos (conforme definidos no artigo 6º do Regulamento), buscando o aumento do valor…",
+    "Boletim Focus revisando o IPCA de 2026 para 4,86% ao longo do mês.",
+    "Setorialmente, os Fundos de CRIs lideraram as altas, com valorização de 2,1%."
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null,
+   "atualizadoEm": "2026-12-29T16:52:17.959Z",
+   "numeros": {
+    "competencia": "2026-04-30",
+    "pl": 1521317478.26,
+    "cotas": 15418106,
+    "vpCota": 98.6708405208785,
+    "rentPatrimonial": 0.000192,
+    "dyMes": 0.00963,
+    "rentTotal": 0.009822,
+    "cotistas": 103812,
+    "ativo": 1537028900.6,
+    "preco": 89.12
+   }
+  },
+  {
+   "id": "HGCR11-fii-2026-03",
+   "ticker": "HGCR11",
+   "classe": "fiis",
+   "periodo": "2026-03",
+   "rotulo": "mar/2026",
+   "detectadoEm": "2026-12-29T16:52:17.959Z",
+   "docs": [
+    {
+     "chave": "fnet:1164642",
+     "tipo": "informe_mensal",
+     "nome": "Informe mensal (CVM)",
+     "assunto": "Competência mar/2026",
+     "entregaEm": "2026-04-15T19:14:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1164642&cvm=true",
+     "numeros": {
+      "competencia": "2026-03-31",
+      "pl": 1521024690.45,
+      "cotas": 15418106,
+      "vpCota": 98.651850652084,
+      "rentPatrimonial": -0.009318,
+      "dyMes": 0.00954,
+      "rentTotal": 0.000222,
+      "cotistas": 103614,
+      "ativo": 1536893075.99,
+      "preco": 89.12
+     }
+    },
+    {
+     "chave": "fnet:1166275",
+     "tipo": "relatorio",
+     "nome": "Relatório gerencial",
+     "assunto": "Referência mar/2026",
+     "entregaEm": "2026-04-17T18:31:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1166275&cvm=true",
+     "texto": "resultados_textos/HGCR11-fii-2026-03__fnet_1166275.txt"
+    },
+    {
+     "chave": "fnet:1199413",
+     "tipo": "informe_trimestral",
+     "nome": "Informe trimestral (CVM)",
+     "assunto": "Referência 31/03/2026",
+     "entregaEm": "2026-05-19T17:01:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1199413&cvm=true"
+    }
+   ],
+   "leitura": [
+    "Valor patrimonial: R$ 98,65 por cota (-0,93% vs. fev/2026)",
+    "P/VP 0,90 com a cota a R$ 89,12 (abaixo do patrimonial)",
+    "Rendimento distribuído no mês: 0,95% sobre o patrimônio",
+    "Variação patrimonial no mês: -0,93%",
+    "Patrimônio líquido: R$ 1.521,0 mi · 103.614 cotistas",
+    "O Fundo tem por objeto proporcionar a seus cotistas a valorização e a rentabilidade de suas cotas no longo prazo, conforme a política de investimentos do Fundo, preponderantemente pelo investimento nos Ativos (conforme definidos no artigo 6º do Regulamento), buscando o aumento do valor…",
+    "CRIs apresentaram retração mais contida, de 0,4%, sustentados pelo carrego favorável em um cenário de inflação pressionada e juros elevados.",
+    "No mês de março de 2026, o Fundo apresentou um resultado distribuível de R$ 0,98/cota, valor que serviu de base para a distribuição dos rendimentos no valor de R$ 0,95/cota, pago aos cotistas no dia 15 de abril de 2026."
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null,
+   "atualizadoEm": "2026-12-29T16:52:17.959Z",
+   "numeros": {
+    "competencia": "2026-03-31",
+    "pl": 1521024690.45,
+    "cotas": 15418106,
+    "vpCota": 98.651850652084,
+    "rentPatrimonial": -0.009318,
+    "dyMes": 0.00954,
+    "rentTotal": 0.000222,
+    "cotistas": 103614,
+    "ativo": 1536893075.99,
+    "preco": 89.12
+   }
+  },
+  {
+   "id": "HGCR11-fii-2026-02",
+   "ticker": "HGCR11",
+   "classe": "fiis",
+   "periodo": "2026-02",
+   "rotulo": "fev/2026",
+   "detectadoEm": "2026-12-29T16:52:17.959Z",
+   "docs": [
+    {
+     "chave": "fnet:1137467",
+     "tipo": "informe_mensal",
+     "nome": "Informe mensal (CVM)",
+     "assunto": "Competência fev/2026",
+     "entregaEm": "2026-03-13T19:08:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1137467&cvm=true",
+     "numeros": {
+      "competencia": "2026-02-27",
+      "pl": 1535330919.23,
+      "cotas": 15418106,
+      "vpCota": 99.5797356192778,
+      "rentPatrimonial": 0.011645,
+      "dyMes": 0.009651,
+      "rentTotal": 0.021296,
+      "cotistas": 103557,
+      "ativo": 1551027667.16,
+      "preco": 89.12
+     }
+    },
+    {
+     "chave": "fnet:1137655",
+     "tipo": "relatorio",
+     "nome": "Relatório gerencial",
+     "assunto": "Referência fev/2026",
+     "entregaEm": "2026-03-13T19:59:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1137655&cvm=true",
+     "texto": "resultados_textos/HGCR11-fii-2026-02__fnet_1137655.txt"
+    }
+   ],
+   "leitura": [
+    "Valor patrimonial: R$ 99,58 por cota (+1,16% vs. jan/2026)",
+    "P/VP 0,89 com a cota a R$ 89,12 (abaixo do patrimonial)",
+    "Rendimento distribuído no mês: 0,97% sobre o patrimônio",
+    "Variação patrimonial no mês: 1,16%",
+    "Patrimônio líquido: R$ 1.535,3 mi · 103.557 cotistas",
+    "O Fundo tem por objeto proporcionar a seus cotistas a valorização e a rentabilidade de suas cotas no longo prazo, conforme a política de investimentos do Fundo, preponderantemente pelo investimento nos Ativos (conforme definidos no artigo 6º do Regulamento), buscando o aumento do valor…",
+    "O IFIX avançou +1,3% no período, renovando sua máxima histórica.",
+    "Impulsionado por entrada relevante de capital estrangeiro, o Ibovespa acumula alta próxima de 17% no ano, com alocação concentrada nas blue chips domésticas."
+   ],
+   "sinais": [
+    "cota negociando mais de 10% abaixo do patrimonial"
+   ],
+   "status": "aguardando_analise",
+   "analise": null,
+   "atualizadoEm": "2026-12-29T16:52:17.959Z",
+   "numeros": {
+    "competencia": "2026-02-27",
+    "pl": 1535330919.23,
+    "cotas": 15418106,
+    "vpCota": 99.5797356192778,
+    "rentPatrimonial": 0.011645,
+    "dyMes": 0.009651,
+    "rentTotal": 0.021296,
+    "cotistas": 103557,
+    "ativo": 1551027667.16,
+    "preco": 89.12
+   }
+  },
+  {
+   "id": "HGCR11-fii-2026-01",
+   "ticker": "HGCR11",
+   "classe": "fiis",
+   "periodo": "2026-01",
+   "rotulo": "jan/2026",
+   "detectadoEm": "2026-12-29T16:52:17.959Z",
+   "docs": [
+    {
+     "chave": "fnet:1116010",
+     "tipo": "informe_mensal",
+     "nome": "Informe mensal (CVM)",
+     "assunto": "Competência jan/2026",
+     "entregaEm": "2026-02-13T19:11:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1116010&cvm=true",
+     "numeros": {
+      "competencia": "2026-01-30",
+      "pl": 1517657790.44,
+      "cotas": 15418106,
+      "vpCota": 98.4334775257091,
+      "rentPatrimonial": 0.000324,
+      "dyMes": 0.009654,
+      "rentTotal": 0.009978,
+      "cotistas": 103592,
+      "ativo": 1533540154.03,
+      "preco": 89.12
+     }
+    },
+    {
+     "chave": "fnet:1119129",
+     "tipo": "relatorio",
+     "nome": "Relatório gerencial",
+     "assunto": "Referência jan/2026",
+     "entregaEm": "2026-02-20T19:56:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1119129&cvm=true",
+     "texto": "resultados_textos/HGCR11-fii-2026-01__fnet_1119129.txt"
+    }
+   ],
+   "leitura": [
+    "Valor patrimonial: R$ 98,43 por cota (+0,03% vs. dez/2025)",
+    "P/VP 0,91 com a cota a R$ 89,12 (abaixo do patrimonial)",
+    "Rendimento distribuído no mês: 0,97% sobre o patrimônio",
+    "Variação patrimonial no mês: 0,03%",
+    "Patrimônio líquido: R$ 1.517,7 mi · 103.592 cotistas",
+    "O Fundo tem por objeto proporcionar a seus cotistas a valorização e a rentabilidade de suas cotas no longo prazo, conforme a política de investimentos do Fundo, preponderantemente pelo investimento nos Ativos (conforme definidos no artigo 6º do Regulamento), buscando o aumento do valor…",
+    "O IFIX encerrou janeiro com valorização de +2,3%, renovando sua máxima histórica.",
+    "No front interno, o IPCA de dezembro trouxe o alívio aguardado: a inflação encerrou 2025 em 4,26%, dentro da meta."
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null,
+   "atualizadoEm": "2026-12-29T16:52:17.959Z",
+   "numeros": {
+    "competencia": "2026-01-30",
+    "pl": 1517657790.44,
+    "cotas": 15418106,
+    "vpCota": 98.4334775257091,
+    "rentPatrimonial": 0.000324,
+    "dyMes": 0.009654,
+    "rentTotal": 0.009978,
+    "cotistas": 103592,
+    "ativo": 1533540154.03,
+    "preco": 89.12
+   }
+  },
+  {
+   "id": "HGCR11-fii-2025-12",
+   "ticker": "HGCR11",
+   "classe": "fiis",
+   "periodo": "2025-12",
+   "rotulo": "dez/2025",
+   "detectadoEm": "2026-12-29T16:52:17.959Z",
+   "docs": [
+    {
+     "chave": "fnet:1084892",
+     "tipo": "informe_mensal",
+     "nome": "Informe mensal (CVM)",
+     "assunto": "Competência dez/2025",
+     "entregaEm": "2026-01-15T18:49:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1084892&cvm=true",
+     "numeros": {
+      "competencia": "2025-12-31",
+      "pl": 1517166398.05,
+      "cotas": 15418106,
+      "vpCota": 98.4016064002933,
+      "rentPatrimonial": 0.005114,
+      "dyMes": 0.010214,
+      "rentTotal": 0.015328,
+      "cotistas": 100257,
+      "ativo": 1533749218.48,
+      "preco": 89.12
+     }
+    },
+    {
+     "chave": "fnet:1091252",
+     "tipo": "relatorio",
+     "nome": "Relatório gerencial",
+     "assunto": "Referência dez/2025",
+     "entregaEm": "2026-01-23T18:12:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1091252&cvm=true",
+     "texto": "resultados_textos/HGCR11-fii-2025-12__fnet_1091252.txt"
+    },
+    {
+     "chave": "fnet:1200514",
+     "tipo": "informe_trimestral",
+     "nome": "Informe trimestral (CVM)",
+     "assunto": "Referência 31/12/2025",
+     "entregaEm": "2026-05-21T11:40:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1200514&cvm=true"
+    }
+   ],
+   "leitura": [
+    "Valor patrimonial: R$ 98,40 por cota",
+    "P/VP 0,91 com a cota a R$ 89,12 (abaixo do patrimonial)",
+    "Rendimento distribuído no mês: 1,02% sobre o patrimônio",
+    "Variação patrimonial no mês: 0,51%",
+    "Patrimônio líquido: R$ 1.517,2 mi · 100.257 cotistas",
+    "O Fundo tem por objeto proporcionar a seus cotistas a valorização e a rentabilidade de suas cotas no longo prazo, conforme a política de investimentos do Fundo, preponderantemente pelo investimento nos Ativos (conforme definidos no artigo 6º do Regulamento), buscando o aumento do valor…",
+    "No mês de dezembro de 2025, o Fundo apresentou um resultado distribuível de R$ 1,13/cota, valor que serviu de base para a distribuição dos rendimentos, no valor de",
+    "Considerando o resultado distribuído, o Fundo encerrou o mês com resultado acumulado no valor de R$ 0,75/cota (vs."
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null,
+   "atualizadoEm": "2026-12-29T16:52:17.959Z",
+   "numeros": {
+    "competencia": "2025-12-31",
+    "pl": 1517166398.05,
+    "cotas": 15418106,
+    "vpCota": 98.4016064002933,
+    "rentPatrimonial": 0.005114,
+    "dyMes": 0.010214,
+    "rentTotal": 0.015328,
+    "cotistas": 100257,
+    "ativo": 1533749218.48,
+    "preco": 89.12
+   }
+  },
+  {
+   "id": "BBDC3-com-1605223",
+   "ticker": "BBDC3",
+   "classe": "acoes",
+   "tipo": "ata",
+   "nome": "Ata: Conselho de Administração",
+   "relevancia": "media",
+   "categoria": "Reunião da Administração",
+   "tipoDoc": "Conselho de Administração",
+   "assunto": "Alteração de Membros do Conselho de Administração | Ata",
+   "protocolo": "1605223",
+   "periodo": "2026-12-29",
+   "rotulo": "29/12/2026",
+   "detectadoEm": "2026-12-29T16:52:17.959Z",
+   "atualizadoEm": "2026-12-29T16:52:17.959Z",
+   "docs": [
+    {
+     "chave": "rad:1605223v1",
+     "tipo": "ata",
+     "nome": "Ata: Conselho de Administração",
+     "assunto": "Alteração de Membros do Conselho de Administração | Ata",
+     "entregaEm": "2026-12-29T13:34:00-03:00",
+     "fonte": "CVM (RAD)",
+     "protocolo": "1605223",
+     "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605223",
+     "linkCvm": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1605223&numSequencia=1129929&numVersao=1",
+     "rotuloLink": "Documento",
+     "texto": "resultados_textos/BBDC3-com-1605223__rad_1605223v1.txt"
+    }
+   ],
+   "leitura": [
+    "e 2) a participação do CEO Marcelo de Araújo Noronha como convidado.",
+    "O Secretário esclareceu que os conselheiros Alexandre e Maurício: i) cumprirão os respectivos mandatos em curso de 2 (dois) anos, estendido até a posse dos novos conselheiros que serão eleitos na Assembleia Geral Ordinária de 2028;"
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null
+  },
   {
    "id": "BTLG11-com-1421822",
    "ticker": "BTLG11",
@@ -4155,10 +5096,10 @@
    "analisadoEm": "2026-12-28T22:35:59.624Z"
   }
  ],
- "atualizadoEm": "2026-12-29T15:52:34.776Z",
+ "atualizadoEm": "2026-12-29T16:52:17.959Z",
  "ultimaVarredura": {
-  "em": "2026-12-29T15:52:34.776Z",
-  "ativos": 25,
+  "em": "2026-12-29T16:52:17.959Z",
+  "ativos": 26,
   "falhas": []
  },
  "comSemeado": {
@@ -4186,6 +5127,7 @@
   "PMLL11": "2026-12-26T19:15:33.502Z",
   "HSLG11": "2026-12-26T19:15:33.502Z",
   "HGBS11": "2026-12-26T19:15:33.502Z",
-  "ALZR11": "2026-12-26T19:15:33.502Z"
+  "ALZR11": "2026-12-26T19:15:33.502Z",
+  "HGCR11": "2026-12-29T16:52:17.959Z"
  }
 }
