@@ -17,3 +17,10 @@ Grave `pareceres/rentabilidade/esquadro.md` terminando com `## FIM DO PARECER`. 
 2. **IFIX** no `historico.js`: fonte oficial da B3 se der para ler sozinho (senao dizer qual fonte e por que), mesma base inicial, data do ultimo dado.
 3. Diga o que o app precisa mostrar (o CEO integra o `app.js`): botao "com proventos / sem proventos" valendo para grafico e tabela; aviso de que IFIX e Ibovespa ja contam os proventos reinvestidos, entao a comparacao justa e com a carteira "com proventos".
 Firecrawl proibido (use WebFetch/WebSearch). Sem programa novo de terceiros.
+
+## Parte 2 — acrescimos depois do parecer do Esquadro (`esquadro.md`, 29/12/2026)
+A conta independente bate com a tela (0,01 p.p.). Faca tambem, com testes, e diga o antes e o depois de cada numero:
+4. **Custo pela regra declarada:** BTC pelo `total` do lancamento e preco real da compra quando existir (GOLD11 20,96 e MUND11 104,62 de 29/12), sem reescalar o grupo (Esquadro: ETFs +6,59 -> ~+6,46; BTC -39,96 -> ~-40,07; carteira -4,67 -> ~-4,68).
+5. **Movimento depois do ultimo pregao do historico** (ex.: compras de 29/12 com historico ate 28/12): nao avaliar pelo fechamento anterior; deixar "a confirmar" ate o pregao chegar e dizer ao CEO o aviso da tela.
+6. **NAO mude a convencao do 1o dia** (cota comeca no fechamento de 02/10 x no custo pago): e decisao do dono, pendente.
+Grave `pareceres/rentabilidade/prumo.md` terminando com `## FIM DO PARECER`. Nao mexa em `app.js`/`styles.css`/`sw.js`: diga o formato que a tela precisa.
