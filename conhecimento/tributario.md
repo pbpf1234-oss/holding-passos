@@ -77,3 +77,11 @@ Parecer: `pareceres/especialistas/tributario_2026-12-27_codigos.md`. Fonte: tipo
 - ETF exterior: 07/99 (código dedicado, nome "Fundos de Investimento no Exterior, arts. 2º a 14") x 04/99 (Ajuda p.221 Atenção; p.224 inclui fundos em "entidades"). Sem texto oficial nominal para ETF; P&R 2026 e P&R Offshores silentes. Manter "sugerido, a confirmar".
 - Fiagro = 07/02 confirmado (Ajuda p.184/192; 20% e DARF 6015 p.316-317/324-325). FI-Infra (CDII11/JURO11/IFRI11 são FIC de FI-Infra, CVM classe FIF) = 07/10 (Lei 12.431 art.3 §1º: PF 0%, ≥95% em cotas de FI-Infra); ficha do rendimento (isento x exclusiva) não fechou (Ajuda p.117 x p.95).
 - Aprendizado de método: planalto.gov.br recusa curl (conexão resetada): ler a lei por Firecrawl scrape; Fundos.NET lista por `pesquisarGerenciadorDocumentosDados?cnpjFundo=` com paginação `s=`; no Python com `-I` a variável PYTHONIOENCODING é ignorada (usar `sys.stdout.reconfigure`).
+
+## 29/12/2026 · Conferencia do estudo do IR para o dono (ordem pareceres/ir_pdf/ORDEM.md) — parecer `pareceres/ir_pdf/leao.md`
+- IRPF 2027 (ano-calendario 2026) NAO saiu em 29/12/2026 (Receita; materia de 22/12 diz calendario nao divulgado). Reconferir tudo em marco/2027.
+- Reconfirmado no programa 2026 v1.5 (Ajuda + tipoBens.xml): 03/01, 07/03, 04/02, 08/01, 06/01, isentos 09/99, exclusiva 10, JCP creditado e nao pago 99/07. P&R 2026 perg. 320 (JCP 15%, ano 2025) e perg. 176 (Lei 15.270).
+- ETF no exterior: Ajuda p.221 lista "cotas de fundos de investimento" (nao controlados) como aplicacao financeira no exterior => reforca 07/99 (nome cita arts. 2-14 da Lei 14.754); 04/99 segue como alternativa. Ainda sem texto nominal para ETF.
+- Dividendo a receber: so existe tratamento para controlada no exterior (Ajuda p.228-229). Acao nacional: sem codigo; vale o ano do pagamento.
+- LVBI11->HGLG11: relacao 0,73155207316 so de fonte NAO oficial (Patria/fiis.com.br); data 14/12 x 17/12 diverge; fracao leiloada no inicio de 2027. Ler Fundos.NET.
+- Metodo: baixar zip em %LOCALAPPDATA%/HoldingPP/irpf2026 (fora do git), pypdf -> ajuda.txt/pr.txt. Erro meu hoje: um `find /` na raiz travou; usar buscas direcionadas.
