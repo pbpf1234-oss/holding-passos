@@ -34,9 +34,9 @@ function mensagem(ev) {
   const c = ev.conferencia || {}, fo = ev.folga || {};
   if (ev.tipo === 'fechou') return { titulo: 'Boca de jacare fechou: ' + ev.ticker, corpo: ev.ticker + ': a boca de jacare fechou (' + (ev.motivoFechamento || 'deixou de cumprir a regra') + '). ' + ev.aviso };
   const travas = ev.ideia ? 'Ideia do olheiro ' + (ev.olheiro || '') + ': voce nao tem.' :
-    'Travas: ' + (fo.ativoNoTeto ? 'ativo ja no teto (' + fo.ativoTetoPct + '%)' : 'cabe mais ' + brl(fo.ativoFolgaBRL) + ' no teto do ativo (' + fo.ativoTetoPct + '%)') +
+    'Travas: ' + (fo.ativoNoTeto ? 'ativo ja no teto (' + String(fo.ativoTetoPct).replace('.', ',') + '%)' : 'cabe mais ' + brl(fo.ativoFolgaBRL) + ' no teto do ativo (' + String(fo.ativoTetoPct).replace('.', ',') + '%)') +
     (fo.setor ? '; setor ' + fo.setor + (fo.setorNoTeto ? ' no teto' : ' com folga de ' + brl(fo.setorFolgaBRL)) : '') + '.';
-  const corpo = ev.ticker + ': lucro recorrente ' + pct(ev.lucro12m) + (ev.janela ? ' (' + ev.janela + ')' : '') + ', cotacao ' + pct(ev.cotacao12m) + ' em 12 meses.\n' +
+  const corpo = ev.ticker + ': lucro recorrente' + (/por acao/.test(ev.texto || '') ? ' por ação' : '') + ' ' + pct(ev.lucro12m) + (ev.janela ? ' (' + ev.janela + ')' : '') + ', cotacao ' + pct(ev.cotacao12m) + ' em 12 meses.\n' +
     'Especialista' + (c.especialista ? ' (' + c.especialista + ')' : '') + ': ' + (c.veredito === 'armadilha' ? 'ARMADILHA' : 'OPORTUNIDADE') + '. ' + (c.porque || '') + '\n' + travas + '\n' + ev.aviso;
   return { titulo: (c.veredito === 'armadilha' ? 'Boca de jacare (armadilha?): ' : 'Boca de jacare aberta: ') + ev.ticker, corpo };
 }
