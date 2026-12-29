@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-29T01:18:06.045Z",
+ "geradoEm": "2026-12-29T03:24:46.167Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
@@ -8,34 +8,34 @@
  "saude": {
   "status": "atualizado",
   "rotulo": "Atualizado nas fontes monitoradas",
-  "ultimaExecucao": "2026-12-29T01:18:06.045Z",
-  "ultimaExecucaoOk": "2026-12-29T01:18:06.045Z",
-  "proximaExecucaoPrevista": "2026-12-29T01:30:00.000Z",
+  "ultimaExecucao": "2026-12-29T03:24:46.167Z",
+  "ultimaExecucaoOk": "2026-12-29T03:24:46.167Z",
+  "proximaExecucaoPrevista": "2026-12-29T11:00:00.000Z",
   "ativosMonitorados": 25,
   "fontes": {
    "b3": {
-    "ok": false,
-    "chamadas": 31,
-    "erros": 6,
-    "ultimaConsultaOk": "2026-12-29T01:21:41.081Z",
-    "ultimoErro": "tempo esgotado (2026-12-29T01:21:17.846Z)",
-    "msTotal": 168292
+    "ok": true,
+    "chamadas": 25,
+    "erros": 0,
+    "ultimaConsultaOk": "2026-12-29T03:25:20.737Z",
+    "ultimoErro": null,
+    "msTotal": 6372
    },
    "cvm_rad": {
     "ok": true,
     "chamadas": 15,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-29T01:21:23.208Z",
+    "ultimaConsultaOk": "2026-12-29T03:25:04.419Z",
     "ultimoErro": null,
-    "msTotal": 5073
+    "msTotal": 3902
    },
    "fundosnet": {
     "ok": true,
     "chamadas": 10,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-29T01:21:40.550Z",
+    "ultimaConsultaOk": "2026-12-29T03:25:20.110Z",
     "ultimoErro": null,
-    "msTotal": 6466
+    "msTotal": 7104
    },
    "yahoo": {
     "ok": null,
@@ -165,6 +165,16 @@
     "avisosEnviados": 0,
     "falhas": 0,
     "execucoes": 14
+   },
+   "2026-12-29": {
+    "novos": 0,
+    "atrasados": 0,
+    "semDataOficial": 0,
+    "atualizacoes": 0,
+    "historicos": 0,
+    "avisosEnviados": 0,
+    "falhas": 0,
+    "execucoes": 1
    }
   },
   "hoje": {
@@ -175,7 +185,7 @@
    "historicos": 0,
    "avisosEnviados": 0,
    "falhas": 0,
-   "execucoes": 14
+   "execucoes": 1
   },
   "ontem": {
    "novos": 0,
@@ -185,7 +195,7 @@
    "historicos": 0,
    "avisosEnviados": 0,
    "falhas": 0,
-   "execucoes": 5
+   "execucoes": 14
   },
   "tempoMedioDeteccaoMin": 11683,
   "avisosIncertos": 0,
