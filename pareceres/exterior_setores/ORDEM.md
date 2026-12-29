@@ -27,3 +27,11 @@ Palavras do dono (resumo fiel): uma visao consolidada juntando Brasil e exterior
 - **Tela (CEO + Paleta):** proposta = aba nova "Setores" na Carteira; % sobre a soma de TODAS as acoes (Brasil + parte de acoes dos ETFs); FIIs, renda fixa, ouro e Bitcoin fora; toque no setor = acoes da maior para a menor com marca Brasil/exterior, % e R$.
 - **Prumo/Esquadro:** a soma fecha com acoes do Brasil + parte de acoes dos ETFs.
 - Etapa 1 publica sem esperar a etapa 2.
+
+## Etapa 2 — ordem ao Meridiano (CEO, 29/12/2026 17h10; o dono cobrou)
+Grave `setores_brasil_gics.json` (UTF-8 sem BOM) com as 15 acoes do Brasil da carteira (campo `setor` de `carteira_dados.json`) no MESMO padrao da etapa 1:
+`{ "versao": "...", "classificacao": "GICS", "fonte": "...", "acoes": { "PETR4": { "setor": "Energy", "grupoInd": "Energy", "industria": "...", "fonte": "url ou documento", "data": "AAAA-MM-DD", "oficial": true|false } } }`
+- `setor` e `grupoInd` exatamente com os nomes em ingles ja usados em `exterior_composicao.json` (ex.: "Financials" / "Banks", "Utilities" / "Utilities", "Materials" / "Materials", "Industrials" / "Capital Goods", "Consumer Staples" / "Food, Beverage & Tobacco").
+- Fonte: classificacao GICS publicada (MSCI / S&P / ficha da gestora de um ETF de Brasil que lista o setor GICS da empresa, ex.: iShares EWZ ou BOVA11). Sem fonte oficial: marcar `oficial: false` e dizer de onde veio. ITSA4 (holding) e PSSA3/BBSE3 (seguros): dizer como a fonte classifica.
+- So para esta tela: o setor do motor (teto de 15%) NAO muda.
+Termine com um resumo em `pareceres/exterior_setores/meridiano_etapa2.md` (`## FIM DO PARECER`).
