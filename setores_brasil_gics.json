@@ -1,0 +1,142 @@
+{
+  "versao": "2026-12-29",
+  "classificacao": "GICS",
+  "fonte": "iShares MSCI Brazil ETF (EWZ), carteira de 28/12/2026, coluna Sector (GICS), para 11 dos 15 papeis; demais pela estrutura GICS, marcados oficial=false",
+  "acoes": {
+    "PETR4": {
+      "setor": "Energy",
+      "grupoInd": "Energy",
+      "industria": "Oil, Gas & Consumable Fuels",
+      "fonte": "https://www.ishares.com/us/products/239612/ishares-msci-brazil-etf/latest-holdings.csv (iShares MSCI Brazil ETF, coluna Sector, posicao de 28/12/2026)",
+      "data": "2026-12-29",
+      "oficial": true,
+      "obs": "Setor confirmado na carteira oficial da iShares (GICS, coluna Sector); grupo de industria e industria seguem a estrutura GICS (nao constam no arquivo da gestora)."
+    },
+    "VALE3": {
+      "setor": "Materials",
+      "grupoInd": "Materials",
+      "industria": "Metals & Mining",
+      "fonte": "https://www.ishares.com/us/products/239612/ishares-msci-brazil-etf/latest-holdings.csv (iShares MSCI Brazil ETF, coluna Sector, posicao de 28/12/2026)",
+      "data": "2026-12-29",
+      "oficial": true,
+      "obs": "Setor confirmado na carteira oficial da iShares (GICS, coluna Sector); grupo de industria e industria seguem a estrutura GICS (nao constam no arquivo da gestora)."
+    },
+    "KLBN4": {
+      "setor": "Materials",
+      "grupoInd": "Materials",
+      "industria": "Containers & Packaging",
+      "fonte": "https://www.ishares.com/us/products/239612/ishares-msci-brazil-etf/latest-holdings.csv (iShares MSCI Brazil ETF, coluna Sector, posicao de 28/12/2026) - so a unit KLBN11 (mesma empresa) consta, com Materials",
+      "data": "2026-12-29",
+      "oficial": false,
+      "obs": "Setor Materials confirmado pela unit KLBN11 no EWZ; o ticker KLBN4 nao consta. Industria (Paper Packaging) pela estrutura GICS. Oficial=false por ser outro papel."
+    },
+    "CMIG4": {
+      "setor": "Utilities",
+      "grupoInd": "Utilities",
+      "industria": "Electric Utilities",
+      "fonte": "https://www.ishares.com/us/products/239612/ishares-msci-brazil-etf/latest-holdings.csv (iShares MSCI Brazil ETF, coluna Sector, posicao de 28/12/2026)",
+      "data": "2026-12-29",
+      "oficial": true,
+      "obs": "Setor confirmado na carteira oficial da iShares (GICS, coluna Sector); grupo de industria e industria seguem a estrutura GICS (nao constam no arquivo da gestora)."
+    },
+    "EGIE3": {
+      "setor": "Utilities",
+      "grupoInd": "Utilities",
+      "industria": "Independent Power and Renewable Electricity Producers",
+      "fonte": "https://www.ishares.com/us/products/239612/ishares-msci-brazil-etf/latest-holdings.csv (iShares MSCI Brazil ETF, coluna Sector, posicao de 28/12/2026)",
+      "data": "2026-12-29",
+      "oficial": true,
+      "obs": "Setor confirmado na carteira oficial da iShares (GICS, coluna Sector); grupo de industria e industria seguem a estrutura GICS (nao constam no arquivo da gestora). Industria a confirmar (Electric Utilities x Independent Power)."
+    },
+    "ALUP4": {
+      "setor": "Utilities",
+      "grupoInd": "Utilities",
+      "industria": "Electric Utilities",
+      "fonte": "Estrutura GICS/MSCI (sem fonte oficial nesta rodada; ALUP11/ALUP4 nao constam no EWZ)",
+      "data": "2026-12-29",
+      "oficial": false,
+      "obs": "Papel nao esta no EWZ de 28/12/2026; classificacao pela estrutura GICS/MSCI conhecida, sem fonte oficial conferida nesta rodada."
+    },
+    "SAPR4": {
+      "setor": "Utilities",
+      "grupoInd": "Utilities",
+      "industria": "Water Utilities",
+      "fonte": "Estrutura GICS/MSCI (sem fonte oficial nesta rodada; SAPR4/SAPR11 nao constam no EWZ)",
+      "data": "2026-12-29",
+      "oficial": false,
+      "obs": "Papel nao esta no EWZ de 28/12/2026; classificacao pela estrutura GICS/MSCI conhecida, sem fonte oficial conferida nesta rodada."
+    },
+    "BBAS3": {
+      "setor": "Financials",
+      "grupoInd": "Banks",
+      "industria": "Diversified Banks",
+      "fonte": "https://www.ishares.com/us/products/239612/ishares-msci-brazil-etf/latest-holdings.csv (iShares MSCI Brazil ETF, coluna Sector, posicao de 28/12/2026)",
+      "data": "2026-12-29",
+      "oficial": true,
+      "obs": "Setor confirmado na carteira oficial da iShares (GICS, coluna Sector); grupo de industria e industria seguem a estrutura GICS (nao constam no arquivo da gestora)."
+    },
+    "BBDC3": {
+      "setor": "Financials",
+      "grupoInd": "Banks",
+      "industria": "Diversified Banks",
+      "fonte": "https://www.ishares.com/us/products/239612/ishares-msci-brazil-etf/latest-holdings.csv (iShares MSCI Brazil ETF, coluna Sector, posicao de 28/12/2026)",
+      "data": "2026-12-29",
+      "oficial": true,
+      "obs": "Setor confirmado na carteira oficial da iShares (GICS, coluna Sector); grupo de industria e industria seguem a estrutura GICS (nao constam no arquivo da gestora)."
+    },
+    "ITSA4": {
+      "setor": "Financials",
+      "grupoInd": "Banks",
+      "industria": "Diversified Banks (a confirmar)",
+      "fonte": "https://www.ishares.com/us/products/239612/ishares-msci-brazil-etf/latest-holdings.csv (iShares MSCI Brazil ETF, coluna Sector, posicao de 28/12/2026)",
+      "data": "2026-12-29",
+      "oficial": true,
+      "obs": "Holding: a iShares a classifica como Financials (Itausa ITAU PREF). Grupo Banks e industria seguem o enquadramento da MSCI como banco diversificado, ainda a confirmar; para o dono, setor Financials e certo, grupo e provavel."
+    },
+    "BBSE3": {
+      "setor": "Financials",
+      "grupoInd": "Insurance",
+      "industria": "Insurance Brokers / Multi-line Insurance (a confirmar)",
+      "fonte": "https://www.ishares.com/us/products/239612/ishares-msci-brazil-etf/latest-holdings.csv (iShares MSCI Brazil ETF, coluna Sector, posicao de 28/12/2026)",
+      "data": "2026-12-29",
+      "oficial": true,
+      "obs": "Setor confirmado na carteira oficial da iShares (GICS, coluna Sector); grupo de industria e industria seguem a estrutura GICS (nao constam no arquivo da gestora). BB Seguridade e holding de seguros e corretagem; industria a confirmar."
+    },
+    "PSSA3": {
+      "setor": "Financials",
+      "grupoInd": "Insurance",
+      "industria": "Property & Casualty Insurance",
+      "fonte": "https://www.ishares.com/us/products/239612/ishares-msci-brazil-etf/latest-holdings.csv (iShares MSCI Brazil ETF, coluna Sector, posicao de 28/12/2026)",
+      "data": "2026-12-29",
+      "oficial": true,
+      "obs": "Setor confirmado na carteira oficial da iShares (GICS, coluna Sector); grupo de industria e industria seguem a estrutura GICS (nao constam no arquivo da gestora)."
+    },
+    "WEGE3": {
+      "setor": "Industrials",
+      "grupoInd": "Capital Goods",
+      "industria": "Electrical Components & Equipment",
+      "fonte": "https://www.ishares.com/us/products/239612/ishares-msci-brazil-etf/latest-holdings.csv (iShares MSCI Brazil ETF, coluna Sector, posicao de 28/12/2026)",
+      "data": "2026-12-29",
+      "oficial": true,
+      "obs": "Setor confirmado na carteira oficial da iShares (GICS, coluna Sector); grupo de industria e industria seguem a estrutura GICS (nao constam no arquivo da gestora)."
+    },
+    "ABEV3": {
+      "setor": "Consumer Staples",
+      "grupoInd": "Food, Beverage & Tobacco",
+      "industria": "Brewers",
+      "fonte": "https://www.ishares.com/us/products/239612/ishares-msci-brazil-etf/latest-holdings.csv (iShares MSCI Brazil ETF, coluna Sector, posicao de 28/12/2026)",
+      "data": "2026-12-29",
+      "oficial": true,
+      "obs": "Setor confirmado na carteira oficial da iShares (GICS, coluna Sector); grupo de industria e industria seguem a estrutura GICS (nao constam no arquivo da gestora)."
+    },
+    "FLRY3": {
+      "setor": "Health Care",
+      "grupoInd": "Health Care Equipment & Services",
+      "industria": "Health Care Services",
+      "fonte": "Estrutura GICS/MSCI (sem fonte oficial nesta rodada; FLRY3 nao consta no EWZ)",
+      "data": "2026-12-29",
+      "oficial": false,
+      "obs": "Papel nao esta no EWZ de 28/12/2026; classificacao pela estrutura GICS/MSCI conhecida, sem fonte oficial conferida nesta rodada."
+    }
+  }
+}

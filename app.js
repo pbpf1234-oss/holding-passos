@@ -1443,23 +1443,27 @@ function extIr(g, p) {
 }
 
 // ───────── RENTABILIDADE ─────────
-let rentPer = 'inicio', rentTipo = 'todos', rentOn = { carteira: 1, CDI: 1, IPCA: 1, IBOV: 1 }, rentAtTipo = 'todos';
-const RCOR = { carteira: 'var(--em)', CDI: '#c9a227', IPCA: '#14a38b', IBOV: '#d6558f' }, RNOME = { carteira: 'Carteira', CDI: 'CDI', IPCA: 'IPCA', IBOV: 'Ibovespa' };
+let rentPer = 'inicio', rentTipo = 'todos', rentOn = { carteira: 1, CDI: 1, IPCA: 1, IBOV: 1, IFIX: 1 }, rentAtTipo = 'todos', rentProv = true;
+const RCOR = { carteira: 'var(--em)', CDI: '#c9a227', IPCA: '#14a38b', IBOV: '#d6558f', IFIX: '#7c5cd6' }, RNOME = { carteira: 'Carteira', CDI: 'CDI', IPCA: 'IPCA', IBOV: 'Ibovespa', IFIX: 'IFIX' };
+const rcK = () => rentProv ? 'carteira' : 'carteiraSem';
 function rRent(el) {
   const RT = rentRes(), RB = window.Rentab;
   if (!RT) { el.innerHTML = `<div class="sub-in"><div class="card"><h2>Rentabilidade</h2><p class="sm mut">${HIST_EST === 'carregando' ? 'Carregando o histórico de preços e índices…' : !RB ? 'O cálculo (rentabilidade.js) não carregou. Recarregue com internet.' : 'sem dado: o histórico de preços (historico.json) ainda não foi publicado pelo robô.'}</p></div></div>`; return; }
-  const tot = RT.total || {}, m12 = RT.m12 || {};
-  el.innerHTML = `<div class="sub-in"><div class="hcar" id="hcar">
-      <div class="card hero2 hc"><div class="row sp"><span class="lbl">Rentabilidade total · desde ${dBR(RT.inicio)}</span></div><div class="big ${varCls(tot.carteira)}">${pcS(tot.carteira)}</div>
-        <div class="kpis"><div><span>CDI</span><b>${pcS(tot.CDI)}</b></div><div><span>IPCA</span><b>${pcS(tot.IPCA)}</b></div><div><span>Ibovespa</span><b>${pcS(tot.IBOV)}</b></div></div><p class="upd">Sem contar aporte como ganho (rentabilidade por cota)</p></div>
-      <div class="card hero2 hc"><div class="row sp"><span class="lbl">Últimos 12 meses${RT.inicio > addMonths(RT.fim, -12) ? ' (carteira mais nova: desde o início)' : ''}</span></div><div class="big ${varCls(m12.carteira)}">${pcS(m12.carteira)}</div>
-        <div class="kpis"><div><span>CDI</span><b>${pcS(m12.CDI)}</b></div><div><span>IPCA</span><b>${pcS(m12.IPCA)}</b></div><div><span>Ibovespa</span><b>${pcS(m12.IBOV)}</b></div></div></div>
-      <div class="card hero2 hc"><div class="row sp"><span class="lbl">Ganho em reais</span></div>${(() => { const n = RT.dias.length - 1, g = RT.ganho[n]; return `<div class="big ${varCls(g)}">${sinal(g)}${brl(Math.abs(g))}</div><div class="kpis"><div><span>Investido</span><b>${brl(RT.investido[n])}</b></div><div><span>Valor hoje</span><b>${brl(RT.valor[n])}</b></div><div><span>Proventos</span><b>${brl(RT.proventosAcum[n] || 0)}</b></div></div>`; })()}<p class="upd">Ativos com histórico de compras (${RT.incluidos.length})</p></div>
+  const tot = RT.total || {}, m12 = RT.m12 || {}, K = rcK(), GN = rentProv ? RT.ganho : (RT.ganhoSem || RT.ganho), provTxt = rentProv ? 'com proventos' : 'sem proventos';
+  const ifixKpi = v => RT.idx && RT.idx.IFIX && RT.idx.IFIX.some(x => x != null) ? `<div><span>IFIX</span><b>${pcS(v)}</b></div>` : '';
+  const pend = RT.pendentes && RT.pendentes.length ? `<div class="alert warn"><div><b>A confirmar: ${RT.pendentes.length} compra(s) depois do último pregão do histórico</b><span>${RT.pendentes.map(p => esc(p.papel) + ' ' + nf(p.qtd, p.qtd < 1 ? 8 : 0) + ' (' + brl(p.custo) + ')').join(' · ')}. Entram na rentabilidade quando o fechamento do dia chegar; investido e ganho abaixo ainda não incluem estas compras.</span></div></div>` : '';
+  el.innerHTML = `<div class="sub-in">${pend}<div class="fil" style="margin:0 0 4px"><button data-rpv="1" class="${rentProv ? 'on' : ''}">Com proventos</button><button data-rpv="0" class="${rentProv ? '' : 'on'}">Sem proventos</button></div>
+    <p class="sm ${rentProv ? 'mut' : ''}" style="margin:0 4px 8px${rentProv ? '' : ';color:var(--gold)'}">IFIX e Ibovespa já contam os proventos reinvestidos: a comparação justa com eles é a carteira <b>com proventos</b>.</p><div class="hcar" id="hcar">
+      <div class="card hero2 hc"><div class="row sp"><span class="lbl">Rentabilidade total · desde ${dBR(RT.inicio)} · ${provTxt}</span></div><div class="big ${varCls(tot[K])}">${pcS(tot[K])}</div>
+        <div class="kpis"><div><span>CDI</span><b>${pcS(tot.CDI)}</b></div><div><span>IPCA</span><b>${pcS(tot.IPCA)}</b></div><div><span>Ibovespa</span><b>${pcS(tot.IBOV)}</b></div>${ifixKpi(tot.IFIX)}</div><p class="upd">Sem contar aporte como ganho (rentabilidade por cota)${RT.ifixAte ? ' · IFIX da B3 até ' + dBR(RT.ifixAte) : ''}</p></div>
+      <div class="card hero2 hc"><div class="row sp"><span class="lbl">Últimos 12 meses${RT.inicio > addMonths(RT.fim, -12) ? ' (carteira mais nova: desde o início)' : ''}</span></div><div class="big ${varCls(m12[K])}">${pcS(m12[K])}</div>
+        <div class="kpis"><div><span>CDI</span><b>${pcS(m12.CDI)}</b></div><div><span>IPCA</span><b>${pcS(m12.IPCA)}</b></div><div><span>Ibovespa</span><b>${pcS(m12.IBOV)}</b></div>${ifixKpi(m12.IFIX)}</div></div>
+      <div class="card hero2 hc"><div class="row sp"><span class="lbl">Ganho em reais · ${provTxt}</span></div>${(() => { const n = RT.dias.length - 1, g = GN[n]; return `<div class="big ${varCls(g)}">${sinal(g)}${brl(Math.abs(g))}</div><div class="kpis"><div><span>Investido</span><b>${brl(RT.investido[n])}</b></div><div><span>Valor hoje</span><b>${brl(RT.valor[n])}</b></div><div><span>Proventos</span><b>${rentProv ? brl(RT.proventosAcum[n] || 0) : 'fora'}</b></div></div>`; })()}<p class="upd">Ativos com histórico de compras (${RT.incluidos.length})</p></div>
     </div>${heroDots()}
     <div class="card"><h2>Carteira × índices</h2>
       <div class="fil">${[['1m', '1 mês'], ['3m', '3 meses'], ['6m', '6 meses'], ['12m', '12 meses'], ['inicio', 'Início']].map(([k, n]) => `<button data-rp="${k}" class="${k === rentPer ? 'on' : ''}">${n}</button>`).join('')}</div>
       ${RT.porClasse ? `<div class="fil">${[['todos', 'Todos'], ['acoes', 'Ações'], ['fiis', 'FIIs'], ['etfs', 'Exterior'], ['tesouro', 'Tesouro'], ['cripto', 'Bitcoin']].filter(([k]) => k === 'todos' || RT.porClasse[k]).map(([k, n]) => `<button data-rt="${k}" class="${k === rentTipo ? 'on' : ''}">${n}</button>`).join('')}</div>` : ''}
-      <div class="rlg">${Object.keys(RNOME).map(k => `<button data-ro="${k}" class="${rentOn[k] ? 'on' : ''}" style="--c:${RCOR[k]}"><i></i>${RNOME[k]}</button>`).join('')}</div>
+      <div class="rlg">${Object.keys(RNOME).filter(k => k !== 'IFIX' || (RT.idx && RT.idx.IFIX && RT.idx.IFIX.some(x => x != null))).map(k => `<button data-ro="${k}" class="${rentOn[k] ? 'on' : ''}" style="--c:${RCOR[k]}"><i></i>${RNOME[k]}</button>`).join('')}</div>
       <div id="rcBox"></div></div>
     <div class="card"><h2>Rentabilidade mês a mês</h2><div id="rtTab"></div></div>
     <div class="card"><h2>Performance por ativo</h2>
@@ -1467,6 +1471,7 @@ function rRent(el) {
       <div id="rtAt"></div></div>
     <p class="sm mut" style="margin:0 4px 12px">Como calcula: preço de fechamento de cada dia (historico.json; ativo em dólar × dólar do dia; Tesouro pelo preço oficial do Tesouro Direto) × quantidade que você tinha (extratos da B3 e da conta internacional); cada compra entra como aporte, não como ganho; proventos recebidos somam. ${RT.fora && RT.fora.length ? 'Fora do cálculo: ' + esc(RT.fora.map(f => f.papel + ' (' + f.motivo + ')').join('; ')) + '.' : ''} ${RT.avisos && RT.avisos.length ? esc(RT.avisos.join(' · ')) : ''}</p></div>`;
   heroBind(); rentGraf(RT); rentTabela(RT); rentAtivos(RT);
+  $$('[data-rpv]', el).forEach(b => b.onclick = () => { rentProv = b.dataset.rpv === '1'; rRent(el); });
   $$('[data-rp]', el).forEach(b => b.onclick = () => { rentPer = b.dataset.rp; $$('[data-rp]', el).forEach(k => k.classList.toggle('on', k === b)); rentGraf(RT); });
   $$('[data-rt]', el).forEach(b => b.onclick = () => { rentTipo = b.dataset.rt; $$('[data-rt]', el).forEach(k => k.classList.toggle('on', k === b)); rentGraf(RT); });
   $$('[data-ro]', el).forEach(b => b.onclick = () => { rentOn[b.dataset.ro] = rentOn[b.dataset.ro] ? 0 : 1; if (!Object.values(rentOn).some(Boolean)) rentOn.carteira = 1; $$('[data-ro]', el).forEach(k => k.classList.toggle('on', !!rentOn[k.dataset.ro])); rentGraf(RT); });
@@ -1474,8 +1479,8 @@ function rRent(el) {
 }
 function rentSerie(RT) {
   const RB = window.Rentab; let s = null;
-  try { s = RB.serie(RT, rentPer, rentTipo === 'todos' ? null : rentTipo); } catch (e) { s = null; }
-  if (!s) try { s = RB.serie(RT, rentPer); } catch (e) { s = null; }
+  try { s = RB.serie(RT, rentPer, rentTipo === 'todos' ? null : rentTipo, rentProv); } catch (e) { s = null; }
+  if (!s) try { s = RB.serie(RT, rentPer, null, rentProv); } catch (e) { s = null; }
   return s;   // { dias:[], carteira:[], CDI:[], IPCA:[], IBOV:[] } índices base 1
 }
 function rentGraf(RT) {
@@ -1502,13 +1507,14 @@ function rentTabela(RT) {
   box.innerHTML = `<div class="tbw"><table class="tb rtb"><thead><tr><th class="fx">Ano</th>${MES3.map(m => `<th>${m}</th>`).join('')}<th>Ano</th><th>Acum.</th></tr></thead><tbody>${anos.map(a => {
     const lin = k => MES3.map((_, i) => { const m = RT.mensal.find(x => x.mes === a + '-' + String(i + 1).padStart(2, '0')); return cel(m ? m[k] : null); }).join('');
     const an = (RT.anual || []).find(x => String(x.ano) === a) || {};
-    return `<tr><td class="fx"><b>${a}</b><small>Carteira</small></td>${lin('carteira')}${cel(an.carteira)}${cel(an.carteira != null ? RT.total.carteira : null)}</tr><tr class="sub"><td class="fx"><small>CDI</small></td>${lin('CDI')}${cel(an.CDI)}${cel(an.CDI != null ? RT.total.CDI : null)}</tr>`;
+    return `<tr><td class="fx"><b>${a}</b><small>Carteira${rentProv ? '' : ' s/ prov.'}</small></td>${lin(rcK())}${cel(an[rcK()])}${cel(an[rcK()] != null ? RT.total[rcK()] : null)}</tr><tr class="sub"><td class="fx"><small>CDI</small></td>${lin('CDI')}${cel(an.CDI)}${cel(an.CDI != null ? RT.total.CDI : null)}</tr>${RT.mensal.some(m => m.IFIX != null) ? `<tr class="sub"><td class="fx"><small>IFIX</small></td>${lin('IFIX')}${cel(an.IFIX)}${cel(an.IFIX != null ? RT.total.IFIX : null)}</tr>` : ''}`;
   }).join('')}</tbody></table></div><p class="sm mut tb-n">Em %. Mês incompleto = até o último fechamento. Deslize para ver os outros meses.</p>`;
   const w = $('.tbw', box); if (w) w.scrollLeft = w.scrollWidth;
 }
 function rentAtivos(RT) {
   const box = $('#rtAt'); if (!box) return;
-  const L = RT.porAtivo.filter(p => rentAtTipo === 'todos' || p.classe === rentAtTipo).slice().sort((a, b) => b.rent - a.rent);
+  const rk = rentProv ? 'rent' : 'rentSem', gk = rentProv ? 'ganho' : 'ganhoSem';
+  const L = RT.porAtivo.filter(p => rentAtTipo === 'todos' || p.classe === rentAtTipo).map(p => ({ ...p, rent: p[rk] != null ? p[rk] : p.rent, ganho: p[gk] != null ? p[gk] : p.ganho })).sort((a, b) => b.rent - a.rent);
   const mx = Math.max(0.01, ...L.map(p => Math.abs(p.rent)));
   box.innerHTML = `<div class="ativos">${L.map(p => `<div class="ativo pf">${logoHTML(p.papel, 'sm')}<div class="at-l"><div class="at-t"><b>${esc(p.papel)}</b></div><div class="pfb"><i class="${p.rent >= 0 ? 'p' : 'n'}" style="width:${Math.abs(p.rent) / mx * 50}%"></i></div><div class="at-s">${p.investido > 0 ? 'investido ' + brl(p.investido) : 'posição encerrada (incorporada/vendida)'}${p.proventos ? ' · proventos ' + brl(p.proventos) : ''}</div></div>
     <div class="at-r"><span class="at-pill ${varCls(p.rent)}">${pcS(p.rent)}</span><b class="${varCls(p.ganho)}" style="font-size:var(--t-sm)">${sinal(p.ganho)}${brl(Math.abs(p.ganho))}</b></div></div>`).join('') || '<p class="mut sm">Sem ativos neste filtro.</p>'}</div>`;
