@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-29T20:39:12.560Z",
+ "geradoEm": "2026-12-29T21:36:35.750Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
@@ -8,34 +8,34 @@
  "saude": {
   "status": "atualizado",
   "rotulo": "Atualizado nas fontes monitoradas",
-  "ultimaExecucao": "2026-12-29T20:39:12.560Z",
-  "ultimaExecucaoOk": "2026-12-29T20:39:12.560Z",
-  "proximaExecucaoPrevista": "2026-12-29T21:00:00.000Z",
+  "ultimaExecucao": "2026-12-29T21:36:35.750Z",
+  "ultimaExecucaoOk": "2026-12-29T21:36:35.750Z",
+  "proximaExecucaoPrevista": "2026-12-29T22:00:00.000Z",
   "ativosMonitorados": 26,
   "fontes": {
    "b3": {
     "ok": true,
     "chamadas": 26,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-29T20:39:48.404Z",
+    "ultimaConsultaOk": "2026-12-29T21:37:09.114Z",
     "ultimoErro": null,
-    "msTotal": 5710
+    "msTotal": 4812
    },
    "cvm_rad": {
     "ok": true,
     "chamadas": 15,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-29T20:39:30.316Z",
+    "ultimaConsultaOk": "2026-12-29T21:36:53.162Z",
     "ultimoErro": null,
-    "msTotal": 3950
+    "msTotal": 4011
    },
    "fundosnet": {
     "ok": true,
     "chamadas": 11,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-29T20:39:47.876Z",
+    "ultimaConsultaOk": "2026-12-29T21:37:08.591Z",
     "ultimoErro": null,
-    "msTotal": 8281
+    "msTotal": 6238
    },
    "yahoo": {
     "ok": null,
@@ -174,7 +174,7 @@
     "historicos": 12,
     "avisosEnviados": 0,
     "falhas": 0,
-    "execucoes": 11
+    "execucoes": 12
    }
   },
   "hoje": {
@@ -185,7 +185,7 @@
    "historicos": 12,
    "avisosEnviados": 0,
    "falhas": 0,
-   "execucoes": 11
+   "execucoes": 12
   },
   "ontem": {
    "novos": 0,
@@ -9183,7 +9183,8 @@
   "1600544v1": "2026-12-14T17:52:00-03:00",
   "1490845v1": "2026-03-16T18:16:00-03:00",
   "1549508v1": "2026-07-30T01:43:00-03:00",
-  "1599783v1": "2026-12-10T20:25:00-03:00"
+  "1599783v1": "2026-12-10T20:25:00-03:00",
+  "1605390v1": "2026-12-29T18:00:00-03:00"
  },
  "fnetVistos": {
   "1397446v1": {
@@ -12455,6 +12456,21 @@
        "data": "2027-12-30"
       }
      ]
+    },
+    "valorEstimado": false,
+    "aliquotaJcp": null,
+    "mencionaLei15270": false,
+    "assunto": "novo_provento",
+    "documento": "aviso"
+   }
+  },
+  "1605390v1": {
+   "em": "2026-12-29T21:36:35.750Z",
+   "r": {
+    "pagamento": {
+     "tipo": null,
+     "data": null,
+     "porParcela": []
     },
     "valorEstimado": false,
     "aliquotaJcp": null,
