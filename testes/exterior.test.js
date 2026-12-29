@@ -13,9 +13,9 @@ const bruto = fs.readFileSync(ARQ);
 const comp = JSON.parse(bruto.toString('utf8'));
 const GRUPOS = ['EUA', 'Desenvolvidos', 'Emergentes', 'Ouro', 'Outros'];
 
-test('[EX-01] arquivo existe, UTF-8 sem BOM, < 400 KB e com as chaves esperadas', () => {
+test('[EX-01] arquivo existe, UTF-8 sem BOM, < 700 KB e com as chaves esperadas', () => {
   assert.ok(!(bruto[0] === 0xef && bruto[1] === 0xbb && bruto[2] === 0xbf), 'sem BOM');
-  assert.ok(bruto.length < 400 * 1024, `tamanho ${bruto.length}`);
+  assert.ok(bruto.length < 700 * 1024, `tamanho ${bruto.length}`);
   for (const k of ['versao', 'classificacao', 'etfs', 'paises', 'logos']) assert.ok(k in comp, k);
   assert.ok(!Number.isNaN(Date.parse(comp.versao)));
   assert.match(comp.classificacao, /MSCI/);
@@ -157,3 +157,48 @@ test('[EX-11] agregar com o arquivo real: grupos fecham 100% do bloco', () => {
   assert.equal(r.grupos.Ouro.pct, r2(100 / 1260 * 100));
 });
 function r2(x) { return Math.round(x * 100) / 100; }
+
+// ---------- setores (pedido do dono, 29/12/2026): GICS da carteira oficial da gestora, ICB ao lado ----------
+test('[EX-13] setores: cada ETF fecha 100%, com "sem setor na fonte" e caixa em grupos proprios; ouro a parte', () => {
+  for (const [tk, e] of Object.entries(comp.etfs)) {
+    const soma = Object.values(e.setores).reduce((a, b) => a + b, 0);
+    assert.ok(Math.abs(soma - 100) <= 0.01, `${tk} setores somam ${soma}`);
+    assert.ok(Object.values(e.setores).every(v => v > 0), tk);
+    assert.ok(e.classificacaoSetor || e.tipo === 'ouro', tk + ' sem nome da classificacao');
+  }
+  assert.deepStrictEqual(comp.etfs.GOLD11.setores, { Ouro: 100 });
+  for (const tk of ['MUND11', 'GPUS11', 'VOO', 'SPHQ']) {
+    const e = comp.etfs[tk];
+    const sem = e.setores[X.SEM_SETOR] || 0, cx = e.setores[X.OUTROS_SETOR] || 0;
+    assert.ok(Math.abs(e.coberturaSetor - (100 - sem - cx)) <= 0.01, tk + ' coberturaSetor');
+    assert.ok(e.coberturaSetor >= 95, `${tk} cobertura de setor ${e.coberturaSetor}`);
+    assert.match(e.classificacaoSetor.sistema, /GICS/);
+  }
+});
+
+test('[EX-14] empresas: setor so da fonte (string ou null); mesmo setor GICS (11) nas listas; grupos de industria somam o setor', () => {
+  const GICS = new Set(['Energy', 'Materials', 'Industrials', 'Consumer Discretionary', 'Consumer Staples', 'Health Care', 'Financials',
+    'Information Technology', 'Communication Services', 'Utilities', 'Real Estate']);
+  for (const [tk, e] of Object.entries(comp.etfs)) {
+    for (const x of e.empresas) {
+      assert.ok('setor' in x && 'grupoInd' in x && 'industria' in x && 'icbSetor' in x, `${tk} ${x.k} sem campos de setor`);
+      assert.ok(x.setor === null || GICS.has(x.setor), `${tk} ${x.k} setor ${x.setor}`);
+      if (!x.setor) assert.equal(x.grupoInd, null, `${tk} ${x.k}: industria sem setor`);
+    }
+    for (const s of Object.keys(e.setores)) assert.ok(GICS.has(s) || [X.SEM_SETOR, X.OUTROS_SETOR, 'Ouro'].includes(s), `${tk} setor ${s}`);
+    const porSetor = {};
+    for (const [k, v] of Object.entries(e.gruposInd)) { const [s] = k.split(' | '); porSetor[s] = (porSetor[s] || 0) + v; }
+    for (const [s, v] of Object.entries(porSetor)) assert.ok(Math.abs(v - e.setores[s]) <= 0.05, `${tk} ${s}: grupos ${v} x setor ${e.setores[s]}`);
+  }
+  const nvda = comp.etfs.GPUS11.empresas.find(x => x.k === 'NVIDIA');
+  assert.equal(nvda.setor, 'Information Technology');
+  assert.equal(nvda.grupoInd, 'Semiconductors & Semiconductor Equipment');
+});
+
+test('[EX-15] somarSetores: setor ausente vai para "sem setor", caixa fecha 100, sem adivinhar', () => {
+  const r = X.somarSetores([
+    { peso: 50, setor: 'Energy', grupoInd: 'Energy' }, { peso: 30, setor: null, grupoInd: null }, { peso: 10, setor: 'Utilities', grupoInd: 'Utilities' },
+  ], 90);
+  assert.deepStrictEqual(r.setores, { Energy: 50, [X.SEM_SETOR]: 30, Utilities: 10, [X.OUTROS_SETOR]: 10 });
+  assert.deepStrictEqual(r.gruposInd, { 'Energy | Energy': 50, 'Utilities | Utilities': 10 });
+});

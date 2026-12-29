@@ -68,6 +68,9 @@ const CLASSIFICACAO = 'MSCI Market Classification (revisão anual de 23/06/2026)
   'desenvolvidos; Emergentes = 24 emergentes + fronteira/standalone. Grécia segue Emergente até a promoção a Desenvolvido em maio/2027. ' +
   'Pesos por país do MUND11 e do GPUS11 = alocação MSCI publicada pela Vanguard (MSCTYATPCS).';
 
+const CLASS_VANGUARD = { sistema: 'GICS (S&P/MSCI), com ICB (FTSE) ao lado', origem: 'carteira oficial do ETF na Vanguard (campos gicsSector/IndustryGroup/Industry e icbSector, mesmo servico das paginas de produto)' };
+const CLASS_VIA_VUAA = { sistema: 'GICS (S&P/MSCI), com ICB (FTSE) ao lado', origem: 'VOO e SPHQ nao publicam setor por empresa (Vanguard EUA so traz peso; a API da Invesco recusa acesso automatico, HTTP 406). Setor da mesma empresa na carteira oficial da Vanguard S&P 500 UCITS (GPUS11/VUAA), casada pelo ticker; sem par = sem setor na fonte' };
+
 // ---------- utilitarios ----------
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const r4 = x => Math.round(x * 1e4) / 1e4;
@@ -114,7 +117,8 @@ async function vanguardEuropa(port) {
   });
   const M = 'query M($portIds:[String!]){ funds(portIds:$portIds){ profile{ fundFullName } marketAllocation{ date countryCode fundMktPercent holdingStatCode } } }';
   const H = 'query H($portIds:[String!],$lastItemKey:String){ borHoldings(portIds:$portIds){ holdings(limit:1500, lastItemKey:$lastItemKey){ ' +
-    'items{ issuerName securityLongDescription marketValuePercentage sedol1 ticker securityType effectiveDate bloombergIsoCountry } totalHoldings lastItemKey } } }';
+    'items{ issuerName securityLongDescription marketValuePercentage sedol1 ticker securityType effectiveDate bloombergIsoCountry ' +
+    'gicsSectorDescription gicsIndustryGroupDescription gicsIndustryDescription icbSectorDescription } totalHoldings lastItemKey } } }';
   const m = await gql(M, { portIds: [port] });
   if (m.errors || !m.data || !m.data.funds || !m.data.funds[0]) throw new Error('vanguard ' + port + ': alocacao sem dados');
   const f = m.data.funds[0];
@@ -157,6 +161,30 @@ async function invesco(cusip) {
 // ---------- montagem ----------
 const EM_LISTADA_FORA = new Set(['HK', 'US', 'SG']);
 // linhas: [{ nome, ticker, pais, lst (pais de listagem), peso }] so acoes. paisesAcoes: { cc: % das acoes } (soma ~100) ou null.
+const SEM_SETOR = 'Sem setor na fonte', OUTROS_SETOR = 'Caixa, futuros e outros';
+// % do ETF por setor GICS e por grupo de industria GICS, sobre TODAS as empresas da carteira (nao so as da lista mantida).
+// Fecha 100: empresa sem setor na fonte = "Sem setor na fonte"; o que nao e acao (caixa, futuros) = "Caixa, futuros e outros".
+function somarSetores(todas, parcelaAcoes) {
+  const set = {}, gr = {};
+  for (const e of todas) {
+    const s = e.setor || SEM_SETOR;
+    set[s] = (set[s] || 0) + e.peso;
+    if (e.setor && e.grupoInd) gr[e.setor + ' | ' + e.grupoInd] = (gr[e.setor + ' | ' + e.grupoInd] || 0) + e.peso;
+  }
+  const out = Math.max(0, 100 - Math.min(parcelaAcoes, 100));
+  if (out > 0) set[OUTROS_SETOR] = (set[OUTROS_SETOR] || 0) + out;
+  const ord = o => { const r = {}; for (const [k, v] of Object.entries(o).sort((a, b) => b[1] - a[1])) { const x = r3(v); if (x > 0) r[k] = x; } return r; };
+  const setores = ord(set), gruposInd = ord(gr);
+  const soma = Object.values(setores).reduce((a, v) => a + v, 0);
+  if (Math.abs(soma - 100) > 0.0005) { const k = setores[OUTROS_SETOR] != null ? OUTROS_SETOR : Object.keys(setores)[0]; setores[k] = r3(setores[k] + 100 - soma); }
+  return { setores, gruposInd };
+}
+// lista ja gravada (so pesos) + mapa ticker -> classificacao: preenche setor/industria e recalcula os totais por setor
+function reclassificar(etf, mapa) {
+  const empresas = etf.empresas.map(x => { const c = mapa.get(normTicker(x.tk)) || {}; return { ...x, setor: c.setor || null, grupoInd: c.grupoInd || null, industria: c.industria || null, icbSetor: c.icbSetor || null }; });
+  const { setores, gruposInd } = somarSetores(empresas, etf.parcelaAcoes);
+  return { ...etf, empresas, setores, gruposInd, coberturaSetor: r3(100 - (setores[SEM_SETOR] || 0) - (setores[OUTROS_SETOR] || 0)) };
+}
 function montarEtf(meta, linhas, paisesAcoes, extra) {
   const parcelaAcoes = linhas.reduce((s, l) => s + l.peso, 0);
   // paises: % do ETF
@@ -177,9 +205,10 @@ function montarEtf(meta, linhas, paisesAcoes, extra) {
   const mapa = new Map();
   for (const l of linhas) {
     const k = l.k || chaveEmpresa(l.nome);
-    const e = mapa.get(k) || { k, tk: null, nome: null, pais: null, peso: 0, _maior: -1, lst: null };
+    const e = mapa.get(k) || { k, tk: null, nome: null, pais: null, peso: 0, _maior: -1, lst: null, setor: null, grupoInd: null, industria: null, icbSetor: null };
     e.peso += l.peso;
     if (l.peso > e._maior) { e._maior = l.peso; e.tk = l.ticker || e.tk; e.nome = nomeExibicao(l.nome); e.pais = l.pais; e.lst = l.lst; }
+    for (const c of ['setor', 'grupoInd', 'industria', 'icbSetor']) if (!e[c] && l[c]) e[c] = l[c]; // classes fundidas: a primeira que tiver classificacao
     mapa.set(k, e);
   }
   const todas = [...mapa.values()].sort((a, b) => b.peso - a.peso || (a.k < b.k ? -1 : 1));
@@ -187,20 +216,27 @@ function montarEtf(meta, linhas, paisesAcoes, extra) {
   const porGrupo = {};
   for (const e of todas) { const g = infoPais(e.pais || 'OUTROS').grupo; porGrupo[g] = (porGrupo[g] || 0) + 1; if (porGrupo[g] <= MAX_POR_GRUPO) manter.add(e.k); }
   const lista = todas.filter(e => manter.has(e.k));
-  const empresas = lista.map(e => ({ k: e.k, tk: e.tk || '', nome: e.nome, pais: e.pais || 'OUTROS', peso: r4(e.peso) })).filter(e => e.peso > 0);
+  const empresas = lista.map(e => ({ k: e.k, tk: e.tk || '', nome: e.nome, pais: e.pais || 'OUTROS', peso: r4(e.peso), setor: e.setor, grupoInd: e.grupoInd, industria: e.industria, icbSetor: e.icbSetor })).filter(e => e.peso > 0);
+  const { setores, gruposInd } = somarSetores(todas, parcelaAcoes);
   const lstPorK = {}; for (const e of lista) lstPorK[e.k] = e.lst;
   return {
     ...meta, tipo: 'acoes', paises: paisesR, empresas,
-    cobertura: r3(empresas.reduce((s, e) => s + e.peso, 0)), nEmpresas: todas.length, parcelaAcoes: r3(parcelaAcoes), ...extra,
+    cobertura: r3(empresas.reduce((s, e) => s + e.peso, 0)), nEmpresas: todas.length, parcelaAcoes: r3(parcelaAcoes), setores, gruposInd,
+    coberturaSetor: r3(100 - (setores[SEM_SETOR] || 0) - (setores[OUTROS_SETOR] || 0)), ...extra,
     _lst: lstPorK,
   };
 }
 
+// Classificacao da PROPRIA carteira oficial da Vanguard (campos GICS e ICB do servico das paginas de produto). Vazio = null (nunca adivinhado).
+const vazioNull = v => { const t = String(v == null ? '' : v).trim(); return t || null; };
+function setorDe(x) {
+  return { setor: vazioNull(x.gicsSectorDescription), grupoInd: vazioNull(x.gicsIndustryGroupDescription), industria: vazioNull(x.gicsIndustryDescription), icbSetor: vazioNull(x.icbSectorDescription) };
+}
 function linhasVanguardEuropa(itens, emSedols) {
   return itens.filter(x => /^EQ\./.test(x.securityType) && x.marketValuePercentage > 0).map(x => {
     const lst = x.bloombergIsoCountry || null;
     const pais = lst && EM_LISTADA_FORA.has(lst) && emSedols && x.sedol1 && emSedols.has(x.sedol1) ? 'CN' : (lst || 'OUTROS');
-    return { nome: x.issuerName || x.securityLongDescription, ticker: lst === 'US' ? normTicker(x.ticker) : (x.ticker || '').replace(/\/$/, ''), pais, lst, peso: x.marketValuePercentage, _tkUS: lst === 'US' ? normTicker(x.ticker) : null };
+    return { nome: x.issuerName || x.securityLongDescription, ticker: lst === 'US' ? normTicker(x.ticker) : (x.ticker || '').replace(/\/$/, ''), pais, lst, peso: x.marketValuePercentage, ...setorDe(x), _tkUS: lst === 'US' ? normTicker(x.ticker) : null };
   });
 }
 function alocParaPaises(aloc) {
@@ -221,7 +257,10 @@ async function construir(anterior, log = console.log) {
 
   // GPUS11 -> VUAA (Vanguard S&P 500 UCITS, port 9694)
   const mapaUS = new Map(); // ticker EUA normalizado -> k (para fundir VOO/SPHQ com as mesmas chaves)
-  const registrarUS = linhas => { for (const l of linhas) if (l._tkUS) { const k = chaveEmpresa(l.nome); if (!mapaUS.has(l._tkUS)) mapaUS.set(l._tkUS, k); } };
+  const classUS = new Map(); // ticker EUA -> classificacao GICS/ICB da carteira oficial da Vanguard (usada por VOO e SPHQ, que nao publicam setor)
+  const registrarUS = linhas => { for (const l of linhas) if (l._tkUS) { const k = chaveEmpresa(l.nome); if (!mapaUS.has(l._tkUS)) mapaUS.set(l._tkUS, k); if (l.setor && !classUS.has(l._tkUS)) classUS.set(l._tkUS, { setor: l.setor, grupoInd: l.grupoInd, industria: l.industria, icbSetor: l.icbSetor }); } };
+  const semSetor = { setor: null, grupoInd: null, industria: null, icbSetor: null };
+  const setorUS = t => classUS.get(t) || semSetor;
   for (const [tk, port, meta] of [
     ['GPUS11', '9694', { nome: 'Investo GP ETF S&P 500', gestora: 'Investo (adm. BTG Pactual)', indice: 'S&P 500 Net Total Return', subjacente: 'VUAA (Vanguard S&P 500 UCITS ETF USD Acc, IE00BFMXXD54)' }],
     ['MUND11', 'E161', { nome: 'Investo FTSE Global All Cap', gestora: 'Investo (adm. BTG Pactual)', indice: 'FTSE Global All Cap', subjacente: 'Vanguard FTSE Global All-Cap UCITS ETF USD Acc (IE000VAHT5T0)' }],
@@ -232,7 +271,7 @@ async function construir(anterior, log = console.log) {
       registrarUS(linhas);
       const aloc = v.alocMSCI.length ? v.alocMSCI : v.alocFTSE;
       const data = (v.itens[0] && v.itens[0].effectiveDate) || dataAloc(aloc);
-      etfs[tk] = montarEtf({ ...meta, fonte: 'https://www.vanguard.co.uk/professional/product/etf/equity/' + port + '/ (carteira completa e alocação por país, Vanguard)', data }, linhas, alocParaPaises(aloc), {
+      etfs[tk] = montarEtf({ ...meta, classificacaoSetor: CLASS_VANGUARD, fonte: 'https://www.vanguard.co.uk/professional/product/etf/equity/' + port + '/ (carteira completa e alocação por país, Vanguard)', data }, linhas, alocParaPaises(aloc), {
         obs: `Carteira final do ${v.nome} em ${data}: ${v.itens.length} posições. Países = alocação ${v.alocMSCI.length ? 'MSCI' : 'FTSE'} da Vanguard ` +
           `x parcela em ações; caixa/futuros/swaps em OUTROS.` + (tk === 'MUND11' ? ' Empresas chinesas listadas em Hong Kong/EUA (membros do Vanguard FTSE Emerging Markets) contam como China.' + (emSedols ? '' : ' (lista de emergentes indisponível nesta rodada)') : ''),
       });
@@ -246,35 +285,39 @@ async function construir(anterior, log = console.log) {
     const v = await vanguardEUA('VOO');
     const linhas = v.itens.filter(x => Number(x.percentWeight) > 0).map(x => {
       const t = normTicker(x.ticker);
-      return { k: mapaUS.get(t) || chaveEmpresa(x.longName || x.shortName), nome: x.longName || x.shortName, ticker: t, pais: 'US', lst: 'US', peso: Number(x.percentWeight) };
+      return { k: mapaUS.get(t) || chaveEmpresa(x.longName || x.shortName), nome: x.longName || x.shortName, ticker: t, pais: 'US', lst: 'US', peso: Number(x.percentWeight), ...setorUS(t) };
     });
-    etfs.VOO = montarEtf({ nome: 'Vanguard S&P 500 ETF', gestora: 'Vanguard', indice: 'S&P 500', subjacente: null, fonte: 'https://investor.vanguard.com/investment-products/etfs/profile/voo#portfolio-composition', data: v.data }, linhas, { US: 100 }, {
+    etfs.VOO = montarEtf({ nome: 'Vanguard S&P 500 ETF', gestora: 'Vanguard', indice: 'S&P 500', subjacente: null, classificacaoSetor: CLASS_VIA_VUAA, fonte: 'https://investor.vanguard.com/investment-products/etfs/profile/voo#portfolio-composition', data: v.data }, linhas, { US: 100 }, {
       obs: `Carteira completa (${v.itens.length} ações) em ${v.data}. S&P 500 = empresas dos EUA (critério de domicílio da S&P): 100% EUA; o que falta para 100% é caixa (OUTROS).`,
     });
     log('VOO ok', v.itens.length, v.data);
   } catch (e) { manterAnterior('VOO', e); }
 
-  // SPHQ
+  // SPHQ (--sem-invesco: nao consulta a Invesco; mantem a lista anterior e so acrescenta o setor)
   try {
+    if (process.argv.includes('--sem-invesco')) throw new Error('Invesco pulada (--sem-invesco)');
     const v = await invesco('46137V241');
     const linhas = v.itens.filter(x => ['COM', 'REIT', 'ADR', 'PFD'].includes(x.securityTypeCode) && x.percentageOfTotalNetAssets > 0).map(x => {
       const t = normTicker(x.ticker);
-      return { k: mapaUS.get(t) || chaveEmpresa(x.issuerName), nome: decod(x.issuerName), ticker: t, pais: 'US', lst: 'US', peso: x.percentageOfTotalNetAssets };
+      return { k: mapaUS.get(t) || chaveEmpresa(x.issuerName), nome: decod(x.issuerName), ticker: t, pais: 'US', lst: 'US', peso: x.percentageOfTotalNetAssets, ...setorUS(t) };
     });
     const hw = v.paises && v.paises.holdingWeights;
     const base = {};
     if (hw && hw.length) for (const p of hw) { const cc = p.name === 'United States' ? 'US' : Object.keys(NOMES).find(c => NOMES[c] === p.name) || 'OUTROS'; base[cc] = (base[cc] || 0) + Number(p.value); }
-    etfs.SPHQ = montarEtf({ nome: 'Invesco S&P 500 Quality ETF', gestora: 'Invesco', indice: 'S&P 500 Quality', subjacente: null, fonte: 'https://www.invesco.com/us/en/financial-products/etfs/invesco-sp-500-quality-etf.html (holdings)', data: v.data }, linhas, Object.keys(base).length ? base : { US: 100 }, {
+    etfs.SPHQ = montarEtf({ nome: 'Invesco S&P 500 Quality ETF', gestora: 'Invesco', indice: 'S&P 500 Quality', subjacente: null, classificacaoSetor: CLASS_VIA_VUAA, fonte: 'https://www.invesco.com/us/en/financial-products/etfs/invesco-sp-500-quality-etf.html (holdings)', data: v.data }, linhas, Object.keys(base).length ? base : { US: 100 }, {
       obs: `Carteira diária completa (${linhas.length} ações) em ${v.data}; país pela Invesco (${hw && hw.length ? 'Estados Unidos 100%' : 'S&P 500 = EUA'}); fundo monetário e futuros em OUTROS.`,
     });
     log('SPHQ ok', linhas.length, v.data);
   } catch (e) { manterAnterior('SPHQ', e); }
 
+  // listas mantidas de rodada anterior (fonte falhou ou foi pulada): acrescenta o setor pelo ticker, sem mexer nos pesos
+  for (const tk of ['VOO', 'SPHQ']) if (etfs[tk] && !etfs[tk].setores) { etfs[tk] = reclassificar(etfs[tk], classUS); etfs[tk].classificacaoSetor = CLASS_VIA_VUAA; }
+
   // GOLD11: ouro (sem pais nem empresa)
   etfs.GOLD11 = {
     nome: 'Trend ETF LBMA Ouro', gestora: 'XP (Trend ETF)', indice: 'LBMA Gold Price', subjacente: 'IAU (iShares Gold Trust)',
     fonte: 'https://www.b3.com.br/pt_br/noticias/negociacao-8AE490C97640023D01766C932F6A4000.htm', data: (prev.GOLD11 && prev.GOLD11.data) || '2020-12-16',
-    tipo: 'ouro', paises: { OURO: 100 }, empresas: [], cobertura: 100, nEmpresas: 0,
+    tipo: 'ouro', paises: { OURO: 100 }, empresas: [], cobertura: 100, nEmpresas: 0, setores: { Ouro: 100 }, gruposInd: {}, coberturaSetor: 0,
     obs: 'Investe em cotas do iShares Gold Trust (IAU), que guarda ouro físico; exposição 100% ouro (grupo Ouro).',
   };
   return { etfs, falhas };
@@ -371,5 +414,5 @@ async function main() {
   console.log('gravado', path.basename(ARQ), Math.round(fs.statSync(ARQ).size / 1024) + ' KB;', Object.keys(logos).length, 'logos;', falhas.length, 'falhas');
 }
 
-module.exports = { chaveEmpresa, nomeExibicao, normTicker, infoPais, montarEtf, simboloLogo, CLASSIFICACAO };
+module.exports = { somarSetores, SEM_SETOR, OUTROS_SETOR, reclassificar, chaveEmpresa, nomeExibicao, normTicker, infoPais, montarEtf, simboloLogo, CLASSIFICACAO };
 if (require.main === module) main().catch(e => { console.error(e); process.exitCode = 1; });
