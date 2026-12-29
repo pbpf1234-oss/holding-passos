@@ -1,5 +1,5 @@
 'use strict';
-const V = 'hpp-v91';
+const V = 'hpp-v92';
 const SHELL = ['./', 'index.html', 'styles.css', 'proventos_regras.js', 'proventos_carteira.js', 'rentabilidade.js', 'imposto_renda.js', 'lanc_canal.js', 'pagina_acao.js', 'app.js', 'motor_aporte.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/logo.svg', 'fonts/inter-latin-wght-normal.woff2'];
 // Dados dos robôs: rede primeiro (sempre a versão mais nova), cópia em cache só para uso offline
 const DADOS = { 'cotacoes.json': '/__cotacoes', 'carteira_dados.json': '/__carteira', 'proventos_eventos.json': '/__proveventos', 'resultados.json': '/__resultados', 'historico.json': '/__historico', 'exterior_composicao.json': '/__exterior', 'proventos_cadastro.json': '/__cadastro', 'perfis.json': '/__perfis', 'fii_indexadores.json': '/__fiiix', 'carteiras_recomendadas.json': '/__carteirasrec', 'oportunidade.json': '/__oportunidade' };
@@ -35,16 +35,22 @@ self.addEventListener('fetch', e => {
 
 // Aviso do proprio app (Web Push com VAPID, enviado pelos robos do GitHub). Payload JSON: {title, body, tag, hash}.
 // hash = onde abrir no app ao tocar (ex.: #resultado=<id>). Sem tag = cada push e uma notificacao propria.
+// Cada aviso recebido fica guardado no aparelho (cache 'hpp-data' -> '/__avisos', os 40 mais novos) para o app abrir o texto inteiro ao tocar (dono, 29/12/2026).
+async function guardarAviso(a) {
+  try { const c = await caches.open('hpp-data'), l = await lerJSON(c, '/__avisos', []); const novo = [a, ...(Array.isArray(l) ? l : []).filter(x => x && x.id !== a.id)].slice(0, 40);
+    await c.put('/__avisos', new Response(JSON.stringify(novo), { headers: { 'Content-Type': 'application/json' } })); } catch (x) { /* sem cache: o toque abre a aba Alertas */ }
+}
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data && e.data.text() }; }
   const hash = /^#[A-Za-z0-9=%_.:-]{1,200}$/.test(d.hash || '') ? d.hash : '';
-  e.waitUntil(self.registration.showNotification(d.title || 'Holding Paulo Passos', {
-    body: d.body || 'Nova atualização da Holding.', icon: ICON, badge: ICON, tag: d.tag || 'hpp-push-' + Date.now(), data: { hash }
-  }));
+  const tag = String(d.tag || 'hpp-push-' + Date.now()).slice(0, 120), title = String(d.title || 'Holding Paulo Passos'), body = String(d.body || 'Nova atualização da Holding.');
+  e.waitUntil(guardarAviso({ id: tag, t: title, d: body, hash, em: new Date().toISOString() }).then(() => self.registration.showNotification(title, {
+    body, icon: ICON, badge: ICON, tag, data: { hash, aviso: tag }
+  })));
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
-  const hash = (e.notification.data && e.notification.data.hash) || '';
+  const dd = e.notification.data || {}, hash = dd.aviso ? '#aviso=' + encodeURIComponent(dd.aviso) : (dd.hash || '');   // toque abre o aviso inteiro no app
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async cs => {
     if (cs.length) { const c = await cs[0].focus(); if (hash) (c || cs[0]).postMessage({ type: 'abrir', hash }); return; }
     return self.clients.openWindow('./' + hash);
@@ -89,6 +95,6 @@ self.addEventListener('periodicsync', e => {
     const sel = [...pend.filter(x => x.unico), ...pend.filter(x => !x.unico).slice(0, 3)];
     if (!sel.length) return;
     await marcarMostrados(c, sel.map(x => x.k));
-    for (const x of sel) await self.registration.showNotification(String(x.t || 'Holding Paulo Passos'), { body: String(x.d || ''), icon: ICON, badge: ICON, tag: x.id });
+    for (const x of sel) { await guardarAviso({ id: x.id, t: String(x.t || 'Holding Paulo Passos'), d: String(x.d || ''), hash: '', em: new Date().toISOString() }); await self.registration.showNotification(String(x.t || 'Holding Paulo Passos'), { body: String(x.d || ''), icon: ICON, badge: ICON, tag: x.id, data: { aviso: x.id } }); }
   })());
 });

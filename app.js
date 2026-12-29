@@ -480,6 +480,9 @@ function manchete(a) {
   for (const [p, f] of P) if (id.startsWith(p)) { const r = f(); return { ...r, det: r.det !== undefined ? r.det : [a.t, a.d].filter(Boolean).join('\n') }; }
   return { eb: TOM_EB[a.n] || 'Para saber', h: a.t, det: a.d };
 }
+function avisoHTML(a) {   // aviso recebido no celular: titulo, hora e o comeco do texto; toque abre inteiro
+  return `<div class="alert info" data-aviso="${esc(a.id)}" style="cursor:pointer"><span class="al-ic">${svgI('bell', '')}</span><div><span class="al-eb">${esc(quandoBR(a.em))}</span><span class="al-h">${esc(a.t)}</span><p class="al-d clamp" style="margin:3px 0 0">${esc(String(a.d || '').slice(0, 220))}</p></div></div>`;
+}
 function alertaHTML(a, extra = '') {
   const m = manchete(a), det = String(m.det || ''), longo = det.length > 170 || (det.match(/\n/g) || []).length > 2;
   const icn = { danger: 'danger', warn: 'warn', ok: 'ok' }[a.n] || 'info';
@@ -2894,10 +2897,19 @@ function pComunicados(box) {
 function r4() {
   const al = gerarAlertas(), perm = 'Notification' in window ? Notification.permission : 'unsupported';
   // Feed em 3 grupos (só apresentação; a lista e a ordem de cada grupo vêm de gerarAlertas/S.custom)
-  const acao = al.filter(a => a.n === 'danger' || a.n === 'warn'), saber = al.filter(a => a.n !== 'danger' && a.n !== 'warn'), com = S.custom.map(c => ({ ...c, custom: true }));
+  // ORDEM (dono, 29/12/2026: "o que e mais importante, o que e mais atual"): alerta que apareceu ha ate 2 dias = novidade (no topo, grave primeiro);
+  // o que ja era conhecido (ex.: classe acima da banda ha semanas) desce para "Situacao da carteira", recolhida; volta ao topo se sumir e reaparecer
+  const primeira = !S.alVisto, hojeA = today(), vis = S.alVisto = S.alVisto || {}, idsAgora = new Set(al.map(a => a.id)); let mudouV = false;
+  for (const a of al) if (!vis[a.id]) { vis[a.id] = primeira ? '2000-01-01' : hojeA; mudouV = true; }   // 1a vez nesta versao: o que ja existe conta como conhecido
+  for (const k of Object.keys(vis)) if (!idsAgora.has(k)) { delete vis[k]; mudouV = true; }
+  if (mudouV) save();
+  const novo = a => a.notif || daysTo(vis[a.id]) >= -2;
+  const acao = al.filter(a => (a.n === 'danger' || a.n === 'warn') && novo(a)), saber = al.filter(a => a.n !== 'danger' && a.n !== 'warn' && novo(a)), velhos = al.filter(a => !novo(a)), com = S.custom.map(c => ({ ...c, custom: true })).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  const avH = AVISOS_REC.length ? `<div class="al-group">Avisos recebidos no celular · ${AVISOS_REC.length}</div>${AVISOS_REC.slice(0, 3).map(avisoHTML).join('')}${AVISOS_REC.length > 3 ? `<details class="al-rest"><summary>Ver mais ${AVISOS_REC.length - 3}</summary>${AVISOS_REC.slice(3).map(avisoHTML).join('')}</details>` : ''}` : '';
+  const velH = velhos.length ? `<details class="al-rest" style="margin-top:8px"><summary>Situação da carteira (já conhecida) · ${velhos.length}</summary>${velhos.map(a => alertaHTML(a)).join('')}</details>` : '';
   const grp = (t, l, k = 5) => l.length ? `<div class="al-group">${t} · ${l.length}</div>${l.slice(0, k).map(a => alertaHTML(a)).join('')}${l.length > k ? `<details class="al-rest"><summary>Ver mais ${l.length - k}</summary>${l.slice(k).map(a => alertaHTML(a)).join('')}</details>` : ''}` : '';
-  const feed = (acao.length + saber.length + com.length) ? `<div class="al-sum"><div class="${acao.length ? 'bad' : 'ok'}"><b>${acao.length}</b><small>pedem sua atenção</small></div><div class="gold"><b>${com.length}</b><small>informes do Comitê e do robô</small></div><div><b>${saber.length}</b><small>para acompanhar</small></div></div>`
-    + grp('Pedem sua atenção', acao) + grp('Do Comitê e do robô', com) + grp('Para acompanhar', saber) : '';
+  const feed = (acao.length + saber.length + com.length + velhos.length + AVISOS_REC.length) ? avH + `<div class="al-sum"><div class="${acao.length ? 'bad' : 'ok'}"><b>${acao.length}</b><small>novos que pedem atenção</small></div><div class="gold"><b>${com.length}</b><small>informes do Comitê e do robô</small></div><div><b>${velhos.length}</b><small>situação já conhecida</small></div></div>`
+    + grp('Novos: pedem sua atenção', acao) + grp('Do Comitê e do robô', com) + grp('Novos: para acompanhar', saber) + velH : '';
   const evs = S.eventos.filter(e => daysTo(e.data) >= -1).sort((a, b) => a.data.localeCompare(b.data));
   const evH = evs.map(e => `<div class="alert info"><div><b>${esc(e.ticker)} — ${esc(e.titulo || 'Balanço')}</b><span>${dBR(e.data)} (${daysTo(e.data) <= 0 ? 'hoje' : 'em ' + daysTo(e.data) + ' dias'})</span><div class="row" style="margin-top:6px"><button class="btn sm" data-w="${e.id}">${svgI('play')} Abrir webcast</button><button class="btn ghost sm" data-ed2="${e.id}" aria-label="Apagar evento">${svgI('trash')}</button></div></div></div>`).join('');
   const D = S.dados || {}, B = D.boletim, RF = D.politicaRF;
@@ -2923,6 +2935,8 @@ function r4() {
   <div class="card"><h2>Lembretes mensais</h2>${S.lembretes.map(l => `<div class="row sp" style="margin-bottom:6px"><span>${esc(l.texto)} <span class="mut sm">· dia ${l.dia}</span></span><button class="btn ghost sm" data-l="${l.id}" aria-label="Apagar lembrete">${svgI('trash')}</button></div>`).join('')}
     <div class="g2" style="margin-top:8px"><input id="lT" placeholder="Novo lembrete"><input id="lD" inputmode="numeric" placeholder="Dia do mês (1–28)"></div><button class="btn ghost block" id="lA" style="margin-top:6px">Adicionar lembrete</button></div>`;
   { const bc = $('#t5 [data-comunic]'); if (bc) bc.onclick = () => pgAbrir('Comunicados', pComunicados); }
+  $$('#t5 [data-aviso]').forEach(b => b.onclick = () => abrirAviso(b.dataset.aviso));
+  if (!r4.lendo) { r4.lendo = true; const n0 = AVISOS_REC.length, t0 = (AVISOS_REC[0] || {}).id; avisosRecebidos().then(l => { r4.lendo = false; if ((l.length !== n0 || (l[0] || {}).id !== t0) && tab === 4) renderTab(4); }); }
   { const bt = $('#t5 [data-restodos]'); if (bt) bt.onclick = () => { resTodos = !resTodos; renderTab(tab); }; }
   $$('[data-c]').forEach(b => b.onclick = () => { S.custom = S.custom.filter(c => c.id != b.dataset.c); changed(); });
   $$('[data-w]').forEach(b => b.onclick = () => { const e = S.eventos.find(x => x.id === b.dataset.w); const u = /^https?:\/\//.test(e.webcast || '') ? e.webcast : 'https://www.google.com/search?q=' + encodeURIComponent(e.ticker + ' webcast teleconferência resultados RI'); window.open(u, '_blank', 'noopener'); });
@@ -3487,8 +3501,25 @@ async function pushDesligar() {
 }
 // ao abrir: se o navegador trocou a inscrição (acontece), manda a nova sozinho
 function pushConferir() { const st = lerLS(PUSH_KEY, null); if (st && st.ligado && pushSuporte() && LancCanal.VAPID_PUB && Notification.permission === 'granted') pushLigar(false); }
-// toque no aviso: #resultado=<id> abre Alertas › Resultados com o item aberto
+// avisos recebidos pelo celular (sw.js guarda em 'hpp-data' -> '/__avisos'); o toque na notificacao abre o texto inteiro aqui (dono, 29/12/2026)
+let AVISOS_REC = [];
+async function avisosRecebidos() { try { const c = await caches.open('hpp-data'), x = await c.match('/__avisos'), l = x ? await x.json() : []; AVISOS_REC = Array.isArray(l) ? l.filter(a => a && a.id).sort((p, q) => String(q.em || '').localeCompare(String(p.em || ''))) : []; } catch (e) { AVISOS_REC = []; } return AVISOS_REC; }
+const quandoBR = iso => { try { return new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
+function abrirAviso(id) {
+  const a = AVISOS_REC.find(x => x.id === id);
+  const el = sheet(a ? a.t : 'Aviso', a ? `<div class="sm mut" style="margin-bottom:6px">Recebido em ${esc(quandoBR(a.em))}</div><div style="white-space:pre-wrap;line-height:1.5">${esc(a.d)}</div>${/^#resultado=/.test(a.hash || '') ? '<button class="btn ghost block" data-avres style="margin-top:10px">Ver em Resultados ›</button>' : ''}`
+    : '<p>Este aviso não ficou guardado neste aparelho (chegou antes da versão nova do app). Os avisos mais novos aparecem no topo da aba Alertas.</p>');
+  const b = $('[data-avres]', el); if (b) b.onclick = () => { $('[data-x]', el).click(); setTimeout(() => abrirDoEndereco(a.hash), 220); };
+}
+// toque no aviso: #aviso=<id> abre o aviso inteiro; #resultado=<id> abre Alertas › Resultados com o item aberto
 function abrirDoEndereco(hash) {
+  const av = /^#aviso=([^&]+)$/.exec(hash || location.hash);
+  if (av) {
+    if (!hash) history.replaceState(null, '', location.pathname + location.search);
+    let id; try { id = decodeURIComponent(av[1]); } catch (e) { return; }
+    go(4); avisosRecebidos().then(() => { renderTab(4); abrirAviso(id); });
+    return;
+  }
   const m = /^#resultado=([^&]+)$/.exec(hash || location.hash); if (!m) return;
   if (!hash) history.replaceState(null, '', location.pathname + location.search);
   try { resAlvo = decodeURIComponent(m[1]); } catch (e) { return; }
@@ -3504,7 +3535,7 @@ function init() {
   migrarAvisosLegados(); save();
   envLimparLegado();
   envDoEndereco(); envTokenGH();
-  window.addEventListener('hashchange', () => { envDoEndereco(); if (/^#resultado=/.test(location.hash)) return abrirDoEndereco(); renderTab(tab); envEnviar(); });
+  window.addEventListener('hashchange', () => { envDoEndereco(); if (/^#(resultado|aviso)=/.test(location.hash)) return abrirDoEndereco(); renderTab(tab); envEnviar(); });
   window.addEventListener('online', () => envEnviar());
   aplicarTema(); if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => aplicarTema());
   buildNav(); $('#gear').onclick = configurar;
@@ -3514,7 +3545,7 @@ function init() {
     navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(pushAlertsToSW).then(pushConferir).catch(() => {});
     navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.type === 'abrir') abrirDoEndereco(String(e.data.hash || '')); });
   }
-  if (/^#resultado=/.test(location.hash)) setTimeout(() => abrirDoEndereco(), 300);
+  if (/^#(resultado|aviso)=/.test(location.hash)) setTimeout(() => abrirDoEndereco(), 300);
   // proventos_eventos.json primeiro (migração silenciosa) e só depois os avisos do sistema; reavalia quando dados novos chegam
   carregarProventos(false).finally(() => setTimeout(alertasAoAbrir, 800));
   carregarResultados(); carregarHistorico();
