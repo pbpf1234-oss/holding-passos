@@ -1,0 +1,15 @@
+{
+  "versao": 1,
+  "criadoEm": "2026-12-29",
+  "dono": "Prumo (matematico). Lido por proventos_carteira.js -> dyCarteira(opcao confirmacoes). Cada linha traz fonte e data; sem fonte nao entra.",
+  "anosOk": {
+    "KLBN4": { "anos": [2026], "fonte": "Klabin RI, tabela Dividendos e JCP (https://ri.klabin.com.br/dividendos-e-jcp/), lida em 29/12/2026: a unica linha de 2026 e a reuniao de 08/12/2025 (R$ 1.112.000.000; pagamentos 27/02, 20/05, 19/08 e 12/11/2026); nenhuma declaracao nova em 2026. Aviso/fato relevante da pagina do RI: 'Nenhum arquivo para o ano selecionado'.", "oficial": true },
+    "SAPR4": { "anos": [2026], "fonte": "Sanepar, Fato Relevante de 24/06/2026, pagina 1 (https://ri.sanepar.com.br/docs/Fato-Relevante-Sanepar-2026-06-24-KgqmL86g.pdf): o Conselho (3a Reuniao Extraordinaria de 2026) decidiu nao distribuir JCP do 1o semestre de 2026. O JCP do 2S26 (R$ 0,0891/PN, data-com 30/12/2026) ja esta no historico.", "oficial": true }
+  },
+  "extraordinarios": [
+    { "papel": "PETR4", "dataCom": "2026-12-07", "valor": 1.21035949, "fonte": "Imprensa (Seu Dinheiro, Investidor10, Rankia, 23-24/11/2026): 'remuneracao extraordinaria' de R$ 15,6 bi = R$ 1,21 por acao, data-com 07/12/2026, pagamento 23/12/2026. NAO CONFIRMADO no RI/Agencia Petrobras de 2026 (a pagina que abri era a de 2024). Coerente com o DPA ordinario 3,89 de premissas.json (Status Invest).", "oficial": false }
+  ],
+  "eventosExtras": [
+    { "papel": "KLBN4", "tipo": "DIVIDENDO", "valor": 0.18238868899, "dataCom": "2025-12-15", "dataComOficial": false, "pagamento": "2026-11-12", "pagamentosParcelas": ["2026-02-27", "2026-05-20", "2026-08-19", "2026-11-12"], "fonte": "Klabin RI, tabela Dividendos e JCP, reuniao de 08/12/2025: R$ 0,18238868899 por acao (P/UNIT 0,91194344495), 4 pagamentos em 2026, valor de cada parcela nao informado. Data-com 15/12/2025 so em imprensa (Investidor10, Money Times); o RI nao traz data-com.", "oficial": true }
+  ]
+}
