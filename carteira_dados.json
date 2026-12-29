@@ -1,5 +1,5 @@
 {
-    "versao":  "2026-12-29T09:48:09-03:00",
+    "versao":  "2026-12-29T13:35:51-03:00",
     "dataBase":  "2026-12-26",
     "aviso":  "Comite Mensal de 01/12/2026: LPA/ROE/DPA recalibrados com os resultados do 3T26 (fontes: noticias); VPA e varios DPA de 12m NAO confirmados nos RIs (mantidos do comite anterior). FIIs: informes de ago-out/2026 via noticias. Confirmar nos RIs/FundosNet antes de qualquer compra.",
     "fx":  5.6487,
@@ -6845,12 +6845,12 @@
                                    "info":  "NTN-B Principal - IPCA + 7,60% a.a. travado - vencimento 15/08/2032 - saldo pelo PU de venda R$ 3.197,12 de 23/12/2026 (Tesouro Transparente)",
                                    "investido":  713.05,
                                    "saldo":  735.34,
-                                   "veredito":  "Recebe o aporte de RF: maior taxa real ofertada (7,39%); isento do teto de 10% por ativo (decisao do dono, 26/12/2026). Limite = meta/banda da classe Renda Fixa.",
+                                   "veredito":  "Manter (ancora travada em 7,60%). Diversificacao entre vencimentos (pedido do dono, 29/12/2026; Cupom + 06): o aporte de RF deste mes vai para o IPCA+ 2040. Isento do teto de 10% por ativo (decisao do dono, 26/12/2026).",
                                    "rank":  null,
                                    "recomendacao":  null,
                                    "tese":  null,
                                    "pesoAnticiclico":  null,
-                                   "pesoRF":  1,
+                                   "pesoRF":  0,
                                    "precoData":  "2026-12-23",
                                    "veto":  "",
                                    "consenso":  {
@@ -6869,9 +6869,9 @@
                                      "grupo":  "tesouro",
                                      "notaPeso":  1,
                                      "classeAtual":  100,
-                                     "classeAlvo":  25,
+                                     "classeAlvo":  20,
                                      "carteiraAtual":  12.9,
-                                     "carteiraAlvo":  3.8,
+                                     "carteiraAlvo":  3,
                                      "tetoExposicao":  10
                                  }
                    },
@@ -7108,7 +7108,7 @@
                        "moeda":  "BRL",
                        "qtd":  0,
                        "pm":  null,
-                       "preco":  1867.41,
+                       "preco":  1858.47,
                        "nota":  null,
                        "notaMax":  10,
                        "teto":  null,
@@ -7116,22 +7116,22 @@
                        "nota1":  false,
                        "score":  null,
                        "val":  {
-                                   "info":  "NTN-B Principal - IPCA + 7,22% a.a. (taxa de compra) - vencimento 15/08/2040 - PU de compra R$ 1.867,41 de 23/12/2026 (Tesouro Transparente)",
+                                   "info":  "NTN-B Principal - IPCA + 7,26% a.a. (taxa de compra da base de 28/12/2026; 7,32% no print do BTG do dono de 29/12) - vencimento 15/08/2040 - PU de compra R$ 1.858,47 (Tesouro Transparente, 28/12/2026)",
                                    "investido":  0,
                                    "saldo":  0,
-                                   "veredito":  "Reserva de RF: recebe aporte se deixar de ter taxa menor que o IPCA+ 2032 (politica: preferir o vertice ofertado de maior taxa real).",
+                                   "veredito":  "Recebe o aporte de RF deste mes: diversifica o vencimento (hoje 100% da RF no 2032) por so 7 pb de taxa a menos, na faixa de premio alto (\u003e= 7%). Pedido do dono de 29/12/2026; Cupom (parte A) e 06 (pode executar).",
                                    "rank":  null,
                                    "recomendacao":  null,
                                    "tese":  null,
                                    "pesoAnticiclico":  null,
-                                   "pesoRF":  0,
-                                   "precoData":  "2026-12-23",
+                                   "pesoRF":  1,
+                                   "precoData":  "2026-12-28",
                                    "veto":  "",
                                    "consenso":  {
                                                     "tetoExposicaoPct":  10,
                                                     "risco":  "baixo",
-                                                    "racional":  "Taxa real de 7,22% (abaixo dos 7,39% do 2032). Com o 2032 liberado do teto pelo dono em 26/12/2026, o aporte de RF vai para o 2032; o 2040 fica como proximo vertice.",
-                                                    "divergencia":  "Sem divergencia (05: 2032 enquanto couber no teto, depois 2040)."
+                                                    "racional":  "Taxa real de 7,26-7,32%, so 7 pb abaixo do 2032; trava acima de 7% por mais 8 anos e diversifica o vencimento (pedido do dono, 29/12/2026). Teto de 10% por ativo continua valendo.",
+                                                    "divergencia":  "Sem divergencia: Cupom COMPRAR, 06 pode executar a parte A (pareceres/renda_fixa/advogado.md). A regra completa (divisao entre vencimentos, macro e aviso de marcacao) volta ao Cupom com 6 ajustes do 06."
                                                 },
                                    "notaAUVP":  null,
                                    "pesoFixo":  null,
@@ -7143,9 +7143,9 @@
                                      "grupo":  "tesouro",
                                      "notaPeso":  1,
                                      "classeAtual":  0,
-                                     "classeAlvo":  25,
+                                     "classeAlvo":  20,
                                      "carteiraAtual":  0,
-                                     "carteiraAlvo":  3.8,
+                                     "carteiraAlvo":  3,
                                      "tetoExposicao":  10
                                  }
                    },
@@ -7192,9 +7192,9 @@
                                      "grupo":  "tesouro",
                                      "notaPeso":  1,
                                      "classeAtual":  0,
-                                     "classeAlvo":  25,
+                                     "classeAlvo":  20,
                                      "carteiraAtual":  0,
-                                     "carteiraAlvo":  3.8,
+                                     "carteiraAlvo":  3,
                                      "tetoExposicao":  0
                                  }
                    },
@@ -7241,10 +7241,59 @@
                                      "grupo":  "tesouro",
                                      "notaPeso":  1,
                                      "classeAtual":  0,
-                                     "classeAlvo":  25,
+                                     "classeAlvo":  20,
                                      "carteiraAtual":  0,
-                                     "carteiraAlvo":  3.8,
+                                     "carteiraAlvo":  3,
                                      "tetoExposicao":  0
+                                 }
+                   },
+                   {
+                       "id":  "TD-IPCA2050",
+                       "ticker":  "Tesouro IPCA+ 2050",
+                       "classe":  "tesouro",
+                       "setor":  "—",
+                       "moeda":  "BRL",
+                       "qtd":  0,
+                       "pm":  null,
+                       "preco":  936.93,
+                       "nota":  null,
+                       "notaMax":  10,
+                       "teto":  null,
+                       "status":  "Saudável",
+                       "nota1":  false,
+                       "score":  null,
+                       "val":  {
+                                   "info":  "NTN-B Principal - IPCA + 7,21% a.a. (taxa de compra da base de 28/12/2026; 7,23% no print do BTG de 29/12) - vencimento 15/08/2050 - PU de compra R$ 936,93 (Tesouro Transparente, 28/12/2026)",
+                                   "investido":  0,
+                                   "saldo":  0,
+                                   "veredito":  "Aguardar: paga 16 pb a menos que o 2032 com duracao de 22 anos (preco cai ~20% com +1 ponto de juro). Entra na vez seguinte da diversificacao (Cupom, 29/12/2026).",
+                                   "rank":  null,
+                                   "recomendacao":  null,
+                                   "tese":  null,
+                                   "pesoAnticiclico":  null,
+                                   "pesoRF":  0,
+                                   "precoData":  "2026-12-28",
+                                   "veto":  "",
+                                   "consenso":  {
+                                                    "tetoExposicaoPct":  10,
+                                                    "risco":  "medio",
+                                                    "racional":  "Ofertado no Tesouro Direto; cadastrado com saldo 0 (Cupom + 06, 29/12/2026). Duracao longa = oscila mais; entra quando o 2040 tiver a parte dele na divisao entre vencimentos.",
+                                                    "divergencia":  "Sem divergencia (Cupom AGUARDAR; 06: cadastrar com saldo 0)."
+                                                },
+                                   "notaAUVP":  null,
+                                   "pesoFixo":  null,
+                                   "semAporte":  null,
+                                   "semTetoAtivo":  false
+                               },
+                       "badge":  null,
+                       "pesos":  {
+                                     "grupo":  "tesouro",
+                                     "notaPeso":  1,
+                                     "classeAtual":  0,
+                                     "classeAlvo":  20,
+                                     "carteiraAtual":  0,
+                                     "carteiraAlvo":  3,
+                                     "tetoExposicao":  10
                                  }
                    },
                    {
