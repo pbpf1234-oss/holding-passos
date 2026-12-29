@@ -1,0 +1,47 @@
+name: Aviso de boca de jacare (triagem sem IA + conferencia do especialista -> app + ntfy)
+
+# Pedido do dono (29/12/2026, "Sim, quero o aviso"). Mesma regra do motor de aporte (MotorAporte.avaliarJacare).
+# A triagem marca o ativo como "aberta-aguardando-especialista"; o robo das 18h30 grava a conferencia em
+# pareceres/especialistas/jacare/<TICKER>.json; a rodada seguinte manda o aviso (uma vez quando abre, uma vez quando fecha).
+on:
+  schedule:
+    # Brasilia = UTC-3: 20h50 (depois do fechamento e do robo das 18h30) e 09h00 (pega conferencia gravada de madrugada)
+    - cron: "50 23 * * 1-5"
+    - cron: "0 12 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      simulacao:
+        description: "1 = so simula (nao grava nem avisa)"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jacare
+  cancel-in-progress: false
+
+jobs:
+  jacare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Atualizar a base
+        run: git pull --rebase
+      - name: Testes (falhou = nao avisa)
+        run: node --test testes/jacare_triagem.test.js testes/motor_oportunidade.test.js
+      - name: Triagem e aviso
+        env:
+          JACARE_ENVIAR: ${{ github.event.inputs.simulacao == '1' && '0' || '1' }}
+          JACARE_SALVAR_CMD: bash jacare_salvar.sh
+          LANC_KEY: ${{ secrets.LANC_KEY }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+        run: node jacare_aviso.js
+      - name: Salvar estado
+        if: ${{ always() && github.event.inputs.simulacao != '1' }}
+        run: bash jacare_salvar.sh

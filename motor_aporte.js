@@ -35,6 +35,30 @@
   const FRAC = { etfs: 6, tesouro: 4, cripto: 8 };
   const PCT_GRUPO = { Tijolo: 70, Papel: 30 };
 
+  // BOCA DE JACARE: funcao PURA e unica fonte da regra (motor de aporte e aviso do celular usam esta mesma). Prumo, 29/12/2026.
+  // o = oportunidade.json -> ativos[ticker]; p = preco atual. Devolve { aberta, forca, texto, lv, cv, ... } ou { descarte } (dado existe mas nao passa) ou { semDado }.
+  // A porta de qualidade (Quarentena, risco alto, teto 0%) fica com quem chama; aqui so a regra de dados.
+  function avaliarJacare(o, p) {
+    const F1 = v => String(R2(v).toFixed(1)).replace('.', ',');
+    if (!(o && o.lucro && o.cotacao && o.lucro.variacao != null && o.cotacao.c12 > 0 && p > 0)) return { aberta: false, semDado: true };
+    const L = o.lucro, lv = L.variacaoPorAcao != null ? +L.variacaoPorAcao : +L.variacao, cv = p / +o.cotacao.c12 - 1, ca = o.cotacao.variacaoAjustada, eb = o.ebit && o.ebit.variacao != null ? +o.ebit.variacao : null;
+    const ult = L.ultimoTrimestre && L.ultimoTrimestre.variacao != null ? +L.ultimoTrimestre.variacao : null;
+    const pen = L.penalidade && L.penalidade.fator > 0 && L.penalidade.fator < 1 ? +L.penalidade.fator : 1;
+    const base = { lucro12m: lv, cotacao12m: cv, ebit: eb, ultimoTrimestre: ult, janela: L.recorrenteOficial ? (L.janela || null) : null, recorrenteOficial: !!L.recorrenteOficial, fonte: L.fonte || null };
+    if (!(lv >= 0.10 && cv <= -0.10 && (ca == null || +ca < 0))) return Object.assign({ aberta: false }, base);
+    let d = null;
+    // lucro precisa ser RECORRENTE: com EBIT, o EBIT acompanha o lucro (>= metade da alta, nunca negativo); sem EBIT (banco/seguradora), so com lucro recorrente oficial gravado
+    if (L.vetoParcial && L.vetoParcial.variacao < 0.10) d = 'lucro da CVM +' + F1(lv * 100) + '%, mas o recorrente oficial de ' + (L.vetoParcial.janela || 'janela parcial') + ' mostra so ' + F1(L.vetoParcial.variacao * 100) + '%: a alta nao se confirma (janela de 12 meses completa ainda nao existe)';
+    else if (eb == null && !L.recorrenteOficial) d = 'boca de jacare sem EBIT e sem lucro recorrente oficial de 12 meses gravado (oportunidade_ajustes.json)' + (o.ajusteIgnorado ? ' [' + o.ajusteIgnorado + ']' : '') + ': sem dado, sem oportunidade';
+    else if (eb != null && !(eb > 0 && eb >= 0.5 * lv)) d = 'lucro +' + F1(lv * 100) + '% mas o EBIT sobe so ' + F1(eb * 100) + '%: ganho nao recorrente provavel';
+    else if (ult != null && ult < 0) d = 'lucro de 12 meses sobe, mas o ultimo trimestre caiu ' + F1(ult * 100) + '%: a empresa acabou de piorar';
+    if (d) return Object.assign({ aberta: false, descarte: d }, base);
+    const F2 = v => String(R2(v).toFixed(2)).replace('.', ',');
+    const forca = Math.min(1, (lv - cv) / 0.60) * pen;
+    const texto = 'boca de jacare: lucro ' + (L.recorrenteOficial ? 'recorrente ' : '') + (L.variacaoPorAcao != null ? 'por acao ' : '') + '+' + F1(lv * 100) + '%' + (L.janela && L.recorrenteOficial ? ' (' + L.janela + ')' : '') + ', cotacao ' + F1(cv * 100) + '%' + (pen < 1 ? '; forca x ' + F2(pen) + ' (' + L.penalidade.motivo + ')' : '');
+    return Object.assign({ aberta: true, forca, texto }, base);
+  }
+
   function planoAporte(inp) {
     const fx = inp.fx || 1, st = inp.settings || {}, A = +inp.aporte || 0;
         const qOf = a => { const n = a.nota != null ? +a.nota : 5, nb = V(a).buffett && V(a).buffett.nota != null ? +V(a).buffett.nota : n; return a.classe === 'acoes' ? (nb + n) / 2 : n; };   // sem nota = neutro 5 (nunca bloqueia)
@@ -105,19 +129,7 @@
           }
         }
         const o = c === 'acoes' ? OPD[a.ticker] : null;
-        if (o && o.lucro && o.cotacao && o.lucro.variacao != null && o.cotacao.c12 > 0) {
-          const L = o.lucro, lv = L.variacaoPorAcao != null ? +L.variacaoPorAcao : +L.variacao, cv = p / +o.cotacao.c12 - 1, ca = o.cotacao.variacaoAjustada, eb = o.ebit && o.ebit.variacao != null ? +o.ebit.variacao : null;
-          const ult = L.ultimoTrimestre && L.ultimoTrimestre.variacao != null ? +L.ultimoTrimestre.variacao : null;
-          const pen = L.penalidade && L.penalidade.fator > 0 && L.penalidade.fator < 1 ? +L.penalidade.fator : 1;
-          if (lv >= 0.10 && cv <= -0.10 && (ca == null || +ca < 0)) {
-            // lucro precisa ser RECORRENTE: com EBIT, o EBIT acompanha o lucro (>= metade da alta, nunca negativo); sem EBIT (banco/seguradora), so com lucro recorrente oficial gravado
-            if (L.vetoParcial && L.vetoParcial.variacao < 0.10) opDescarte[a.ticker] = 'lucro da CVM +' + F1(lv * 100) + '%, mas o recorrente oficial de ' + (L.vetoParcial.janela || 'janela parcial') + ' mostra so ' + F1(L.vetoParcial.variacao * 100) + '%: a alta nao se confirma (janela de 12 meses completa ainda nao existe)';
-            else if (eb == null && !L.recorrenteOficial) opDescarte[a.ticker] = 'boca de jacare sem EBIT e sem lucro recorrente oficial de 12 meses gravado (oportunidade_ajustes.json)' + (o.ajusteIgnorado ? ' [' + o.ajusteIgnorado + ']' : '') + ': sem dado, sem oportunidade';
-            else if (eb != null && !(eb > 0 && eb >= 0.5 * lv)) opDescarte[a.ticker] = 'lucro +' + F1(lv * 100) + '% mas o EBIT sobe so ' + F1(eb * 100) + '%: ganho nao recorrente provavel';
-            else if (ult != null && ult < 0) opDescarte[a.ticker] = 'lucro de 12 meses sobe, mas o ultimo trimestre caiu ' + F1(ult * 100) + '%: a empresa acabou de piorar';
-            else { fj = Math.min(1, (lv - cv) / 0.60) * pen; mj = 'boca de jacare: lucro ' + (L.recorrenteOficial ? 'recorrente ' : '') + (L.variacaoPorAcao != null ? 'por acao ' : '') + '+' + F1(lv * 100) + '%' + (L.janela && L.recorrenteOficial ? ' (' + L.janela + ')' : '') + ', cotacao ' + F1(cv * 100) + '%' + (pen < 1 ? '; forca x ' + F2(pen) + ' (' + L.penalidade.motivo + ')' : ''); }
-          }
-        }
+        { const jc = avaliarJacare(o, p); if (jc.descarte) opDescarte[a.ticker] = jc.descarte; else if (jc.aberta) { fj = jc.forca; mj = jc.texto; } }
         // forca = a maior das duas + 25% da menor (limitada a 1)
         const f = Math.min(1, Math.max(fd, fj) + 0.25 * Math.min(fd, fj));
         if (f > 0) r = { f: R2(f), desconto: fd > 0 ? { forca: R2(fd), texto: md } : null, jacare: fj > 0 ? { forca: R2(fj), texto: mj } : null, texto: [md, mj].filter(Boolean).join(' + '), formula: fd > 0 && fj > 0 ? 'forca = maior(' + F2(Math.max(fd, fj)) + ') + 25% da menor(' + F2(Math.min(fd, fj)) + ') = ' + F2(f) : null, fonte: o && fj > 0 ? o.lucro.fonte : null };
@@ -407,6 +419,6 @@
     auditoria.modo = inp.estrito ? 'estrito' : 'cascata';
     return { A, T, Tn, caixa, investivel, cl, compras: lista, rank, notas, sobra: sobraFinal, gasto, auditoria };
   }
-  const api = { planoAporte };
+  const api = { planoAporte, avaliarJacare };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.MotorAporte = api;
 })(typeof window !== 'undefined' ? window : globalThis);
