@@ -1,5 +1,5 @@
 {
-    "versao":  "2026-12-29T13:43:28-03:00",
+    "versao":  "2026-12-29T14:17:18-03:00",
     "dataBase":  "2026-12-26",
     "aviso":  "Comite Mensal de 01/12/2026: LPA/ROE/DPA recalibrados com os resultados do 3T26 (fontes: noticias); VPA e varios DPA de 12m NAO confirmados nos RIs (mantidos do comite anterior). FIIs: informes de ago-out/2026 via noticias. Confirmar nos RIs/FundosNet antes de qualquer compra.",
     "fx":  5.6487,
@@ -102,7 +102,8 @@
                                  "op-1798562400798-4bw2",
                                  "op-1798562504362-6xgk",
                                  "op-1798562525147-byfg",
-                                 "op-1798562546298-zp4a"
+                                 "op-1798562546298-zp4a",
+                                 "op-1798564583364-fha5"
                              ],
     "lancamentosCancelados":  [
 
@@ -648,6 +649,16 @@
                            "taxas":  0,
                            "fonte":  "app (canal de lancamentos)",
                            "ref":  "op-1798562546298-zp4a"
+                       },
+                       {
+                           "data":  "2026-12-29",
+                           "papel":  "Tesouro IPCA+ 2040",
+                           "qtd":  0.12,
+                           "tipo":  "compra",
+                           "preco":  1845.39,
+                           "taxas":  0,
+                           "fonte":  "app (canal de lancamentos)",
+                           "ref":  "op-1798564583364-fha5"
                        }
                    ],
     "proventosB3":  [
@@ -977,22 +988,22 @@
                            "cx-LblDQem2XjjclzFV":  "aplicado"
                        },
     "resumo":  {
-                   "total":  6248.6,
+                   "total":  6470.04,
                    "totalUSD":  81.62,
                    "classes":  [
                                    {
                                        "id":  "acoes",
                                        "nome":  "Ações BR",
                                        "valor":  2384.97,
-                                       "pct":  38.2,
+                                       "pct":  36.9,
                                        "meta":  35,
                                        "st":  "dentro"
                                    },
                                    {
                                        "id":  "tesouro",
                                        "nome":  "Renda Fixa",
-                                       "valor":  735.34,
-                                       "pct":  11.8,
+                                       "valor":  956.79,
+                                       "pct":  14.8,
                                        "meta":  15,
                                        "st":  "dentro"
                                    },
@@ -1000,7 +1011,7 @@
                                        "id":  "etfs",
                                        "nome":  "Internacional",
                                        "valor":  1552.89,
-                                       "pct":  24.9,
+                                       "pct":  24,
                                        "meta":  25,
                                        "st":  "dentro"
                                    },
@@ -1008,7 +1019,7 @@
                                        "id":  "fiis",
                                        "nome":  "FIIs",
                                        "valor":  1375.14,
-                                       "pct":  22,
+                                       "pct":  21.3,
                                        "meta":  22,
                                        "st":  "dentro"
                                    },
@@ -1016,7 +1027,7 @@
                                        "id":  "cripto",
                                        "nome":  "Bitcoin",
                                        "valor":  189.43,
-                                       "pct":  3,
+                                       "pct":  2.9,
                                        "meta":  3,
                                        "st":  "dentro"
                                    },
@@ -1033,52 +1044,52 @@
                                    {
                                        "setor":  "Papel e Celulose",
                                        "valor":  843,
-                                       "pct":  13.5
+                                       "pct":  13
                                    },
                                    {
                                        "setor":  "Bancos",
                                        "valor":  535.63,
-                                       "pct":  8.6
+                                       "pct":  8.3
                                    },
                                    {
                                        "setor":  "Logística",
                                        "valor":  435.28,
-                                       "pct":  7
+                                       "pct":  6.7
                                    },
                                    {
                                        "setor":  "Energia Elétrica",
                                        "valor":  399.5,
-                                       "pct":  6.4
+                                       "pct":  6.2
                                    },
                                    {
                                        "setor":  "Bens de Capital",
                                        "valor":  282.54,
-                                       "pct":  4.5
+                                       "pct":  4.4
                                    },
                                    {
                                        "setor":  "Lajes Corporativas",
                                        "valor":  229.43,
-                                       "pct":  3.7
+                                       "pct":  3.5
                                    },
                                    {
                                        "setor":  "Renda Urbana",
                                        "valor":  204.65,
-                                       "pct":  3.3
+                                       "pct":  3.2
                                    },
                                    {
                                        "setor":  "Papel (CRI)",
                                        "valor":  177.74,
-                                       "pct":  2.8
+                                       "pct":  2.7
                                    },
                                    {
                                        "setor":  "Shoppings",
                                        "valor":  170.08,
-                                       "pct":  2.7
+                                       "pct":  2.6
                                    },
                                    {
                                        "setor":  "Híbrido",
                                        "valor":  157.96,
-                                       "pct":  2.5
+                                       "pct":  2.4
                                    },
                                    {
                                        "setor":  "Seguros",
@@ -1103,7 +1114,7 @@
                                    {
                                        "setor":  "Petróleo e Gás",
                                        "valor":  41.04,
-                                       "pct":  0.7
+                                       "pct":  0.6
                                    },
                                    {
                                        "setor":  "Saneamento",
@@ -1310,7 +1321,7 @@
                                      "notaPeso":  2.89,
                                      "classeAtual":  35.3,
                                      "classeAlvo":  3.5,
-                                     "carteiraAtual":  13.5,
+                                     "carteiraAtual":  13,
                                      "carteiraAlvo":  1.2,
                                      "tetoExposicao":  2
                                  }
@@ -1502,7 +1513,7 @@
                                      "notaPeso":  6.91,
                                      "classeAtual":  13.7,
                                      "classeAlvo":  8.3,
-                                     "carteiraAtual":  5.2,
+                                     "carteiraAtual":  5,
                                      "carteiraAlvo":  2.9,
                                      "tetoExposicao":  3.5
                                  }
@@ -1696,7 +1707,7 @@
                                      "notaPeso":  2.87,
                                      "classeAtual":  12.1,
                                      "classeAlvo":  3.4,
-                                     "carteiraAtual":  4.6,
+                                     "carteiraAtual":  4.5,
                                      "carteiraAlvo":  1.2,
                                      "tetoExposicao":  1
                                  }
@@ -1889,7 +1900,7 @@
                                      "notaPeso":  4.79,
                                      "classeAtual":  11.8,
                                      "classeAlvo":  5.7,
-                                     "carteiraAtual":  4.5,
+                                     "carteiraAtual":  4.4,
                                      "carteiraAlvo":  2,
                                      "tetoExposicao":  5
                                  }
@@ -2466,7 +2477,7 @@
                                      "notaPeso":  8.21,
                                      "classeAtual":  7.1,
                                      "classeAlvo":  9.8,
-                                     "carteiraAtual":  2.7,
+                                     "carteiraAtual":  2.6,
                                      "carteiraAlvo":  3.4,
                                      "tetoExposicao":  3.5
                                  }
@@ -3431,7 +3442,7 @@
                                      "notaPeso":  7.58,
                                      "classeAtual":  1.7,
                                      "classeAlvo":  9.1,
-                                     "carteiraAtual":  0.7,
+                                     "carteiraAtual":  0.6,
                                      "carteiraAlvo":  3.2,
                                      "tetoExposicao":  2
                                  }
@@ -4147,7 +4158,7 @@
                                      "notaPeso":  7.69,
                                      "classeAtual":  11.3,
                                      "classeAlvo":  5,
-                                     "carteiraAtual":  2.5,
+                                     "carteiraAtual":  2.4,
                                      "carteiraAlvo":  1.1,
                                      "tetoExposicao":  1
                                  }
@@ -4284,7 +4295,7 @@
                                      "notaPeso":  7.69,
                                      "classeAtual":  11.5,
                                      "classeAlvo":  5,
-                                     "carteiraAtual":  2.5,
+                                     "carteiraAtual":  2.4,
                                      "carteiraAlvo":  1.1,
                                      "tetoExposicao":  6
                                  }
@@ -4421,7 +4432,7 @@
                                      "notaPeso":  8.46,
                                      "classeAtual":  18.7,
                                      "classeAlvo":  5.5,
-                                     "carteiraAtual":  4.1,
+                                     "carteiraAtual":  4,
                                      "carteiraAlvo":  1.2,
                                      "tetoExposicao":  6
                                  }
@@ -4557,7 +4568,7 @@
                                      "notaPeso":  9.23,
                                      "classeAtual":  8.6,
                                      "classeAlvo":  6,
-                                     "carteiraAtual":  1.9,
+                                     "carteiraAtual":  1.8,
                                      "carteiraAlvo":  1.3,
                                      "tetoExposicao":  3
                                  }
@@ -4693,7 +4704,7 @@
                                      "notaPeso":  9.23,
                                      "classeAtual":  8.1,
                                      "classeAlvo":  6,
-                                     "carteiraAtual":  1.8,
+                                     "carteiraAtual":  1.7,
                                      "carteiraAlvo":  1.3,
                                      "tetoExposicao":  3
                                  }
@@ -4966,7 +4977,7 @@
                                      "notaPeso":  9.23,
                                      "classeAtual":  7.1,
                                      "classeAlvo":  6,
-                                     "carteiraAtual":  1.6,
+                                     "carteiraAtual":  1.5,
                                      "carteiraAlvo":  1.3,
                                      "tetoExposicao":  5
                                  }
@@ -5103,7 +5114,7 @@
                                      "notaPeso":  8.46,
                                      "classeAtual":  7.2,
                                      "classeAlvo":  5.5,
-                                     "carteiraAtual":  1.6,
+                                     "carteiraAtual":  1.5,
                                      "carteiraAlvo":  1.2,
                                      "tetoExposicao":  3
                                  }
@@ -5240,7 +5251,7 @@
                                      "notaPeso":  6.92,
                                      "classeAtual":  5.8,
                                      "classeAlvo":  4.5,
-                                     "carteiraAtual":  1.3,
+                                     "carteiraAtual":  1.2,
                                      "carteiraAlvo":  1,
                                      "tetoExposicao":  2
                                  }
@@ -5907,7 +5918,7 @@
                                      "notaPeso":  8.46,
                                      "classeAtual":  12.9,
                                      "classeAlvo":  4.2,
-                                     "carteiraAtual":  2.8,
+                                     "carteiraAtual":  2.7,
                                      "carteiraAlvo":  0.9,
                                      "tetoExposicao":  5
                                  }
@@ -6938,9 +6949,9 @@
                        "pesos":  {
                                      "grupo":  "tesouro",
                                      "notaPeso":  1,
-                                     "classeAtual":  100,
+                                     "classeAtual":  76.9,
                                      "classeAlvo":  20,
-                                     "carteiraAtual":  11.8,
+                                     "carteiraAtual":  11.4,
                                      "carteiraAlvo":  3,
                                      "tetoExposicao":  10
                                  }
@@ -6984,7 +6995,7 @@
                                      "notaPeso":  null,
                                      "classeAtual":  20.7,
                                      "classeAlvo":  null,
-                                     "carteiraAtual":  5.1,
+                                     "carteiraAtual":  5,
                                      "carteiraAlvo":  null,
                                      "tetoExposicao":  10
                                  }
@@ -7077,7 +7088,7 @@
                                      "notaPeso":  1,
                                      "classeAtual":  100,
                                      "classeAlvo":  100,
-                                     "carteiraAtual":  3,
+                                     "carteiraAtual":  2.9,
                                      "carteiraAlvo":  3,
                                      "tetoExposicao":  3
                                  }
@@ -7176,9 +7187,9 @@
                        "classe":  "tesouro",
                        "setor":  "—",
                        "moeda":  "BRL",
-                       "qtd":  0,
-                       "pm":  null,
-                       "preco":  1858.47,
+                       "qtd":  0.12,
+                       "pm":  1845.39,
+                       "preco":  1845.39,
                        "nota":  null,
                        "notaMax":  10,
                        "teto":  null,
@@ -7187,8 +7198,8 @@
                        "score":  null,
                        "val":  {
                                    "info":  "NTN-B Principal - IPCA + 7,26% a.a. (taxa de compra da base de 28/12/2026; 7,32% no print do BTG do dono de 29/12) - vencimento 15/08/2040 - PU de compra R$ 1.858,47 (Tesouro Transparente, 28/12/2026)",
-                                   "investido":  0,
-                                   "saldo":  0,
+                                   "investido":  221.4468,
+                                   "saldo":  221.4468,
                                    "veredito":  "Recebe o aporte de RF deste mes: diversifica o vencimento (hoje 100% da RF no 2032) por so 7 pb de taxa a menos, na faixa de premio alto (\u003e= 7%). Pedido do dono de 29/12/2026; Cupom (parte A) e 06 (pode executar).",
                                    "rank":  null,
                                    "recomendacao":  null,
@@ -7212,9 +7223,9 @@
                        "pesos":  {
                                      "grupo":  "tesouro",
                                      "notaPeso":  1,
-                                     "classeAtual":  0,
+                                     "classeAtual":  23.1,
                                      "classeAlvo":  20,
-                                     "carteiraAtual":  0,
+                                     "carteiraAtual":  3.4,
                                      "carteiraAlvo":  3,
                                      "tetoExposicao":  10
                                  }
@@ -7505,7 +7516,7 @@
                                      "notaPeso":  68,
                                      "classeAtual":  53.6,
                                      "classeAlvo":  68,
-                                     "carteiraAtual":  13.3,
+                                     "carteiraAtual":  12.9,
                                      "carteiraAlvo":  17,
                                      "tetoExposicao":  10
                                  }
