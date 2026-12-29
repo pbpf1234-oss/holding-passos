@@ -653,7 +653,8 @@
   "rad:1605398v1": "2026-12-29",
   "rad:1605389v1": "2026-12-29",
   "rad:1605390v1": "2026-12-29",
-  "fnet:1423049": "2026-12-29"
+  "fnet:1423049": "2026-12-29",
+  "fnet:1423153": "2026-12-29"
  },
  "ultimoInforme": {
   "RBVA11": {
@@ -724,6 +725,43 @@
   }
  },
  "itens": [
+  {
+   "id": "HGBS11-com-1423153",
+   "ticker": "HGBS11",
+   "classe": "fiis",
+   "tipo": "fato_relevante",
+   "nome": "Fato relevante",
+   "relevancia": "alta",
+   "categoria": "Fato Relevante",
+   "tipoDoc": "",
+   "assunto": "Fato Relevante",
+   "protocolo": "1423153",
+   "periodo": "2026-12-29",
+   "rotulo": "29/12/2026",
+   "detectadoEm": "2026-12-29T23:13:16.366Z",
+   "atualizadoEm": "2026-12-29T23:13:16.366Z",
+   "docs": [
+    {
+     "chave": "fnet:1423153",
+     "tipo": "fato_relevante",
+     "nome": "Fato relevante",
+     "assunto": "Fato Relevante",
+     "entregaEm": "2026-12-29T19:53:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "protocolo": "1423153",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1423153",
+     "rotuloLink": "PDF",
+     "visualizar": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1423153&cvm=true",
+     "texto": "resultados_textos/HGBS11-com-1423153__fnet_1423153.txt"
+    }
+   ],
+   "leitura": [
+    "Início do documento: FATO RELEVANTE HEDGE BRASIL SHOPPING FUNDO DE INVESTIMENTO IMOBILIÁRIO DE RESPONSABILIDADE LIMITADA CNPJ nº 08.431.747/0001 -06 Código negociação B3: HGBS11 A HEDGE INVESTMENTS DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA. , inscrita no CNPJ sob o nº 07.253.654/0001 -76 (“ Administradora ”), com sede na Avenida Brigadeiro Faria Lima , nº 3.600, 11º andar, cjto 112 (parte), Itaim Bibi, CEP 0…"
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null
+  },
   {
    "id": "RBVA11-com-1423049",
    "ticker": "RBVA11",
@@ -5401,9 +5439,9 @@
    "analisadoEm": "2026-12-28T22:35:59.624Z"
   }
  ],
- "atualizadoEm": "2026-12-29T22:39:07.054Z",
+ "atualizadoEm": "2026-12-29T23:13:16.366Z",
  "ultimaVarredura": {
-  "em": "2026-12-29T22:39:07.054Z",
+  "em": "2026-12-29T23:13:16.366Z",
   "ativos": 26,
   "falhas": []
  },
