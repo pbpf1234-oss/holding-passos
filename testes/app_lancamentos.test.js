@@ -89,7 +89,7 @@ test('estaticas: app le lancamentosAplicados, cartao/regra dos lancamentos sem r
   const bloco = APP.slice(APP.indexOf('function lancCard'), APP.indexOf('// ───────────────────────── ABA 2'));
   assert.doesNotMatch(bloco, /fetch\(|ntfy|XMLHttpRequest/);
   assert.match(bloco, /LANCAMENTOS HOLDING PP/);
-  assert.match(SW, /hpp-v(1[7-9]|[2-9]\d)/);
+  assert.match(SW, /hpp-v(1[7-9]|[2-9]\d|[1-9]\d{2,})\b/);
 });
 
 // ───── aplicar_lancamentos.js numa copia temporaria de premissas.json ─────

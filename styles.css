@@ -944,3 +944,41 @@ summary.pa-h2 { cursor: pointer; margin-top: var(--s2); }
 .dy-det { padding: 0 0 8px 8px; border-left: 2px solid var(--line); margin: 0 0 6px 2px; }
 .dy-det .ativo { padding: 8px 0; }
 .at-p.reg { color: #fff; font-weight: 700; }
+
+/* PDF do Imposto de Renda (29/12/2026): so aparece na impressao / "Salvar como PDF" */
+#irPrint { display: none; }
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body.imprimindo > *:not(#irPrint) { display: none !important; }
+  body.imprimindo { background: #fff !important; color: #1b1f24 !important; }
+  body.imprimindo #irPrint { display: block; font: 10.5pt/1.4 Inter, Arial, sans-serif; color: #1b1f24; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #irPrint th, #irPrint td { text-align: left; text-transform: none; letter-spacing: 0; font-size: inherit; color: inherit; }
+  #irPrint h2, #irPrint h3 { letter-spacing: 0; text-transform: none; }
+  #irPrint .ip-pg { display: block; margin: 0; page-break-after: always; break-after: page; }
+  #irPrint .ip-pg:last-child { page-break-after: auto; break-after: auto; }
+  #irPrint .ip-tt { font-size: 20pt; font-weight: 800; color: #1f3a68; border-bottom: 3px solid #b0894f; padding-bottom: 6px; margin-bottom: 12px; }
+  #irPrint .ip-tt small { display: block; font-size: 9.5pt; font-weight: 400; color: #555; }
+  #irPrint .ip-res { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  #irPrint .ip-res > div { border-radius: 6px; padding: 8px 10px; border-left: 6px solid; background: #f6f7f9; }
+  #irPrint .ip-res span { display: block; font-size: 9pt; color: #444; } #irPrint .ip-res b { font-size: 14pt; } #irPrint .ip-res small { display: block; color: #555; }
+  #irPrint .ip-r1 { border-color: #2f5bd3 !important; } #irPrint .ip-r2 { border-color: #15803d !important; } #irPrint .ip-r3 { border-color: #c2410c !important; } #irPrint .ip-r4 { border-color: #7c5cd6 !important; }
+  #irPrint h2 { font-size: 13pt; color: #fff; padding: 5px 10px; border-radius: 5px; margin: 14px 0 8px; break-after: avoid; page-break-after: avoid; }
+  #irPrint h3 { font-size: 11pt; color: #1f3a68; margin: 10px 0 4px; }
+  #irPrint .ip-h-b { background: #2f5bd3; } #irPrint .ip-h-i { background: #15803d; } #irPrint .ip-h-e { background: #c2410c; } #irPrint .ip-h-o { background: #7c5cd6; } #irPrint .ip-h-x { background: #0e7490; } #irPrint .ip-h-a { background: #b45309; } #irPrint .ip-h-n { background: #57606a; }
+  #irPrint .ip-gc { background: #e8eefc; border-radius: 5px; padding: 5px 8px; margin: 10px 0 6px; color: #1f3a68; break-after: avoid; page-break-after: avoid; }
+  #irPrint .ip-gc span { float: right; color: #444; }
+  #irPrint .ip-bq { border: 1px solid #c9d3e6; border-left: 5px solid #2f5bd3; border-radius: 5px; padding: 6px 8px; margin: 0 0 7px; break-inside: avoid; page-break-inside: avoid; }
+  #irPrint .ip-bh { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; } #irPrint .ip-bh b { font-size: 12pt; } #irPrint .ip-bh span:last-child { color: #555; }
+  #irPrint .ip-bq table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+  #irPrint .ip-bq th { text-align: left; color: #555; font-weight: 600; width: 16%; padding: 1px 4px; } #irPrint .ip-bq td { padding: 1px 4px; width: 34%; }
+  #irPrint .ip-disc { background: #f6f7f9; border-radius: 4px; padding: 4px 6px; margin-top: 4px; font-size: 9.5pt; user-select: text; } #irPrint .ip-disc small { color: #777; }
+  #irPrint .ip-ck { display: inline-block; width: 11px; height: 11px; border: 1.5px solid #1b1f24; border-radius: 2px; flex: none; }
+  #irPrint .ip-tl { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin-bottom: 6px; }
+  #irPrint .ip-tl th { background: #eef0f3; text-align: left; padding: 4px; border-bottom: 1.5px solid #999; }
+  #irPrint .ip-tl td { padding: 4px; border-bottom: 1px solid #ddd; } #irPrint .ip-tl tr { break-inside: avoid; page-break-inside: avoid; }
+  #irPrint .ip-tl tfoot td { border-top: 1.5px solid #999; border-bottom: 0; } #irPrint .ip-c0 { width: 16px; }
+  #irPrint .ip-tot { text-align: right; font-size: 11pt; margin-top: 8px; }
+  #irPrint .ip-av1 { border: 1.5px solid #b45309; background: #fff7ed; border-radius: 6px; padding: 8px 10px; margin-top: 10px; }
+  #irPrint .ip-vz { color: #666; font-style: italic; } #irPrint ul, #irPrint ol { padding-left: 18px; } #irPrint li { margin: 2px 0; break-inside: avoid; }
+  #irPrint .ip-dr { margin-top: 8px; } #irPrint .ip-ft { margin-top: 14px; font-size: 8.5pt; color: #666; border-top: 1px solid #ddd; padding-top: 6px; }
+}

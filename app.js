@@ -2173,7 +2173,7 @@ async function pIR(box) {
     return `<div class="card"><h2>Rendimentos e ganhos no exterior</h2>${tab(sec.exterior, [['Data', x => dBR(x.data), 'fx'], ['Ativo', x => esc(x.papel)], ['Qtd', x => fin(x.qtd, 8)], ['Valor (US$)', x => x.valorUSD != null ? nf(x.valorUSD, 2) : 'sem dado'], ['Ganho', () => 'sem dado']])}<p class="sm mut">SPHQ e VOO entram em Bens e Direitos pelo custo em reais (dólar PTAX do dia da compra). Venda no exterior é apurada no ajuste anual.</p></div>`;
   };
   const pinta = () => {
-    box.innerHTML = `<div class="ir-top"><select id="irA" class="add-in">${anos.map(a => `<option value="${a}" ${a === ano ? 'selected' : ''}>Ano-base ${a}</option>`).join('')}</select><button class="btn dark sm" id="irDl">${svgI('down')} Baixar</button></div>
+    box.innerHTML = `<div class="ir-top"><select id="irA" class="add-in">${anos.map(a => `<option value="${a}" ${a === ano ? 'selected' : ''}>Ano-base ${a}</option>`).join('')}</select><button class="btn dark sm" id="irDl">${svgI('down')} Baixar PDF</button></div>
       <div class="cpills">${IR_SECS.map(([k, n]) => `<button data-irs="${k}" class="${k === irSec ? 'on' : ''}">${n}</button>`).join('')}</div>${corpo()}
       <p class="sm mut" style="margin:4px 4px 16px">Fonte dos códigos: ${esc(R.fonte.documento || '')} — ${esc(R.fonte.url || '')} (consultada em ${esc(R.fonte.consultadoEm || '')}). Valores pelo custo da base oficial de ${dBR(S.dados.dataBase || today())}; compras até 31/12 mudam o custo.</p>`;
     $$('[data-irs]', box).forEach(b => b.onclick = () => { irSec = b.dataset.irs; pinta(); });
@@ -2181,9 +2181,50 @@ async function pIR(box) {
     $$('[data-irf]', box).forEach(c => c.onchange = () => { const m = lerLS('hpp_ir_' + ano, {}); m[c.dataset.irf] = c.checked; gravarLS('hpp_ir_' + ano, m); });
     $$('[data-copy]', box).forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copy); toast('Discriminação copiada'); } catch (e) { toast('Não deu para copiar'); } });
     $('#irA', box).onchange = e => { irAno = +e.target.value; pIR(box); };
-    $('#irDl', box).onclick = () => irBaixar(R);
+    $('#irDl', box).onclick = () => irPDF(R);
   };
   pinta();
+}
+// PDF do IR (pedido do dono, 29/12/2026): folha A4 colorida montada no proprio aparelho e impressa/salva pelo "Imprimir > Salvar como PDF" do navegador (sem programa de terceiros; texto selecionavel; nada sai do celular).
+function irPDF(R) {
+  const sec = R.secoes, A = R.anoBase, v2 = x => x == null ? 'sem dado' : 'R$ ' + nf(x, 2), soma = (L, k) => L.reduce((s2, x) => s2 + (x[k] || 0), 0);
+  const cnpjOu = x => x.cnpj || x.cnpjFontePagadora || (IR_CNPJ || {})[x.ticker] || 'sem dado';
+  const codTxt = b => b.grupo && b.codigo ? `${b.grupo} / ${b.codigo}` : 'a confirmar';
+  const nomeCod = b => b.grupo && b.codigo ? [b.grupoNome, b.codigoNome].filter(Boolean).join(' — ') : (b.candidato ? 'sugerido: ' + b.candidato : 'código ainda não confirmado pela Receita');
+  const grupos = {}; for (const b of sec.bens) (grupos[codTxt(b) + '|' + nomeCod(b)] = grupos[codTxt(b) + '|' + nomeCod(b)] || []).push(b);
+  const caixa = '<span class="ip-ck"></span>';
+  const bem = b => `<div class="ip-bq"><div class="ip-bh">${caixa}<b>${esc(b.ticker)}</b><span>${esc(b.nome || '')}</span></div>
+    <table><tr><th>Grupo</th><td>${esc(b.grupo || 'a confirmar')}</td><th>Código</th><td>${esc(b.codigo || 'a confirmar')}</td></tr>
+    <tr><th>CNPJ</th><td>${esc(b.moeda === 'USD' ? 'não se aplica (exterior)' : cnpjOu(b))}</td><th>Negociação</th><td>${esc(b.ticker)}</td></tr>
+    <tr><th>31/12/${A - 1}</th><td>${v2(b.custo31dezAnterior)}</td><th>31/12/${A}</th><td><b>${v2(b.custo31dez)}</b></td></tr></table>
+    <div class="ip-disc"><small>Discriminação (copiar):</small><br>${esc(b.discriminacao || '')}</div></div>`;
+  const tab = (L, cols, tot) => L.length ? `<table class="ip-tl"><thead><tr><th class="ip-c0"></th>${cols.map(c => `<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${L.map(x => `<tr><td class="ip-c0">${caixa}</td>${cols.map(c => `<td>${c[1](x)}</td>`).join('')}</tr>`).join('')}</tbody>${tot ? `<tfoot><tr><td></td><td colspan="${cols.length - 1}"><b>Total</b></td><td><b>${tot}</b></td></tr></tfoot>` : ''}</table>` : '<p class="ip-vz">Nada neste ano.</p>';
+  const meses = L => tab(L, [['Mês', x => esc(mesRotA(x.mes))], ['Vendas', x => x.vendas != null ? v2(x.vendas) : 'sem dado'], ['Resultado', x => x.lucro != null ? v2(x.lucro) : 'sem dado'], ['Situação', x => esc(x.isento20k ? 'isento (até R$ 20 mil)' : (x.status || ''))]]);
+  const tIs = soma(sec.isentos, 'valor'), tEx = soma(sec.exclusiva, 'valor'), tB = soma(sec.bens, 'custo31dez');
+  const falta = R.avisos.filter(a => /confirm|sem dado|nao informado|não informado|fora dos totais|a confirmar/i.test(a)), outros = R.avisos.filter(a => !falta.includes(a));
+  const html = `<div class="ip-pg ip-capa"><div class="ip-tt">Imposto de Renda ${R.exercicio}<small>ano-base ${A} · gerado em ${dBR(today())} pelo app da Holding</small></div>
+    <div class="ip-res"><div class="ip-r1"><span>Bens e Direitos</span><b>${sec.bens.length} itens</b><small>custo em 31/12/${A}: ${v2(tB)}</small></div>
+      <div class="ip-r2"><span>Rendimentos Isentos</span><b>${v2(tIs)}</b><small>dividendos e rendimentos de FII</small></div>
+      <div class="ip-r3"><span>Tributação Exclusiva</span><b>${v2(tEx)}</b><small>JCP (já com IR na fonte)</small></div>
+      <div class="ip-r4"><span>Operações e exterior</span><b>${(sec.operacoesComuns.meses || []).length + (sec.fii.meses || []).length + (sec.exterior || []).length} linhas</b><small>vendas do ano</small></div></div>
+    <h3>Como usar</h3><ol>${R.passos.map(p => `<li>${esc(p.replace(/^\d\)\s*/, ''))}</li>`).join('')}</ol>
+    <div class="ip-av1"><b>Fora deste arquivo (levar à mão):</b> tudo antes de 02/10/2026 (ex.: venda das units KLBN11 e dividendo na XP), saldo parado em conta em 31/12 e qualquer bem que não seja da carteira. Os valores são pelo custo (quantidade × preço médio), nunca pelo valor de mercado.</div></div>
+  <div class="ip-pg"><h2 class="ip-h-b">Bens e Direitos</h2>${Object.entries(grupos).map(([k, L]) => { const [c, n] = k.split('|'); return `<div class="ip-gc"><b>Grupo/Código ${esc(c)}</b> · ${esc(n)}<span>${L.length} item(ns) · ${v2(soma(L, 'custo31dez'))}</span></div>${L.map(bem).join('')}`; }).join('')}
+    <p class="ip-tot">Total pelo custo em 31/12/${A}: <b>${v2(tB)}</b></p></div>
+  <div class="ip-pg"><h2 class="ip-h-i">Rendimentos Isentos e Não Tributáveis</h2>${tab(sec.isentos, [['Linha', x => esc(x.codigo || 'a confirmar')], ['Ativo', x => '<b>' + esc(x.ticker) + '</b>'], ['CNPJ da fonte', x => esc(cnpjOu(x))], ['Tipo', x => esc(x.descricao || '')], ['Valor', x => v2(x.valor)]], v2(tIs))}
+    <h2 class="ip-h-e">Tributação Exclusiva/Definitiva</h2>${tab(sec.exclusiva, [['Linha', x => esc(x.codigo || 'a confirmar')], ['Ativo', x => '<b>' + esc(x.ticker) + '</b>'], ['CNPJ da fonte', x => esc(cnpjOu(x))], ['Tipo', x => esc(x.descricao || '')], ['Valor', x => v2(x.valor)]], v2(tEx))}
+    <h2 class="ip-h-o">Renda Variável: operações comuns</h2>${meses(sec.operacoesComuns.meses || [])}
+    <h2 class="ip-h-o">Renda Variável: FII e Fiagro</h2>${meses(sec.fii.meses || [])}
+    <h2 class="ip-h-x">Exterior</h2>${tab(sec.exterior || [], [['Data', x => dBR(x.data)], ['Ativo', x => esc(x.papel)], ['Qtd', x => fin(x.qtd, 8)], ['Valor', x => x.valorUSD != null ? 'US$ ' + nf(x.valorUSD, 2) : 'sem dado']])}
+    ${R.darf ? `<p class="ip-dr"><b>DARF:</b> ${esc(R.darf.status)}${R.darf.motivo ? ' — ' + esc(R.darf.motivo) : ''}</p>` : ''}</div>
+  <div class="ip-pg"><h2 class="ip-h-a">Falta confirmar</h2>${falta.length ? '<ul>' + falta.map(a => `<li>${esc(a)}</li>`).join('') + '</ul>' : '<p class="ip-vz">Nada pendente.</p>'}
+    ${outros.length ? '<h2 class="ip-h-n">Outros avisos</h2><ul>' + outros.map(a => `<li>${esc(a)}</li>`).join('') + '</ul>' : ''}
+    <p class="ip-ft">Códigos conferidos por Leão e Fisco em ${esc(R.fonte.documento || '')} (${esc(R.fonte.url || '')}, consultado em ${esc(R.fonte.consultadoEm || '')}). Preencher e enviar a declaração é com você; confira cada linha no programa da Receita.</p></div>`;
+  let el = document.getElementById('irPrint'); if (!el) { el = document.createElement('div'); el.id = 'irPrint'; document.body.appendChild(el); }
+  el.innerHTML = html; document.body.classList.add('imprimindo');
+  const fim = () => document.body.classList.remove('imprimindo');   // a folha fica montada (escondida na tela): no Android o afterprint chega antes da previa
+  toast('Na tela de impressão, escolha "Salvar como PDF"');
+  setTimeout(() => { try { window.print(); } catch (e) { fim(); toast('Este aparelho não abriu a impressão'); } }, 300);
 }
 function irBaixar(R) {
   const L = [`IMPOSTO DE RENDA ${R.exercicio} (ano-base ${R.anoBase}) — Holding Paulo Passos`, `Fonte dos códigos: ${R.fonte.documento} ${R.fonte.url}`, '', 'BENS E DIREITOS'];
