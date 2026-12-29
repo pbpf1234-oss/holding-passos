@@ -63,7 +63,11 @@ async function main() {
     const falhas = [], hora = new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
     const app = await require('./resultados.js').prepararPush({}, R, log, falhas);
     if (!app) { log('jacare TESTE: sem aparelho inscrito ou sem chave' + (falhas.length ? ': ' + falhas.join(' | ') : '')); process.exitCode = 1; return; }
-    await app.enviar({ titulo: 'TESTE do aviso do app', corpo: 'Teste enviado em ' + hora + ' (Brasilia). Se voce leu isto, o aviso do app chega no seu celular.', it: { id: 'teste-app-' + Date.now() } });
+    // no formato real: usa o primeiro aviso aberto e conferido do jacare.json (mesmo texto e tamanho), com TESTE no titulo
+    const j = ler('jacare.json', {}), e = Object.values(j.ativos || {}).find(x => x.estado === 'aberta-conferida');
+    const m = e ? mensagem({ tipo: 'abriu', ticker: e.ticker, ideia: e.ideia, olheiro: e.olheiro, lucro12m: e.lucro12m, cotacao12m: e.cotacao12m, janela: e.janela, texto: e.texto, folga: e.folga, conferencia: e.conferencia, aviso: e.ideia ? 'voce nao tem; e ideia do olheiro, nao entra no motor. E so aviso.' : 'E so aviso: nenhuma ordem, metas e tetos nao mudam.' }) : { titulo: 'aviso do app', corpo: 'Se voce leu isto, o aviso do app chega no seu celular.' };
+    log('jacare TESTE: ' + Buffer.byteLength(m.corpo) + ' bytes de texto, enviado em ' + hora);
+    await app.enviar({ titulo: 'TESTE ' + hora.slice(-8, -3) + ': ' + m.titulo, corpo: m.corpo, it: { id: 'teste-' + (e ? 'jacare-' + e.ticker + '|abriu|' + e.abertaEm : 'app') + '-' + Date.now() } });
     await app.fechar(); if (falhas.length) log('falhas: ' + falhas.join(' | ')); return;
   }
   const anterior = ler('jacare.json', null), usadas = juntarConferencias(anterior);
