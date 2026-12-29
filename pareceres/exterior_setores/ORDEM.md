@@ -1,0 +1,22 @@
+# Ordem: exterior consolidado por SETOR (pedido do dono, 29/12/2026)
+
+Palavras do dono (resumo fiel): manter como esta a separacao EUA / desenvolvidos sem EUA / emergentes; EMBAIXO, um consolidado de todos os internacionais por SETOR, com grafico, tudo misturado; setores bem divididos (nao so macro: ex. tecnologia, petroleo), com um estudo de como dividir; tocar no setor abre as acoes em que ele investe ali, da maior para a menor.
+
+So visualizacao: nao muda metas, motor de aporte nem lancamentos.
+
+## Estado atual
+`exterior_composicao.json` (exterior.js, Rigel): MUND11 (Vanguard FTSE All-World UCITS, 687 posicoes publicadas = 75,8% do fundo, 30/11/2026), GPUS11 (Vanguard S&P 500 UCITS, 500 = 99,7%), SPHQ (Invesco, 100 = 99,6%, 24/12), VOO (Vanguard, 500 = 99,9%), GOLD11 (ouro, sem acoes). Campos por empresa: k, tk, nome, pais, peso. **Nao ha setor.**
+
+## Rigel (dados)
+1. Acrescentar `setor` (e, se a fonte tiver, `industria`) a cada empresa, lido da MESMA carteira oficial da gestora (Vanguard UK/US, Invesco). Guardar o nome da classificacao que a gestora usa (GICS ou ICB/FTSE) e a fonte por ETF. Empresa sem setor na fonte = `null` (nunca adivinhar).
+2. Parte nao publicada (ex.: 24,2% do MUND11) fica como "demais empresas (sem lista publicada)", sem setor inventado.
+3. Testes no estilo de `testes/` (somas fecham 100% por ETF com o grupo "sem dado").
+
+## Meridiano (estudo da divisao)
+Propor a divisao de setores para o app (o dono quer granular, nao so macro): ex. os 11 setores GICS com abertura em grupos de industria (~25: semicondutores, software, hardware, bancos, seguros, petroleo e gas, farmaceuticas...). Dizer como casar GICS (S&P) com ICB (FTSE) quando as gestoras usam classificacoes diferentes, com tabela de equivalencia e fonte. Ouro fica a parte (nao e setor de acoes).
+
+## Prumo + Esquadro (contas)
+Valor da empresa = peso no ETF x valor do dono no ETF (R$, cotacao do dia), somando a mesma empresa entre ETFs; setores somam o total internacional (com ouro e "sem dado" a parte). Esquadro confere de forma independente.
+
+## CEO + Paleta (tela)
+Patrimonio -> Exterior, consolidado: novo bloco "Por setor" EMBAIXO do que existe (rosca + lista); toque no setor = empresas da maior para a menor, com % do internacional, R$ e de quais ETFs vem; cobertura e data da carteira de cada gestora.
