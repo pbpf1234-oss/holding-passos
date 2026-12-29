@@ -1037,10 +1037,10 @@ function dnMontar(id, itens, o = {}) {
 // ───────── PATRIMÔNIO ─────────
 let patrV = 'evol', patrConsV = 'tipo', patrIdeal = false, patrAcV = 'ativo', evolPer = '12m', evolSel = null;
 function rPatr(el) {
-  const bt = [['evol', 'Evolução', IC2.rent], ['cons', 'Consolidado', IC2.patr], ['acoes', 'Ações', CL_IC.acoes], ['fiis', 'FIIs', CL_IC.fiis], ['rf', 'Renda Fixa', CL_IC.tesouro], ['ext', 'Exterior', CL_IC.etfs]];
+  const bt = [['evol', 'Evolução', IC2.rent], ['cons', 'Consolidado', IC2.patr], ['acoes', 'Ações', CL_IC.acoes], ['fiis', 'FIIs', CL_IC.fiis], ['rf', 'Renda Fixa', CL_IC.tesouro], ['ext', 'Exterior', CL_IC.etfs], ['set', 'Setores', CL_IC.acoes]];
   el.innerHTML = `<div class="sub-in"><div class="pbt">${bt.map(([k, n, d]) => `<button data-pv="${k}" class="${k === patrV ? 'on' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${n}</button>`).join('')}</div><div id="pvBox"></div></div>`;
   $$('[data-pv]', el).forEach(b => b.onclick = () => { patrV = b.dataset.pv; rSub(); });
-  ({ evol: pEvol, cons: pCons, acoes: pAcoes, fiis: pFiis, rf: pRf, ext: pExt }[patrV] || pEvol)($('#pvBox', el));
+  ({ evol: pEvol, cons: pCons, acoes: pAcoes, fiis: pFiis, rf: pRf, ext: pExt, set: pSet }[patrV] || pEvol)($('#pvBox', el));
 }
 function eixo(mn, mx, n = 4) {
   const span = Math.max(mx - mn, 0.01), bruto = span / n, p10 = Math.pow(10, Math.floor(Math.log10(bruto)));
@@ -1269,7 +1269,7 @@ async function carregarExterior() {
   if (EXT_EST === 'carregando') return; EXT_EST = 'carregando';
   try { const r = await fetch('exterior_composicao.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json(); if (j && j.etfs) { EXT = j; EXT_EST = 'ok'; } else EXT_EST = 'ausente'; }
   catch (e) { EXT_EST = EXT ? 'ok' : 'ausente'; }
-  if (tab === 0 && subC === 'patr' && patrV === 'ext') rSub();
+  if (tab === 0 && subC === 'patr' && (patrV === 'ext' || patrV === 'set')) rSub();
 }
 const EXT_G = ['EUA', 'Desenvolvidos', 'Emergentes', 'Ouro', 'Outros', 'Sem composição'];
 const EXT_GN = { EUA: 'Estados Unidos', Desenvolvidos: 'Desenvolvidos (sem EUA)', Emergentes: 'Emergentes', Ouro: 'Ouro', Outros: 'Caixa e outros', 'Sem composição': 'Sem composição publicada' };
@@ -1440,6 +1440,56 @@ function extIr(g, p) {
   extNav.trilha = [...(extNav.trilha || []), ant];   // de onde veio: rótulo do voltar
   navPush(() => { extNav.g = ant.g; extNav.p = ant.p; extNav.n30 = false; extNav.trilha = (extNav.trilha || []).slice(0, -1); if (tab === 0 && subC === 'patr' && patrV === 'ext') rSub(); }, () => tab === 0 && subC === 'patr' && patrV === 'ext' && extNav.g === g && extNav.p === p, () => { extNav.trilha = (extNav.trilha || []).slice(0, -1); if (extNav.g === g && extNav.p === p) { extNav.g = ant.g; extNav.p = ant.p; } });
   extNav.g = g; extNav.p = p; extNav.n30 = false; rSub(); window.scrollTo(0, 0);
+}
+
+// ───────── SETORES: Brasil + exterior juntos (dono, 29/12/2026; setor GICS do Brasil pelo Meridiano em setores_brasil_gics.json, só para esta tela) ─────────
+let SETBR = null, SETBR_EST = 'nao'; const setNav = { s: null, gi: null, nAll: 15 };
+async function carregarSetBR() { if (SETBR_EST !== 'nao') return; SETBR_EST = 'carregando'; try { const r = await fetch('setores_brasil_gics.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); SETBR = await r.json(); SETBR_EST = 'ok'; } catch (e) { SETBR_EST = 'erro'; } if (tab === 0 && subC === 'patr' && patrV === 'set') rSub(); }
+function setIr(sk) { const ant = { s: setNav.s, gi: setNav.gi }; navPush(() => { setNav.s = ant.s; setNav.gi = ant.gi; if (tab === 0 && subC === 'patr' && patrV === 'set') rSub(); }, () => tab === 0 && subC === 'patr' && patrV === 'set' && setNav.s === sk); setNav.s = sk; setNav.gi = null; setNav.nAll = 15; rSub(); window.scrollTo(0, 0); }
+function pSet(box) {
+  if (EXT_EST === 'nao') carregarExterior(); if (SETBR_EST === 'nao') carregarSetBR();
+  if (!EXT || SETBR_EST !== 'ok') { box.innerHTML = `<div class="card"><h2>Setores: Brasil + exterior</h2><p class="sm mut">${EXT_EST === 'ausente' || SETBR_EST === 'erro' ? 'sem dado: falta a composição dos ETFs ou a tabela de setores das ações do Brasil.' : 'Carregando…'}</p></div>`; return; }
+  const X = extAgregar(), M = (SETBR && SETBR.acoes) || {};
+  const set = {}, gi = {}, emp = [], semCl = [];
+  for (const a of (S.ativos || []).filter(a => a.classe === 'acoes' && a.qtd > 0)) {
+    const v = vAt(a); if (!(v > 0)) continue; const c = M[a.ticker];
+    if (!c || !c.setor) { semCl.push(a.ticker); set['Sem classificação'] = (set['Sem classificação'] || 0) + v; emp.push({ k: 'BR:' + a.ticker, tk: a.ticker, nome: a.nome || a.ticker, setor: 'Sem classificação', grupoInd: '', v, br: true, logo: a.ticker }); continue; }
+    set[c.setor] = (set[c.setor] || 0) + v; const gk = c.setor + ' | ' + c.grupoInd; gi[gk] = (gi[gk] || 0) + v;
+    emp.push({ k: 'BR:' + a.ticker, tk: a.ticker, nome: a.nome || a.ticker, setor: c.setor, grupoInd: c.grupoInd, v, br: true, logo: a.ticker, oficial: c.oficial !== false });
+  }
+  const vBR = emp.reduce((s2, m) => s2 + m.v, 0), vEX = Object.values(X.set).reduce((s2, v) => s2 + v, 0);
+  for (const [k, v] of Object.entries(X.set)) set[k] = (set[k] || 0) + v;
+  for (const [k, v] of Object.entries(X.gi)) gi[k] = (gi[k] || 0) + v;
+  for (const m of Object.values(X.emp)) if (m.setor) emp.push({ ...m, br: false });
+  const T = vBR + vEX, pcT = v => pc(T ? v / T * 100 : 0);
+  const tagBR = '<span class="at-p reg" style="background:#15803d">Brasil</span>';
+  const linhaEmp = (m, i) => `<div class="ativo" data-emp="${esc(m.k)}"><span class="ext-n">${i + 1}</span>${m.br ? logoHTML(m.logo, 'sm') : extLogo(m)}<div class="at-l"><div class="at-t"><b>${esc(m.tk || m.nome)}</b>${m.br ? tagBR : regTag(m.g, paisCurto(m))}</div><div class="at-s">${esc(m.nome)}${m.grupoInd ? ' · ' + esc(grpPT(m.grupoInd)) : ''}${m.br ? '' : ' · via ' + m.etfs.map(esc).join(', ')}</div></div><div class="at-r"><b>${pcT(m.v)}</b><span class="sm mut">${brl(m.v)}</span></div></div>`;
+  const bindDn = (id, itens, fn) => { $$('#' + id + ' [data-dk]', box).forEach(b => { const k = b.dataset.dk; b.onclick = () => fn(k); }); const dn = $('#' + id + ' [data-donut]', box); if (dn) dn.onclick = e => { const k = alocFatia(e, dn, itens); if (k) fn(k); }; };
+  const nota = `<p class="sm mut">% = peso em todas as suas ações (Brasil ${brl(vBR)} + parte em ações dos ETFs ${brl(vEX)} = ${brl(T)}). FIIs, renda fixa, ouro, caixa dos ETFs e Bitcoin ficam fora. Setor pela classificação GICS: exterior da carteira oficial de cada gestora; Brasil pela tabela do especialista${Object.values(M).some(c => c.oficial === false) ? ' (' + Object.entries(M).filter(([, c]) => c.oficial === false).map(([k]) => esc(k)).join(', ') + ' sem fonte oficial do setor, a confirmar)' : ''}. Só para esta tela: o setor que o motor usa no teto de 15% não muda.${semCl.length ? ' Sem classificação: ' + semCl.map(esc).join(', ') + '.' : ''}</p>`;
+  if (!setNav.s) {
+    const itens = Object.entries(set).filter(([, v]) => v > 0.004).sort((a, b) => b[1] - a[1]).map(([k, v], i) => ({ k, nome: k === 'Sem classificação' ? k : setPT(k), val: v, cor: PAL_AT[i % PAL_AT.length], ic: 'acoes' }));
+    const brS = k => emp.filter(m => m.br && m.setor === k).reduce((s2, m) => s2 + m.v, 0);
+    box.innerHTML = `<div class="card"><div class="row sp"><h2 style="margin:0">Setores: Brasil + exterior</h2><span class="sm mut">${brl(T)}</span></div>
+      <p class="sm mut" style="margin:6px 0 4px">Todas as suas ações juntas, do Brasil e de dentro dos ETFs. Toque num setor para ver os grupos e as empresas, da maior para a menor.</p><div id="dnSet"></div>${nota}</div>
+      <div class="card"><h2>Brasil × exterior em cada setor</h2>${itens.map(x => { const b = brS(x.k), e = x.val - b; return `<div class="ext-e"><div class="row sp"><span class="sm"><b>${esc(x.nome)}</b></span><span class="sm mut">Brasil ${pcT(b)} · exterior ${pcT(e)}</span></div><div class="ext-bar"><i style="width:${b / (x.val || 1) * 100}%;background:#15803d"></i><i style="width:${e / (x.val || 1) * 100}%;background:#2f5bd3"></i></div></div>`; }).join('')}
+      <div class="pleg"><span><i style="background:#15803d"></i>Brasil</span><span><i style="background:#2f5bd3"></i>Exterior (ETFs)</span></div></div>`;
+    dnMontar('dnSet', itens, { titulo: 'Ações', total: T }); bindDn('dnSet', itens, k => setIr(k));
+    return;
+  }
+  const sk = setNav.s, v = set[sk] || 0, G = Object.entries(gi).filter(([k, x]) => k.split(' | ')[0] === sk && x > 0.004).map(([k, x], i) => ({ k: k.split(' | ').slice(1).join(' | '), x })).sort((a, b) => b.x - a.x);
+  const iG = G.map((g, i) => ({ k: g.k, nome: grpPT(g.k), val: g.x, cor: PAL_AT[i % PAL_AT.length], ic: 'acoes' }));
+  const L = emp.filter(m => m.setor === sk && (!setNav.gi || m.grupoInd === setNav.gi)).sort((a, b) => b.v - a.v), vis = L.slice(0, setNav.nAll);
+  const vb = L.filter(m => m.br).reduce((s2, m) => s2 + m.v, 0);
+  box.innerHTML = `<div class="al-h"><button class="al-back" data-setb aria-label="Voltar">‹ Setores</button><span class="sm mut">${brl(v)} · ${pcT(v)} das suas ações</span></div>
+    <div class="card"><h2>${esc(sk === 'Sem classificação' ? sk : setPT(sk))}</h2><p class="sm mut" style="margin:-4px 0 0">${brl(v)} · ${pcT(v)} de todas as suas ações${iG.length === 1 ? ' · grupo único: ' + esc(iG[0].nome) : ''}</p></div>
+    ${iG.length > 1 ? `<div class="card"><div class="row sp"><h2 style="margin:0">Grupos dentro do setor</h2><span class="sm mut">${iG.length} grupos</span></div><div id="dnSetG" style="margin-top:6px"></div><p class="sm mut">${setNav.gi ? 'Mostrando só ' + esc(grpPT(setNav.gi)) + ': toque de novo para ver o setor inteiro.' : 'Toque num grupo para filtrar as empresas.'}</p></div>` : ''}
+    <div class="card"><div class="row sp"><h2 style="margin:0">Empresas${setNav.gi ? ' · ' + esc(grpPT(setNav.gi)) : ''}</h2><span class="sm mut">${L.length} · Brasil ${brl(vb)}</span></div>
+      <div class="ativos" style="margin-top:8px">${vis.map(linhaEmp).join('')}</div>
+      ${L.length > vis.length ? `<button class="btn ghost block sm" data-setmais style="margin-top:8px">Ver mais ${Math.min(50, L.length - vis.length)}</button>` : ''}
+      <p class="sm mut">% = peso em todas as suas ações (Brasil + exterior). No exterior aparecem só as empresas que as gestoras listam; o resto do setor são empresas menores fora da lista publicada.</p></div>`;
+  if (iG.length > 1) { dnSel.dnSetG = setNav.gi || null; dnMontar('dnSetG', iG, { titulo: 'Grupos', total: v }); bindDn('dnSetG', iG, k => { setNav.gi = setNav.gi === k ? null : k; setNav.nAll = 15; pSet(box); }); }
+  const b = $('[data-setb]', box); if (b) b.onclick = navBack;
+  const mm = $('[data-setmais]', box); if (mm) mm.onclick = () => { setNav.nAll += 50; pSet(box); };
 }
 
 // ───────── RENTABILIDADE ─────────
