@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-29T13:20:52.169Z",
+ "versao": "2026-12-29T15:30:45.084Z",
  "descricao": "Dado de oportunidade (lucro 12m x cotacao 12m) para o motor de aporte. Sem dado = fora; nada estimado.",
  "cotacoesDe": "2026-12-26T17:03:47.933Z",
  "ativos": {
@@ -199,29 +199,22 @@
   },
   "BBDC3": {
    "dtFim": "2026-09-30",
-   "ajusteIgnorado": "ajuste oficial de 9M26 x 9M25 (9 meses) nao cobre 12 meses contra 12 meses: nao vale como boca de jacare",
-   "vetoParcial": {
-    "variacao": 0.1563,
-    "janela": "9M26 x 9M25",
-    "fonte": "Relatorio de Analise Economica e Financeira do Bradesco, 1T26 (CVM/IPE 1516958), 2T26 (1552745) e 3T26 (1579512): recorrente 6.811 + 7.050 + 7.109 = R$ 20.970 mi contra 5.864 + 6.067 + 6.205 = R$ 18.136 mi | tabela de destaques e DRE gerencial (p. 6-7 de cada relatorio) | pareceres/especialistas/resultados_hist/BBDC3_evolucao.md"
-   },
    "lucro": {
-    "atual": 26148439000,
-    "anterior": 21318403000,
-    "fonte": "CVM (DFP/ITR): lucro dos controladores, 4 trimestres ate 2026-09-30 x 4 anteriores",
-    "recorrenteOficial": false,
-    "janela": "4 trimestres x 4 anteriores",
-    "variacao": 0.2266,
+    "atual": 27486000000,
+    "anterior": 23538000000,
+    "fonte": "Relatorio de Analise Economica e Financeira do Bradesco (CVM/IPE): 4T25 protocolo 1473833, 4T24 protocolo 1331672, 1T26 1516958, 2T26 1552745, 3T26 1579512. Recorrente 6.516 + 6.811 + 7.050 + 7.109 = R$ 27.486 mi x 5.402 + 5.864 + 6.067 + 6.205 = R$ 23.538 mi (+16,8%) | 4T25 p. 8 e 45; 4T24 p. 7-8; 1T26, 2T26 e 3T26 p. 7 | pareceres/especialistas/bbdc3_lucro12m_2026-12-29.md",
+    "recorrenteOficial": true,
+    "janela": "4T25-3T26 x 4T24-3T25",
+    "variacao": 0.1677,
+    "acoesFator": 1.0586,
+    "variacaoPorAcao": 0.1031,
     "ultimoTrimestre": {
-     "atual": 7330161000,
-     "anterior": 5500665000,
-     "variacao": 0.3326,
-     "fonte": "CVM: ultimo trimestre x mesmo trimestre do ano anterior"
+     "variacao": 0.146,
+     "fonte": "release (recorrente): Relatorio de Analise Economica e Financeira do Bradesco (CVM/IPE): 4T25 protocolo 1473833, 4T24 protocolo 1331672, 1T26 1516958, 2T26 1552745, 3T26 1579512. Recorrente 6.516 + 6.811 + 7.050 + 7.109 = R$ 27.486 mi x 5.402 + 5.864 + 6.067 + 6.205 = R$ 23.538 mi (+16,8%)"
     },
-    "vetoParcial": {
-     "variacao": 0.1563,
-     "janela": "9M26 x 9M25",
-     "fonte": "Relatorio de Analise Economica e Financeira do Bradesco, 1T26 (CVM/IPE 1516958), 2T26 (1552745) e 3T26 (1579512): recorrente 6.811 + 7.050 + 7.109 = R$ 20.970 mi contra 5.864 + 6.067 + 6.205 = R$ 18.136 mi | tabela de destaques e DRE gerencial (p. 6-7 de cada relatorio) | pareceres/especialistas/resultados_hist/BBDC3_evolucao.md"
+    "penalidade": {
+     "fator": 0.5,
+     "motivo": "credito piorando: PDD expandida 12m +23,0% contra margem com clientes +14,5%; inadimplencia 90d 4,0% (4T24) -> 4,6% (3T26); margem liquida de PDD 3T26 -2,0% (Basalto, 29/12/2026)"
     }
    },
    "ebit": null,

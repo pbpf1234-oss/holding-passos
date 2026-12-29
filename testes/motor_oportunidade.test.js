@@ -301,14 +301,16 @@ test('Fase 5: FII so conta com cobertura RECORRENTE oficial (oportunidade.fiis);
   assert.ok(ok.rank.fiis.find(r => r.a.ticker === 'FII1').oportunidade);
 });
 
-test('oportunidade.json real (Fase 5): sem jacare em EGIE3/PSSA3/BBDC3 (janela < 12 meses); FII so com cobertura recorrente oficial >= 90%', () => {
+test('oportunidade.json real (Fase 5): sem jacare em EGIE3/PSSA3 (janela < 12 meses); BBDC3 com 12 meses recorrentes oficiais (Basalto, 29/12/2026); FII so com cobertura recorrente oficial >= 90%', () => {
   const f = path.join(__dirname, '..', 'oportunidade.json'); if (!fs.existsSync(f)) return;
   const O = JSON.parse(fs.readFileSync(f, 'utf8'));
-  for (const t of ['EGIE3', 'PSSA3', 'BBDC3']) { const a = O.ativos[t]; assert.ok(a && a.lucro.recorrenteOficial === false && a.ajusteIgnorado, t + ': ajuste de 9 meses deveria estar ignorado'); }
+  for (const t of ['EGIE3', 'PSSA3']) { const a = O.ativos[t]; assert.ok(a && a.lucro.recorrenteOficial === false && a.ajusteIgnorado, t + ': ajuste de 9 meses deveria estar ignorado'); }
   const D = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'carteira_dados.json'), 'utf8'));
   const p = planoAporte({ ativos: JSON.parse(JSON.stringify(D.ativos)), classes: D.classes, fx: D.fx, settings: D.settings, aporte: 50000, oportunidade: O });
   const j = t => (p.rank.acoes.find(r => r.a.ticker === t).oportunidade || {}).jacare;
-  assert.ok(!j('EGIE3') && !j('PSSA3') && !j('BBDC3'), 'nenhuma boca de jacare sem janela de 12 meses');
+  assert.ok(!j('EGIE3') && !j('PSSA3'), 'nenhuma boca de jacare sem janela de 12 meses');
+  const b = O.ativos.BBDC3; assert.ok(b.lucro.recorrenteOficial === true && b.lucro.janela === '4T25-3T26 x 4T24-3T25' && !b.ajusteIgnorado, 'BBDC3: 12 meses recorrentes oficiais');
+  assert.ok(j('BBDC3') && j('BBDC3').forca <= 0.5, 'BBDC3: jacare com a penalidade de credito (fator 0,5)');
   const opF = t => p.rank.fiis.find(x => x.a.ticker === t).oportunidade;
   for (const t of Object.keys(O.fiis)) { const c = O.fiis[t].coberturaRecorrente; if (c == null || c < 90) assert.equal(opF(t), null, t + ': sem cobertura recorrente oficial >= 90% = sem oportunidade'); assert.ok(O.fiis[t].fonte, t + ' sem fonte'); }
   for (const t of ['HGRE11', 'JSRE11', 'PMLL11', 'XPML11', 'RBVA11', 'HGLG11', 'HGBS11']) assert.equal(opF(t), null, t);

@@ -21,16 +21,17 @@
   "janelaMeses": 9
  },
  "BBDC3": {
-  "lucroRecorrenteAtual": 20970000000,
-  "lucroRecorrenteAnterior": 18136000000,
-  "janela": "9M26 x 9M25",
+  "lucroRecorrenteAtual": 27486000000,
+  "lucroRecorrenteAnterior": 23538000000,
+  "janela": "4T25-3T26 x 4T24-3T25",
   "ultimoTrimestreVar": 0.146,
   "fatorForca": 0.5,
-  "motivoFator": "credito piorando: inadimplencia 90d 4,2% -> 4,3% -> 4,6% e PDD +24,3% contra margem +14,2% (3T26); sem teste de credito gravado, a forca do banco cai pela metade",
-  "fonte": "Relatorio de Analise Economica e Financeira do Bradesco, 1T26 (CVM/IPE 1516958), 2T26 (1552745) e 3T26 (1579512): recorrente 6.811 + 7.050 + 7.109 = R$ 20.970 mi contra 5.864 + 6.067 + 6.205 = R$ 18.136 mi",
-  "pagina": "tabela de destaques e DRE gerencial (p. 6-7 de cada relatorio) | pareceres/especialistas/resultados_hist/BBDC3_evolucao.md",
-  "janelaMeses": 9,
-  "janelaNota": "4T25 e 4T24 recorrentes do Bradesco NAO estao nos relatorios ja lidos (so 1T26, 2T26 e 3T26 com o comparativo de 2025): sem os 12 meses completos, o jacare do BBDC3 fica desligado; so o desconto sobre o preco-teto conta. Completar com o release do 4T26."
+  "motivoFator": "credito piorando: PDD expandida 12m +23,0% contra margem com clientes +14,5%; inadimplencia 90d 4,0% (4T24) -> 4,6% (3T26); margem liquida de PDD 3T26 -2,0% (Basalto, 29/12/2026)",
+  "fonte": "Relatorio de Analise Economica e Financeira do Bradesco (CVM/IPE): 4T25 protocolo 1473833, 4T24 protocolo 1331672, 1T26 1516958, 2T26 1552745, 3T26 1579512. Recorrente 6.516 + 6.811 + 7.050 + 7.109 = R$ 27.486 mi x 5.402 + 5.864 + 6.067 + 6.205 = R$ 23.538 mi (+16,8%)",
+  "pagina": "4T25 p. 8 e 45; 4T24 p. 7-8; 1T26, 2T26 e 3T26 p. 7 | pareceres/especialistas/bbdc3_lucro12m_2026-12-29.md",
+  "janelaMeses": 12,
+  "acoesFator": 1.0586,
+  "motivoAcoes": "aumento de capital de R$ 10 bi (604.852.753 acoes novas): LPA recorrente 12m R$ 2,46 (3T26) x R$ 2,23 (3T25) = +10,3% (Basalto, 29/12/2026); acoesFator = 1,1677 / 1,1031"
  },
  "fiis": {
   "HSLG11": {
