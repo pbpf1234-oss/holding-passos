@@ -644,7 +644,11 @@
   "fnet:1402624": "2026-12-29",
   "fnet:1409268": "2026-12-29",
   "rad:1605321v1": "2026-12-29",
-  "fnet:1422665": "2026-12-29"
+  "fnet:1422665": "2026-12-29",
+  "rad:1605374v1": "2026-12-29",
+  "fnet:1422891": "2026-12-29",
+  "fnet:1422893": "2026-12-29",
+  "fnet:1422895": "2026-12-29"
  },
  "ultimoInforme": {
   "RBVA11": {
@@ -715,6 +719,94 @@
   }
  },
  "itens": [
+  {
+   "id": "HGBS11-fii-2026-08",
+   "ticker": "HGBS11",
+   "classe": "fiis",
+   "periodo": "2026-08",
+   "rotulo": "ago/2026",
+   "detectadoEm": "2026-12-29T20:47:44.135Z",
+   "docs": [
+    {
+     "chave": "fnet:1422893",
+     "tipo": "informe_mensal",
+     "nome": "Informe mensal (CVM)",
+     "assunto": "Referência 08/2026",
+     "entregaEm": "2026-12-29T17:42:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1422893&cvm=true"
+    }
+   ],
+   "leitura": [],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null,
+   "atualizadoEm": "2026-12-29T20:47:44.135Z"
+  },
+  {
+   "id": "HGBS11-fii-2026-07",
+   "ticker": "HGBS11",
+   "classe": "fiis",
+   "periodo": "2026-07",
+   "rotulo": "jul/2026",
+   "detectadoEm": "2026-12-29T20:47:44.135Z",
+   "docs": [
+    {
+     "chave": "fnet:1422891",
+     "tipo": "informe_mensal",
+     "nome": "Informe mensal (CVM)",
+     "assunto": "Referência 07/2026",
+     "entregaEm": "2026-12-29T17:41:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1422891&cvm=true"
+    }
+   ],
+   "leitura": [],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null,
+   "atualizadoEm": "2026-12-29T20:47:44.135Z"
+  },
+  {
+   "id": "BBDC3-com-1605374",
+   "ticker": "BBDC3",
+   "classe": "acoes",
+   "tipo": "ata",
+   "nome": "Ata: Conselho de Administração",
+   "relevancia": "media",
+   "categoria": "Reunião da Administração",
+   "tipoDoc": "Conselho de Administração",
+   "assunto": "Distribuição de Dividendos/Juros sobre Capital Próprio | Ata",
+   "protocolo": "1605374",
+   "periodo": "2026-12-29",
+   "rotulo": "29/12/2026",
+   "detectadoEm": "2026-12-29T20:47:44.135Z",
+   "atualizadoEm": "2026-12-29T20:47:44.135Z",
+   "docs": [
+    {
+     "chave": "rad:1605374v1",
+     "tipo": "ata",
+     "nome": "Ata: Conselho de Administração",
+     "assunto": "Distribuição de Dividendos/Juros sobre Capital Próprio | Ata",
+     "entregaEm": "2026-12-29T17:30:00-03:00",
+     "fonte": "CVM (RAD)",
+     "protocolo": "1605374",
+     "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605374",
+     "linkCvm": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1605374&numSequencia=1130080&numVersao=1",
+     "rotuloLink": "Documento",
+     "texto": "resultados_textos/BBDC3-com-1605374__rad_1605374v1.txt"
+    }
+   ],
+   "leitura": [
+    "R$3.900.000.000,00, sendo R$0,332685438 por ação ordinária e R$0,365953982 por ação preferencial.",
+    "Sociedade em 28.12.2026 (data-base de direito), e as ações passarão a ser negociadas “ex-juros sobre o capital próprio complementares” a partir de 29.12.2026;",
+    "o pagamento ocorrerá até 30.7.2027 pelo valor líquido de R$0,274465486 por ação ordinária e R$0,301912035 por ação preferencial, já deduzido do Imposto de Renda na Fonte de 17,5% (dezessete e meio por cento), exceto para os acionistas pessoas jurídicas que estejam dispensados da referida…",
+    "os juros ora aprovados representam, aproximadamente, 19,3 vezes os juros mensalmente pagos, líquidos de imposto de renda na fonte, e serão computados no cálculo dos dividendos obrigatórios do exercício previstos no"
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null
+  },
   {
    "id": "BBAS3-com-1605321",
    "ticker": "BBAS3",
@@ -2178,6 +2270,15 @@
      "fonte": "Fundos.NET (B3/CVM)",
      "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1249958&cvm=true",
      "texto": "resultados_textos/HGBS11-fii-2026-06__fnet_1249958.txt"
+    },
+    {
+     "chave": "fnet:1422895",
+     "tipo": "informe_mensal",
+     "nome": "Informe mensal (CVM)",
+     "assunto": "Referência 06/2026",
+     "entregaEm": "2026-12-29T17:44:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1422895&cvm=true"
     }
    ],
    "leitura": [],
@@ -2201,10 +2302,11 @@
     "autor": "Vitrine",
     "advogado": "HGBS11: concordo com AGUARDAR, mas o relato suaviza o risco de corte. (1) O aluguel líquido de juros cobriu só 74% a 84% dos R$ 0,170 em mar a jun e 72% em nov (recorrente 0,123). O resto veio de lucro de venda e reserva. O corte para 0,14 ou 0,15 em 2027 não é cenário, é o mais provável. (2) As vendas que sustentam o pago atrasam: I Fashion empurrou R$ 23,8 mi para 2027, Jardim Sul levou meses para fechar e só aparece na memória. (3) A dívida subiu de R$ 517 mi para R$ 732 mi (74% em CDI), e o relatório trata a compra do Jaraguá como detalhe. A emissão da 11ª captou só 48% do alvo, e a 12ª a R$ 20,30 dilui mais. (4) Cap rate de compra de 8,9% está abaixo do CDI; comprar com dívida em CDI não ajuda o recorrente. (5) Jul a out/26 não foram lidos: há um buraco de quatro meses. (6) Vacância financeira e inadimplência consolidada não existem; Tivoli piora todo mês. Desconto de 13% sobre o VP é razoável, mas não compensa corte de 15 a 20% da renda. Decisão sugerida: AGUARDAR, teto de exposição baixo (3 a 4%) e gatilho só com recorrente de R$ 0,15 ou guidance de 2027 com cobertura de 90%."
    },
-   "atualizadoEm": "2026-12-26T19:15:33.502Z",
+   "atualizadoEm": "2026-12-29T20:47:44.135Z",
    "avisadoEm": "2026-12-28T22:28:21.226Z",
    "analisadoEm": "2026-12-28T22:27:58.181Z",
-   "avisadoAppEm": "2026-12-28T22:28:21.226Z"
+   "avisadoAppEm": "2026-12-28T22:28:21.226Z",
+   "reanalisar": true
   },
   {
    "id": "HGBS11-fii-2026-05",
@@ -5163,13 +5265,11 @@
    "analisadoEm": "2026-12-28T22:35:59.624Z"
   }
  ],
- "atualizadoEm": "2026-12-29T19:53:30.471Z",
+ "atualizadoEm": "2026-12-29T20:47:44.135Z",
  "ultimaVarredura": {
-  "em": "2026-12-29T19:53:30.471Z",
+  "em": "2026-12-29T20:47:44.135Z",
   "ativos": 26,
-  "falhas": [
-   "RBVA11: HTTP 525"
-  ]
+  "falhas": []
  },
  "comSemeado": {
   "KLBN4": "2026-12-26T19:15:33.502Z",
