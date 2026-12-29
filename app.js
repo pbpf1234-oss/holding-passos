@@ -2720,11 +2720,13 @@ function provHistAnualHTML(LV) {
   return L.map(([a, o]) => `<div class="ativo"><div class="at-l"><div class="at-t"><b>${a}</b><span class="at-p">${o.n} pagamento(s)</span></div><div class="ptrack"><i style="width:${o.v / mx * 100}%"></i></div><div class="at-s">${Object.entries(o.tipos).map(([k, v]) => esc(nomeTipo(k)) + ' ' + brl(v)).join(' · ')}</div></div><div class="at-r"><b>${brl(o.v)}</b></div></div>`).join('') || '<p class="mut sm">Nada recebido ainda.</p>';
 }
 // ── Mapa de dividendos (desenho Paleta 26/12/2026; contas em PC.mapa, o app só desenha) ──
-let PH = null, PHst = 'nao';
+let PH = null, PHst = 'nao', DYC = null, DYO = null;
+const dyUI = { c: null };
 async function carregarHistProv() {
   if (PHst !== 'nao') return; PHst = 'carregando';
   try { const r = await fetch('proventos_historico.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); PH = await r.json(); PHst = 'ok'; }
   catch (e) { PHst = 'erro'; }
+  try { const [c, o] = await Promise.all(['proventos_dy_confirmacoes.json', 'oportunidade_ajustes.json'].map(u => fetch(u + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null))); DYC = c; DYO = o; } catch (e) { /* sem extras */ }
   if ($('#mpCard')) rProv();
 }
 const mpUI = { j: 'prox', m: 'marcas' };
@@ -2732,6 +2734,25 @@ const MES_L = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julh
 function mpCalc(LV, t) {
   if (!PC || !PC.mapa) return null;
   try { return PC.mapa(LV, { historico: PHst === 'ok' ? PH : null, hoje: t, janela: mpUI.j, ano: +t.slice(0, 4), ativos: S.dados.posOficial || [], movimentos: S.dados.movimentos || [], precos: HIST || null, cotacoes: Object.fromEntries((S.ativos || []).filter(a => a.ticker && a.moeda !== 'USD' && a.precoVivo > 0).map(a => [a.ticker, a.precoVivo])) }); } catch (e) { return null; }
+}
+function dyCalc(LV, t) {
+  if (!PC || !PC.dyCarteira || PHst !== 'ok') return null;
+  const cob = {}; for (const [k, v] of Object.entries((DYO && DYO.fiis) || {})) if (v && Number.isFinite(+v.coberturaRecorrente)) cob[k] = +v.coberturaRecorrente;
+  try { return PC.dyCarteira(LV, { historico: PH, hoje: t, ativos: S.dados.posOficial || [], movimentos: S.dados.movimentos || [], cotacoes: Object.fromEntries((S.ativos || []).filter(a => a.ticker && px(a) > 0).map(a => [a.ticker, px(a)])), fx: S.fx || null, confirmacoes: DYC, coberturaRecorrente: cob }); } catch (e) { console.error('dyCarteira', e); return null; }
+}
+function dyCardHTML(D) {
+  if (!D) return `<div class="card"><h2>Dividend yield da carteira hoje</h2><p class="sm mut">${PHst === 'erro' ? 'sem dado: o histórico oficial de proventos não carregou.' : 'Carregando o histórico oficial de proventos…'}</p></div>`;
+  const p2 = x => x == null || !Number.isFinite(+x) ? 'sem dado' : nf(+x, 2) + '%';
+  const L = [['acoes', 'Ações', D.classes.acoes], ['fiis', 'FIIs', D.classes.fiis], ['af', 'Ações + FIIs', D.grupos && D.grupos.acoes_fiis], ['cart', 'Carteira sem os ETFs', D.carteira]].filter(x => x[2] && x[2].valor > 0);
+  const linha = ([k, n, c]) => { const abre = k === 'acoes' || k === 'fiis'; return `<div${abre ? ` data-dyc="${k}" role="button" tabindex="0"` : ''} class="dy-l${abre ? ' dy-ab' : ''}${dyUI.c === k ? ' on' : ''}"><div class="row sp"><span><b>${n}</b>${abre ? ' <span class="mut">' + (dyUI.c === k ? '▾' : '▸') + '</span>' : ''}</span><span class="dy-v">${p2(c.dy)}</span></div><div class="row sp sm mut"><span>${brl(c.proventos12m)} por ano</span><span>líquido ${p2(c.dyLiquido)}</span></div><div class="sm dy-y">Yield on Cost <b>${p2(c.yocProjetado)}</b> sobre ${brl(c.custo)}${c.yocRealizado != null ? ' · já recebido ' + p2(c.yocRealizado) + (c.yocRealizadoMeses ? ' (' + c.yocRealizadoMeses + ' meses)' : '') : ''}</div></div>`; };
+  const det = c => { const C = D.classes[c]; if (!C || !C.ativosDetalhe) return ''; const mx = Math.max(0.01, ...C.ativosDetalhe.map(a => a.contribuicaoPp || 0));
+    return `<div class="dy-det"><div class="row sp sm mut" style="margin:6px 0 2px"><span>Ativo · peso na classe</span><span>DY · soma</span></div>${C.ativosDetalhe.map(a => `<div class="ativo">${logoHTML(a.papel, 'sm')}<div class="at-l"><div class="at-t"><b>${esc(a.papel)}</b><span class="at-p">${nf(a.pesoNaClasse, 1)}%</span></div><div class="ptrack"><i style="width:${clamp((a.contribuicaoPp || 0) / mx * 100, 0, 100)}%"></i></div><div class="at-s">${a.semProvento || !(a.proventos12m > 0) ? 'sem provento com data-com nos últimos 12 meses' : brl(a.proventos12m) + '/ano · YoC ' + p2(a.yocProjetado)}</div></div><div class="at-r"><b>${p2(a.dy)}</b><span class="sm mut">+${nf(a.contribuicaoPp || 0, 2)} p.p.</span></div></div>`).join('')}
+      ${c === 'fiis' && C.recorrente ? `<p class="sm mut">Só o rendimento recorrente (relatório gerencial oficial), nos ${C.recorrente.ativos.length} fundos com esse dado (${nf(C.recorrente.pesoNaClasse, 0)}% da classe): DY ${p2(C.recorrente.dyTotalDoConjunto)} → recorrente ${p2(C.recorrente.dyRecorrente)}.${C.recorrente.semDado && C.recorrente.semDado.length ? ' Sem dado: ' + C.recorrente.semDado.map(esc).join(', ') + '.' : ''}</p>` : ''}</div>`; };
+  const sd = (D.semDado || []).map(x => esc(x.papel || x)).join(', ');
+  return `<div class="card"><h2>Dividend yield da carteira hoje (12 meses)</h2>
+    <p class="sm mut" style="margin:-4px 0 6px">Se cada ativo pagar o mesmo que pagou nos últimos 12 meses, na quantidade de hoje. Toque em Ações ou FIIs para ver cada ativo.</p>
+    <div class="dy-ls">${L.map(x => linha(x) + (dyUI.c === x[0] ? det(x[0]) : '')).join('')}</div>
+    <p class="sm mut">Projeção do que foi pago nos últimos 12 meses, não promessa. DY = proventos ÷ valor de hoje; Yield on Cost = os mesmos proventos ÷ o que você pagou; "já recebido" = o que caiu na conta, ainda parcial (carteira com poucos meses). Valores brutos (líq. = JCP sem os 17,5% de IR). Entra o provento cuja data-com caiu nos últimos 12 meses; extraordinário fica fora. Tesouro e Bitcoin entram como 0 na carteira toda.${sd ? ' Sem dado (fora da conta): ' + sd + '.' : ''}</p></div>`;
 }
 function provMapaHTML(M) {
   if (!M || !M.linhas || !M.linhas.length) return `<h2>Mapa de dividendos</h2><div class="pa-sd" style="padding:14px;border:1px dashed var(--line2);border-radius:10px">Ainda não temos o histórico de proventos para montar o mapa.</div>`;
@@ -2809,7 +2830,7 @@ function rProv() {
   }
   const temFii = LV.linhas.some(l => l.classe === 'fiis'), temAc = LV.linhas.some(l => l.classe === 'acoes');
   const X = PC.resumir(LV, { hoje: t, classe: provFil.cl, periodo: provFil.per, ativos: S.dados.posOficial, movimentos: S.dados.movimentos || [] });
-  carregarHistProv(); const MP = mpCalc(LV, t);
+  carregarHistProv(); const MP = mpCalc(LV, t), DY = dyCalc(LV, t);
   const desde = LV.inicio ? MES3[+LV.inicio.slice(5, 7) - 1] + '/' + LV.inicio.slice(0, 4) : '';
   const perRot = { '12m': 'nos últimos 12 meses', ano: 'em ' + t.slice(0, 4), tudo: desde ? 'desde ' + desde : 'no total' }[provFil.per];
   const chips = (k, ops) => `<div class="fil">${ops.map(([v, r]) => `<button data-pf="${k}:${v}" class="${provFil[k] === v ? 'on' : ''}">${r}</button>`).join('')}</div>`;
@@ -2832,6 +2853,7 @@ function rProv() {
     </div>
     <p class="upd">Valores líquidos (JCP já sem IR; outros apps costumam mostrar o bruto) · ${X.conferidosB3} pagamento(s) conferido(s) no extrato da B3</p>
   </div>
+  ${dyCardHTML(DY)}
   <div class="card"><h2>Evolução mensal</h2>
     ${chips('per', [['12m', '12 meses'], ['ano', t.slice(0, 4)], ['tudo', 'Tudo']])}
     ${temFii && temAc ? chips('cl', [['todos', 'Todos'], ['acoes', 'Ações'], ['fiis', 'FIIs']]) : ''}
@@ -2855,6 +2877,7 @@ function rProv() {
     <p class="sm mut">Como o app calcula: valor por ação/cota do anúncio oficial (B3, CVM ou Fundos.NET) × quantidade que você tinha na data-com (histórico de compras conferido com o extrato da B3), menos o IR na fonte do JCP (17,5% desde 2026). Dividendos e rendimentos de FII são isentos.</p>
   </details>`;
   $$('[data-pf]').forEach(b => b.onclick = () => { const [k, v] = b.dataset.pf.split(':'); provFil[k] = v; provFil.hist = 12; rProv(); });
+  $$('[data-dyc]').forEach(b => b.onclick = () => { dyUI.c = dyUI.c === b.dataset.dyc ? null : b.dataset.dyc; rProv(); });
   provBarrasBind(X);
   if ($('#dnProv')) dnMontar('dnProv', X.porAtivo.filter(a => a.recebido > 0).map((a, i) => ({ k: a.papel, nome: a.papel, val: a.recebido, cor: PAL_AT[i % PAL_AT.length], logo: a.papel })), { titulo: 'Recebido', sub: perRot });
   const ptBind = () => { const c = $('#ptCard'); if (!c) return; $$('th[data-ps]', c).forEach(h => h.onclick = () => { const k = h.dataset.ps, o = provTab.sort; provTab.sort = { k, d: o.k === k ? -o.d : (['at', 'tipo', 'st'].includes(k) ? 1 : -1) }; c.innerHTML = provTabelaHTML(LV, t); ptBind(); }); $('#ptFil', c).onclick = () => provTabFiltros(LV, t, () => { c.innerHTML = provTabelaHTML(LV, t); ptBind(); }); $$('tr[data-evk]', c).forEach(r => r.onclick = () => abrirEvento(r.dataset.evk)); };

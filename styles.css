@@ -936,3 +936,10 @@ summary.pa-h2 { cursor: pointer; margin-top: var(--s2); }
 .mp-c .mp-dy { display: none; font-size: 9px; color: var(--mut); line-height: 1; margin-top: 1px; }
 .mp-t[data-modo=valores] .mp-c .mp-dy { display: block; }
 .mp.mv { --mp-h: 46px; }
+.dy-l { padding: 10px 2px; border-top: 1px solid var(--line); }
+.dy-ls > .dy-l:first-child { border-top: 0; }
+.dy-l.dy-ab { cursor: pointer; -webkit-tap-highlight-color: transparent; } .dy-l.dy-ab.on, .dy-l.dy-ab:active { background: rgb(var(--fg-rgb) / .045); }
+.dy-v { font-weight: 750; font-size: var(--t-md); }
+.dy-y { margin-top: 3px; overflow-wrap: anywhere; }
+.dy-det { padding: 0 0 8px 8px; border-left: 2px solid var(--line); margin: 0 0 6px 2px; }
+.dy-det .ativo { padding: 8px 0; }
