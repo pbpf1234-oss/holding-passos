@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-29T03:24:46.167Z",
+ "geradoEm": "2026-12-29T11:42:30.723Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
@@ -8,34 +8,34 @@
  "saude": {
   "status": "atualizado",
   "rotulo": "Atualizado nas fontes monitoradas",
-  "ultimaExecucao": "2026-12-29T03:24:46.167Z",
-  "ultimaExecucaoOk": "2026-12-29T03:24:46.167Z",
-  "proximaExecucaoPrevista": "2026-12-29T11:00:00.000Z",
+  "ultimaExecucao": "2026-12-29T11:42:30.723Z",
+  "ultimaExecucaoOk": "2026-12-29T11:42:30.723Z",
+  "proximaExecucaoPrevista": "2026-12-29T12:00:00.000Z",
   "ativosMonitorados": 25,
   "fontes": {
    "b3": {
     "ok": true,
     "chamadas": 25,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-29T03:25:20.737Z",
+    "ultimaConsultaOk": "2026-12-29T11:43:01.240Z",
     "ultimoErro": null,
-    "msTotal": 6372
+    "msTotal": 4595
    },
    "cvm_rad": {
     "ok": true,
     "chamadas": 15,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-29T03:25:04.419Z",
+    "ultimaConsultaOk": "2026-12-29T11:42:46.797Z",
     "ultimoErro": null,
-    "msTotal": 3902
+    "msTotal": 3228
    },
    "fundosnet": {
     "ok": true,
     "chamadas": 10,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-29T03:25:20.110Z",
+    "ultimaConsultaOk": "2026-12-29T11:43:00.715Z",
     "ultimoErro": null,
-    "msTotal": 7104
+    "msTotal": 5500
    },
    "yahoo": {
     "ok": null,
@@ -174,7 +174,7 @@
     "historicos": 0,
     "avisosEnviados": 0,
     "falhas": 0,
-    "execucoes": 1
+    "execucoes": 2
    }
   },
   "hoje": {
@@ -185,7 +185,7 @@
    "historicos": 0,
    "avisosEnviados": 0,
    "falhas": 0,
-   "execucoes": 1
+   "execucoes": 2
   },
   "ontem": {
    "novos": 0,
@@ -626,11 +626,10 @@
    "situacao": "aprovado",
    "parcela": 1,
    "parcelas": 1,
-   "relativoA": "JCP complementares de 2026",
+   "relativoA": "Complementar/2026",
    "obsFonte": null,
    "idFonte": "BRBBDCACNOR1|JRS CAP PROPRIO|2026-12-16|2026-12-28",
-   "fonte": "Aviso oficial da empresa (RI), cadastrado em 2026-12-26 (B3 ainda nao listava)",
-   "origem": "aviso_oficial",
+   "fonte": "B3",
    "fonteRI": "Bradesco RI (bradescori.com.br), Fato Relevante de 16/12/2026, PDF de 2 paginas lido em 26/12/2026",
    "trechoOficial": "R$0,332685438 por acao ordinaria e R$0,365953982 por acao preferencial; acionistas inscritos em 28.12.2026 (data-base de direito); ex a partir de 29.12.2026; pagamento ate 30.7.2027 pelo valor liquido de R$0,274465486 por acao ordinaria, ja deduzido o IR na fonte de 17,5%",
    "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1601458",
