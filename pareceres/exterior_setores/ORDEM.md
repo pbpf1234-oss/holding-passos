@@ -20,3 +20,10 @@ Valor da empresa = peso no ETF x valor do dono no ETF (R$, cotacao do dia), soma
 
 ## CEO + Paleta (tela)
 Patrimonio -> Exterior, consolidado: novo bloco "Por setor" EMBAIXO do que existe (rosca + lista); toque no setor = empresas da maior para a menor, com % do internacional, R$ e de quais ETFs vem; cobertura e data da carteira de cada gestora.
+
+## Etapa 2 (dono, 29/12/2026, DEPOIS da etapa 1): Brasil + exterior juntos
+Palavras do dono (resumo fiel): uma visao consolidada juntando Brasil e exterior, com os setores em que ele investe e as acoes nacionais e internacionais misturadas; lugar a definir.
+- **Meridiano:** a divisao de setores da etapa 1 ja deve servir para as duas telas: incluir a tabela de equivalencia dos setores das 15 acoes do Brasil (campo `setor` de `carteira_dados.json`: Bancos, Energia Eletrica, Papel e Celulose...) para a mesma lista (ex.: PETR4 junto das petroleiras de fora). So para esta tela: o setor que o motor usa no teto de 15% NAO muda.
+- **Tela (CEO + Paleta):** proposta = aba nova "Setores" na Carteira; % sobre a soma de TODAS as acoes (Brasil + parte de acoes dos ETFs); FIIs, renda fixa, ouro e Bitcoin fora; toque no setor = acoes da maior para a menor com marca Brasil/exterior, % e R$.
+- **Prumo/Esquadro:** a soma fecha com acoes do Brasil + parte de acoes dos ETFs.
+- Etapa 1 publica sem esperar a etapa 2.
