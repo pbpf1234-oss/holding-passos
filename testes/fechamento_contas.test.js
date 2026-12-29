@@ -93,6 +93,8 @@ function verificarFechamento({ C, H, E }) {
     custoBase[grupo(a.ticker)] = (custoBase[grupo(a.ticker)] || 0) + PC.custoBRL(a, C.movimentos);
   }
   const invGrupo = {}; for (const x of pa) invGrupo[grupo(x.papel)] = (invGrupo[grupo(x.papel)] || 0) + x.investido;
+  // compra depois do ultimo pregao ("a confirmar", fora da serie) ja esta no PM da base: soma ao investido do papel para fechar com qtd x PM
+  for (const x of res.pendentes || []) if (x.tipo !== 'incorporacao' && x.custo != null) invGrupo[grupo(x.papel)] = (invGrupo[grupo(x.papel)] || 0) + x.custo;
   for (const [p, c] of Object.entries(custoBase)) if (c != null && Number.isFinite(c)) fecha(`rentabilidade: investido de ${p} x custo da base (qtd x PM)`, invGrupo[p] || 0, c, 2);
   // PM da base x lancamentos: onde TODA compra tem preco (extrato da B3), qtd x PM tem de bater com a soma preco x qtd + taxas (folga de 1%: corretagem/emolumentos
   // entram no PM da corretora e nao nos lancamentos). PM errado na base e pego aqui, porque a escala da rentabilidade usa o proprio PM.

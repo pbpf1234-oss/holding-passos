@@ -105,7 +105,9 @@ test('[RT-08] dados reais: investido dos papeis incluidos = soma de qtd x PM, se
   // ativo em dolar: custo por compra = (preco x qtd + taxas) x cambio do movimento (senao USDBRL do dia)
   const fxDia = data => { let i = h.dias.findIndex(x => x >= data); if (i < 0) i = h.dias.length - 1; for (let k = i; k >= 0; k--) if (h.precos.USDBRL[k] > 0) return h.precos.USDBRL[k]; return null; };
   const custo = r.incluidos.reduce((s, p) => { const a = d.ativos.find(x => x.ticker === p); if (!(a && a.qtd > 0)) return s; if (a.moeda !== 'USD') return s + a.qtd * a.pm; return s + d.movimentos.filter(m => m.papel === p && m.qtd > 0).reduce((x, m) => x + ((m.preco * m.qtd) + (m.taxas || 0)) * (m.cambio > 0 ? m.cambio : fxDia(m.data)), 0); }, 0);
-  perto(r.investido[r.investido.length - 1], Math.round(custo * 100) / 100, 0.011);
+  // compra depois do ultimo pregao fica "a confirmar" (fora da serie): o custo dela ja esta no PM da posicao
+  const pend = (r.pendentes || []).reduce((x, p) => x + (p.custo || 0), 0);
+  perto(r.investido[r.investido.length - 1] + pend, Math.round(custo * 100) / 100, 0.011 + 0.005 * (r.pendentes || []).length);
   const nums = JSON.stringify(r);
   assert.ok(!/NaN|Infinity/.test(nums));
   for (const k of ['valor', 'investido', 'ganho', 'cota']) assert.ok(r[k].every(v => Number.isFinite(v)), k);
@@ -159,4 +161,61 @@ test('[RT-USD-PM-SO-SEM-PRECO] movimento USD sem preco usa o PM e o papel entra 
   const h = { dias: ['2026-10-01', '2026-10-02'], precos: { VOO: [100, 100], USDBRL: [5, 5], IBOV: [1, 1] }, cdi: {}, ipca: {} };
   const r = R.calcular({ historico: h, movimentos: [{ data: '2026-10-02', papel: 'VOO', qtd: 1, tipo: 'compra' }], ativos: [{ ticker: 'VOO', classe: 'etfs', moeda: 'USD', qtd: 1, pm: 90 }] });
   assert.deepEqual(r.estimados, ['VOO']); perto(r.investido[r.investido.length - 1], 450, 0.01);
+});
+
+// ───────── 29/12/2026: com/sem proventos, IFIX, custo pela regra declarada, movimento depois do ultimo pregao ─────────
+test('[RT-SEM-PROV] sem proventos: preco parado + R$ 5 de provento = +5% com e 0% sem; ganho, mes e classe tambem', () => {
+  const r = R.calcular({ historico: hist({ AAA3: [10, 10, 10, 10, 10] }), movimentos: [compra('2026-10-02', 'AAA3', 10)], ativos: [ativo('AAA3', 10, 10)],
+    proventos: [{ data: '2026-10-06', papel: 'AAA3', valor: 5 }] });
+  assert.equal(r.total.carteira, 5); assert.equal(r.total.carteiraSem, 0);
+  assert.equal(r.ganho.at(-1), 5); assert.equal(r.ganhoSem.at(-1), 0);
+  assert.equal(r.mensal[0].carteira, 5); assert.equal(r.mensal[0].carteiraSem, 0); assert.equal(r.mensal[0].ganhoFimSem, 0);
+  assert.equal(r.porAtivo[0].rent, 5); assert.equal(r.porAtivo[0].rentSem, 0); assert.equal(r.porAtivo[0].ganhoSem, 0);
+  assert.equal(r.porClasse.acoes.total.carteira, 5); assert.equal(r.porClasse.acoes.total.carteiraSem, 0);
+  assert.equal(r.porClasse.acoes.cotaSem.at(-1), 1);
+  assert.equal(r.cotaSem.at(-1), 1); assert.equal(r.cota.at(-1), 1.05);
+  assert.equal(R.serie(r, 'inicio').total.carteira, 5);
+  assert.equal(R.serie(r, 'inicio', null, false).total.carteira, 0);
+  assert.equal(R.serie(r, 'inicio', 'acoes', false).total.carteira, 0);
+  assert.equal(R.serie(r, 'inicio', 'acoes', true).total.carteira, 5);
+});
+
+test('[RT-SEM-PROV-2] sem provento nenhum: as duas cotas sao identicas', () => {
+  const r = R.calcular({ historico: hist({ AAA3: [10, 10, 11, 11, 12.1] }), movimentos: [compra('2026-10-02', 'AAA3', 10)], ativos: [ativo('AAA3', 10, 10)] });
+  assert.deepStrictEqual(r.cota, r.cotaSem); assert.equal(r.total.carteira, r.total.carteiraSem);
+});
+
+test('[RT-IFIX] IFIX na mesma base (1 no 1o dia), ate onde ha dado; sem IFIX = aviso e null', () => {
+  const r = R.calcular({ historico: hist({ AAA3: [10, 10, 10, 10, 10], IFIX: [3000, 3000, 3030, 3060, null] }), movimentos: [compra('2026-10-02', 'AAA3', 10)], ativos: [ativo('AAA3', 10, 10)] });
+  assert.equal(r.idx.IFIX[0], 1); assert.equal(r.total.IFIX, 2); assert.equal(r.ifixAte, '2026-10-06');
+  assert.ok(r.avisos.some(a => /IFIX .* só tem dado até 06\/10/.test(a)));
+  assert.equal(R.serie(r, 'inicio').total.IFIX, 2);
+  const n = R.calcular({ historico: hist({ AAA3: [10, 10, 10, 10, 10] }), movimentos: [compra('2026-10-02', 'AAA3', 10)], ativos: [ativo('AAA3', 10, 10)] });
+  assert.equal(n.total.IFIX, null); assert.ok(n.avisos.some(a => /IFIX sem histórico/.test(a)));
+});
+
+test('[RT-CUSTO-TOTAL] compra com total (ex.: BTC) entra pelo total, sem reescalar; preco x qtd + taxas quando nao ha total', () => {
+  const movs = [{ data: '2026-10-02', papel: 'BTC', qtd: 1, total: 77.23, tipo: 'compra' }, { data: '2026-10-05', papel: 'BTC', qtd: 1, preco: 100, taxas: 0.29, tipo: 'compra' }];
+  const r = R.calcular({ historico: hist({ BTCBRL: [80, 80, 90, 90, 90] }), movimentos: movs, ativos: [{ ticker: 'BTC', classe: 'cripto', qtd: 2, pm: (77.23 + 100.29) / 2, moeda: 'BRL' }] });
+  assert.equal(r.investido[0], 77.23); assert.equal(r.investido[1], 177.52); assert.equal(r.porAtivo[0].investido, 177.52);
+});
+
+test('[RT-CUSTO-SEM-PRECO] preco real nao e reescalado: so a compra sem preco absorve o resto do PM', () => {
+  // 5 cotas sem preco em 02/10 + 1 cota a 20,96 em 05/10; PM final = (5 x 20 + 20,96) / 6 -> a compra sem preco custa 100
+  const movs = [compra('2026-10-02', 'ETF11', 5), { data: '2026-10-05', papel: 'ETF11', qtd: 1, preco: 20.96, taxas: 0, tipo: 'compra' }];
+  const r = R.calcular({ historico: hist({ ETF11: [21, 21, 22, 22, 22] }), movimentos: movs, ativos: [ativo('ETF11', 6, (100 + 20.96) / 6, 'etfs')] });
+  assert.equal(r.investido[0], 100); assert.equal(r.investido[1], 120.96); // antes: o grupo inteiro era reescalado e a compra de 20,96 virava outro valor
+});
+
+test('[RT-PENDENTE] movimento depois do ultimo pregao fica "a confirmar": nao vira ganho e nao e avaliado pelo fechamento anterior', () => {
+  const movs = [compra('2026-10-02', 'AAA3', 10), { data: '2026-10-08', papel: 'AAA3', qtd: 5, preco: 12, taxas: 0, tipo: 'compra' }];
+  const r = R.calcular({ historico: hist({ AAA3: [10, 10, 10, 10, 10] }), movimentos: movs, ativos: [ativo('AAA3', 15, (100 + 60) / 15)] });
+  assert.deepStrictEqual(r.pendentes, [{ papel: 'AAA3', data: '2026-10-08', tipo: 'compra', qtd: 5, custo: 60 }]);
+  assert.equal(r.investido.at(-1), 100); assert.equal(r.valor.at(-1), 100); assert.equal(r.total.carteira, 0); assert.equal(r.ganho.at(-1), 0);
+  assert.ok(r.avisos.some(a => /1 movimento\(s\) de 08\/10 a confirmar/.test(a)));
+  assert.deepStrictEqual(r.incluidos, ['AAA3']);
+  // quando o pregao chega (preco novo 12 no dia 08), o mesmo movimento entra na serie e some dos pendentes
+  const h2 = { ...hist({ AAA3: [10, 10, 10, 10, 10, 12] }), dias: [...DIAS, '2026-10-08'], precos: { IBOV: [100, 100, 100, 100, 100, 100], AAA3: [10, 10, 10, 10, 10, 12] } };
+  const r2 = R.calcular({ historico: h2, movimentos: movs, ativos: [ativo('AAA3', 15, (100 + 60) / 15)] });
+  assert.deepStrictEqual(r2.pendentes, []); assert.equal(r2.investido.at(-1), 160); assert.equal(r2.valor.at(-1), 180); assert.equal(r2.total.carteira, 20);
 });

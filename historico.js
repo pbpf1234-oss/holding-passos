@@ -74,6 +74,41 @@ async function sgs(serie, ini, fim) {
   throw erro;
 }
 
+// IFIX (indice de fundos imobiliarios, RETORNO TOTAL: proventos reinvestidos) = serie oficial da B3, sem Yahoo (Yahoo so da o ultimo dia).
+// Fonte: sistemaswebb3-listados.b3.com.br/indexStatisticsProxy/IndexCall/GetDownloadPortfolioDay/<base64 {"index":"IFIX","language":"pt-br","year":"AAAA"}>
+// = CSV "Dia;Jan;...;Dez" com o fechamento de cada dia (v. parseIfixCsv). Dia sem pregao = celula vazia. Dado do dia entra depois do fechamento.
+function parseIfixCsv(txt, ano) {
+  const out = {}, num = x => { const v = Number(String(x).trim().replace(/\./g, '').replace(',', '.')); return Number.isFinite(v) && v > 0 ? v : null; };
+  for (const ln of String(txt).split(/\r?\n/)) {
+    const col = ln.split(';'); if (col.length < 13 || !/^\d{1,2}$/.test(col[0].trim())) continue;   // so as linhas de dia 1..31 (descarta titulo, cabecalho, MINIMO/MAXIMO)
+    const dia = Number(col[0]); if (dia < 1 || dia > 31) continue;
+    for (let m = 1; m <= 12; m++) {
+      const v = num(col[m]); if (v == null) continue;
+      const d = `${ano}-${String(m).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
+      if (new Date(d + 'T00:00:00Z').getUTCDate() === dia) out[d] = arred(v, 2);
+    }
+  }
+  return out;
+}
+async function ifixB3(ini, fim) {
+  const serie = {};
+  for (let ano = Number(ini.slice(0, 4)); ano <= Number(fim.slice(0, 4)); ano++) {
+    const b64 = Buffer.from(JSON.stringify({ index: 'IFIX', language: 'pt-br', year: String(ano) })).toString('base64');
+    const url = `https://sistemaswebb3-listados.b3.com.br/indexStatisticsProxy/IndexCall/GetDownloadPortfolioDay/${b64}`;
+    let erro = null, ok = false;
+    for (let t = 0; t < 3 && !ok; t++) {
+      try {
+        const c = new AbortController(), to = setTimeout(() => c.abort(), 30000);
+        try { const r = await fetch(url, { headers: { 'User-Agent': UA }, signal: c.signal }); if (!r.ok) throw new Error('HTTP ' + r.status); const csv = Buffer.from(await r.text(), 'base64').toString('latin1'); Object.assign(serie, parseIfixCsv(csv, ano)); ok = true; } finally { clearTimeout(to); }
+      } catch (e) { erro = e.name === 'AbortError' ? new Error('timeout') : e; await sleep(2000 * (t + 1)); }
+    }
+    if (!ok) throw erro;
+  }
+  for (const d of Object.keys(serie)) if (d < ini || d > fim) delete serie[d];
+  if (!Object.keys(serie).length) throw new Error('serie vazia');
+  return serie;
+}
+
 function lerJson(arq) { try { return JSON.parse(fs.readFileSync(arq, 'utf8').replace(/^﻿/, '')); } catch (e) { return null; } }
 
 // lista de simbolos: { chave, simbolo }
@@ -181,6 +216,11 @@ async function main() {
     }
   }
 
+  // IFIX oficial da B3 (retorno total); falha mantem a serie anterior (loop abaixo)
+  try { series.IFIX = await ifixB3(INICIO, hoje); fontes.IFIX = 'B3 oficial (indexStatisticsProxy, IFIX fechamento diario, retorno total)'; }
+  catch (e) { falhas.push('IFIX (B3): ' + e.message); }
+  alvos.push({ chave: 'IFIX', simbolo: 'B3 IFIX' });
+
   // series que falharam: mantem a do arquivo anterior
   for (const al of alvos) {
     if (al.interno || series[al.chave]) continue;
@@ -229,5 +269,5 @@ async function main() {
   console.log(`historico.json: ${dias.length} pregoes (${dias[0]} a ${dias[dias.length - 1]}), ${comDado}/${ks.length} series, CDI ${Object.keys(cdi).length} dias, IPCA ${Object.keys(ipca).length} meses, falhas=${falhas.length}`);
   falhas.forEach(f => console.log('  falha ' + f));
 }
-module.exports = { montarAlvos, yahooHist, sgs, INCORP, INICIO };
+module.exports = { parseIfixCsv, montarAlvos, yahooHist, sgs, INCORP, INICIO };
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
