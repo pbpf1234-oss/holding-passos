@@ -2185,46 +2185,84 @@ async function pIR(box) {
   };
   pinta();
 }
-// PDF do IR (pedido do dono, 29/12/2026): folha A4 colorida montada no proprio aparelho e impressa/salva pelo "Imprimir > Salvar como PDF" do navegador (sem programa de terceiros; texto selecionavel; nada sai do celular).
+// PDF do IR (dono, 29/12/2026: "tem que baixar o PDF, depois eu imprimo"): arquivo .pdf de verdade gerado no aparelho por pdf_simples.js
+// (codigo proprio, sem biblioteca de terceiros; texto selecionavel; nada sai do celular, sem CPF).
 function irPDF(R) {
+  const P = window.PdfSimples; if (!P) { toast('Gerador de PDF não carregou: atualize o app'); return; }
   const sec = R.secoes, A = R.anoBase, v2 = x => x == null ? 'sem dado' : 'R$ ' + nf(x, 2), soma = (L, k) => L.reduce((s2, x) => s2 + (x[k] || 0), 0);
   const cnpjOu = x => x.cnpj || x.cnpjFontePagadora || (IR_CNPJ || {})[x.ticker] || 'sem dado';
-  const codTxt = b => b.grupo && b.codigo ? `${b.grupo} / ${b.codigo}` : 'a confirmar';
+  const d = new P.Doc(`Imposto de Renda ${R.exercicio} - ano-base ${A}`), M = 36, W = P.LARG - 2 * M, BASE = P.ALT - M - 18; let y = M;
+  const AZ = '#1f3a68', CINZA = '#57606a';
+  const cabe = h => { if (y + h > BASE) { d.nova(); y = M; return false; } return true; };
+  const par = (t, o = {}) => { const tam = o.tam || 9.5, lh = tam * 1.35, x = M + (o.ind || 0); for (const l of P.quebra(t, tam, o.neg, W - (o.ind || 0))) { cabe(lh); d.txt(x, y + tam, l, { tam, neg: o.neg, cor: o.cor }); y += lh; } };
+  const faixa = (t, cor) => { cabe(30 + 40); y += 6; d.ret(M, y, W, 20, { fundo: cor }); d.txt(M + 8, y + 14, t, { tam: 12, neg: true, cor: '#ffffff' }); y += 26; };
+  const ck = (x, yy) => d.ret(x, yy, 8, 8, { borda: '#1b1f24', esp: 1 });
+  // capa
+  d.txt(M, y + 20, `Imposto de Renda ${R.exercicio}`, { tam: 22, neg: true, cor: AZ }); y += 30;
+  d.txt(M, y + 10, `ano-base ${A} · gerado em ${dBR(today())} pelo app da Holding`, { tam: 9.5, cor: CINZA }); y += 16;
+  d.lin(M, y, M + W, y, '#b0894f', 2.5); y += 12;
+  const tB = soma(sec.bens, 'custo31dez'), tIs = soma(sec.isentos, 'valor'), tEx = soma(sec.exclusiva, 'valor');
+  const nOp = (sec.operacoesComuns.meses || []).length + (sec.fii.meses || []).length + (sec.exterior || []).length;
+  const caixas = [['Bens e Direitos', `${sec.bens.length} itens`, `custo em 31/12/${A}: ${v2(tB)}`, '#2f5bd3'], ['Rendimentos Isentos', v2(tIs), 'dividendos e rendimentos de FII', '#15803d'],
+    ['Tributação Exclusiva', v2(tEx), 'JCP (já com IR na fonte)', '#c2410c'], ['Operações e exterior', nOp + ' linha(s)', 'vendas do ano', '#7c5cd6']];
+  const cw = (W - 10) / 2; caixas.forEach((c, i) => { const x = M + (i % 2) * (cw + 10), yy = y + Math.floor(i / 2) * 54; d.ret(x, yy, cw, 46, { fundo: '#f3f5f8' }); d.ret(x, yy, 5, 46, { fundo: c[3] }); d.txt(x + 12, yy + 13, c[0], { tam: 8.5, cor: '#444444' }); d.txt(x + 12, yy + 29, c[1], { tam: 14, neg: true }); d.txt(x + 12, yy + 40, c[2], { tam: 8, cor: CINZA }); });
+  y += 112;
+  d.txt(M, y + 11, 'Como usar', { tam: 12, neg: true, cor: AZ }); y += 18;
+  R.passos.forEach((p, i) => par(`${i + 1}. ${p.replace(/^\d\)\s*/, '')}`, { tam: 9 }));
+  y += 6;
+  const fora = 'Fora deste arquivo (levar à mão): tudo antes de 02/10/2026 (ex.: venda das units KLBN11 e dividendo na XP), saldo parado em conta em 31/12, imposto retido nos EUA e qualquer bem que não seja da carteira. Valores pelo custo (quantidade × preço médio), nunca pelo valor de mercado. Códigos da edição 2026: o programa do IRPF 2027 ainda não saiu; a equipe confere de novo quando sair.';
+  const lf = P.quebra(fora, 9, false, W - 20), hf = lf.length * 12.2 + 12; cabe(hf); d.ret(M, y, W, hf, { fundo: '#fff7ed', borda: '#b45309', esp: 1.2 }); lf.forEach((l, i) => d.txt(M + 10, y + 15 + i * 12.2, l, { tam: 9, neg: i === 0 && false })); y += hf + 6;
+  // Bens e Direitos
+  d.nova(); y = M; faixa('Bens e Direitos', '#2f5bd3');
   const nomeCod = b => b.grupo && b.codigo ? [b.grupoNome, b.codigoNome].filter(Boolean).join(' — ') : (b.candidato ? 'sugerido: ' + b.candidato : 'código ainda não confirmado pela Receita');
-  const grupos = {}; for (const b of sec.bens) (grupos[codTxt(b) + '|' + nomeCod(b)] = grupos[codTxt(b) + '|' + nomeCod(b)] || []).push(b);
-  const caixa = '<span class="ip-ck"></span>';
-  const bem = b => `<div class="ip-bq"><div class="ip-bh">${caixa}<b>${esc(b.ticker)}</b><span>${esc(b.nome || '')}</span></div>
-    <table><tr><th>Grupo</th><td>${esc(b.grupo || 'a confirmar')}</td><th>Código</th><td>${esc(b.codigo || 'a confirmar')}</td></tr>
-    <tr><th>CNPJ</th><td>${esc(b.moeda === 'USD' ? 'não se aplica (exterior)' : cnpjOu(b))}</td><th>Negociação</th><td>${esc(b.ticker)}</td></tr>
-    <tr><th>31/12/${A - 1}</th><td>${v2(b.custo31dezAnterior)}</td><th>31/12/${A}</th><td><b>${v2(b.custo31dez)}</b></td></tr></table>
-    <div class="ip-disc"><small>Discriminação (copiar):</small><br>${esc(b.discriminacao || '')}</div></div>`;
-  const tab = (L, cols, tot) => L.length ? `<table class="ip-tl"><thead><tr><th class="ip-c0"></th>${cols.map(c => `<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${L.map(x => `<tr><td class="ip-c0">${caixa}</td>${cols.map(c => `<td>${c[1](x)}</td>`).join('')}</tr>`).join('')}</tbody>${tot ? `<tfoot><tr><td></td><td colspan="${cols.length - 1}"><b>Total</b></td><td><b>${tot}</b></td></tr></tfoot>` : ''}</table>` : '<p class="ip-vz">Nada neste ano.</p>';
-  const meses = L => tab(L, [['Mês', x => esc(mesRotA(x.mes))], ['Vendas', x => x.vendas != null ? v2(x.vendas) : 'sem dado'], ['Resultado', x => x.lucro != null ? v2(x.lucro) : 'sem dado'], ['Situação', x => esc(x.isento20k ? 'isento (até R$ 20 mil)' : (x.status || ''))]]);
-  const tIs = soma(sec.isentos, 'valor'), tEx = soma(sec.exclusiva, 'valor'), tB = soma(sec.bens, 'custo31dez');
-  const falta = R.avisos.filter(a => /confirm|sem dado|nao informado|não informado|fora dos totais|a confirmar/i.test(a)), outros = R.avisos.filter(a => !falta.includes(a));
-  const html = `<div class="ip-pg ip-capa"><div class="ip-tt">Imposto de Renda ${R.exercicio}<small>ano-base ${A} · gerado em ${dBR(today())} pelo app da Holding</small></div>
-    <div class="ip-res"><div class="ip-r1"><span>Bens e Direitos</span><b>${sec.bens.length} itens</b><small>custo em 31/12/${A}: ${v2(tB)}</small></div>
-      <div class="ip-r2"><span>Rendimentos Isentos</span><b>${v2(tIs)}</b><small>dividendos e rendimentos de FII</small></div>
-      <div class="ip-r3"><span>Tributação Exclusiva</span><b>${v2(tEx)}</b><small>JCP (já com IR na fonte)</small></div>
-      <div class="ip-r4"><span>Operações e exterior</span><b>${(sec.operacoesComuns.meses || []).length + (sec.fii.meses || []).length + (sec.exterior || []).length} linhas</b><small>vendas do ano</small></div></div>
-    <h3>Como usar</h3><ol>${R.passos.map(p => `<li>${esc(p.replace(/^\d\)\s*/, ''))}</li>`).join('')}</ol>
-    <div class="ip-av1"><b>Fora deste arquivo (levar à mão):</b> tudo antes de 02/10/2026 (ex.: venda das units KLBN11 e dividendo na XP), saldo parado em conta em 31/12 e qualquer bem que não seja da carteira. Os valores são pelo custo (quantidade × preço médio), nunca pelo valor de mercado.<br><b>Códigos da edição 2026:</b> o programa do IRPF 2027 (ano-base 2026) ainda não saiu; a equipe confere tudo de novo quando sair, em março.</div></div>
-  <div class="ip-pg"><h2 class="ip-h-b">Bens e Direitos</h2>${Object.entries(grupos).map(([k, L]) => { const [c, n] = k.split('|'); return `<div class="ip-gc"><b>Grupo/Código ${esc(c)}</b> · ${esc(n)}<span>${L.length} item(ns) · ${v2(soma(L, 'custo31dez'))}</span></div>${L.map(bem).join('')}`; }).join('')}
-    <p class="ip-tot">Total pelo custo em 31/12/${A}: <b>${v2(tB)}</b></p></div>
-  <div class="ip-pg"><h2 class="ip-h-i">Rendimentos Isentos e Não Tributáveis</h2>${tab(sec.isentos, [['Linha', x => esc(x.codigo || 'a confirmar')], ['Ativo', x => '<b>' + esc(x.ticker) + '</b>'], ['CNPJ da fonte', x => esc(cnpjOu(x))], ['Tipo', x => esc(x.descricao || '')], ['Valor', x => v2(x.valor)]], v2(tIs))}
-    <h2 class="ip-h-e">Tributação Exclusiva/Definitiva</h2>${tab(sec.exclusiva, [['Linha', x => esc(x.codigo || 'a confirmar')], ['Ativo', x => '<b>' + esc(x.ticker) + '</b>'], ['CNPJ da fonte', x => esc(cnpjOu(x))], ['Tipo', x => esc(x.descricao || '')], ['Valor', x => v2(x.valor)]], v2(tEx))}
-    <h2 class="ip-h-o">Renda Variável: operações comuns</h2>${meses(sec.operacoesComuns.meses || [])}
-    <h2 class="ip-h-o">Renda Variável: FII e Fiagro</h2>${meses(sec.fii.meses || [])}
-    <h2 class="ip-h-x">Exterior</h2>${tab(sec.exterior || [], [['Data', x => dBR(x.data)], ['Ativo', x => esc(x.papel)], ['Qtd', x => fin(x.qtd, 8)], ['Valor', x => x.valorUSD != null ? 'US$ ' + nf(x.valorUSD, 2) : 'sem dado']])}
-    ${R.darf ? `<p class="ip-dr"><b>DARF:</b> ${esc(R.darf.status)}${R.darf.motivo ? ' — ' + esc(R.darf.motivo) : ''}</p>` : ''}</div>
-  <div class="ip-pg"><h2 class="ip-h-a">Falta confirmar</h2>${falta.length ? '<ul>' + falta.map(a => `<li>${esc(a)}</li>`).join('') + '</ul>' : '<p class="ip-vz">Nada pendente.</p>'}
-    ${outros.length ? '<h2 class="ip-h-n">Outros avisos</h2><ul>' + outros.map(a => `<li>${esc(a)}</li>`).join('') + '</ul>' : ''}
-    <p class="ip-ft">Códigos conferidos por Leão e Fisco em ${esc(R.fonte.documento || '')} (${esc(R.fonte.url || '')}, consultado em ${esc(R.fonte.consultadoEm || '')}). Preencher e enviar a declaração é com você; confira cada linha no programa da Receita.</p></div>`;
-  let el = document.getElementById('irPrint'); if (!el) { el = document.createElement('div'); el.id = 'irPrint'; document.body.appendChild(el); }
-  el.innerHTML = html; document.body.classList.add('imprimindo');
-  const fim = () => document.body.classList.remove('imprimindo');   // a folha fica montada (escondida na tela): no Android o afterprint chega antes da previa
-  toast('Na tela de impressão, escolha "Salvar como PDF"');
-  setTimeout(() => { try { window.print(); } catch (e) { fim(); toast('Este aparelho não abriu a impressão'); } }, 300);
+  const G = {}; for (const b of sec.bens) { const k = (b.grupo && b.codigo ? `${b.grupo} / ${b.codigo}` : 'a confirmar') + '|' + nomeCod(b); (G[k] = G[k] || []).push(b); }
+  for (const [k, L] of Object.entries(G)) {
+    const [c, nm] = k.split('|'), lg = P.quebra(`Grupo/Código ${c} · ${nm}`, 9, true, W - 130), hg = lg.length * 11.5 + 8;
+    cabe(hg + 110); d.ret(M, y, W, hg, { fundo: '#e8eefc' }); lg.forEach((l, i) => d.txt(M + 6, y + 13 + i * 11.5, l, { tam: 9, neg: true, cor: AZ })); d.txt(M + W - 6, y + 13, `${L.length} item(ns) · ${v2(soma(L, 'custo31dez'))}`, { tam: 8.5, cor: '#444444', dir: true }); y += hg + 6;
+    for (const b of L) {
+      const ld = P.quebra(b.discriminacao || '', 8.5, false, W - 30), h = 20 + 3 * 13 + 8 + 10 + ld.length * 10.5 + 10;
+      cabe(h + 4); d.ret(M, y, W, h, { borda: '#c9d3e6', esp: 0.8 }); d.ret(M, y, 4, h, { fundo: '#2f5bd3' });
+      ck(M + 10, y + 7); d.txt(M + 24, y + 15, b.ticker, { tam: 11.5, neg: true }); d.txt(M + 26 + P.largura(b.ticker, 11.5, true), y + 15, b.nome || '', { tam: 9, cor: CINZA });
+      const lin = [['Grupo', b.grupo || 'a confirmar', 'Código', b.codigo || 'a confirmar'], ['CNPJ', b.moeda === 'USD' ? 'não se aplica (exterior)' : cnpjOu(b), 'Negociação', b.ticker], [`31/12/${A - 1}`, v2(b.custo31dezAnterior), `31/12/${A}`, v2(b.custo31dez)]];
+      lin.forEach((r, i) => { const yy = y + 34 + i * 13, c2 = M + W / 2; d.txt(M + 12, yy, r[0], { tam: 8.5, neg: true, cor: CINZA }); d.txt(M + 80, yy, r[1], { tam: 9 }); d.txt(c2, yy, r[2], { tam: 8.5, neg: true, cor: CINZA }); d.txt(c2 + 70, yy, r[3], { tam: 9, neg: i === 2 }); d.lin(M + 12, yy + 3.5, M + W - 10, yy + 3.5, '#e3e7ee', 0.5); });
+      const yd = y + 34 + 2 * 13 + 10; d.ret(M + 10, yd, W - 20, ld.length * 10.5 + 14, { fundo: '#f3f5f8' }); d.txt(M + 15, yd + 9, 'Discriminação (copiar):', { tam: 7, cor: '#777777' }); ld.forEach((l, i) => d.txt(M + 15, yd + 19 + i * 10.5, l, { tam: 8.5 }));
+      y += h + 6;
+    }
+  }
+  cabe(20); d.txt(M + W, y + 12, `Total pelo custo em 31/12/${A}: ${v2(tB)}`, { tam: 11, neg: true, dir: true }); y += 22;
+  // tabelas
+  const tabela = (L, cols, tot) => {
+    if (!L.length) { par('Nada neste ano.', { cor: '#666666' }); y += 4; return; }
+    const ws = cols.map(c => c[2] * (W - 16)), cab = () => { d.ret(M, y, W, 16, { fundo: '#eef0f3' }); let x = M + 16; cols.forEach((c, i) => { d.txt(x + 3, y + 11, c[0], { tam: 8.5, neg: true }); x += ws[i]; }); d.lin(M, y + 16, M + W, y + 16, '#999999', 1); y += 18; };
+    cab();
+    for (const r of L) {
+      const cel = cols.map((c, i) => P.quebra(c[1](r), 8.5, i === 1, ws[i] - 6)), h = Math.max(...cel.map(x => x.length)) * 10.5 + 6;
+      if (!cabe(h)) cab(); ck(M + 4, y + 3); let x = M + 16; cel.forEach((ls, i) => { ls.forEach((l, j) => d.txt(x + 3, y + 10 + j * 10.5, l, { tam: 8.5, neg: i === 1 })); x += ws[i]; }); y += h; d.lin(M, y - 1, M + W, y - 1, '#dddddd', 0.5);
+    }
+    if (tot) { cabe(16); d.lin(M, y, M + W, y, '#999999', 1); d.txt(M + W - 4, y + 12, 'Total ' + tot, { tam: 9.5, neg: true, dir: true }); y += 18; }
+    y += 4;
+  };
+  const colRend = [['Linha', x => x.codigo || 'a confirmar', 0.1], ['Ativo', x => x.ticker, 0.13], ['CNPJ da fonte pagadora', x => cnpjOu(x), 0.27], ['Tipo', x => x.descricao || '', 0.32], ['Valor', x => v2(x.valor), 0.18]];
+  const colMes = [['Mês', x => mesRotA(x.mes), 0.2], ['Vendas', x => x.vendas != null ? v2(x.vendas) : 'sem dado', 0.25], ['Resultado', x => x.lucro != null ? v2(x.lucro) : 'sem dado', 0.25], ['Situação', x => x.isento20k ? 'isento (até R$ 20 mil)' : (x.status || ''), 0.3]];
+  d.nova(); y = M;
+  faixa('Rendimentos Isentos e Não Tributáveis', '#15803d'); tabela(sec.isentos, colRend, v2(tIs));
+  faixa('Tributação Exclusiva/Definitiva', '#c2410c'); tabela(sec.exclusiva, colRend, v2(tEx));
+  faixa('Renda Variável: operações comuns', '#7c5cd6'); tabela(sec.operacoesComuns.meses || [], colMes);
+  faixa('Renda Variável: FII e Fiagro', '#7c5cd6'); tabela(sec.fii.meses || [], colMes);
+  faixa('Exterior', '#0e7490'); tabela(sec.exterior || [], [['Data', x => dBR(x.data), 0.2], ['Ativo', x => x.papel, 0.2], ['Quantidade', x => fin(x.qtd, 8), 0.3], ['Valor', x => x.valorUSD != null ? 'US$ ' + nf(x.valorUSD, 2) : 'sem dado', 0.3]]);
+  if (R.darf) { y += 4; par(`DARF: ${R.darf.status}${R.darf.motivo ? ' — ' + R.darf.motivo : ''}`, { tam: 9.5 }); }
+  // avisos
+  const falta = R.avisos.filter(a => /confirm|sem dado|nao informado|não informado|fora dos totais/i.test(a)), outros = R.avisos.filter(a => !falta.includes(a));
+  const lista = L => { for (const a of L) { const ls = P.quebra(a, 9, false, W - 14); cabe(ls.length * 12 + 3); d.txt(M + 2, y + 9, '•', { tam: 9, cor: '#b45309' }); ls.forEach((l, i) => d.txt(M + 12, y + 9 + i * 12, l, { tam: 9 })); y += ls.length * 12 + 3; } };
+  d.nova(); y = M; faixa('Falta confirmar', '#b45309'); falta.length ? lista(falta) : par('Nada pendente.', { cor: '#666666' });
+  if (outros.length) { faixa('Outros avisos', CINZA); lista(outros); }
+  y += 10; par(`Códigos conferidos por Leão e Fisco em ${R.fonte.documento || ''} (${R.fonte.url || ''}, consultado em ${R.fonte.consultadoEm || ''}). Preencher e enviar a declaração é com você: confira cada linha no programa da Receita.`, { tam: 8, cor: '#666666' });
+  // rodape
+  const np = d.pags.length; for (let i = 0; i < np; i++) { d.pagina(i); d.lin(M, P.ALT - M + 2, M + W, P.ALT - M + 2, '#dddddd', 0.5); d.txt(M, P.ALT - M + 13, `Imposto de Renda ${R.exercicio} · ano-base ${A}`, { tam: 7.5, cor: '#888888' }); d.txt(M + W, P.ALT - M + 13, `página ${i + 1} de ${np}`, { tam: 7.5, cor: '#888888', dir: true }); }
+  const nome = `IR_${R.exercicio}_ano-base_${A}.pdf`, blob = new Blob([d.gerar()], { type: 'application/pdf' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+  toast(`PDF salvo: ${nome} (pasta Downloads)`);
+  return blob;
 }
 function irBaixar(R) {
   const L = [`IMPOSTO DE RENDA ${R.exercicio} (ano-base ${R.anoBase}) — Holding Paulo Passos`, `Fonte dos códigos: ${R.fonte.documento} ${R.fonte.url}`, '', 'BENS E DIREITOS'];
