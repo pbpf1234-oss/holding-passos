@@ -317,3 +317,13 @@ test('oportunidade.json real (Fase 5): sem jacare em EGIE3/PSSA3 (janela < 12 me
   for (const t of ['HSLG11', 'HGCR11']) assert.ok(O.fiis[t].coberturaRecorrente >= 90, t);
   assert.equal(opF('HSLG11'), null, 'HSLG11: risco alto no consenso = sem oportunidade (06, 29/12/2026)');
 });
+
+test('v91 (Esquadro, 29/12/2026): sem nenhum ativo em oportunidade, o plano e identico ao do ramo sem oportunidade (ordem invertida nao muda nada)', () => {
+  const sem = a => { for (const x of a) if (x.classe === 'acoes') x.teto = 1; return a; };   // preco muito acima do teto: nenhum desconto; FIIs com P/VP >= 1
+  for (const ap of [150, 900, 5000, 50000]) {
+    const com = plano(sem(carteira()), ap), off = plano(sem(carteira()), ap, { semOportunidade: true });
+    assert.equal(com.auditoria.oportunidade.ativos.length, 0, 'nenhum ativo em oportunidade');
+    const k = p => p.compras.map(c => c.a.ticker + ':' + c.un + ':' + c.valor.toFixed(2)).sort().join(',');
+    assert.equal(k(com), k(off), 'aporte ' + ap + ': mesmo plano com e sem a camada de oportunidade');
+  }
+});
