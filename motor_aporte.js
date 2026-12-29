@@ -22,6 +22,8 @@
  *    Rotulo honesto: 'oportunidade' so onde a oportunidade AUMENTOU a compra (compara com o mesmo plano sem oportunidade); senao 'completar a meta'.
  *    ORDEM INVERTIDA (dono, 29/12/2026, "Sim, pode inverter"): 1) piso da banda, 2) oportunidade ate o maximo da banda, 3) meta com o que sobrar
  *    (antes a meta vinha antes da oportunidade e consumia quase todo aporte pequeno). O dinheiro da oportunidade conta para a meta da classe.
+ *    PASSO INTEIRO (dono, 29/12/2026): a verba de oportunidade da classe = soma do passo dos ativos em oportunidade (2/3 do espaco ate o teto), ate o maximo da banda;
+ *    a forca ordena e pesa (1 + 3 x forca) dentro da classe, mas nao encolhe mais o valor.
  *  - Rotulos: Nivel 1 (Abaixo do Teto) = preco <= preco-teto (acoes) / P/VP <= 1 ou teto Gordon (FIIs); Nivel 2 (Qualidade Plausivel) = acima do teto,
  *    mas com qualidade; modo estrito = so Nivel 1 e sobra em caixa.
  */
@@ -252,7 +254,9 @@
       const elC = ativos.filter(a => a.classe === c.id && classificar(a).ok && (!inp.estrito || abaixoTeto(a))), wq = a => Math.pow(qOf(a), 3) * fRisco(a);
       const swq = elC.reduce((s, a) => s + wq(a), 0), media = swq > 0 ? elC.reduce((s, a) => s + wq(a) * fOp(a), 0) / swq : 0;
       const F = Math.max(media, 0.5 * opps.reduce((m, a) => Math.max(m, fOp(a)), 0)), capOpp = opps.reduce((s, a) => s + Math.max(0, capAx(a) - vAt(a)), 0);
-      opCl[c.id] = F > 0 ? F * Math.min(room, capOpp) : 0;
+      // PASSO INTEIRO (dono, 29/12/2026: "aproveitar melhor a oportunidade... mesmo que custe uma carteira milimetricamente nas metas"): a oportunidade leva ate o passo
+      // de cada ativo (2/3 do espaco ate o teto), limitado ao maximo da banda; a forca so ordena e pesa dentro da classe (antes: forca x espaco, quase nada com forca 0,3)
+      opCl[c.id] = F > 0 ? Math.min(room, opps.reduce((s, a) => s + Math.max(0, capPasso(a) - vAt(a)), 0)) : 0;
     }
     const sPiso = sumPiso > investivel ? investivel / sumPiso : 1, restoPiso = investivel - sumPiso * sPiso;
     const faltaMeta = Object.values(need).reduce((q, x) => q + x, 0) > investivel + 0.5;   // verba nao cobre as metas: ai o piso decide a ordem
