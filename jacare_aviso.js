@@ -59,6 +59,13 @@ async function enviarTudo(avisar, log) {
 
 async function main() {
   const log = s => console.log(s);
+  if (process.env.JACARE_TESTE === '1') {   // aviso de TESTE so pelo app (sem ntfy, sem mexer no estado): para provar o Web Push no celular do dono
+    const falhas = [], hora = new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+    const app = await require('./resultados.js').prepararPush({}, R, log, falhas);
+    if (!app) { log('jacare TESTE: sem aparelho inscrito ou sem chave' + (falhas.length ? ': ' + falhas.join(' | ') : '')); process.exitCode = 1; return; }
+    await app.enviar({ titulo: 'TESTE do aviso do app', corpo: 'Teste enviado em ' + hora + ' (Brasilia). Se voce leu isto, o aviso do app chega no seu celular.', it: { id: 'teste-app-' + Date.now() } });
+    await app.fechar(); if (falhas.length) log('falhas: ' + falhas.join(' | ')); return;
+  }
   const anterior = ler('jacare.json', null), usadas = juntarConferencias(anterior);
   const r = T.triar({ oportunidade: ler('oportunidade.json', {}), cotacoes: ler('cotacoes.json', {}), carteira: ler('carteira_dados.json', {}), anterior });
   const abertas = Object.values(r.ativos).filter(x => /^aberta/.test(x.estado)).map(x => x.ticker + ' (' + x.estado + ')');

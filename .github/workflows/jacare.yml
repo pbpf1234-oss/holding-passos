@@ -14,6 +14,10 @@ on:
         description: "1 = so simula (nao grava nem avisa)"
         required: false
         default: "0"
+      teste:
+        description: "1 = manda so um aviso de TESTE pelo app (sem ntfy, sem mexer no estado)"
+        required: false
+        default: "0"
 
 permissions:
   contents: write
@@ -37,11 +41,12 @@ jobs:
         run: node --test testes/jacare_triagem.test.js testes/motor_oportunidade.test.js
       - name: Triagem e aviso
         env:
+          JACARE_TESTE: ${{ github.event.inputs.teste || '0' }}
           JACARE_ENVIAR: ${{ github.event.inputs.simulacao == '1' && '0' || '1' }}
           JACARE_SALVAR_CMD: bash jacare_salvar.sh
           LANC_KEY: ${{ secrets.LANC_KEY }}
           VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
         run: node jacare_aviso.js
       - name: Salvar estado
-        if: ${{ always() && github.event.inputs.simulacao != '1' }}
+        if: ${{ always() && github.event.inputs.simulacao != '1' && github.event.inputs.teste != '1' }}
         run: bash jacare_salvar.sh

@@ -200,22 +200,24 @@ async function prepararPush(opt, dir, log, falhas) {
   const arq = path.join(dir, 'push_inscricoes.json');
   let lista; try { lista = await WP.lerInscricoes(arq, chave); } catch (e) { falhas.push('aviso do app: lista de aparelhos ilegível'); return null; }
   if (!lista.length) return null;
-  const fora = new Set(); let enviados = 0, erros = 0;
+  const fora = new Set(), diag = []; let enviados = 0, erros = 0;
+  // diagnostico sem dado sensivel (repositorio publico): so o tipo de servico de push, a data da inscricao e o resultado; nunca endpoint nem chave
+  const cat = u => { const h = String(u || ''); return /fcm\.googleapis|android\.googleapis/.test(h) ? 'Chrome/Android (FCM)' : /mozilla/.test(h) ? 'Firefox' : /push\.apple/.test(h) ? 'Safari/iPhone' : /notify\.windows/.test(h) ? 'Edge/Windows' : 'outro'; };
   return {
     async enviar(m) {
       let ok = false;
       const aviso = { title: m.titulo, body: m.corpo, tag: m.it.id, hash: '#resultado=' + encodeURIComponent(m.it.id) };
       for (const x of lista) {
         if (fora.has(x)) continue;
-        try { const r = await WP.enviar(x.sub, aviso, { pub, priv, sujeito: APP, fetchFn: opt.fetchPush || opt.fetch || globalThis.fetch }); if (r === 'expirada') fora.add(x); else { ok = true; enviados++; } }
-        catch (e) { erros++; }
+        try { const r = await WP.enviar(x.sub, aviso, { pub, priv, sujeito: APP, fetchFn: opt.fetchPush || opt.fetch || globalThis.fetch }); diag.push(cat(x.sub && x.sub.endpoint) + ', inscrito em ' + String(x.em || '?').slice(0, 16) + ': ' + r); if (r === 'expirada') fora.add(x); else { ok = true; enviados++; } }
+        catch (e) { erros++; diag.push(cat(x.sub && x.sub.endpoint) + ', inscrito em ' + String(x.em || '?').slice(0, 16) + ': erro ' + String(e.message).slice(0, 60)); }
       }
       return ok;
     },
     async fechar() {
       if (fora.size) await WP.gravarInscricoes(arq, chave, lista.filter(x => !fora.has(x)));
       if (erros) falhas.push(`aviso do app: ${erros} envio(s) falharam`);
-      log(`aviso do app: ${enviados} entregue(s) ao serviço de push, ${fora.size} aparelho(s) expirado(s), ${erros} falha(s)`);
+      log(`aviso do app: ${enviados} entregue(s) ao serviço de push, ${fora.size} aparelho(s) expirado(s), ${erros} falha(s)` + (diag.length ? ' [' + diag.join(' | ') + ']' : ''));
     }
   };
 }
