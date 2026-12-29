@@ -16,3 +16,13 @@ No plano de R$ 900 de hoje o Tesouro recebe R$ 247,09. Diga em qual(is) vencimen
 4. Bloco ```json para o motor: `pesoRF` por titulo (somando 1) e, se precisar, cadastro do IPCA+ 2050 (ticker, vencimento, preco do Tesouro Transparente).
 
 Gravar `pareceres/renda_fixa/cupom.md` (fonte e data em cada numero, o que nao foi confirmado), terminando com `## FIM DO PARECER`. Depois o 06 revisa e o CEO aplica.
+
+## Complemento (dono, 29/12/2026 13h25): a regra anticiclica vale para a renda fixa TODA
+Palavras do dono (resumo fiel): olhar tambem prefixado e pos-fixado; com a Selic muito baixa, aproveitar pos-fixado que pague 140%-150% do CDI; quando a expectativa for de queda da taxa, aproveitar a marcacao a mercado.
+
+Regras ja anotadas do dono para casar (`01_POLICY.md` secao 3 e radar de RF): pos-fixado (Tesouro Selic ou CDB >= 100% do CDI) para reserva e caixa de oportunidade; prefixado com Selic no topo ou caindo, prazo maximo 5-7 anos; IPCA+ >= 6% bom e >= 7% janela rara (alongar); premio minimo 110% do CDI em CDB e 1,5-2 pontos acima do Tesouro de prazo parecido em IPCA+ privado; so emissor com FGC.
+
+Acrescentar na Parte B:
+5. **Regra anticiclica completa** (pos x pre x IPCA+) por cenario, com uma **tabela simples para o dono**: cenario de Selic e juro real (ex.: Selic alta e caindo / alta e parada / baixa / subindo) x o que comprar (indexador, prazo, taxa minima a exigir).
+6. Cuidados: comparar sempre a **taxa final liquida de IR e contra a inflacao** (150% de um CDI baixo pode render pouco); taxa muito acima do normal costuma vir de banco menor (emissor, FGC e limite, prazo, liquidez); pos-fixado quase nao ganha com queda de juros (marcacao vem do pre e do IPCA+); CDB vendido antes do prazo depende do banco.
+7. Oferta de CDB/LCI/LCA no BTG: dizer se ha fonte publica que a casa consegue ler sozinha ou se depende de print do dono.
