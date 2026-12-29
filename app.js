@@ -1668,6 +1668,13 @@ function addCasasQ() {
   const f = addF; if (!f) return 0; const a = S.ativos.find(k => k.ticker === f.ticker), t = addTipo(f.tp), cl = a ? a.classe : (t[2] || f.classe), mo = addMoeda();
   if (cl === 'cripto' || mo === 'USD') return 8; if (cl === 'tesouro') return 2; return 0;   // ações/FIIs/ETFs da B3: quantidade inteira
 }
+// Tesouro Direto (dono, 29/12/2026: "nao tem como eu lancar"): a tela do BTG mostra VALOR e PRECO UNITARIO, nao a quantidade.
+// O formulario pede os dois e calcula a quantidade em centesimos de titulo (fracao minima do Tesouro); o preco gravado = valor / quantidade,
+// para o investido bater centavo a centavo com o valor da operacao.
+function addModoValor() {
+  const f = addF; if (!f) return false; const a = S.ativos.find(k => k.ticker === f.ticker);
+  return a ? a.classe === 'tesouro' && /^Tesouro /.test(a.ticker) : addTipo(f.tp)[0] === 'tesouro';
+}
 function mascDec(v, casas) {
   const d = String(v ?? '').replace(/\D/g, '').replace(/^0+(?=\d)/, ''); if (!d || /^0+$/.test(d)) return '';
   if (!casas) return d;   // inteiro sem ponto de milhar (num() leria 1.000 como 1)
@@ -1680,8 +1687,9 @@ function addAbrir(pre = {}) {
   const a = pre.ticker ? S.ativos.find(k => k.ticker === pre.ticker) : null;
   addF = { tipo: pre.tipo || 'compra', tp: pre.tp || addTipoDe(a), ticker: a ? a.ticker : (pre.ticker || ''), novo: !!(pre.ticker && !a), classe: pre.classe || (a ? a.classe : null),
     data: pre.data || today(), qtd: pre.qtd != null ? String(pre.qtd).replace('.', ',') : '', preco: pre.preco != null ? String(pre.preco).replace('.', ',') : '', custos: pre.taxas ? String(pre.taxas).replace('.', ',') : '',
-    corrige: pre.corrige || null, confirmaDup: false };
+    corrige: pre.corrige || null, confirmaDup: false, valor: '' };
   addF.qtd = pre.qtd != null ? fmtDec(+pre.qtd, addCasasQ() || (+pre.qtd % 1 ? 8 : 0)) : ''; addF.preco = pre.preco != null ? fmtDec(+pre.preco, 2) : ''; addF.custos = pre.taxas ? fmtDec(+pre.taxas, 2) : '';
+  if (pre.qtd != null && pre.preco != null) addF.valor = fmtDec(+pre.qtd * +pre.preco, 2);
   let pg = $('#addPg');
   if (!pg) { pg = document.createElement('div'); pg.id = 'addPg'; pg.className = 'addpg'; pg.setAttribute('role', 'dialog'); pg.setAttribute('aria-modal', 'true'); pg.setAttribute('aria-label', 'Adicionar ativo'); document.body.appendChild(pg); }
   addPintar(); pg.hidden = false; document.body.classList.add('addpg-on');
@@ -1696,14 +1704,18 @@ function addMoeda() {
 // leitura + validação (mesmas regras do lancAplica; venda acima da carteira é barrada aqui)
 function addLer() {
   const f = addF, t = addTipo(f.tp), a = f.novo ? null : S.ativos.find(k => k.ticker === f.ticker);
-  const qtd = num(f.qtd), preco = num(f.preco), custos = num(f.custos) || 0, moeda = addMoeda();
+  const mv = addModoValor(), valor = num(f.valor), pu = num(f.preco);
+  const qtd = mv ? (valor > 0 && pu > 0 ? Math.round(valor / pu * 100) / 100 : 0) : num(f.qtd), preco = mv ? (qtd > 0 ? valor / qtd : 0) : num(f.preco), custos = num(f.custos) || 0, moeda = addMoeda();
   const classe = a ? a.classe : (t[2] || f.classe);
-  const r = { a, qtd, preco, custos, moeda, classe, base: { qtd: a ? a.qtd || 0 : 0, pm: a ? a.pm ?? null : null }, res: null, total: null, erro: '', aviso: '' };
+  const r = { a, qtd, preco, custos, moeda, classe, mv, valor, pu, base: { qtd: a ? a.qtd || 0 : 0, pm: a ? a.pm ?? null : null }, res: null, total: null, erro: '', aviso: '' };
   if (qtd > 0 && preco > 0) r.total = qtd * preco + (f.tipo === 'venda' ? -custos : custos);
   if (!f.ticker) return { ...r, erro: 'Escolha o ativo.' };
   if (!classe) return { ...r, erro: 'Escolha em qual classe da carteira esse ativo entra.' };
   if (f.novo && f.tipo === 'venda') return { ...r, erro: 'Não dá para vender um ativo que não está na carteira.' };
   if (!f.data || f.data > today()) return { ...r, erro: 'Data inválida (não pode ser futura).' };
+  if (mv && !(valor > 0)) return { ...r, erro: 'Informe o valor da operação (o “Valor da operação” da tela do BTG).' };
+  if (mv && !(pu > 0)) return { ...r, erro: 'Informe o preço unitário do título (o “Preço unitário” da tela do BTG).' };
+  if (mv && !(qtd > 0)) return { ...r, erro: 'Valor menor que 0,01 título: confira o valor e o preço unitário.' };
   if (!(qtd > 0)) return { ...r, erro: 'Informe a quantidade (aceita fração, ex.: 0,00016939).' };
   if (!(preco > 0)) return { ...r, erro: 'Informe o preço por unidade.' };
   if (custos < 0) return { ...r, erro: 'Outros custos não podem ser negativos.' };
@@ -1722,7 +1734,7 @@ function addLer() {
   const naBase = (S.dados && S.dados.movimentos || []).some(m => m.papel === f.ticker && (m.tipo || 'compra') === f.tipo && String(m.data).slice(0, 10) === f.data && Math.abs(Math.abs(+m.qtd) - qtd) < 1e-9);
   r.dup = S.ops.some(igual) || naBase;
   const pxH = a && a.precoVivo > 0 ? a.precoVivo : a && a.preco > 0 ? a.preco : null;
-  if (pxH && preco > 0 && Math.abs(preco / pxH - 1) > 0.2) r.aviso = (r.aviso ? r.aviso + ' ' : '') + `Confira o preço: ${moeda === 'USD' ? 'US$' : 'R$'} ${nf(preco, 2)} está ${preco > pxH ? 'acima' : 'abaixo'} da cotação de hoje (${moeda === 'USD' ? 'US$' : 'R$'} ${nf(pxH, 2)}) em mais de 20%.`;
+  if (pxH && preco > 0 && Math.abs((mv ? pu : preco) / pxH - 1) > 0.2) r.aviso = (r.aviso ? r.aviso + ' ' : '') + `Confira o preço: ${moeda === 'USD' ? 'US$' : 'R$'} ${nf(mv ? pu : preco, 2)} está ${(mv ? pu : preco) > pxH ? 'acima' : 'abaixo'} da cotação de hoje (${moeda === 'USD' ? 'US$' : 'R$'} ${nf(pxH, 2)}) em mais de 20%.`;
   if (lancPrecisaCadastro(f.ticker)) r.aviso = (r.aviso ? r.aviso + ' ' : '') + 'Ativo que a base oficial ainda não tem: fica registrado no aparelho e o Comitê cadastra antes de aplicar (não vai pelo envio automático).';
   return r;
 }
@@ -1739,9 +1751,10 @@ function addPintar() {
     <label class="add-l">Ativo<button class="add-in sel" data-aa>${f.ticker ? `<span class="add-tk">${logoHTML(f.ticker, 'sm')}${esc(f.ticker)}${f.novo ? ' <em>novo</em>' : ''}</span>` : '<span class="mut">Selecione um ativo</span>'}<span>›</span></button></label>
     ${precisaClasse ? `<label class="add-l">Classe na carteira<select class="add-in" id="adC">${S.classes.filter(c => c.id !== 'caixa').map(c => `<option value="${c.id}" ${c.id === f.classe ? 'selected' : ''}>${esc(c.nome)}</option>`).join('')}</select></label>` : ''}
     <div class="add-g2"><label class="add-l">${f.tipo === 'venda' ? 'Data de venda' : 'Data de compra'}<input class="add-in" type="date" id="adD" value="${esc(f.data)}" max="${today()}"></label>
-      <label class="add-l">Quantidade<input class="add-in" id="adQ" inputmode="numeric" autocomplete="off" placeholder="${addCasasQ() ? mascDec('0'.repeat(addCasasQ()) + '0', addCasasQ()) || '0,' + '0'.repeat(addCasasQ()) : '0'}" value="${esc(f.qtd)}"></label></div>
-    <div class="add-g2"><label class="add-l">Preço em ${m}<input class="add-in" id="adP" inputmode="numeric" autocomplete="off" placeholder="0,00" value="${esc(f.preco)}"></label>
+      ${r.mv ? `<label class="add-l">Valor da operação (R$)<input class="add-in" id="adVal" inputmode="numeric" autocomplete="off" placeholder="0,00" value="${esc(f.valor)}"></label></div>` : `<label class="add-l">Quantidade<input class="add-in" id="adQ" inputmode="numeric" autocomplete="off" placeholder="${addCasasQ() ? mascDec('0'.repeat(addCasasQ()) + '0', addCasasQ()) || '0,' + '0'.repeat(addCasasQ()) : '0'}" value="${esc(f.qtd)}"></label></div>`}
+    <div class="add-g2"><label class="add-l">${r.mv ? 'Preço unitário (R$)' : 'Preço em ' + m}<input class="add-in" id="adP" inputmode="numeric" autocomplete="off" placeholder="0,00" value="${esc(f.preco)}"></label>
       <label class="add-l">Outros custos<input class="add-in" id="adX" inputmode="numeric" autocomplete="off" placeholder="0,00" value="${esc(f.custos)}"></label></div>
+    ${r.mv ? `<p class="sm mut" id="adQc" style="margin:-2px 0 8px">${addQtdCalc(r)}</p>` : ''}
     <div class="add-tot"><span>Valor total</span><b id="adT">${r.total != null ? mm + nf(r.total, 2) : mm + '0,00'}</b></div>
     <div id="adV">${addAviso(r, prev)}</div>
     <button class="btn block dark add-go" data-ago ${r.erro ? 'disabled' : ''}>${svgI('plus', '')} ${f.corrige ? 'Salvar correção' : r.dup && !f.confirmaDup ? 'Adicionar ativo' : 'Adicionar ativo'}</button>
@@ -1749,9 +1762,13 @@ function addPintar() {
   </div>`;
   addBind();
 }
+function addQtdCalc(r) {   // linha "Quantidade calculada" do modo Tesouro
+  if (!(r.qtd > 0)) return 'Copie da tela do BTG o “Valor da operação” e o “Preço unitário”: o app calcula a quantidade do título.';
+  return `Quantidade calculada: <b>${fin(r.qtd, 2)} título</b> (${brl(r.valor)} ÷ ${brl(r.pu)}). O preço médio fica ${brl(r.preco)}, para o investido bater com o valor da operação.`;
+}
 function addAviso(r, prev) {
   const f = addF;
-  return (r.erro && (f.qtd || f.preco || r.erro.startsWith('Você tem') || r.erro.startsWith('Não dá') || r.erro.startsWith('Data')) ? `<p class="add-err">${r.erro}</p>` : '') + (prev || '') +
+  return (r.erro && (f.qtd || f.preco || f.valor || r.erro.startsWith('Você tem') || r.erro.startsWith('Não dá') || r.erro.startsWith('Data')) ? `<p class="add-err">${r.erro}</p>` : '') + (prev || '') +
     (r.aviso ? `<p class="add-warn">${esc(r.aviso)}</p>` : '') + (r.dup && !r.erro ? `<p class="add-warn">Já existe um lançamento igual (${esc(f.ticker)}, ${dBR(f.data)}, mesma quantidade). Se for outra operação, toque em Adicionar de novo para confirmar.</p>` : '');
 }
 function addRodape() {
@@ -1763,6 +1780,7 @@ function addAtualizar() {
   const r = addLer(), mm = (r.moeda === 'USD' ? 'US$' : 'R$') + ' ', pg = $('#addPg'); if (!pg) return;
   const fmtQ = v => fin(v, 8).replace(/(,\d*?)0+$/, '$1').replace(/,$/, '');
   $('#adT', pg).textContent = mm + nf(r.total != null ? r.total : 0, 2);
+  { const qc = $('#adQc', pg); if (qc) qc.innerHTML = addQtdCalc(r); }
   const prev = r.res ? `<div class="add-prev"><div class="a1"><small>Hoje</small><b>${fmtQ(r.base.qtd)}</b><small>PM ${r.base.pm > 0 ? mm + nf(r.base.pm, 2) : '—'}</small></div><div class="ar">→</div><div class="a2"><small>Depois</small><b>${fmtQ(r.res.qtd)}</b><small>PM ${r.res.pm > 0 ? mm + nf(r.res.pm, 2) : r.res.qtd > 0 ? '—' : 'posição zerada'}</small></div></div>` : '';
   $('#adV', pg).innerHTML = addAviso(r, prev);
   $('[data-ago]', pg).disabled = !!r.erro;
@@ -1776,7 +1794,7 @@ function addBind() {
   const liga = (id, k, casas) => { const i = $(id, pg); if (i) i.addEventListener('input', () => {
     if (casas != null) { const c = typeof casas === 'function' ? casas() : casas, v = mascDec(i.value, c); if (v !== i.value) { i.value = v; try { i.setSelectionRange(v.length, v.length); } catch (e) {} } }
     f[k] = i.value; f.confirmaDup = false; addAtualizar(); }); };
-  liga('#adD', 'data'); liga('#adQ', 'qtd', addCasasQ); liga('#adP', 'preco', 2); liga('#adX', 'custos', 2);
+  liga('#adD', 'data'); liga('#adQ', 'qtd', addCasasQ); liga('#adVal', 'valor', 2); liga('#adP', 'preco', 2); liga('#adX', 'custos', 2);
   const c = $('#adC', pg); if (c) { if (!f.classe) f.classe = c.value; c.onchange = () => { f.classe = c.value; addAtualizar(); }; }
   $('[data-ago]', pg).onclick = addSalvar;
 }
