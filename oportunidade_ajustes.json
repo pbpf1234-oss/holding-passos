@@ -1,0 +1,91 @@
+{
+ "_leia-me": "Dado OFICIAL que prevalece sobre a CVM no motor de oportunidade. Gravado pelo Prumo em 29/12/2026 a partir dos releases e relatorios ja lidos pelos especialistas (nunca estimado). (1) Acoes: lucro RECORRENTE; so vale com janelaMeses = 12 (4 trimestres x 4 trimestres); janela menor (ex.: 9M26 x 9M25) fica gravada mas NAO dispara boca de jacare (ordem do CEO, Fase 5). (2) fiis: cobertura do rendimento pelo resultado RECORRENTE oficial (coberturaRecorrente, em %); o campo cobertura do carteira_dados.json mede o resultado total e NAO conta. Sem numero oficial = null = sem oportunidade. Estimativa propria ou piso de guidance nao conta. Refazer com o release do 4T26 (fev/2027) e o proximo relatorio gerencial.",
+ "EGIE3": {
+  "lucroRecorrenteAtual": 2199000000,
+  "lucroRecorrenteAnterior": 2118400000,
+  "janela": "9M26 x 9M25",
+  "ultimoTrimestreVar": -0.021,
+  "acoesFator": 1.0668,
+  "fonte": "Release 1T26, 2T26 e 3T26 da Engie (lucro ajustado 789 + 694 + 716 = R$ 2.199 mi contra 823 + 564 + ~731 = ~R$ 2.118 mi; o 3T25 sai do -2,1% oficial do 3T26). O 2T26 ainda traz R$ 125 mi de credito de PIS/Cofins unico; o lucro contabil de R$ 3.936 mi em 12 meses tem R$ 1.268 mi liquidos do ganho unico do UBP e por isso a CVM nao serve de sinal",
+  "pagina": "1T26 p.2-3, 32-33; 2T26 p.2-3, 22, 28-33; 3T26 (numero do conhecimento do especialista, pagina nao reconferida) | pareceres/especialistas/resultados_hist/EGIE3_evolucao.md",
+  "acoesFatorNota": "emissao de 274 mi de acoes (+24%, 1.142.298.836 -> 1.416.381.520) concluida em 17/07/2026: 76 de 273 dias do periodo com as acoes novas = fator 1 + 0,2399 x 76/273 = 1,0668 (2T26 p.3, 36)",
+  "janelaMeses": 9
+ },
+ "PSSA3": {
+  "lucroRecorrenteAtual": 2560000000,
+  "lucroRecorrenteAnterior": 2544300000,
+  "janela": "9M26 x 9M25",
+  "ultimoTrimestreVar": -0.143,
+  "fonte": "Release 1T26, 2T26 e 3T26 da Porto (recorrente 958,3 + ~889 + 712,7 = ~R$ 2.560 mi contra 832,3 + ~880 + ~832 = ~R$ 2.544 mi; '~' = conta do especialista sobre a variacao oficial). O contabil 1T26 (R$ 1.134 mi) tem reversao de imposto de R$ 185 mi; o recorrente do 3T26 caiu 14,3% e o guidance foi cortado duas vezes",
+  "pagina": "1T26 p.3, 6, 8-10; 2T26 p.3-6, 14, 31; 3T26 p.3, 6, 31, 37 | pareceres/especialistas/resultados_hist/PSSA3_evolucao.md",
+  "janelaMeses": 9
+ },
+ "BBDC3": {
+  "lucroRecorrenteAtual": 20970000000,
+  "lucroRecorrenteAnterior": 18136000000,
+  "janela": "9M26 x 9M25",
+  "ultimoTrimestreVar": 0.146,
+  "fatorForca": 0.5,
+  "motivoFator": "credito piorando: inadimplencia 90d 4,2% -> 4,3% -> 4,6% e PDD +24,3% contra margem +14,2% (3T26); sem teste de credito gravado, a forca do banco cai pela metade",
+  "fonte": "Relatorio de Analise Economica e Financeira do Bradesco, 1T26 (CVM/IPE 1516958), 2T26 (1552745) e 3T26 (1579512): recorrente 6.811 + 7.050 + 7.109 = R$ 20.970 mi contra 5.864 + 6.067 + 6.205 = R$ 18.136 mi",
+  "pagina": "tabela de destaques e DRE gerencial (p. 6-7 de cada relatorio) | pareceres/especialistas/resultados_hist/BBDC3_evolucao.md",
+  "janelaMeses": 9,
+  "janelaNota": "4T25 e 4T24 recorrentes do Bradesco NAO estao nos relatorios ja lidos (so 1T26, 2T26 e 3T26 com o comparativo de 2025): sem os 12 meses completos, o jacare do BBDC3 fica desligado; so o desconto sobre o preco-teto conta. Completar com o release do 4T26."
+ },
+ "fiis": {
+  "HSLG11": {
+   "coberturaRecorrente": 114,
+   "base": "resultado recorrente R$ 0,74 por cota contra R$ 0,65 pagos em nov/26",
+   "fonte": "Relatorio gerencial HSLG11 nov/26 (HSI), Fundos.NET id 1403746; leitura da Rota em analises/HSLG11.json",
+   "pagina": "pagina nao registrada pela Rota",
+   "ressalva": "cai para cerca de 100% quando a Casas Bahia devolver Sao Jose dos Pinhais em 31/01/2027 (guidance R$ 0,60 a 0,65); risco alto no consenso limita a forca a 0,30"
+  },
+  "HGCR11": {
+   "coberturaRecorrente": 96,
+   "base": "resultado distribuivel/recorrente R$ 0,96 por cota contra R$ 1,00 pagos em nov/26 (receita nao recorrente de R$ 14,8 mi em 12 meses fica fora)",
+   "fonte": "Relatorio gerencial HGCR11 nov/26 (Patria), Fundos.NET id 1407802; leitura do Lastro em analises/HGCR11.json",
+   "pagina": "p.2"
+  },
+  "HGLG11": {
+   "coberturaRecorrente": 88,
+   "base": "recorrente R$ 1,03 contra R$ 1,17 pagos em ago/26 (sem SPE e Itapevi); o acumulado de 12 meses (104%) e resultado total, nao conta",
+   "fonte": "Relatorios gerenciais HGLG11 (Fundos.NET ids 1327262, 1421294, 1407904); leitura da Rota em pareceres/especialistas/resultados_hist/HGLG11-fii-2026-08.json",
+   "pagina": "p.8, 9 e 11 (conta da Rota)"
+  },
+  "HGRE11": {
+   "coberturaRecorrente": 89,
+   "base": "recorrente R$ 0,76 contra R$ 0,85 pagos em jul/26 (R$ 0,39 nao recorrente da venda do Berrini One fica fora)",
+   "fonte": "Relatorio gerencial HGRE11 jul/26 (Patria), Fundos.NET id 1287329; leitura do Mirante em resultados_hist/HGRE11-fii-2026-07.json",
+   "pagina": "p.8",
+   "ressalva": "o Mirante cita recorrente de R$ 0,76 a 0,81 ao longo de 2026; usado o numero com pagina (0,76)"
+  },
+  "PMLL11": {
+   "coberturaRecorrente": 86,
+   "base": "media simples dos 3 meses lidos: mai/26 82%, jun/26 77%, jul/26 98% (recorrente R$ 15,67 mi contra R$ 15,91 mi pagos); a media e conta do Prumo sobre numeros do Vitrine",
+   "fonte": "Relatorio gerencial PMLL11 jul/26, Fundos.NET id 1297856; leitura do Vitrine em resultados_hist/PMLL11-fii-2026-07.json",
+   "pagina": "p.4 e 11"
+  },
+  "HGBS11": {
+   "coberturaRecorrente": 84,
+   "base": "aluguel liquido de juros R$ 0,143 contra R$ 0,170 pagos em jun/26",
+   "fonte": "Relatorio gerencial HGBS11 jun/26, Fundos.NET id 1249958; leitura do Vitrine em resultados_hist/HGBS11-fii-2026-06.json",
+   "pagina": "p.10"
+  },
+  "RBVA11": {
+   "coberturaRecorrente": 75,
+   "base": "recorrente R$ 0,068 contra R$ 0,09 pagos em jul/26 (calculo do especialista; gestao projeta 0,062 a 0,075 no 2S26)",
+   "fonte": "Relatorio gerencial RBVA11 jul/26, Fundos.NET id 1294479; leitura em resultados_hist/RBVA11-fii-2026-07.json",
+   "pagina": "p.9"
+  },
+  "XPML11": {
+   "coberturaRecorrente": null,
+   "motivo": "o recorrente de R$ 0,74 e piso de guidance, nao numero divulgado; a estimativa do Vitrine (R$ 0,65 a 0,70) tambem nao e oficial: sem numero oficial, sem oportunidade",
+   "fonte": "analises/XPML11.json (Vitrine)"
+  },
+  "JSRE11": {
+   "coberturaRecorrente": null,
+   "motivo": "o relatorio gerencial nao separa recorrente de nao recorrente (multa da NCR e ganho no resultado de fev/26): cobertura real nao divulgada",
+   "fonte": "resultados_hist/JSRE11-fii-2026-02.json (FNET 1130999), p.2 e 3"
+  }
+ }
+}

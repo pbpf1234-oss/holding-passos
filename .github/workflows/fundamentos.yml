@@ -46,8 +46,13 @@ jobs:
         continue-on-error: true
         run: node formula_magica_livro.js
 
+      - name: Oportunidade do motor de aporte (lucro 4T x 4T anteriores + EBIT + cotacao 12m; Prumo, 29/12/2026)
+        id: oportunidade
+        continue-on-error: true
+        run: node oportunidade_dados.js
+
       - name: Testes de fundamentos
-        run: node --test testes/fundamentos.test.js testes/fundamentos_etf.test.js testes/formula_magica_livro.test.js
+        run: node --test testes/fundamentos.test.js testes/fundamentos_etf.test.js testes/formula_magica_livro.test.js testes/motor_oportunidade.test.js
 
       - name: Resumo das etapas
         if: always()
@@ -59,7 +64,7 @@ jobs:
         run: |
           git config user.name "fundamentos-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add fundamentos cotacoes_longas.json formula_magica_livro.json
+          git add fundamentos cotacoes_longas.json formula_magica_livro.json oportunidade.json
           if git diff --cached --quiet; then echo "fundamentos inalterado"; exit 0; fi
           git commit -m "Fundamentos: $(date -u +%Y-%m-%dT%H:%MZ)"
           ok=0; for i in 1 2 3; do if git pull --rebase && git push; then ok=1; break; fi; sleep 5; done; [ "$ok" = 1 ] || { echo "push falhou 3x"; exit 1; }

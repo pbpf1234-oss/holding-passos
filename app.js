@@ -190,8 +190,16 @@ function ativosComCaixa() {
   const c = caixaInformado(); if (!c) return S.ativos;
   return S.ativos.map(a => a.id === 'CAIXA' ? { ...a, qtd: 1, preco: c.valor, precoVivo: null } : a.id === 'TRANSITO' ? { ...a, qtd: 0 } : a);
 }
-function plan(A) { // fonte unica: motor_aporte.js (pos-aporte, cascata Nivel 0/1/2); o app so renderiza
-  return MotorAporte.planoAporte({ ativos: ativosComCaixa(), classes: S.classes, fx: S.fx, settings: S.settings, aporte: A, estrito: !!S.settings.estrito });
+// oportunidade.json (oportunidade_dados.js, Prumo, 29/12/2026): lucro 4T x 4T anteriores (CVM) + EBIT + cotacao 12m; sem arquivo = sem oportunidade
+let OPO = null;
+async function carregarOportunidade() { try { const j = await getJSON('oportunidade.json?t=' + Date.now(), 12000); if (j && j.ativos) OPO = j; } catch (e) { /* sem dado = sem oportunidade */ } }
+function opBox(P) { // resumo da oportunidade (motor_aporte.js -> auditoria.oportunidade); o app so mostra
+  const o = P.auditoria && P.auditoria.oportunidade; if (!o || !o.ligada) return '';
+  const at = (o.ativos || []).map(x => x.ticker);
+  return '<div class="alert info" style="margin-bottom:8px"><div><span>' + (at.length ? '<b>Oportunidades de hoje (dado oficial):</b> ' + esc(at.join(', ')) + '. Podem levar a classe acima da meta, até o máximo da banda; o dinheiro extra sai das classes que ficam abaixo da meta, sem sair da banda.' : 'Nenhuma oportunidade real hoje: o aporte completa as metas.') + (OPO ? '' : ' (dado de oportunidade não carregado)') + '</span></div></div>';
+}
+function plan(A) { // fonte unica: motor_aporte.js (pos-aporte: piso da banda, meta, oportunidade ate o maximo da banda); o app so renderiza
+  return MotorAporte.planoAporte({ ativos: ativosComCaixa(), classes: S.classes, fx: S.fx, settings: S.settings, aporte: A, estrito: !!S.settings.estrito, oportunidade: OPO });
 }
 // ───────────────────────── PROVENTOS v2 (proventos_eventos.json + ProvRegras) ─────────────────────────
 // Regra da casa (09/12/2026): DY, YoC, IR, texto de pagamento, classificação e texto do aviso vêm SÓ de proventos_regras.js
@@ -2233,7 +2241,7 @@ function calcular() {
   const clRows = P.cl.map(x => `<tr><td>${esc(x.c.nome)}</td><td>${pc(x.pct)}</td><td style="color:var(--${stColor(x.st) === 'ok' ? 'ok' : stColor(x.st)})">${x.st === 'dentro' ? 'ok' : x.st}</td><td><b>${brl(x.apl)}</b></td><td>${pc(x.posPct)}</td></tr>`).join('');
   const comp = P.compras.length ? P.compras.map(c => {
     const a = c.a, sym = a.moeda === 'USD' ? 'US$' : 'R$', qtxt = a.nota1 ? brl(c.valor) : (c.frac ? nf(c.un, 4) : c.un) + ' un.';
-    return `<div class="buy"><div><b>${esc(a.ticker)}</b> <span class="mut sm">${esc(c.classe)}${a.setor !== '—' ? ' · ' + esc(a.setor) : ''} · ${nivelTxt(c.nivel, a)}</span><div class="sm mut">${a.nota != null ? 'Nota ' + nf(a.nota, 1) + '/' + a.notaMax : ''}${pvEf(a) != null ? ' · P/VP ' + nf(pvEf(a)) : ''}${tetoEf(a) ? ' · teto ' + nf(tetoEf(a)) : ''}${escolas(a) ? '<br>' + escolas(a) : ''}${consTxt(a) ? '<br><i>' + esc(consTxt(a)) + '</i>' : ''}</div></div>
+    return `<div class="buy"><div><b>${esc(a.ticker)}</b> <span class="mut sm">${esc(c.classe)}${a.setor !== '—' ? ' · ' + esc(a.setor) : ''} · ${nivelTxt(c.nivel, a)}</span><div class="sm mut">${a.nota != null ? 'Nota ' + nf(a.nota, 1) + '/' + a.notaMax : ''}${pvEf(a) != null ? ' · P/VP ' + nf(pvEf(a)) : ''}${tetoEf(a) ? ' · teto ' + nf(tetoEf(a)) : ''}${escolas(a) ? '<br>' + escolas(a) : ''}${consTxt(a) ? '<br><i>' + esc(consTxt(a)) + '</i>' : ''}${c.motivo ? '<br><b>Por que entrou:</b> ' + esc(c.motivo) : ''}</div></div>
       <div style="text-align:right"><b>${qtxt}</b><div class="sm mut">${c.frac || a.nota1 ? '' : '@ ' + sym + ' ' + nf(px(a)) + ' = '}${a.nota1 ? '' : brl(c.valor)}</div></div></div>`;
   }).join('') : '<p class="mut">Nenhuma compra sugerida.</p>';
   const inter = (P.rank.etfs || []).map(x => `<div class="sm" style="padding:2px 0">${x.ok ? `<b>${esc(x.a.ticker)}</b> — ${nf(x.score, 0)}% do aporte Internacional` : `<span class="mut">${esc(x.a.ticker)} — ${esc(x.reasons.join('; '))}</span>`}</div>`).join('');
@@ -2245,7 +2253,7 @@ function calcular() {
   $('#aOut').innerHTML = `
   <div class="card hero"><div class="kpi"><div><small>Patrimônio atual</small><b>${brl(P.T)}</b></div><div><small>Pós-aporte</small><b>${brl(P.Tn)}</b></div><div><small>Caixa liberado</small><b>${brl(P.caixa)}</b></div><div><small>Distribuído</small><b style="color:var(--ok)">${brl(P.gasto)}</b></div><div><small>Sobra no caixa</small><b style="color:${P.sobra > .5 ? 'var(--warn)' : 'inherit'}">${brl(Math.max(0, P.sobra))}</b></div><div><small>Compras sugeridas</small><b>${P.compras.length}</b></div></div></div>
   <div class="card"><h2>Distribuição por classe</h2><table><tr><th>Classe</th><th>Hoje</th><th>Banda</th><th>Aporte</th><th>Depois</th></tr>${clRows}</table></div>
-  <div class="card"><h2>Compras sugeridas</h2>${comp}${P.notas.map(n => `<div class="alert warn" style="margin-top:8px"><div><span>${esc(n)}</span></div></div>`).join('')}${rk}</div>
+  <div class="card"><h2>Compras sugeridas</h2>${opBox(P)}${comp}${P.notas.map(n => `<div class="alert warn" style="margin-top:8px"><div><span>${esc(n)}</span></div></div>`).join('')}${rk}</div>
   <div class="card"><div class="row"><button class="btn block" id="aCopy">${svgI('copy')} Copiar resumo para o Maestri</button><button class="btn ghost block" id="aApply">${svgI('check')} Registrei estas compras — atualizar carteira</button></div>
   <p class="sm mut"><b>Regra de ouro:</b> metas, teto por ativo (10%) e por setor (15%) usam o patrimônio <b>pós-aporte</b> (atual + aporte; o caixa/trânsito é liberado para investir). <b>Comitê humanizado:</b> bloqueio total (R$ 0,00) só quando &quot;o bicho pegou&quot; (Quarentena por risco real de quebra, fraude ou prejuízo crônico) ou Papel com P/VP &gt; 1,00. Todo o resto é elegível e recebe peso proporcional à qualidade × risco, com <b>teto de exposição calibrado</b> pelo consenso dos especialistas (ex.: 2% ou 4% em vez de 10%). Nível 1 = ações abaixo do preço-teto ou FIIs com P/VP ≤ 1,00; Nível 2 (Qualidade Plausível) = acima do teto, mas de qualidade. Os números vêm do motor (valuation.ps1); o app só distribui.</p></div>`;
   $('#aCopy').onclick = copiarRelatorio; $('#aApply').onclick = aplicarCompras;
@@ -2264,7 +2272,7 @@ function relatorio() {
   P.cl.forEach(x => L.push(`- ${x.c.nome}: ${brl(x.apl)} (${pc(x.pct)} → ${pc(x.posPct)})`));
   L.push('', '4) COMPRAS SUGERIDAS');
   if (!P.compras.length) L.push('- nenhuma');
-  P.compras.forEach(c => { const a = c.a; L.push(`- ${a.ticker} (${c.classe}${a.setor !== '—' ? '/' + a.setor : ''}) [${nivelTxt(c.nivel, a)}]: ${a.nota1 ? '' : (c.frac ? nf(c.un, 4) : c.un) + ' un. '}≈ ${brl(c.valor)}${a.nota != null ? ` | Nota ${nf(a.nota, 1)}/${a.notaMax}` : ''}${pvEf(a) != null ? ` | P/VP ${nf(pvEf(a))}` : ''}${tetoEf(a) ? ` | Teto ${nf(tetoEf(a))}` : ''}${escolas(a) ? ' | ' + escolas(a) : ''}${consTxt(a) ? ' | ' + consTxt(a) : ''}`); });
+  P.compras.forEach(c => { const a = c.a; L.push(`- ${a.ticker} (${c.classe}${a.setor !== '—' ? '/' + a.setor : ''}) [${nivelTxt(c.nivel, a)}]: ${a.nota1 ? '' : (c.frac ? nf(c.un, 4) : c.un) + ' un. '}≈ ${brl(c.valor)}${a.nota != null ? ` | Nota ${nf(a.nota, 1)}/${a.notaMax}` : ''}${pvEf(a) != null ? ` | P/VP ${nf(pvEf(a))}` : ''}${tetoEf(a) ? ` | Teto ${nf(tetoEf(a))}` : ''}${escolas(a) ? ' | ' + escolas(a) : ''}${consTxt(a) ? ' | ' + consTxt(a) : ''}${c.motivo ? ' | Por que entrou: ' + c.motivo : ''}`); });
   L.push(`- Sobra não alocada: ${brl(P.sobra)}`);
   P.notas.forEach(n => L.push('  ⚠ ' + n));
   const comprados = new Set(P.compras.map(c => c.a.id)), motivoRank = {}; Object.values(P.rank).forEach(r => r.forEach(x => { motivoRank[x.a.id] = x.reasons; }));
@@ -3001,7 +3009,7 @@ async function carregarDados0(manual) {
     const j = await getJSON('carteira_dados.json?t=' + Date.now(), 12000);
     if (!j || !Array.isArray(j.ativos)) throw new Error('formato inválido');
     if (!manual && S.dadosV === j.versao) return;
-    aplicarDados(j); if (manual) toast('Dados do Comitê aplicados (' + String(j.versao).slice(0, 16).replace('T', ' ') + ')');
+    aplicarDados(j); carregarOportunidade(); if (manual) toast('Dados do Comitê aplicados (' + String(j.versao).slice(0, 16).replace('T', ' ') + ')');
     if (S.ultCot) setTimeout(() => atualizarPrecos(false), 500);   // base nova: busca as cotações de novo (vão para a fila)
   } catch (e) { if (manual) toast('Falha ao carregar carteira_dados.json: ' + e.message); }
 }
@@ -3512,6 +3520,7 @@ function init() {
   // ao voltar para o app: busca a base oficial (para mostrar "Aplicado") e reenvia o que ainda estiver pendente
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && envPar() && Date.now() - (init.volta || 0) > 10 * 60 * 1000) { init.volta = Date.now(); carregarDados(false).finally(() => envEnviar()); } });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - PEts > 5 * 60 * 1000) carregarProventos(false).then(alertasAoAbrir); });
+  carregarOportunidade();
   carregarDados(false).finally(() => { envEnviar(); alertasAoAbrir(); if (!S.ultCot || Date.now() - new Date(S.ultCot.ts) > 5 * 60 * 1000) setTimeout(() => atualizarPrecos(false), 1500); });
   carregarPerfis();
   window.addEventListener('online', carregarPerfis);

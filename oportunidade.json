@@ -1,0 +1,580 @@
+{
+ "versao": "2026-12-29T13:20:52.169Z",
+ "descricao": "Dado de oportunidade (lucro 12m x cotacao 12m) para o motor de aporte. Sem dado = fora; nada estimado.",
+ "cotacoesDe": "2026-12-26T17:03:47.933Z",
+ "ativos": {
+  "KLBN4": {
+   "dtFim": "2026-09-30",
+   "lucro": {
+    "atual": 69421000,
+    "anterior": 1719580000,
+    "fonte": "CVM (DFP/ITR): lucro dos controladores, 4 trimestres ate 2026-09-30 x 4 anteriores",
+    "recorrenteOficial": false,
+    "janela": "4 trimestres x 4 anteriores",
+    "variacao": -0.9596,
+    "ultimoTrimestre": {
+     "atual": 241068000,
+     "anterior": 348574000,
+     "variacao": -0.3084,
+     "fonte": "CVM: ultimo trimestre x mesmo trimestre do ano anterior"
+    }
+   },
+   "ebit": {
+    "atual": 2654035000,
+    "anterior": 4848954000,
+    "variacao": -0.4527
+   },
+   "cotacao": {
+    "mes12": "2025-12",
+    "c12": 3.76,
+    "a12": 3.76,
+    "mesAgora": "2026-12",
+    "cAgora": 2.81,
+    "aAgora": 2.81,
+    "variacao": -0.2527,
+    "variacaoAjustada": -0.2527,
+    "fonte": "Yahoo Finance (cotacoes_longas.json, fechamento mensal)"
+   }
+  },
+  "BBAS3": {
+   "dtFim": "2026-09-30",
+   "lucro": {
+    "atual": 11016424000,
+    "anterior": 12824558000,
+    "fonte": "CVM (DFP/ITR): lucro dos controladores, 4 trimestres ate 2026-09-30 x 4 anteriores",
+    "recorrenteOficial": false,
+    "janela": "4 trimestres x 4 anteriores",
+    "variacao": -0.141,
+    "ultimoTrimestre": {
+     "atual": 981680000,
+     "anterior": 2237301000,
+     "variacao": -0.5612,
+     "fonte": "CVM: ultimo trimestre x mesmo trimestre do ano anterior"
+    }
+   },
+   "ebit": null,
+   "cotacao": {
+    "mes12": "2025-12",
+    "c12": 21.92,
+    "a12": 21.4239,
+    "mesAgora": "2026-12",
+    "cAgora": 14.44,
+    "aAgora": 14.44,
+    "variacao": -0.3412,
+    "variacaoAjustada": -0.326,
+    "fonte": "Yahoo Finance (cotacoes_longas.json, fechamento mensal)"
+   }
+  },
+  "CMIG4": {
+   "dtFim": "2026-09-30",
+   "lucro": {
+    "atual": 5515346000,
+    "anterior": 4019279000,
+    "fonte": "CVM (DFP/ITR): lucro dos controladores, 4 trimestres ate 2026-09-30 x 4 anteriores",
+    "recorrenteOficial": false,
+    "janela": "4 trimestres x 4 anteriores",
+    "variacao": 0.3722,
+    "ultimoTrimestre": {
+     "atual": 1716508000,
+     "anterior": 796267000,
+     "variacao": 1.1557,
+     "fonte": "CVM: ultimo trimestre x mesmo trimestre do ano anterior"
+    }
+   },
+   "ebit": {
+    "atual": 8054022000,
+    "anterior": 5777309000,
+    "variacao": 0.3941
+   },
+   "cotacao": {
+    "mes12": "2025-12",
+    "c12": 11.2,
+    "a12": 10.3947,
+    "mesAgora": "2026-12",
+    "cAgora": 10.87,
+    "aAgora": 10.87,
+    "variacao": -0.0295,
+    "variacaoAjustada": 0.0457,
+    "fonte": "Yahoo Finance (cotacoes_longas.json, fechamento mensal)"
+   }
+  },
+  "WEGE3": {
+   "dtFim": "2026-09-30",
+   "lucro": {
+    "atual": 6268804000,
+    "anterior": 6482753000,
+    "fonte": "CVM (DFP/ITR): lucro dos controladores, 4 trimestres ate 2026-09-30 x 4 anteriores",
+    "recorrenteOficial": false,
+    "janela": "4 trimestres x 4 anteriores",
+    "variacao": -0.033,
+    "ultimoTrimestre": {
+     "atual": 1665222000,
+     "anterior": 1650469000,
+     "variacao": 0.0089,
+     "fonte": "CVM: ultimo trimestre x mesmo trimestre do ano anterior"
+    }
+   },
+   "ebit": {
+    "atual": 7884487000,
+    "anterior": 8145224000,
+    "variacao": -0.032
+   },
+   "cotacao": {
+    "mes12": "2025-12",
+    "c12": 48.51,
+    "a12": 48.1032,
+    "mesAgora": "2026-12",
+    "cAgora": 47.09,
+    "aAgora": 47.09,
+    "variacao": -0.0293,
+    "variacaoAjustada": -0.0211,
+    "fonte": "Yahoo Finance (cotacoes_longas.json, fechamento mensal)"
+   }
+  },
+  "ABEV3": {
+   "dtFim": "2026-09-30",
+   "lucro": {
+    "atual": 15747175000,
+    "anterior": 16037176000,
+    "fonte": "CVM (DFP/ITR): lucro dos controladores, 4 trimestres ate 2026-09-30 x 4 anteriores",
+    "recorrenteOficial": false,
+    "janela": "4 trimestres x 4 anteriores",
+    "variacao": -0.0181,
+    "ultimoTrimestre": {
+     "atual": 4245393000,
+     "anterior": 4745128000,
+     "variacao": -0.1053,
+     "fonte": "CVM: ultimo trimestre x mesmo trimestre do ano anterior"
+    }
+   },
+   "ebit": {
+    "atual": 23391259000,
+    "anterior": 23931429000,
+    "variacao": -0.0226
+   },
+   "cotacao": {
+    "mes12": "2025-12",
+    "c12": 13.86,
+    "a12": 13.3854,
+    "mesAgora": "2026-12",
+    "cAgora": 14.99,
+    "aAgora": 14.99,
+    "variacao": 0.0815,
+    "variacaoAjustada": 0.1199,
+    "fonte": "Yahoo Finance (cotacoes_longas.json, fechamento mensal)"
+   }
+  },
+  "ITSA4": {
+   "dtFim": "2026-09-30",
+   "lucro": {
+    "atual": 18909000000,
+    "anterior": 15909000000,
+    "fonte": "CVM (DFP/ITR): lucro dos controladores, 4 trimestres ate 2026-09-30 x 4 anteriores",
+    "recorrenteOficial": false,
+    "janela": "4 trimestres x 4 anteriores",
+    "variacao": 0.1886,
+    "ultimoTrimestre": {
+     "atual": 4955000000,
+     "anterior": 4207000000,
+     "variacao": 0.1778,
+     "fonte": "CVM: ultimo trimestre x mesmo trimestre do ano anterior"
+    }
+   },
+   "ebit": {
+    "atual": 19554000000,
+    "anterior": 17553000000,
+    "variacao": 0.114
+   },
+   "cotacao": {
+    "mes12": "2025-12",
+    "c12": 11.68,
+    "a12": 11.3752,
+    "mesAgora": "2026-12",
+    "cAgora": 12.82,
+    "aAgora": 12.82,
+    "variacao": 0.0976,
+    "variacaoAjustada": 0.127,
+    "fonte": "Yahoo Finance (cotacoes_longas.json, fechamento mensal)"
+   }
+  },
+  "BBDC3": {
+   "dtFim": "2026-09-30",
+   "ajusteIgnorado": "ajuste oficial de 9M26 x 9M25 (9 meses) nao cobre 12 meses contra 12 meses: nao vale como boca de jacare",
+   "vetoParcial": {
+    "variacao": 0.1563,
+    "janela": "9M26 x 9M25",
+    "fonte": "Relatorio de Analise Economica e Financeira do Bradesco, 1T26 (CVM/IPE 1516958), 2T26 (1552745) e 3T26 (1579512): recorrente 6.811 + 7.050 + 7.109 = R$ 20.970 mi contra 5.864 + 6.067 + 6.205 = R$ 18.136 mi | tabela de destaques e DRE gerencial (p. 6-7 de cada relatorio) | pareceres/especialistas/resultados_hist/BBDC3_evolucao.md"
+   },
+   "lucro": {
+    "atual": 26148439000,
+    "anterior": 21318403000,
+    "fonte": "CVM (DFP/ITR): lucro dos controladores, 4 trimestres ate 2026-09-30 x 4 anteriores",
+    "recorrenteOficial": false,
+    "janela": "4 trimestres x 4 anteriores",
+    "variacao": 0.2266,
+    "ultimoTrimestre": {
+     "atual": 7330161000,
+     "anterior": 5500665000,
+     "variacao": 0.3326,
+     "fonte": "CVM: ultimo trimestre x mesmo trimestre do ano anterior"
+    },
+    "vetoParcial": {
+     "variacao": 0.1563,
+     "janela": "9M26 x 9M25",
+     "fonte": "Relatorio de Analise Economica e Financeira do Bradesco, 1T26 (CVM/IPE 1516958), 2T26 (1552745) e 3T26 (1579512): recorrente 6.811 + 7.050 + 7.109 = R$ 20.970 mi contra 5.864 + 6.067 + 6.205 = R$ 18.136 mi | tabela de destaques e DRE gerencial (p. 6-7 de cada relatorio) | pareceres/especialistas/resultados_hist/BBDC3_evolucao.md"
+    }
+   },
+   "ebit": null,
+   "cotacao": {
+    "mes12": "2025-12",
+    "c12": 15.6,
+    "a12": 14.5938,
+    "mesAgora": "2026-12",
+    "cAgora": 13.07,
+    "aAgora": 13.07,
+    "variacao": -0.1622,
+    "variacaoAjustada": -0.1044,
+    "fonte": "Yahoo Finance (cotacoes_longas.json, fechamento mensal)"
+   }
+  },
+  "VALE3": {
+   "dtFim": "2026-09-30",
+   "lucro": {
+    "atual": 2188000000,
+    "anterior": 30185000000,
+    "fonte": "CVM (DFP/ITR): lucro dos controladores, 4 trimestres ate 2026-09-30 x 4 anteriores",
+    "recorrenteOficial": false,
+    "janela": "4 trimestres x 4 anteriores",
+    "variacao": -0.9275,
+    "ultimoTrimestre": {
+     "atual": 6436000000,
+     "anterior": 14617000000,
+     "variacao": -0.5597,
+     "fonte": "CVM: ultimo trimestre x mesmo trimestre do ano anterior"
+    }
+   },
+   "ebit": {
+    "atual": 25203000000,
+    "anterior": 42509000000,
+    "variacao": -0.4071
+   },
+   "cotacao": {
+    "mes12": "2025-12",
+    "c12": 71.96,
+    "a12": 69.9959,
+    "mesAgora": "2026-12",
+    "cAgora": 55.1,
+    "aAgora": 55.1,
+    "variacao": -0.2343,
+    "variacaoAjustada": -0.2128,
+    "fonte": "Yahoo Finance (cotacoes_longas.json, fechamento mensal)"
+   }
+  },
+  "EGIE3": {
+   "dtFim": "2026-09-30",
+   "ajusteIgnorado": "ajuste oficial de 9M26 x 9M25 (9 meses) nao cobre 12 meses contra 12 meses: nao vale como boca de jacare",
+   "vetoParcial": {
+    "variacao": -0.027,
+    "janela": "9M26 x 9M25",
+    "fonte": "Release 1T26, 2T26 e 3T26 da Engie (lucro ajustado 789 + 694 + 716 = R$ 2.199 mi contra 823 + 564 + ~731 = ~R$ 2.118 mi; o 3T25 sai do -2,1% oficial do 3T26). O 2T26 ainda traz R$ 125 mi de credito de PIS/Cofins unico; o lucro contabil de R$ 3.936 mi em 12 meses tem R$ 1.268 mi liquidos do ganho unico do UBP e por isso a CVM nao serve de sinal | 1T26 p.2-3, 32-33; 2T26 p.2-3, 22, 28-33; 3T26 (numero do conhecimento do especialista, pagina nao reconferida) | pareceres/especialistas/resultados_hist/EGIE3_evolucao.md"
+   },
+   "lucro": {
+    "atual": 3935787000,
+    "anterior": 3034303000,
+    "fonte": "CVM (DFP/ITR): lucro dos controladores, 4 trimestres ate 2026-09-30 x 4 anteriores",
+    "recorrenteOficial": false,
+    "janela": "4 trimestres x 4 anteriores",
+    "variacao": 0.2971,
+    "ultimoTrimestre": {
+     "atual": 656848000,
+     "anterior": 680406000,
+     "variacao": -0.0346,
+     "fonte": "CVM: ultimo trimestre x mesmo trimestre do ano anterior"
+    },
+    "vetoParcial": {
+     "variacao": -0.027,
+     "janela": "9M26 x 9M25",
+     "fonte": "Release 1T26, 2T26 e 3T26 da Engie (lucro ajustado 789 + 694 + 716 = R$ 2.199 mi contra 823 + 564 + ~731 = ~R$ 2.118 mi; o 3T25 sai do -2,1% oficial do 3T26). O 2T26 ainda traz R$ 125 mi de credito de PIS/Cofins unico; o lucro contabil de R$ 3.936 mi em 12 meses tem R$ 1.268 mi liquidos do ganho unico do UBP e por isso a CVM nao serve de sinal | 1T26 p.2-3, 32-33; 2T26 p.2-3, 22, 28-33; 3T26 (numero do conhecimento do especialista, pagina nao reconferida) | pareceres/especialistas/resultados_hist/EGIE3_evolucao.md"
+    }
+   },
+   "ebit": {
+    "atual": 6626789000,
+    "anterior": 6475387000,
+    "variacao": 0.0234
+   },
+   "cotacao": {
+    "mes12": "2025-12",
+    "c12": 31.37,
+    "a12": 30.248,
+    "mesAgora": "2026-12",
+    "cAgora": 26.19,
+    "aAgora": 26.19,
+    "variacao": -0.1651,
+    "variacaoAjustada": -0.1342,
+    "fonte": "Yahoo Finance (cotacoes_longas.json, fechamento mensal)"
+   }
+  },
+  "FLRY3": {
+   "dtFim": "2026-09-30",
+   "lucro": {
+    "atual": 783698000,
+    "anterior": 600424000,
+    "fonte": "CVM (DFP/ITR): lucro dos controladores, 4 trimestres ate 2026-09-30 x 4 anteriores",
+    "recorrenteOficial": false,
+    "janela": "4 trimestres x 4 anteriores",
+    "variacao": 0.3052,
+    "ultimoTrimestre": {
+     "atual": 264307000,
+     "anterior": 184917000,
+     "variacao": 0.4293,
+     "fonte": "CVM: ultimo trimestre x mesmo trimestre do ano anterior"
+    }
+   },
+   "ebit": {
+    "atual": 1416000000,
+    "anterior": 1207437000,
+    "variacao": 0.1727
+   },
+   "cotacao": {
+    "mes12": "2025-12",
+    "c12": 15,
+    "a12": 14.4761,
+    "mesAgora": "2026-12",
+    "cAgora": 21.87,
+    "aAgora": 21.87,
+    "variacao": 0.458,
+    "variacaoAjustada": 0.5108,
+    "fonte": "Yahoo Finance (cotacoes_longas.json, fechamento mensal)"
+   }
+  },
+  "PSSA3": {
+   "dtFim": "2026-09-30",
+   "ajusteIgnorado": "ajuste oficial de 9M26 x 9M25 (9 meses) nao cobre 12 meses contra 12 meses: nao vale como boca de jacare",
+   "vetoParcial": {
+    "variacao": 0.0062,
+    "janela": "9M26 x 9M25",
+    "fonte": "Release 1T26, 2T26 e 3T26 da Porto (recorrente 958,3 + ~889 + 712,7 = ~R$ 2.560 mi contra 832,3 + ~880 + ~832 = ~R$ 2.544 mi; '~' = conta do especialista sobre a variacao oficial). O contabil 1T26 (R$ 1.134 mi) tem reversao de imposto de R$ 185 mi; o recorrente do 3T26 caiu 14,3% e o guidance foi cortado duas vezes | 1T26 p.3, 6, 8-10; 2T26 p.3-6, 14, 31; 3T26 p.3, 6, 31, 37 | pareceres/especialistas/resultados_hist/PSSA3_evolucao.md"
+   },
+   "lucro": {
+    "atual": 3691122000,
+    "anterior": 3212984000,
+    "fonte": "CVM (DFP/ITR): lucro dos controladores, 4 trimestres ate 2026-09-30 x 4 anteriores",
+    "recorrenteOficial": false,
+    "janela": "4 trimestres x 4 anteriores",
+    "variacao": 0.1488,
+    "ultimoTrimestre": {
+     "atual": 839012000,
+     "anterior": 831901000,
+     "variacao": 0.0085,
+     "fonte": "CVM: ultimo trimestre x mesmo trimestre do ano anterior"
+    },
+    "vetoParcial": {
+     "variacao": 0.0062,
+     "janela": "9M26 x 9M25",
+     "fonte": "Release 1T26, 2T26 e 3T26 da Porto (recorrente 958,3 + ~889 + 712,7 = ~R$ 2.560 mi contra 832,3 + ~880 + ~832 = ~R$ 2.544 mi; '~' = conta do especialista sobre a variacao oficial). O contabil 1T26 (R$ 1.134 mi) tem reversao de imposto de R$ 185 mi; o recorrente do 3T26 caiu 14,3% e o guidance foi cortado duas vezes | 1T26 p.3, 6, 8-10; 2T26 p.3-6, 14, 31; 3T26 p.3, 6, 31, 37 | pareceres/especialistas/resultados_hist/PSSA3_evolucao.md"
+    }
+   },
+   "ebit": null,
+   "cotacao": {
+    "mes12": "2025-12",
+    "c12": 48.36,
+    "a12": 45.4343,
+    "mesAgora": "2026-12",
+    "cAgora": 40.32,
+    "aAgora": 40.32,
+    "variacao": -0.1663,
+    "variacaoAjustada": -0.1126,
+    "fonte": "Yahoo Finance (cotacoes_longas.json, fechamento mensal)"
+   }
+  },
+  "PETR4": {
+   "dtFim": "2026-09-30",
+   "lucro": {
+    "atual": 140421000000,
+    "anterior": 77522000000,
+    "fonte": "CVM (DFP/ITR): lucro dos controladores, 4 trimestres ate 2026-09-30 x 4 anteriores",
+    "recorrenteOficial": false,
+    "janela": "4 trimestres x 4 anteriores",
+    "variacao": 0.8114,
+    "ultimoTrimestre": {
+     "atual": 39750000000,
+     "anterior": 32705000000,
+     "variacao": 0.2154,
+     "fonte": "CVM: ultimo trimestre x mesmo trimestre do ano anterior"
+    }
+   },
+   "ebit": {
+    "atual": 201600000000,
+    "anterior": 130312000000,
+    "variacao": 0.5471
+   },
+   "cotacao": {
+    "mes12": "2025-12",
+    "c12": 30.82,
+    "a12": 27.3434,
+    "mesAgora": "2026-12",
+    "cAgora": 41.04,
+    "aAgora": 41.04,
+    "variacao": 0.3316,
+    "variacaoAjustada": 0.5009,
+    "fonte": "Yahoo Finance (cotacoes_longas.json, fechamento mensal)"
+   }
+  },
+  "BBSE3": {
+   "dtFim": "2026-09-30",
+   "lucro": {
+    "atual": 9188294000,
+    "anterior": 8999693000,
+    "fonte": "CVM (DFP/ITR): lucro dos controladores, 4 trimestres ate 2026-09-30 x 4 anteriores",
+    "recorrenteOficial": false,
+    "janela": "4 trimestres x 4 anteriores",
+    "variacao": 0.021,
+    "ultimoTrimestre": {
+     "atual": 2333322000,
+     "anterior": 2334345000,
+     "variacao": -0.0004,
+     "fonte": "CVM: ultimo trimestre x mesmo trimestre do ano anterior"
+    }
+   },
+   "ebit": {
+    "atual": 4740465000,
+    "anterior": 4853993000,
+    "variacao": -0.0234
+   },
+   "cotacao": {
+    "mes12": "2025-12",
+    "c12": 36.15,
+    "a12": 32.0248,
+    "mesAgora": "2026-12",
+    "cAgora": 36.26,
+    "aAgora": 36.26,
+    "variacao": 0.003,
+    "variacaoAjustada": 0.1322,
+    "fonte": "Yahoo Finance (cotacoes_longas.json, fechamento mensal)"
+   }
+  },
+  "ALUP4": {
+   "dtFim": "2026-09-30",
+   "lucro": {
+    "atual": 1030741000,
+    "anterior": 1163356000,
+    "fonte": "CVM (DFP/ITR): lucro dos controladores, 4 trimestres ate 2026-09-30 x 4 anteriores",
+    "recorrenteOficial": false,
+    "janela": "4 trimestres x 4 anteriores",
+    "variacao": -0.114,
+    "ultimoTrimestre": {
+     "atual": 133523000,
+     "anterior": 489390000,
+     "variacao": -0.7272,
+     "fonte": "CVM: ultimo trimestre x mesmo trimestre do ano anterior"
+    }
+   },
+   "ebit": {
+    "atual": 2965752000,
+    "anterior": 3118444000,
+    "variacao": -0.049
+   },
+   "cotacao": {
+    "mes12": "2025-12",
+    "c12": 10.11,
+    "a12": 9.8969,
+    "mesAgora": "2026-12",
+    "cAgora": 10.51,
+    "aAgora": 10.51,
+    "variacao": 0.0396,
+    "variacaoAjustada": 0.0619,
+    "fonte": "Yahoo Finance (cotacoes_longas.json, fechamento mensal)"
+   }
+  },
+  "SAPR4": {
+   "dtFim": "2026-09-30",
+   "lucro": {
+    "atual": 511382000,
+    "anterior": 2131112000,
+    "fonte": "CVM (DFP/ITR): lucro dos controladores, 4 trimestres ate 2026-09-30 x 4 anteriores",
+    "recorrenteOficial": false,
+    "janela": "4 trimestres x 4 anteriores",
+    "variacao": -0.76,
+    "ultimoTrimestre": {
+     "atual": 302532000,
+     "anterior": 246401000,
+     "variacao": 0.2278,
+     "fonte": "CVM: ultimo trimestre x mesmo trimestre do ano anterior"
+    }
+   },
+   "ebit": {
+    "atual": 2179232000,
+    "anterior": 2359744000,
+    "variacao": -0.0765
+   },
+   "cotacao": {
+    "mes12": "2025-12",
+    "c12": 7.83,
+    "a12": 7.7175,
+    "mesAgora": "2026-12",
+    "cAgora": 6.56,
+    "aAgora": 6.56,
+    "variacao": -0.1622,
+    "variacaoAjustada": -0.15,
+    "fonte": "Yahoo Finance (cotacoes_longas.json, fechamento mensal)"
+   }
+  }
+ },
+ "fiis": {
+  "HSLG11": {
+   "coberturaRecorrente": 114,
+   "base": "resultado recorrente R$ 0,74 por cota contra R$ 0,65 pagos em nov/26",
+   "fonte": "Relatorio gerencial HSLG11 nov/26 (HSI), Fundos.NET id 1403746; leitura da Rota em analises/HSLG11.json",
+   "pagina": "pagina nao registrada pela Rota",
+   "ressalva": "cai para cerca de 100% quando a Casas Bahia devolver Sao Jose dos Pinhais em 31/01/2027 (guidance R$ 0,60 a 0,65); risco alto no consenso limita a forca a 0,30"
+  },
+  "HGCR11": {
+   "coberturaRecorrente": 96,
+   "base": "resultado distribuivel/recorrente R$ 0,96 por cota contra R$ 1,00 pagos em nov/26 (receita nao recorrente de R$ 14,8 mi em 12 meses fica fora)",
+   "fonte": "Relatorio gerencial HGCR11 nov/26 (Patria), Fundos.NET id 1407802; leitura do Lastro em analises/HGCR11.json",
+   "pagina": "p.2"
+  },
+  "HGLG11": {
+   "coberturaRecorrente": 88,
+   "base": "recorrente R$ 1,03 contra R$ 1,17 pagos em ago/26 (sem SPE e Itapevi); o acumulado de 12 meses (104%) e resultado total, nao conta",
+   "fonte": "Relatorios gerenciais HGLG11 (Fundos.NET ids 1327262, 1421294, 1407904); leitura da Rota em pareceres/especialistas/resultados_hist/HGLG11-fii-2026-08.json",
+   "pagina": "p.8, 9 e 11 (conta da Rota)"
+  },
+  "HGRE11": {
+   "coberturaRecorrente": 89,
+   "base": "recorrente R$ 0,76 contra R$ 0,85 pagos em jul/26 (R$ 0,39 nao recorrente da venda do Berrini One fica fora)",
+   "fonte": "Relatorio gerencial HGRE11 jul/26 (Patria), Fundos.NET id 1287329; leitura do Mirante em resultados_hist/HGRE11-fii-2026-07.json",
+   "pagina": "p.8",
+   "ressalva": "o Mirante cita recorrente de R$ 0,76 a 0,81 ao longo de 2026; usado o numero com pagina (0,76)"
+  },
+  "PMLL11": {
+   "coberturaRecorrente": 86,
+   "base": "media simples dos 3 meses lidos: mai/26 82%, jun/26 77%, jul/26 98% (recorrente R$ 15,67 mi contra R$ 15,91 mi pagos); a media e conta do Prumo sobre numeros do Vitrine",
+   "fonte": "Relatorio gerencial PMLL11 jul/26, Fundos.NET id 1297856; leitura do Vitrine em resultados_hist/PMLL11-fii-2026-07.json",
+   "pagina": "p.4 e 11"
+  },
+  "HGBS11": {
+   "coberturaRecorrente": 84,
+   "base": "aluguel liquido de juros R$ 0,143 contra R$ 0,170 pagos em jun/26",
+   "fonte": "Relatorio gerencial HGBS11 jun/26, Fundos.NET id 1249958; leitura do Vitrine em resultados_hist/HGBS11-fii-2026-06.json",
+   "pagina": "p.10"
+  },
+  "RBVA11": {
+   "coberturaRecorrente": 75,
+   "base": "recorrente R$ 0,068 contra R$ 0,09 pagos em jul/26 (calculo do especialista; gestao projeta 0,062 a 0,075 no 2S26)",
+   "fonte": "Relatorio gerencial RBVA11 jul/26, Fundos.NET id 1294479; leitura em resultados_hist/RBVA11-fii-2026-07.json",
+   "pagina": "p.9"
+  },
+  "XPML11": {
+   "coberturaRecorrente": null,
+   "motivo": "o recorrente de R$ 0,74 e piso de guidance, nao numero divulgado; a estimativa do Vitrine (R$ 0,65 a 0,70) tambem nao e oficial: sem numero oficial, sem oportunidade",
+   "fonte": "analises/XPML11.json (Vitrine)"
+  },
+  "JSRE11": {
+   "coberturaRecorrente": null,
+   "motivo": "o relatorio gerencial nao separa recorrente de nao recorrente (multa da NCR e ganho no resultado de fev/26): cobertura real nao divulgada",
+   "fonte": "resultados_hist/JSRE11-fii-2026-02.json (FNET 1130999), p.2 e 3"
+  }
+ },
+ "fora": {}
+}
