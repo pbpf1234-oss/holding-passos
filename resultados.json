@@ -642,7 +642,8 @@
   "fnet:1365804": "2026-12-29",
   "fnet:1397200": "2026-12-29",
   "fnet:1402624": "2026-12-29",
-  "fnet:1409268": "2026-12-29"
+  "fnet:1409268": "2026-12-29",
+  "rad:1605321v1": "2026-12-29"
  },
  "ultimoInforme": {
   "RBVA11": {
@@ -713,6 +714,43 @@
   }
  },
  "itens": [
+  {
+   "id": "BBAS3-com-1605321",
+   "ticker": "BBAS3",
+   "classe": "acoes",
+   "tipo": "fato_relevante",
+   "nome": "Fato relevante",
+   "relevancia": "alta",
+   "categoria": "Fato Relevante",
+   "tipoDoc": " - ",
+   "assunto": "Nomeação Presidente Banco do Brasil",
+   "protocolo": "1605321",
+   "periodo": "2026-12-29",
+   "rotulo": "29/12/2026",
+   "detectadoEm": "2026-12-29T18:54:43.588Z",
+   "atualizadoEm": "2026-12-29T18:54:43.588Z",
+   "docs": [
+    {
+     "chave": "rad:1605321v1",
+     "tipo": "fato_relevante",
+     "nome": "Fato relevante",
+     "assunto": "Nomeação Presidente Banco do Brasil",
+     "entregaEm": "2026-12-29T15:54:00-03:00",
+     "fonte": "CVM (RAD)",
+     "protocolo": "1605321",
+     "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605321",
+     "linkCvm": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1605321&numSequencia=1130027&numVersao=1",
+     "rotuloLink": "Documento",
+     "texto": "resultados_textos/BBAS3-com-1605321__rad_1605321v1.txt"
+    }
+   ],
+   "leitura": [
+    "Início do documento: www.bb.com.br/ri Relações com Investidores | Investor Relations ri@bb.com.br +55 11 4298-8000 Banco do Brasil S.A. Companhia Aberta CNPJ 00.000.000/0001-91 NIRE 5330000063-8 FATO RELEVANTE Em conformidade com o § 4º do art. 157 da Lei nº 6.404, de 15 de dezembro de 1976, e com a Resolução CVM nº 44, de 23 de agosto de 2021, o Banco do Brasil S.A. (BB) informa que recebeu, nesta data, do Ministério…"
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null
+  },
   {
    "id": "HGCR11-fii-2026-11",
    "ticker": "HGCR11",
@@ -5122,9 +5160,9 @@
    "analisadoEm": "2026-12-28T22:35:59.624Z"
   }
  ],
- "atualizadoEm": "2026-12-29T17:47:52.653Z",
+ "atualizadoEm": "2026-12-29T18:54:43.588Z",
  "ultimaVarredura": {
-  "em": "2026-12-29T17:47:52.653Z",
+  "em": "2026-12-29T18:54:43.588Z",
   "ativos": 26,
   "falhas": []
  },
