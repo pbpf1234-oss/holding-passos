@@ -1,6 +1,6 @@
 {
  "versao": 2,
- "geradoEm": "2026-12-30T13:55:18.836Z",
+ "geradoEm": "2026-12-30T14:47:54.119Z",
  "config": {
   "NOVO_ATE_DIAS": 3,
   "ATRASO_ATE_DIAS": 30
@@ -8,34 +8,34 @@
  "saude": {
   "status": "atualizado",
   "rotulo": "Atualizado nas fontes monitoradas",
-  "ultimaExecucao": "2026-12-30T13:55:18.836Z",
-  "ultimaExecucaoOk": "2026-12-30T13:55:18.836Z",
-  "proximaExecucaoPrevista": "2026-12-30T14:00:00.000Z",
+  "ultimaExecucao": "2026-12-30T14:47:54.119Z",
+  "ultimaExecucaoOk": "2026-12-30T14:47:54.119Z",
+  "proximaExecucaoPrevista": "2026-12-30T15:00:00.000Z",
   "ativosMonitorados": 26,
   "fontes": {
    "b3": {
-    "ok": true,
-    "chamadas": 26,
-    "erros": 0,
-    "ultimaConsultaOk": "2026-12-30T13:55:55.960Z",
-    "ultimoErro": null,
-    "msTotal": 6731
+    "ok": false,
+    "chamadas": 27,
+    "erros": 1,
+    "ultimaConsultaOk": "2026-12-30T14:48:59.121Z",
+    "ultimoErro": "tempo esgotado (2026-12-30T14:48:45.700Z)",
+    "msTotal": 33280
    },
    "cvm_rad": {
     "ok": true,
     "chamadas": 15,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-30T13:55:37.093Z",
+    "ultimaConsultaOk": "2026-12-30T14:48:10.668Z",
     "ultimoErro": null,
-    "msTotal": 3866
+    "msTotal": 2620
    },
    "fundosnet": {
     "ok": true,
-    "chamadas": 11,
+    "chamadas": 12,
     "erros": 0,
-    "ultimaConsultaOk": "2026-12-30T13:55:55.385Z",
+    "ultimaConsultaOk": "2026-12-30T14:48:58.538Z",
     "ultimoErro": null,
-    "msTotal": 8625
+    "msTotal": 7859
    },
    "yahoo": {
     "ok": null,
@@ -207,11 +207,58 @@
    "falhas": 0,
    "execucoes": 17
   },
-  "tempoMedioDeteccaoMin": 11683,
-  "avisosIncertos": 0,
+  "tempoMedioDeteccaoMin": 10016,
+  "avisosIncertos": 1,
   "falhas": []
  },
  "eventos": [
+  {
+   "ticker": "HSLG11",
+   "classeAtivo": "fiis",
+   "isin": "BRHSLGCTF009",
+   "tipoFonte": "RENDIMENTO",
+   "valor": 0.65,
+   "valorBase": "bruto",
+   "dataCom": "2026-12-30",
+   "pagamento": {
+    "tipo": "confirmado",
+    "data": "2027-01-15"
+   },
+   "situacao": "aprovado",
+   "parcela": 1,
+   "parcelas": 1,
+   "idFonte": "BRHSLGCTF009|RENDIMENTO|2026-12-30",
+   "isentoIR": "Sim",
+   "anuncio": {
+    "em": "2026-12-30T11:33:00-03:00",
+    "horaConfirmada": true,
+    "fonte": "Fundos.NET (B3)",
+    "protocolo": "1423645",
+    "versao": 1,
+    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1423645&cvm=true"
+   },
+   "fonte": "Fundos.NET (B3)",
+   "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1423645&cvm=true",
+   "tipo": "RENDIMENTO",
+   "dataEx": "2027-01-04",
+   "chave": "id:BRHSLGCTF009|RENDIMENTO|2026-12-30|1",
+   "detectadoEm": "2026-12-30T14:47:54.119Z",
+   "atualizadoEm": "2026-12-30T14:47:54.119Z",
+   "rev": 1,
+   "historico": [],
+   "avisos": [
+    {
+     "em": "2026-12-30T14:47:54.119Z",
+     "tipo": "anuncio",
+     "classe": "novo",
+     "titulo": "HSLG11 - Rendimento anunciado",
+     "status": "enviando",
+     "rev": "id:BRHSLGCTF009|RENDIMENTO|2026-12-30|1#r1"
+    }
+   ],
+   "classe": "novo",
+   "revisao": "id:BRHSLGCTF009|RENDIMENTO|2026-12-30|1#r1"
+  },
   {
    "ticker": "CMIG4",
    "classeAtivo": "acoes",
@@ -3385,7 +3432,7 @@
     "versao": 1,
     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1305132&cvm=true"
    },
-   "fonte": "Fundos.NET (B3)",
+   "fonte": "B3",
    "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1305132&cvm=true",
    "tipo": "RENDIMENTO",
    "dataEx": "2026-09-01",
@@ -11210,6 +11257,57 @@
      "historico": [],
      "avisos": [],
      "classe": "historico"
+    }
+   ]
+  },
+  "1423645v1": {
+   "em": "2026-12-30T14:48:24.155Z",
+   "eventos": [
+    {
+     "ticker": "HSLG11",
+     "classeAtivo": "fiis",
+     "isin": "BRHSLGCTF009",
+     "tipoFonte": "RENDIMENTO",
+     "valor": 0.65,
+     "valorBase": "bruto",
+     "dataCom": "2026-12-30",
+     "pagamento": {
+      "tipo": "confirmado",
+      "data": "2027-01-15"
+     },
+     "situacao": "aprovado",
+     "parcela": 1,
+     "parcelas": 1,
+     "idFonte": "BRHSLGCTF009|RENDIMENTO|2026-12-30",
+     "isentoIR": "Sim",
+     "anuncio": {
+      "em": "2026-12-30T11:33:00-03:00",
+      "horaConfirmada": true,
+      "fonte": "Fundos.NET (B3)",
+      "protocolo": "1423645",
+      "versao": 1,
+      "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1423645&cvm=true"
+     },
+     "fonte": "Fundos.NET (B3)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1423645&cvm=true",
+     "tipo": "RENDIMENTO",
+     "dataEx": "2027-01-04",
+     "chave": "id:BRHSLGCTF009|RENDIMENTO|2026-12-30|1",
+     "detectadoEm": "2026-12-30T14:47:54.119Z",
+     "atualizadoEm": "2026-12-30T14:47:54.119Z",
+     "rev": 1,
+     "historico": [],
+     "avisos": [
+      {
+       "em": "2026-12-30T14:47:54.119Z",
+       "tipo": "anuncio",
+       "classe": "novo",
+       "titulo": "HSLG11 - Rendimento anunciado",
+       "status": "enviando",
+       "rev": "id:BRHSLGCTF009|RENDIMENTO|2026-12-30|1#r1"
+      }
+     ],
+     "classe": "novo"
     }
    ]
   }
