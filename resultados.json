@@ -654,7 +654,8 @@
   "rad:1605389v1": "2026-12-29",
   "rad:1605390v1": "2026-12-29",
   "fnet:1423049": "2026-12-29",
-  "fnet:1423153": "2026-12-29"
+  "fnet:1423153": "2026-12-29",
+  "fnet:1423302": "2026-12-30"
  },
  "ultimoInforme": {
   "RBVA11": {
@@ -725,6 +726,43 @@
   }
  },
  "itens": [
+  {
+   "id": "HGLG11-com-1423302",
+   "ticker": "HGLG11",
+   "classe": "fiis",
+   "tipo": "fato_relevante",
+   "nome": "Fato relevante",
+   "relevancia": "alta",
+   "categoria": "Fato Relevante",
+   "tipoDoc": "",
+   "assunto": "Fato Relevante",
+   "protocolo": "1423302",
+   "periodo": "2026-12-29",
+   "rotulo": "29/12/2026",
+   "detectadoEm": "2026-12-30T02:52:47.934Z",
+   "atualizadoEm": "2026-12-30T02:52:47.934Z",
+   "docs": [
+    {
+     "chave": "fnet:1423302",
+     "tipo": "fato_relevante",
+     "nome": "Fato relevante",
+     "assunto": "Fato Relevante",
+     "entregaEm": "2026-12-29T23:33:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "protocolo": "1423302",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1423302",
+     "rotuloLink": "PDF",
+     "visualizar": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1423302&cvm=true",
+     "texto": "resultados_textos/HGLG11-com-1423302__fnet_1423302.txt"
+    }
+   ],
+   "leitura": [
+    "Início do documento: GESTOR ADMINISTRADOR E ESCRITURADOR HGLG | PATRIA LOG LOGÍSTICA – FUNDO DE INVESTIMENTO IMOBILIÁRIO FATO RELEVANTE A GENIAL INVESTIMENTOS CORRETORA DE VALORES MOBILIÁRIOS S.A., inscrita no CNPJ/MF sob o nº 27.652.684/0001-62 (“Administradora”), e PATRIA INVESTIMENTOS LTDA, inscrita no CNPJ/MF sob o nº 12.461.756/0001-17 (“Gestora”), na qualidade de, respectivamente, administradora e gestora do PAT…"
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null
+  },
   {
    "id": "HGBS11-com-1423153",
    "ticker": "HGBS11",
@@ -5810,9 +5848,9 @@
    "analisadoEm": "2026-12-28T22:35:59.624Z"
   }
  ],
- "atualizadoEm": "2026-12-30T01:59:51.844Z",
+ "atualizadoEm": "2026-12-30T02:52:47.934Z",
  "ultimaVarredura": {
-  "em": "2026-12-30T01:59:51.844Z",
+  "em": "2026-12-30T02:52:47.934Z",
   "ativos": 26,
   "falhas": []
  },
