@@ -713,7 +713,8 @@
   "fnet:1365641": "2026-12-30",
   "fnet:1387167": "2026-12-30",
   "fnet:1397427": "2026-12-30",
-  "fnet:1418463": "2026-12-30"
+  "fnet:1418463": "2026-12-30",
+  "fnet:1423986": "2026-12-30"
  },
  "ultimoInforme": {
   "RBVA11": {
@@ -790,6 +791,41 @@
   }
  },
  "itens": [
+  {
+   "id": "HSLG11-com-1423986",
+   "ticker": "HSLG11",
+   "classe": "fiis",
+   "tipo": "provento",
+   "nome": "Aviso de proventos",
+   "relevancia": "media",
+   "categoria": "Aviso aos Cotistas - Estruturado",
+   "tipoDoc": "Rendimentos e Amortizações",
+   "assunto": "Aviso aos Cotistas - Estruturado - Rendimentos e Amortizações",
+   "protocolo": "1423986",
+   "periodo": "2026-12-30",
+   "rotulo": "30/12/2026",
+   "detectadoEm": "2026-12-30T17:45:38.063Z",
+   "atualizadoEm": "2026-12-30T17:45:38.063Z",
+   "docs": [
+    {
+     "chave": "fnet:1423986",
+     "tipo": "provento",
+     "nome": "Aviso de proventos",
+     "assunto": "Aviso aos Cotistas - Estruturado - Rendimentos e Amortizações",
+     "entregaEm": "2026-12-30T14:19:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "protocolo": "1423986",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1423986&cvm=true",
+     "rotuloLink": "Documento",
+     "visualizar": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1423986&cvm=true",
+     "erroTexto": "nao e PDF"
+    }
+   ],
+   "leitura": [],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null
+  },
   {
    "id": "KNSC11-fii-2026-11",
    "ticker": "KNSC11",
@@ -6720,9 +6756,9 @@
    "analisadoEm": "2026-12-28T22:35:59.624Z"
   }
  ],
- "atualizadoEm": "2026-12-30T16:49:29.660Z",
+ "atualizadoEm": "2026-12-30T17:45:38.063Z",
  "ultimaVarredura": {
-  "em": "2026-12-30T16:49:29.660Z",
+  "em": "2026-12-30T17:45:38.063Z",
   "ativos": 27,
   "falhas": []
  },
