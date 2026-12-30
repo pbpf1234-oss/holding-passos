@@ -759,10 +759,26 @@
     "Início do documento: FATO RELEVANTE HEDGE BRASIL SHOPPING FUNDO DE INVESTIMENTO IMOBILIÁRIO DE RESPONSABILIDADE LIMITADA CNPJ nº 08.431.747/0001 -06 Código negociação B3: HGBS11 A HEDGE INVESTMENTS DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA. , inscrita no CNPJ sob o nº 07.253.654/0001 -76 (“ Administradora ”), com sede na Avenida Brigadeiro Faria Lima , nº 3.600, 11º andar, cjto 112 (parte), Itaim Bibi, CEP 0…"
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "HGBS11-com-1423153",
+    "ticker": "HGBS11",
+    "data": "2026-12-29",
+    "revisao": "2026-12-29",
+    "veredito": "NEUTRO",
+    "manchete": "HGBS11: reavaliação dos imóveis 2,36% acima do contábil, VP da cota +~2,03% em nov/26; ganho contábil, não recorrente",
+    "acao": "AGUARDAR",
+    "resumoAviso": "HGBS11: laudos de CBRE, Cushman & Wakefield e Capright deram valor 2,36% acima do contábil, ~+2,03% no VP da cota (nov/26). Cálculo nosso: VP de ~R$ 20,63 vai a ~R$ 21,05 e o P/VP a R$ 18,00 cai de ~0,87 para ~0,855. É marcação contábil, sem caixa: não muda o recorrente (R$ 0,123 contra R$ 0,170 pagos). Segue AGUARDAR o guidance de 2027.",
+    "texto": "1) O QUE ACONTECEU: Fato Relevante de 29/12/2026 (FNET 1423153). Avaliação a mercado (Instrução CVM 516) por CBRE, Cushman & Wakefield e Capright: imóveis 2,36% acima do valor contábil, variação de ~2,03% no VP da cota no fechamento de nov/26. O documento não traz valor em R$ nem VP novo.\n2) BOM OU RUIM: bom, mas contábil. Cálculo do Vitrine: 20,63 x 1,0203 = ~21,05 (não confirmado se o 20,63 já inclui o efeito); a R$ 18,00 o P/VP iria de ~0,87 a ~0,855. Reforça que o desconto da bolsa é de juro, não de laudo.\n3) O QUE NÃO MUDA: reavaliação não é resultado recorrente nem gera caixa. O recorrente de nov foi R$ 0,123 contra R$ 0,170 pagos (cobertura 72%), reserva de R$ 0,040 e dívida de R$ 732 mi, 74% em CDI.\n4) CONTEXTO: o VP do informe mensal era R$ 20,25 em jul e R$ 20,18 em ago (-0,33%), e R$ 20,63 em nov; a reavaliação devolve parte da queda.\n5) GATILHO: recorrente >= R$ 0,15 ou guidance de 2027 com cobertura >= 90%. Sem mudança de teto (2%). Este PC não roda pdf_oficial.py; li o texto gravado do documento.",
+    "cerrado": null,
+    "advogado": "06 (CALIBRA): Reavaliação é contábil. Cobertura 72% com reserva de R$ 0,04 dura ~1 mês; dívida de R$ 732 mi (74% CDI) mais R$ 608 mi de obrigações por imóveis. Candidato a corte de rendimento. NEUTRO, não POSITIVO; considerar teto 1%. CEO: veredito rebaixado de POSITIVO para NEUTRO (ganho unico/reavaliacao contabil, nao recorrente).",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1423153&cvm=true"
+    ]
+   },
    "avisadoEm": "2026-12-29T23:13:42.482Z",
-   "avisadoAppEm": "2026-12-29T23:13:42.482Z"
+   "avisadoAppEm": "2026-12-29T23:13:42.482Z",
+   "analisadoEm": "2026-12-30T00:58:30.869Z"
   },
   {
    "id": "RBVA11-com-1423049",
@@ -801,10 +817,26 @@
     "Entrada de recursos: R$ 83,00 milhões recebidos na assinatura."
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "RBVA11-com-1423049",
+    "ticker": "RBVA11",
+    "data": "2026-12-29",
+    "revisao": "2026-12-29",
+    "veredito": "NEUTRO",
+    "manchete": "RBVA11 vende imóvel da Cogna em São Luís 6,8% acima do laudo, com lucro de R$ 0,13/cota e R$ 62,7 mi a mais em caixa",
+    "acao": "AGUARDAR",
+    "resumoAviso": "O fundo vendeu o imóvel de São Luís (Cogna) por R$ 88,73 mi, 6,8% acima do laudo; lucro de R$ 21,70 mi (R$ 0,13/cota), com R$ 0,12 indo para o rendimento de dezembro.\nEntraram R$ 83 mi à vista; depois de distribuir o lucro, cerca de R$ 62,7 mi reforçam o caixa, que pode amortizar CRIs ou pagar obras (o fundo diz 'poderão').\nBom para o balanço: a Cogna cai de 27,3% para 23,2% da receita.\nMas o ganho é de uma vez só e o fundo perde um aluguel; o rendimento recorrente segue abaixo do pago.\nHá opção de venda do comprador em 2029 (recompra por IPCA); o fundo não explicou os detalhes. Posição: AGUARDAR.",
+    "texto": "O QUE ACONTECEU: em 29/12/2026 o RBVA11 assinou compromisso de compra e venda do imóvel de São Luís/MA, locado à Cogna, por R$ 88,73 mi (32,4% acima do custo e 6,8% acima do laudo). Lucro R$ 21,70 mi (R$ 0,13/cota); R$ 20,29 mi (R$ 0,12/cota) já em regime de caixa e distribuídos em dezembro. Recebeu R$ 83 mi à vista; R$ 5,73 mi em 01/09/2029. TIR 23,06% a.a. Há opção de compra do fundo e de venda do comprador entre 31/07 e 31/08/2029, com preço aproximado ao desembolsado corrigido pelo IPCA.\nBOM: venda acima do laudo (cota a P/VP ~0,72 confirma que o VP não está inflado); R$ 62,7 mi reforçam o caixa (CRIs somam R$ 198,7 mi, 11,3% do PL); Cogna cai de 27,3% para 23,2% da receita, abaixo do limite de 25% do Cerrado; educação 21,4% do ativo.\nRUIM/A VIGIAR: o fundo perde o aluguel do imóvel (valor não informado; conta do Esquina com as porcentagens do fundo aponta ~5,5% da receita, ~R$ 0,004/cota/mês, aproximado). O R$ 0,12 do dezembro é ganho de uma vez só (~1,6% da cota de R$ 7,62). A opção de venda do comprador em 2029 pode obrigar o fundo a recomprar por ~R$ 83 mi + IPCA no mesmo ano em que 33,9% da receita vence; garantias e condições não foram divulgadas.\nRECORRENTE x NÃO RECORRENTE: o ganho é não recorrente; o recorrente cai para ~R$ 0,062/cota (cálculo do Esquina) contra R$ 0,09 pagos.\nDISTRIBUIÇÃO: dezembro leva o extra de R$ 0,12; em 2027 o piso é o recorrente. Gatilho: guidance do 1S27 (gerencial de dez/26, jan/27) ≥ R$ 0,075.\nCONCLUSÃO: AGUARDAR RBVA11. Teto de exposição 1% e preço máximo R$ 7,00 mantidos (cota R$ 7,62). Leitura só do texto do fato relevante; este PC não roda pdf_oficial.py.",
+    "cerrado": null,
+    "advogado": "06 (CALIBRA): POSITIVO não se sustenta: ganho único de R$ 0,12, aluguel perdido e opção de venda do comprador em 2029 (recompra por valor pago + IPCA) parece financiamento, enfraquece a prova de VP. Veredito deve ser NEUTRO. Teto 1%. CEO: veredito rebaixado de POSITIVO para NEUTRO (ganho unico/reavaliacao contabil, nao recorrente).",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1423049&cvm=true"
+    ]
+   },
    "avisadoEm": "2026-12-29T21:44:49.075Z",
-   "avisadoAppEm": "2026-12-29T21:44:49.075Z"
+   "avisadoAppEm": "2026-12-29T21:44:49.075Z",
+   "analisadoEm": "2026-12-30T00:58:30.869Z"
   },
   {
    "id": "SAPR4-com-1605390",
@@ -843,10 +875,26 @@
     "4.5.2 - e-Protocolo 26.648.136-5 – Deliberação sobre a proposta para resolução consensual judicial das ações em trâmite perante a Justiça do Trabalho."
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "SAPR4-com-1605390",
+    "ticker": "SAPR4",
+    "data": "2026-12-29",
+    "revisao": "2026-12-29",
+    "veredito": "NEUTRO",
+    "manchete": "Sanepar: JCP 2S26 de R$ 0,0891 por PN (20,8% menor), proposta trabalhista retirada de pauta, sem custo da 6x1 informado",
+    "acao": "AGUARDAR",
+    "resumoAviso": "Ata do CA de 17/12: JCP do 2S26 aprovado, R$ 0,089142377 por PN (data-com 30/12), 20,8% abaixo dos R$ 0,1125 do 2S25 e cerca de 1,4% sobre o preço.\nA proposta de acordo das ações trabalhistas foi retirada de pauta a pedido da Diretoria; valor não informado.\nO CA só tomou conhecimento dos impactos do fim da 6x1: a ata não traz número.\nAprovada a licitação da ampliação de água de Ponta Grossa (900 dias). Nada muda na tese: aguardar.",
+    "texto": "O QUE ACONTECEU (ata 12ª/2026 do CA, 17/12, arquivada 29/12): aprovado por unanimidade o JCP do 2S26: R$ 130,63 mi, R$ 0,081038524 por ON, R$ 0,089142377 por PN e R$ 0,437608032 por UNIT; data-com 30/12. A resolução consensual das ações trabalhistas foi retirada de pauta a pedido da Diretoria (valor não informado). Sobre a 6x1 o CA apenas tomou conhecimento de impactos e cenários, sem número na ata; custo de folha: a empresa não informa (procurado na ata inteira); imprensa fala em emenda promulgada, mas as datas divergem (fonte não oficial). SAINP: o CA mandou voltar com pareceres jurídicos. Provisões e contingências: só ciência, sem valor. Aprovados: aditivo da Grant Thornton (sustentabilidade e KfW), políticas de governança e riscos, D&O, plano de auditoria 2027-31, licitação de Ponta Grossa (600 L/s, ETA-Tibagi, 900 dias) e SPE da biofazenda (35%, com 2 votos contra e 1 abstenção). BOM OU RUIM: neutro. Governança em ordem e obra que cresce a base regulatória; mas o provento é 20,8% menor que o 2S25 (R$ 0,1125) e 77,7% menor que todo 2025 (R$ 0,3994); nos 12 meses só este JCP conta (1S26 cancelado): 1,36% sobre R$ 6,56, líquido R$ 0,0735, payout cerca de 7% do LPA ajustado (conta minha). INFLUENCIA: dividendo segue preso ao passivo regulatório e ao precatório; provisões trabalhistas em aberto. Risco de o provento seguir baixo até a BRR sair. Cerrado: sem reavaliação. Não li PDF cortado (sem python neste PC); usei o texto extraído. Fonte: CVM RAD protocolo 1605390.",
+    "cerrado": null,
+    "advogado": "06 (CALIBRA): JCP de R$ 130 mi é ~7% do lucro ajustado, mas a ata o imputa aos mínimos de 25%: sem reconciliação (passivo regulatório?). Acordo trabalhista retirado sem valor; biofazenda com 2 votos contra. Considerar teto 2% até a BRR.",
+    "fontes": [
+     "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605390"
+    ]
+   },
    "avisadoEm": "2026-12-29T21:44:49.126Z",
-   "avisadoAppEm": "2026-12-29T21:44:49.126Z"
+   "avisadoAppEm": "2026-12-29T21:44:49.126Z",
+   "analisadoEm": "2026-12-30T00:58:30.869Z"
   },
   {
    "id": "SAPR4-com-1605389",
@@ -884,10 +932,26 @@
     "Diante do material disponibilizado, o Conselho de Administração tomou conhecimento das informações complementares sobre o processo referente ao Atendimento ao Cliente (PA23_009)."
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "SAPR4-com-1605389",
+    "ticker": "SAPR4",
+    "data": "2026-12-29",
+    "revisao": "2026-12-29",
+    "veredito": "NEUTRO",
+    "manchete": "Sanepar: ata extraordinária do CA só com ciência (materialidade, ERP, PPI 3T26, auditoria de atendimento)",
+    "acao": "MANTER",
+    "resumoAviso": "Ata da 8ª reunião extraordinária do CA (virtual, até 17/12): o Conselho só tomou conhecimento de temas de rotina.\nTemas: relatório de materialidade 2026, ERP, planejamento de investimentos e o acompanhamento do PPI do 3T26.\nTambém recebeu informações complementares da auditoria interna sobre o atendimento ao cliente, sem dizer o que ela achou.\nSem número e sem decisão: nada muda na tese.",
+    "texto": "O QUE ACONTECEU (ata 8ª/2026 extraordinária, virtual de 11 a 17/12, arquivada 29/12): o CA tomou conhecimento do Relatório de Materialidade 2026, da Solução Integrada de Planejamento de Investimentos e Gestão de Ativos Administrativos, do projeto ERP, de informações complementares sobre o processo da Auditoria Interna de Atendimento ao Cliente (a ata cita PA26_009 e, no fim, PA23_009: erro de digitação) e do relatório de acompanhamento do Plano Plurianual de Investimentos do 3T26. Nenhuma deliberação, nenhum valor. BOM OU RUIM: neutro; é rotina de governança. A ata não diz o que a auditoria interna apontou no atendimento nem quanto do PPI foi realizado (procurado na ata inteira). INFLUENCIA: nada no valuation; o relatório do PPI do 3T26 seria útil para a pendência de capex (capex do 3T26 caiu 24,6%), mas não está na ata: não confirmado. Cerrado sem reavaliação. Não li PDF cortado (sem python neste PC); usei o texto extraído. Fonte: CVM RAD protocolo 1605389.",
+    "cerrado": null,
+    "advogado": "06 (CONFIRMA): Ata só de ciência, sem número nem deliberação. Concordo que não muda o valuation.",
+    "fontes": [
+     "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605389"
+    ]
+   },
    "avisadoEm": "2026-12-29T21:44:49.126Z",
-   "avisadoAppEm": "2026-12-29T21:44:49.126Z"
+   "avisadoAppEm": "2026-12-29T21:44:49.126Z",
+   "analisadoEm": "2026-12-30T00:58:30.869Z"
   },
   {
    "id": "HGBS11-fii-2026-08",
@@ -909,11 +973,27 @@
    ],
    "leitura": [],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "HGBS11-fii-2026-08",
+    "ticker": "HGBS11",
+    "data": "2026-12-29",
+    "revisao": "2026-12-29",
+    "veredito": "NEUTRO",
+    "manchete": "HGBS11 informe ago/26: VP R$ 20,180 (-0,33% no mês), DY 0,8396% (R$ 0,17), 202.530 cotistas",
+    "acao": "AGUARDAR",
+    "resumoAviso": "HGBS11, informe mensal de ago/26 (entregue em 29/12): VP R$ 20,180, 0,33% abaixo de jul; PL R$ 2,91 bi; rendimento de R$ 0,17; cotistas subiram de 198.399 para 202.530. O informe não traz resultado nem reserva. Segue AGUARDAR.",
+    "texto": "1) O QUE ACONTECEU: informe mensal CVM ago/26 (FNET 1422893): VP R$ 20,180173, PL R$ 2.913,1 mi, 144.355.726 cotas, ativo R$ 3.610,3 mi, imóveis acabados R$ 2.284,9 mi, FIIs R$ 896,1 mi, cotas de sociedades imobiliárias R$ 268,2 mi, obrigações por aquisição de imóveis R$ 607,9 mi, securitização R$ 32,5 mi, liquidez R$ 21,9 mi, 202.530 cotistas. DY 0,8396% (R$ 0,17), efetiva 0,5137%, patrimonial -0,3259%.\n2) BOM OU RUIM: neutro. Rendimento mantido; VP caiu 0,33% e a rentabilidade efetiva ficou menor que em jul (0,58%).\n3) COMPARAÇÕES: contra jul: PL -0,3%, cotistas +2,1%, obrigações por aquisição -0,4%. Mesmo mês de 2025: não consultado. Set/26: não consultado.\n4) NÃO INFORMA: receita, resultado, reserva, vacância. A reavaliação de nov (+2,03% no VP) não está neste informe.",
+    "cerrado": null,
+    "advogado": "06 (CONFIRMA): Rentabilidade patrimonial piorando (-0,33%). Obrigações por aquisição de imóveis em R$ 608 mi (21% do PL) não foram somadas ao risco. Informe de set/26 (1422895) ficou sem análise.",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1422893&cvm=true"
+    ]
+   },
    "atualizadoEm": "2026-12-29T20:47:44.135Z",
    "avisadoEm": "2026-12-29T20:48:07.679Z",
-   "avisadoAppEm": "2026-12-29T20:48:07.679Z"
+   "avisadoAppEm": "2026-12-29T20:48:07.679Z",
+   "analisadoEm": "2026-12-30T00:58:30.869Z"
   },
   {
    "id": "HGBS11-fii-2026-07",
@@ -935,11 +1015,27 @@
    ],
    "leitura": [],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "HGBS11-fii-2026-07",
+    "ticker": "HGBS11",
+    "data": "2026-12-29",
+    "revisao": "2026-12-29",
+    "veredito": "NEUTRO",
+    "manchete": "HGBS11 informe jul/26: VP R$ 20,246, DY 0,8375% (R$ 0,17), rentabilidade patrimonial -0,26%",
+    "acao": "AGUARDAR",
+    "resumoAviso": "HGBS11, informe mensal de jul/26 (entregue só em 29/12): VP R$ 20,246 por cota, PL R$ 2,92 bi, 144,4 mi de cotas, 198.399 cotistas. Rendimento de 0,8375% do VP (R$ 0,17). O informe não traz resultado nem reserva. Sem fato novo; segue AGUARDAR.",
+    "texto": "1) O QUE ACONTECEU: informe mensal CVM jul/26 (FNET 1422891): VP R$ 20,246001, PL R$ 2.922,6 mi, 144.355.726 cotas, ativo R$ 3.622,2 mi, imóveis acabados R$ 2.283,1 mi, FIIs R$ 879,0 mi, obrigações por aquisição de imóveis R$ 610,3 mi, securitização R$ 31,3 mi, 198.399 cotistas. DY 0,8375% (R$ 0,17), rentabilidade efetiva 0,5789%, patrimonial -0,2586%.\n2) BOM OU RUIM: neutro. O fundo pagou R$ 0,17 como prometido; o VP perdeu 0,26% no mês.\n3) COMPARAÇÕES: contra jun/26 e jul/25 o fundo não informa neste documento (jun não consultado; 2025 não consultado). Contra ago/26: VP 20,25 para 20,18.\n4) NÃO INFORMA: receita, resultado, reserva, vacância (estão no relatório gerencial).",
+    "cerrado": null,
+    "advogado": "06 (CONFIRMA): Informe de julho entregue em dezembro: dado antigo, sem receita nem reserva. Só confirma VP e DY; não sustenta recomendação.",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1422891&cvm=true"
+    ]
+   },
    "atualizadoEm": "2026-12-29T20:47:44.135Z",
    "avisadoEm": "2026-12-29T20:48:07.619Z",
-   "avisadoAppEm": "2026-12-29T20:48:07.619Z"
+   "avisadoAppEm": "2026-12-29T20:48:07.619Z",
+   "analisadoEm": "2026-12-30T00:58:30.869Z"
   },
   {
    "id": "BBDC3-com-1605374",
@@ -978,10 +1074,26 @@
     "os juros ora aprovados representam, aproximadamente, 19,3 vezes os juros mensalmente pagos, líquidos de imposto de renda na fonte, e serão computados no cálculo dos dividendos obrigatórios do exercício previstos no"
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "BBDC3-com-1605374",
+    "ticker": "BBDC3",
+    "data": "2026-12-29",
+    "revisao": "2026-12-29",
+    "veredito": "NEUTRO",
+    "manchete": "Bradesco formaliza JCP complementar de R$ 3,9 bi (R$ 0,3327 por ON)",
+    "acao": "SEGUIR APORTANDO PELO MOTOR",
+    "resumoAviso": "A ata do Bradesco formaliza o JCP complementar de R$ 3,9 bi: R$ 0,332685 por ON (R$ 0,274465 liquido), com pagamento ate 30/07/2027. Ja era conhecido; e 5,3% menor que o de 2025. O banco diz que pode pagar mais conforme o resultado de 2026. Sem mudanca na tese.",
+    "texto": "O QUE ACONTECEU: ata do CA de 16/12 (arquivada 29/12) aprova JCP complementar de R$ 3,9 bi: R$ 0,332685438/ON e R$ 0,365953982/PN brutos; liquido R$ 0,274465486 / R$ 0,301912035 (IR 17,5%). Data-base 28/12, ex desde 29/12, pagamento ate 30/07/2027; cerca de 19,3 vezes o JCP mensal liquido; entra nos dividendos obrigatorios de 2026. Diz que podera distribuir novos JCP/dividendos conforme o resultado de 2026 (sem valor). PROVENTO: contra o complementar de 2025 (R$ 0,351190748/ON) -5,3%; contra o do 3T26 (0,323858718) +2,7%; 2026 por ON R$ 1,4492 bruto contra R$ 1,4677 (-1,3%). Sobre R$ 12,90, 2,6% bruto. Dono (5 ON): R$ 1,66 bruto / R$ 1,37 liquido. BOM OU RUIM: neutro a levemente positivo; payout 66% bruto no 9M26 com Capital Principal 12,1% e Basileia 16,0% (3T26). Risco: com inadimplencia 90d em 4,6% e subindo, o complementar de 2027 pode ser menor. Posicao: BBDC3 compra gradual, teto 3,5%, sem mudanca. Limite: sem pdf_oficial.py neste PC; usei o texto extraido.",
+    "cerrado": null,
+    "advogado": "06 (CONFIRMA): JCP 5,3% menor que o de 2025, payout 66% e inadimplência 90d em 4,6% e subindo: o de 2027 depende do lucro. Neutro é mais honesto que levemente positivo. Teto 3,5% mantido.",
+    "fontes": [
+     "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605374"
+    ]
+   },
    "avisadoEm": "2026-12-29T20:48:07.815Z",
-   "avisadoAppEm": "2026-12-29T20:48:07.815Z"
+   "avisadoAppEm": "2026-12-29T20:48:07.815Z",
+   "analisadoEm": "2026-12-30T00:58:30.869Z"
   },
   {
    "id": "BBAS3-com-1605321",
@@ -1017,10 +1129,27 @@
     "Início do documento: www.bb.com.br/ri Relações com Investidores | Investor Relations ri@bb.com.br +55 11 4298-8000 Banco do Brasil S.A. Companhia Aberta CNPJ 00.000.000/0001-91 NIRE 5330000063-8 FATO RELEVANTE Em conformidade com o § 4º do art. 157 da Lei nº 6.404, de 15 de dezembro de 1976, e com a Resolução CVM nº 44, de 23 de agosto de 2021, o Banco do Brasil S.A. (BB) informa que recebeu, nesta data, do Ministério…"
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "BBAS3-com-1605321",
+    "ticker": "BBAS3",
+    "data": "2026-12-29",
+    "revisao": "2026-12-29",
+    "veredito": "NEUTRO",
+    "manchete": "BB recebe do governo a indicacao de Rossano Maranhao para presidente",
+    "acao": "AGUARDAR",
+    "resumoAviso": "O Ministerio da Fazenda indicou Rossano Maranhao para presidente do BB; Tarciana Medeiros fica ate a posse. A indicacao ainda passa pelos orgaos de governanca do banco. O documento nao fala de dividendo, capital nem agro. A tese segue pelos numeros: ROE de 2,8% e agro pressionado. Mantemos AGUARDAR BBAS3, teto de 1%.",
+    "texto": "O QUE ACONTECEU: o BB recebeu o oficio SEI 67626/2026/MF com a indicacao, pelo Presidente da Republica, de Rossano Maranhao para presidente. A indicacao vai a apreciacao previa dos orgaos de governanca (Politica de Indicacao e Sucessao) e Tarciana Medeiros fica ate a investidura. Sem data de posse e sem nada sobre dividendo, capital ou guidance. BOM OU RUIM: neutro. A troca era especulada desde 08/12 e agora e ato formal; o mercado reagiu bem (R$ 14,92, +2,54%), mas o problema de fundo e o mesmo: ROE 2,8%, CET1 10,80%, agro formando 53% da inadimplencia nova, payout 25% (3T26). O que influencia: novo comando pode rever guidance (R$ 9 a 11 bi), politica de credito e payout; o 4T26 (fev/2027) e o primeiro teste. Governanca: rito formal, sem sinal de atrito com o controlador; presidente do BB e nomeado pelo Executivo, o que ja pesa no P/VP de 0,47. Historico de trocas anteriores: nao reconferido em fonte oficial nesta rodada. Limite: sem pdf_oficial.py neste PC; li o texto extraido do FR. Posicao: AGUARDAR BBAS3, teto 1%; nao e motivo de venda. Gatilho para LEVAR AO COMITE: capitalizacao pelo Tesouro ou novo corte de payout.",
+    "cerrado": null,
+    "advogado": "06 (CONFIRMA): Alta de 2,5% e P/VP 0,47 não são margem de segurança com ROE 2,8% e CET1 10,80%: pode ser armadilha de valor. Troca de presidente pelo controlador é risco de crédito/payout. Teto 1% adequado; sem venda.",
+    "fontes": [
+     "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605321",
+     "https://forbes.com.br/carreira/2026/12/rossano-maranhao-e-cotado-para-reassumir-presidencia-do-banco-do-brasil/ (fonte nao oficial)"
+    ]
+   },
    "avisadoEm": "2026-12-29T18:55:07.453Z",
-   "avisadoAppEm": "2026-12-29T18:55:07.453Z"
+   "avisadoAppEm": "2026-12-29T18:55:07.453Z",
+   "analisadoEm": "2026-12-30T00:58:30.869Z"
   },
   {
    "id": "HGCR11-fii-2026-11",
@@ -1073,8 +1202,23 @@
     "Em novembro, o Fundo apresentou um resultado distribuível de R$ 0,96/cota, sem impactos não recorrentes relevantes no período, e anunciou a distribuição de rendimentos de R$ 1,00/cota, a ser pago aos cotistas em 14 de dezembro de 2026."
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "HGCR11-fii-2026-11",
+    "ticker": "HGCR11",
+    "data": "2026-12-29",
+    "revisao": "2026-12-29",
+    "veredito": "NEUTRO",
+    "manchete": "Nov/26: R$ 0,96 sem extraordinária; spread médio cai a 0,9% e cota a R$ 89,53 está 9% abaixo do VP",
+    "acao": "SEGUIR APORTANDO PELO MOTOR",
+    "resumoAviso": "HGCR11, novembro/2026: resultado distribuível R$ 0,96 por cota, sem extraordinária, para rendimento de R$ 1,00 (guidance do 4T mantido). Nenhum ativo em watchlist, LTV 46%, reserva e inflação acruada R$ 1,70. Com a cota a R$ 89,53 e VP de R$ 98,74, o P/VP é 0,91, abaixo do limite do Papel. Atenção: o spread médio caiu de 1,9% para 0,9%.",
+    "texto": "Relatório gerencial de nov/2026 (id 1407802). Resultado distribuível R$ 0,96/cota (out: R$ 1,07) 'sem impactos não recorrentes relevantes', rendimento R$ 1,00 (pago 14/12; guidance 4T26 R$ 1,00): cobertura 96%, a primeira vez desde ago/26 sem extraordinária relevante. Reserva R$ 0,63 + inflação acruada R$ 1,07 = R$ 1,70 (out: R$ 1,57). VP R$ 98,74 (máximo desde fev), cota R$ 91,50 (relatório), P/VP 0,93; no dia 29/12, cota R$ 89,53 = P/VP 0,907 (cálculo do Lastro): sem acionar a trava de Papel. Carteira: 42 CRI + 4 OE, 87,8% a IPCA+8,3% (14,8% nominal; out: IPCA+10,0%, 17,5%), prazo 3,6 anos, **spread médio 0,9% (out: 1,9%)**: o relatório não explica a queda. IPCA 81,9% (IPCA+9,4%), CDI 15,6% (CDI+2,8%), pré 2,4%, IGP-M 0,2%. FII 6,7%, caixa 5,5%. Compras: +R$ 2,9 mi CRI Atacadão a IPCA+9,50% e +R$ 2,0 mi JFL Lorena II. LTV 46%. Watchlist: nenhum ativo. Inadimplência nova: o fundo não informa. Retorno do fundo com rendimentos: -0,2% no mês, +4,4% em 2026 (IFIX -2,2%).",
+    "cerrado": null,
+    "advogado": "06 (CALIBRA): Comprar convicto não se sustenta: cobertura sem extraordinária 93,4%, distribuível projetado 0,85-0,95 contra 1,00, spread caiu de 1,9% para 0,9% sem explicação e o próprio alerta pede perguntar à Pátria. P/VP 0,907 ok; não é dividend trap.",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407802&cvm=true"
+    ]
+   },
    "atualizadoEm": "2026-12-29T16:52:17.959Z",
    "numeros": {
     "competencia": "2026-11-30",
@@ -1089,7 +1233,8 @@
     "preco": 89.12
    },
    "avisadoEm": "2026-12-29T16:53:52.023Z",
-   "avisadoAppEm": "2026-12-29T16:53:52.023Z"
+   "avisadoAppEm": "2026-12-29T16:53:52.023Z",
+   "analisadoEm": "2026-12-30T00:58:30.869Z"
   },
   {
    "id": "HGCR11-fii-2026-10",
@@ -1142,8 +1287,23 @@
     "No mês de outubro de 2026, o Fundo apresentou um resultado distribuível de R$ 1,07/cota, com impacto não recorrente de vendas e resgate antecipado de ativos, abaixo detalhados, e anunciou a distribuição de rendimentos de R$ 1,00/cota, a ser pago aos cotistas no dia 16 de novembro de 2026."
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "HGCR11-fii-2026-10",
+    "ticker": "HGCR11",
+    "data": "2026-12-29",
+    "revisao": "2026-12-29",
+    "veredito": "NEUTRO",
+    "manchete": "Out/26: R$ 1,07 de resultado, R$ 0,30 de lucro na venda de CRI; caixa sobe a 6,4% do PL",
+    "acao": "MANTER",
+    "resumoAviso": "HGCR11, outubro/2026: resultado distribuível R$ 1,07 por cota, com R$ 0,30 de ganho em vendas e resgate antecipado de CRI (Ecopark II, Premoaço, Logpar). Rendimento mantido em R$ 1,00 no 4T. Caixa subiu a 6,4%; sem ativo em watchlist; LTV 46%.",
+    "texto": "Relatório gerencial de out/2026 (id 1384727). Resultado distribuível R$ 1,07/cota (set: R$ 1,02) com impacto não recorrente de vendas e resgate antecipado; rendimento R$ 1,00 (pago 16/11), mantido no 4T26 pela desaceleração da inflação. Extraordinária R$ 0,30: recorrente R$ 0,77 (77% do pago); vendas do CRI Ecopark II (R$ 36,1 mi, lucro R$ 0,10), Premoaço CDI (R$ 6,7 mi, lucro R$ 0,01), resgate do CRI Logpar (lucro R$ 0,05) e redução de GARE11 (R$ 8,8 mi, prejuízo caixa R$ 0,03). Reserva R$ 0,67 + inflação acruada R$ 0,90 = R$ 1,57 (set: R$ 1,86). VP R$ 98,65, cota R$ 92,69, P/VP 0,94. Alocação caiu a 93,6% do PL (caixa 6,4%); CRI e OE 86,7% a IPCA+10,0% (17,5% nominal), prazo 3,6 anos, spread 1,9%; IPCA 81,4%, CDI 16,1%. 42 CRI + 4 OE. LTV médio subiu de 43% para 46% (saída de ativos de LTV baixo; motivo não informado). Watchlist: nenhum ativo. Inadimplência nova: o fundo não informa. Atenção: sem a extraordinária o resultado fica abaixo do rendimento.",
+    "cerrado": null,
+    "advogado": "06 (CALIBRA): Distribuível R$ 1,07 com R$ 0,30 extraordinário (recorrente ~0,77); LTV de 43% para 46%; saíram papéis de taxa alta. Prepara a compressão de spread de novembro.",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1384727&cvm=true"
+    ]
+   },
    "atualizadoEm": "2026-12-29T16:52:17.959Z",
    "numeros": {
     "competencia": "2026-10-30",
@@ -1158,7 +1318,8 @@
     "preco": 89.12
    },
    "avisadoEm": "2026-12-29T16:53:51.870Z",
-   "avisadoAppEm": "2026-12-29T16:53:51.870Z"
+   "avisadoAppEm": "2026-12-29T16:53:51.870Z",
+   "analisadoEm": "2026-12-30T00:58:30.869Z"
   },
   {
    "id": "HGCR11-fii-2026-09",
@@ -1220,8 +1381,23 @@
     "No mês de setembro de 2026, o Fundo apresentou um resultado distribuível de R$ 1,02/cota, com impacto não recorrente de vendas de ativos e de recebimento de prêmio, abaixo detalhados, e anunciou a distribuição de rendimentos de R$ 1,00/cota, a ser pago aos cotistas no dia 15 de outubro de 2026."
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "HGCR11-fii-2026-09",
+    "ticker": "HGCR11",
+    "data": "2026-12-29",
+    "revisao": "2026-12-29",
+    "veredito": "NEUTRO",
+    "manchete": "Set/26: resultado de R$ 1,02 com R$ 0,20 de reconhecimento de inflação por venda e recompra de CRI",
+    "acao": "MANTER",
+    "resumoAviso": "HGCR11, setembro/2026: resultado distribuível R$ 1,02 por cota, ajudado por R$ 0,20 de receita extraordinária (venda e recompra do CRI Almeida Jr. para reconhecer inflação acruada). Rendimento R$ 1,00 mantido no 4T. Sem ativo em watchlist; P/VP 0,96; LTV 43%.",
+    "texto": "Relatório gerencial de set/2026 (id 1348101). Resultado distribuível R$ 1,02/cota (ago: R$ 0,89) com 'impacto não recorrente de vendas de ativos e de recebimento de prêmio'; rendimento R$ 1,00 (pago 15/10), mantido para o trimestre 'em função da desaceleração da inflação'. Extraordinária R$ 0,20: sem ela o recorrente é R$ 0,82 (82% do pago). A gestão vendeu e recomprou o CRI Almeida Jr. Série I (R$ 27,5 mi) 'para reconhecimento de correção monetária acruada' de R$ 0,20/cota, o que explica a queda da inflação acruada de R$ 1,58 para R$ 1,25 (reserva R$ 0,61 + R$ 1,25 = R$ 1,86, contra R$ 2,16). Vendas: FII Estoque Centro-Oeste (R$ 6,1 mi) e CRI Globo (R$ 5,0 mi), prejuízo de R$ 0,03; CRI Brookfield PDC inteiro (R$ 5,4 mi); GARE11 (R$ 6,7 mi, prejuízo caixa R$ 0,03). VP R$ 98,63, cota R$ 94,85, P/VP 0,96. Carteira: 45 CRI + 4 OE, 90,9% a IPCA+9,7% (16,2% nominal), spread 2,0%; IPCA 81,5%, CDI 15,9%, IGP-M 0,4%. LTV 43%. Watchlist: nenhum ativo. Inadimplência nova: o fundo não informa.",
+    "cerrado": null,
+    "advogado": "06 (CALIBRA): Distribuível de R$ 1,02 só pela extraordinária de R$ 0,20 (inflação acruada do Almeida Jr., não caixa). Recorrente ~R$ 0,82. Não tratar como renda.",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1348101&cvm=true"
+    ]
+   },
    "atualizadoEm": "2026-12-29T16:52:17.959Z",
    "numeros": {
     "competencia": "2026-09-30",
@@ -1236,7 +1412,8 @@
     "preco": 89.12
    },
    "avisadoEm": "2026-12-29T16:53:51.691Z",
-   "avisadoAppEm": "2026-12-29T16:53:51.691Z"
+   "avisadoAppEm": "2026-12-29T16:53:51.691Z",
+   "analisadoEm": "2026-12-30T00:58:30.869Z"
   },
   {
    "id": "HGCR11-fii-2026-08",
@@ -1289,8 +1466,23 @@
     "HGCR11 – High Grade Misto (Inflação e CDI +)"
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "HGCR11-fii-2026-08",
+    "ticker": "HGCR11",
+    "data": "2026-12-29",
+    "revisao": "2026-12-29",
+    "veredito": "NEUTRO",
+    "manchete": "Ago/26: resultado cai a R$ 0,89 (inflação menor) e o fundo troca IPCA por CDI",
+    "acao": "MANTER",
+    "resumoAviso": "HGCR11, agosto/2026: resultado distribuível R$ 0,89 por cota, abaixo dos R$ 1,00 pagos, pela inflação menor. A gestão aumentou a posição em CRI de CDI, que agora é 16% da carteira, e o relatório informa que não há ativo em watchlist. P/VP 0,97, LTV 43%.",
+    "texto": "Relatório gerencial de ago/2026 (id 1316896). Resultado distribuível R$ 0,89/cota (jul: R$ 1,02), 'impactado principalmente pela desaceleração da inflação', contra R$ 1,00 pagos (pago 15/09): cobertura 89%, extraordinária -R$ 0,01. Reserva R$ 0,58 + inflação acruada R$ 1,58 = R$ 2,16 (jul: R$ 2,31): a folga caiu R$ 0,15. VP R$ 97,84, cota R$ 95,30, P/VP 0,97. Carteira: 44 CRI + 4 OE, 90,8% a IPCA+10,1% (16,6% nominal), prazo 3,6 anos, spread 2,0%; IPCA 81,1%, CDI 16,5% (CDI+2,8%), pré 2,3%. Movimentos: +R$ 20,6 mi Iguatemi Fortaleza Mez. (CDI+1,5%), +R$ 9,2 mi Natural One (CDI+2,2%) e posição nova de R$ 5,4 mi no CRI Brookfield PDC (CDI+2,00%); a gestão diz que quer mais CDI ou pré 'nos próximos meses' para elevar o carrego. LTV 43%. Watchlist: nenhum ativo. Volume R$ 3,5 mi/dia. Inadimplência nova: o fundo não informa.",
+    "cerrado": null,
+    "advogado": "06 (CONFIRMA): Distribuível R$ 0,89 contra R$ 1,00 (89%), coberto pela reserva. Sinal amarelo discreto.",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1316896&cvm=true"
+    ]
+   },
    "atualizadoEm": "2026-12-29T16:52:17.959Z",
    "numeros": {
     "competencia": "2026-08-31",
@@ -1305,7 +1497,8 @@
     "preco": 89.12
    },
    "avisadoEm": "2026-12-29T16:53:51.518Z",
-   "avisadoAppEm": "2026-12-29T16:53:51.518Z"
+   "avisadoAppEm": "2026-12-29T16:53:51.518Z",
+   "analisadoEm": "2026-12-30T00:58:30.869Z"
   },
   {
    "id": "HGCR11-fii-2026-07",
@@ -1358,8 +1551,23 @@
     "Entre os fundos de papel, CRIs (-0,0%) e FoFs (-0,8%) tiveram contribuição marginal."
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "HGCR11-fii-2026-07",
+    "ticker": "HGCR11",
+    "data": "2026-12-29",
+    "revisao": "2026-12-29",
+    "veredito": "POSITIVO",
+    "manchete": "Jul/26: rendimento sobe para R$ 1,00 com resultado de R$ 1,02 e LTV em 43%",
+    "acao": "MANTER",
+    "resumoAviso": "HGCR11, julho/2026: o rendimento subiu para R$ 1,00 por cota, com resultado distribuível de R$ 1,02. A gestão prevê manter o nível no trimestre. P/VP 0,97; spread médio de 2,0%; LTV 43%. Sem ativo novo em watchlist.",
+    "texto": "Relatório gerencial de jul/2026 (id 1287331). Resultado distribuível R$ 1,02/cota (jun: R$ 1,10), rendimento R$ 1,00 (pago 14/08), alta de R$ 0,05 frente aos R$ 0,95 vigentes desde janeiro: cobertura 102%, extraordinária -R$ 0,04 (venda parcial do CRI GPA RBVA, R$ 5,5 mi, com prejuízo de R$ 0,04/cota). Gestão prevê manter R$ 1,00 no trimestre e potencial de aumento no 4T26. Reserva R$ 0,69 + inflação acruada R$ 1,62 = R$ 2,31 (jun: R$ 2,27). VP R$ 97,40 (mínimo da série), cota R$ 94,08, P/VP 0,97. Carteira: 44 CRI + 4 OE, 89,1% a IPCA+10,4% (16,2% nominal), prazo 3,6 anos, spread 2,0%; IPCA 83,1% (IPCA+10,2%), CDI 14,4% (CDI+3,0%). LTV médio 43% (jun: 44%). Cotistas 104.221. Volume R$ 2,5 mi/dia (mínimo da série). Watchlist: nada novo. Inadimplência nova: o fundo não informa.",
+    "cerrado": null,
+    "advogado": "06 (CONFIRMA): Rendimento sobe a R$ 1,00 com IPCA desacelerando: aumento exigia cautela, mas a reserva cobre.",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1287331&cvm=true"
+    ]
+   },
    "atualizadoEm": "2026-12-29T16:52:17.959Z",
    "numeros": {
     "competencia": "2026-07-31",
@@ -1374,7 +1582,8 @@
     "preco": 89.12
    },
    "avisadoEm": "2026-12-29T16:53:51.363Z",
-   "avisadoAppEm": "2026-12-29T16:53:51.363Z"
+   "avisadoAppEm": "2026-12-29T16:53:51.363Z",
+   "analisadoEm": "2026-12-30T00:58:30.869Z"
   },
   {
    "id": "HGCR11-fii-2026-06",
@@ -1436,8 +1645,23 @@
     "No mês de junho de 2026, o Fundo apresentou um resultado distribuível de R$ 1,10/cota, e manteve a distribuição dos rendimentos no valor de R$ 0,95/cota, a ser pago aos cotistas no dia 14 de julho de 2026, em linha com o informado no relatório de janeiro de 2026."
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "HGCR11-fii-2026-06",
+    "ticker": "HGCR11",
+    "data": "2026-12-29",
+    "revisao": "2026-12-29",
+    "veredito": "POSITIVO",
+    "manchete": "Jun/26: resultado de R$ 1,10 e gestão anuncia rendimento de R$ 1,00 no próximo trimestre",
+    "acao": "MANTER",
+    "resumoAviso": "HGCR11, junho/2026: resultado distribuível de R$ 1,10 por cota. Com o resultado acumulado, a gestão projeta subir o rendimento de R$ 0,95 para R$ 1,00 no trimestre seguinte. Cota recuou a R$ 91,86 (P/VP 0,94). Carteira com 14,2% em CDI; LTV 44%.",
+    "texto": "Relatório gerencial de jun/2026 (id 1246185). Resultado distribuível R$ 1,10/cota (mai: R$ 0,92) contra R$ 0,95 pagos (pago 14/07): cobertura 116%, com extraordinária de R$ 0,08. Reserva R$ 0,67 + inflação acruada R$ 1,60 = R$ 2,27 (mai: R$ 2,09). A gestão projeta elevar a distribuição a R$ 1,00 no próximo trimestre, com potencial de novo aumento no 4T26. VP R$ 97,47 (-R$ 1,00 no mês), cota R$ 91,86, P/VP 0,94: o preço caiu 5,8% no mês. Carteira: 44 CRI + 4 OE, 89,6% a IPCA+10,4% (16,2% nominal), prazo 3,7 anos, spread 1,8% (era 1,4%); IPCA 83,3% (IPCA+10,1%), CDI 14,2% (CDI+3,5%). Aumento de R$ 16 mi no CRI Union (CDI+1,70%). LTV médio 44%. Watchlist: nada novo. O spread mais alto e o VP menor indicam marcação a mercado mais barata, não perda de crédito declarada. Inadimplência nova: o fundo não informa.",
+    "cerrado": null,
+    "advogado": "06 (CONFIRMA): Distribuível de R$ 1,10 inclui R$ 0,08 extraordinário; P/VP 0,94. Sem alerta novo.",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1246185&cvm=true"
+    ]
+   },
    "atualizadoEm": "2026-12-29T16:52:17.959Z",
    "numeros": {
     "competencia": "2026-06-30",
@@ -1452,7 +1676,8 @@
     "preco": 89.12
    },
    "avisadoEm": "2026-12-29T16:53:51.212Z",
-   "avisadoAppEm": "2026-12-29T16:53:51.212Z"
+   "avisadoAppEm": "2026-12-29T16:53:51.212Z",
+   "analisadoEm": "2026-12-30T00:58:30.869Z"
   },
   {
    "id": "HGCR11-fii-2026-05",
@@ -1505,8 +1730,23 @@
     "No mês de maio de 2026, o Fundo apresentou um resultado distribuível de R$ 0,92/cota, e manteve a distribuição dos rendimentos no valor de R$ 0,95/cota, a ser pago aos cotistas no dia 15 de junho de 2026, em linha com o informado no relatório de janeiro de 2026."
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "HGCR11-fii-2026-05",
+    "ticker": "HGCR11",
+    "data": "2026-12-29",
+    "revisao": "2026-12-29",
+    "veredito": "NEUTRO",
+    "manchete": "Mai/26: resultado R$ 0,92 abaixo dos R$ 0,95; CRI Quota encerrado com prejuízo de R$ 0,59 por cota",
+    "acao": "MANTER",
+    "resumoAviso": "HGCR11, maio/2026: resultado distribuível R$ 0,92 por cota, rendimento mantido em R$ 0,95. O imóvel do CRI Quota foi vendido por R$ 72,4 mi líquidos; o prejuízo acumulado foi de R$ 9,1 mi (R$ 0,59 por cota), com reversão estimada no 2T27. Carteira com 45 CRI e 4 OE; LTV 44%.",
+    "texto": "Relatório gerencial de mai/2026 (id 1218341). Resultado distribuível R$ 0,92/cota (abr: R$ 0,98), rendimento R$ 0,95 (pago 15/06): cobertura 97%; extraordinária -R$ 0,07. Reserva R$ 0,52 + inflação acruada R$ 1,57 = R$ 2,09 (abr: R$ 1,79). VP R$ 98,47, cota R$ 97,49, P/VP 0,99. Carteira: 45 CRI + 4 OE, 89,8% a IPCA+9,5% (15,5% nominal), prazo 3,7 anos, spread 1,4%; IPCA 83,9%, CDI 13,6% (CDI+3,6%), pré 2,4%. Novas operações: R$ 15 mi no FII Estoque Centro-Oeste (CDI+3,50%, OE) e R$ 3 mi no CRI BR Properties (CDI+1,40%). Evento de crédito: encerrou-se o CRI Quota (inadimplente desde abr/25) com a escritura de venda do imóvel em mai; o FII Corporate Chucri recebeu R$ 72,4 mi líquidos (total R$ 76,4 mi com o sinal), prejuízo acumulado R$ 9,1 mi (R$ 0,59/cota), distribuições do FII dedicado condicionadas à reversão estimada para o 2T27. LTV 44%. Watchlist do mês: trecho não localizado na extração.",
+    "cerrado": null,
+    "advogado": "06 (CONFIRMA): Perda de R$ 0,59/cota no CRI Quota; reversão no 2T27 é estimativa da gestora. Watchlist do mês não foi localizada na extração: lacuna de leitura.",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1218341&cvm=true"
+    ]
+   },
    "atualizadoEm": "2026-12-29T16:52:17.959Z",
    "numeros": {
     "competencia": "2026-05-29",
@@ -1521,7 +1761,8 @@
     "preco": 89.12
    },
    "avisadoEm": "2026-12-29T16:53:51.039Z",
-   "avisadoAppEm": "2026-12-29T16:53:51.039Z"
+   "avisadoAppEm": "2026-12-29T16:53:51.039Z",
+   "analisadoEm": "2026-12-30T00:58:30.869Z"
   },
   {
    "id": "HGCR11-fii-2026-04",
@@ -1574,8 +1815,23 @@
     "Setorialmente, os Fundos de CRIs lideraram as altas, com valorização de 2,1%."
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "HGCR11-fii-2026-04",
+    "ticker": "HGCR11",
+    "data": "2026-12-29",
+    "revisao": "2026-12-29",
+    "veredito": "NEUTRO",
+    "manchete": "Abr/26: R$ 0,98 de resultado e reserva de inflação acruada sobe a R$ 1,24",
+    "acao": "MANTER",
+    "resumoAviso": "HGCR11, abril/2026: resultado distribuível R$ 0,98 por cota, rendimento mantido em R$ 0,95. A gestão comprou R$ 79,5 mi do CRI Mega Moda a IPCA+8,90%. Cota passou do VP (P/VP 1,01). LTV 44%, sem alerta novo.",
+    "texto": "Relatório gerencial de abr/2026 (id 1189521). Resultado distribuível R$ 0,98/cota (igual a mar) contra R$ 0,95 pagos (pago 15/05): cobertura 103%, extraordinária -R$ 0,00. Reserva R$ 0,55 + inflação acruada R$ 1,24 = R$ 1,79 (mar: R$ 1,58): a inflação acruada cresceu R$ 0,18. VP R$ 98,67, cota R$ 99,68, **P/VP 1,01** (o único mês da série acima de 1,00). Carteira: 44 CRI + 3 OE, 88,8% a IPCA+9,3% (15,3% nominal), prazo 3,7 anos, spread 1,4%; IPCA 84,9%, CDI 12,5% (CDI+3,1%). Movimentação: +R$ 79,5 mi no CRI Mega Moda a IPCA+8,90% (hoje o maior devedor do fundo) e +R$ 7,7 mi no JFL Lorena II a IPCA+10,51%. LTV médio 44%. Watchlist: nada novo. Volume R$ 3,4 mi/dia. Inadimplência nova: o fundo não informa. Risco: concentração crescente no Mega Moda.",
+    "cerrado": null,
+    "advogado": "06 (CONFIRMA): P/VP 1,01: mês em que a trava de Papel teria barrado aporte. Compra de R$ 79,5 mi do Mega Moda eleva concentração em devedor que depois foi à assembleia.",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1189521&cvm=true"
+    ]
+   },
    "atualizadoEm": "2026-12-29T16:52:17.959Z",
    "numeros": {
     "competencia": "2026-04-30",
@@ -1590,7 +1846,8 @@
     "preco": 89.12
    },
    "avisadoEm": "2026-12-29T16:53:50.860Z",
-   "avisadoAppEm": "2026-12-29T16:53:50.860Z"
+   "avisadoAppEm": "2026-12-29T16:53:50.860Z",
+   "analisadoEm": "2026-12-30T00:58:30.869Z"
   },
   {
    "id": "HGCR11-fii-2026-03",
@@ -1652,8 +1909,23 @@
     "No mês de março de 2026, o Fundo apresentou um resultado distribuível de R$ 0,98/cota, valor que serviu de base para a distribuição dos rendimentos no valor de R$ 0,95/cota, pago aos cotistas no dia 15 de abril de 2026."
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "HGCR11-fii-2026-03",
+    "ticker": "HGCR11",
+    "data": "2026-12-29",
+    "revisao": "2026-12-29",
+    "veredito": "NEUTRO",
+    "manchete": "Mar/26: resultado R$ 0,98 cobre os R$ 0,95; extraordinária de R$ 0,12",
+    "acao": "MANTER",
+    "resumoAviso": "HGCR11, março/2026: resultado distribuível R$ 0,98 por cota para rendimento de R$ 0,95, com R$ 0,12 de receita extraordinária. Carteira em 98% do PL, 44 CRI e 3 operações estruturadas, LTV 44%. Sem inadimplência nova; P/VP 0,99.",
+    "texto": "Relatório gerencial de mar/2026 (id 1166275). Resultado distribuível R$ 0,98/cota (fev: R$ 0,89), rendimento R$ 0,95 (pago 15/04): cobertura 103%, mas R$ 0,12 é receita extraordinária; sem ela R$ 0,86 (91%). Reserva R$ 0,52 + inflação acruada R$ 1,06 = R$ 1,58 (fev: R$ 1,51). VP R$ 98,65, cota R$ 97,96, P/VP 0,99. Carteira: 44 CRI + 3 OE, 89,1% do PL a IPCA+9,3% (15,4% nominal), prazo 3,7 anos, spread 1,4%; IPCA 84,5% (IPCA+9,0%), CDI 13,0% (CDI+3,8%), pré 2,4%, IGP-M 0,1%. FII 8,9% do PL a IPCA+13,3%. Caixa 2,0%. LTV médio 44%. Watchlist: nada novo. Volume R$ 3,9 mi/dia. Inadimplência nova: o fundo não informa. A mudança no mês é a entrada em operações novas (3 OE contra 2).",
+    "cerrado": null,
+    "advogado": "06 (CONFIRMA): Cobertura de 103% depende de R$ 0,12 extraordinário; sem ele, 91%. O parecer já diz isso.",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1166275&cvm=true"
+    ]
+   },
    "atualizadoEm": "2026-12-29T16:52:17.959Z",
    "numeros": {
     "competencia": "2026-03-31",
@@ -1668,7 +1940,8 @@
     "preco": 89.12
    },
    "avisadoEm": "2026-12-29T16:53:50.698Z",
-   "avisadoAppEm": "2026-12-29T16:53:50.698Z"
+   "avisadoAppEm": "2026-12-29T16:53:50.698Z",
+   "analisadoEm": "2026-12-30T00:58:30.869Z"
   },
   {
    "id": "HGCR11-fii-2026-02",
@@ -1723,8 +1996,23 @@
    "sinais": [
     "cota negociando mais de 10% abaixo do patrimonial"
    ],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "HGCR11-fii-2026-02",
+    "ticker": "HGCR11",
+    "data": "2026-12-29",
+    "revisao": "2026-12-29",
+    "veredito": "NEUTRO",
+    "manchete": "Fev/26: resultado R$ 0,89 contra R$ 0,95 pagos; carteira 100% alocada",
+    "acao": "MANTER",
+    "resumoAviso": "HGCR11, fevereiro/2026: resultado distribuível R$ 0,89 por cota, abaixo dos R$ 0,95 pagos (cobertura de 94%). A carteira subiu para 91,2% em CRI, com mais CDI (14%). Reserva somada e inflação acruada em R$ 1,51. P/VP 0,98. Sem alerta de crédito.",
+    "texto": "Relatório gerencial de fev/2026 (id 1137655). Resultado distribuível R$ 0,89/cota (jan: R$ 0,75) contra rendimento R$ 0,95: cobertura 94% (jan: 79%); extraordinária R$ 0,01. A gestão diz que R$ 0,95 'pode ser mantido no 1º semestre, desde que sustentável'. Reserva R$ 0,49 + inflação acruada R$ 1,03 = R$ 1,51 (jan: R$ 1,42). VP R$ 99,58 (máximo da série), cota R$ 97,95, P/VP 0,98. Carteira: 40 CRI + 2 OE, 91,2% do PL a IPCA+9,1% (14,5% nominal), prazo 3,7 anos, spread 1,4%; IPCA 84%, CDI 14% (CDI+3,8%), pré 2,4%. Caixa de -0,1% do PL por descasamento da provisão de rendimentos, a ser ajustado em março. LTV médio 44%. Watchlist: nada novo. Volume R$ 3,8 mi/dia (jan: R$ 3,5 mi). Inadimplência nova: o fundo não informa.",
+    "cerrado": null,
+    "advogado": "06 (CONFIRMA): Cobertura de 94%; fundo alocado, mais CDI (14%). Sem alerta de crédito.",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1137655&cvm=true"
+    ]
+   },
    "atualizadoEm": "2026-12-29T16:52:17.959Z",
    "numeros": {
     "competencia": "2026-02-27",
@@ -1739,7 +2027,8 @@
     "preco": 89.12
    },
    "avisadoEm": "2026-12-29T16:53:50.506Z",
-   "avisadoAppEm": "2026-12-29T16:53:50.506Z"
+   "avisadoAppEm": "2026-12-29T16:53:50.506Z",
+   "analisadoEm": "2026-12-30T00:58:30.869Z"
   },
   {
    "id": "HGCR11-fii-2026-01",
@@ -1792,8 +2081,23 @@
     "No front interno, o IPCA de dezembro trouxe o alívio aguardado: a inflação encerrou 2025 em 4,26%, dentro da meta."
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "HGCR11-fii-2026-01",
+    "ticker": "HGCR11",
+    "data": "2026-12-29",
+    "revisao": "2026-12-29",
+    "veredito": "NEUTRO",
+    "manchete": "Jan/26: rendimento cai de R$ 1,00 para R$ 0,95; resultado de R$ 0,75 sem extraordinária",
+    "acao": "MANTER",
+    "resumoAviso": "HGCR11, janeiro/2026: o rendimento caiu de R$ 1,00 para R$ 0,95 por cota (guidance mantido em R$ 0,95). Resultado distribuível R$ 0,75, sem receita extraordinária; a reserva cobriu a diferença. IPCA 87% e CDI 10% da carteira, LTV 44%. Sem alerta de crédito novo.",
+    "texto": "Relatório gerencial de jan/2026 (id 1119129). Resultado distribuível R$ 0,75/cota (dez: R$ 1,13) contra rendimento de R$ 0,95 (dez: R$ 1,00): a gestão cortou R$ 0,05 e projeta manter R$ 0,95 'sujeito a redução se a desaceleração da inflação se intensificar'. Receita extraordinária R$ 0,00; cobertura do mês 79%. Reserva R$ 0,54 + inflação acruada R$ 0,87 = R$ 1,42 (dez: R$ 1,56). VP R$ 98,43 (+0,03), cota R$ 98,86, P/VP 1,00. Carteira: 39 CRI + 1 OE, 88,2% do PL a IPCA+9,3% (13,6% nominal), prazo 3,5 anos, spread 1,6%; IPCA 87%, CDI 10%, pré 2%; FII 9,2%; caixa 2,6%. LTV médio 44% (dez: 45%). Watchlist: nada novo; o relatório segue explicando o CRI Quota (execução e venda do imóvel). Cotistas 103.592. Inadimplência nova: o fundo não informa.",
+    "cerrado": null,
+    "advogado": "06 (CONFIRMA): Corte para R$ 0,95 com resultado de R$ 0,75 (cobertura 79%): primeiro sinal de pressão na renda, coberto por reserva.",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1119129&cvm=true"
+    ]
+   },
    "atualizadoEm": "2026-12-29T16:52:17.959Z",
    "numeros": {
     "competencia": "2026-01-30",
@@ -1808,7 +2112,8 @@
     "preco": 89.12
    },
    "avisadoEm": "2026-12-29T16:53:50.331Z",
-   "avisadoAppEm": "2026-12-29T16:53:50.331Z"
+   "avisadoAppEm": "2026-12-29T16:53:50.331Z",
+   "analisadoEm": "2026-12-30T00:58:30.869Z"
   },
   {
    "id": "HGCR11-fii-2025-12",
@@ -1870,8 +2175,23 @@
     "Considerando o resultado distribuído, o Fundo encerrou o mês com resultado acumulado no valor de R$ 0,75/cota (vs."
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "HGCR11-fii-2025-12",
+    "ticker": "HGCR11",
+    "data": "2026-12-29",
+    "revisao": "2026-12-29",
+    "veredito": "NEUTRO",
+    "manchete": "Dez/25: resultado de R$ 1,13 vem de venda de CRI; gestão revisa o guidance",
+    "acao": "MANTER",
+    "resumoAviso": "HGCR11, relatório de dezembro/2025: resultado distribuível R$ 1,13 por cota e rendimento de R$ 1,00. Parte do resultado veio de venda de CRI (R$ 0,37 de receita extraordinária). Gestão colocou o guidance sob reavaliação por causa da inflação menor. LTV médio 45%; CRI Quota segue em recuperação. Sem ação.",
+    "texto": "Relatório gerencial de dez/2025 (Fundos.NET 1091252). Resultado distribuível R$ 1,13/cota, rendimento R$ 1,00 (pago em 15/01/2026); VP R$ 98,40, cota R$ 98,01, P/VP 1,00. Carteira: 40 CRI e 1 operação estruturada, 86,2% do PL em CRI e OE a IPCA+9,2% (14,1% nominal), prazo médio 3,6 anos, spread 1,4%; IPCA 90%, CDI 9%, pré 1%, IGP-M 0,1%; FII 9,3%, caixa 4,5%. LTV médio ponderado 45%. Receita extraordinária R$ 0,37/cota: venda dos CRI GPA (R$ 0,47), prêmios (R$ 0,03), contra perda de R$ 0,16 na venda do FII GAME11. Reserva R$ 0,75 + inflação acruada R$ 0,81 = R$ 1,56 (nov: R$ 1,69). Watchlist: CRI Quota (inadimplente desde abr/25) com contrato de venda do imóvel por R$ 100 mi, sinal de 5% recebido. A gestão disse que o guidance está sob reavaliação pela desaceleração da inflação. Sem relatório anterior na série para comparar o rendimento, que era R$ 1,00. Cobertura recorrente (sem extraordinária) = R$ 0,76 contra R$ 1,00: o mês é fraco por baixo.",
+    "cerrado": null,
+    "advogado": "06 (CONFIRMA): Resultado de R$ 1,13 veio de venda de CRI (R$ 0,37 extraordinário); recorrente de R$ 0,76 contra R$ 1,00 pago é fraco. Série antiga.",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1091252&cvm=true"
+    ]
+   },
    "atualizadoEm": "2026-12-29T16:52:17.959Z",
    "numeros": {
     "competencia": "2025-12-31",
@@ -1886,7 +2206,8 @@
     "preco": 89.12
    },
    "avisadoEm": "2026-12-29T16:53:50.152Z",
-   "avisadoAppEm": "2026-12-29T16:53:50.152Z"
+   "avisadoAppEm": "2026-12-29T16:53:50.152Z",
+   "analisadoEm": "2026-12-30T00:58:30.869Z"
   },
   {
    "id": "BBDC3-com-1605223",
@@ -1923,10 +2244,26 @@
     "O Secretário esclareceu que os conselheiros Alexandre e Maurício: i) cumprirão os respectivos mandatos em curso de 2 (dois) anos, estendido até a posse dos novos conselheiros que serão eleitos na Assembleia Geral Ordinária de 2028;"
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "BBDC3-com-1605223",
+    "ticker": "BBDC3",
+    "data": "2026-12-29",
+    "revisao": "2026-12-29",
+    "veredito": "NEUTRO",
+    "manchete": "Bradesco: Trabuco deixa o conselho; Gluher assume a presidencia",
+    "acao": "MANTER",
+    "resumoAviso": "A ata de 18/12 registra a renuncia de Trabuco a presidencia do conselho do Bradesco. Alexandre Gluher assume e Mauricio Machado de Minas vira vice, ambos ate a AGO de 2028. Os comites foram reorganizados e o CEO continua. Sucessao ordenada, sem efeito direto no lucro.",
+    "texto": "O QUE ACONTECEU: ata do CA de 18/12 registra a renuncia de Luiz Carlos Trabuco Cappi a presidencia do conselho e a todos os cargos no grupo (carta de 18/12). Alexandre Gluher (vice) assume a presidencia; Mauricio Machado de Minas e o novo vice; mandatos ate a posse dos eleitos na AGO de 2028. Reorganizacao dos comites de Nomeacao e Sucessao, Remuneracao, Estrategico, Integridade e Sustentabilidade; Risco e Auditoria inalterados. A ata cita as novas funcoes de Trabuco como Ministro da Fazenda. BOM OU RUIM: neutro; sucessao estatutaria sem vacancia, CEO Marcelo Noronha segue. INFLUENCIA: governanca, nao numero; conflito de interesse e perda de experiencia no conselho durante o turnaround (ROAE 15,6%, inadimplencia 4,6%), sem acusar ninguem. 7 renuncias de diretores entre 26/06 e 03/12 ja estao no dossie. Gatilho: mudanca de CEO ou da diretoria. Posicao: MANTER BBDC3, compra gradual, teto 3,5%. Limite: sem pdf_oficial.py neste PC; usei o texto extraido.",
+    "cerrado": null,
+    "advogado": "06 (CONFIRMA): Sucessão ordenada, mas o ex-presidente do conselho agora é Ministro da Fazenda (mesma pasta que indicou o presidente do BB): conflito regulatório de contexto. As 7 renúncias de diretoria pesam mais. Vigiar CEO.",
+    "fontes": [
+     "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605223"
+    ]
+   },
    "avisadoEm": "2026-12-29T16:53:52.196Z",
-   "avisadoAppEm": "2026-12-29T16:53:52.196Z"
+   "avisadoAppEm": "2026-12-29T16:53:52.196Z",
+   "analisadoEm": "2026-12-30T00:58:30.869Z"
   },
   {
    "id": "BTLG11-com-1421822",
@@ -1965,10 +2302,26 @@
     "O preço da aquisição será determinado com base em Cap Rate de 9,00% a.a., aplicado sobre a receita mensal nominal de locação projetada dos Imóveis, no montante de R$ 5.990.748,59 (cinco milhões, novecentos e noventa mil, setecentos e quarenta e oito reais e cinquenta e nove centavos), definida…"
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "BTLG11-com-1421822",
+    "ticker": "BTLG11",
+    "data": "2026-12-29",
+    "revisao": "2026-12-29",
+    "veredito": "NEUTRO",
+    "manchete": "BTLG11: consulta retificada tira a mudança de regulamento e adia o voto para 28/01/2027; compra de 2 galpões do grupo BTG segue",
+    "acao": "SEGUIR APORTANDO PELO MOTOR",
+    "resumoAviso": "O BTLG11 retirou da votação a mudança do regulamento (capital de R$ 30 bi e garantia real). Fica só a compra de 2 galpões AAA do grupo BTG por R$ 798,5 mi, 6,7% abaixo do laudo, com cap rate de 9%. Votos agora vão até 28/01/2027. Há conflito de interesses declarado, dosado por laudo e ajuste de preço em 24 meses. Não há mudança no plano de aporte.",
+    "texto": "A administradora retificou a consulta formal (FNET 1421822, 28/12/2026): o item 1 (regulamento) foi excluído e o prazo de votos foi prorrogado de 28/12/2026 para 28/01/2027; resultado em até 8 dias. Resta a compra de Guarulhos (86,35%, 72,65% da receita) e Log Londrina (27,35%), 157,6 mil m² de ABL, inquilinos Mercado Livre, 3Corações e Magalu, de vendedora do grupo da administradora e gestora (conflito potencial, Res. CVM 175). Preço R$ 798,51 mi = cap 9,00% sobre locação projetada de R$ 5,99 mi/mês, 6,72% abaixo do laudo Cushman (R$ 856,05 mi). Pagamento: R$ 558,96 mi à vista e R$ 239,55 mi em até 24 meses com IPCA e Ajuste de Preço se a locação vigente no mês 24 ficar abaixo da projetada; carências das revisionais ficam com o vendedor. Yield médio estimado pelo administrador: 13,05% a.a. até quitar o prazo. Conta do Rota: R$ 71,9 mi/ano, cerca de R$ 0,92 por cota por ano, e 12,9% sobre o desembolso inicial, perto da Selic de 13,75%: o ganho vem do IPCA e do fim do diferimento, não de salto de renda. O Mercado Livre iria a cerca de 19% da receita (concentração). A cota de R$ 98,60 está a 0,93 do VP. Não confirmado: quórum, origem do dinheiro (o texto não cita emissão nem dívida), locação vigente hoje. O conflito é risco real, mas dosado por laudo independente, cap de mercado e ajuste de preço: calibra, não bloqueia. Nada muda no teto nem no motor.",
+    "cerrado": null,
+    "advogado": "06 (CALIBRA): Conflito real: o vendedor do grupo BTG projeta a locação do cap rate de 9%. Retorno de 12,9% sobre o caixa é ~Selic, neutro, não acretivo. Fonte do caixa desconhecida; ML a 19%; soma com HGLG11 no teto setorial. Aguardar voto de 28/01.",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1421822"
+    ]
+   },
    "avisadoEm": "2026-12-28T22:19:55.345Z",
-   "avisadoAppEm": "2026-12-28T22:19:55.345Z"
+   "avisadoAppEm": "2026-12-28T22:19:55.345Z",
+   "analisadoEm": "2026-12-30T00:58:30.869Z"
   },
   {
    "id": "BBAS3-com-1605054",
@@ -2007,10 +2360,26 @@
     "DE PREVIDÊNCIA COMPLEMENTAR (EFPC) – aprovou o planejamento da auditoria das atividades das EFPC que administram planos de benefícios previdenciários patrocinados pelo BB para o exercício 2027."
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "BBAS3-com-1605054",
+    "ticker": "BBAS3",
+    "data": "2026-12-29",
+    "revisao": "2026-12-29",
+    "veredito": "NEUTRO",
+    "manchete": "Ata do CA do BB de 16/12: so governanca de rotina",
+    "acao": "MANTER",
+    "resumoAviso": "O extrato da ata do Conselho do BB de 16/12 trata de politicas internas, planos de trabalho dos comites para 2027 e reeleicao de um membro do comite de sustentabilidade. Nada sobre dividendo, capital, agro ou troca de presidente. Sem efeito na tese.",
+    "texto": "O QUE ACONTECEU: extrato da ata extraordinaria do CA de 16/12/2026 (2026/40): aprovou politica de qualidade das informacoes, revisao de compliance, partes relacionadas, negociacao de valores mobiliarios, politicas gerais, planos de trabalho 2027 dos comites, reeleicao de membro do Cosem e tomou conhecimento do programa global de sancoes. BOM OU RUIM: neutro, rotina de governanca. INFLUENCIA: nada em resultado, capital, dividendo ou tese. Tarciana Medeiros consta como conselheira presente, sem ato de troca na ata. Posicao: MANTER a leitura (AGUARDAR BBAS3, teto 1%).",
+    "cerrado": null,
+    "advogado": "06 (CONFIRMA): Ata de rotina de governança. Pequena divergência de leitura (eleição x reeleição) entre Arauto e Basalto, sem efeito na tese.",
+    "fontes": [
+     "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605054"
+    ]
+   },
    "avisadoEm": "2026-12-28T22:19:55.215Z",
-   "avisadoAppEm": "2026-12-28T22:19:55.215Z"
+   "avisadoAppEm": "2026-12-28T22:19:55.215Z",
+   "analisadoEm": "2026-12-30T00:58:30.869Z"
   },
   {
    "id": "BBAS3-com-1605020",
@@ -5441,9 +5810,9 @@
    "analisadoEm": "2026-12-28T22:35:59.624Z"
   }
  ],
- "atualizadoEm": "2026-12-30T00:10:04.649Z",
+ "atualizadoEm": "2026-12-30T00:58:30.869Z",
  "ultimaVarredura": {
-  "em": "2026-12-30T00:10:04.649Z",
+  "em": "2026-12-30T00:58:30.869Z",
   "ativos": 26,
   "falhas": []
  },
