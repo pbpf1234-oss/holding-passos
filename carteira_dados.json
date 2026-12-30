@@ -1,5 +1,5 @@
 {
-    "versao":  "2026-12-30T13:39:26-03:00",
+    "versao":  "2026-12-30T13:43:20-03:00",
     "dataBase":  "2026-12-29",
     "aviso":  "Comite Mensal de 01/12/2026: LPA/ROE/DPA recalibrados com os resultados do 3T26 (fontes: noticias); VPA e varios DPA de 12m NAO confirmados nos RIs (mantidos do comite anterior). FIIs: informes de ago-out/2026 via noticias. Confirmar nos RIs/FundosNet antes de qualquer compra.",
     "fx":  5.6797,
@@ -108,7 +108,8 @@
                                  "op-1798648490786-ma1t",
                                  "op-1798648594343-bjai",
                                  "op-1798648624408-lv32",
-                                 "op-1798648655659-9t3b"
+                                 "op-1798648655659-9t3b",
+                                 "op-1798648942055-2p1k"
                              ],
     "lancamentosCancelados":  [
 
@@ -714,6 +715,16 @@
                            "taxas":  0,
                            "fonte":  "app (canal de lancamentos)",
                            "ref":  "op-1798648655659-9t3b"
+                       },
+                       {
+                           "data":  "2026-12-30",
+                           "papel":  "BBDC3",
+                           "qtd":  1,
+                           "tipo":  "compra",
+                           "preco":  12.98,
+                           "taxas":  0,
+                           "fonte":  "app (canal de lancamentos)",
+                           "ref":  "op-1798648942055-2p1k"
                        }
                    ],
     "proventosB3":  [
@@ -1043,14 +1054,14 @@
                            "cx-LblDQem2XjjclzFV":  "aplicado"
                        },
     "resumo":  {
-                   "total":  6723.16,
+                   "total":  6736.06,
                    "totalUSD":  81.62,
                    "classes":  [
                                    {
                                        "id":  "acoes",
                                        "nome":  "Ações BR",
-                                       "valor":  2445.28,
-                                       "pct":  36.4,
+                                       "valor":  2458.18,
+                                       "pct":  36.5,
                                        "meta":  35,
                                        "st":  "dentro"
                                    },
@@ -1058,7 +1069,7 @@
                                        "id":  "tesouro",
                                        "nome":  "Renda Fixa",
                                        "valor":  1012.15,
-                                       "pct":  15.1,
+                                       "pct":  15,
                                        "meta":  15,
                                        "st":  "dentro"
                                    },
@@ -1066,7 +1077,7 @@
                                        "id":  "etfs",
                                        "nome":  "Internacional",
                                        "valor":  1576.63,
-                                       "pct":  23.5,
+                                       "pct":  23.4,
                                        "meta":  25,
                                        "st":  "dentro"
                                    },
@@ -1099,12 +1110,12 @@
                                    {
                                        "setor":  "Papel e Celulose",
                                        "valor":  852,
-                                       "pct":  12.7
+                                       "pct":  12.6
                                    },
                                    {
                                        "setor":  "Bancos",
-                                       "valor":  582.2,
-                                       "pct":  8.7
+                                       "valor":  595.1,
+                                       "pct":  8.8
                                    },
                                    {
                                        "setor":  "Logística",
@@ -1114,7 +1125,7 @@
                                    {
                                        "setor":  "Energia Elétrica",
                                        "valor":  400.5,
-                                       "pct":  6
+                                       "pct":  5.9
                                    },
                                    {
                                        "setor":  "Bens de Capital",
@@ -1374,9 +1385,9 @@
                        "pesos":  {
                                      "grupo":  "acoes",
                                      "notaPeso":  2.89,
-                                     "classeAtual":  34.8,
+                                     "classeAtual":  34.7,
                                      "classeAlvo":  3.5,
-                                     "carteiraAtual":  12.7,
+                                     "carteiraAtual":  12.6,
                                      "carteiraAlvo":  1.2,
                                      "tetoExposicao":  2
                                  }
@@ -1566,7 +1577,7 @@
                        "pesos":  {
                                      "grupo":  "acoes",
                                      "notaPeso":  6.91,
-                                     "classeAtual":  13.4,
+                                     "classeAtual":  13.3,
                                      "classeAlvo":  8.3,
                                      "carteiraAtual":  4.9,
                                      "carteiraAlvo":  2.9,
@@ -1760,7 +1771,7 @@
                        "pesos":  {
                                      "grupo":  "acoes",
                                      "notaPeso":  2.87,
-                                     "classeAtual":  12.2,
+                                     "classeAtual":  12.1,
                                      "classeAlvo":  3.4,
                                      "carteiraAtual":  4.4,
                                      "carteiraAlvo":  1.2,
@@ -1953,7 +1964,7 @@
                        "pesos":  {
                                      "grupo":  "acoes",
                                      "notaPeso":  4.79,
-                                     "classeAtual":  11.6,
+                                     "classeAtual":  11.5,
                                      "classeAlvo":  5.8,
                                      "carteiraAtual":  4.2,
                                      "carteiraAlvo":  2,
@@ -2145,9 +2156,9 @@
                        "pesos":  {
                                      "grupo":  "acoes",
                                      "notaPeso":  7.39,
-                                     "classeAtual":  3.2,
+                                     "classeAtual":  3.1,
                                      "classeAlvo":  8.9,
-                                     "carteiraAtual":  1.2,
+                                     "carteiraAtual":  1.1,
                                      "carteiraAlvo":  3.1,
                                      "tetoExposicao":  7
                                  }
@@ -2353,8 +2364,8 @@
                        "setor":  "Bancos",
                        "perfil":  "perene",
                        "moeda":  "BRL",
-                       "qtd":  16,
-                       "pm":  14.1194,
+                       "qtd":  17,
+                       "pm":  14.0524,
                        "preco":  12.9,
                        "nota":  7.6,
                        "notaMax":  10,
@@ -2530,9 +2541,9 @@
                        "pesos":  {
                                      "grupo":  "acoes",
                                      "notaPeso":  8.21,
-                                     "classeAtual":  8.4,
+                                     "classeAtual":  8.9,
                                      "classeAlvo":  9.9,
-                                     "carteiraAtual":  3.1,
+                                     "carteiraAtual":  3.3,
                                      "carteiraAlvo":  3.5,
                                      "tetoExposicao":  3.5
                                  }
@@ -4487,7 +4498,7 @@
                                      "notaPeso":  8.46,
                                      "classeAtual":  17.6,
                                      "classeAlvo":  5.5,
-                                     "carteiraAtual":  3.9,
+                                     "carteiraAtual":  3.8,
                                      "carteiraAlvo":  1.2,
                                      "tetoExposicao":  6
                                  }
