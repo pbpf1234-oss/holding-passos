@@ -1,5 +1,5 @@
 {
-    "versao":  "2026-12-29T21:37:14-03:00",
+    "versao":  "2026-12-30T13:34:54-03:00",
     "dataBase":  "2026-12-29",
     "aviso":  "Comite Mensal de 01/12/2026: LPA/ROE/DPA recalibrados com os resultados do 3T26 (fontes: noticias); VPA e varios DPA de 12m NAO confirmados nos RIs (mantidos do comite anterior). FIIs: informes de ago-out/2026 via noticias. Confirmar nos RIs/FundosNet antes de qualquer compra.",
     "fx":  5.6797,
@@ -103,7 +103,8 @@
                                  "op-1798562504362-6xgk",
                                  "op-1798562525147-byfg",
                                  "op-1798562546298-zp4a",
-                                 "op-1798564583364-fha5"
+                                 "op-1798564583364-fha5",
+                                 "op-1798648439704-bohk"
                              ],
     "lancamentosCancelados":  [
 
@@ -659,6 +660,16 @@
                            "taxas":  0,
                            "fonte":  "app (canal de lancamentos)",
                            "ref":  "op-1798564583364-fha5"
+                       },
+                       {
+                           "data":  "2026-12-30",
+                           "papel":  "BTC",
+                           "qtd":  0.00007126,
+                           "tipo":  "compra",
+                           "preco":  277858.74,
+                           "taxas":  0.2,
+                           "fonte":  "app (canal de lancamentos)",
+                           "ref":  "op-1798648439704-bohk"
                        }
                    ],
     "proventosB3":  [
@@ -988,14 +999,14 @@
                            "cx-LblDQem2XjjclzFV":  "aplicado"
                        },
     "resumo":  {
-                   "total":  6498.28,
+                   "total":  6518.39,
                    "totalUSD":  81.62,
                    "classes":  [
                                    {
                                        "id":  "acoes",
                                        "nome":  "Ações BR",
                                        "valor":  2406.58,
-                                       "pct":  37,
+                                       "pct":  36.9,
                                        "meta":  35,
                                        "st":  "dentro"
                                    },
@@ -1026,8 +1037,8 @@
                                    {
                                        "id":  "cripto",
                                        "nome":  "Bitcoin",
-                                       "valor":  189.43,
-                                       "pct":  2.9,
+                                       "valor":  209.54,
+                                       "pct":  3.2,
                                        "meta":  3,
                                        "st":  "dentro"
                                    },
@@ -1049,7 +1060,7 @@
                                    {
                                        "setor":  "Bancos",
                                        "valor":  543.5,
-                                       "pct":  8.4
+                                       "pct":  8.3
                                    },
                                    {
                                        "setor":  "Logística",
@@ -1059,7 +1070,7 @@
                                    {
                                        "setor":  "Energia Elétrica",
                                        "valor":  400.5,
-                                       "pct":  6.2
+                                       "pct":  6.1
                                    },
                                    {
                                        "setor":  "Bens de Capital",
@@ -1069,7 +1080,7 @@
                                    {
                                        "setor":  "Lajes Corporativas",
                                        "valor":  231.37,
-                                       "pct":  3.6
+                                       "pct":  3.5
                                    },
                                    {
                                        "setor":  "Renda Urbana",
@@ -1079,12 +1090,12 @@
                                    {
                                        "setor":  "Papel (CRI)",
                                        "valor":  179.06,
-                                       "pct":  2.8
+                                       "pct":  2.7
                                    },
                                    {
                                        "setor":  "Shoppings",
                                        "valor":  172.24,
-                                       "pct":  2.7
+                                       "pct":  2.6
                                    },
                                    {
                                        "setor":  "Híbrido",
@@ -5918,7 +5929,7 @@
                                      "notaPeso":  8.46,
                                      "classeAtual":  13,
                                      "classeAlvo":  4.2,
-                                     "carteiraAtual":  2.8,
+                                     "carteiraAtual":  2.7,
                                      "carteiraAlvo":  0.9,
                                      "tetoExposicao":  5
                                  }
@@ -6995,7 +7006,7 @@
                                      "notaPeso":  null,
                                      "classeAtual":  20.7,
                                      "classeAlvo":  null,
-                                     "carteiraAtual":  5,
+                                     "carteiraAtual":  4.9,
                                      "carteiraAlvo":  null,
                                      "tetoExposicao":  10
                                  }
@@ -7050,9 +7061,9 @@
                        "classe":  "cripto",
                        "setor":  "—",
                        "moeda":  "BRL",
-                       "qtd":  0.00067112,
-                       "pm":  335320.0635,
-                       "preco":  282252.0846,
+                       "qtd":  0.00074238,
+                       "pm":  330073.8368,
+                       "preco":  282252.0852,
                        "nota":  null,
                        "notaMax":  10,
                        "teto":  null,
@@ -7061,8 +7072,8 @@
                        "score":  null,
                        "val":  {
                                    "info":  "Bitcoin — reserva de valor descorrelacionada",
-                                   "investido":  225.040001,
-                                   "saldo":  189.425019,
+                                   "investido":  245.040215,
+                                   "saldo":  209.538303,
                                    "veredito":  "Completar até 3% via aporte.",
                                    "rank":  null,
                                    "recomendacao":  null,
@@ -7088,7 +7099,7 @@
                                      "notaPeso":  1,
                                      "classeAtual":  100,
                                      "classeAlvo":  100,
-                                     "carteiraAtual":  2.9,
+                                     "carteiraAtual":  3.2,
                                      "carteiraAlvo":  3,
                                      "tetoExposicao":  3
                                  }
@@ -7468,7 +7479,7 @@
                                      "notaPeso":  12,
                                      "classeAtual":  8.2,
                                      "classeAlvo":  12,
-                                     "carteiraAtual":  2,
+                                     "carteiraAtual":  1.9,
                                      "carteiraAlvo":  3,
                                      "tetoExposicao":  10
                                  }
