@@ -1,9 +1,9 @@
 {
-    "versao":  "2026-12-29T14:17:18-03:00",
-    "dataBase":  "2026-12-26",
+    "versao":  "2026-12-29T21:37:14-03:00",
+    "dataBase":  "2026-12-29",
     "aviso":  "Comite Mensal de 01/12/2026: LPA/ROE/DPA recalibrados com os resultados do 3T26 (fontes: noticias); VPA e varios DPA de 12m NAO confirmados nos RIs (mantidos do comite anterior). FIIs: informes de ago-out/2026 via noticias. Confirmar nos RIs/FundosNet antes de qualquer compra.",
-    "fx":  5.6487,
-    "fonteFx":  "AwesomeAPI USD-BRL bid 24/12/2026 09:30 (abertura; sem pregao B3)",
+    "fx":  5.6797,
+    "fonteFx":  "BCB PTAX venda 29/12/2026 (via parecer renda-fixa)",
     "classes":  [
                     {
                         "id":  "acoes",
@@ -988,14 +988,14 @@
                            "cx-LblDQem2XjjclzFV":  "aplicado"
                        },
     "resumo":  {
-                   "total":  6470.04,
+                   "total":  6498.28,
                    "totalUSD":  81.62,
                    "classes":  [
                                    {
                                        "id":  "acoes",
                                        "nome":  "Ações BR",
-                                       "valor":  2384.97,
-                                       "pct":  36.9,
+                                       "valor":  2406.58,
+                                       "pct":  37,
                                        "meta":  35,
                                        "st":  "dentro"
                                    },
@@ -1003,23 +1003,23 @@
                                        "id":  "tesouro",
                                        "nome":  "Renda Fixa",
                                        "valor":  956.79,
-                                       "pct":  14.8,
+                                       "pct":  14.7,
                                        "meta":  15,
                                        "st":  "dentro"
                                    },
                                    {
                                        "id":  "etfs",
                                        "nome":  "Internacional",
-                                       "valor":  1552.89,
-                                       "pct":  24,
+                                       "valor":  1555.45,
+                                       "pct":  23.9,
                                        "meta":  25,
                                        "st":  "dentro"
                                    },
                                    {
                                        "id":  "fiis",
                                        "nome":  "FIIs",
-                                       "valor":  1375.14,
-                                       "pct":  21.3,
+                                       "valor":  1379.2,
+                                       "pct":  21.2,
                                        "meta":  22,
                                        "st":  "dentro"
                                    },
@@ -1043,88 +1043,88 @@
                    "setores":  [
                                    {
                                        "setor":  "Papel e Celulose",
-                                       "valor":  843,
-                                       "pct":  13
+                                       "valor":  852,
+                                       "pct":  13.1
                                    },
                                    {
                                        "setor":  "Bancos",
-                                       "valor":  535.63,
-                                       "pct":  8.3
+                                       "valor":  543.5,
+                                       "pct":  8.4
                                    },
                                    {
                                        "setor":  "Logística",
-                                       "valor":  435.28,
+                                       "valor":  436.38,
                                        "pct":  6.7
                                    },
                                    {
                                        "setor":  "Energia Elétrica",
-                                       "valor":  399.5,
+                                       "valor":  400.5,
                                        "pct":  6.2
                                    },
                                    {
                                        "setor":  "Bens de Capital",
-                                       "valor":  282.54,
+                                       "valor":  283.74,
                                        "pct":  4.4
                                    },
                                    {
                                        "setor":  "Lajes Corporativas",
-                                       "valor":  229.43,
-                                       "pct":  3.5
+                                       "valor":  231.37,
+                                       "pct":  3.6
                                    },
                                    {
                                        "setor":  "Renda Urbana",
-                                       "valor":  204.65,
-                                       "pct":  3.2
+                                       "valor":  201.65,
+                                       "pct":  3.1
                                    },
                                    {
                                        "setor":  "Papel (CRI)",
-                                       "valor":  177.74,
-                                       "pct":  2.7
+                                       "valor":  179.06,
+                                       "pct":  2.8
                                    },
                                    {
                                        "setor":  "Shoppings",
-                                       "valor":  170.08,
-                                       "pct":  2.6
+                                       "valor":  172.24,
+                                       "pct":  2.7
                                    },
                                    {
                                        "setor":  "Híbrido",
-                                       "valor":  157.96,
+                                       "valor":  158.5,
                                        "pct":  2.4
                                    },
                                    {
                                        "setor":  "Seguros",
-                                       "valor":  76.67,
+                                       "valor":  78.51,
                                        "pct":  1.2
                                    },
                                    {
                                        "setor":  "Bebidas",
-                                       "valor":  74.95,
+                                       "valor":  75.15,
                                        "pct":  1.2
                                    },
                                    {
                                        "setor":  "Mineração",
-                                       "valor":  55.1,
-                                       "pct":  0.9
+                                       "valor":  54.84,
+                                       "pct":  0.8
                                    },
                                    {
                                        "setor":  "Saúde",
-                                       "valor":  43.74,
+                                       "valor":  43.38,
                                        "pct":  0.7
                                    },
                                    {
                                        "setor":  "Petróleo e Gás",
-                                       "valor":  41.04,
+                                       "valor":  42.11,
                                        "pct":  0.6
                                    },
                                    {
                                        "setor":  "Saneamento",
-                                       "valor":  32.8,
+                                       "valor":  32.85,
                                        "pct":  0.5
                                    }
                                ],
                    "fiis":  {
-                                "tijoloPct":  87.1,
-                                "papelPct":  12.9,
+                                "tijoloPct":  87,
+                                "papelPct":  13,
                                 "alvoNeutro":  "70/30",
                                 "alvoMaxPapel":  "60/40",
                                 "fundos":  19,
@@ -1142,7 +1142,7 @@
                        "moeda":  "BRL",
                        "qtd":  300,
                        "pm":  3.2123,
-                       "preco":  2.81,
+                       "preco":  2.84,
                        "nota":  5.9,
                        "notaMax":  10,
                        "teto":  0,
@@ -1151,7 +1151,7 @@
                        "bazin":  0,
                        "d12":  0,
                        "dy":  0,
-                       "pvp":  1.78,
+                       "pvp":  1.8,
                        "fisher":  "Médio",
                        "roic":  10,
                        "evebit":  9.5,
@@ -1211,12 +1211,12 @@
                                    "precoMaxCompra":  0.02,
                                    "teto":  0,
                                    "dy":  0,
-                                   "margem":  -12978.2,
-                                   "pl":  255.5,
-                                   "pvp":  1.78,
+                                   "margem":  -13117.8,
+                                   "pl":  258.2,
+                                   "pvp":  1.8,
                                    "bazin":  0,
                                    "graham":  0.63,
-                                   "margemGraham":  -349.4,
+                                   "margemGraham":  -354.2,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -1319,9 +1319,9 @@
                        "pesos":  {
                                      "grupo":  "acoes",
                                      "notaPeso":  2.89,
-                                     "classeAtual":  35.3,
+                                     "classeAtual":  35.4,
                                      "classeAlvo":  3.5,
-                                     "carteiraAtual":  13,
+                                     "carteiraAtual":  13.1,
                                      "carteiraAlvo":  1.2,
                                      "tetoExposicao":  2
                                  }
@@ -1336,7 +1336,7 @@
                        "moeda":  "BRL",
                        "qtd":  30,
                        "pm":  9.99,
-                       "preco":  10.87,
+                       "preco":  10.89,
                        "nota":  7.1,
                        "notaMax":  10,
                        "teto":  8.15,
@@ -1398,19 +1398,19 @@
                                                    "recomendacaoQualitativa":  "AGUARDAR",
                                                    "porque":  "AGUARDAR CMIG4 PORQUE e boa e barata por patrimonio (P/VP 1,01, DY bruto ~9%), mas o dividendo esta em parte financiado por divida em alta (+17% no ano, 2,43x, capex de R$ 5,1 bi no 9M26), a prorrogacao das usinas foi para o regime de cotas (mais seguro, nao mais lucrativo), o 4T26 leva R$ 329,5 mi do acordo com Minas Gerais e o controlador e politico."
                                                },
-                                   "scoreVal":  8.44,
+                                   "scoreVal":  8.41,
                                    "scoreBazin":  10,
                                    "scoreMagica":  3,
                                    "notaFinal":  6.91,
                                    "precoMaxCompra":  8.15,
                                    "teto":  8.15,
                                    "dy":  9,
-                                   "margem":  -6.7,
+                                   "margem":  -6.9,
                                    "pl":  7.7,
                                    "pvp":  1.01,
                                    "bazin":  16.33,
                                    "graham":  18.45,
-                                   "margemGraham":  41.1,
+                                   "margemGraham":  41,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -1485,7 +1485,7 @@
                                    "motivos":  [
                                                    "sem margem de segurança de 20% no DCF (máx. R$ 8,15)"
                                                ],
-                                   "margemBazin":  50.3,
+                                   "margemBazin":  50,
                                    "dcfValido":  true,
                                    "tese":  "Geração, transmissão e distribuição em MG com dívida baixa e política de dividendos mínima de 50% do lucro — vaca leiteira de dividendos.",
                                    "catalisadores":  [
@@ -1511,7 +1511,7 @@
                        "pesos":  {
                                      "grupo":  "acoes",
                                      "notaPeso":  6.91,
-                                     "classeAtual":  13.7,
+                                     "classeAtual":  13.6,
                                      "classeAlvo":  8.3,
                                      "carteiraAtual":  5,
                                      "carteiraAlvo":  2.9,
@@ -1528,7 +1528,7 @@
                        "moeda":  "BRL",
                        "qtd":  20,
                        "pm":  16.92,
-                       "preco":  14.44,
+                       "preco":  14.92,
                        "nota":  6.5,
                        "notaMax":  10,
                        "teto":  4.26,
@@ -1536,8 +1536,8 @@
                        "graham":  33.43,
                        "bazin":  6.67,
                        "d12":  0.4,
-                       "dy":  2.8,
-                       "pvp":  0.46,
+                       "dy":  2.7,
+                       "pvp":  0.47,
                        "fisher":  "Médio",
                        "roic":  null,
                        "evebit":  null,
@@ -1596,13 +1596,13 @@
                                    "notaFinal":  2.87,
                                    "precoMaxCompra":  4.26,
                                    "teto":  4.26,
-                                   "dy":  2.8,
-                                   "margem":  -170.9,
-                                   "pl":  9.2,
-                                   "pvp":  0.46,
+                                   "dy":  2.7,
+                                   "margem":  -179.9,
+                                   "pl":  9.5,
+                                   "pvp":  0.47,
                                    "bazin":  6.67,
                                    "graham":  33.43,
-                                   "margemGraham":  56.8,
+                                   "margemGraham":  55.4,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -1679,7 +1679,7 @@
                                                    "acima do teto Bazin R$ 6,67",
                                                    "sem margem de segurança de 20% no DCF (máx. R$ 4,26)"
                                                ],
-                                   "margemBazin":  -53.8,
+                                   "margemBazin":  -55.3,
                                    "dcfValido":  true,
                                    "tese":  "Maior banco do agro e do funcionalismo, negociando a menos de 0,5x o patrimônio; lucro deprimido pela inadimplência do agro tende a normalizar.",
                                    "catalisadores":  [
@@ -1705,9 +1705,9 @@
                        "pesos":  {
                                      "grupo":  "acoes",
                                      "notaPeso":  2.87,
-                                     "classeAtual":  12.1,
+                                     "classeAtual":  12.4,
                                      "classeAlvo":  3.4,
-                                     "carteiraAtual":  4.5,
+                                     "carteiraAtual":  4.6,
                                      "carteiraAlvo":  1.2,
                                      "tetoExposicao":  1
                                  }
@@ -1722,7 +1722,7 @@
                        "moeda":  "BRL",
                        "qtd":  6,
                        "pm":  46.13,
-                       "preco":  47.09,
+                       "preco":  47.29,
                        "nota":  8.2,
                        "notaMax":  10,
                        "teto":  14.27,
@@ -1731,7 +1731,7 @@
                        "bazin":  20.2,
                        "d12":  1.2121,
                        "dy":  2.6,
-                       "pvp":  9.91,
+                       "pvp":  9.96,
                        "fisher":  "Forte",
                        "roic":  33,
                        "evebit":  22,
@@ -1791,12 +1791,12 @@
                                    "precoMaxCompra":  14.27,
                                    "teto":  14.27,
                                    "dy":  2.6,
-                                   "margem":  -180.4,
-                                   "pl":  31.6,
-                                   "pvp":  9.91,
+                                   "margem":  -181.6,
+                                   "pl":  31.7,
+                                   "pvp":  9.96,
                                    "bazin":  20.2,
                                    "graham":  12.62,
-                                   "margemGraham":  -273.2,
+                                   "margemGraham":  -274.7,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -1872,7 +1872,7 @@
                                                    "acima do teto Bazin R$ 20,20",
                                                    "sem margem de segurança de 15% no DCF (máx. R$ 14,27)"
                                                ],
-                                   "margemBazin":  -57.1,
+                                   "margemBazin":  -57.3,
                                    "dcfValido":  true,
                                    "tese":  "Compounder global de motores, transformadores e energia renovável, ROE ~30%, caixa líquido e mais de metade da receita fora do Brasil.",
                                    "catalisadores":  [
@@ -1899,7 +1899,7 @@
                                      "grupo":  "acoes",
                                      "notaPeso":  4.79,
                                      "classeAtual":  11.8,
-                                     "classeAlvo":  5.7,
+                                     "classeAlvo":  5.8,
                                      "carteiraAtual":  4.4,
                                      "carteiraAlvo":  2,
                                      "tetoExposicao":  5
@@ -1915,7 +1915,7 @@
                        "moeda":  "BRL",
                        "qtd":  6,
                        "pm":  14.66,
-                       "preco":  12.82,
+                       "preco":  12.9,
                        "nota":  10,
                        "notaMax":  10,
                        "teto":  5.85,
@@ -1924,7 +1924,7 @@
                        "bazin":  5.85,
                        "d12":  0.351,
                        "dy":  2.7,
-                       "pvp":  1.47,
+                       "pvp":  1.48,
                        "fisher":  "Forte",
                        "roic":  null,
                        "evebit":  null,
@@ -1977,19 +1977,19 @@
                                                    "recomendacaoQualitativa":  "COMPRAR",
                                                    "porque":  "CHEGOU A HORA DE COMPRAR ITSA4 PORQUE e a forma mais barata de ter o Itau (ROE 23,6%) com ~19% de desconto sobre a soma das partes, divida de 0,5% do NAV e lucro recorrente de R$ 4,9 bi mesmo sem o efeito contabil da Aegea e da NTS; a ineficiencia fiscal do desconto (PIS/Cofins sobre JCP) acaba em janeiro de 2027. O dividendo pequeno (DY ~2,7%) e escolha, nao fraqueza. Revisar se o ROE recorrente do Itau ficar \u003c 20% por 2 trimestres ou o desconto abrir \u003e 25% sem causa."
                                                },
-                                   "scoreVal":  9.57,
+                                   "scoreVal":  9.47,
                                    "scoreBazin":  0,
                                    "scoreMagica":  6,
-                                   "notaFinal":  7.41,
+                                   "notaFinal":  7.39,
                                    "precoMaxCompra":  13.17,
                                    "teto":  5.85,
                                    "dy":  2.7,
-                                   "margem":  17.3,
+                                   "margem":  16.7,
                                    "pl":  7.9,
-                                   "pvp":  1.47,
+                                   "pvp":  1.48,
                                    "bazin":  5.85,
                                    "graham":  17.9,
-                                   "margemGraham":  28.4,
+                                   "margemGraham":  27.9,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -2064,7 +2064,7 @@
                                    "motivos":  [
                                                    "acima do teto Bazin R$ 5,85"
                                                ],
-                                   "margemBazin":  -54.4,
+                                   "margemBazin":  -54.7,
                                    "dcfValido":  true,
                                    "tese":  "Holding do Itaú Unibanco (o banco mais rentável do país) com desconto de holding; recebe dividendos do Itaú e repassa ao acionista.",
                                    "catalisadores":  [
@@ -2089,7 +2089,7 @@
                        "badge":  "AGUARDAR",
                        "pesos":  {
                                      "grupo":  "acoes",
-                                     "notaPeso":  7.41,
+                                     "notaPeso":  7.39,
                                      "classeAtual":  3.2,
                                      "classeAlvo":  8.9,
                                      "carteiraAtual":  1.2,
@@ -2107,7 +2107,7 @@
                        "moeda":  "BRL",
                        "qtd":  5,
                        "pm":  15.59,
-                       "preco":  14.99,
+                       "preco":  15.03,
                        "nota":  8.2,
                        "notaMax":  10,
                        "teto":  7.62,
@@ -2116,7 +2116,7 @@
                        "bazin":  8.83,
                        "d12":  0.53,
                        "dy":  3.5,
-                       "pvp":  2.55,
+                       "pvp":  2.56,
                        "fisher":  "Forte",
                        "roic":  22,
                        "evebit":  10.5,
@@ -2176,12 +2176,12 @@
                                    "precoMaxCompra":  7.62,
                                    "teto":  7.62,
                                    "dy":  3.5,
-                                   "margem":  -67.3,
+                                   "margem":  -67.7,
                                    "pl":  14.7,
-                                   "pvp":  2.55,
+                                   "pvp":  2.56,
                                    "bazin":  8.83,
                                    "graham":  11.61,
-                                   "margemGraham":  -29.1,
+                                   "margemGraham":  -29.5,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -2257,7 +2257,7 @@
                                                    "acima do teto Bazin R$ 8,83",
                                                    "sem margem de segurança de 15% no DCF (máx. R$ 7,62)"
                                                ],
-                                   "margemBazin":  -41.1,
+                                   "margemBazin":  -41.2,
                                    "dcfValido":  true,
                                    "tese":  "Líder absoluta em cerveja no Brasil e América Latina, com caixa líquido, distribuição imbatível e geração de caixa estável.",
                                    "catalisadores":  [
@@ -2284,7 +2284,7 @@
                                      "grupo":  "acoes",
                                      "notaPeso":  5.05,
                                      "classeAtual":  3.1,
-                                     "classeAlvo":  6,
+                                     "classeAlvo":  6.1,
                                      "carteiraAtual":  1.2,
                                      "carteiraAlvo":  2.1,
                                      "tetoExposicao":  5
@@ -2300,7 +2300,7 @@
                        "moeda":  "BRL",
                        "qtd":  13,
                        "pm":  14.3777,
-                       "preco":  13.07,
+                       "preco":  12.9,
                        "nota":  7.6,
                        "notaMax":  10,
                        "teto":  14.62,
@@ -2308,8 +2308,8 @@
                        "graham":  31.35,
                        "bazin":  24.15,
                        "d12":  1.449,
-                       "dy":  11.1,
-                       "pvp":  0.74,
+                       "dy":  11.2,
+                       "pvp":  0.73,
                        "fisher":  "Médio",
                        "roic":  null,
                        "evebit":  null,
@@ -2368,13 +2368,13 @@
                                    "notaFinal":  8.21,
                                    "precoMaxCompra":  14.62,
                                    "teto":  14.62,
-                                   "dy":  11.1,
-                                   "margem":  28.4,
-                                   "pl":  5.3,
-                                   "pvp":  0.74,
+                                   "dy":  11.2,
+                                   "margem":  29.4,
+                                   "pl":  5.2,
+                                   "pvp":  0.73,
                                    "bazin":  24.15,
                                    "graham":  31.35,
-                                   "margemGraham":  58.3,
+                                   "margemGraham":  58.9,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -2449,7 +2449,7 @@
                                    "motivos":  [
 
                                                ],
-                                   "margemBazin":  84.8,
+                                   "margemBazin":  87.2,
                                    "dcfValido":  true,
                                    "tese":  "Turnaround do 2º maior banco privado: ROE saindo de ~10% em direção a 15–16%, negociando abaixo de 1x VP.",
                                    "catalisadores":  [
@@ -2475,10 +2475,10 @@
                        "pesos":  {
                                      "grupo":  "acoes",
                                      "notaPeso":  8.21,
-                                     "classeAtual":  7.1,
-                                     "classeAlvo":  9.8,
+                                     "classeAtual":  7,
+                                     "classeAlvo":  9.9,
                                      "carteiraAtual":  2.6,
-                                     "carteiraAlvo":  3.4,
+                                     "carteiraAlvo":  3.5,
                                      "tetoExposicao":  3.5
                                  }
                    },
@@ -2492,7 +2492,7 @@
                        "moeda":  "BRL",
                        "qtd":  1,
                        "pm":  61.8,
-                       "preco":  55.1,
+                       "preco":  54.84,
                        "nota":  5.9,
                        "notaMax":  10,
                        "teto":  24.23,
@@ -2554,19 +2554,19 @@
                                                    "recomendacaoQualitativa":  "AGUARDAR",
                                                    "porque":  "AGUARDAR VALE3 PORQUE o dividendo encolheu de R$ 3,58 para R$ 2,03 por semestre (12 meses: R$ 5,61, nao repetivel com o lucro de hoje), a divida expandida de US$ 16,4 bi segue so rumo ao ponto medio da faixa de US$ 10-20 bi (release 3T26), o guidance de minerio de 2027 (325-340 Mt) veio menor e o minerio esta em US$ 88,81/t com a oferta nova do Simandou; P/VP de 1,20 nao da margem de seguranca. Nao e Quarentena: lucro e FCF positivos, divida dentro da faixa de US$ 10-20 bi."
                                                },
-                                   "scoreVal":  0.32,
+                                   "scoreVal":  0.44,
                                    "scoreBazin":  0,
                                    "scoreMagica":  9,
-                                   "notaFinal":  4.24,
+                                   "notaFinal":  4.26,
                                    "precoMaxCompra":  24.23,
                                    "teto":  24.23,
                                    "dy":  3.7,
-                                   "margem":  -70.6,
+                                   "margem":  -69.8,
                                    "pl":  10.8,
                                    "pvp":  1.2,
                                    "bazin":  25.37,
                                    "graham":  72.34,
-                                   "margemGraham":  23.8,
+                                   "margemGraham":  24.2,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -2643,7 +2643,7 @@
                                                    "acima do teto Bazin R$ 25,37",
                                                    "sem margem de segurança de 25% no DCF (máx. R$ 24,23)"
                                                ],
-                                   "margemBazin":  -53.9,
+                                   "margemBazin":  -53.7,
                                    "dcfValido":  true,
                                    "tese":  "Minério de ferro de alto teor com custo baixo, metais básicos (níquel, cobre) para a transição energética e forte retorno ao acionista.",
                                    "catalisadores":  [
@@ -2668,10 +2668,10 @@
                        "badge":  "AGUARDAR",
                        "pesos":  {
                                      "grupo":  "acoes",
-                                     "notaPeso":  4.24,
+                                     "notaPeso":  4.26,
                                      "classeAtual":  2.3,
                                      "classeAlvo":  5.1,
-                                     "carteiraAtual":  0.9,
+                                     "carteiraAtual":  0.8,
                                      "carteiraAlvo":  1.8,
                                      "tetoExposicao":  3
                                  }
@@ -2686,7 +2686,7 @@
                        "moeda":  "BRL",
                        "qtd":  2,
                        "pm":  29.8,
-                       "preco":  26.19,
+                       "preco":  26.26,
                        "nota":  8.8,
                        "notaMax":  10,
                        "teto":  12.19,
@@ -2755,12 +2755,12 @@
                                    "precoMaxCompra":  12.19,
                                    "teto":  12.19,
                                    "dy":  4.2,
-                                   "margem":  -71.9,
+                                   "margem":  -72.3,
                                    "pl":  12.7,
                                    "pvp":  1.74,
                                    "bazin":  18.33,
                                    "graham":  26.48,
-                                   "margemGraham":  1.1,
+                                   "margemGraham":  0.8,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -2836,7 +2836,7 @@
                                                    "acima do teto Bazin R$ 18,33",
                                                    "sem margem de segurança de 20% no DCF (máx. R$ 12,19)"
                                                ],
-                                   "margemBazin":  -30,
+                                   "margemBazin":  -30.2,
                                    "dcfValido":  true,
                                    "tese":  "Maior geradora privada do país, com contratos de longo prazo indexados à inflação, payout de 55%+ e expansão em transmissão.",
                                    "catalisadores":  [
@@ -2879,7 +2879,7 @@
                        "moeda":  "BRL",
                        "qtd":  2,
                        "pm":  23.98,
-                       "preco":  21.87,
+                       "preco":  21.69,
                        "nota":  7.1,
                        "notaMax":  10,
                        "teto":  8.76,
@@ -2888,7 +2888,7 @@
                        "bazin":  12.02,
                        "d12":  0.7212,
                        "dy":  3.3,
-                       "pvp":  2.17,
+                       "pvp":  2.15,
                        "fisher":  "Médio",
                        "roic":  11,
                        "evebit":  9,
@@ -2948,12 +2948,12 @@
                                    "precoMaxCompra":  8.76,
                                    "teto":  8.76,
                                    "dy":  3.3,
-                                   "margem":  -99.7,
-                                   "pl":  15.2,
-                                   "pvp":  2.17,
+                                   "margem":  -98.1,
+                                   "pl":  15.1,
+                                   "pvp":  2.15,
                                    "bazin":  12.02,
                                    "graham":  18.06,
-                                   "margemGraham":  -21.1,
+                                   "margemGraham":  -20.1,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -3029,7 +3029,7 @@
                                                    "acima do teto Bazin R$ 12,02",
                                                    "sem margem de segurança de 20% no DCF (máx. R$ 8,76)"
                                                ],
-                                   "margemBazin":  -45,
+                                   "margemBazin":  -44.6,
                                    "dcfValido":  true,
                                    "tese":  "Marca premium de medicina diagnóstica com integração da Hermes Pardini e sinergias ainda sendo capturadas.",
                                    "catalisadores":  [
@@ -3072,7 +3072,7 @@
                        "moeda":  "BRL",
                        "qtd":  1,
                        "pm":  48.29,
-                       "preco":  40.41,
+                       "preco":  40.99,
                        "nota":  8.8,
                        "notaMax":  10,
                        "teto":  33.81,
@@ -3080,8 +3080,8 @@
                        "graham":  50.64,
                        "bazin":  50,
                        "d12":  3,
-                       "dy":  7.4,
-                       "pvp":  1.56,
+                       "dy":  7.3,
+                       "pvp":  1.59,
                        "fisher":  "Forte",
                        "roic":  null,
                        "evebit":  null,
@@ -3134,19 +3134,19 @@
                                                    "recomendacaoQualitativa":  "COMPRAR",
                                                    "porque":  "CHEGOU A HORA DE COMPRAR PSSA3, EM DOSE PEQUENA, PORQUE o seguro de auto (nucleo do lucro) entrega ROAE de ~31,7% ha seis trimestres e a queda de 14% do lucro recorrente veio da saude (sinistralidade de 82%, parte oncologica) e do credito do cartao; com P/L recorrente de ~9x (R$ 40,32 sobre LPA 4,41) o preco paga a espera. Dose pequena porque o LPA recorrente ainda cai e o guidance financeiro foi cortado. Piora: saude \u003e 85% por dois trimestres ou auto \u003e 55%; primeiro teste em 04/02/2027 (4T26)."
                                                },
-                                   "scoreVal":  6.86,
-                                   "scoreBazin":  9.75,
+                                   "scoreVal":  6.6,
+                                   "scoreBazin":  9.4,
                                    "scoreMagica":  5,
-                                   "notaFinal":  7.69,
+                                   "notaFinal":  7.59,
                                    "precoMaxCompra":  33.81,
                                    "teto":  33.81,
-                                   "dy":  7.4,
-                                   "margem":  -1.6,
-                                   "pl":  9.2,
-                                   "pvp":  1.56,
+                                   "dy":  7.3,
+                                   "margem":  -3,
+                                   "pl":  9.3,
+                                   "pvp":  1.59,
                                    "bazin":  50,
                                    "graham":  50.64,
-                                   "margemGraham":  20.2,
+                                   "margemGraham":  19,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -3221,7 +3221,7 @@
                                    "motivos":  [
                                                    "sem margem de segurança de 15% no DCF (máx. R$ 33,81)"
                                                ],
-                                   "margemBazin":  23.7,
+                                   "margemBazin":  22,
                                    "dcfValido":  true,
                                    "tese":  "Seguradora líder em auto e residencial com ecossistema (banco, saúde, consórcio) e ROE acima de 20%, beneficiada por juros altos.",
                                    "catalisadores":  [
@@ -3246,9 +3246,9 @@
                        "badge":  "AGUARDAR",
                        "pesos":  {
                                      "grupo":  "acoes",
-                                     "notaPeso":  7.69,
+                                     "notaPeso":  7.59,
                                      "classeAtual":  1.7,
-                                     "classeAlvo":  9.2,
+                                     "classeAlvo":  9.1,
                                      "carteiraAtual":  0.6,
                                      "carteiraAlvo":  3.2,
                                      "tetoExposicao":  4
@@ -3264,7 +3264,7 @@
                        "moeda":  "BRL",
                        "qtd":  1,
                        "pm":  52.7,
-                       "preco":  41.04,
+                       "preco":  42.11,
                        "nota":  5.9,
                        "notaMax":  10,
                        "teto":  40.73,
@@ -3272,8 +3272,8 @@
                        "graham":  83.48,
                        "bazin":  48.63,
                        "d12":  3.89,
-                       "dy":  9.5,
-                       "pvp":  1.05,
+                       "dy":  9.2,
+                       "pvp":  1.08,
                        "fisher":  "Médio",
                        "roic":  20,
                        "evebit":  3.8,
@@ -3327,18 +3327,18 @@
                                                    "porque":  "AGUARDAR PETR4 PORQUE a governanca pesa (nota 3): em 22/12/2026 a Petrobras estendeu ate 30/06/2027 a apuracao da defasagem de diesel e gasolina, o imposto de exportacao de 12% sobre o cru segue e o dividendo do 3T26 (R$ 15,3 bi) veio abaixo do consenso, enquanto o Brent de US$ 90 tem premio geopolitico que EIA e IEA veem desfazer em 2027. O preco e atraente (DCF R$ 54,31, DY ordinario de 9,5% com R$ 3,89) e a posicao e o seguro da carteira contra petroleo caro e dolar alto, entao o peso fica no teto de 2%. Divirjo em parte do Abismo, que diz \u0027chegou a hora em dose pequena\u0027: concordo com o numero e o teto, discordo do verbo pelo lado qualitativo."
                                                },
                                    "scoreVal":  10,
-                                   "scoreBazin":  8.7,
+                                   "scoreBazin":  8.09,
                                    "scoreMagica":  10,
-                                   "notaFinal":  7.58,
+                                   "notaFinal":  7.49,
                                    "precoMaxCompra":  40.73,
                                    "teto":  40.73,
-                                   "dy":  9.5,
-                                   "margem":  24.4,
-                                   "pl":  5.2,
-                                   "pvp":  1.05,
+                                   "dy":  9.2,
+                                   "margem":  22.5,
+                                   "pl":  5.3,
+                                   "pvp":  1.08,
                                    "bazin":  48.63,
                                    "graham":  83.48,
-                                   "margemGraham":  50.8,
+                                   "margemGraham":  49.6,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -3414,7 +3414,7 @@
                                                    "nota abaixo de 7",
                                                    "sem margem de segurança de 25% no DCF (máx. R$ 40,73)"
                                                ],
-                                   "margemBazin":  18.5,
+                                   "margemBazin":  15.5,
                                    "dcfValido":  true,
                                    "tese":  "Pré-sal de custo muito baixo e alta produtividade gera caixa enorme; paga dividendos altos mesmo com o petróleo em queda.",
                                    "catalisadores":  [
@@ -3439,9 +3439,9 @@
                        "badge":  "AGUARDAR",
                        "pesos":  {
                                      "grupo":  "acoes",
-                                     "notaPeso":  7.58,
+                                     "notaPeso":  7.49,
                                      "classeAtual":  1.7,
-                                     "classeAlvo":  9.1,
+                                     "classeAlvo":  9,
                                      "carteiraAtual":  0.6,
                                      "carteiraAlvo":  3.2,
                                      "tetoExposicao":  2
@@ -3457,7 +3457,7 @@
                        "moeda":  "BRL",
                        "qtd":  1,
                        "pm":  41.2,
-                       "preco":  36.26,
+                       "preco":  37.52,
                        "nota":  8.2,
                        "notaMax":  10,
                        "teto":  35.22,
@@ -3465,8 +3465,8 @@
                        "graham":  27.18,
                        "bazin":  75.5,
                        "d12":  4.53,
-                       "dy":  12.5,
-                       "pvp":  5.22,
+                       "dy":  12.1,
+                       "pvp":  5.41,
                        "fisher":  "Forte",
                        "roic":  null,
                        "evebit":  null,
@@ -3519,19 +3519,19 @@
                                                    "recomendacaoQualitativa":  "AGUARDAR",
                                                    "porque":  "AGUARDAR BBSE3 PORQUE o negocio asset-light segue excelente (lucro recorrente de R$ 2,43 bi no 3T26 e 100% do lucro de 2026 aprovado para distribuir; payout alto e o modelo, nao dividend trap), mas o lucro do ano foi sustentado pelo resultado financeiro, os premios da Brasilseg cairam 19% no 3T26 (guidance cortado para -15% a -11%) e isso chega ao lucro em 2027, com o contrato com o BB indo ate 2033. CHEGOU A HORA DE COMPRAR se o dividendo do 2S26 (15/02/2027) mostrar DY acima de ~11% e a emissao estabilizar no 4T26."
                                                },
-                                   "scoreVal":  2.91,
+                                   "scoreVal":  2.14,
                                    "scoreBazin":  10,
                                    "scoreMagica":  9,
-                                   "notaFinal":  7.34,
+                                   "notaFinal":  7.19,
                                    "precoMaxCompra":  35.22,
                                    "teto":  35.22,
-                                   "dy":  12.5,
-                                   "margem":  12.5,
-                                   "pl":  7.7,
-                                   "pvp":  5.22,
+                                   "dy":  12.1,
+                                   "margem":  9.5,
+                                   "pl":  7.9,
+                                   "pvp":  5.41,
                                    "bazin":  75.5,
                                    "graham":  27.18,
-                                   "margemGraham":  -33.4,
+                                   "margemGraham":  -38.1,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -3606,7 +3606,7 @@
                                    "motivos":  [
                                                    "sem margem de segurança de 15% no DCF (máx. R$ 35,22)"
                                                ],
-                                   "margemBazin":  108.2,
+                                   "margemBazin":  101.2,
                                    "dcfValido":  true,
                                    "tese":  "Máquina de dividendos (payout ~90%, ROE ~80%) com a rede de agências do Banco do Brasil como canal exclusivo de distribuição.",
                                    "catalisadores":  [
@@ -3631,11 +3631,11 @@
                        "badge":  "AGUARDAR",
                        "pesos":  {
                                      "grupo":  "acoes",
-                                     "notaPeso":  7.34,
-                                     "classeAtual":  1.5,
-                                     "classeAlvo":  8.8,
+                                     "notaPeso":  7.19,
+                                     "classeAtual":  1.6,
+                                     "classeAlvo":  8.6,
                                      "carteiraAtual":  0.6,
-                                     "carteiraAlvo":  3.1,
+                                     "carteiraAlvo":  3,
                                      "tetoExposicao":  5
                                  }
                    },
@@ -3649,7 +3649,7 @@
                        "moeda":  "BRL",
                        "qtd":  5,
                        "pm":  6.7,
-                       "preco":  6.56,
+                       "preco":  6.57,
                        "nota":  7.1,
                        "notaMax":  10,
                        "teto":  1.49,
@@ -3718,7 +3718,7 @@
                                    "precoMaxCompra":  6.62,
                                    "teto":  1.49,
                                    "dy":  1.4,
-                                   "margem":  20.7,
+                                   "margem":  20.6,
                                    "pl":  5.4,
                                    "pvp":  0.8,
                                    "bazin":  1.49,
@@ -3825,7 +3825,7 @@
                                      "grupo":  "acoes",
                                      "notaPeso":  6.37,
                                      "classeAtual":  1.4,
-                                     "classeAlvo":  7.6,
+                                     "classeAlvo":  7.7,
                                      "carteiraAtual":  0.5,
                                      "carteiraAlvo":  2.7,
                                      "tetoExposicao":  3
@@ -3841,7 +3841,7 @@
                        "moeda":  "BRL",
                        "qtd":  2,
                        "pm":  10.77,
-                       "preco":  10.51,
+                       "preco":  10.64,
                        "nota":  6.5,
                        "notaMax":  10,
                        "teto":  3.67,
@@ -3850,7 +3850,7 @@
                        "bazin":  3.67,
                        "d12":  0.22,
                        "dy":  2.1,
-                       "pvp":  1.07,
+                       "pvp":  1.09,
                        "fisher":  "Médio",
                        "roic":  10,
                        "evebit":  9,
@@ -3903,19 +3903,19 @@
                                                    "recomendacaoQualitativa":  "AGUARDAR",
                                                    "porque":  "AGUARDAR ALUP4 PORQUE o dividendo recorrente de ~2% (R$ 0,22 por acao) nao paga a divida de 3,2x, o lucro regulatorio esta em -2,6%, a PN tem pouca liquidez e o capex em andamento (TPC em 2030 e Chile em 2031) so gera receita depois; o preco (P/VP 1,07) esta acima do valor por patrimonio de R$ 7,4 a R$ 9,2. Gatilho: preco \u003c= R$ 7,0, payout maior ao fim do ciclo de obras ou divida/EBITDA \u003c= 2,8x."
                                                },
-                                   "scoreVal":  2.63,
+                                   "scoreVal":  2.36,
                                    "scoreBazin":  0,
                                    "scoreMagica":  4,
-                                   "notaFinal":  4.26,
+                                   "notaFinal":  4.21,
                                    "precoMaxCompra":  5.46,
                                    "teto":  3.67,
                                    "dy":  2.1,
-                                   "margem":  -54.2,
-                                   "pl":  10.1,
-                                   "pvp":  1.07,
+                                   "margem":  -56.1,
+                                   "pl":  10.2,
+                                   "pvp":  1.09,
                                    "bazin":  3.67,
                                    "graham":  15.13,
-                                   "margemGraham":  30.5,
+                                   "margemGraham":  29.7,
                                    "criterios":  [
                                                      {
                                                          "c":  "ROE 5a \u003e 15%",
@@ -3992,7 +3992,7 @@
                                                    "acima do teto Bazin R$ 3,67",
                                                    "sem margem de segurança de 20% no DCF (máx. R$ 5,46)"
                                                ],
-                                   "margemBazin":  -65.1,
+                                   "margemBazin":  -65.5,
                                    "dcfValido":  true,
                                    "tese":  "Transmissora privada com receitas (RAP) indexadas à inflação e sem risco de demanda; fase de maturação dos projetos libera dividendos.",
                                    "catalisadores":  [
@@ -4017,7 +4017,7 @@
                        "badge":  "AGUARDAR",
                        "pesos":  {
                                      "grupo":  "acoes",
-                                     "notaPeso":  4.26,
+                                     "notaPeso":  4.21,
                                      "classeAtual":  0.9,
                                      "classeAlvo":  5.1,
                                      "carteiraAtual":  0.3,
@@ -4035,7 +4035,7 @@
                        "moeda":  "BRL",
                        "qtd":  20,
                        "pm":  8.59,
-                       "preco":  7.77,
+                       "preco":  7.62,
                        "nota":  10,
                        "notaMax":  13,
                        "teto":  5.38,
@@ -4044,7 +4044,7 @@
                        "rec":  0.066,
                        "naoRec":  0.024,
                        "rendPago":  0.09,
-                       "pvp":  0.73,
+                       "pvp":  0.72,
                        "status":  "Saudável",
                        "val":  {
                                    "metodo":  "Gordon sobre o rendimento recorrente: Rec x 12 x (1+g) / (Ke - g)",
@@ -4058,11 +4058,11 @@
                                                  },
                                    "dcf":  6.73,
                                    "precoMaxCompra":  5.38,
-                                   "margem":  -15.4,
-                                   "dyRec":  10.2,
-                                   "dyPago":  13.9,
-                                   "pvp":  0.73,
-                                   "pffo":  9.8,
+                                   "margem":  -13.2,
+                                   "dyRec":  10.4,
+                                   "dyPago":  14.2,
+                                   "pvp":  0.72,
+                                   "pffo":  9.6,
                                    "cobertura":  73,
                                    "coberto":  false,
                                    "vacancia":  9,
@@ -4156,9 +4156,9 @@
                        "pesos":  {
                                      "grupo":  "fiis-Tijolo",
                                      "notaPeso":  7.69,
-                                     "classeAtual":  11.3,
+                                     "classeAtual":  11,
                                      "classeAlvo":  5,
-                                     "carteiraAtual":  2.4,
+                                     "carteiraAtual":  2.3,
                                      "carteiraAlvo":  1.1,
                                      "tetoExposicao":  1
                                  }
@@ -4173,7 +4173,7 @@
                        "moeda":  "BRL",
                        "qtd":  1,
                        "pm":  156.06,
-                       "preco":  157.96,
+                       "preco":  158.5,
                        "nota":  10,
                        "notaMax":  13,
                        "teto":  73.85,
@@ -4196,11 +4196,11 @@
                                                  },
                                    "dcf":  92.31,
                                    "precoMaxCompra":  73.85,
-                                   "margem":  -71.1,
+                                   "margem":  -71.7,
                                    "dyRec":  6.9,
-                                   "dyPago":  8.4,
+                                   "dyPago":  8.3,
                                    "pvp":  0.97,
-                                   "pffo":  14.5,
+                                   "pffo":  14.6,
                                    "cobertura":  82,
                                    "coberto":  false,
                                    "vacancia":  1.73,
@@ -4310,7 +4310,7 @@
                        "moeda":  "BRL",
                        "qtd":  1.73,
                        "pm":  141.17,
-                       "preco":  148.72,
+                       "preco":  149.72,
                        "nota":  11,
                        "notaMax":  13,
                        "teto":  84.86,
@@ -4319,7 +4319,7 @@
                        "rec":  1.04,
                        "naoRec":  0.13,
                        "rendPago":  1.17,
-                       "pvp":  0.89,
+                       "pvp":  0.9,
                        "status":  "Saudável",
                        "val":  {
                                    "metodo":  "Gordon sobre o rendimento recorrente: Rec x 12 x (1+g) / (Ke - g)",
@@ -4333,11 +4333,11 @@
                                                  },
                                    "dcf":  106.08,
                                    "precoMaxCompra":  84.86,
-                                   "margem":  -40.2,
-                                   "dyRec":  8.4,
+                                   "margem":  -41.1,
+                                   "dyRec":  8.3,
                                    "dyPago":  9.4,
-                                   "pvp":  0.89,
-                                   "pffo":  11.9,
+                                   "pvp":  0.9,
+                                   "pffo":  12,
                                    "cobertura":  89,
                                    "coberto":  false,
                                    "vacancia":  2.9,
@@ -4430,7 +4430,7 @@
                        "pesos":  {
                                      "grupo":  "fiis-Tijolo",
                                      "notaPeso":  8.46,
-                                     "classeAtual":  18.7,
+                                     "classeAtual":  18.8,
                                      "classeAlvo":  5.5,
                                      "carteiraAtual":  4,
                                      "carteiraAlvo":  1.2,
@@ -4447,7 +4447,7 @@
                        "moeda":  "BRL",
                        "qtd":  2,
                        "pm":  62.52,
-                       "preco":  59.27,
+                       "preco":  59.74,
                        "nota":  12,
                        "notaMax":  13,
                        "teto":  43.25,
@@ -4456,7 +4456,7 @@
                        "rec":  0.53,
                        "naoRec":  -0.03,
                        "rendPago":  0.5,
-                       "pvp":  0.58,
+                       "pvp":  0.59,
                        "status":  "Saudável",
                        "val":  {
                                    "metodo":  "Gordon sobre o rendimento recorrente: Rec x 12 x (1+g) / (Ke - g)",
@@ -4470,11 +4470,11 @@
                                                  },
                                    "dcf":  54.06,
                                    "precoMaxCompra":  43.25,
-                                   "margem":  -9.6,
-                                   "dyRec":  10.7,
-                                   "dyPago":  10.1,
-                                   "pvp":  0.58,
-                                   "pffo":  9.3,
+                                   "margem":  -10.5,
+                                   "dyRec":  10.6,
+                                   "dyPago":  10,
+                                   "pvp":  0.59,
+                                   "pffo":  9.4,
                                    "cobertura":  106,
                                    "coberto":  true,
                                    "vacancia":  2.9,
@@ -4566,7 +4566,7 @@
                        "pesos":  {
                                      "grupo":  "fiis-Tijolo",
                                      "notaPeso":  9.23,
-                                     "classeAtual":  8.6,
+                                     "classeAtual":  8.7,
                                      "classeAlvo":  6,
                                      "carteiraAtual":  1.8,
                                      "carteiraAlvo":  1.3,
@@ -4583,7 +4583,7 @@
                        "moeda":  "BRL",
                        "qtd":  1,
                        "pm":  117.79,
-                       "preco":  110.89,
+                       "preco":  111.89,
                        "nota":  12,
                        "notaMax":  13,
                        "teto":  69.36,
@@ -4592,7 +4592,7 @@
                        "rec":  0.85,
                        "naoRec":  0,
                        "rendPago":  0.85,
-                       "pvp":  0.74,
+                       "pvp":  0.75,
                        "status":  "Saudável",
                        "val":  {
                                    "metodo":  "Gordon sobre o rendimento recorrente: Rec x 12 x (1+g) / (Ke - g)",
@@ -4606,11 +4606,11 @@
                                                  },
                                    "dcf":  86.7,
                                    "precoMaxCompra":  69.36,
-                                   "margem":  -27.9,
-                                   "dyRec":  9.2,
-                                   "dyPago":  9.2,
-                                   "pvp":  0.74,
-                                   "pffo":  10.9,
+                                   "margem":  -29.1,
+                                   "dyRec":  9.1,
+                                   "dyPago":  9.1,
+                                   "pvp":  0.75,
+                                   "pffo":  11,
                                    "cobertura":  100,
                                    "coberto":  true,
                                    "vacancia":  7.9,
@@ -4719,7 +4719,7 @@
                        "moeda":  "BRL",
                        "qtd":  0,
                        "pm":  97.05,
-                       "preco":  99.88,
+                       "preco":  102.5,
                        "nota":  11,
                        "notaMax":  13,
                        "teto":  62.02,
@@ -4728,7 +4728,7 @@
                        "rec":  0.76,
                        "naoRec":  0.24,
                        "rendPago":  1,
-                       "pvp":  0.83,
+                       "pvp":  0.85,
                        "status":  "Saudável",
                        "val":  {
                                    "metodo":  "Gordon sobre o rendimento recorrente: Rec x 12 x (1+g) / (Ke - g)",
@@ -4742,11 +4742,11 @@
                                                  },
                                    "dcf":  77.52,
                                    "precoMaxCompra":  62.02,
-                                   "margem":  -28.8,
-                                   "dyRec":  9.1,
-                                   "dyPago":  12,
-                                   "pvp":  0.83,
-                                   "pffo":  11,
+                                   "margem":  -32.2,
+                                   "dyRec":  8.9,
+                                   "dyPago":  11.7,
+                                   "pvp":  0.85,
+                                   "pffo":  11.2,
                                    "cobertura":  76,
                                    "coberto":  false,
                                    "vacancia":  0.4,
@@ -4856,7 +4856,7 @@
                        "moeda":  "BRL",
                        "qtd":  1,
                        "pm":  99.38,
-                       "preco":  98,
+                       "preco":  98.6,
                        "nota":  12,
                        "notaMax":  13,
                        "teto":  66.91,
@@ -4865,7 +4865,7 @@
                        "rec":  0.82,
                        "naoRec":  -0.01,
                        "rendPago":  0.81,
-                       "pvp":  0.92,
+                       "pvp":  0.93,
                        "status":  "Saudável",
                        "val":  {
                                    "metodo":  "Gordon sobre o rendimento recorrente: Rec x 12 x (1+g) / (Ke - g)",
@@ -4879,10 +4879,10 @@
                                                  },
                                    "dcf":  83.64,
                                    "precoMaxCompra":  66.91,
-                                   "margem":  -17.2,
+                                   "margem":  -17.9,
                                    "dyRec":  10,
                                    "dyPago":  9.9,
-                                   "pvp":  0.92,
+                                   "pvp":  0.93,
                                    "pffo":  10,
                                    "cobertura":  101,
                                    "coberto":  true,
@@ -4992,7 +4992,7 @@
                        "moeda":  "BRL",
                        "qtd":  1,
                        "pm":  105,
-                       "preco":  98.6,
+                       "preco":  100.24,
                        "nota":  11,
                        "notaMax":  13,
                        "teto":  73.44,
@@ -5001,7 +5001,7 @@
                        "rec":  0.9,
                        "naoRec":  0.1,
                        "rendPago":  1,
-                       "pvp":  0.82,
+                       "pvp":  0.83,
                        "status":  "Saudável",
                        "val":  {
                                    "metodo":  "Gordon sobre o rendimento recorrente: Rec x 12 x (1+g) / (Ke - g)",
@@ -5015,11 +5015,11 @@
                                                  },
                                    "dcf":  91.8,
                                    "precoMaxCompra":  73.44,
-                                   "margem":  -7.4,
-                                   "dyRec":  11,
-                                   "dyPago":  12.2,
-                                   "pvp":  0.82,
-                                   "pffo":  9.1,
+                                   "margem":  -9.2,
+                                   "dyRec":  10.8,
+                                   "dyPago":  12,
+                                   "pvp":  0.83,
+                                   "pffo":  9.3,
                                    "cobertura":  90,
                                    "coberto":  false,
                                    "vacancia":  3.7,
@@ -5112,7 +5112,7 @@
                        "pesos":  {
                                      "grupo":  "fiis-Tijolo",
                                      "notaPeso":  8.46,
-                                     "classeAtual":  7.2,
+                                     "classeAtual":  7.3,
                                      "classeAlvo":  5.5,
                                      "carteiraAtual":  1.5,
                                      "carteiraAlvo":  1.2,
@@ -5129,7 +5129,7 @@
                        "moeda":  "BRL",
                        "qtd":  1,
                        "pm":  83.02,
-                       "preco":  79.99,
+                       "preco":  78.76,
                        "nota":  9,
                        "notaMax":  13,
                        "teto":  60.38,
@@ -5138,7 +5138,7 @@
                        "rec":  0.74,
                        "naoRec":  -0.09,
                        "rendPago":  0.65,
-                       "pvp":  0.73,
+                       "pvp":  0.71,
                        "status":  "Saudável",
                        "val":  {
                                    "metodo":  "Gordon sobre o rendimento recorrente: Rec x 12 x (1+g) / (Ke - g)",
@@ -5152,11 +5152,11 @@
                                                  },
                                    "dcf":  75.48,
                                    "precoMaxCompra":  60.38,
-                                   "margem":  -6,
-                                   "dyRec":  11.1,
-                                   "dyPago":  9.8,
-                                   "pvp":  0.73,
-                                   "pffo":  9,
+                                   "margem":  -4.3,
+                                   "dyRec":  11.3,
+                                   "dyPago":  9.9,
+                                   "pvp":  0.71,
+                                   "pffo":  8.9,
                                    "cobertura":  114,
                                    "coberto":  true,
                                    "vacancia":  0,
@@ -5249,7 +5249,7 @@
                        "pesos":  {
                                      "grupo":  "fiis-Tijolo",
                                      "notaPeso":  6.92,
-                                     "classeAtual":  5.8,
+                                     "classeAtual":  5.7,
                                      "classeAlvo":  4.5,
                                      "carteiraAtual":  1.2,
                                      "carteiraAlvo":  1,
@@ -5266,7 +5266,7 @@
                        "moeda":  "BRL",
                        "qtd":  4,
                        "pm":  18.19,
-                       "preco":  17.87,
+                       "preco":  18,
                        "nota":  11,
                        "notaMax":  13,
                        "teto":  10.04,
@@ -5289,11 +5289,11 @@
                                                  },
                                    "dcf":  12.55,
                                    "precoMaxCompra":  10.04,
-                                   "margem":  -42.4,
-                                   "dyRec":  8.3,
-                                   "dyPago":  11.4,
+                                   "margem":  -43.5,
+                                   "dyRec":  8.2,
+                                   "dyPago":  11.3,
                                    "pvp":  0.87,
-                                   "pffo":  12.1,
+                                   "pffo":  12.2,
                                    "cobertura":  72,
                                    "coberto":  false,
                                    "vacancia":  5,
@@ -5540,7 +5540,7 @@
                        "moeda":  "BRL",
                        "qtd":  0,
                        "pm":  null,
-                       "preco":  91.03,
+                       "preco":  92.35,
                        "nota":  11,
                        "notaMax":  13,
                        "teto":  60.38,
@@ -5549,7 +5549,7 @@
                        "rec":  0.74,
                        "naoRec":  0.06,
                        "rendPago":  0.8,
-                       "pvp":  0.86,
+                       "pvp":  0.88,
                        "status":  "Saudável",
                        "val":  {
                                    "metodo":  "Gordon sobre o rendimento recorrente: Rec x 12 x (1+g) / (Ke - g)",
@@ -5563,11 +5563,11 @@
                                                  },
                                    "dcf":  75.48,
                                    "precoMaxCompra":  60.38,
-                                   "margem":  -20.6,
-                                   "dyRec":  9.8,
-                                   "dyPago":  10.5,
-                                   "pvp":  0.86,
-                                   "pffo":  10.3,
+                                   "margem":  -22.4,
+                                   "dyRec":  9.6,
+                                   "dyPago":  10.4,
+                                   "pvp":  0.88,
+                                   "pffo":  10.4,
                                    "cobertura":  93,
                                    "coberto":  false,
                                    "vacancia":  5.2,
@@ -5671,7 +5671,7 @@
                        "moeda":  "BRL",
                        "qtd":  0,
                        "pm":  null,
-                       "preco":  118.19,
+                       "preco":  119.3,
                        "nota":  10,
                        "notaMax":  13,
                        "teto":  62.83,
@@ -5680,7 +5680,7 @@
                        "rec":  0.77,
                        "naoRec":  0.18,
                        "rendPago":  0.95,
-                       "pvp":  0.93,
+                       "pvp":  0.94,
                        "status":  "Saudável",
                        "val":  {
                                    "metodo":  "Gordon sobre o rendimento recorrente: Rec x 12 x (1+g) / (Ke - g)",
@@ -5694,11 +5694,11 @@
                                                  },
                                    "dcf":  78.54,
                                    "precoMaxCompra":  62.83,
-                                   "margem":  -50.5,
-                                   "dyRec":  7.8,
+                                   "margem":  -51.9,
+                                   "dyRec":  7.7,
                                    "dyPago":  9.6,
-                                   "pvp":  0.93,
-                                   "pffo":  12.8,
+                                   "pvp":  0.94,
+                                   "pffo":  12.9,
                                    "cobertura":  81,
                                    "coberto":  false,
                                    "vacancia":  0.8,
@@ -5802,7 +5802,7 @@
                        "moeda":  "BRL",
                        "qtd":  2,
                        "pm":  89.13,
-                       "preco":  88.87,
+                       "preco":  89.53,
                        "nota":  11,
                        "notaMax":  13,
                        "teto":  78.34,
@@ -5811,7 +5811,7 @@
                        "rec":  0.96,
                        "naoRec":  0.04,
                        "rendPago":  1,
-                       "pvp":  0.9,
+                       "pvp":  0.91,
                        "status":  "Saudável",
                        "val":  {
                                    "metodo":  "Gordon sobre o rendimento recorrente: Rec x 12 x (1+g) / (Ke - g)",
@@ -5825,11 +5825,11 @@
                                                  },
                                    "dcf":  97.92,
                                    "precoMaxCompra":  78.34,
-                                   "margem":  9.2,
-                                   "dyRec":  13,
-                                   "dyPago":  13.5,
-                                   "pvp":  0.9,
-                                   "pffo":  7.7,
+                                   "margem":  8.6,
+                                   "dyRec":  12.9,
+                                   "dyPago":  13.4,
+                                   "pvp":  0.91,
+                                   "pffo":  7.8,
                                    "cobertura":  96,
                                    "coberto":  false,
                                    "vacancia":  0,
@@ -5916,9 +5916,9 @@
                        "pesos":  {
                                      "grupo":  "fiis-Papel",
                                      "notaPeso":  8.46,
-                                     "classeAtual":  12.9,
+                                     "classeAtual":  13,
                                      "classeAlvo":  4.2,
-                                     "carteiraAtual":  2.7,
+                                     "carteiraAtual":  2.8,
                                      "carteiraAlvo":  0.9,
                                      "tetoExposicao":  5
                                  }
@@ -5933,7 +5933,7 @@
                        "moeda":  "BRL",
                        "qtd":  0,
                        "pm":  null,
-                       "preco":  93.49,
+                       "preco":  93.52,
                        "nota":  8,
                        "notaMax":  13,
                        "teto":  64.46,
@@ -5956,9 +5956,9 @@
                                                  },
                                    "dcf":  80.58,
                                    "precoMaxCompra":  64.46,
-                                   "margem":  -16,
+                                   "margem":  -16.1,
                                    "dyRec":  10.1,
-                                   "dyPago":  12.5,
+                                   "dyPago":  12.4,
                                    "pvp":  0.97,
                                    "pffo":  9.9,
                                    "cobertura":  81,
@@ -6065,7 +6065,7 @@
                        "moeda":  "BRL",
                        "qtd":  0,
                        "pm":  null,
-                       "preco":  8.43,
+                       "preco":  8.63,
                        "nota":  12,
                        "notaMax":  13,
                        "teto":  7.1,
@@ -6074,7 +6074,7 @@
                        "rec":  0.087,
                        "naoRec":  -0.007,
                        "rendPago":  0.08,
-                       "pvp":  0.95,
+                       "pvp":  0.97,
                        "status":  "Saudável",
                        "val":  {
                                    "metodo":  "Gordon sobre o rendimento recorrente: Rec x 12 x (1+g) / (Ke - g)",
@@ -6088,11 +6088,11 @@
                                                  },
                                    "dcf":  8.87,
                                    "precoMaxCompra":  7.1,
-                                   "margem":  5,
-                                   "dyRec":  12.4,
-                                   "dyPago":  11.4,
-                                   "pvp":  0.95,
-                                   "pffo":  8.1,
+                                   "margem":  2.7,
+                                   "dyRec":  12.1,
+                                   "dyPago":  11.1,
+                                   "pvp":  0.97,
+                                   "pffo":  8.3,
                                    "cobertura":  109,
                                    "coberto":  true,
                                    "vacancia":  0,
@@ -6195,7 +6195,7 @@
                        "moeda":  "BRL",
                        "qtd":  0,
                        "pm":  null,
-                       "preco":  104.1,
+                       "preco":  104.31,
                        "nota":  10,
                        "notaMax":  13,
                        "teto":  77.52,
@@ -6218,11 +6218,11 @@
                                                  },
                                    "dcf":  96.9,
                                    "precoMaxCompra":  77.52,
-                                   "margem":  -7.4,
-                                   "dyRec":  11,
+                                   "margem":  -7.6,
+                                   "dyRec":  10.9,
                                    "dyPago":  11.5,
                                    "pvp":  1.02,
-                                   "pffo":  9.1,
+                                   "pffo":  9.2,
                                    "cobertura":  95,
                                    "coberto":  false,
                                    "vacancia":  0,
@@ -6327,7 +6327,7 @@
                        "moeda":  "BRL",
                        "qtd":  0,
                        "pm":  null,
-                       "preco":  90.53,
+                       "preco":  91.37,
                        "nota":  12,
                        "notaMax":  13,
                        "teto":  81.6,
@@ -6336,7 +6336,7 @@
                        "rec":  1,
                        "naoRec":  0,
                        "rendPago":  1,
-                       "pvp":  0.93,
+                       "pvp":  0.94,
                        "status":  "Saudável",
                        "val":  {
                                    "metodo":  "Gordon sobre o rendimento recorrente: Rec x 12 x (1+g) / (Ke - g)",
@@ -6350,11 +6350,11 @@
                                                  },
                                    "dcf":  102,
                                    "precoMaxCompra":  81.6,
-                                   "margem":  11.2,
-                                   "dyRec":  13.3,
-                                   "dyPago":  13.3,
-                                   "pvp":  0.93,
-                                   "pffo":  7.5,
+                                   "margem":  10.4,
+                                   "dyRec":  13.1,
+                                   "dyPago":  13.1,
+                                   "pvp":  0.94,
+                                   "pffo":  7.6,
                                    "cobertura":  100,
                                    "coberto":  true,
                                    "vacancia":  0,
@@ -6457,7 +6457,7 @@
                        "moeda":  "BRL",
                        "qtd":  0,
                        "pm":  null,
-                       "preco":  93.3,
+                       "preco":  93.55,
                        "nota":  13,
                        "notaMax":  13,
                        "teto":  61.2,
@@ -6480,7 +6480,7 @@
                                                  },
                                    "dcf":  76.5,
                                    "precoMaxCompra":  61.2,
-                                   "margem":  -22,
+                                   "margem":  -22.3,
                                    "dyRec":  9.6,
                                    "dyPago":  0,
                                    "pvp":  0.93,
@@ -6587,7 +6587,7 @@
                        "moeda":  "BRL",
                        "qtd":  0,
                        "pm":  null,
-                       "preco":  85.5,
+                       "preco":  85.82,
                        "nota":  12,
                        "notaMax":  13,
                        "teto":  81.6,
@@ -6610,11 +6610,11 @@
                                                  },
                                    "dcf":  102,
                                    "precoMaxCompra":  81.6,
-                                   "margem":  16.2,
+                                   "margem":  15.9,
                                    "dyRec":  14,
                                    "dyPago":  14,
                                    "pvp":  0.93,
-                                   "pffo":  7.1,
+                                   "pffo":  7.2,
                                    "cobertura":  100,
                                    "coberto":  true,
                                    "vacancia":  0,
@@ -6951,7 +6951,7 @@
                                      "notaPeso":  1,
                                      "classeAtual":  76.9,
                                      "classeAlvo":  20,
-                                     "carteiraAtual":  11.4,
+                                     "carteiraAtual":  11.3,
                                      "carteiraAlvo":  3,
                                      "tetoExposicao":  10
                                  }
@@ -7037,7 +7037,7 @@
                        "pesos":  {
                                      "grupo":  "etfs",
                                      "notaPeso":  null,
-                                     "classeAtual":  9.4,
+                                     "classeAtual":  9.5,
                                      "classeAlvo":  null,
                                      "carteiraAtual":  2.3,
                                      "carteiraAlvo":  null,
@@ -7420,7 +7420,7 @@
                                      "notaPeso":  20,
                                      "classeAtual":  8.1,
                                      "classeAlvo":  20,
-                                     "carteiraAtual":  2,
+                                     "carteiraAtual":  1.9,
                                      "carteiraAlvo":  5,
                                      "tetoExposicao":  10
                                  }
@@ -7514,15 +7514,43 @@
                        "pesos":  {
                                      "grupo":  "etfs",
                                      "notaPeso":  68,
-                                     "classeAtual":  53.6,
+                                     "classeAtual":  53.5,
                                      "classeAlvo":  68,
-                                     "carteiraAtual":  12.9,
+                                     "carteiraAtual":  12.8,
                                      "carteiraAlvo":  17,
                                      "tetoExposicao":  10
                                  }
                    }
                ],
     "alertas":  [
+                    {
+                        "id":  "BBAS3-2026-12-29-1",
+                        "data":  "2026-12-29",
+                        "nivel":  "warn",
+                        "titulo":  "Troca de presidente do BB formalizada",
+                        "texto":  "Fato Relevante de 29/12: governo indicou Rossano Maranhao; indicacao ainda passa pela governanca do BB. Tese segue AGUARDAR, teto 1%."
+                    },
+                    {
+                        "id":  "RBVA11-2026-12-29-2",
+                        "data":  "2026-12-29",
+                        "nivel":  "info",
+                        "titulo":  "RBVA11 vende imóvel da Cogna em São Luís acima do laudo",
+                        "texto":  "Venda de R$ 88,73 mi (6,8% acima do laudo), lucro R$ 0,13/cota, R$ 62,7 mi reforçam o caixa. Ganho único; recorrente cai. Opção de venda do comprador em 2029 a acompanhar. Posição: AGUARDAR."
+                    },
+                    {
+                        "id":  "BTLG11-2026-12-29-3",
+                        "data":  "2026-12-29",
+                        "nivel":  "warn",
+                        "titulo":  "Voto da compra de imóveis do grupo BTG vai até 28/01/2027",
+                        "texto":  "Consulta retificada: sem mudança de regulamento; compra de Guarulhos e Londrina por R$ 798,5 mi (cap 9%) com conflito de interesses declarado. Quórum e origem do caixa não confirmados."
+                    },
+                    {
+                        "id":  "RF-2026-12-29-1",
+                        "data":  "2026-12-29",
+                        "nivel":  "info",
+                        "titulo":  "IPCA+ 2032 a 7,36% (compra) em 28/12: faixa premio alto, sem gatilho",
+                        "texto":  "A taxa de 7,48% citada na imprensa e a de venda; a de compra e 7,36%. Selic 13,75%, desemprego 5,0% (IBGE) e fiscal de novembro melhor que o esperado (via imprensa) nao mudam o ponto do ciclo. Manter ate o vencimento; gatilhos: IPCA+ longo \u003e= 8,0% ou \u003c 6,5%."
+                    },
                     {
                         "id":  "comite-2026-12-26",
                         "nivel":  "info",
@@ -7697,55 +7725,6 @@
                         "nivel":  "info",
                         "titulo":  "Tesouro IPCA+ segue acima de 7% (18/12)",
                         "texto":  "IPCA+ 2032 7,47%, 2037 7,29%, 2045 7,15% (Tesouro Nacional via InvestNews, 18/12). Premio alto pela politica, mas Renda Fixa esta em 15% (meta 15%): sem aporte extra."
-                    },
-                    {
-                        "id":  "PETR4-2026-12-18-1",
-                        "data":  "2026-12-18",
-                        "nivel":  "info",
-                        "titulo":  "PETR4: proventos do 3T26 R$ 1,1873 por ação (fonte secundária)",
-                        "texto":  "Versão mais provável (SeuDinheiro, Análise de Ações, Cenário Energia): R$ 1,18732774 por ação, duas parcelas (22/02/2027 JCP; 22/03/2027 JCP + dividendos), data-com 21/12, ex 22/12, corrigidas pela Selic. Uma única fonte (Investidor10) fala em R$ 1,21 extraordinário com pagamento em 23/12; não confirmado. Comunicado oficial da Petrobras (RI/CVM) não localizado: conferir antes de contar o valor. Risco: valor e divisão dividendo x JCP ainda sem fonte primária."
-                    },
-                    {
-                        "id":  "LVBI11-2026-12-18-1",
-                        "data":  "2026-12-18",
-                        "nivel":  "warn",
-                        "titulo":  "LVBI11 -\u003e HGLG11: conversão ainda sem confirmação na custódia",
-                        "texto":  "Relação 0,73155207316 por cota, efetivada em 14/12; conversão prevista para a abertura de 17/12 (11.791.569 novas cotas; HGLG11 com 58.521.212). Frações vão a leilão na B3 no início de 2027, sem tributação imediata e com custo preservado. Não confirmado: crédito na custódia e data do leilão. O que fazer: conferir a posição no BTG e o teto de 10% por ativo e de logística pós-fusão. Fonte: fiis.com.br (16/12), comunicado do fundo de 15/12."
-                    },
-                    {
-                        "id":  "KNCR11-2026-12-18-1",
-                        "data":  "2026-12-18",
-                        "nivel":  "warn",
-                        "titulo":  "KNCR11: rendimento em queda e P/VP no limite da trava",
-                        "texto":  "Rendimento de novembro R$ 1,00 por cota (outra fonte cita R$ 0,95), 4ª redução seguida. A trava de Papel (P/VP \u003e 1,00) segue valendo, sem aporte; o P/VP de 1,02 vem da base anterior e deve ser reconfirmado com o informe oficial. Fontes: Status Invest, Suno, fiis.com.br (secundárias)."
-                    },
-                    {
-                        "id":  "BBAS3-2026-12-18-1",
-                        "data":  "2026-12-18",
-                        "nivel":  "warn",
-                        "titulo":  "BBAS3: possível nome político para a presidência (não confirmado)",
-                        "texto":  "Forbes (08/12), com base em coluna de O Globo, diz que o governo convidou Rossano Maranhão para suceder Tarciana Medeiros. Sem confirmação da Fazenda, do BB ou da CVM. Risco de governança já calibrado no teto de 2%; sem Quarentena."
-                    },
-                    {
-                        "id":  "CMIG4-2026-12-18-1",
-                        "data":  "2026-12-18",
-                        "nivel":  "info",
-                        "titulo":  "CMIG4: plano 2027-31 de R$ 40,5 bi e novo presidente em 06/01/2027",
-                        "texto":  "Plano aprovado em 10/12 (fato relevante 11/12), com revisão prevista no 1T27; Otto Levy Reis assume a presidência em 06/01/2027; escriturador passa ao BTG. JCP de cerca de R$ 0,23 por ação sem data-com confirmada. Acompanhar payout e alavancagem. Fontes: Status Invest, Suno."
-                    },
-                    {
-                        "id":  "LVBI11-2026-12-17-1",
-                        "data":  "2026-12-17",
-                        "nivel":  "warn",
-                        "titulo":  "LVBI11 incorporado ao HGLG11 (1 x 0,73155)",
-                        "texto":  "Incorporação efetivada no fechamento de 14/12; cada cota de LVBI11 virou 0,73155207316 cota de HGLG11, com crédito previsto para a abertura de 17/12. Frações vão a leilão na B3 (data não divulgada). Não confirmado: crédito efetivo na custódia e extinção do ticker. O que fazer: conferir a custódia e o teto de logística e de 10% por ativo pós-fusão. Risco: concentração em um único fundo de logística. Fontes: fiis.com.br (14/12), Status Invest."
-                    },
-                    {
-                        "id":  "KNCR11-2026-12-17-1",
-                        "data":  "2026-12-17",
-                        "nivel":  "warn",
-                        "titulo":  "KNCR11: trava de Papel mantida (P/VP 1,02)",
-                        "texto":  "P/VP de 1,02 (Genial, dez/2026) acima de 1,00: sem aporte, regra da política (não se paga ágio em papel). Rendimento de R$ 1,00 pago em 11/12. KNSC11 (0,99), AFHI11 e HGCR11 (0,98) ficam perto da trava: reconfirmar P/VP com preço de fechamento antes de qualquer aporte. CDII11, JURO11 e IFRI11 sem P/VP verificável. Fontes: Genial, fiis.com.br."
                     }
                 ],
     "eventos":  [
@@ -7936,19 +7915,411 @@
                                          ]
                },
     "boletim":  {
-                    "tipo":  "mensal",
-                    "data":  "2026-12-26",
-                    "texto":  "Comitê do dia 25, rodada completa com os 24 especialistas: corrigidos com fonte primária o lucro da KLBN4, lucro e dividendo do BBDC3, dividendos de PETR4, VALE3, EGIE3, CMIG4, ALUP4, BBSE3 e WEGE3, rendimentos de FIIs, custos dos ETFs e o saldo do Tesouro IPCA+ 2032. IPCA+ 2035/2045 não estão à venda: o aporte de RF vai para o IPCA+ 2032 (7,39%), liberado pelo dono do teto de 10% por ativo. Ações abaixo do máximo: BBDC3 e ITSA4. Nenhuma Quarentena; única trava KNCR11.",
+                    "tipo":  "diario",
+                    "data":  "2026-12-29",
+                    "resumo":  "Varredura do Arauto com 11 novidades; 7 especialistas acionados (bancos, saneamento, renda urbana, shoppings, logistica, lajes, papel) e renda fixa. Nenhuma Quarentena, nenhuma venda. PDFs lidos pelo texto extraido do robo (este PC sem node/python).",
+                    "texto":  "Hoje: BBAS3 tem indicacao de novo presidente (aguardar, teto 1%); BBDC3 e SAPR4 com JCP; RBVA11 vendeu imovel com ganho unico; BTLG11 propoe compra com conflito BTG (voto 28/01); HGCR11 com 12 informes lidos. Sem alteracao de metas, tetos ou plano.",
                     "itens":  [
-                                  "RF: IPCA+ ofertado a 7,37-7,39%; o aporte de RF vai para o IPCA+ 2032 (dono liberou do teto de 10% em 26/12/2026); IPCA+ 2040 (7,22%) é o próximo vértice; taxa mínima 7,00%.",
-                                  "Prioridades do aporte: Bitcoin (abaixo do piso), Internacional 68/20/12, RF, FIIs; ações acima da meta recebem pouco (BBDC3 no modo estrito).",
-                                  "Tetos do Advogado: BBAS3 1%, ITSA4 7%, WEGE3 5%, PSSA3 4%, HGLG11 6%, BTLG11 5%, logística somada 15%.",
-                                  "KLBN4 14,5% do patrimônio: sem aporte e sem venda.",
-                                  "Ideias aprovadas (só ficar de olho): DIRR3, CURY3, B3SA3, TGMA3, KNCA11, SNAG11."
+                                  "BBAS3: Fazenda indicou Rossano Maranhao para presidente do BB; aguardar, teto 1% mantido (Fato Relevante CVM 29/12).",
+                                  "BBDC3: JCP complementar R$ 3,9 bi (R$ 0,3327 ON / R$ 0,3660 PN brutos), ex em 29/12, pagamento ate 30/07/2027; mantido.",
+                                  "SAPR4: atas do CA sem mudanca de tese; JCP 2o sem. R$ 0,0891 (20,8% abaixo de 2025); teto 3%.",
+                                  "RBVA11: venda do imovel de Sao Luis (Cogna) por R$ 88,73 mi, ganho unico de R$ 0,13/cota; NEUTRO, nao recorrente; teto 1%.",
+                                  "HGBS11: reavaliacao +2,03% no VP da cota e informes jul/ago; contabil, nao muda o recorrente (R$ 0,123 x R$ 0,17 pagos); aguardar.",
+                                  "BTLG11: compra de 2 imoveis do grupo BTG por R$ 798,5 mi (cap 9%); voto ate 28/01/2027; conflito de interesses calibrado, teto 5%.",
+                                  "HGRE11: 10a emissao ja encerrada em 15/12 (2,94 mi cotas a R$ 146,71, R$ 431 mi); destino dos recursos nao confirmado; aguardar.",
+                                  "HGCR11: 12 informes mensais lidos; P/VP 0,907 (trava de Papel nao dispara); cobertura 93,4% sem extraordinario e spread caiu; aportar so pelo motor, teto 5%.",
+                                  "IPCA+ 2032: compra 7,36% em 28/12; sem gatilho tocado; manter ate o vencimento.",
+                                  "Jacare BBDC3 (aberta e conferida): oportunidade com ressalva de credito; so aviso."
                               ],
-                    "advogado":  "06 aceito integralmente: PETR4 aguardar (dose pequena só até R$ 40,73), BBAS3 teto 1% com gatilhos de Quarentena, PSSA3 aguardar, distorções do motor só no rótulo, fusão LVBI11 concluída."
+                    "advogado":  "Contraponto de 29/12: sem bloqueio nem venda. RBVA11 e HGBS11 foram lidos como POSITIVO, mas são ganho único e reavaliação contábil (NEUTRO; HGBS11 cobertura 72%, teto 1% a considerar). HGCR11: compra convicta não se sustenta (cobertura 93,4% sem extraordinário, spread 1,9% para 0,9% sem explicação); aportar pelo motor sem subir o teto. BTLG11: conflito BTG real, aguardar voto de 28/01. SAPR4: JCP de ~7% do lucro não reconciliado. P/VP do Papel HGCR11 em 0,907, trava não acionada. Decisao do CEO: acatado; RBVA11/HGBS11 NEUTRO, HGCR11 sem \"CHEGOU A HORA\", demais confirmados. Nao acionados: consumo/saude/industria (6x1 so em imprensa, sem fonte oficial); informe set/26 do HGBS11 fica para a proxima rodada."
                 },
     "analisesResultados":  [
+                               {
+                                   "id":  "BBAS3-com-1605321",
+                                   "ticker":  "BBAS3",
+                                   "data":  "2026-12-29",
+                                   "revisao":  "2026-12-29",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "BB recebe do governo a indicacao de Rossano Maranhao para presidente",
+                                   "acao":  "AGUARDAR",
+                                   "resumoAviso":  "O Ministerio da Fazenda indicou Rossano Maranhao para presidente do BB; Tarciana Medeiros fica ate a posse. A indicacao ainda passa pelos orgaos de governanca do banco. O documento nao fala de dividendo, capital nem agro. A tese segue pelos numeros: ROE de 2,8% e agro pressionado. Mantemos AGUARDAR BBAS3, teto de 1%.",
+                                   "texto":  "O QUE ACONTECEU: o BB recebeu o oficio SEI 67626/2026/MF com a indicacao, pelo Presidente da Republica, de Rossano Maranhao para presidente. A indicacao vai a apreciacao previa dos orgaos de governanca (Politica de Indicacao e Sucessao) e Tarciana Medeiros fica ate a investidura. Sem data de posse e sem nada sobre dividendo, capital ou guidance. BOM OU RUIM: neutro. A troca era especulada desde 08/12 e agora e ato formal; o mercado reagiu bem (R$ 14,92, +2,54%), mas o problema de fundo e o mesmo: ROE 2,8%, CET1 10,80%, agro formando 53% da inadimplencia nova, payout 25% (3T26). O que influencia: novo comando pode rever guidance (R$ 9 a 11 bi), politica de credito e payout; o 4T26 (fev/2027) e o primeiro teste. Governanca: rito formal, sem sinal de atrito com o controlador; presidente do BB e nomeado pelo Executivo, o que ja pesa no P/VP de 0,47. Historico de trocas anteriores: nao reconferido em fonte oficial nesta rodada. Limite: sem pdf_oficial.py neste PC; li o texto extraido do FR. Posicao: AGUARDAR BBAS3, teto 1%; nao e motivo de venda. Gatilho para LEVAR AO COMITE: capitalizacao pelo Tesouro ou novo corte de payout.",
+                                   "cerrado":  null,
+                                   "advogado":  "06 (CONFIRMA): Alta de 2,5% e P/VP 0,47 não são margem de segurança com ROE 2,8% e CET1 10,80%: pode ser armadilha de valor. Troca de presidente pelo controlador é risco de crédito/payout. Teto 1% adequado; sem venda.",
+                                   "fontes":  [
+                                                  "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605321",
+                                                  "https://forbes.com.br/carreira/2026/12/rossano-maranhao-e-cotado-para-reassumir-presidencia-do-banco-do-brasil/ (fonte nao oficial)"
+                                              ]
+                               },
+                               {
+                                   "id":  "BBAS3-com-1605054",
+                                   "ticker":  "BBAS3",
+                                   "data":  "2026-12-29",
+                                   "revisao":  "2026-12-29",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "Ata do CA do BB de 16/12: so governanca de rotina",
+                                   "acao":  "MANTER",
+                                   "resumoAviso":  "O extrato da ata do Conselho do BB de 16/12 trata de politicas internas, planos de trabalho dos comites para 2027 e reeleicao de um membro do comite de sustentabilidade. Nada sobre dividendo, capital, agro ou troca de presidente. Sem efeito na tese.",
+                                   "texto":  "O QUE ACONTECEU: extrato da ata extraordinaria do CA de 16/12/2026 (2026/40): aprovou politica de qualidade das informacoes, revisao de compliance, partes relacionadas, negociacao de valores mobiliarios, politicas gerais, planos de trabalho 2027 dos comites, reeleicao de membro do Cosem e tomou conhecimento do programa global de sancoes. BOM OU RUIM: neutro, rotina de governanca. INFLUENCIA: nada em resultado, capital, dividendo ou tese. Tarciana Medeiros consta como conselheira presente, sem ato de troca na ata. Posicao: MANTER a leitura (AGUARDAR BBAS3, teto 1%).",
+                                   "cerrado":  null,
+                                   "advogado":  "06 (CONFIRMA): Ata de rotina de governança. Pequena divergência de leitura (eleição x reeleição) entre Arauto e Basalto, sem efeito na tese.",
+                                   "fontes":  [
+                                                  "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605054"
+                                              ]
+                               },
+                               {
+                                   "id":  "BBDC3-com-1605374",
+                                   "ticker":  "BBDC3",
+                                   "data":  "2026-12-29",
+                                   "revisao":  "2026-12-29",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "Bradesco formaliza JCP complementar de R$ 3,9 bi (R$ 0,3327 por ON)",
+                                   "acao":  "SEGUIR APORTANDO PELO MOTOR",
+                                   "resumoAviso":  "A ata do Bradesco formaliza o JCP complementar de R$ 3,9 bi: R$ 0,332685 por ON (R$ 0,274465 liquido), com pagamento ate 30/07/2027. Ja era conhecido; e 5,3% menor que o de 2025. O banco diz que pode pagar mais conforme o resultado de 2026. Sem mudanca na tese.",
+                                   "texto":  "O QUE ACONTECEU: ata do CA de 16/12 (arquivada 29/12) aprova JCP complementar de R$ 3,9 bi: R$ 0,332685438/ON e R$ 0,365953982/PN brutos; liquido R$ 0,274465486 / R$ 0,301912035 (IR 17,5%). Data-base 28/12, ex desde 29/12, pagamento ate 30/07/2027; cerca de 19,3 vezes o JCP mensal liquido; entra nos dividendos obrigatorios de 2026. Diz que podera distribuir novos JCP/dividendos conforme o resultado de 2026 (sem valor). PROVENTO: contra o complementar de 2025 (R$ 0,351190748/ON) -5,3%; contra o do 3T26 (0,323858718) +2,7%; 2026 por ON R$ 1,4492 bruto contra R$ 1,4677 (-1,3%). Sobre R$ 12,90, 2,6% bruto. Dono (5 ON): R$ 1,66 bruto / R$ 1,37 liquido. BOM OU RUIM: neutro a levemente positivo; payout 66% bruto no 9M26 com Capital Principal 12,1% e Basileia 16,0% (3T26). Risco: com inadimplencia 90d em 4,6% e subindo, o complementar de 2027 pode ser menor. Posicao: BBDC3 compra gradual, teto 3,5%, sem mudanca. Limite: sem pdf_oficial.py neste PC; usei o texto extraido.",
+                                   "cerrado":  null,
+                                   "advogado":  "06 (CONFIRMA): JCP 5,3% menor que o de 2025, payout 66% e inadimplência 90d em 4,6% e subindo: o de 2027 depende do lucro. Neutro é mais honesto que levemente positivo. Teto 3,5% mantido.",
+                                   "fontes":  [
+                                                  "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605374"
+                                              ]
+                               },
+                               {
+                                   "id":  "BBDC3-com-1605223",
+                                   "ticker":  "BBDC3",
+                                   "data":  "2026-12-29",
+                                   "revisao":  "2026-12-29",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "Bradesco: Trabuco deixa o conselho; Gluher assume a presidencia",
+                                   "acao":  "MANTER",
+                                   "resumoAviso":  "A ata de 18/12 registra a renuncia de Trabuco a presidencia do conselho do Bradesco. Alexandre Gluher assume e Mauricio Machado de Minas vira vice, ambos ate a AGO de 2028. Os comites foram reorganizados e o CEO continua. Sucessao ordenada, sem efeito direto no lucro.",
+                                   "texto":  "O QUE ACONTECEU: ata do CA de 18/12 registra a renuncia de Luiz Carlos Trabuco Cappi a presidencia do conselho e a todos os cargos no grupo (carta de 18/12). Alexandre Gluher (vice) assume a presidencia; Mauricio Machado de Minas e o novo vice; mandatos ate a posse dos eleitos na AGO de 2028. Reorganizacao dos comites de Nomeacao e Sucessao, Remuneracao, Estrategico, Integridade e Sustentabilidade; Risco e Auditoria inalterados. A ata cita as novas funcoes de Trabuco como Ministro da Fazenda. BOM OU RUIM: neutro; sucessao estatutaria sem vacancia, CEO Marcelo Noronha segue. INFLUENCIA: governanca, nao numero; conflito de interesse e perda de experiencia no conselho durante o turnaround (ROAE 15,6%, inadimplencia 4,6%), sem acusar ninguem. 7 renuncias de diretores entre 26/06 e 03/12 ja estao no dossie. Gatilho: mudanca de CEO ou da diretoria. Posicao: MANTER BBDC3, compra gradual, teto 3,5%. Limite: sem pdf_oficial.py neste PC; usei o texto extraido.",
+                                   "cerrado":  null,
+                                   "advogado":  "06 (CONFIRMA): Sucessão ordenada, mas o ex-presidente do conselho agora é Ministro da Fazenda (mesma pasta que indicou o presidente do BB): conflito regulatório de contexto. As 7 renúncias de diretoria pesam mais. Vigiar CEO.",
+                                   "fontes":  [
+                                                  "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605223"
+                                              ]
+                               },
+                               {
+                                   "id":  "SAPR4-com-1605390",
+                                   "ticker":  "SAPR4",
+                                   "data":  "2026-12-29",
+                                   "revisao":  "2026-12-29",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "Sanepar: JCP 2S26 de R$ 0,0891 por PN (20,8% menor), proposta trabalhista retirada de pauta, sem custo da 6x1 informado",
+                                   "acao":  "AGUARDAR",
+                                   "resumoAviso":  "Ata do CA de 17/12: JCP do 2S26 aprovado, R$ 0,089142377 por PN (data-com 30/12), 20,8% abaixo dos R$ 0,1125 do 2S25 e cerca de 1,4% sobre o preço.\nA proposta de acordo das ações trabalhistas foi retirada de pauta a pedido da Diretoria; valor não informado.\nO CA só tomou conhecimento dos impactos do fim da 6x1: a ata não traz número.\nAprovada a licitação da ampliação de água de Ponta Grossa (900 dias). Nada muda na tese: aguardar.",
+                                   "texto":  "O QUE ACONTECEU (ata 12ª/2026 do CA, 17/12, arquivada 29/12): aprovado por unanimidade o JCP do 2S26: R$ 130,63 mi, R$ 0,081038524 por ON, R$ 0,089142377 por PN e R$ 0,437608032 por UNIT; data-com 30/12. A resolução consensual das ações trabalhistas foi retirada de pauta a pedido da Diretoria (valor não informado). Sobre a 6x1 o CA apenas tomou conhecimento de impactos e cenários, sem número na ata; custo de folha: a empresa não informa (procurado na ata inteira); imprensa fala em emenda promulgada, mas as datas divergem (fonte não oficial). SAINP: o CA mandou voltar com pareceres jurídicos. Provisões e contingências: só ciência, sem valor. Aprovados: aditivo da Grant Thornton (sustentabilidade e KfW), políticas de governança e riscos, D\u0026O, plano de auditoria 2027-31, licitação de Ponta Grossa (600 L/s, ETA-Tibagi, 900 dias) e SPE da biofazenda (35%, com 2 votos contra e 1 abstenção). BOM OU RUIM: neutro. Governança em ordem e obra que cresce a base regulatória; mas o provento é 20,8% menor que o 2S25 (R$ 0,1125) e 77,7% menor que todo 2025 (R$ 0,3994); nos 12 meses só este JCP conta (1S26 cancelado): 1,36% sobre R$ 6,56, líquido R$ 0,0735, payout cerca de 7% do LPA ajustado (conta minha). INFLUENCIA: dividendo segue preso ao passivo regulatório e ao precatório; provisões trabalhistas em aberto. Risco de o provento seguir baixo até a BRR sair. Cerrado: sem reavaliação. Não li PDF cortado (sem python neste PC); usei o texto extraído. Fonte: CVM RAD protocolo 1605390.",
+                                   "cerrado":  null,
+                                   "advogado":  "06 (CALIBRA): JCP de R$ 130 mi é ~7% do lucro ajustado, mas a ata o imputa aos mínimos de 25%: sem reconciliação (passivo regulatório?). Acordo trabalhista retirado sem valor; biofazenda com 2 votos contra. Considerar teto 2% até a BRR.",
+                                   "fontes":  [
+                                                  "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605390"
+                                              ]
+                               },
+                               {
+                                   "id":  "SAPR4-com-1605389",
+                                   "ticker":  "SAPR4",
+                                   "data":  "2026-12-29",
+                                   "revisao":  "2026-12-29",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "Sanepar: ata extraordinária do CA só com ciência (materialidade, ERP, PPI 3T26, auditoria de atendimento)",
+                                   "acao":  "MANTER",
+                                   "resumoAviso":  "Ata da 8ª reunião extraordinária do CA (virtual, até 17/12): o Conselho só tomou conhecimento de temas de rotina.\nTemas: relatório de materialidade 2026, ERP, planejamento de investimentos e o acompanhamento do PPI do 3T26.\nTambém recebeu informações complementares da auditoria interna sobre o atendimento ao cliente, sem dizer o que ela achou.\nSem número e sem decisão: nada muda na tese.",
+                                   "texto":  "O QUE ACONTECEU (ata 8ª/2026 extraordinária, virtual de 11 a 17/12, arquivada 29/12): o CA tomou conhecimento do Relatório de Materialidade 2026, da Solução Integrada de Planejamento de Investimentos e Gestão de Ativos Administrativos, do projeto ERP, de informações complementares sobre o processo da Auditoria Interna de Atendimento ao Cliente (a ata cita PA26_009 e, no fim, PA23_009: erro de digitação) e do relatório de acompanhamento do Plano Plurianual de Investimentos do 3T26. Nenhuma deliberação, nenhum valor. BOM OU RUIM: neutro; é rotina de governança. A ata não diz o que a auditoria interna apontou no atendimento nem quanto do PPI foi realizado (procurado na ata inteira). INFLUENCIA: nada no valuation; o relatório do PPI do 3T26 seria útil para a pendência de capex (capex do 3T26 caiu 24,6%), mas não está na ata: não confirmado. Cerrado sem reavaliação. Não li PDF cortado (sem python neste PC); usei o texto extraído. Fonte: CVM RAD protocolo 1605389.",
+                                   "cerrado":  null,
+                                   "advogado":  "06 (CONFIRMA): Ata só de ciência, sem número nem deliberação. Concordo que não muda o valuation.",
+                                   "fontes":  [
+                                                  "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605389"
+                                              ]
+                               },
+                               {
+                                   "id":  "RBVA11-com-1423049",
+                                   "ticker":  "RBVA11",
+                                   "data":  "2026-12-29",
+                                   "revisao":  "2026-12-29",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "RBVA11 vende imóvel da Cogna em São Luís 6,8% acima do laudo, com lucro de R$ 0,13/cota e R$ 62,7 mi a mais em caixa",
+                                   "acao":  "AGUARDAR",
+                                   "resumoAviso":  "O fundo vendeu o imóvel de São Luís (Cogna) por R$ 88,73 mi, 6,8% acima do laudo; lucro de R$ 21,70 mi (R$ 0,13/cota), com R$ 0,12 indo para o rendimento de dezembro.\nEntraram R$ 83 mi à vista; depois de distribuir o lucro, cerca de R$ 62,7 mi reforçam o caixa, que pode amortizar CRIs ou pagar obras (o fundo diz \u0027poderão\u0027).\nBom para o balanço: a Cogna cai de 27,3% para 23,2% da receita.\nMas o ganho é de uma vez só e o fundo perde um aluguel; o rendimento recorrente segue abaixo do pago.\nHá opção de venda do comprador em 2029 (recompra por IPCA); o fundo não explicou os detalhes. Posição: AGUARDAR.",
+                                   "texto":  "O QUE ACONTECEU: em 29/12/2026 o RBVA11 assinou compromisso de compra e venda do imóvel de São Luís/MA, locado à Cogna, por R$ 88,73 mi (32,4% acima do custo e 6,8% acima do laudo). Lucro R$ 21,70 mi (R$ 0,13/cota); R$ 20,29 mi (R$ 0,12/cota) já em regime de caixa e distribuídos em dezembro. Recebeu R$ 83 mi à vista; R$ 5,73 mi em 01/09/2029. TIR 23,06% a.a. Há opção de compra do fundo e de venda do comprador entre 31/07 e 31/08/2029, com preço aproximado ao desembolsado corrigido pelo IPCA.\nBOM: venda acima do laudo (cota a P/VP ~0,72 confirma que o VP não está inflado); R$ 62,7 mi reforçam o caixa (CRIs somam R$ 198,7 mi, 11,3% do PL); Cogna cai de 27,3% para 23,2% da receita, abaixo do limite de 25% do Cerrado; educação 21,4% do ativo.\nRUIM/A VIGIAR: o fundo perde o aluguel do imóvel (valor não informado; conta do Esquina com as porcentagens do fundo aponta ~5,5% da receita, ~R$ 0,004/cota/mês, aproximado). O R$ 0,12 do dezembro é ganho de uma vez só (~1,6% da cota de R$ 7,62). A opção de venda do comprador em 2029 pode obrigar o fundo a recomprar por ~R$ 83 mi + IPCA no mesmo ano em que 33,9% da receita vence; garantias e condições não foram divulgadas.\nRECORRENTE x NÃO RECORRENTE: o ganho é não recorrente; o recorrente cai para ~R$ 0,062/cota (cálculo do Esquina) contra R$ 0,09 pagos.\nDISTRIBUIÇÃO: dezembro leva o extra de R$ 0,12; em 2027 o piso é o recorrente. Gatilho: guidance do 1S27 (gerencial de dez/26, jan/27) ≥ R$ 0,075.\nCONCLUSÃO: AGUARDAR RBVA11. Teto de exposição 1% e preço máximo R$ 7,00 mantidos (cota R$ 7,62). Leitura só do texto do fato relevante; este PC não roda pdf_oficial.py.",
+                                   "cerrado":  null,
+                                   "advogado":  "06 (CALIBRA): POSITIVO não se sustenta: ganho único de R$ 0,12, aluguel perdido e opção de venda do comprador em 2029 (recompra por valor pago + IPCA) parece financiamento, enfraquece a prova de VP. Veredito deve ser NEUTRO. Teto 1%. CEO: veredito rebaixado de POSITIVO para NEUTRO (ganho unico/reavaliacao contabil, nao recorrente).",
+                                   "fontes":  [
+                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1423049\u0026cvm=true"
+                                              ]
+                               },
+                               {
+                                   "id":  "HGBS11-com-1423153",
+                                   "ticker":  "HGBS11",
+                                   "data":  "2026-12-29",
+                                   "revisao":  "2026-12-29",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "HGBS11: reavaliação dos imóveis 2,36% acima do contábil, VP da cota +~2,03% em nov/26; ganho contábil, não recorrente",
+                                   "acao":  "AGUARDAR",
+                                   "resumoAviso":  "HGBS11: laudos de CBRE, Cushman \u0026 Wakefield e Capright deram valor 2,36% acima do contábil, ~+2,03% no VP da cota (nov/26). Cálculo nosso: VP de ~R$ 20,63 vai a ~R$ 21,05 e o P/VP a R$ 18,00 cai de ~0,87 para ~0,855. É marcação contábil, sem caixa: não muda o recorrente (R$ 0,123 contra R$ 0,170 pagos). Segue AGUARDAR o guidance de 2027.",
+                                   "texto":  "1) O QUE ACONTECEU: Fato Relevante de 29/12/2026 (FNET 1423153). Avaliação a mercado (Instrução CVM 516) por CBRE, Cushman \u0026 Wakefield e Capright: imóveis 2,36% acima do valor contábil, variação de ~2,03% no VP da cota no fechamento de nov/26. O documento não traz valor em R$ nem VP novo.\n2) BOM OU RUIM: bom, mas contábil. Cálculo do Vitrine: 20,63 x 1,0203 = ~21,05 (não confirmado se o 20,63 já inclui o efeito); a R$ 18,00 o P/VP iria de ~0,87 a ~0,855. Reforça que o desconto da bolsa é de juro, não de laudo.\n3) O QUE NÃO MUDA: reavaliação não é resultado recorrente nem gera caixa. O recorrente de nov foi R$ 0,123 contra R$ 0,170 pagos (cobertura 72%), reserva de R$ 0,040 e dívida de R$ 732 mi, 74% em CDI.\n4) CONTEXTO: o VP do informe mensal era R$ 20,25 em jul e R$ 20,18 em ago (-0,33%), e R$ 20,63 em nov; a reavaliação devolve parte da queda.\n5) GATILHO: recorrente \u003e= R$ 0,15 ou guidance de 2027 com cobertura \u003e= 90%. Sem mudança de teto (2%). Este PC não roda pdf_oficial.py; li o texto gravado do documento.",
+                                   "cerrado":  null,
+                                   "advogado":  "06 (CALIBRA): Reavaliação é contábil. Cobertura 72% com reserva de R$ 0,04 dura ~1 mês; dívida de R$ 732 mi (74% CDI) mais R$ 608 mi de obrigações por imóveis. Candidato a corte de rendimento. NEUTRO, não POSITIVO; considerar teto 1%. CEO: veredito rebaixado de POSITIVO para NEUTRO (ganho unico/reavaliacao contabil, nao recorrente).",
+                                   "fontes":  [
+                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1423153\u0026cvm=true"
+                                              ]
+                               },
+                               {
+                                   "id":  "HGBS11-fii-2026-07",
+                                   "ticker":  "HGBS11",
+                                   "data":  "2026-12-29",
+                                   "revisao":  "2026-12-29",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "HGBS11 informe jul/26: VP R$ 20,246, DY 0,8375% (R$ 0,17), rentabilidade patrimonial -0,26%",
+                                   "acao":  "AGUARDAR",
+                                   "resumoAviso":  "HGBS11, informe mensal de jul/26 (entregue só em 29/12): VP R$ 20,246 por cota, PL R$ 2,92 bi, 144,4 mi de cotas, 198.399 cotistas. Rendimento de 0,8375% do VP (R$ 0,17). O informe não traz resultado nem reserva. Sem fato novo; segue AGUARDAR.",
+                                   "texto":  "1) O QUE ACONTECEU: informe mensal CVM jul/26 (FNET 1422891): VP R$ 20,246001, PL R$ 2.922,6 mi, 144.355.726 cotas, ativo R$ 3.622,2 mi, imóveis acabados R$ 2.283,1 mi, FIIs R$ 879,0 mi, obrigações por aquisição de imóveis R$ 610,3 mi, securitização R$ 31,3 mi, 198.399 cotistas. DY 0,8375% (R$ 0,17), rentabilidade efetiva 0,5789%, patrimonial -0,2586%.\n2) BOM OU RUIM: neutro. O fundo pagou R$ 0,17 como prometido; o VP perdeu 0,26% no mês.\n3) COMPARAÇÕES: contra jun/26 e jul/25 o fundo não informa neste documento (jun não consultado; 2025 não consultado). Contra ago/26: VP 20,25 para 20,18.\n4) NÃO INFORMA: receita, resultado, reserva, vacância (estão no relatório gerencial).",
+                                   "cerrado":  null,
+                                   "advogado":  "06 (CONFIRMA): Informe de julho entregue em dezembro: dado antigo, sem receita nem reserva. Só confirma VP e DY; não sustenta recomendação.",
+                                   "fontes":  [
+                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1422891\u0026cvm=true"
+                                              ]
+                               },
+                               {
+                                   "id":  "HGBS11-fii-2026-08",
+                                   "ticker":  "HGBS11",
+                                   "data":  "2026-12-29",
+                                   "revisao":  "2026-12-29",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "HGBS11 informe ago/26: VP R$ 20,180 (-0,33% no mês), DY 0,8396% (R$ 0,17), 202.530 cotistas",
+                                   "acao":  "AGUARDAR",
+                                   "resumoAviso":  "HGBS11, informe mensal de ago/26 (entregue em 29/12): VP R$ 20,180, 0,33% abaixo de jul; PL R$ 2,91 bi; rendimento de R$ 0,17; cotistas subiram de 198.399 para 202.530. O informe não traz resultado nem reserva. Segue AGUARDAR.",
+                                   "texto":  "1) O QUE ACONTECEU: informe mensal CVM ago/26 (FNET 1422893): VP R$ 20,180173, PL R$ 2.913,1 mi, 144.355.726 cotas, ativo R$ 3.610,3 mi, imóveis acabados R$ 2.284,9 mi, FIIs R$ 896,1 mi, cotas de sociedades imobiliárias R$ 268,2 mi, obrigações por aquisição de imóveis R$ 607,9 mi, securitização R$ 32,5 mi, liquidez R$ 21,9 mi, 202.530 cotistas. DY 0,8396% (R$ 0,17), efetiva 0,5137%, patrimonial -0,3259%.\n2) BOM OU RUIM: neutro. Rendimento mantido; VP caiu 0,33% e a rentabilidade efetiva ficou menor que em jul (0,58%).\n3) COMPARAÇÕES: contra jul: PL -0,3%, cotistas +2,1%, obrigações por aquisição -0,4%. Mesmo mês de 2025: não consultado. Set/26: não consultado.\n4) NÃO INFORMA: receita, resultado, reserva, vacância. A reavaliação de nov (+2,03% no VP) não está neste informe.",
+                                   "cerrado":  null,
+                                   "advogado":  "06 (CONFIRMA): Rentabilidade patrimonial piorando (-0,33%). Obrigações por aquisição de imóveis em R$ 608 mi (21% do PL) não foram somadas ao risco. Informe de set/26 (1422895) ficou sem análise.",
+                                   "fontes":  [
+                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1422893\u0026cvm=true"
+                                              ]
+                               },
+                               {
+                                   "id":  "BTLG11-com-1421822",
+                                   "ticker":  "BTLG11",
+                                   "data":  "2026-12-29",
+                                   "revisao":  "2026-12-29",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "BTLG11: consulta retificada tira a mudança de regulamento e adia o voto para 28/01/2027; compra de 2 galpões do grupo BTG segue",
+                                   "acao":  "SEGUIR APORTANDO PELO MOTOR",
+                                   "resumoAviso":  "O BTLG11 retirou da votação a mudança do regulamento (capital de R$ 30 bi e garantia real). Fica só a compra de 2 galpões AAA do grupo BTG por R$ 798,5 mi, 6,7% abaixo do laudo, com cap rate de 9%. Votos agora vão até 28/01/2027. Há conflito de interesses declarado, dosado por laudo e ajuste de preço em 24 meses. Não há mudança no plano de aporte.",
+                                   "texto":  "A administradora retificou a consulta formal (FNET 1421822, 28/12/2026): o item 1 (regulamento) foi excluído e o prazo de votos foi prorrogado de 28/12/2026 para 28/01/2027; resultado em até 8 dias. Resta a compra de Guarulhos (86,35%, 72,65% da receita) e Log Londrina (27,35%), 157,6 mil m² de ABL, inquilinos Mercado Livre, 3Corações e Magalu, de vendedora do grupo da administradora e gestora (conflito potencial, Res. CVM 175). Preço R$ 798,51 mi = cap 9,00% sobre locação projetada de R$ 5,99 mi/mês, 6,72% abaixo do laudo Cushman (R$ 856,05 mi). Pagamento: R$ 558,96 mi à vista e R$ 239,55 mi em até 24 meses com IPCA e Ajuste de Preço se a locação vigente no mês 24 ficar abaixo da projetada; carências das revisionais ficam com o vendedor. Yield médio estimado pelo administrador: 13,05% a.a. até quitar o prazo. Conta do Rota: R$ 71,9 mi/ano, cerca de R$ 0,92 por cota por ano, e 12,9% sobre o desembolso inicial, perto da Selic de 13,75%: o ganho vem do IPCA e do fim do diferimento, não de salto de renda. O Mercado Livre iria a cerca de 19% da receita (concentração). A cota de R$ 98,60 está a 0,93 do VP. Não confirmado: quórum, origem do dinheiro (o texto não cita emissão nem dívida), locação vigente hoje. O conflito é risco real, mas dosado por laudo independente, cap de mercado e ajuste de preço: calibra, não bloqueia. Nada muda no teto nem no motor.",
+                                   "cerrado":  null,
+                                   "advogado":  "06 (CALIBRA): Conflito real: o vendedor do grupo BTG projeta a locação do cap rate de 9%. Retorno de 12,9% sobre o caixa é ~Selic, neutro, não acretivo. Fonte do caixa desconhecida; ML a 19%; soma com HGLG11 no teto setorial. Aguardar voto de 28/01.",
+                                   "fontes":  [
+                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1421822"
+                                              ]
+                               },
+                               {
+                                   "id":  "HGRE11-com-1422665",
+                                   "ticker":  "HGRE11",
+                                   "data":  "2026-12-29",
+                                   "revisao":  "2026-12-29",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "HGRE11: formulário libera para negociar em 07/01/2027 as 2.939.082 cotas novas da 10ª emissão (R$ 431,2 mi a R$ 146,71)",
+                                   "acao":  "AGUARDAR",
+                                   "resumoAviso":  "Não é oferta nova: é o formulário que fecha a 10ª emissão, encerrada em 15/12. Foram 2.939.082 cotas a R$ 146,71 (R$ 431,2 mi), perto do valor patrimonial (P/VP ~0,98); a cota hoje está em R$ 111,89. As cotas novas podem ser negociadas a partir de 07/01/2027 e recebem rendimento pro rata. O documento não diz para onde vai o dinheiro nem o efeito no rendimento; o gerencial continua sem esse dado. Nada muda no plano: seguir aguardando o guidance do 1S27.",
+                                   "texto":  "O documento 1422665 (Fundos.NET, 29/12/2026, 16:02) é o Formulário de Liberação para Negociação das Cotas da 10ª emissão do HGRE11, rito automático, encerrada em 15/12/2026. Total integralizado: 2.939.082 cotas a R$ 146,71, montante de R$ 431.192.720,22, sem chamada de capital nem retratação. Os lotes foram integralizados em 24/11, 27/11, 02/12 e 07/12 (mais 2.403 cotas HGRE13 de 21/09). A conversão é em 04/01/2027 e as cotas novas passam a ser negociadas em 07/01/2027 (HGRE13 em 05/01); o rendimento é pago pro rata. Contra o mercado: a emissão ficou 31% acima da cota de R$ 111,89 e a P/VP ~0,98 do VP de nov/26 (R$ 149,89); hoje a cota negocia a P/VP 0,75 (cálculo do Mirante). As cotas novas são ~20% das 14,41 mi do informe mensal (ou ~26% das 11,82 mi antigas); a diferença de 343.211 cotas entre as fontes segue sem explicação. O documento não traz destino dos recursos nem efeito no rendimento. Em outros documentos oficiais, as compras de nov-dez/26 deixam ~R$ 462 mi de parcelas a pagar em 2027, parte a IPCA + 8%; quanto da captação já foi usado não está publicado. Conclusão: documento neutro; confirma a emissão menor que a ofertada (~R$ 700 mi) e libera cotas novas no mercado em 07/01/2027. Mantém AGUARDAR: gatilhos são o guidance do 1S27 (0,85 ou mais) e o plano de pagamento dos R$ 462 mi sem nova diluição.",
+                                   "cerrado":  null,
+                                   "advogado":  "06 (CONFIRMA): Documento burocrático, de acordo. Risco não destacado: R$ 462 mi de parcelas em 2027 sem fonte (nova emissão diluidora a P/VP 0,75?) e cobertura ~85% do 0,85/cota. Cotas novas negociam em 07/01: pressão vendedora possível.",
+                                   "fontes":  [
+                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1422665\u0026cvm=true",
+                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1422665"
+                                              ]
+                               },
+                               {
+                                   "id":  "HGCR11-fii-2025-12",
+                                   "ticker":  "HGCR11",
+                                   "data":  "2026-12-29",
+                                   "revisao":  "2026-12-29",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "Dez/25: resultado de R$ 1,13 vem de venda de CRI; gestão revisa o guidance",
+                                   "acao":  "MANTER",
+                                   "resumoAviso":  "HGCR11, relatório de dezembro/2025: resultado distribuível R$ 1,13 por cota e rendimento de R$ 1,00. Parte do resultado veio de venda de CRI (R$ 0,37 de receita extraordinária). Gestão colocou o guidance sob reavaliação por causa da inflação menor. LTV médio 45%; CRI Quota segue em recuperação. Sem ação.",
+                                   "texto":  "Relatório gerencial de dez/2025 (Fundos.NET 1091252). Resultado distribuível R$ 1,13/cota, rendimento R$ 1,00 (pago em 15/01/2026); VP R$ 98,40, cota R$ 98,01, P/VP 1,00. Carteira: 40 CRI e 1 operação estruturada, 86,2% do PL em CRI e OE a IPCA+9,2% (14,1% nominal), prazo médio 3,6 anos, spread 1,4%; IPCA 90%, CDI 9%, pré 1%, IGP-M 0,1%; FII 9,3%, caixa 4,5%. LTV médio ponderado 45%. Receita extraordinária R$ 0,37/cota: venda dos CRI GPA (R$ 0,47), prêmios (R$ 0,03), contra perda de R$ 0,16 na venda do FII GAME11. Reserva R$ 0,75 + inflação acruada R$ 0,81 = R$ 1,56 (nov: R$ 1,69). Watchlist: CRI Quota (inadimplente desde abr/25) com contrato de venda do imóvel por R$ 100 mi, sinal de 5% recebido. A gestão disse que o guidance está sob reavaliação pela desaceleração da inflação. Sem relatório anterior na série para comparar o rendimento, que era R$ 1,00. Cobertura recorrente (sem extraordinária) = R$ 0,76 contra R$ 1,00: o mês é fraco por baixo.",
+                                   "cerrado":  null,
+                                   "advogado":  "06 (CONFIRMA): Resultado de R$ 1,13 veio de venda de CRI (R$ 0,37 extraordinário); recorrente de R$ 0,76 contra R$ 1,00 pago é fraco. Série antiga.",
+                                   "fontes":  [
+                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1091252\u0026cvm=true"
+                                              ]
+                               },
+                               {
+                                   "id":  "HGCR11-fii-2026-01",
+                                   "ticker":  "HGCR11",
+                                   "data":  "2026-12-29",
+                                   "revisao":  "2026-12-29",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "Jan/26: rendimento cai de R$ 1,00 para R$ 0,95; resultado de R$ 0,75 sem extraordinária",
+                                   "acao":  "MANTER",
+                                   "resumoAviso":  "HGCR11, janeiro/2026: o rendimento caiu de R$ 1,00 para R$ 0,95 por cota (guidance mantido em R$ 0,95). Resultado distribuível R$ 0,75, sem receita extraordinária; a reserva cobriu a diferença. IPCA 87% e CDI 10% da carteira, LTV 44%. Sem alerta de crédito novo.",
+                                   "texto":  "Relatório gerencial de jan/2026 (id 1119129). Resultado distribuível R$ 0,75/cota (dez: R$ 1,13) contra rendimento de R$ 0,95 (dez: R$ 1,00): a gestão cortou R$ 0,05 e projeta manter R$ 0,95 \u0027sujeito a redução se a desaceleração da inflação se intensificar\u0027. Receita extraordinária R$ 0,00; cobertura do mês 79%. Reserva R$ 0,54 + inflação acruada R$ 0,87 = R$ 1,42 (dez: R$ 1,56). VP R$ 98,43 (+0,03), cota R$ 98,86, P/VP 1,00. Carteira: 39 CRI + 1 OE, 88,2% do PL a IPCA+9,3% (13,6% nominal), prazo 3,5 anos, spread 1,6%; IPCA 87%, CDI 10%, pré 2%; FII 9,2%; caixa 2,6%. LTV médio 44% (dez: 45%). Watchlist: nada novo; o relatório segue explicando o CRI Quota (execução e venda do imóvel). Cotistas 103.592. Inadimplência nova: o fundo não informa.",
+                                   "cerrado":  null,
+                                   "advogado":  "06 (CONFIRMA): Corte para R$ 0,95 com resultado de R$ 0,75 (cobertura 79%): primeiro sinal de pressão na renda, coberto por reserva.",
+                                   "fontes":  [
+                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1119129\u0026cvm=true"
+                                              ]
+                               },
+                               {
+                                   "id":  "HGCR11-fii-2026-02",
+                                   "ticker":  "HGCR11",
+                                   "data":  "2026-12-29",
+                                   "revisao":  "2026-12-29",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "Fev/26: resultado R$ 0,89 contra R$ 0,95 pagos; carteira 100% alocada",
+                                   "acao":  "MANTER",
+                                   "resumoAviso":  "HGCR11, fevereiro/2026: resultado distribuível R$ 0,89 por cota, abaixo dos R$ 0,95 pagos (cobertura de 94%). A carteira subiu para 91,2% em CRI, com mais CDI (14%). Reserva somada e inflação acruada em R$ 1,51. P/VP 0,98. Sem alerta de crédito.",
+                                   "texto":  "Relatório gerencial de fev/2026 (id 1137655). Resultado distribuível R$ 0,89/cota (jan: R$ 0,75) contra rendimento R$ 0,95: cobertura 94% (jan: 79%); extraordinária R$ 0,01. A gestão diz que R$ 0,95 \u0027pode ser mantido no 1º semestre, desde que sustentável\u0027. Reserva R$ 0,49 + inflação acruada R$ 1,03 = R$ 1,51 (jan: R$ 1,42). VP R$ 99,58 (máximo da série), cota R$ 97,95, P/VP 0,98. Carteira: 40 CRI + 2 OE, 91,2% do PL a IPCA+9,1% (14,5% nominal), prazo 3,7 anos, spread 1,4%; IPCA 84%, CDI 14% (CDI+3,8%), pré 2,4%. Caixa de -0,1% do PL por descasamento da provisão de rendimentos, a ser ajustado em março. LTV médio 44%. Watchlist: nada novo. Volume R$ 3,8 mi/dia (jan: R$ 3,5 mi). Inadimplência nova: o fundo não informa.",
+                                   "cerrado":  null,
+                                   "advogado":  "06 (CONFIRMA): Cobertura de 94%; fundo alocado, mais CDI (14%). Sem alerta de crédito.",
+                                   "fontes":  [
+                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1137655\u0026cvm=true"
+                                              ]
+                               },
+                               {
+                                   "id":  "HGCR11-fii-2026-03",
+                                   "ticker":  "HGCR11",
+                                   "data":  "2026-12-29",
+                                   "revisao":  "2026-12-29",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "Mar/26: resultado R$ 0,98 cobre os R$ 0,95; extraordinária de R$ 0,12",
+                                   "acao":  "MANTER",
+                                   "resumoAviso":  "HGCR11, março/2026: resultado distribuível R$ 0,98 por cota para rendimento de R$ 0,95, com R$ 0,12 de receita extraordinária. Carteira em 98% do PL, 44 CRI e 3 operações estruturadas, LTV 44%. Sem inadimplência nova; P/VP 0,99.",
+                                   "texto":  "Relatório gerencial de mar/2026 (id 1166275). Resultado distribuível R$ 0,98/cota (fev: R$ 0,89), rendimento R$ 0,95 (pago 15/04): cobertura 103%, mas R$ 0,12 é receita extraordinária; sem ela R$ 0,86 (91%). Reserva R$ 0,52 + inflação acruada R$ 1,06 = R$ 1,58 (fev: R$ 1,51). VP R$ 98,65, cota R$ 97,96, P/VP 0,99. Carteira: 44 CRI + 3 OE, 89,1% do PL a IPCA+9,3% (15,4% nominal), prazo 3,7 anos, spread 1,4%; IPCA 84,5% (IPCA+9,0%), CDI 13,0% (CDI+3,8%), pré 2,4%, IGP-M 0,1%. FII 8,9% do PL a IPCA+13,3%. Caixa 2,0%. LTV médio 44%. Watchlist: nada novo. Volume R$ 3,9 mi/dia. Inadimplência nova: o fundo não informa. A mudança no mês é a entrada em operações novas (3 OE contra 2).",
+                                   "cerrado":  null,
+                                   "advogado":  "06 (CONFIRMA): Cobertura de 103% depende de R$ 0,12 extraordinário; sem ele, 91%. O parecer já diz isso.",
+                                   "fontes":  [
+                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1166275\u0026cvm=true"
+                                              ]
+                               },
+                               {
+                                   "id":  "HGCR11-fii-2026-04",
+                                   "ticker":  "HGCR11",
+                                   "data":  "2026-12-29",
+                                   "revisao":  "2026-12-29",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "Abr/26: R$ 0,98 de resultado e reserva de inflação acruada sobe a R$ 1,24",
+                                   "acao":  "MANTER",
+                                   "resumoAviso":  "HGCR11, abril/2026: resultado distribuível R$ 0,98 por cota, rendimento mantido em R$ 0,95. A gestão comprou R$ 79,5 mi do CRI Mega Moda a IPCA+8,90%. Cota passou do VP (P/VP 1,01). LTV 44%, sem alerta novo.",
+                                   "texto":  "Relatório gerencial de abr/2026 (id 1189521). Resultado distribuível R$ 0,98/cota (igual a mar) contra R$ 0,95 pagos (pago 15/05): cobertura 103%, extraordinária -R$ 0,00. Reserva R$ 0,55 + inflação acruada R$ 1,24 = R$ 1,79 (mar: R$ 1,58): a inflação acruada cresceu R$ 0,18. VP R$ 98,67, cota R$ 99,68, **P/VP 1,01** (o único mês da série acima de 1,00). Carteira: 44 CRI + 3 OE, 88,8% a IPCA+9,3% (15,3% nominal), prazo 3,7 anos, spread 1,4%; IPCA 84,9%, CDI 12,5% (CDI+3,1%). Movimentação: +R$ 79,5 mi no CRI Mega Moda a IPCA+8,90% (hoje o maior devedor do fundo) e +R$ 7,7 mi no JFL Lorena II a IPCA+10,51%. LTV médio 44%. Watchlist: nada novo. Volume R$ 3,4 mi/dia. Inadimplência nova: o fundo não informa. Risco: concentração crescente no Mega Moda.",
+                                   "cerrado":  null,
+                                   "advogado":  "06 (CONFIRMA): P/VP 1,01: mês em que a trava de Papel teria barrado aporte. Compra de R$ 79,5 mi do Mega Moda eleva concentração em devedor que depois foi à assembleia.",
+                                   "fontes":  [
+                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1189521\u0026cvm=true"
+                                              ]
+                               },
+                               {
+                                   "id":  "HGCR11-fii-2026-05",
+                                   "ticker":  "HGCR11",
+                                   "data":  "2026-12-29",
+                                   "revisao":  "2026-12-29",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "Mai/26: resultado R$ 0,92 abaixo dos R$ 0,95; CRI Quota encerrado com prejuízo de R$ 0,59 por cota",
+                                   "acao":  "MANTER",
+                                   "resumoAviso":  "HGCR11, maio/2026: resultado distribuível R$ 0,92 por cota, rendimento mantido em R$ 0,95. O imóvel do CRI Quota foi vendido por R$ 72,4 mi líquidos; o prejuízo acumulado foi de R$ 9,1 mi (R$ 0,59 por cota), com reversão estimada no 2T27. Carteira com 45 CRI e 4 OE; LTV 44%.",
+                                   "texto":  "Relatório gerencial de mai/2026 (id 1218341). Resultado distribuível R$ 0,92/cota (abr: R$ 0,98), rendimento R$ 0,95 (pago 15/06): cobertura 97%; extraordinária -R$ 0,07. Reserva R$ 0,52 + inflação acruada R$ 1,57 = R$ 2,09 (abr: R$ 1,79). VP R$ 98,47, cota R$ 97,49, P/VP 0,99. Carteira: 45 CRI + 4 OE, 89,8% a IPCA+9,5% (15,5% nominal), prazo 3,7 anos, spread 1,4%; IPCA 83,9%, CDI 13,6% (CDI+3,6%), pré 2,4%. Novas operações: R$ 15 mi no FII Estoque Centro-Oeste (CDI+3,50%, OE) e R$ 3 mi no CRI BR Properties (CDI+1,40%). Evento de crédito: encerrou-se o CRI Quota (inadimplente desde abr/25) com a escritura de venda do imóvel em mai; o FII Corporate Chucri recebeu R$ 72,4 mi líquidos (total R$ 76,4 mi com o sinal), prejuízo acumulado R$ 9,1 mi (R$ 0,59/cota), distribuições do FII dedicado condicionadas à reversão estimada para o 2T27. LTV 44%. Watchlist do mês: trecho não localizado na extração.",
+                                   "cerrado":  null,
+                                   "advogado":  "06 (CONFIRMA): Perda de R$ 0,59/cota no CRI Quota; reversão no 2T27 é estimativa da gestora. Watchlist do mês não foi localizada na extração: lacuna de leitura.",
+                                   "fontes":  [
+                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1218341\u0026cvm=true"
+                                              ]
+                               },
+                               {
+                                   "id":  "HGCR11-fii-2026-06",
+                                   "ticker":  "HGCR11",
+                                   "data":  "2026-12-29",
+                                   "revisao":  "2026-12-29",
+                                   "veredito":  "POSITIVO",
+                                   "manchete":  "Jun/26: resultado de R$ 1,10 e gestão anuncia rendimento de R$ 1,00 no próximo trimestre",
+                                   "acao":  "MANTER",
+                                   "resumoAviso":  "HGCR11, junho/2026: resultado distribuível de R$ 1,10 por cota. Com o resultado acumulado, a gestão projeta subir o rendimento de R$ 0,95 para R$ 1,00 no trimestre seguinte. Cota recuou a R$ 91,86 (P/VP 0,94). Carteira com 14,2% em CDI; LTV 44%.",
+                                   "texto":  "Relatório gerencial de jun/2026 (id 1246185). Resultado distribuível R$ 1,10/cota (mai: R$ 0,92) contra R$ 0,95 pagos (pago 14/07): cobertura 116%, com extraordinária de R$ 0,08. Reserva R$ 0,67 + inflação acruada R$ 1,60 = R$ 2,27 (mai: R$ 2,09). A gestão projeta elevar a distribuição a R$ 1,00 no próximo trimestre, com potencial de novo aumento no 4T26. VP R$ 97,47 (-R$ 1,00 no mês), cota R$ 91,86, P/VP 0,94: o preço caiu 5,8% no mês. Carteira: 44 CRI + 4 OE, 89,6% a IPCA+10,4% (16,2% nominal), prazo 3,7 anos, spread 1,8% (era 1,4%); IPCA 83,3% (IPCA+10,1%), CDI 14,2% (CDI+3,5%). Aumento de R$ 16 mi no CRI Union (CDI+1,70%). LTV médio 44%. Watchlist: nada novo. O spread mais alto e o VP menor indicam marcação a mercado mais barata, não perda de crédito declarada. Inadimplência nova: o fundo não informa.",
+                                   "cerrado":  null,
+                                   "advogado":  "06 (CONFIRMA): Distribuível de R$ 1,10 inclui R$ 0,08 extraordinário; P/VP 0,94. Sem alerta novo.",
+                                   "fontes":  [
+                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1246185\u0026cvm=true"
+                                              ]
+                               },
+                               {
+                                   "id":  "HGCR11-fii-2026-07",
+                                   "ticker":  "HGCR11",
+                                   "data":  "2026-12-29",
+                                   "revisao":  "2026-12-29",
+                                   "veredito":  "POSITIVO",
+                                   "manchete":  "Jul/26: rendimento sobe para R$ 1,00 com resultado de R$ 1,02 e LTV em 43%",
+                                   "acao":  "MANTER",
+                                   "resumoAviso":  "HGCR11, julho/2026: o rendimento subiu para R$ 1,00 por cota, com resultado distribuível de R$ 1,02. A gestão prevê manter o nível no trimestre. P/VP 0,97; spread médio de 2,0%; LTV 43%. Sem ativo novo em watchlist.",
+                                   "texto":  "Relatório gerencial de jul/2026 (id 1287331). Resultado distribuível R$ 1,02/cota (jun: R$ 1,10), rendimento R$ 1,00 (pago 14/08), alta de R$ 0,05 frente aos R$ 0,95 vigentes desde janeiro: cobertura 102%, extraordinária -R$ 0,04 (venda parcial do CRI GPA RBVA, R$ 5,5 mi, com prejuízo de R$ 0,04/cota). Gestão prevê manter R$ 1,00 no trimestre e potencial de aumento no 4T26. Reserva R$ 0,69 + inflação acruada R$ 1,62 = R$ 2,31 (jun: R$ 2,27). VP R$ 97,40 (mínimo da série), cota R$ 94,08, P/VP 0,97. Carteira: 44 CRI + 4 OE, 89,1% a IPCA+10,4% (16,2% nominal), prazo 3,6 anos, spread 2,0%; IPCA 83,1% (IPCA+10,2%), CDI 14,4% (CDI+3,0%). LTV médio 43% (jun: 44%). Cotistas 104.221. Volume R$ 2,5 mi/dia (mínimo da série). Watchlist: nada novo. Inadimplência nova: o fundo não informa.",
+                                   "cerrado":  null,
+                                   "advogado":  "06 (CONFIRMA): Rendimento sobe a R$ 1,00 com IPCA desacelerando: aumento exigia cautela, mas a reserva cobre.",
+                                   "fontes":  [
+                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1287331\u0026cvm=true"
+                                              ]
+                               },
+                               {
+                                   "id":  "HGCR11-fii-2026-08",
+                                   "ticker":  "HGCR11",
+                                   "data":  "2026-12-29",
+                                   "revisao":  "2026-12-29",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "Ago/26: resultado cai a R$ 0,89 (inflação menor) e o fundo troca IPCA por CDI",
+                                   "acao":  "MANTER",
+                                   "resumoAviso":  "HGCR11, agosto/2026: resultado distribuível R$ 0,89 por cota, abaixo dos R$ 1,00 pagos, pela inflação menor. A gestão aumentou a posição em CRI de CDI, que agora é 16% da carteira, e o relatório informa que não há ativo em watchlist. P/VP 0,97, LTV 43%.",
+                                   "texto":  "Relatório gerencial de ago/2026 (id 1316896). Resultado distribuível R$ 0,89/cota (jul: R$ 1,02), \u0027impactado principalmente pela desaceleração da inflação\u0027, contra R$ 1,00 pagos (pago 15/09): cobertura 89%, extraordinária -R$ 0,01. Reserva R$ 0,58 + inflação acruada R$ 1,58 = R$ 2,16 (jul: R$ 2,31): a folga caiu R$ 0,15. VP R$ 97,84, cota R$ 95,30, P/VP 0,97. Carteira: 44 CRI + 4 OE, 90,8% a IPCA+10,1% (16,6% nominal), prazo 3,6 anos, spread 2,0%; IPCA 81,1%, CDI 16,5% (CDI+2,8%), pré 2,3%. Movimentos: +R$ 20,6 mi Iguatemi Fortaleza Mez. (CDI+1,5%), +R$ 9,2 mi Natural One (CDI+2,2%) e posição nova de R$ 5,4 mi no CRI Brookfield PDC (CDI+2,00%); a gestão diz que quer mais CDI ou pré \u0027nos próximos meses\u0027 para elevar o carrego. LTV 43%. Watchlist: nenhum ativo. Volume R$ 3,5 mi/dia. Inadimplência nova: o fundo não informa.",
+                                   "cerrado":  null,
+                                   "advogado":  "06 (CONFIRMA): Distribuível R$ 0,89 contra R$ 1,00 (89%), coberto pela reserva. Sinal amarelo discreto.",
+                                   "fontes":  [
+                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1316896\u0026cvm=true"
+                                              ]
+                               },
+                               {
+                                   "id":  "HGCR11-fii-2026-09",
+                                   "ticker":  "HGCR11",
+                                   "data":  "2026-12-29",
+                                   "revisao":  "2026-12-29",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "Set/26: resultado de R$ 1,02 com R$ 0,20 de reconhecimento de inflação por venda e recompra de CRI",
+                                   "acao":  "MANTER",
+                                   "resumoAviso":  "HGCR11, setembro/2026: resultado distribuível R$ 1,02 por cota, ajudado por R$ 0,20 de receita extraordinária (venda e recompra do CRI Almeida Jr. para reconhecer inflação acruada). Rendimento R$ 1,00 mantido no 4T. Sem ativo em watchlist; P/VP 0,96; LTV 43%.",
+                                   "texto":  "Relatório gerencial de set/2026 (id 1348101). Resultado distribuível R$ 1,02/cota (ago: R$ 0,89) com \u0027impacto não recorrente de vendas de ativos e de recebimento de prêmio\u0027; rendimento R$ 1,00 (pago 15/10), mantido para o trimestre \u0027em função da desaceleração da inflação\u0027. Extraordinária R$ 0,20: sem ela o recorrente é R$ 0,82 (82% do pago). A gestão vendeu e recomprou o CRI Almeida Jr. Série I (R$ 27,5 mi) \u0027para reconhecimento de correção monetária acruada\u0027 de R$ 0,20/cota, o que explica a queda da inflação acruada de R$ 1,58 para R$ 1,25 (reserva R$ 0,61 + R$ 1,25 = R$ 1,86, contra R$ 2,16). Vendas: FII Estoque Centro-Oeste (R$ 6,1 mi) e CRI Globo (R$ 5,0 mi), prejuízo de R$ 0,03; CRI Brookfield PDC inteiro (R$ 5,4 mi); GARE11 (R$ 6,7 mi, prejuízo caixa R$ 0,03). VP R$ 98,63, cota R$ 94,85, P/VP 0,96. Carteira: 45 CRI + 4 OE, 90,9% a IPCA+9,7% (16,2% nominal), spread 2,0%; IPCA 81,5%, CDI 15,9%, IGP-M 0,4%. LTV 43%. Watchlist: nenhum ativo. Inadimplência nova: o fundo não informa.",
+                                   "cerrado":  null,
+                                   "advogado":  "06 (CALIBRA): Distribuível de R$ 1,02 só pela extraordinária de R$ 0,20 (inflação acruada do Almeida Jr., não caixa). Recorrente ~R$ 0,82. Não tratar como renda.",
+                                   "fontes":  [
+                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1348101\u0026cvm=true"
+                                              ]
+                               },
+                               {
+                                   "id":  "HGCR11-fii-2026-10",
+                                   "ticker":  "HGCR11",
+                                   "data":  "2026-12-29",
+                                   "revisao":  "2026-12-29",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "Out/26: R$ 1,07 de resultado, R$ 0,30 de lucro na venda de CRI; caixa sobe a 6,4% do PL",
+                                   "acao":  "MANTER",
+                                   "resumoAviso":  "HGCR11, outubro/2026: resultado distribuível R$ 1,07 por cota, com R$ 0,30 de ganho em vendas e resgate antecipado de CRI (Ecopark II, Premoaço, Logpar). Rendimento mantido em R$ 1,00 no 4T. Caixa subiu a 6,4%; sem ativo em watchlist; LTV 46%.",
+                                   "texto":  "Relatório gerencial de out/2026 (id 1384727). Resultado distribuível R$ 1,07/cota (set: R$ 1,02) com impacto não recorrente de vendas e resgate antecipado; rendimento R$ 1,00 (pago 16/11), mantido no 4T26 pela desaceleração da inflação. Extraordinária R$ 0,30: recorrente R$ 0,77 (77% do pago); vendas do CRI Ecopark II (R$ 36,1 mi, lucro R$ 0,10), Premoaço CDI (R$ 6,7 mi, lucro R$ 0,01), resgate do CRI Logpar (lucro R$ 0,05) e redução de GARE11 (R$ 8,8 mi, prejuízo caixa R$ 0,03). Reserva R$ 0,67 + inflação acruada R$ 0,90 = R$ 1,57 (set: R$ 1,86). VP R$ 98,65, cota R$ 92,69, P/VP 0,94. Alocação caiu a 93,6% do PL (caixa 6,4%); CRI e OE 86,7% a IPCA+10,0% (17,5% nominal), prazo 3,6 anos, spread 1,9%; IPCA 81,4%, CDI 16,1%. 42 CRI + 4 OE. LTV médio subiu de 43% para 46% (saída de ativos de LTV baixo; motivo não informado). Watchlist: nenhum ativo. Inadimplência nova: o fundo não informa. Atenção: sem a extraordinária o resultado fica abaixo do rendimento.",
+                                   "cerrado":  null,
+                                   "advogado":  "06 (CALIBRA): Distribuível R$ 1,07 com R$ 0,30 extraordinário (recorrente ~0,77); LTV de 43% para 46%; saíram papéis de taxa alta. Prepara a compressão de spread de novembro.",
+                                   "fontes":  [
+                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1384727\u0026cvm=true"
+                                              ]
+                               },
+                               {
+                                   "id":  "HGCR11-fii-2026-11",
+                                   "ticker":  "HGCR11",
+                                   "data":  "2026-12-29",
+                                   "revisao":  "2026-12-29",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "Nov/26: R$ 0,96 sem extraordinária; spread médio cai a 0,9% e cota a R$ 89,53 está 9% abaixo do VP",
+                                   "acao":  "SEGUIR APORTANDO PELO MOTOR",
+                                   "resumoAviso":  "HGCR11, novembro/2026: resultado distribuível R$ 0,96 por cota, sem extraordinária, para rendimento de R$ 1,00 (guidance do 4T mantido). Nenhum ativo em watchlist, LTV 46%, reserva e inflação acruada R$ 1,70. Com a cota a R$ 89,53 e VP de R$ 98,74, o P/VP é 0,91, abaixo do limite do Papel. Atenção: o spread médio caiu de 1,9% para 0,9%.",
+                                   "texto":  "Relatório gerencial de nov/2026 (id 1407802). Resultado distribuível R$ 0,96/cota (out: R$ 1,07) \u0027sem impactos não recorrentes relevantes\u0027, rendimento R$ 1,00 (pago 14/12; guidance 4T26 R$ 1,00): cobertura 96%, a primeira vez desde ago/26 sem extraordinária relevante. Reserva R$ 0,63 + inflação acruada R$ 1,07 = R$ 1,70 (out: R$ 1,57). VP R$ 98,74 (máximo desde fev), cota R$ 91,50 (relatório), P/VP 0,93; no dia 29/12, cota R$ 89,53 = P/VP 0,907 (cálculo do Lastro): sem acionar a trava de Papel. Carteira: 42 CRI + 4 OE, 87,8% a IPCA+8,3% (14,8% nominal; out: IPCA+10,0%, 17,5%), prazo 3,6 anos, **spread médio 0,9% (out: 1,9%)**: o relatório não explica a queda. IPCA 81,9% (IPCA+9,4%), CDI 15,6% (CDI+2,8%), pré 2,4%, IGP-M 0,2%. FII 6,7%, caixa 5,5%. Compras: +R$ 2,9 mi CRI Atacadão a IPCA+9,50% e +R$ 2,0 mi JFL Lorena II. LTV 46%. Watchlist: nenhum ativo. Inadimplência nova: o fundo não informa. Retorno do fundo com rendimentos: -0,2% no mês, +4,4% em 2026 (IFIX -2,2%).",
+                                   "cerrado":  null,
+                                   "advogado":  "06 (CALIBRA): Comprar convicto não se sustenta: cobertura sem extraordinária 93,4%, distribuível projetado 0,85-0,95 contra 1,00, spread caiu de 1,9% para 0,9% sem explicação e o próprio alerta pede perguntar à Pátria. P/VP 0,907 ok; não é dividend trap.",
+                                   "fontes":  [
+                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407802\u0026cvm=true"
+                                              ]
+                               },
                                {
                                    "id":  "HGLG11-fii-2025-12",
                                    "ticker":  "HGLG11",

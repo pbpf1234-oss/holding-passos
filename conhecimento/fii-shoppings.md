@@ -135,3 +135,8 @@ _Primeiro estudo, 26/12/2026._
 - 7ª emissão anunciada em R$ 1,0 bi; final R$ 718,2 mi (72%).
 - Informe trimestral XML da CVM: extrai-se com `xml.etree` (nome de arquivo local não pode ser `xml.py`); traz vacância e inadimplência por imóvel arredondadas e com erro de preenchimento (Tacaruna e Suzano com o mesmo -5,54% em dez/25). Não usar como medida precisa.
 - Os informes trimestrais de jun/25 e dez/25 foram entregues em 29/06/2026 (data do pacote do robô; pode ser reenvio).
+
+## 2026-12-29 — HGBS11: reavaliação a mercado (Fato Relevante) e informes mensais jul/ago/26
+- Fato Relevante de 29/12/2026 (FNET 1423153, texto no repositório): avaliação CBRE, Cushman & Wakefield e Capright (Instrução CVM 516) deu valor 2,36% acima do contábil dos imóveis, **+~2,03% no VP da cota no fechamento de nov/26**. O documento não traz R$ nem VP novo. Cálculo do Vitrine: VP nov R$ 20,63 × 1,0203 ≈ R$ 21,05 (se o 20,63 for pré-reavaliação, não confirmado); a R$ 18,00 o P/VP iria de ~0,87 para ~0,855. É marcação contábil, **sem caixa e sem efeito no recorrente** (0,123 em nov); apoia a leitura de que o desconto da bolsa é de juro, não de laudo.
+- Informes mensais (XML CVM, via WebFetch, FNET 1422891 e 1422893, entregues em 29/12): jul/26 VP R$ 20,246001, PL R$ 2.922,6 mi, DY 0,8375%, 198.399 cotistas; ago/26 VP R$ 20,180173, PL R$ 2.913,1 mi, DY 0,8396%, 202.530 cotistas, obrigações por aquisição de imóveis R$ 607,9 mi. Mesmas 144.355.726 cotas (as 154,9 mi de nov vêm da 12ª emissão). Informe não traz receita, resultado nem reserva. Mesmo mês de 2025 e set/26: não consultados.
+- Limite: este PC não tem node nem python, então `pdf_oficial.py` não rodou; usei o texto já gravado e WebFetch do oficial.

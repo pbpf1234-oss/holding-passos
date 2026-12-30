@@ -142,3 +142,10 @@ BBAS3, BBDC3, ITSA4 (holding com Itaú)
 - **Método:** o RAD entregou os dois PDFs pelo `linkCvm` com `pdf_oficial.py`, sem verificação de robô; extraí o texto com `pypdf` para `%LOCALAPPDATA%/HoldingPP/pdfs/BBDC3/txt/` e li só as tabelas de resultado (página de resultado = p. 8 nos relatórios de 4T; p. 7 nos de 1T–3T26).
 - **Erro meu corrigido no meio:** comecei a conta da margem com mercado do ano anterior somando 99 do 3T25 duas vezes (1.790); o certo é 842 + 849 = 1.691.
 - Recomendação inalterada: BBDC3 compra gradual (teto 3,5%). Gatilho: INAD90 acima de 4,6% com cobertura abaixo de 100% muda a tese para AGUARDAR.
+
+## Diario de 29/12/2026 (noite): novidades do Arauto (BBAS3 e BBDC3) - `pareceres/especialistas/acoes-bancos_2026-12-29.md`
+- **Limite:** este PC sem node/python: nao rodei `pdf_oficial.py`; li o texto extraido em `resultados_textos/` (documentos curtos, lidos inteiros).
+- **BBAS3 FR 29/12 (RAD 1605321):** Fazenda enviou oficio SEI 67626/2026/MF indicando Rossano Maranhao para presidente; segue para governanca (Politica de Indicacao e Sucessao); Tarciana fica ate a investidura. Sem data de posse; nada sobre dividendo, capital ou guidance. BBAS3 fechou R$ 14,92 (+2,54%, robo). Imprensa (Forbes, Investidor10, 08-10/12; nao oficial): ex-presidente do BB 2004-2006, depois Safra. Historico de trocas anteriores nao reconferido. Gatilhos: aprovacao do comite de elegibilidade/CA; sinal de capitalizacao pelo Tesouro ou novo corte de payout = LEVAR AO COMITE. Recomendacao inalterada: AGUARDAR, teto 1%.
+- **BBAS3 ata 16/12 (1605054):** so rotina de governanca (politicas, planos 2027 dos comites, Cosem).
+- **BBDC3 ata 16/12 (1605374):** JCP complementar R$ 3,9 bi = R$ 0,332685438/ON bruto, ex 29/12, pagamento ate 30/07/2027; +2,7% vs 3T26, -5,3% vs complementar 2025; ata diz que pode pagar mais conforme o resultado de 2026 (sem valor). Sobre R$ 12,90: 2,6% bruto.
+- **BBDC3 ata 18/12 (1605223):** Trabuco renuncia a presidencia do conselho; Gluher presidente, Machado de Minas vice, ate AGO 2028; comites reorganizados; CEO continua. Neutro. Recomendacao inalterada: compra gradual, teto 3,5%.
