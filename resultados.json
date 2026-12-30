@@ -657,7 +657,63 @@
   "fnet:1423153": "2026-12-29",
   "fnet:1423302": "2026-12-30",
   "fnet:1423645": "2026-12-30",
-  "fnet:1423860": "2026-12-30"
+  "fnet:1423860": "2026-12-30",
+  "fnet:1111938": "2026-12-30",
+  "fnet:1131841": "2026-12-30",
+  "fnet:1136636": "2026-12-30",
+  "fnet:1157302": "2026-12-30",
+  "fnet:1162030": "2026-12-30",
+  "fnet:1184143": "2026-12-30",
+  "fnet:1190856": "2026-12-30",
+  "fnet:1196317": "2026-12-30",
+  "fnet:1216568": "2026-12-30",
+  "fnet:1220547": "2026-12-30",
+  "fnet:1242374": "2026-12-30",
+  "fnet:1247770": "2026-12-30",
+  "fnet:1283577": "2026-12-30",
+  "fnet:1291431": "2026-12-30",
+  "fnet:1293634": "2026-12-30",
+  "fnet:1298263": "2026-12-30",
+  "fnet:1325492": "2026-12-30",
+  "fnet:1329173": "2026-12-30",
+  "fnet:1345803": "2026-12-30",
+  "fnet:1351228": "2026-12-30",
+  "fnet:1371507": "2026-12-30",
+  "fnet:1381811": "2026-12-30",
+  "fnet:1383515": "2026-12-30",
+  "fnet:1407678": "2026-12-30",
+  "fnet:1410951": "2026-12-30",
+  "fnet:1124329": "2026-12-30",
+  "fnet:1141014": "2026-12-30",
+  "fnet:1150429": "2026-12-30",
+  "fnet:1177051": "2026-12-30",
+  "fnet:1182096": "2026-12-30",
+  "fnet:1182098": "2026-12-30",
+  "fnet:1207921": "2026-12-30",
+  "fnet:1235572": "2026-12-30",
+  "fnet:1263867": "2026-12-30",
+  "fnet:1263871": "2026-12-30",
+  "fnet:1263874": "2026-12-30",
+  "fnet:1263877": "2026-12-30",
+  "fnet:1263878": "2026-12-30",
+  "fnet:1263880": "2026-12-30",
+  "fnet:1265602": "2026-12-30",
+  "fnet:1265604": "2026-12-30",
+  "fnet:1266444": "2026-12-30",
+  "fnet:1272069": "2026-12-30",
+  "fnet:1294692": "2026-12-30",
+  "fnet:1303696": "2026-12-30",
+  "fnet:1305764": "2026-12-30",
+  "fnet:1329256": "2026-12-30",
+  "fnet:1335868": "2026-12-30",
+  "fnet:1335978": "2026-12-30",
+  "fnet:1344089": "2026-12-30",
+  "fnet:1345800": "2026-12-30",
+  "fnet:1359588": "2026-12-30",
+  "fnet:1365641": "2026-12-30",
+  "fnet:1387167": "2026-12-30",
+  "fnet:1397427": "2026-12-30",
+  "fnet:1418463": "2026-12-30"
  },
  "ultimoInforme": {
   "RBVA11": {
@@ -725,9 +781,760 @@
    "vpCota": 98.7373727810666,
    "pl": 1522343279.7,
    "dyMes": 0.010137
+  },
+  "KNSC11": {
+   "competencia": "2026-11",
+   "vpCota": 8.87268116761744,
+   "pl": 2160113907.91,
+   "dyMes": 0.009142
   }
  },
  "itens": [
+  {
+   "id": "KNSC11-fii-2026-11",
+   "ticker": "KNSC11",
+   "classe": "fiis",
+   "periodo": "2026-11",
+   "rotulo": "nov/2026",
+   "detectadoEm": "2026-12-30T16:49:29.660Z",
+   "docs": [
+    {
+     "chave": "fnet:1407678",
+     "tipo": "relatorio",
+     "nome": "Relatório gerencial",
+     "assunto": "Referência nov/2026",
+     "entregaEm": "2026-12-10T18:11:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407678&cvm=true",
+     "texto": "resultados_textos/KNSC11-fii-2026-11__fnet_1407678.txt"
+    },
+    {
+     "chave": "fnet:1410951",
+     "tipo": "informe_mensal",
+     "nome": "Informe mensal (CVM)",
+     "assunto": "Competência nov/2026",
+     "entregaEm": "2026-12-14T17:33:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1410951&cvm=true",
+     "numeros": {
+      "competencia": "2026-11-01",
+      "pl": 2160113907.91,
+      "cotas": 243456726,
+      "vpCota": 8.87268116761744,
+      "rentPatrimonial": 0.013879,
+      "dyMes": 0.009142,
+      "rentTotal": 0.023021,
+      "cotistas": 274728,
+      "ativo": 2181599312.4,
+      "preco": 8.61
+     }
+    }
+   ],
+   "leitura": [
+    "Valor patrimonial: R$ 8,87 por cota (+1,39% vs. out/2026)",
+    "P/VP 0,97 com a cota a R$ 8,61 (abaixo do patrimonial)",
+    "Rendimento distribuído no mês: 0,91% sobre o patrimônio",
+    "Variação patrimonial no mês: 1,39%",
+    "Patrimônio líquido: R$ 2.160,1 mi · 274.728 cotistas",
+    "Ao fim de novembro, o Kinea Securities apresentava alocação, em relação ao seu patrimônio, de 91,4% em ativos alvo, 1,6% em LCI e 7,0% em instrumentos de caixa.",
+    "A parcela investida em CRI em IPCA corresponde a 57,8% do patrimônio do Fundo, com uma remuneração média (MTM) de IPCA + 9,87% a.a.",
+    "Já o montante investido em CRI em CDI corresponde a 33,6% do patrimônio, com uma remuneração média (MTM) de CDI + 2,95% a.a."
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null,
+   "atualizadoEm": "2026-12-30T16:49:29.660Z",
+   "numeros": {
+    "competencia": "2026-11-01",
+    "pl": 2160113907.91,
+    "cotas": 243456726,
+    "vpCota": 8.87268116761744,
+    "rentPatrimonial": 0.013879,
+    "dyMes": 0.009142,
+    "rentTotal": 0.023021,
+    "cotistas": 274728,
+    "ativo": 2181599312.4,
+    "preco": 8.61
+   }
+  },
+  {
+   "id": "KNSC11-fii-2026-10",
+   "ticker": "KNSC11",
+   "classe": "fiis",
+   "periodo": "2026-10",
+   "rotulo": "out/2026",
+   "detectadoEm": "2026-12-30T16:49:29.660Z",
+   "docs": [
+    {
+     "chave": "fnet:1371507",
+     "tipo": "relatorio",
+     "nome": "Relatório gerencial",
+     "assunto": "Referência out/2026",
+     "entregaEm": "2026-11-06T19:30:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1371507&cvm=true",
+     "texto": "resultados_textos/KNSC11-fii-2026-10__fnet_1371507.txt"
+    },
+    {
+     "chave": "fnet:1381811",
+     "tipo": "informe_mensal",
+     "nome": "Informe mensal (CVM)",
+     "assunto": "Competência out/2026",
+     "entregaEm": "2026-11-13T11:13:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1381811&cvm=true",
+     "numeros": {
+      "competencia": "2026-10-01",
+      "pl": 2130543397.13,
+      "cotas": 243456726,
+      "vpCota": 8.7512201126454,
+      "rentPatrimonial": -0.011294,
+      "dyMes": 0.009038,
+      "rentTotal": -0.002256,
+      "cotistas": 270234,
+      "ativo": 2152735071.04,
+      "preco": 8.61
+     }
+    }
+   ],
+   "leitura": [
+    "Valor patrimonial: R$ 8,75 por cota (-1,13% vs. set/2026)",
+    "P/VP 0,98 com a cota a R$ 8,61 (abaixo do patrimonial)",
+    "Rendimento distribuído no mês: 0,90% sobre o patrimônio",
+    "Variação patrimonial no mês: -1,13%",
+    "Patrimônio líquido: R$ 2.130,5 mi · 270.234 cotistas",
+    "Ao fim de outubro, o Kinea Securities apresentava alocação, em relação ao seu patrimônio, de 92,7% em ativos alvo, 1,6% em LCI e 5,7% em instrumentos de caixa.",
+    "A parcela investida em CRI em IPCA corresponde a 58,6% do patrimônio do Fundo, com uma remuneração média (MTM) de IPCA + 10,41% a.a.",
+    "CRI em CDI corresponde a 34,1% do patrimônio, com uma remuneração média (MTM) de CDI + 2,97% a.a."
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null,
+   "atualizadoEm": "2026-12-30T16:49:29.660Z",
+   "numeros": {
+    "competencia": "2026-10-01",
+    "pl": 2130543397.13,
+    "cotas": 243456726,
+    "vpCota": 8.7512201126454,
+    "rentPatrimonial": -0.011294,
+    "dyMes": 0.009038,
+    "rentTotal": -0.002256,
+    "cotistas": 270234,
+    "ativo": 2152735071.04,
+    "preco": 8.61
+   }
+  },
+  {
+   "id": "KNSC11-fii-2026-09",
+   "ticker": "KNSC11",
+   "classe": "fiis",
+   "periodo": "2026-09",
+   "rotulo": "set/2026",
+   "detectadoEm": "2026-12-30T16:49:29.660Z",
+   "docs": [
+    {
+     "chave": "fnet:1345803",
+     "tipo": "relatorio",
+     "nome": "Relatório gerencial",
+     "assunto": "Referência set/2026",
+     "entregaEm": "2026-10-09T18:52:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1345803&cvm=true",
+     "texto": "resultados_textos/KNSC11-fii-2026-09__fnet_1345803.txt"
+    },
+    {
+     "chave": "fnet:1351228",
+     "tipo": "informe_mensal",
+     "nome": "Informe mensal (CVM)",
+     "assunto": "Competência set/2026",
+     "entregaEm": "2026-10-15T13:22:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1351228&cvm=true",
+     "numeros": {
+      "competencia": "2026-09-01",
+      "pl": 2086450423.72,
+      "cotas": 235725514,
+      "vpCota": 8.85118623060888,
+      "rentPatrimonial": 0.010104,
+      "dyMes": 0.008977,
+      "rentTotal": 0.019081,
+      "cotistas": 271384,
+      "ativo": 2107874066.07,
+      "preco": 8.61
+     }
+    },
+    {
+     "chave": "fnet:1383515",
+     "tipo": "informe_trimestral",
+     "nome": "Informe trimestral (CVM)",
+     "assunto": "Referência 30/09/2026",
+     "entregaEm": "2026-11-13T16:06:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1383515&cvm=true"
+    }
+   ],
+   "leitura": [
+    "Valor patrimonial: R$ 8,85 por cota (+1,01% vs. ago/2026)",
+    "P/VP 0,97 com a cota a R$ 8,61 (abaixo do patrimonial)",
+    "Rendimento distribuído no mês: 0,90% sobre o patrimônio",
+    "Variação patrimonial no mês: 1,01%",
+    "Patrimônio líquido: R$ 2.086,5 mi · 271.384 cotistas",
+    "Ao fim de setembro, o Kinea Securities apresentava alocação, em relação ao seu patrimônio, de 89,6% em ativos alvo, 10,3% em LCI e 0,0% em outros instrumentos de caixa.",
+    "A parcela investida em CRI em IPCA corresponde a 57,9% do patrimônio do Fundo, com uma remuneração média (MTM) de IPCA + 10,06% a.a.",
+    "Já o montante investido em CRI em CDI corresponde a 31,8% do patrimônio, com uma remuneração média (MTM) de CDI + 2,91% a.a."
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null,
+   "atualizadoEm": "2026-12-30T16:49:29.660Z",
+   "numeros": {
+    "competencia": "2026-09-01",
+    "pl": 2086450423.72,
+    "cotas": 235725514,
+    "vpCota": 8.85118623060888,
+    "rentPatrimonial": 0.010104,
+    "dyMes": 0.008977,
+    "rentTotal": 0.019081,
+    "cotistas": 271384,
+    "ativo": 2107874066.07,
+    "preco": 8.61
+   }
+  },
+  {
+   "id": "KNSC11-fii-2026-08",
+   "ticker": "KNSC11",
+   "classe": "fiis",
+   "periodo": "2026-08",
+   "rotulo": "ago/2026",
+   "detectadoEm": "2026-12-30T16:49:29.660Z",
+   "docs": [
+    {
+     "chave": "fnet:1325492",
+     "tipo": "relatorio",
+     "nome": "Relatório gerencial",
+     "assunto": "Referência ago/2026",
+     "entregaEm": "2026-09-21T19:32:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1325492&cvm=true",
+     "texto": "resultados_textos/KNSC11-fii-2026-08__fnet_1325492.txt"
+    },
+    {
+     "chave": "fnet:1329173",
+     "tipo": "informe_mensal",
+     "nome": "Informe mensal (CVM)",
+     "assunto": "Competência ago/2026",
+     "entregaEm": "2026-09-25T19:39:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1329173&cvm=true",
+     "numeros": {
+      "competencia": "2026-08-01",
+      "pl": 1788939459.44,
+      "cotas": 204155167,
+      "vpCota": 8.76264600954234,
+      "rentPatrimonial": 0.003329,
+      "dyMes": 0.010258,
+      "rentTotal": 0.013587,
+      "cotistas": 269532,
+      "ativo": 1993657533.75,
+      "preco": 8.61
+     }
+    }
+   ],
+   "leitura": [
+    "Valor patrimonial: R$ 8,76 por cota (+0,33% vs. jul/2026)",
+    "P/VP 0,98 com a cota a R$ 8,61 (abaixo do patrimonial)",
+    "Rendimento distribuído no mês: 1,03% sobre o patrimônio",
+    "Variação patrimonial no mês: 0,33%",
+    "Patrimônio líquido: R$ 1.788,9 mi · 269.532 cotistas",
+    "Ao fim de agosto, o Kinea Securities apresentava alocação, em relação ao seu patrimônio, de 103,6% em ativos alvo, 1,9% em LCI e 4,8% em instrumentos de caixa.",
+    "A parcela investida em CRI em IPCA corresponde a 67,3% do patrimônio do Fundo, com uma remuneração média (MTM) de IPCA + 10,58% a.a.",
+    "Já o montante investido em CRI em CDI corresponde a 36,4% do patrimônio, com uma remuneração média (MTM) de CDI + 3,19% a.a."
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null,
+   "atualizadoEm": "2026-12-30T16:49:29.660Z",
+   "numeros": {
+    "competencia": "2026-08-01",
+    "pl": 1788939459.44,
+    "cotas": 204155167,
+    "vpCota": 8.76264600954234,
+    "rentPatrimonial": 0.003329,
+    "dyMes": 0.010258,
+    "rentTotal": 0.013587,
+    "cotistas": 269532,
+    "ativo": 1993657533.75,
+    "preco": 8.61
+   }
+  },
+  {
+   "id": "KNSC11-fii-2025-12",
+   "ticker": "KNSC11",
+   "classe": "fiis",
+   "periodo": "2025-12",
+   "rotulo": "dez/2025",
+   "detectadoEm": "2026-12-30T16:49:29.660Z",
+   "docs": [
+    {
+     "chave": "fnet:1298263",
+     "tipo": "informe_trimestral",
+     "nome": "Informe trimestral (CVM)",
+     "assunto": "Referência 31/12/2025",
+     "entregaEm": "2026-08-21T15:38:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1298263&cvm=true"
+    }
+   ],
+   "leitura": [],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null,
+   "atualizadoEm": "2026-12-30T16:49:29.660Z"
+  },
+  {
+   "id": "KNSC11-fii-2026-07",
+   "ticker": "KNSC11",
+   "classe": "fiis",
+   "periodo": "2026-07",
+   "rotulo": "jul/2026",
+   "detectadoEm": "2026-12-30T16:49:29.660Z",
+   "docs": [
+    {
+     "chave": "fnet:1283577",
+     "tipo": "relatorio",
+     "nome": "Relatório gerencial",
+     "assunto": "Referência jul/2026",
+     "entregaEm": "2026-08-11T18:26:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1283577&cvm=true",
+     "texto": "resultados_textos/KNSC11-fii-2026-07__fnet_1283577.txt"
+    },
+    {
+     "chave": "fnet:1291431",
+     "tipo": "informe_mensal",
+     "nome": "Informe mensal (CVM)",
+     "assunto": "Competência jul/2026",
+     "entregaEm": "2026-08-14T09:42:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1291431&cvm=true",
+     "numeros": {
+      "competencia": "2026-07-01",
+      "pl": 1765949116.43,
+      "cotas": 202202385,
+      "vpCota": 8.73357214075393,
+      "rentPatrimonial": 0.003684,
+      "dyMes": 0.012641,
+      "rentTotal": 0.016325,
+      "cotistas": 268171,
+      "ativo": 1972322806.77,
+      "preco": 8.61
+     }
+    }
+   ],
+   "leitura": [
+    "Valor patrimonial: R$ 8,73 por cota (+0,37% vs. jun/2026)",
+    "P/VP 0,99 com a cota a R$ 8,61 (abaixo do patrimonial)",
+    "Rendimento distribuído no mês: 1,26% sobre o patrimônio",
+    "Variação patrimonial no mês: 0,37%",
+    "Patrimônio líquido: R$ 1.765,9 mi · 268.171 cotistas",
+    "Ao fim de julho, o Kinea Securities apresentava alocação, em relação ao seu patrimônio, de 104,2% em ativos alvo, 1,9% em LCI e 4,7% em instrumentos de caixa.",
+    "A parcela investida em CRI em IPCA corresponde a 67,3% do patrimônio do Fundo, com uma remuneração média (MTM) de IPCA + 10,84% a.a.",
+    "CDI corresponde a 37,0% do patrimônio, com uma remuneração média (MTM) de CDI + 3,19% a.a."
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null,
+   "atualizadoEm": "2026-12-30T16:49:29.660Z",
+   "numeros": {
+    "competencia": "2026-07-01",
+    "pl": 1765949116.43,
+    "cotas": 202202385,
+    "vpCota": 8.73357214075393,
+    "rentPatrimonial": 0.003684,
+    "dyMes": 0.012641,
+    "rentTotal": 0.016325,
+    "cotistas": 268171,
+    "ativo": 1972322806.77,
+    "preco": 8.61
+   }
+  },
+  {
+   "id": "KNSC11-fii-2026-06",
+   "ticker": "KNSC11",
+   "classe": "fiis",
+   "periodo": "2026-06",
+   "rotulo": "jun/2026",
+   "detectadoEm": "2026-12-30T16:49:29.660Z",
+   "docs": [
+    {
+     "chave": "fnet:1242374",
+     "tipo": "relatorio",
+     "nome": "Relatório gerencial",
+     "assunto": "Referência jun/2026",
+     "entregaEm": "2026-07-08T18:40:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1242374&cvm=true",
+     "texto": "resultados_textos/KNSC11-fii-2026-06__fnet_1242374.txt"
+    },
+    {
+     "chave": "fnet:1247770",
+     "tipo": "informe_mensal",
+     "nome": "Informe mensal (CVM)",
+     "assunto": "Competência jun/2026",
+     "entregaEm": "2026-07-14T18:34:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1247770&cvm=true",
+     "numeros": {
+      "competencia": "2026-06-01",
+      "pl": 1759468029.82,
+      "cotas": 202202385,
+      "vpCota": 8.70151966713943,
+      "rentPatrimonial": -0.006898,
+      "dyMes": 0.011413,
+      "rentTotal": 0.004515,
+      "cotistas": 283875,
+      "ativo": 1962093555.2,
+      "preco": 8.61
+     }
+    },
+    {
+     "chave": "fnet:1293634",
+     "tipo": "informe_trimestral",
+     "nome": "Informe trimestral (CVM)",
+     "assunto": "Referência 30/06/2026",
+     "entregaEm": "2026-08-14T18:01:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1293634&cvm=true"
+    }
+   ],
+   "leitura": [
+    "Valor patrimonial: R$ 8,70 por cota (-0,69% vs. mai/2026)",
+    "P/VP 0,99 com a cota a R$ 8,61 (abaixo do patrimonial)",
+    "Rendimento distribuído no mês: 1,14% sobre o patrimônio",
+    "Variação patrimonial no mês: -0,69%",
+    "Patrimônio líquido: R$ 1.759,5 mi · 283.875 cotistas",
+    "Ao fim de junho, o Kinea Securities apresentava alocação, em relação ao seu patrimônio, de 102,6% em ativos alvo, 1,9% em LCI e 5,7% em instrumentos de caixa.",
+    "A parcela investida em CRI em IPCA corresponde a 65,3% do patrimônio do Fundo, com uma remuneração média (MTM) de IPCA + 11,01% a.a.",
+    "CDI corresponde a 37,3% do patrimônio, com uma remuneração média (MTM) de CDI + 3,19% a.a."
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null,
+   "atualizadoEm": "2026-12-30T16:49:29.660Z",
+   "numeros": {
+    "competencia": "2026-06-01",
+    "pl": 1759468029.82,
+    "cotas": 202202385,
+    "vpCota": 8.70151966713943,
+    "rentPatrimonial": -0.006898,
+    "dyMes": 0.011413,
+    "rentTotal": 0.004515,
+    "cotistas": 283875,
+    "ativo": 1962093555.2,
+    "preco": 8.61
+   }
+  },
+  {
+   "id": "KNSC11-fii-2026-05",
+   "ticker": "KNSC11",
+   "classe": "fiis",
+   "periodo": "2026-05",
+   "rotulo": "mai/2026",
+   "detectadoEm": "2026-12-30T16:49:29.660Z",
+   "docs": [
+    {
+     "chave": "fnet:1216568",
+     "tipo": "relatorio",
+     "nome": "Relatório gerencial",
+     "assunto": "Referência mai/2026",
+     "entregaEm": "2026-06-10T18:45:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1216568&cvm=true",
+     "texto": "resultados_textos/KNSC11-fii-2026-05__fnet_1216568.txt"
+    },
+    {
+     "chave": "fnet:1220547",
+     "tipo": "informe_mensal",
+     "nome": "Informe mensal (CVM)",
+     "assunto": "Competência mai/2026",
+     "entregaEm": "2026-06-15T14:04:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1220547&cvm=true",
+     "numeros": {
+      "competencia": "2026-05-01",
+      "pl": 1771689563.66,
+      "cotas": 202202385,
+      "vpCota": 8.7619617526272,
+      "rentPatrimonial": -0.003449,
+      "dyMes": 0.011374,
+      "rentTotal": 0.007925,
+      "cotistas": 265223,
+      "ativo": 1973428508.45,
+      "preco": 8.61
+     }
+    }
+   ],
+   "leitura": [
+    "Valor patrimonial: R$ 8,76 por cota (-0,34% vs. abr/2026)",
+    "P/VP 0,98 com a cota a R$ 8,61 (abaixo do patrimonial)",
+    "Rendimento distribuído no mês: 1,14% sobre o patrimônio",
+    "Variação patrimonial no mês: -0,34%",
+    "Patrimônio líquido: R$ 1.771,7 mi · 265.223 cotistas",
+    "Ao fim de maio, o Kinea Securities apresentava alocação, em relação ao seu patrimônio, de 101,3% em ativos alvo, 2,6% em LCI e 6,2% em instrumentos de caixa.",
+    "A parcela investida em CRI em IPCA corresponde a 63,9% do patrimônio do Fundo, com uma remuneração média (MTM) de IPCA + 10,56% a.a.",
+    "CDI corresponde a 37,3% do patrimônio, com uma remuneração média (MTM) de CDI + 3,19% a.a."
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null,
+   "atualizadoEm": "2026-12-30T16:49:29.660Z",
+   "numeros": {
+    "competencia": "2026-05-01",
+    "pl": 1771689563.66,
+    "cotas": 202202385,
+    "vpCota": 8.7619617526272,
+    "rentPatrimonial": -0.003449,
+    "dyMes": 0.011374,
+    "rentTotal": 0.007925,
+    "cotistas": 265223,
+    "ativo": 1973428508.45,
+    "preco": 8.61
+   }
+  },
+  {
+   "id": "KNSC11-fii-2026-04",
+   "ticker": "KNSC11",
+   "classe": "fiis",
+   "periodo": "2026-04",
+   "rotulo": "abr/2026",
+   "detectadoEm": "2026-12-30T16:49:29.660Z",
+   "docs": [
+    {
+     "chave": "fnet:1184143",
+     "tipo": "relatorio",
+     "nome": "Relatório gerencial",
+     "assunto": "Referência abr/2026",
+     "entregaEm": "2026-05-08T19:39:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1184143&cvm=true",
+     "texto": "resultados_textos/KNSC11-fii-2026-04__fnet_1184143.txt"
+    },
+    {
+     "chave": "fnet:1196317",
+     "tipo": "informe_mensal",
+     "nome": "Informe mensal (CVM)",
+     "assunto": "Competência abr/2026",
+     "entregaEm": "2026-05-15T19:17:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1196317&cvm=true",
+     "numeros": {
+      "competencia": "2026-04-01",
+      "pl": 1777820651.78,
+      "cotas": 202202385,
+      "vpCota": 8.79228329468023,
+      "rentPatrimonial": 0.000453,
+      "dyMes": 0.011379,
+      "rentTotal": 0.011832,
+      "cotistas": 261873,
+      "ativo": 1976341285.1,
+      "preco": 8.61
+     }
+    }
+   ],
+   "leitura": [
+    "Valor patrimonial: R$ 8,79 por cota (+0,05% vs. mar/2026)",
+    "P/VP 0,98 com a cota a R$ 8,61 (abaixo do patrimonial)",
+    "Rendimento distribuído no mês: 1,14% sobre o patrimônio",
+    "Variação patrimonial no mês: 0,05%",
+    "Patrimônio líquido: R$ 1.777,8 mi · 261.873 cotistas",
+    "Ao fim de abril, o Kinea Securities apresentava alocação, em relação ao seu patrimônio, de 98,3% em ativos alvo, 2,5% em LCI e 9,1% em instrumentos de caixa.",
+    "A parcela investida em CRI em IPCA corresponde a 60,6% do patrimônio do Fundo, com uma remuneração média (MTM) de IPCA + 10,38% a.a.",
+    "CDI corresponde a 37,6% do patrimônio, com uma remuneração média (MTM) de CDI + 3,18% a.a."
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null,
+   "atualizadoEm": "2026-12-30T16:49:29.660Z",
+   "numeros": {
+    "competencia": "2026-04-01",
+    "pl": 1777820651.78,
+    "cotas": 202202385,
+    "vpCota": 8.79228329468023,
+    "rentPatrimonial": 0.000453,
+    "dyMes": 0.011379,
+    "rentTotal": 0.011832,
+    "cotistas": 261873,
+    "ativo": 1976341285.1,
+    "preco": 8.61
+   }
+  },
+  {
+   "id": "KNSC11-fii-2026-03",
+   "ticker": "KNSC11",
+   "classe": "fiis",
+   "periodo": "2026-03",
+   "rotulo": "mar/2026",
+   "detectadoEm": "2026-12-30T16:49:29.660Z",
+   "docs": [
+    {
+     "chave": "fnet:1157302",
+     "tipo": "relatorio",
+     "nome": "Relatório gerencial",
+     "assunto": "Referência mar/2026",
+     "entregaEm": "2026-04-08T20:52:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1157302&cvm=true",
+     "texto": "resultados_textos/KNSC11-fii-2026-03__fnet_1157302.txt"
+    },
+    {
+     "chave": "fnet:1162030",
+     "tipo": "informe_mensal",
+     "nome": "Informe mensal (CVM)",
+     "assunto": "Competência mar/2026",
+     "entregaEm": "2026-04-14T19:00:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1162030&cvm=true",
+     "numeros": {
+      "competencia": "2026-03-01",
+      "pl": 1777015638.91,
+      "cotas": 202202385,
+      "vpCota": 8.7883020712639,
+      "rentPatrimonial": -0.00506,
+      "dyMes": 0.012453,
+      "rentTotal": 0.007393,
+      "cotistas": 258290,
+      "ativo": 1982986398.69,
+      "preco": 8.61
+     }
+    },
+    {
+     "chave": "fnet:1190856",
+     "tipo": "informe_trimestral",
+     "nome": "Informe trimestral (CVM)",
+     "assunto": "Referência 31/03/2026",
+     "entregaEm": "2026-05-14T13:42:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1190856&cvm=true"
+    }
+   ],
+   "leitura": [
+    "Valor patrimonial: R$ 8,79 por cota (-0,51% vs. fev/2026)",
+    "P/VP 0,98 com a cota a R$ 8,61 (abaixo do patrimonial)",
+    "Rendimento distribuído no mês: 1,25% sobre o patrimônio",
+    "Variação patrimonial no mês: -0,51%",
+    "Patrimônio líquido: R$ 1.777,0 mi · 258.290 cotistas",
+    "Ao fim de março, o Kinea Securities apresentava alocação, em relação ao seu patrimônio, de 99,6% em ativos alvo, 2,5% em LCI e 8,6% em instrumentos de caixa.",
+    "A parcela investida em CRI em IPCA corresponde a 61,3% do patrimônio do Fundo, com uma remuneração média (MTM) de IPCA + 10,31% a.a.",
+    "CDI corresponde a 38,2% do patrimônio, com uma remuneração média (MTM) de CDI + 3,14% a.a."
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null,
+   "atualizadoEm": "2026-12-30T16:49:29.660Z",
+   "numeros": {
+    "competencia": "2026-03-01",
+    "pl": 1777015638.91,
+    "cotas": 202202385,
+    "vpCota": 8.7883020712639,
+    "rentPatrimonial": -0.00506,
+    "dyMes": 0.012453,
+    "rentTotal": 0.007393,
+    "cotistas": 258290,
+    "ativo": 1982986398.69,
+    "preco": 8.61
+   }
+  },
+  {
+   "id": "KNSC11-fii-2026-02",
+   "ticker": "KNSC11",
+   "classe": "fiis",
+   "periodo": "2026-02",
+   "rotulo": "fev/2026",
+   "detectadoEm": "2026-12-30T16:49:29.660Z",
+   "docs": [
+    {
+     "chave": "fnet:1131841",
+     "tipo": "relatorio",
+     "nome": "Relatório gerencial",
+     "assunto": "Referência fev/2026",
+     "entregaEm": "2026-03-10T09:49:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1131841&cvm=true",
+     "texto": "resultados_textos/KNSC11-fii-2026-02__fnet_1131841.txt"
+    },
+    {
+     "chave": "fnet:1136636",
+     "tipo": "informe_mensal",
+     "nome": "Informe mensal (CVM)",
+     "assunto": "Competência fev/2026",
+     "entregaEm": "2026-03-13T16:20:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1136636&cvm=true",
+     "numeros": {
+      "competencia": "2026-02-01",
+      "pl": 1786052596.98,
+      "cotas": 202202385,
+      "vpCota": 8.83299470963213,
+      "rentPatrimonial": 0.004407,
+      "dyMes": 0.009097,
+      "rentTotal": 0.013504,
+      "cotistas": 257675,
+      "ativo": 1983923809.03,
+      "preco": 8.61
+     }
+    }
+   ],
+   "leitura": [
+    "Valor patrimonial: R$ 8,83 por cota",
+    "P/VP 0,97 com a cota a R$ 8,61 (abaixo do patrimonial)",
+    "Rendimento distribuído no mês: 0,91% sobre o patrimônio",
+    "Variação patrimonial no mês: 0,44%",
+    "Patrimônio líquido: R$ 1.786,1 mi · 257.675 cotistas",
+    "Ao fim de fevereiro, o Kinea Securities apresentava alocação, em relação ao seu patrimônio, de 100,3% em ativos alvo, 2,4% em LCI e 7,3% em instrumentos de caixa.",
+    "A parcela investida em CRI em IPCA corresponde a 62,1% do patrimônio do Fundo, com uma remuneração média (MTM) de IPCA + 10,10% a.a.",
+    "CRI em CDI corresponde a 38,1% do patrimônio, com uma remuneração média (MTM) de CDI + 3,14% a.a."
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null,
+   "atualizadoEm": "2026-12-30T16:49:29.660Z",
+   "numeros": {
+    "competencia": "2026-02-01",
+    "pl": 1786052596.98,
+    "cotas": 202202385,
+    "vpCota": 8.83299470963213,
+    "rentPatrimonial": 0.004407,
+    "dyMes": 0.009097,
+    "rentTotal": 0.013504,
+    "cotistas": 257675,
+    "ativo": 1983923809.03,
+    "preco": 8.61
+   }
+  },
+  {
+   "id": "KNSC11-fii-2025-09",
+   "ticker": "KNSC11",
+   "classe": "fiis",
+   "periodo": "2025-09",
+   "rotulo": "set/2025",
+   "detectadoEm": "2026-12-30T16:49:29.660Z",
+   "docs": [
+    {
+     "chave": "fnet:1111938",
+     "tipo": "informe_trimestral",
+     "nome": "Informe trimestral (CVM)",
+     "assunto": "Referência 30/09/2025",
+     "entregaEm": "2026-02-12T19:57:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1111938&cvm=true"
+    }
+   ],
+   "leitura": [],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null,
+   "atualizadoEm": "2026-12-30T16:49:29.660Z"
+  },
   {
    "id": "HSLG11-com-1423645",
    "ticker": "HSLG11",
@@ -5889,10 +6696,10 @@
    "analisadoEm": "2026-12-28T22:35:59.624Z"
   }
  ],
- "atualizadoEm": "2026-12-30T15:52:16.265Z",
+ "atualizadoEm": "2026-12-30T16:49:29.660Z",
  "ultimaVarredura": {
-  "em": "2026-12-30T15:52:16.265Z",
-  "ativos": 26,
+  "em": "2026-12-30T16:49:29.660Z",
+  "ativos": 27,
   "falhas": []
  },
  "comSemeado": {
@@ -5921,6 +6728,7 @@
   "HSLG11": "2026-12-26T19:15:33.502Z",
   "HGBS11": "2026-12-26T19:15:33.502Z",
   "ALZR11": "2026-12-26T19:15:33.502Z",
-  "HGCR11": "2026-12-29T16:52:17.959Z"
+  "HGCR11": "2026-12-29T16:52:17.959Z",
+  "KNSC11": "2026-12-30T16:49:29.660Z"
  }
 }
