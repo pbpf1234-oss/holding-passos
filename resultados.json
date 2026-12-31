@@ -719,7 +719,16 @@
   "fnet:1424328": "2026-12-30",
   "fnet:1424356": "2026-12-30",
   "fnet:1424325": "2026-12-30",
-  "fnet:1424374": "2026-12-30"
+  "fnet:1424374": "2026-12-30",
+  "rad:1605889v1": "2026-12-31",
+  "rad:1605921v1": "2026-12-31",
+  "rad:1605832v1": "2026-12-31",
+  "rad:1605973v1": "2026-12-31",
+  "fnet:1424759": "2026-12-31",
+  "fnet:1424866": "2026-12-31",
+  "fnet:1425166": "2026-12-31",
+  "fnet:1424696": "2026-12-31",
+  "fnet:1424867": "2026-12-31"
  },
  "ultimoInforme": {
   "RBVA11": {
@@ -796,6 +805,306 @@
   }
  },
  "itens": [
+  {
+   "id": "KNSC11-com-1424867",
+   "ticker": "KNSC11",
+   "classe": "fiis",
+   "tipo": "provento",
+   "nome": "Aviso de proventos",
+   "relevancia": "media",
+   "categoria": "Aviso aos Cotistas - Estruturado",
+   "tipoDoc": "Rendimentos e Amortizações",
+   "assunto": "Aviso aos Cotistas - Estruturado - Rendimentos e Amortizações",
+   "protocolo": "1424867",
+   "periodo": "2026-12-30",
+   "rotulo": "30/12/2026",
+   "detectadoEm": "2026-12-31T00:56:30.485Z",
+   "atualizadoEm": "2026-12-31T00:56:30.485Z",
+   "docs": [
+    {
+     "chave": "fnet:1424867",
+     "tipo": "provento",
+     "nome": "Aviso de proventos",
+     "assunto": "Aviso aos Cotistas - Estruturado - Rendimentos e Amortizações",
+     "entregaEm": "2026-12-30T18:08:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "protocolo": "1424867",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1424867&cvm=true",
+     "rotuloLink": "Documento",
+     "visualizar": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1424867&cvm=true",
+     "erroTexto": "nao e PDF"
+    }
+   ],
+   "leitura": [],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null
+  },
+  {
+   "id": "HGBS11-com-1424696",
+   "ticker": "HGBS11",
+   "classe": "fiis",
+   "tipo": "provento",
+   "nome": "Aviso de proventos",
+   "relevancia": "media",
+   "categoria": "Aviso aos Cotistas - Estruturado",
+   "tipoDoc": "Rendimentos e Amortizações",
+   "assunto": "Aviso aos Cotistas - Estruturado - Rendimentos e Amortizações",
+   "protocolo": "1424696",
+   "periodo": "2026-12-30",
+   "rotulo": "30/12/2026",
+   "detectadoEm": "2026-12-31T00:56:30.485Z",
+   "atualizadoEm": "2026-12-31T00:56:30.485Z",
+   "docs": [
+    {
+     "chave": "fnet:1424696",
+     "tipo": "provento",
+     "nome": "Aviso de proventos",
+     "assunto": "Aviso aos Cotistas - Estruturado - Rendimentos e Amortizações",
+     "entregaEm": "2026-12-30T18:01:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "protocolo": "1424696",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1424696&cvm=true",
+     "rotuloLink": "Documento",
+     "visualizar": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1424696&cvm=true",
+     "erroTexto": "nao e PDF"
+    }
+   ],
+   "leitura": [],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null
+  },
+  {
+   "id": "KNRI11-com-1425166",
+   "ticker": "KNRI11",
+   "classe": "fiis",
+   "tipo": "comunicado",
+   "nome": "Comunicado ao mercado",
+   "relevancia": "media",
+   "categoria": "Comunicado ao Mercado",
+   "tipoDoc": "Outros Comunicados Não Considerados Fatos Relevantes",
+   "assunto": "Comunicado ao Mercado - Outros Comunicados Não Considerados Fatos Relevantes",
+   "protocolo": "1425166",
+   "periodo": "2026-12-30",
+   "rotulo": "30/12/2026",
+   "detectadoEm": "2026-12-31T00:56:30.485Z",
+   "atualizadoEm": "2026-12-31T00:56:30.485Z",
+   "docs": [
+    {
+     "chave": "fnet:1425166",
+     "tipo": "comunicado",
+     "nome": "Comunicado ao mercado",
+     "assunto": "Comunicado ao Mercado - Outros Comunicados Não Considerados Fatos Relevantes",
+     "entregaEm": "2026-12-30T19:01:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "protocolo": "1425166",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1425166",
+     "rotuloLink": "PDF",
+     "visualizar": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1425166&cvm=true",
+     "texto": "resultados_textos/KNRI11-com-1425166__fnet_1425166.txt"
+    }
+   ],
+   "leitura": [
+    "INTRAG DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA., inscrita no CNPJ/MF sob o nº 62.418.140/0001-31, na qualidade de instituição administradora (“Administrador”) do KINEA RENDA",
+    "Imóveis possuem, em conjunto, um total de 16.020 m² (dezesseis mil e vinte metros quadrados) de área bruta locável.",
+    "Com a Transação, o Fundo, que atualmente detém 70% (setenta por cento) da Torre Crystal, passará a deter a totalidade do ativo.",
+    "O valor total da Transação é de R$ 294.810.904,00 (duzentos e noventa e quatro milhões, oitocentos e dez mil, novecentos e quatro reais) (“Valor da Transação”), equivalente a R$ 18.403/m²."
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null
+  },
+  {
+   "id": "KNRI11-com-1424866",
+   "ticker": "KNRI11",
+   "classe": "fiis",
+   "tipo": "provento",
+   "nome": "Aviso de proventos",
+   "relevancia": "media",
+   "categoria": "Aviso aos Cotistas - Estruturado",
+   "tipoDoc": "Rendimentos e Amortizações",
+   "assunto": "Aviso aos Cotistas - Estruturado - Rendimentos e Amortizações",
+   "protocolo": "1424866",
+   "periodo": "2026-12-30",
+   "rotulo": "30/12/2026",
+   "detectadoEm": "2026-12-31T00:56:30.485Z",
+   "atualizadoEm": "2026-12-31T00:56:30.485Z",
+   "docs": [
+    {
+     "chave": "fnet:1424866",
+     "tipo": "provento",
+     "nome": "Aviso de proventos",
+     "assunto": "Aviso aos Cotistas - Estruturado - Rendimentos e Amortizações",
+     "entregaEm": "2026-12-30T18:08:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "protocolo": "1424866",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1424866&cvm=true",
+     "rotuloLink": "Documento",
+     "visualizar": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1424866&cvm=true",
+     "erroTexto": "nao e PDF"
+    }
+   ],
+   "leitura": [],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null
+  },
+  {
+   "id": "RBVA11-com-1424759",
+   "ticker": "RBVA11",
+   "classe": "fiis",
+   "tipo": "provento",
+   "nome": "Aviso de proventos",
+   "relevancia": "media",
+   "categoria": "Aviso aos Cotistas - Estruturado",
+   "tipoDoc": "Rendimentos e Amortizações",
+   "assunto": "Aviso aos Cotistas - Estruturado - Rendimentos e Amortizações",
+   "protocolo": "1424759",
+   "periodo": "2026-12-30",
+   "rotulo": "30/12/2026",
+   "detectadoEm": "2026-12-31T00:56:30.485Z",
+   "atualizadoEm": "2026-12-31T00:56:30.485Z",
+   "docs": [
+    {
+     "chave": "fnet:1424759",
+     "tipo": "provento",
+     "nome": "Aviso de proventos",
+     "assunto": "Aviso aos Cotistas - Estruturado - Rendimentos e Amortizações",
+     "entregaEm": "2026-12-30T18:05:00-03:00",
+     "fonte": "Fundos.NET (B3/CVM)",
+     "protocolo": "1424759",
+     "link": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1424759&cvm=true",
+     "rotuloLink": "Documento",
+     "visualizar": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1424759&cvm=true",
+     "erroTexto": "nao e PDF"
+    }
+   ],
+   "leitura": [],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null
+  },
+  {
+   "id": "PETR4-com-1605973",
+   "ticker": "PETR4",
+   "classe": "acoes",
+   "tipo": "partes_relacionadas",
+   "nome": "Transação entre partes relacionadas",
+   "relevancia": "media",
+   "categoria": "Comunicação sobre Transação entre Partes Relacionadas",
+   "tipoDoc": " - ",
+   "assunto": "Petrobras x Braskem",
+   "protocolo": "1605973",
+   "periodo": "2026-12-30",
+   "rotulo": "30/12/2026",
+   "detectadoEm": "2026-12-31T00:56:30.485Z",
+   "atualizadoEm": "2026-12-31T00:56:30.485Z",
+   "docs": [
+    {
+     "chave": "rad:1605973v1",
+     "tipo": "partes_relacionadas",
+     "nome": "Transação entre partes relacionadas",
+     "assunto": "Petrobras x Braskem",
+     "entregaEm": "2026-12-30T18:51:00-03:00",
+     "fonte": "CVM (RAD)",
+     "protocolo": "1605973",
+     "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605973",
+     "linkCvm": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1605973&numSequencia=1130679&numVersao=1",
+     "rotuloLink": "Documento",
+     "texto": "resultados_textos/PETR4-com-1605973__rad_1605973v1.txt"
+    }
+   ],
+   "leitura": [
+    "Este documento pode conter previsões segundo o significado da Seção 27A da Lei de Valores Mobiliários de 1933, conforme alterada (Lei de Valores Mobiliários) e",
+    "Seção 21E da lei de Negociação de Valores Mobiliários de 1934 conforme alterada (Lei de Negociação) que refletem apenas expectativas dos administradores da",
+    "Braskem de R$ 350 milhões para R$ 2,35 bilhões para aquisição de matérias-primas fornecidas pela Petrobras, mediante constituição de garantias fiduciárias e demais mecanismos de mitigação de risco previstos contratualmente.",
+    "Aditivo de prazo ao Contrato de Compromisso para Aumento do limite de crédito de R$ 350 milhões para R$ 2,35 bilhões para pagamento de matérias-primas no prazo de 30 dias."
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null
+  },
+  {
+   "id": "PETR4-com-1605832",
+   "ticker": "PETR4",
+   "classe": "acoes",
+   "tipo": "comunicado",
+   "nome": "Comunicado ao mercado",
+   "relevancia": "media",
+   "categoria": "Comunicado ao Mercado",
+   "tipoDoc": "Outros Comunicados Não Considerados Fatos Relevantes",
+   "assunto": "Petrobras recebe pagamento de novas parcelas dos Programas de Subvenção Econômica do diesel",
+   "protocolo": "1605832",
+   "periodo": "2026-12-30",
+   "rotulo": "30/12/2026",
+   "detectadoEm": "2026-12-31T00:56:30.485Z",
+   "atualizadoEm": "2026-12-31T00:56:30.485Z",
+   "docs": [
+    {
+     "chave": "rad:1605832v1",
+     "tipo": "comunicado",
+     "nome": "Comunicado ao mercado",
+     "assunto": "Petrobras recebe pagamento de novas parcelas dos Programas de Subvenção Econômica do diesel",
+     "entregaEm": "2026-12-30T18:08:00-03:00",
+     "fonte": "CVM (RAD)",
+     "protocolo": "1605832",
+     "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605832",
+     "linkCvm": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1605832&numSequencia=1130538&numVersao=1",
+     "rotuloLink": "Documento",
+     "texto": "resultados_textos/PETR4-com-1605832__rad_1605832v1.txt"
+    }
+   ],
+   "leitura": [
+    "Este documento pode conter previsões segundo o significado da Seção 27A da Lei de Valores Mobiliários de 1933, conforme alterada (Lei de Valores Mobiliários) e",
+    "Seção 21E da lei de Negociação de Valores Mobiliários de 1934 conforme alterada (Lei de Negociação) que refletem apenas expectativas dos administradores da",
+    "Petrobras informa que recebeu R$ 14,8 bilhões, referente aos Programas de Subvenção, conforme tabela abaixo:",
+    "Com esses recebimentos, o montante acumulado recebido pela Petrobras no âmbito dos programas de subvenção ao óleo diesel, à gasolina e ao GLP soma cerca de R$ 42,6 bilhões."
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null
+  },
+  {
+   "id": "PETR4-com-1605921",
+   "ticker": "PETR4",
+   "classe": "acoes",
+   "tipo": "compra_venda",
+   "nome": "Compra/venda de ativo ou participação",
+   "relevancia": "alta",
+   "categoria": "Comunicado ao Mercado",
+   "tipoDoc": "Outros Comunicados Não Considerados Fatos Relevantes",
+   "assunto": "Petrobras conclui a aquisição de parte do ring-fence de Argonauta e amplia presença na Bacia de Campos",
+   "protocolo": "1605921",
+   "periodo": "2026-12-30",
+   "rotulo": "30/12/2026",
+   "detectadoEm": "2026-12-31T00:56:30.485Z",
+   "atualizadoEm": "2026-12-31T00:56:30.485Z",
+   "docs": [
+    {
+     "chave": "rad:1605921v1",
+     "tipo": "compra_venda",
+     "nome": "Compra/venda de ativo ou participação",
+     "assunto": "Petrobras conclui a aquisição de parte do ring-fence de Argonauta e amplia presença na Bacia de Campos",
+     "entregaEm": "2026-12-30T18:34:00-03:00",
+     "fonte": "CVM (RAD)",
+     "protocolo": "1605921",
+     "link": "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605921",
+     "linkCvm": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1605921&numSequencia=1130627&numVersao=1",
+     "rotuloLink": "Documento",
+     "texto": "resultados_textos/PETR4-com-1605921__rad_1605921v1.txt"
+    }
+   ],
+   "leitura": [
+    "Este documento pode conter previsões segundo o significado da Seção 27A da Lei de Valores Mobiliários de 1933, conforme alterada (Lei de Valores Mobiliários) e Seção 21E da lei de Negociação de Valores Mobiliários de 1934 conforme alterada (Lei de Negociação) que refletem apenas expectativas dos…",
+    "Petrobras, em continuidade ao comunicado divulgado em 27 de abril de 2026, informa que concluiu a aquisição de 100% de uma porção do ring-fence do Campo de Argonauta (Concessão BC-10), na Bacia de Campos, detida pelas empresas",
+    "A porção adquirida é referente à área do Campo de Argonauta que detém 0,86% da jazida compartilhada do pré- sal de Jubarte (“Jazida Compartilhada de Jubarte”), relacionada ao Acordo de Individualização da",
+    "O valor total da operação é o somatório de R$ 700 milhões e US$ 150 milhões, cujo pagamento será feito em três parcelas, a saber: (i) a 1ª parcela, no valor de R$ 100 milhões, foi paga na data de hoje, junto com o ajuste de preço conforme definido no contrato;"
+   ],
+   "sinais": [],
+   "status": "aguardando_analise",
+   "analise": null
+  },
   {
    "id": "HGCR11-com-1424374",
    "ticker": "HGCR11",
@@ -6948,9 +7257,9 @@
    "analisadoEm": "2026-12-28T22:35:59.624Z"
   }
  ],
- "atualizadoEm": "2026-12-30T20:47:01.465Z",
+ "atualizadoEm": "2026-12-31T00:56:30.485Z",
  "ultimaVarredura": {
-  "em": "2026-12-30T20:47:01.465Z",
+  "em": "2026-12-31T00:56:30.485Z",
   "ativos": 27,
   "falhas": []
  },
