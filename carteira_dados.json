@@ -1,5 +1,5 @@
 {
-    "versao":  "2026-12-30T13:45:21-03:00",
+    "versao":  "2026-12-31T18:37:42-03:00",
     "dataBase":  "2026-12-29",
     "aviso":  "Comite Mensal de 01/12/2026: LPA/ROE/DPA recalibrados com os resultados do 3T26 (fontes: noticias); VPA e varios DPA de 12m NAO confirmados nos RIs (mantidos do comite anterior). FIIs: informes de ago-out/2026 via noticias. Confirmar nos RIs/FundosNet antes de qualquer compra.",
     "fx":  5.6797,
@@ -7623,6 +7623,41 @@
                ],
     "alertas":  [
                     {
+                        "id":  "PETR4-2026-12-31-1",
+                        "data":  "2026-12-31",
+                        "nivel":  "warn",
+                        "titulo":  "PETR4: credito a Braskem sobe para R$ 2,35 bi",
+                        "texto":  "RAD 1605973 (30/12): aditivo eleva o limite de R$ 350 mi para R$ 2,35 bi ate 31/03/2027, parte relacionada com garantias nao detalhadas. Subvencao de R$ 14,86 bi recebida e caixa a receber, nao lucro. Argonauta concluida (98,11% de Jubarte). AGUARDAR, teto 2% mantido."
+                    },
+                    {
+                        "id":  "HGLG11-2026-12-31-1",
+                        "data":  "2026-12-31",
+                        "nivel":  "info",
+                        "titulo":  "HGLG11: term sheet de coinvestimento em galpoes BTS",
+                        "texto":  "Fato Relevante FNET 1423302: term sheet nao vinculante (01/12), CADE em 29/12, sem encargo adicional; gestora nos dois lados, ponto de atencao como na fusao LVBI11. Rendimento de dezembro R$ 1,17 (igual a novembro)."
+                    },
+                    {
+                        "id":  "KNRI11-2026-12-31-1",
+                        "data":  "2026-12-31",
+                        "nivel":  "info",
+                        "titulo":  "KNRI11 compra 30% restantes da Torre Crystal",
+                        "texto":  "FNET 1425166: R$ 294,81 mi (R$ 18.403/m2), parcelas e saldo por IPCA, condicao resolutiva ate 22/01/2027. Rendimento de dezembro R$ 1,17 (+6,4%); nao anualizar. AGUARDAR."
+                    },
+                    {
+                        "id":  "HSLG11-2026-12-31-1",
+                        "data":  "2026-12-31",
+                        "nivel":  "info",
+                        "titulo":  "HSLG11: rendimento de dezembro corrigido para R$ 0,70",
+                        "texto":  "Aviso v2 (FNET 1423986) corrige o v1 (R$ 0,65). Pagamento em 15/01/2027. Saida da Casas Bahia em 31/01 pressiona fevereiro."
+                    },
+                    {
+                        "id":  "RENDIMENTOS-2026-12-31-1",
+                        "data":  "2026-12-31",
+                        "nivel":  "info",
+                        "titulo":  "Rendimentos de dezembro (data-com 30/12, pagamento 14-15/01/2027)",
+                        "texto":  "HGLG11 1,17; KNRI11 1,17; HGRE11 1,50 (semestre); JSRE11 0,50; HSLG11 0,70; HGCR11 1,00; KNCR11 1,15; KNSC11 0,08; PMLL11 1,00; HGRU11 0,95; HGBS11 0,17; RBVA11 0,125 (extra de venda). Fonte: Fundos.NET."
+                    },
+                    {
                         "id":  "BBAS3-2026-12-29-1",
                         "data":  "2026-12-29",
                         "nivel":  "warn",
@@ -7796,34 +7831,6 @@
                         "nivel":  "info",
                         "titulo":  "PETR4: R$ 1,1873 por acao do 3T26, data-com 21/12 (fonte unica)",
                         "texto":  "R$ 1,18732774 por acao (R$ 15,3 bi), ex em 22/12; data-com so no BPMoney, valor bate com Visnoinvest. O extraordinario de R$ 1,2104 teve data-com 07/12 e paga em 23/12 (Rankia/Seudinheiro) e nao deve entrar no Bazin recorrente. Conferir no RI/CVM."
-                    },
-                    {
-                        "id":  "LVBI11-2026-12-21-1",
-                        "data":  "2026-12-21",
-                        "nivel":  "warn",
-                        "titulo":  "LVBI11 -\u003e HGLG11: fusao confirmada, custodia e fracoes a conferir",
-                        "texto":  "Razao 1 x 0,73155207316; 11.791.569 cotas novas (58.521.212 no total); credito na abertura de 17/12 (fiis.com.br, Status Invest). CVM dispensou reembolso. Nao confirmados: saldo creditado na custodia e data do leilao de fracoes. Alerta permanente: diluicao de qualidade ao absorver quatro fundos."
-                    },
-                    {
-                        "id":  "KNCR11-2026-12-21-1",
-                        "data":  "2026-12-21",
-                        "nivel":  "warn",
-                        "titulo":  "KNCR11: 4a queda de rendimento (R$ 1,00) e P/VP conflitante",
-                        "texto":  "Rendimento de novembro R$ 1,00, pago em 11/12 (Suno). P/VP 0,98 (fiis.com.br) x 1,03 (Investidor10). Sem P/VP confirmado, trava de Papel mantida (aporte R$ 0,00). Se a queda continuar com CDI estavel, conferir cobertura do FFO e carteira de CRIs."
-                    },
-                    {
-                        "id":  "ABEV3-2026-12-21-1",
-                        "data":  "2026-12-21",
-                        "nivel":  "info",
-                        "titulo":  "ABEV3: R$ 0,4151 por acao pagos em 30/12 (ex em 18/12)",
-                        "texto":  "JCP R$ 0,2270 + dividendos R$ 0,1881; data-com 17/12. Em 30/12 saem tambem JCP antigos de R$ 0,0449 e R$ 0,0713 (Investidor10, Seudinheiro)."
-                    },
-                    {
-                        "id":  "TESOURO-2026-12-21-1",
-                        "data":  "2026-12-21",
-                        "nivel":  "info",
-                        "titulo":  "Tesouro IPCA+ segue acima de 7% (18/12)",
-                        "texto":  "IPCA+ 2032 7,47%, 2037 7,29%, 2045 7,15% (Tesouro Nacional via InvestNews, 18/12). Premio alto pela politica, mas Renda Fixa esta em 15% (meta 15%): sem aporte extra."
                     }
                 ],
     "eventos":  [
@@ -8015,24 +8022,215 @@
                },
     "boletim":  {
                     "tipo":  "diario",
-                    "data":  "2026-12-29",
-                    "resumo":  "Varredura do Arauto com 11 novidades; 7 especialistas acionados (bancos, saneamento, renda urbana, shoppings, logistica, lajes, papel) e renda fixa. Nenhuma Quarentena, nenhuma venda. PDFs lidos pelo texto extraido do robo (este PC sem node/python).",
-                    "texto":  "Hoje: BBAS3 tem indicacao de novo presidente (aguardar, teto 1%); BBDC3 e SAPR4 com JCP; RBVA11 vendeu imovel com ganho unico; BTLG11 propoe compra com conflito BTG (voto 28/01); HGCR11 com 12 informes lidos. Sem alteracao de metas, tetos ou plano.",
+                    "data":  "2026-12-31",
+                    "resumo":  "Varredura do Arauto com 5 novidades; 6 especialistas acionados (petroleo, logistica, hibridos, lajes, shoppings, renda urbana, papel) e o 06. Nenhuma Quarentena, nenhuma venda, nenhuma meta ou teto alterado. B3 fechada em 31/12.",
+                    "texto":  "Hoje: PETR4 concluiu a compra de parte de Argonauta, recebeu R$ 14,8 bi de subvencoes (caixa a receber, nao lucro) e elevou o credito a Braskem a R$ 2,35 bi (parte relacionada, atencao); HGLG11 firmou term sheet de coinvestimento em galpoes BTS (nao vinculante, mesma gestora dos dois lados); KNRI11 compra os 30% restantes da Torre Crystal por R$ 294,8 mi; rendimentos de dezembro: HGLG11 R$ 1,17, KNRI11 R$ 1,17 (+6,4%), HGRE11 R$ 1,50 (fechamento de semestre, nao anualizar), JSRE11 R$ 0,50, HSLG11 R$ 0,70 (versao corrigida), HGCR11 R$ 1,00, KNCR11 R$ 1,15, KNSC11 R$ 0,08, PMLL11 R$ 1,00, HGRU11 R$ 0,95, HGBS11 R$ 0,17, RBVA11 R$ 0,125 (extra de venda). Sem alteracao de metas, tetos ou plano.",
                     "itens":  [
-                                  "BBAS3: Fazenda indicou Rossano Maranhao para presidente do BB; aguardar, teto 1% mantido (Fato Relevante CVM 29/12).",
-                                  "BBDC3: JCP complementar R$ 3,9 bi (R$ 0,3327 ON / R$ 0,3660 PN brutos), ex em 29/12, pagamento ate 30/07/2027; mantido.",
-                                  "SAPR4: atas do CA sem mudanca de tese; JCP 2o sem. R$ 0,0891 (20,8% abaixo de 2025); teto 3%.",
-                                  "RBVA11: venda do imovel de Sao Luis (Cogna) por R$ 88,73 mi, ganho unico de R$ 0,13/cota; NEUTRO, nao recorrente; teto 1%.",
-                                  "HGBS11: reavaliacao +2,03% no VP da cota e informes jul/ago; contabil, nao muda o recorrente (R$ 0,123 x R$ 0,17 pagos); aguardar.",
-                                  "BTLG11: compra de 2 imoveis do grupo BTG por R$ 798,5 mi (cap 9%); voto ate 28/01/2027; conflito de interesses calibrado, teto 5%.",
-                                  "HGRE11: 10a emissao ja encerrada em 15/12 (2,94 mi cotas a R$ 146,71, R$ 431 mi); destino dos recursos nao confirmado; aguardar.",
-                                  "HGCR11: 12 informes mensais lidos; P/VP 0,907 (trava de Papel nao dispara); cobertura 93,4% sem extraordinario e spread caiu; aportar so pelo motor, teto 5%.",
-                                  "IPCA+ 2032: compra 7,36% em 28/12; sem gatilho tocado; manter ate o vencimento.",
-                                  "Jacare BBDC3 (aberta e conferida): oportunidade com ressalva de credito; so aviso."
+                                  "PETR4: Argonauta concluida (98,11% de Jubarte); subvencoes R$ 14,86 bi recebidas (caixa, nao lucro); credito a Braskem R$ 350 mi -\u003e R$ 2,35 bi (parte relacionada); NEUTRO, AGUARDAR, teto 2% mantido (RAD 1605921/1605832/1605973).",
+                                  "HGLG11: Fato Relevante de coinvestimento em SPEs BTS (term sheet nao vinculante, CADE 29/12); rendimento R$ 1,17 igual a novembro; NEUTRO, seguir pelo motor (FNET 1423302/1424357).",
+                                  "KNRI11: compra dos 30% restantes da Torre Crystal por R$ 294,81 mi (R$ 18.403/m2, cap rate nao informado); rendimento dez R$ 1,17 (+6,4%); NEUTRO, AGUARDAR (FNET 1425166/1424866).",
+                                  "HGRE11: R$ 1,50 e fechamento de semestre pago com ganho de venda e reserva; recorrente R$ 0,76-0,88; nao anualizar; AGUARDAR (FNET 1424356).",
+                                  "JSRE11: R$ 0,50 pelo 6o mes seguido; cobertura ~104% no 2S26; seguir pelo motor com peso modesto (FNET 1424328).",
+                                  "HSLG11: rendimento corrigido para R$ 0,70 (aviso v2, FNET 1423986; o v1 dizia R$ 0,65); saida da Casas Bahia em 31/01 pressiona fevereiro.",
+                                  "HGCR11/KNCR11/KNSC11: R$ 1,00 / R$ 1,15 / R$ 0,08; KNCR11 com P/VP 1,012 segue travado (Papel \u003e 1,00); KNSC11 com maior risco de corte; HGCR11 libera pelo motor.",
+                                  "HGBS11/HGRU11/PMLL11/RBVA11: R$ 0,17 / R$ 0,95 / R$ 1,00 / R$ 0,125; RBVA11 extra e ganho de venda, nao recorrente; AGUARDAR em todos.",
+                                  "Macro: Ibovespa fechou 2026 em 168.104 pts (+4,33% no ano); dolar ~R$ 5,73 (imprensa, fonte nao oficial); B3 fechada em 31/12 e 01/01."
                               ],
-                    "advogado":  "Contraponto de 29/12: sem bloqueio nem venda. RBVA11 e HGBS11 foram lidos como POSITIVO, mas são ganho único e reavaliação contábil (NEUTRO; HGBS11 cobertura 72%, teto 1% a considerar). HGCR11: compra convicta não se sustenta (cobertura 93,4% sem extraordinário, spread 1,9% para 0,9% sem explicação); aportar pelo motor sem subir o teto. BTLG11: conflito BTG real, aguardar voto de 28/01. SAPR4: JCP de ~7% do lucro não reconciliado. P/VP do Papel HGCR11 em 0,907, trava não acionada. Decisao do CEO: acatado; RBVA11/HGBS11 NEUTRO, HGCR11 sem \"CHEGOU A HORA\", demais confirmados. Nao acionados: consumo/saude/industria (6x1 so em imprensa, sem fonte oficial); informe set/26 do HGBS11 fica para a proxima rodada."
+                    "advogado":  "Contraponto de 31/12 (card 06): nenhuma Quarentena; MANTEM BTLG11, HGCR11, KNCR11; CALIBRA PETR4, HGLG11, HSLG11, KNRI11, HGRE11, JSRE11, HGBS11, PMLL11, RBVA11, HGRU11, KNSC11. Subvencao da Petrobras e caixa a receber, nao lucro, e o provento 4T26 sem FCL oficial nao se projeta; credito a Braskem e parte relacionada sem garantias/saldo informados. HGLG11 repete o padrao de gestora nos dois lados (fusao LVBI11). Rendimento de dezembro de KNRI11 e RBVA11 nao deve ser anualizado; cap rate da Torre Crystal e estimativa (fonte nao oficial). Trava P/VP do Papel confere (KNCR11 1,012 trava). Decisao do CEO: acatado integralmente; nenhum teto de PETR4 ou HGLG11 elevado; valores de HSLG11 passam ao aviso v2 (R$ 0,70); estimativas marcadas como fonte nao oficial."
                 },
     "analisesResultados":  [
+                               {
+                                   "id":  "PETR4-com-1605921",
+                                   "ticker":  "PETR4",
+                                   "veredito":  "POSITIVO",
+                                   "manchete":  "Argonauta concluida: Petrobras vai a 98,11% da jazida compartilhada de Jubarte",
+                                   "acao":  "MANTER",
+                                   "resumoAviso":  "Compra concluida com aval do CADE e da ANP (R$ 700 mi + US$ 150 mi, ~R$ 1,6 bi, ~R$ 0,12/acao). Operacao boa e pequena; barris adicionais e encaixe no plano 2027-31 nao confirmados.",
+                                   "texto":  "A Petrobras concluiu a compra de parte do ring-fence de Argonauta (RAD 1605921, 30/12/2026): R$ 700 mi mais US$ 150 mi em tres parcelas, com aval de CADE e ANP. Chega a 98,11% da jazida compartilhada de Jubarte e encerra as negociacoes de equalizacao com Shell, ONGC e Brava. Custo estimado em ~R$ 1,6 bi (cambio de imprensa ~5,73, fonte nao oficial), ~R$ 0,12 por acao. Bom para a tese de longo prazo (reduz disputa na jazida) e pequeno frente ao caixa. Nao confirmado: barris adicionais e se o gasto cabe no plano 2027-31. Sem mudanca de teto (2%).",
+                                   "cerrado":  "",
+                                   "advogado":  "06: CALIBRA; nenhuma elevacao de teto por conta deste fato. CEO: acatado.",
+                                   "fontes":  [
+                                                  "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605921"
+                                              ],
+                                   "data":  "2026-12-31",
+                                   "revisao":  "2026-12-31"
+                               },
+                               {
+                                   "id":  "PETR4-com-1605832",
+                                   "ticker":  "PETR4",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "Subvencoes: R$ 14,86 bi recebidos, e caixa a receber que ja estava no balanco",
+                                   "acao":  "AGUARDAR",
+                                   "resumoAviso":  "Entraram R$ 14,86 bi dos Programas de Subvencao (R$ 14,84 bi do diesel). Melhora caixa e reduz divida liquida, mas nao cria lucro novo. Provento do 4T26 depende do FCL oficial e do conselho.",
+                                   "texto":  "RAD 1605832 (30/12/2026): recebidos R$ 14.860,9 mi, dos quais R$ 14.839,5 mi do diesel (MP 1.391/2026, 16/09 a 12/11). Era conta a receber ja no 3T26: melhora o caixa e a divida liquida, nao o lucro. Pela regra de 45% do FCL o provento do 4T26 poderia chegar a ~R$ 0,52 por acao, mas e conta do especialista; FCL oficial e decisao do conselho nao confirmados. Nao tratar subvencao como lucro recorrente. Teto 2% mantido.",
+                                   "cerrado":  "",
+                                   "advogado":  "06: subvencao e caixa a receber, nao lucro; provento sem FCL oficial nao se projeta. CEO: acatado.",
+                                   "fontes":  [
+                                                  "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605832"
+                                              ],
+                                   "data":  "2026-12-31",
+                                   "revisao":  "2026-12-31"
+                               },
+                               {
+                                   "id":  "PETR4-com-1605973",
+                                   "ticker":  "PETR4",
+                                   "veredito":  "NEGATIVO",
+                                   "manchete":  "Credito a Braskem sobe de R$ 350 mi para R$ 2,35 bi (parte relacionada)",
+                                   "acao":  "AGUARDAR",
+                                   "resumoAviso":  "Aditivo eleva o limite de credito a Braskem ate 31/03/2027, com garantias fiduciarias nao detalhadas. Valor pequeno (~R$ 0,18/acao); o risco e de precedente e governanca (mesmas pessoas dos dois lados).",
+                                   "texto":  "RAD 1605973 (30/12/2026): aditivo de prazo eleva o limite de R$ 350 mi para R$ 2,35 bi, vigencia ate 31/03/2027, com garantias fiduciarias. A Braskem e joint venture da Petrobras e tres conselheiros dela sao diretores da Petrobras (incluindo a Presidente): parte relacionada. ~R$ 0,18 por acao: o risco e precedente e calote, nao tamanho. O documento nao informa tipo e valor das garantias, saldo ja usado nem taxa; nao li o comunicado de 26/08/2026. Sem Quarentena; teto 2% mantido; acompanhar governanca.",
+                                   "cerrado":  "",
+                                   "advogado":  "06: CALIBRA; atacar garantias, saldo usado, provisao e o que mudou desde agosto. CEO: acatado, sem alterar teto.",
+                                   "fontes":  [
+                                                  "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605973"
+                                              ],
+                                   "data":  "2026-12-31",
+                                   "revisao":  "2026-12-31"
+                               },
+                               {
+                                   "id":  "HGLG11-com-1423302",
+                                   "ticker":  "HGLG11",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "Term sheet de coinvestimento em galpoes built to suit (nao vinculante)",
+                                   "acao":  "SEGUIR APORTANDO PELO MOTOR",
+                                   "resumoAviso":  "Fundo assinou em 01/12 term sheet nao vinculante para coinvestir com institucionais em SPEs BTS; CADE em 29/12; sem encargo adicional. Tamanho, retorno e taxas nao informados; gestora nos dois lados, ponto de atencao.",
+                                   "texto":  "Fato Relevante FNET 1423302: term sheet nao vinculante de 01/12 para coinvestimento com investidores institucionais, em veiculo gerido pela Patria, em SPEs de galpoes built to suit em desenvolvimento; edital do CADE em 29/12; sem encargo adicional ao fundo; detalhes no relatorio gerencial de dezembro. Nao informa tamanho, fatia, projetos, inquilinos, retorno, taxa ou assembleia (procurado no documento inteiro). Pouco muda hoje: parceiro na obra pode aliviar caixa e alavancagem (inferencia). Risco novo: mesma gestora dos dois lados, como na fusao LVBI11. Gatilhos: gerencial de dezembro, aprovacao do CADE, alavancagem \u003e 15%, guidance 1S27 \u003c R$ 1,10.",
+                                   "cerrado":  "",
+                                   "advogado":  "06: CALIBRA; nao elevar teto; conflito de gestora igual ao da fusao LVBI11. CEO: acatado.",
+                                   "fontes":  [
+                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1423302\u0026cvm=true"
+                                              ],
+                                   "data":  "2026-12-31",
+                                   "revisao":  "2026-12-31"
+                               },
+                               {
+                                   "id":  "HGLG11-com-1424357",
+                                   "ticker":  "HGLG11",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "Rendimento de dezembro R$ 1,17, igual a novembro",
+                                   "acao":  "MANTER",
+                                   "resumoAviso":  "R$ 1,17 por cota (igual a novembro; media 12m R$ 1,135), pagamento em 15/01/2027. Recorrente pos-fusao estimado em ~R$ 1,00-1,035: risco medio-alto no 1S27.",
+                                   "texto":  "Aviso de rendimento de 30/12/2026: R$ 1,17 por cota, igual a novembro e acima da media de 12 meses (R$ 1,135). O recorrente pos-fusao estimado pelo especialista e ~R$ 1,00 a R$ 1,035 (conta propria); guidance do 1S27 ainda nao publicado. Resultado de dezembro so no gerencial de janeiro. Nao anualizar R$ 1,17.",
+                                   "cerrado":  "",
+                                   "advogado":  "06: R$ 1,17 esta acima do recorrente. CEO: acatado.",
+                                   "fontes":  [
+                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1423645\u0026cvm=true"
+                                              ],
+                                   "data":  "2026-12-31",
+                                   "revisao":  "2026-12-31"
+                               },
+                               {
+                                   "id":  "HSLG11-com-1423986",
+                                   "ticker":  "HSLG11",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "Rendimento de dezembro corrigido para R$ 0,70 (aviso v2)",
+                                   "acao":  "MANTER",
+                                   "resumoAviso":  "O aviso v2 (14h19) corrige o v1 (R$ 0,65): R$ 0,70 por cota, pagamento em 15/01/2027. Saida da Casas Bahia em 31/01 pressiona a partir de fevereiro.",
+                                   "texto":  "FNET 1423986 corrige o aviso 1423645 (R$ 0,65): rendimento de R$ 0,70 por cota (novembro R$ 0,65; media 12m R$ 0,718), no teto do guidance de R$ 0,65 a R$ 0,70. Risco medio-alto a partir de fevereiro com a saida da Casas Bahia em 31/01. A base proventos_eventos.json ainda traz R$ 0,65 e deve passar ao protocolo 1423986.",
+                                   "cerrado":  "",
+                                   "advogado":  "06: valor vigente e o da v2. CEO: acatado.",
+                                   "fontes":  [
+                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1423986\u0026cvm=true"
+                                              ],
+                                   "data":  "2026-12-31",
+                                   "revisao":  "2026-12-31"
+                               },
+                               {
+                                   "id":  "KNRI11-com-1425166",
+                                   "ticker":  "KNRI11",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "Compra dos 30% restantes da Torre Crystal por R$ 294,8 mi",
+                                   "acao":  "AGUARDAR",
+                                   "resumoAviso":  "Preco de R$ 18.403/m2, ~9,5% abaixo do laudo, pago em parcelas com IPCA. Cap rate nao informado (estimativa do especialista 5,8% a 6,4%, fonte nao oficial); sobe concentracao e alavancagem.",
+                                   "texto":  "FNET 1425166: o fundo compra os 30% restantes da Torre Crystal (Rochavera, SP; 16.020 m2) por R$ 294,81 mi (R$ 18.403/m2): R$ 30 mi em 22/01/2027, 18 parcelas de R$ 1,5 mi com IPCA e saldo de ~R$ 237,8 mi corrigido por IPCA (CDI se prorrogado ate 12 meses). Ocupacao 99,4%; fundo passa a 100%. Preco ~9,5% abaixo do laudo (R$ 20.331/m2) e 6,4% abaixo da Torre D do HGRE11. Estimativas do especialista (fonte nao oficial): cap rate 5,8%-6,4%, divida com o vendedor ~R$ 265 mi (5,7% do PL), efeito +R$ 0,01 a +R$ 0,04 por cota/mes, Crystal de ~14% para ~18% da receita. O comunicado nao informa cap rate, condicao resolutiva detalhada, renda minima nem fonte do caixa.",
+                                   "cerrado":  "",
+                                   "advogado":  "06: CALIBRA; cap rate e estimativa; saldo vira CDI se prorrogado. CEO: acatado.",
+                                   "fontes":  [
+                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1425166\u0026cvm=true"
+                                              ],
+                                   "data":  "2026-12-31",
+                                   "revisao":  "2026-12-31"
+                               },
+                               {
+                                   "id":  "KNRI11-com-1424866",
+                                   "ticker":  "KNRI11",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "Rendimento de dezembro R$ 1,17 (+6,4% sobre novembro)",
+                                   "acao":  "AGUARDAR",
+                                   "resumoAviso":  "R$ 1,17 contra R$ 1,10 de jul a nov; media 12m R$ 1,111; P/VP 0,948 e DY 12m 8,59%. Nao informa se ha parcela extraordinaria; nao anualizar.",
+                                   "texto":  "FNET 1424866: R$ 1,17 por cota, data-com 30/12, pagamento 15/01/2027, isento de IR. Contra R$ 1,10 de jul a nov (+R$ 0,07, +6,4%) e media jan-dez/26 de R$ 1,111. Cota a R$ 155,10 em 30/12 (P/VP 0,948). O aviso nao informa parcela extraordinaria; cobertura de dezembro so no gerencial de janeiro.",
+                                   "cerrado":  "",
+                                   "advogado":  "06: nao anualizar R$ 1,17. CEO: acatado.",
+                                   "fontes":  [
+                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1424866\u0026cvm=true"
+                                              ],
+                                   "data":  "2026-12-31",
+                                   "revisao":  "2026-12-31"
+                               },
+                               {
+                                   "id":  "HGRE11-com-1424356",
+                                   "ticker":  "HGRE11",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "R$ 1,50 e fechamento de semestre, nao aumento de renda",
+                                   "acao":  "AGUARDAR",
+                                   "resumoAviso":  "R$ 1,50 por cota (novembro R$ 0,85), igual a jun/26 e dez/25; semestre soma R$ 5,75. Recorrente R$ 0,76-0,88; excesso vem de ganho de venda e reserva. Nao anualizar.",
+                                   "texto":  "FNET 1424356: R$ 1,50 por cota, data-com 30/12, pagamento 15/01/2027, isento de IR (cotas novas HGRE13: R$ 1,2634 pro rata). Contra R$ 0,85 de novembro (+76,5%) e media 12m de R$ 0,9583. E o fechamento do semestre (igual a jun/26 e dez/25); semestre soma R$ 5,75, o mesmo do anterior. Recorrente nos gerenciais de 2026: R$ 0,76 a R$ 0,88; reserva era R$ 3,04/cota em novembro. Cerca de R$ 462 mi de parcelas de compra a pagar em 2027 sem fonte de pagamento publicada.",
+                                   "cerrado":  "",
+                                   "advogado":  "06: CALIBRA; base de cotas nao concilia. CEO: acatado.",
+                                   "fontes":  [
+                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1424356\u0026cvm=true"
+                                              ],
+                                   "data":  "2026-12-31",
+                                   "revisao":  "2026-12-31"
+                               },
+                               {
+                                   "id":  "JSRE11-com-1424328",
+                                   "ticker":  "JSRE11",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "R$ 0,50 pelo 6o mes seguido",
+                                   "acao":  "SEGUIR APORTANDO PELO MOTOR",
+                                   "resumoAviso":  "R$ 0,50 por cota, igual a novembro (+4,2% sobre dez/25). Cobertura ~104% no 2S26; renda da subordinada do JSRI deve cair apos pagamento de R$ 312 mi em janeiro; gestor projeta R$ 0,52 em 2027.",
+                                   "texto":  "FNET 1424328: R$ 0,50 por cota, data-com 30/12, pagamento 15/01/2027, isento de IR. Igual a novembro, +4,2% sobre dez/25 (R$ 0,48) e +2,4% sobre a media de 12m; sexto mes seguido. No gerencial de novembro, resultado do 2S26 ~104% do distribuido. Risco: renda da subordinada do JSRI cai depois do pagamento de R$ 312 mi em janeiro; gestor projeta R$ 0,52 por cota em 2027. Peso modesto ate o gerencial de dezembro.",
+                                   "cerrado":  "",
+                                   "advogado":  "06: CALIBRA; compra convicta so com peso modesto ate o gerencial. CEO: acatado.",
+                                   "fontes":  [
+                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1424328\u0026cvm=true"
+                                              ],
+                                   "data":  "2026-12-31",
+                                   "revisao":  "2026-12-31"
+                               },
+                               {
+                                   "id":  "PMLL11-com-1424325",
+                                   "ticker":  "PMLL11",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "R$ 1,00 pelo 12o mes, com reserva baixa",
+                                   "acao":  "AGUARDAR",
+                                   "resumoAviso":  "R$ 1,00 por cota (igual a novembro; media 12m R$ 0,9883). Recorrente de novembro R$ 0,90 e reserva so R$ 0,08: o guidance do 1S27 (~20/01) decide. A linha PMLL13 sumiu do aviso, sem motivo informado.",
+                                   "texto":  "FNET 1424325: R$ 1,00 por cota, data-com 30/12, pagamento 15/01/2027, isento de IR; R$ 1,00 em todos os meses de 2026. Recorrente de novembro R$ 0,90 e reserva R$ 0,08 por cota. A linha PMLL13 (recibos da 7a emissao), presente de junho a novembro, nao aparece no aviso de dezembro e o aviso nao informa o motivo. Resultado de dezembro e guidance do 1S27 saem em janeiro.",
+                                   "cerrado":  "",
+                                   "advogado":  "06: CALIBRA. CEO: acatado.",
+                                   "fontes":  [
+                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1424325\u0026cvm=true"
+                                              ],
+                                   "data":  "2026-12-31",
+                                   "revisao":  "2026-12-31"
+                               },
+                               {
+                                   "id":  "HGCR11-com-1424374",
+                                   "ticker":  "HGCR11",
+                                   "veredito":  "NEUTRO",
+                                   "manchete":  "R$ 1,00 pelo 6o mes, P/VP 0,904 libera o aporte",
+                                   "acao":  "SEGUIR APORTANDO PELO MOTOR",
+                                   "resumoAviso":  "R$ 1,00 por cota (media 12m R$ 0,975), pagamento 14/01/2027; reserva de R$ 1,70/cota segura meses mais fracos. P/VP 0,904: trava de Papel nao dispara. Teto 5% mantido.",
+                                   "texto":  "Aviso de dezembro (FNET 1424374): R$ 1,00 por cota, igual a novembro, +2,6% sobre a media jan-dez/26 (R$ 0,975); isento de IR. Reserva de ~R$ 1,70 por cota. Risco de queda baixo, mas o IPCA defasado em dois meses enfraquece o resultado de dezembro e janeiro. Cota R$ 89,26 contra VP de novembro R$ 98,74: P/VP 0,904. Teto de 5% do consenso de 26/12 mantido; o motor decide o aporte.",
+                                   "cerrado":  "",
+                                   "advogado":  "06: MANTEM; trava P/VP confere. CEO: acatado.",
+                                   "fontes":  [
+                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1424374\u0026cvm=true"
+                                              ],
+                                   "data":  "2026-12-31",
+                                   "revisao":  "2026-12-31"
+                               },
                                {
                                    "id":  "BBAS3-com-1605321",
                                    "ticker":  "BBAS3",
@@ -8486,159 +8684,6 @@
                                    "origem":  "especialista",
                                    "autor":  "Rota",
                                    "semAviso":  true
-                               },
-                               {
-                                   "id":  "HGLG11-fii-2026-08",
-                                   "ticker":  "HGLG11",
-                                   "data":  "2026-12-29",
-                                   "revisao":  "2026-12-29T12:48:06.858Z",
-                                   "veredito":  "NEUTRO",
-                                   "manchete":  "HGLG11 ago/26 (entregue com 11 dias de atraso): resultado de R$ 1,02 contra R$ 1,17 pagos; reserva de R$ 1,09 para R$ 0,93; 12ª emissão de R$ 1,5 bi sem ativo definido",
-                                   "acao":  "SEGUIR APORTANDO PELO MOTOR",
-                                   "resumoAviso":  "HGLG11 jun a nov/26: paga R$ 1,17 com recorrente de ~R$ 1,03 (o gestor projeta R$ 1,04); reserva R$ 1,09 → R$ 0,57 em out. Dívida chegou a 15,1% (CRI CDI + 1,8%) e voltou a 12,5%. Fusão com LVBI saiu em 14/12 (+25% de cotas). Maior furo: rendimento acima do recorrente, pago com venda de imóvel e reserva. Aguarda guidance do 1S27; seguir pelo motor, teto 6%.",
-                                   "texto":  "1) O QUE ACONTECEU: relatório gerencial de agosto/2026 (base 31/08; Fundos.NET, entregue em 23/09/2026, cerca de 11 dias depois do normal; o fundo não explica; PDF de 33 páginas lido). Resultado de R$ 1,02 por cota (receita R$ 1,28) contra R$ 1,17 pagos (p.5 e 9). Iniciou a 12ª emissão de até R$ 1,5 bi em 17/08, sem imóvel definido (p.4). Concluiu a fase 1 do G400, entregue ao Mercado Livre; a fase 2 está em 86,8% (p.6). O G200 está em 12,0% de obra física e o prazo será adiado por chuvas, sem nova data (p.21). Saíram PMLog e Clubbi e entraram Repassa e Newelog; vacância física de 2,9% (p.5). A gestão cita possível consolidação do RBRL no 2S26 e segue aguardando a CVM sobre o LVBI (p.7).\n2) BOM OU RUIM: neutro. Bom: vacância física baixa (2,9%) e WALE de 4,1 anos (p.6), dívida de 8,7% (10,2% com SPE; p.5 e 12) com CRIs de R$ 655,9 mi em IPCA, vencimento em 2026 só R$ 19 mi (p.12). Ruim: o resultado recorrente foi de R$ 1,03 (1,27 menos 0,24; p.9), 12% abaixo do pago; a reserva cai R$ 0,15 por mês (p.9); a vacância financeira é de 3,4% (p.6), acima da física de 2,9%; o fundo não explica a diferença.\n3) O QUE INFLUENCIA: rendimento (guidance de R$ 1,17 para o 2S26, p.8); financeiro (FIIs, CRI e renda fixa de R$ 243,0 mi contra R$ 303,6 mi em maio, enquanto R$ 256,2 mi de aquisições vencem em 12 meses; p.10 e 11); emissão (diluição se feita abaixo do VP, com a cota a R$ 148,34 contra VP de R$ 165,95, p.5); PATL (renda mínima de R$ 3,2 mi por mês acaba por volta de nov/26).\n4) COMPARAÇÃO ago · jul · jun/26: resultado/cota 1,02 · 1,82 · 1,47; recorrente 1,03 · 1,00 · 1,14 (sem SPE e Itapevi; cálculo do Rota com p.9, 11 e 8); pago 1,17 · 1,17 · 1,10; reserva 0,93 · 1,09 · 0,43. Mesmo mês de 2025 (p.9): resultado 0,95 e reserva 0,50 em ago/25. Vacância física 2,9% · 2,9% · 3,1% (ago/25: 3,3%); financeira 3,4% · 3,7% · 3,8% (ago/25: 3,1%). Acumulado 12 meses: R$ 581,3 mi contra R$ 561,3 mi pagos (104%; p.9). Inadimplência: o fundo não informa (procurado no relatório inteiro).\n5) O RENDIMENTO CORRE RISCO? Sim, moderado. A cobertura recorrente é de cerca de 88% (1,03 sobre 1,17). A reserva paga 6 meses a este ritmo. A gestão promete alta no 1S27 com G400 (+R$ 0,04, ver relatório de nov) e G200; o G200 está atrasado. A fusão traz 25% mais cotas com renda menor por cota.",
-                                   "fontes":  [
-                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1327262\u0026cvm=true"
-                                              ],
-                                   "origem":  "especialista",
-                                   "autor":  "Rota",
-                                   "advogado":  "HGLG11: discordo de manter teto de 6% como se o fundo só estivesse \u0027bom, não excelente\u0027. (1) O recorrente de R$ 1,03 cobre ~88% do R$ 1,17, e o relato não tem o recorrente por cota pós-fusão: com 58,5 mi de cotas (+25%, renda menor por cota do LVBI) o número de R$ 1,03 é pré-fusão. Falta a conta que decide tudo. (2) A renda mínima do PATL (R$ 3,2 mi por mês) acabou em ~nov/26: é ~R$ 0,07 por cota (conta minha, base de 45,6 mi), uns 6% do recorrente que o relato cita como \u0027artificial\u0027 sem quantificar. (3) Dívida: o CRI próprio de R$ 503 mi sai a CDI + 1,40% a 2,37%, ou ~16% com CDI perto de 14,5%, contra cap rate de 10,7% dos imóveis do PATL: carrego negativo (conta minha). A alavancagem tocou 15,1% (16,7% com SPE). (4) O relato diz que a projeção de vacância foi \u0027conservadora\u0027, mas a financeira foi de 3,2% para 4,2% em nov. (5) Mercado Livre e Shopee são 33% da receita contratada, G200 sem nova data e com físico de 29% contra 49% pago. (6) A 12ª emissão captou R$ 189 mi de R$ 1,5 bi: baixa demanda. (7) Inadimplência nunca aparece no gerencial. Decisão sugerida: teto 4 a 5% até o guidance do 1S27 e o recorrente pró-forma da fusão; abaixo de R$ 1,10 reduzir mais."
-                               },
-                               {
-                                   "id":  "HSLG11-fii-2025-11",
-                                   "ticker":  "HSLG11",
-                                   "data":  "2026-12-29",
-                                   "revisao":  "2026-12-29T12:48:06.858Z",
-                                   "veredito":  "NEUTRO",
-                                   "manchete":  "HSLG11 nov/25: resultado de R$ 0,73 cobre o rendimento de R$ 0,72; reserva de R$ 1,19 por cota; 100% ocupado, mas Casas Bahia é 31,0% da receita",
-                                   "acao":  "AGUARDAR",
-                                   "resumoAviso":  "HSLG11 nov/25: resultado R$ 0,73 contra R$ 0,72 pagos, reserva R$ 1,19/cota, vacância e inadimplência em 0%. Ponto fraco: Casas Bahia é 31,0% da receita (as duas unidades dela são 100% locadas à empresa) e o fundo emitiu mais CRI em CDI (R$ 75 mi) para ampliar o BTS Meli.",
-                                   "texto":  "1) O QUE ACONTECEU: relatório gerencial de novembro/2025 (base 28/11 para mercado e 31/10 para o valor patrimonial; Fundos.NET, entregue em 05/12/2025; PDF de 14 páginas lido inteiro). Resultado de R$ 0,73 por cota (R$ 9.288.751) contra R$ 0,72 pagos; reserva acumulada de R$ 1,19 por cota (R$ 15.078.454) (p.7). Receita de aluguéis de R$ 12.535.367 e despesa financeira de R$ 1.982.661 no mês (p.7). Concluiu o CRI de R$ 75 mi (R$ 50 mi a CDI + 1,90% e R$ 25 mi a CDI + 1,85%, até abril/26) para ampliar o BTS Meli em cerca de 11 mil m² (de 92,6 mil para 103,6 mil m²), investimento de R$ 216 mi e yield on cost projetado de 11,8%; obra começa no início de 2026 e dura 9 meses (p.3 e 4). Reajustes: Manaus +5,17% pelo IPCA (R$ 26,20 para R$ 27,50/m²) e um contrato do Castelo +2,82% pelo IGP-M (p.4). O guidance do semestre subiu o piso: R$ 0,72 a R$ 0,76 por cota (p.6).\n2) BOM OU RUIM: neutro. Bom: 100% ocupado, inadimplência 0,0% (p.4 e 10), resultado cobre o pago e a reserva de R$ 1,19 equivale a mais de um mês e meio de rendimento; cota subiu 31,0% no ano (281,7% do CDI líquido; p.8); contratos 93,7% da receita só vencem de 2028 em diante (p.10). Ruim: concentração em um só locatário, a Casas Bahia, 31,0% da receita (27,9% direta e 3,3% em sublocações, p.9); 37,9% da receita em contratos atípicos (p.9); dívida passa a ser em boa parte CDI.\n3) O QUE INFLUENCIA: rendimento (guidance de R$ 0,72 a 0,76; p.6); dívida (alavancagem líquida de 19,6%, vai a cerca de 20,4% com a expansão, p.4 e 10; CRIs de R$ 356,8 mi a 65% IPCA + 7,68% e 35% CDI + 2,18%, p.10, mais os R$ 75 mi novos); valor da cota (mercado R$ 91,44 contra patrimonial de R$ 109,92: desconto de 17%; cap rate implícito de 10,64% contra 9,20% pelo laudo; R$ 2.943/m² contra R$ 3.403/m²; p.11). A gestão compara com 13 transações a cap rate médio de 8,0% e R$ 3.931/m² (p.5).\n4) COMPARAÇÃO: este é o primeiro mês do pacote, então não há mês anterior neste relatório. O gráfico de rendimentos (p.7) mostra R$ 0,70 em out/25 e R$ 0,72 em nov/25; em dez/24 foi R$ 0,74 e de jan a jun/25 ficou em R$ 0,65 (p.7); o fundo não traz o mês de nov/24 (procurado no relatório inteiro). Vacância física 0,0% em todos os 12 meses do gráfico; inadimplência 0,3% em ago/25, -0,1% em set, 0,1% em out e 0,0% em nov (p.10). Liquidez diária de R$ 1,4 mi contra R$ 685 mil em out e média de 12 meses de R$ 665 mil (p.8).\n5) RISCO DO RENDIMENTO: o resultado cobre o pago, mas com pouca folga (R$ 0,73 contra R$ 0,72) e despesa financeira de R$ 1,98 mi por mês que tende a subir com o CRI novo; reserva de R$ 1,19 por cota é o colchão. O contrato da Casas Bahia (31%) é o principal risco de cauda; a gestão fala em reduzir a ~19% com novas comercializações (p.9), sem dizer quais nem quando. O fundo não informa o WAULT (procurado no relatório inteiro).\n6) FUROS: (a) a capa e o cabeçalho trazem \u0027Setembro 2023\u0027 (p.1 e 3), resquício de modelo; (b) a nota da p.5 diz que a amostra tem \u00271 transações\u0027, e o texto fala em 13; (c) a gestão chama o desconto da cota de \u0027potencial desconto excessivo\u0027 (p.5), argumento comercial, não prova de valor; (d) a nota de rodapé de \u0027Outras despesas\u0027 cita consultoria na revisional da Profarma e comercialização do Dutra, sem valor (p.7).\n7) CONCLUSÃO: fundo operacionalmente limpo (sem vacância nem atraso), pago pelo resultado e com reserva, mas concentrado na Casas Bahia e com dívida em CDI crescente. Sem sinal para mexer na tese: manter a cautela (aguardar), não é caso de venda.",
-                                   "fontes":  [
-                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1055586"
-                                              ],
-                                   "origem":  "especialista",
-                                   "autor":  "Rota",
-                                   "semAviso":  true
-                               },
-                               {
-                                   "id":  "HSLG11-fii-2025-12",
-                                   "ticker":  "HSLG11",
-                                   "data":  "2026-12-29",
-                                   "revisao":  "2026-12-29T12:48:06.858Z",
-                                   "veredito":  "NEUTRO",
-                                   "manchete":  "HSLG11 dez/25: resultado de R$ 0,68 ficou abaixo dos R$ 0,72 pagos (reserva cai a R$ 1,15); 2025 fecha com resultado de R$ 8,41 contra R$ 8,05 pagos",
-                                   "acao":  "AGUARDAR",
-                                   "resumoAviso":  "HSLG11 dez/25: resultado R$ 0,68 contra R$ 0,72 pagos (despesa financeira dobrou, com ajuste de juros de ~R$ 400 mil de outubro); reserva R$ 1,19 → R$ 1,15. Ocupação 100%, inadimplência 0%. Casas Bahia segue em 31,0% da receita.",
-                                   "texto":  "1) O QUE ACONTECEU: relatório gerencial de dezembro/2025 (base 30/12 para mercado e 29/11 para o valor patrimonial; Fundos.NET, entregue em 08/01/2026; PDF de 12 páginas lido inteiro). Resultado de R$ 0,68 por cota (R$ 8.576.974) contra R$ 0,72 pagos; a reserva caiu de R$ 1,19 para R$ 1,15 por cota (R$ 14.540.180) (p.5). A despesa financeira foi de R$ 3.703.130, contra R$ 1.982.661 em nov/25: o texto cita só \u0027ajuste de juros não contabilizado em outubro, de cerca de R$ 400 mil (R$ 0,03 por cota), pontual e não recorrente\u0027 (p.5). \u0027Outras despesas\u0027 trouxe a última parcela da consultoria da revisional da Profarma e despesas da assembleia do CRI do Meli (p.5). Reajuste IPCA de +4,68% em um contrato do Dutra (12,9% da ABL do ativo e 3,5% da ABL total; p.3); aluguel médio do fundo ficou em R$ 26,10 (p.4). Guidance de 2026: R$ 0,72 a R$ 0,76 por cota (p.4).\n2) BOM OU RUIM: neutro. Bom: 100% ocupado, todos adimplentes (p.4), contratos 93,7% só vencem de 2028 em diante (p.8), cota a +33,2% em 2025 (272,9% do CDI líquido; p.6). Ruim: pela primeira vez no pacote o resultado não cobre o pago (0,68 contra 0,72); a explicação de R$ 0,03 não fecha o salto da despesa financeira (R$ 1,98 mi para R$ 3,70 mi: sobram cerca de R$ 1,3 mi sem explicação no texto); o relatório não isola o resultado recorrente.\n3) O QUE INFLUENCIA: rendimento (guidance R$ 0,72 a 0,76; p.4); dívida (CRIs de R$ 406,6 mi, 57% IPCA + 7,68% e 43% CDI + 2,10%, com o CRI BTS Meli (4) de R$ 50 mi a CDI + 1,90%, nov/25; alavancagem líquida de 19,6%; p.8); valor da cota (mercado R$ 92,25 contra patrimonial de R$ 109,63; P/VP 0,84; cap rate implícito de 10,4% no texto, p.4; 9,11% patrimonial e 10,40% de mercado na p.9). A gestão projeta o primeiro corte de 0,25 p.p. em março/26 e 9,50% em julho/27 (p.3).\n4) COMPARAÇÃO dez · nov/25 · mesmo mês de 2024: resultado/cota 0,68 · 0,73 · não informa (procurado no relatório inteiro); rendimento 0,72 · 0,72 · 0,74 (dez/24, gráfico da p.7 do relatório de nov/25); reserva 1,15 · 1,19 · não informa; receita de aluguéis R$ 12.778.993 · R$ 12.535.367 · não informa (p.5); despesa financeira R$ 3,70 mi · R$ 1,98 mi. Casas Bahia 31,0% (27,7% direta + 3,3% sublocação) contra 31,0% em nov (p.7). Cotistas 40.337 contra 40.264 (p.6). Liquidez R$ 1,13 mi/dia contra R$ 1,38 mi (p.6). Vacância 0,0% e inadimplência 0,0% (p.8).\n5) RISCO DO RENDIMENTO: o fundo pagou R$ 8,05 em 2025 contra resultado de R$ 8,41 (p.5), então o ano fechou coberto, mas o 2S fechou com folga de só R$ 0,18 por cota (4,33 contra 4,15). O guidance de R$ 0,72 a 0,76 depende de a despesa financeira voltar a cerca de R$ 2 mi por mês; o CRI novo em CDI e a Selic a 15% pesam. Reserva de R$ 1,15 cobre cerca de 1,6 mês.\n6) FUROS: (a) valor patrimonial por cota R$ 109,63 (29/11; p.3) contra R$ 109,45 (31/10; p.9), e a p.9 rotula a cota de mercado como 28/11 mas mostra R$ 92,25, preço de 30/12; (b) capa e p.3 ainda trazem \u0027Setembro 2023\u0027; (c) tabela de projeções rotulada 2025, sem 2026 (p.3); (d) \u0027potencial redução ~12,5 p.p. atingindo ~19%\u0027 da Casas Bahia sem imóvel nem prazo (p.7); (e) inadimplência de -0,1% em set/25 sem explicação (p.8); (f) o texto não trata de risco de crédito da Casas Bahia.\n7) CONCLUSÃO: mês mais fraco da série: resultado abaixo do pago, com reserva servindo de amortecedor. Operação limpa (sem vacância nem atraso), mas custo de dívida e concentração pedem cautela. Aguardar; sem gatilho de venda.",
-                                   "fontes":  [
-                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1077745"
-                                              ],
-                                   "origem":  "especialista",
-                                   "autor":  "Rota",
-                                   "semAviso":  true
-                               },
-                               {
-                                   "id":  "HSLG11-fii-2026-01",
-                                   "ticker":  "HSLG11",
-                                   "data":  "2026-12-29",
-                                   "revisao":  "2026-12-29T12:48:06.858Z",
-                                   "veredito":  "POSITIVO",
-                                   "manchete":  "HSLG11 jan/26: resultado de R$ 0,78 contra R$ 0,72 pagos; reserva volta a R$ 1,21; reajuste de 4,26% no Castelo; expansão do Meli ainda sem termos fechados",
-                                   "acao":  "AGUARDAR",
-                                   "resumoAviso":  "HSLG11 jan/26: resultado R$ 0,78 contra R$ 0,72 pagos, reserva R$ 1,15 → R$ 1,21/cota. 100% ocupado, inadimplência 0%, reajuste IPCA de 4,26% no Castelo. Retrospectiva de 2025 mostra laudo +7,11% no patrimônio e contrato Profarma +37%. Ponto fraco: a expansão do Meli já foi financiada em CDI sem contrato fechado.",
-                                   "texto":  "1) O QUE ACONTECEU: relatório gerencial de janeiro/2026 (base 30/01; patrimonial 31/12/2025; dívida do informe de dezembro; Fundos.NET, entregue em 06/02/2026; PDF de 12 páginas lido inteiro). Resultado de R$ 0,78 por cota (R$ 9.893.853) contra R$ 0,72 pagos; reserva de R$ 1,15 para R$ 1,21 por cota (R$ 15.318.785) (p.5). Receita de aluguéis de R$ 13.476.504 e despesa financeira de R$ 3.163.623; a taxa de escrituração de janeiro será cobrada \u0027retroativa no próximo mês\u0027, então a despesa do mês está subestimada (p.5). Reajuste IPCA de +4,26% nos contratos de três locatários do Castelo (Ibratec, Fresenius e SOS Tecnologia; 5,9% da receita total; aluguel do galpão de R$ 25,00 para R$ 25,40/m²); aluguel do fundo de R$ 26,10 para R$ 26,20 (p.4). Retrospectiva de 2025 (p.4): aditivos com a Casas Bahia em abril, laudos de julho com valorização de 6,56% dos imóveis e impacto de +7,11% no patrimônio, entrega do BTS Meli (yield on cost de ~11,5%), Profarma estendida até dez/2031 com +37% no aluguel, e em set/25 o Mercado Livre exerceu a expansão de ~11 mil m². Sobre a expansão: \u0027a gestão está em negociação com o locatário e deverá divulgar os termos assim que fechados\u0027 (p.4). Guidance de R$ 0,72 a 0,76 (p.4).\n2) BOM OU RUIM: bom. Resultado R$ 0,06 acima do pago e reserva de volta a R$ 1,21 (p.5); 100% ocupado, todos adimplentes (p.4); revisional da Profarma a +37% e laudos em alta mostram que o aluguel e o valor dos galpões têm espaço (p.4). Ruim: a cota ajustada rendeu só +0,2% no mês contra IFIX +2,3% (14,8% do CDI líquido; p.6); o fundo já financiou a expansão do Meli com CRI em CDI antes de fechar o contrato e sem informar aluguel, prazo nem retorno.\n3) O QUE INFLUENCIA: rendimento (guidance R$ 0,72 a 0,76; p.4); dívida (CRIs de R$ 406,9 mi; alavancagem líquida de 19,6%; caixa e FIIs de R$ 67,0 mi; p.8); valor da cota (mercado R$ 91,67 contra patrimonial R$ 109,88; P/VP 0,83; cap rate implícito de 10,5% no texto e 10,47% contra 9,10% na p.9; R$ 3.004/m² contra R$ 3.457/m²); macro (Selic em 15,00%; a gestão espera corte de 0,50 p.p. em março e Selic de 11,50% ao fim de 2026; p.3).\n4) COMPARAÇÃO jan · dez/25 · jan/2025: resultado/cota 0,78 · 0,68 · não informa (procurado no relatório inteiro); rendimento 0,72 · 0,72 · 0,65 (gráfico da p.5); reserva 1,21 · 1,15 · não informa; receita de aluguéis R$ 13,48 mi · R$ 12,78 mi; despesa financeira R$ 3,16 mi · R$ 3,70 mi (dez incluiu ajuste de ~R$ 400 mil de outubro); Casas Bahia 30,9% (27,8% direta + 3,1% sublocação) · 31,0% (p.7); cotistas 40.289 · 40.337; liquidez R$ 756 mil · R$ 1,13 mi por dia (p.6). Vacância física 0,0% e inadimplência 0,0% (p.8). Vencimentos de 2026: 2,6% da receita; revisional de 2026: 30,0% (p.8).\n5) RISCO DO RENDIMENTO: folga de R$ 0,06 por cota no mês, mas a despesa financeira (R$ 3,16 mi) equivale a 9,3% ao ano sobre a dívida, abaixo do custo contratado com Selic em 15% (cálculo do Rota): o relatório não explica; é provável que suba quando a carência do CRI de dez/25 acabar. A concentração de reajustes (43,1% da receita em abril; p.8) dá previsibilidade, mas só 30,0% de revisional em 2026 sem garantia de aumento.\n6) FUROS: (a) pesos do consolidado da dívida rotulados 49% IPCA e 51% CDI, mas pela tabela o IPCA é 56,8% (p.8); (b) cronograma de amortizações soma R$ 358,3 mi contra saldo de R$ 406,9 mi (p.8); (c) projeção \u0027corte de 0,50 em março mais sete iguais\u0027 dá Selic de 11,00%, e o relatório diz 11,50% (p.3); (d) o texto fala em volume médio de R$ 1,1 mi/dia, mas o mês foi R$ 756 mil (p.6); (e) \u0027ABL própria de 507,5 mil m²\u0027 na p.3 e 507.951 m² na p.9; (f) o fundo tem 56,18% do Meli e o relatório não diz quem tem o resto nem como a expansão se divide; (g) Castelo: o reajuste cita SOS Tecnologia e a ficha cita Ativa Logística (p.4 e 10); (h) \u0027potencial redução ~12 p.p. a ~19%\u0027 da Casas Bahia sem imóvel nem prazo (p.7); (i) \u0027Setembro 2023\u0027 no cabeçalho (p.1 e 3).\n7) CONCLUSÃO: janeiro confirma folga de resultado e traz uma retrospectiva favorável (laudo, Profarma). Os riscos seguem os mesmos: Casas Bahia (30,9%), dívida em CDI e expansão financiada antes do contrato. Aguardar.",
-                                   "fontes":  [
-                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1104406"
-                                              ],
-                                   "origem":  "especialista",
-                                   "autor":  "Rota",
-                                   "semAviso":  true
-                               },
-                               {
-                                   "id":  "HSLG11-fii-2026-02",
-                                   "ticker":  "HSLG11",
-                                   "data":  "2026-12-29",
-                                   "revisao":  "2026-12-29T12:48:06.858Z",
-                                   "veredito":  "POSITIVO",
-                                   "manchete":  "HSLG11 fev/26: resultado de R$ 0,79 contra R$ 0,72 pagos; reserva sobe a R$ 1,28; cota +5,9% no mês (P/VP 0,88); guidance parado em R$ 0,72 a 0,76",
-                                   "acao":  "AGUARDAR",
-                                   "resumoAviso":  "HSLG11 fev/26: resultado R$ 0,79 contra R$ 0,72 pagos, reserva R$ 1,28/cota (era 1,21). Ocupação 100% há 15 meses, inadimplência 0%. Cota +5,9% no mês e P/VP 0,88. Ponto fraco: guidance não sobe apesar da folga, e o cronograma de dívida não fecha com o saldo dos CRIs.",
-                                   "texto":  "1) O QUE ACONTECEU: relatório gerencial de fevereiro/2026 (base 27/02; patrimonial 30/01; Fundos.NET, entregue em 06/03/2026; PDF de 12 páginas lido inteiro). Resultado de R$ 0,79 por cota (R$ 10.039.315) contra R$ 0,72 pagos; reserva de R$ 1,21 para R$ 1,28 por cota (R$ 16.242.852) (p.5). Receita de aluguéis de R$ 13.382.352 e despesa financeira de R$ 2.842.439 (p.5). Reajuste IPCA de +4,44% em um contrato da Fresenius no Castelo (0,4% da receita; p.4); aluguel médio do fundo parado em R$ 26,20 (p.4). Guidance do semestre mantido em R$ 0,72 a R$ 0,76, com possível elevação do piso (p.4). Selic mantida em 15,00% em janeiro; a gestão vê corte em março e Selic de 11,50% ao fim de 2026 (p.3).\n2) BOM OU RUIM: bom. Resultado R$ 0,07 acima do pago, reserva em alta, 100% ocupado \u0027desde novembro de 2024, há 15 meses\u0027, todos adimplentes (p.4); cota ajustada +5,9% no mês (6ª maior alta do IFIX), +46,6% em 12 meses, 378,3% do CDI líquido (p.4 e 6). Ruim: o guidance não sobe mesmo com a folga; a despesa financeira (R$ 2,84 mi, 21,2% da receita) está bem abaixo dos meses seguintes, o que pode ser efeito de calendário; 30,9% da receita ainda é Casas Bahia (p.7).\n3) O QUE INFLUENCIA: rendimento (guidance R$ 0,72 a 0,76; p.4); dívida (CRIs de R$ 407,3 mi (o relatório rotula 43% IPCA + 7,68% e 57% CDI + 2,10%, mas pela tabela da p.8 o IPCA é 56,7% do saldo e o CDI 43,3%: pesos trocados); alavancagem líquida de 20,9% pelo informe de janeiro; caixa de R$ 67,5 mi; p.8); valor da cota (mercado R$ 96,30 contra patrimonial R$ 109,83; P/VP 0,88; cap rate implícito de 10,1%; R$ 3.117/m² contra R$ 3.451/m²; p.3, 4 e 9).\n4) COMPARAÇÃO fev · jan/26 · fev/2025: resultado/cota 0,79 · 0,78 (jan/26, p.5) · não informa (procurado no relatório inteiro); rendimento 0,72 · 0,72 · 0,65 (gráfico da p.5); reserva 1,28 · 1,21 · não informa; Casas Bahia 30,9% · 31,0%; cotistas 40.402 · 40.289 (p.6); liquidez R$ 857 mil · R$ 756 mil por dia; vacância e inadimplência 0,0% (p.8). Vencimentos 2026 de 2,6% da receita e revisional 2026 de 29,9% (p.8).\n5) RISCO DO RENDIMENTO: o pagamento é coberto com folga de R$ 0,07 no mês, mas a despesa financeira estava baixa; nos meses seguintes ela passa de R$ 3,6 mi. A reserva de R$ 1,28 equivale a quase 1,8 mês de rendimento.\n6) FUROS: (a0) pesos IPCA/CDI da dívida trocados no consolidado (p.8); (a) soma do cronograma de amortizações (R$ 357,7 mi) é R$ 49,6 mi menor que os CRIs de R$ 407,3 mi (p.8), sem explicação; (b) valor patrimonial por cota de R$ 109,83 no painel (p.3) e R$ 109,69 na p.9 para a mesma data; (c) taxa de escrituração lançada só em fevereiro (R$ 39.379), com a nota \u0027cobrada também a taxa de fevereiro\u0027 (p.5); (d) a expansão do Meli aparece só como CRI (4) e tranche de R$ 25 mi pendente (p.8); (e) revisional 2026 de 29,9% sem dizer o que é típico (p.8); (f) \u0027Setembro 2023\u0027 no cabeçalho (p.1 e 3); (g) \u0027potencial redução ~12 p.p. a ~19%\u0027 da Casas Bahia sem prazo (p.7).\n7) CONCLUSÃO: bom mês operacional e de mercado; o desconto caiu de 17% para 12% e o fundo mostra folga de caixa. A tese continua limitada pela concentração em Casas Bahia e pela dívida em CDI. Aguardar.",
-                                   "fontes":  [
-                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1130570"
-                                              ],
-                                   "origem":  "especialista",
-                                   "autor":  "Rota",
-                                   "semAviso":  true
-                               },
-                               {
-                                   "id":  "HSLG11-fii-2026-03",
-                                   "ticker":  "HSLG11",
-                                   "data":  "2026-12-29",
-                                   "revisao":  "2026-12-29T12:48:06.858Z",
-                                   "veredito":  "NEUTRO",
-                                   "manchete":  "HSLG11 mar/26: resultado cai a R$ 0,72 e iguala o pago (despesa financeira +33% com o fim da carência do CRI); reserva recua pela 1ª vez, a R$ 1,28; cota -4,2% no mês",
-                                   "acao":  "AGUARDAR",
-                                   "resumoAviso":  "HSLG11 mar/26: resultado R$ 0,72 contra R$ 0,72 pagos; despesa financeira subiu a R$ 3,98 mi (fim da carência do CRI de dez/25) e a reserva parou em R$ 1,28/cota (primeiro recuo). 100% ocupado, inadimplência 0%. Cota -4,2% no mês (P/VP 0,83); relatório traz 3 páginas de mercado logístico.",
-                                   "texto":  "1) O QUE ACONTECEU: relatório gerencial de março/2026 (base 31/03; patrimonial 27/02; dívida do informe de fevereiro; Fundos.NET, entregue em 08/04/2026; PDF de 15 páginas lido inteiro). Resultado de R$ 0,72 por cota (R$ 9.093.723) contra R$ 0,72 pagos; reserva de R$ 1,28 para R$ 1,28 por cota (R$ 16.221.327), com \u0027realizado menos distribuído\u0027 de -R$ 21.525, o primeiro valor negativo do período (p.8). Despesa financeira de R$ 3.980.141, contra R$ 2.842.439 em fevereiro (+40%): a gestão explica pelo \u0027fim da carência do CRI emitido em 01/12/2025\u0027 (p.8). Receita de aluguéis estável em R$ 13.400.085 (p.8). Aluguel médio de R$ 26,20 sem mudança (p.4). O relatório traz três páginas novas (p.4 a 6) com análise do mercado logístico das regiões do portfólio (dados do 4T25: vacância média do Brasil de 7,9%, a menor da série; Itapevi 2,05%, Arujá 2,28%, Contagem 8,17%, São José dos Pinhais 0,50%), sem resultado do 4T25, DFs, laudos nem assembleia. A gestão diz que o aluguel está em linha ou abaixo do pedido, o que sugere potencial de alta na RMSP, onde os contratos são típicos e permitem revisional a cada 3 anos (p.6).\n2) BOM OU RUIM: neutro, com sinal de alerta no resultado. Bom: 100% ocupado desde nov/2024, todos adimplentes (p.4), mercado das regiões com vacância baixa (p.5 e 6). Ruim: o resultado por cota caiu de R$ 0,79 para R$ 0,72 e não tem mais folga sobre o pago; cota ajustada de -4,2% no mês contra IFIX -1,1%, 53,3% do CDI líquido no ano (p.9).\n3) O QUE INFLUENCIA: rendimento (guidance R$ 0,72 a 0,76; p.7); dívida (CRIs de R$ 407,7 mi; alavancagem líquida de 20,9%; caixa e FIIs de R$ 65,7 mi; p.11); valor da cota (mercado R$ 91,55 contra patrimonial R$ 109,86; P/VP 0,83; cap rate implícito de 10,5% no texto e 10,48% contra 9,11% na p.12; R$ 3.001/m² contra R$ 3.451/m²); macro (Selic cortada a 14,75%, a gestão reviu a Selic de 2026 de 11,50% para 13,25% e o IPCA de 3,76% para 4,80%; p.3).\n4) COMPARAÇÃO mar · fev/26 · mar/2025: resultado/cota 0,72 · 0,79 · não informa (procurado no relatório inteiro); rendimento 0,72 · 0,72 · 0,65 (gráfico da p.8); reserva 1,28 · 1,28 · não informa; despesa financeira R$ 3,98 mi · R$ 2,84 mi; receita de aluguéis R$ 13,40 mi · R$ 13,38 mi; Casas Bahia 30,9% · 30,9% (p.10); cotistas 40.337 · 40.402 (p.9); liquidez R$ 757 mil · R$ 857 mil por dia. Vacância física 0,0% e inadimplência 0,0% (p.11).\n5) RISCO DO RENDIMENTO: resultado igual ao pago e folga de R$ 0,13 por cota no ano (p.8); a reserva (R$ 1,28) cobre 1,8 mês de rendimento. A despesa financeira já em patamar mais alto e a tranche de R$ 25 mi em CDI ainda por entrar prometem pressão adicional; o guidance de piso R$ 0,72 depende de revisionais que ainda não foram assinadas.\n6) FUROS: (a) o consolidado do CRI rotula 43% IPCA e 57% CDI, mas pela tabela o IPCA é 56,6% do saldo e o CDI 43,4% (p.11); (b) a soma do cronograma de amortizações (R$ 357,1 mi) fica R$ 50,6 mi abaixo do saldo de R$ 407,7 mi, e a nota da tranche de R$ 25 mi não explica a diferença (p.11); (c) valor patrimonial por cota de R$ 109,86 (p.3) contra R$ 109,60 (p.12); (d) a expansão do Meli segue sem obra, ABL, capex nem prazo (p.11); (e) a coluna \u00271S 2026\u0027 é o acumulado de jan a mar (p.8); (f) \u0027potencial redução ~12 p.p. a ~19%\u0027 da Casas Bahia sem imóvel nem prazo (p.10); (g) a queda de 4,2% da cota não é comentada; (h) \u0027investidor original\u0027 de 60,6% não é identificado (p.9).\n7) CONCLUSÃO: operação sem atraso nem vacância, mas março mostra o custo da dívida em CDI comendo a folga que havia em jan e fev. O fundo já não distribui menos do que gera. Aguardar; sem gatilho de venda.",
-                                   "fontes":  [
-                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1157094"
-                                              ],
-                                   "origem":  "especialista",
-                                   "autor":  "Rota",
-                                   "semAviso":  true
-                               },
-                               {
-                                   "id":  "HSLG11-fii-2026-04",
-                                   "ticker":  "HSLG11",
-                                   "data":  "2026-12-29",
-                                   "revisao":  "2026-12-29T12:48:06.858Z",
-                                   "veredito":  "NEUTRO",
-                                   "manchete":  "HSLG11 abr/26: resultado de R$ 0,74 cobre os R$ 0,73 pagos (piso do guidance sobe a R$ 0,73); reserva R$ 1,29; 2ª tranche de CRI de R$ 25 mi em CDI entrou em 15/04",
-                                   "acao":  "AGUARDAR",
-                                   "resumoAviso":  "HSLG11 abr/26: resultado R$ 0,74 contra R$ 0,73 pagos, reserva R$ 1,29/cota. Ocupação 100%, inadimplência 0%. A gestão negocia revisionais (16,6% da receita) com ganho real. Pontos fracos: despesa financeira de R$ 3,7 mi/mês (27% da receita) e CRI novo em CDI ainda fora dos números.",
-                                   "texto":  "1) O QUE ACONTECEU: relatório gerencial de abril/2026 (base 30/04; patrimonial 31/03; dívida do informe de março; Fundos.NET, entregue em 08/05/2026; PDF de 12 páginas lido inteiro). Resultado de R$ 0,74 por cota (R$ 9.343.132) contra R$ 0,73 pagos; reserva de R$ 1,28 para R$ 1,29 por cota (R$ 16.322.610) (p.5). Receita de aluguéis R$ 13.409.962, despesa financeira R$ 3.684.624 (p.5). A gestão elevou o rendimento a R$ 0,73 e o guidance do semestre para R$ 0,73 a R$ 0,76 (p.4). Em 15/04 entrou no passivo a 2ª tranche do CRI de R$ 25 mi (CDI + 1,85%, vence em 29/11/2030) para a expansão do galpão Meli e reforço de caixa; \u0027os dados desta tranche ainda não estão refletidos neste relatório\u0027 (p.4). Dois contratos do Dutra (4.574 m²) reajustados pelo IPCA de 3,81% (p.4). Contratos que venciam em 2026 (2,6% da receita, todos no Castelo) estão em negociação avançada de renovação com revisão para cima (p.4).\n2) BOM OU RUIM: neutro, com leve melhora. Bom: 100% ocupado desde nov/2024, todos adimplentes (p.4); cota ajustada +2,5% no mês e +22,8% em 12 meses (181% do CDI líquido; p.6); cerca de 30% da receita passa por revisional em 2026 e 16,6% já negocia com expectativa de aumento real, em contratos \u0027em linha ou abaixo do mercado\u0027 (p.4). Ruim: a despesa financeira consome 27,5% da receita de aluguéis (p.5) e vai subir com o CRI novo; o resultado (0,74) mal cobre o pago (0,73).\n3) O QUE INFLUENCIA: rendimento (guidance R$ 0,73 a 0,76; p.4); dívida (R$ 408,0 mi sem a tranche nova: 57% IPCA + 7,68% e 43% CDI + 2,10%; alavancagem líquida de 19,9%; caixa e FIIs de R$ 64,0 mi; p.8); valor da cota (mercado R$ 93,11 contra patrimonial de R$ 109,73; P/VP 0,85; cap rate implícito de 10,5%; R$ 2.990/m² contra R$ 3.405/m²; p.3, 4 e 9); macro (Selic cortada a 14,50% em 29/04; a gestão projeta 13,25% ao fim de 2026 e IPCA de 5,20%; p.3).\n4) COMPARAÇÃO abr · mar/26 · abr/2025: resultado/cota 0,74 · não consta neste relatório · não informa (procurado no relatório inteiro); rendimento 0,73 · 0,72 · 0,65 (gráfico da p.5); reserva 1,29 · 1,28 · não informa; receita de aluguéis R$ 13,41 mi (p.5); Casas Bahia 30,9% (27,6% direta + 3,3% sublocação) (p.7); alavancagem 19,9% (março; p.8). Cotistas 40.374 contra 40.337 em mar (p.6). Vacância física 0,0% e inadimplência 0,0% nos 12 meses (p.8).\n5) RISCO DO RENDIMENTO: folga de R$ 0,01 por cota no mês e R$ 0,14 no ano (p.5), sustentada por receita financeira de R$ 590.935 (4,4% da receita; p.5) que cai se o caixa for usado na obra. A tranche de CDI e a Selic ainda alta pressionam a despesa financeira; a gestão não quantifica o efeito na distribuição. A reserva de R$ 1,29 equivale a menos de dois meses de rendimento.\n6) FUROS: (a) a expansão do BTS Meli (obra, ABL, capex, yield on cost, prazo) não é descrita; só aparecem os CRIs de R$ 51,9 mi e R$ 25 mi (p.4 e 8), e o fundo tem só 56,18% do imóvel (p.9); (b) abril concentra 43,1% da receita em reajuste IPCA (p.8), mas o texto detalha só dois contratos do Dutra (4.574 m²); (c) \u0027aumento real\u0027 é intenção, sem valores; (d) laudo do patrimonial (R$ 3.405/m²) sem data nem avaliador (p.9); (e) picos de amortização de R$ 78,8 mi (2028) e R$ 74,5 mi (2030) sem plano de refinanciamento citado (p.8); (f) \u0027Setembro 2023\u0027 no cabeçalho oculto (p.1 e 3); (g) \u0027Casas Bahia ~12 p.p. a ~19%\u0027 sem imóvel nem prazo (p.7).\n7) CONCLUSÃO: operação saudável e sem atraso, resultado cobrindo o pago por pouco, com a gestão buscando ganho real nos revisionais. A tese segue travada por concentração (Casas Bahia 30,9%) e dívida em CDI; aguardar.",
-                                   "fontes":  [
-                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1184021"
-                                              ],
-                                   "origem":  "especialista",
-                                   "autor":  "Rota",
-                                   "semAviso":  true
-                               },
-                               {
-                                   "id":  "HSLG11-fii-2026-05",
-                                   "ticker":  "HSLG11",
-                                   "data":  "2026-12-29",
-                                   "revisao":  "2026-12-29T12:48:06.858Z",
-                                   "veredito":  "POSITIVO",
-                                   "manchete":  "HSLG11 mai/26: resultado de R$ 0,77 contra R$ 0,74 pagos; revisionais assinadas no Castelo (+8,78% e +24,54%) e nenhum contrato vence em 2026; reserva R$ 1,32",
-                                   "acao":  "AGUARDAR",
-                                   "resumoAviso":  "HSLG11 mai/26: resultado R$ 0,77 contra R$ 0,74 pagos, reserva R$ 1,32/cota. Duas revisionais do Castelo assinadas com ganho real (+8,78% e +24,54%) e vencimentos de 2026 zerados. Despesa financeira segue em R$ 3,7 mi/mês e a cota caiu 2,6% no mês (P/VP 0,82).",
-                                   "texto":  "1) O QUE ACONTECEU: relatório gerencial de maio/2026 (base 29/05; patrimonial 30/04; Fundos.NET, entregue em 08/06/2026; PDF de 12 páginas lido inteiro). Resultado de R$ 0,77 por cota (R$ 9.710.434) contra R$ 0,74 pagos; reserva de R$ 1,29 para R$ 1,32 por cota (R$ 16.664.606) (p.5). Receita de aluguéis de R$ 13.673.794 e despesa financeira de R$ 3.670.908 (p.5). Reajuste IPCA de +4,14% em Contagem e São José dos Pinhais (33% da ABL; aluguéis de R$ 30,10 para R$ 31,30 e de R$ 18,50 para R$ 19,30 por m²; p.4). Duas revisionais no Castelo com aumento real: locatário de 16% da ABL do galpão, +8,78% nominal, com vencimento estendido para abril/2027; locatário de 22%, +24,54% (p.4). Aluguel médio do fundo de R$ 26,20 para R$ 26,80/m² (p.4). Guidance de R$ 0,74 a 0,76 (p.4).\n2) BOM OU RUIM: bom. Revisionais assinadas acima da inflação e \u0027eliminando qualquer vencimento remanescente no ano\u0027 (p.4); vencimentos de 2026 em 0,0% (p.8); 100% ocupado, todos adimplentes (p.4); resultado de R$ 0,77 cobre o pago com folga de R$ 0,03 e a reserva sobe pelo terceiro mês (p.5). Ruim: despesa financeira de R$ 3,67 mi consome 27% da receita de aluguéis (p.5), com 47% da dívida em CDI e Selic a 14,50% (p.3 e 8); cota ajustada -2,6% no mês e +1,4% em 2026 contra IFIX +2,7% (p.6).\n3) O QUE INFLUENCIA: rendimento (guidance R$ 0,74 a 0,76; p.4); dívida (CRIs de R$ 434,1 mi, 53% IPCA + 7,68% e 47% CDI + 2,06%, já com a Expansão II de R$ 25,2 mi; alavancagem líquida de 20,0%; caixa e FIIs de R$ 87,3 mi; p.8); valor da cota (mercado R$ 90,00 contra patrimonial R$ 109,62; P/VP 0,82; cap rate implícito de 11,0% no texto e 11,04% contra 9,45% na p.9; R$ 2.918/m² contra R$ 3.407/m²); macro (Selic 14,50%, IPCA 2026 projetado em 5,40%; choque do petróleo; p.3).\n4) COMPARAÇÃO mai · abr/26 · mai/2025: resultado/cota 0,77 · 0,74 · não informa (procurado no relatório inteiro); rendimento 0,74 · 0,73 · 0,65 (gráfico da p.5 de jun/26 mostra 0,65 em jun/25; maio/25 consta em 0,65 nos relatórios anteriores); reserva 1,32 · 1,29 · não informa; receita de aluguéis R$ 13,67 mi · R$ 13,41 mi; despesa financeira R$ 3,67 mi · R$ 3,68 mi; Casas Bahia 31,4% · 30,9% (p.7); cotistas 40.116 · 40.374 (p.6); revisional 2026 de 23,6% da receita (era 30,0% em abril; p.8); alavancagem 20,0% · 19,9%.\n5) RISCO DO RENDIMENTO: folga de R$ 0,03 no mês e de R$ 0,17 por cota no ano (p.5), com a reserva de R$ 1,32. O resultado cresce com os reajustes e revisionais, mas a despesa financeira em CDI mantém o teto. A gestão afirma que ainda há 10,5% da receita em negociação de revisional (p.8) e ainda assim não elevou o guidance acima de R$ 0,76.\n6) FUROS: (a) a expansão do Meli (obra, ABL, capex, yield on cost, prazo) segue sem texto no relatório; só os CRIs Expansão I e II (p.8); (b) a barra de reajuste IPCA de abril concentra 45,7% da receita, e o texto fala em reajuste de 4,14% em maio (p.4 e 8), sem conciliar; (c) revisional de 2026 em 23,6% mas só 10,5% \u0027em negociação\u0027 (p.8); (d) valor patrimonial de 30/04 contra mercado de 29/05, e laudo sem data (p.9); (e) \u0027Setembro 2023\u0027 no cabeçalho (p.1 e 3); (f) Casas Bahia 31,4%, \u0027potencial redução ~12 p.p. a ~19%\u0027 sem imóvel nem prazo (p.7); (g) as colunas \u00271S 2026\u0027 e \u00272026\u0027 são iguais, com 5 meses (p.5).\n7) CONCLUSÃO: melhor mês do período no lado operacional (revisionais com ganho real, zero vencimento em 2026, reserva subindo). O desconto da cota (18%) e o dividend yield de 9,9% já refletem a concentração na Casas Bahia, que continua o risco central. Aguardar.",
-                                   "fontes":  [
-                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1214300"
-                                              ],
-                                   "origem":  "especialista",
-                                   "autor":  "Rota",
-                                   "semAviso":  true
-                               },
-                               {
-                                   "id":  "HSLG11-fii-2026-06",
-                                   "ticker":  "HSLG11",
-                                   "data":  "2026-12-29",
-                                   "revisao":  "2026-12-29T12:48:06.858Z",
-                                   "veredito":  "NEUTRO",
-                                   "manchete":  "HSLG11 jun/26: resultado de R$ 0,75 contra R$ 0,74 pagos; distribui 96% do resultado do semestre; cota cai 4,6% no ano (52% do CDI em 12 meses) e P/VP vai a 0,80",
-                                   "acao":  "AGUARDAR",
-                                   "resumoAviso":  "HSLG11 nov/25 a jun/26 (8 relatórios): resultado cobriu o pago em 7 de 8 meses (R$ 0,72–0,74) e a reserva foi de R$ 1,19 para R$ 1,33; 100% ocupado, 0% de inadimplência. Mas a despesa financeira dobrou (R$ 1,98 mi para R$ 3,78 mi por mês, dívida 47% em CDI) e a Casas Bahia ficou em ~31% da receita sem análise de crédito. Maior furo: expansão do Meli financiada em CDI (R$ 77 mi) sem estágio de obra em nenhum relatório. Depois de jun: RJ da Casas Bahia, rendimento a R$ 0,65 e reserva a R$ 0,96. AGUARDAR, teto 2%, risco alto.",
-                                   "texto":  "1) O QUE ACONTECEU: relatório gerencial de junho/2026 (base 30/06; patrimonial 31/05; Fundos.NET, entregue em 07/07/2026; PDF de 12 páginas lido inteiro). Resultado de R$ 0,75 por cota (R$ 9.533.090) contra R$ 0,74 pagos; reserva de R$ 1,32 para R$ 1,33 por cota (R$ 16.829.246) (p.5). No semestre o fundo distribuiu 96,0% do resultado caixa, sobrando R$ 0,18 por cota (4,55 contra 4,37; p.5). Receita de aluguéis R$ 13.699.171; despesa financeira R$ 3.776.595; \u0027Outras despesas\u0027 de R$ 160.291 com laudos de avaliação e consultoria (p.5). Sem reajustes nem revisionais no mês (p.3). Guidance mantido em R$ 0,74 a 0,76 (p.4). Selic cortada a 14,25%; a gestão elevou o IPCA 2026 a 5,50%, projeta Selic de 14,25% no ano e diz não ver retomada de cortes em 2026 (p.3).\n2) BOM OU RUIM: neutro. Bom: 100% ocupado, adimplência total (p.4), resultado cobrindo o pago, reserva em alta. Ruim: o mercado castiga o fundo, com cota ajustada de -2,2% no mês, -4,6% em 2026 e +6,6% em 12 meses, 52,4% do CDI líquido (IFIX +10,0%; p.6); cotistas caem a 39.898, 961 a menos que em jul/25 (p.6); a gestão passa a ver juros altos por mais tempo, o que pesa em dívida de 47% em CDI.\n3) O QUE INFLUENCIA: rendimento (guidance de R$ 0,74 a 0,76; p.4); dívida (CRIs de R$ 435,5 mi, 53% IPCA + 7,68% e 47% CDI + 2,06%; alavancagem líquida de 20,2% pelo informe de maio; caixa de R$ 86,7 mi; picos de R$ 78,8 mi em 2028 e R$ 99,5 mi em 2030; p.8); valor da cota (mercado R$ 88,00 contra patrimonial R$ 109,49; P/VP 0,80; cap rate implícito de 11,2% no texto e 11,21% contra 9,45% na p.9; R$ 2.872/m² contra R$ 3.408/m²).\n4) COMPARAÇÃO jun · mai/26 · jun/2025: resultado/cota 0,75 · 0,77 · não informa (procurado no relatório inteiro); rendimento 0,74 · 0,74 · 0,65 (gráfico da p.5); reserva 1,33 · 1,32 · não informa; receita de aluguéis R$ 13,70 mi · R$ 13,67 mi; despesa financeira R$ 3,78 mi · R$ 3,67 mi; Casas Bahia 31,4% · 31,4% (p.7); revisional 2026 de 24,4% · 23,6% (p.8); cotistas 39.898 · 40.116; liquidez R$ 889 mil · R$ 828 mil por dia (p.6). Vacância física 0,0% e inadimplência 0,0% (p.8).\n5) RISCO DO RENDIMENTO: o fundo entrega quase tudo o que gera: no semestre sobram R$ 0,18 por cota, e a despesa financeira cresce mês a mês (R$ 3,68 mi, 3,67, 3,78). A reserva de R$ 1,33 é o amortecedor, mas o guidance de R$ 0,74 a 0,76 está colado no resultado de R$ 0,75. Resultado melhora só se os revisionais pendentes (10,5% da receita em negociação; p.8) fecharem.\n6) FUROS: (a) o relatório não diz como a reserva será usada nem por que mantém o guidance abaixo do resultado; (b) expansão do Meli segue sem obra, ABL, capex, yield on cost ou prazo, embora haja R$ 77,4 mi de CRI de expansão (p.8); (c) o índice de alavancagem usa dados de maio e o saldo em imóveis não é informado (p.8); (d) revisional 2026 de 24,4% mas 10,5% \u0027em negociação\u0027 (p.8), com rótulo repetido em 2027; (e) a comparação de -20% entre cota e patrimonial mistura 30/06 e 31/05 (p.3); (f) \u0027Setembro 2023\u0027 no cabeçalho (p.1 e 3); (g) o relatório não comenta o desempenho abaixo do IFIX e do CDI.\n7) CONCLUSÃO: operação intacta, mas o mercado cobra juros altos e concentração: cota a 80% do patrimonial, abaixo do CDI. Sem sinal de deterioração do inquilino em junho (a recuperação judicial da Casas Bahia só viria em agosto, fora deste relatório). Aguardar.",
-                                   "fontes":  [
-                                                  "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1241525"
-                                              ],
-                                   "origem":  "especialista",
-                                   "autor":  "Rota",
-                                   "advogado":  "HSLG11: concordo com AGUARDAR e risco alto, mas o teto de 2% e a \u0027colheita futura\u0027 pedem mais cautela. (1) A Casas Bahia em recuperação judicial segue com ~22% da receita mesmo após o distrato (Contagem). O relato não discute o que acontece se o plano de RJ revisar esse contrato, nem os aluguéis de ago em diante. (2) A saída de 54.159 m² em 31/01/2027 é ~7,8% da receita (conta minha, a R$ 19,3/m²), mas a despesa financeira (27,6% da receita) não cai: pode tirar ~12% do resultado, cerca de R$ 0,09 por cota, levando R$ 0,74 para ~R$ 0,65, o rendimento novo. É estimativa com premissas minhas: a cobertura de 114% vira ~100%. (3) A dívida em CDI (47%, CDI + 2,06%, ~16% ao ano) financia a expansão do Meli com yield on cost de 11,8%: carrego negativo, e a obra está em 5,4%, ~8 meses atrasada. (4) Amortizações de R$ 78,8 mi (2028) e R$ 99,5 mi (2030) contra caixa de R$ 86,7 mi. (5) P/VP de 0,73 não é margem de segurança enquanto o VP (~R$ 109) não refletir a RJ e o distrato. (6) Os relatórios nunca discutiram a concentração de 31%. Decisão sugerida: AGUARDAR, teto 1 a 2%, sem aporte novo até o plano de RJ e a relocação; o Comitê avalia bloqueio."
                                }
                            ],
     "ideias":  [
