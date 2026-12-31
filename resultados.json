@@ -916,10 +916,26 @@
     "O valor total da Transação é de R$ 294.810.904,00 (duzentos e noventa e quatro milhões, oitocentos e dez mil, novecentos e quatro reais) (“Valor da Transação”), equivalente a R$ 18.403/m²."
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "KNRI11-com-1425166",
+    "ticker": "KNRI11",
+    "veredito": "NEUTRO",
+    "manchete": "Compra dos 30% restantes da Torre Crystal por R$ 294,8 mi",
+    "acao": "AGUARDAR",
+    "resumoAviso": "Preco de R$ 18.403/m2, ~9,5% abaixo do laudo, pago em parcelas com IPCA. Cap rate nao informado (estimativa do especialista 5,8% a 6,4%, fonte nao oficial); sobe concentracao e alavancagem.",
+    "texto": "FNET 1425166: o fundo compra os 30% restantes da Torre Crystal (Rochavera, SP; 16.020 m2) por R$ 294,81 mi (R$ 18.403/m2): R$ 30 mi em 22/01/2027, 18 parcelas de R$ 1,5 mi com IPCA e saldo de ~R$ 237,8 mi corrigido por IPCA (CDI se prorrogado ate 12 meses). Ocupacao 99,4%; fundo passa a 100%. Preco ~9,5% abaixo do laudo (R$ 20.331/m2) e 6,4% abaixo da Torre D do HGRE11. Estimativas do especialista (fonte nao oficial): cap rate 5,8%-6,4%, divida com o vendedor ~R$ 265 mi (5,7% do PL), efeito +R$ 0,01 a +R$ 0,04 por cota/mes, Crystal de ~14% para ~18% da receita. O comunicado nao informa cap rate, condicao resolutiva detalhada, renda minima nem fonte do caixa.",
+    "cerrado": "",
+    "advogado": "06: CALIBRA; cap rate e estimativa; saldo vira CDI se prorrogado. CEO: acatado.",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1425166&cvm=true"
+    ],
+    "data": "2026-12-31",
+    "revisao": "2026-12-31"
+   },
    "avisadoEm": "2026-12-31T00:57:03.935Z",
-   "avisadoAppEm": "2026-12-31T00:57:03.935Z"
+   "avisadoAppEm": "2026-12-31T00:57:03.935Z",
+   "analisadoEm": "2026-12-31T23:27:41.346Z"
   },
   {
    "id": "KNRI11-com-1424866",
@@ -953,10 +969,26 @@
    ],
    "leitura": [],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "KNRI11-com-1424866",
+    "ticker": "KNRI11",
+    "veredito": "NEUTRO",
+    "manchete": "Rendimento de dezembro R$ 1,17 (+6,4% sobre novembro)",
+    "acao": "AGUARDAR",
+    "resumoAviso": "R$ 1,17 contra R$ 1,10 de jul a nov; media 12m R$ 1,111; P/VP 0,948 e DY 12m 8,59%. Nao informa se ha parcela extraordinaria; nao anualizar.",
+    "texto": "FNET 1424866: R$ 1,17 por cota, data-com 30/12, pagamento 15/01/2027, isento de IR. Contra R$ 1,10 de jul a nov (+R$ 0,07, +6,4%) e media jan-dez/26 de R$ 1,111. Cota a R$ 155,10 em 30/12 (P/VP 0,948). O aviso nao informa parcela extraordinaria; cobertura de dezembro so no gerencial de janeiro.",
+    "cerrado": "",
+    "advogado": "06: nao anualizar R$ 1,17. CEO: acatado.",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1424866&cvm=true"
+    ],
+    "data": "2026-12-31",
+    "revisao": "2026-12-31"
+   },
    "avisadoEm": "2026-12-31T00:57:03.935Z",
-   "avisadoAppEm": "2026-12-31T00:57:03.935Z"
+   "avisadoAppEm": "2026-12-31T00:57:03.935Z",
+   "analisadoEm": "2026-12-31T23:27:41.346Z"
   },
   {
    "id": "RBVA11-com-1424759",
@@ -1032,10 +1064,26 @@
     "Aditivo de prazo ao Contrato de Compromisso para Aumento do limite de crédito de R$ 350 milhões para R$ 2,35 bilhões para pagamento de matérias-primas no prazo de 30 dias."
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "PETR4-com-1605973",
+    "ticker": "PETR4",
+    "veredito": "NEGATIVO",
+    "manchete": "Credito a Braskem sobe de R$ 350 mi para R$ 2,35 bi (parte relacionada)",
+    "acao": "AGUARDAR",
+    "resumoAviso": "Aditivo eleva o limite de credito a Braskem ate 31/03/2027, com garantias fiduciarias nao detalhadas. Valor pequeno (~R$ 0,18/acao); o risco e de precedente e governanca (mesmas pessoas dos dois lados).",
+    "texto": "RAD 1605973 (30/12/2026): aditivo de prazo eleva o limite de R$ 350 mi para R$ 2,35 bi, vigencia ate 31/03/2027, com garantias fiduciarias. A Braskem e joint venture da Petrobras e tres conselheiros dela sao diretores da Petrobras (incluindo a Presidente): parte relacionada. ~R$ 0,18 por acao: o risco e precedente e calote, nao tamanho. O documento nao informa tipo e valor das garantias, saldo ja usado nem taxa; nao li o comunicado de 26/08/2026. Sem Quarentena; teto 2% mantido; acompanhar governanca.",
+    "cerrado": "",
+    "advogado": "06: CALIBRA; atacar garantias, saldo usado, provisao e o que mudou desde agosto. CEO: acatado, sem alterar teto.",
+    "fontes": [
+     "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605973"
+    ],
+    "data": "2026-12-31",
+    "revisao": "2026-12-31"
+   },
    "avisadoEm": "2026-12-31T00:57:03.729Z",
-   "avisadoAppEm": "2026-12-31T00:57:03.729Z"
+   "avisadoAppEm": "2026-12-31T00:57:03.729Z",
+   "analisadoEm": "2026-12-31T23:27:41.346Z"
   },
   {
    "id": "PETR4-com-1605832",
@@ -1074,10 +1122,26 @@
     "Com esses recebimentos, o montante acumulado recebido pela Petrobras no âmbito dos programas de subvenção ao óleo diesel, à gasolina e ao GLP soma cerca de R$ 42,6 bilhões."
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "PETR4-com-1605832",
+    "ticker": "PETR4",
+    "veredito": "NEUTRO",
+    "manchete": "Subvencoes: R$ 14,86 bi recebidos, e caixa a receber que ja estava no balanco",
+    "acao": "AGUARDAR",
+    "resumoAviso": "Entraram R$ 14,86 bi dos Programas de Subvencao (R$ 14,84 bi do diesel). Melhora caixa e reduz divida liquida, mas nao cria lucro novo. Provento do 4T26 depende do FCL oficial e do conselho.",
+    "texto": "RAD 1605832 (30/12/2026): recebidos R$ 14.860,9 mi, dos quais R$ 14.839,5 mi do diesel (MP 1.391/2026, 16/09 a 12/11). Era conta a receber ja no 3T26: melhora o caixa e a divida liquida, nao o lucro. Pela regra de 45% do FCL o provento do 4T26 poderia chegar a ~R$ 0,52 por acao, mas e conta do especialista; FCL oficial e decisao do conselho nao confirmados. Nao tratar subvencao como lucro recorrente. Teto 2% mantido.",
+    "cerrado": "",
+    "advogado": "06: subvencao e caixa a receber, nao lucro; provento sem FCL oficial nao se projeta. CEO: acatado.",
+    "fontes": [
+     "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605832"
+    ],
+    "data": "2026-12-31",
+    "revisao": "2026-12-31"
+   },
    "avisadoEm": "2026-12-31T00:57:03.729Z",
-   "avisadoAppEm": "2026-12-31T00:57:03.729Z"
+   "avisadoAppEm": "2026-12-31T00:57:03.729Z",
+   "analisadoEm": "2026-12-31T23:27:41.346Z"
   },
   {
    "id": "PETR4-com-1605921",
@@ -1116,10 +1180,26 @@
     "O valor total da operação é o somatório de R$ 700 milhões e US$ 150 milhões, cujo pagamento será feito em três parcelas, a saber: (i) a 1ª parcela, no valor de R$ 100 milhões, foi paga na data de hoje, junto com o ajuste de preço conforme definido no contrato;"
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "PETR4-com-1605921",
+    "ticker": "PETR4",
+    "veredito": "POSITIVO",
+    "manchete": "Argonauta concluida: Petrobras vai a 98,11% da jazida compartilhada de Jubarte",
+    "acao": "MANTER",
+    "resumoAviso": "Compra concluida com aval do CADE e da ANP (R$ 700 mi + US$ 150 mi, ~R$ 1,6 bi, ~R$ 0,12/acao). Operacao boa e pequena; barris adicionais e encaixe no plano 2027-31 nao confirmados.",
+    "texto": "A Petrobras concluiu a compra de parte do ring-fence de Argonauta (RAD 1605921, 30/12/2026): R$ 700 mi mais US$ 150 mi em tres parcelas, com aval de CADE e ANP. Chega a 98,11% da jazida compartilhada de Jubarte e encerra as negociacoes de equalizacao com Shell, ONGC e Brava. Custo estimado em ~R$ 1,6 bi (cambio de imprensa ~5,73, fonte nao oficial), ~R$ 0,12 por acao. Bom para a tese de longo prazo (reduz disputa na jazida) e pequeno frente ao caixa. Nao confirmado: barris adicionais e se o gasto cabe no plano 2027-31. Sem mudanca de teto (2%).",
+    "cerrado": "",
+    "advogado": "06: CALIBRA; nenhuma elevacao de teto por conta deste fato. CEO: acatado.",
+    "fontes": [
+     "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1605921"
+    ],
+    "data": "2026-12-31",
+    "revisao": "2026-12-31"
+   },
    "avisadoEm": "2026-12-31T00:57:03.624Z",
-   "avisadoAppEm": "2026-12-31T00:57:03.624Z"
+   "avisadoAppEm": "2026-12-31T00:57:03.624Z",
+   "analisadoEm": "2026-12-31T23:27:41.346Z"
   },
   {
    "id": "HGCR11-com-1424374",
@@ -1153,10 +1233,26 @@
    ],
    "leitura": [],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "HGCR11-com-1424374",
+    "ticker": "HGCR11",
+    "veredito": "NEUTRO",
+    "manchete": "R$ 1,00 pelo 6o mes, P/VP 0,904 libera o aporte",
+    "acao": "SEGUIR APORTANDO PELO MOTOR",
+    "resumoAviso": "R$ 1,00 por cota (media 12m R$ 0,975), pagamento 14/01/2027; reserva de R$ 1,70/cota segura meses mais fracos. P/VP 0,904: trava de Papel nao dispara. Teto 5% mantido.",
+    "texto": "Aviso de dezembro (FNET 1424374): R$ 1,00 por cota, igual a novembro, +2,6% sobre a media jan-dez/26 (R$ 0,975); isento de IR. Reserva de ~R$ 1,70 por cota. Risco de queda baixo, mas o IPCA defasado em dois meses enfraquece o resultado de dezembro e janeiro. Cota R$ 89,26 contra VP de novembro R$ 98,74: P/VP 0,904. Teto de 5% do consenso de 26/12 mantido; o motor decide o aporte.",
+    "cerrado": "",
+    "advogado": "06: MANTEM; trava P/VP confere. CEO: acatado.",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1424374&cvm=true"
+    ],
+    "data": "2026-12-31",
+    "revisao": "2026-12-31"
+   },
    "avisadoEm": "2026-12-30T20:47:33.388Z",
-   "avisadoAppEm": "2026-12-30T20:47:33.388Z"
+   "avisadoAppEm": "2026-12-30T20:47:33.388Z",
+   "analisadoEm": "2026-12-31T23:27:41.346Z"
   },
   {
    "id": "PMLL11-com-1424325",
@@ -1190,10 +1286,26 @@
    ],
    "leitura": [],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "PMLL11-com-1424325",
+    "ticker": "PMLL11",
+    "veredito": "NEUTRO",
+    "manchete": "R$ 1,00 pelo 12o mes, com reserva baixa",
+    "acao": "AGUARDAR",
+    "resumoAviso": "R$ 1,00 por cota (igual a novembro; media 12m R$ 0,9883). Recorrente de novembro R$ 0,90 e reserva so R$ 0,08: o guidance do 1S27 (~20/01) decide. A linha PMLL13 sumiu do aviso, sem motivo informado.",
+    "texto": "FNET 1424325: R$ 1,00 por cota, data-com 30/12, pagamento 15/01/2027, isento de IR; R$ 1,00 em todos os meses de 2026. Recorrente de novembro R$ 0,90 e reserva R$ 0,08 por cota. A linha PMLL13 (recibos da 7a emissao), presente de junho a novembro, nao aparece no aviso de dezembro e o aviso nao informa o motivo. Resultado de dezembro e guidance do 1S27 saem em janeiro.",
+    "cerrado": "",
+    "advogado": "06: CALIBRA. CEO: acatado.",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1424325&cvm=true"
+    ],
+    "data": "2026-12-31",
+    "revisao": "2026-12-31"
+   },
    "avisadoEm": "2026-12-30T20:47:33.258Z",
-   "avisadoAppEm": "2026-12-30T20:47:33.258Z"
+   "avisadoAppEm": "2026-12-30T20:47:33.258Z",
+   "analisadoEm": "2026-12-31T23:27:41.346Z"
   },
   {
    "id": "HGRE11-com-1424356",
@@ -1227,10 +1339,26 @@
    ],
    "leitura": [],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "HGRE11-com-1424356",
+    "ticker": "HGRE11",
+    "veredito": "NEUTRO",
+    "manchete": "R$ 1,50 e fechamento de semestre, nao aumento de renda",
+    "acao": "AGUARDAR",
+    "resumoAviso": "R$ 1,50 por cota (novembro R$ 0,85), igual a jun/26 e dez/25; semestre soma R$ 5,75. Recorrente R$ 0,76-0,88; excesso vem de ganho de venda e reserva. Nao anualizar.",
+    "texto": "FNET 1424356: R$ 1,50 por cota, data-com 30/12, pagamento 15/01/2027, isento de IR (cotas novas HGRE13: R$ 1,2634 pro rata). Contra R$ 0,85 de novembro (+76,5%) e media 12m de R$ 0,9583. E o fechamento do semestre (igual a jun/26 e dez/25); semestre soma R$ 5,75, o mesmo do anterior. Recorrente nos gerenciais de 2026: R$ 0,76 a R$ 0,88; reserva era R$ 3,04/cota em novembro. Cerca de R$ 462 mi de parcelas de compra a pagar em 2027 sem fonte de pagamento publicada.",
+    "cerrado": "",
+    "advogado": "06: CALIBRA; base de cotas nao concilia. CEO: acatado.",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1424356&cvm=true"
+    ],
+    "data": "2026-12-31",
+    "revisao": "2026-12-31"
+   },
    "avisadoEm": "2026-12-30T20:47:33.126Z",
-   "avisadoAppEm": "2026-12-30T20:47:33.126Z"
+   "avisadoAppEm": "2026-12-30T20:47:33.126Z",
+   "analisadoEm": "2026-12-31T23:27:41.346Z"
   },
   {
    "id": "JSRE11-com-1424328",
@@ -1264,10 +1392,26 @@
    ],
    "leitura": [],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "JSRE11-com-1424328",
+    "ticker": "JSRE11",
+    "veredito": "NEUTRO",
+    "manchete": "R$ 0,50 pelo 6o mes seguido",
+    "acao": "SEGUIR APORTANDO PELO MOTOR",
+    "resumoAviso": "R$ 0,50 por cota, igual a novembro (+4,2% sobre dez/25). Cobertura ~104% no 2S26; renda da subordinada do JSRI deve cair apos pagamento de R$ 312 mi em janeiro; gestor projeta R$ 0,52 em 2027.",
+    "texto": "FNET 1424328: R$ 0,50 por cota, data-com 30/12, pagamento 15/01/2027, isento de IR. Igual a novembro, +4,2% sobre dez/25 (R$ 0,48) e +2,4% sobre a media de 12m; sexto mes seguido. No gerencial de novembro, resultado do 2S26 ~104% do distribuido. Risco: renda da subordinada do JSRI cai depois do pagamento de R$ 312 mi em janeiro; gestor projeta R$ 0,52 por cota em 2027. Peso modesto ate o gerencial de dezembro.",
+    "cerrado": "",
+    "advogado": "06: CALIBRA; compra convicta so com peso modesto ate o gerencial. CEO: acatado.",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1424328&cvm=true"
+    ],
+    "data": "2026-12-31",
+    "revisao": "2026-12-31"
+   },
    "avisadoEm": "2026-12-30T20:47:32.995Z",
-   "avisadoAppEm": "2026-12-30T20:47:32.995Z"
+   "avisadoAppEm": "2026-12-30T20:47:32.995Z",
+   "analisadoEm": "2026-12-31T23:27:41.346Z"
   },
   {
    "id": "HGLG11-com-1424357",
@@ -1301,10 +1445,26 @@
    ],
    "leitura": [],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "HGLG11-com-1424357",
+    "ticker": "HGLG11",
+    "veredito": "NEUTRO",
+    "manchete": "Rendimento de dezembro R$ 1,17, igual a novembro",
+    "acao": "MANTER",
+    "resumoAviso": "R$ 1,17 por cota (igual a novembro; media 12m R$ 1,135), pagamento em 15/01/2027. Recorrente pos-fusao estimado em ~R$ 1,00-1,035: risco medio-alto no 1S27.",
+    "texto": "Aviso de rendimento de 30/12/2026: R$ 1,17 por cota, igual a novembro e acima da media de 12 meses (R$ 1,135). O recorrente pos-fusao estimado pelo especialista e ~R$ 1,00 a R$ 1,035 (conta propria); guidance do 1S27 ainda nao publicado. Resultado de dezembro so no gerencial de janeiro. Nao anualizar R$ 1,17.",
+    "cerrado": "",
+    "advogado": "06: R$ 1,17 esta acima do recorrente. CEO: acatado.",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1423645&cvm=true"
+    ],
+    "data": "2026-12-31",
+    "revisao": "2026-12-31"
+   },
    "avisadoEm": "2026-12-30T20:47:32.867Z",
-   "avisadoAppEm": "2026-12-30T20:47:32.867Z"
+   "avisadoAppEm": "2026-12-30T20:47:32.867Z",
+   "analisadoEm": "2026-12-31T23:27:41.346Z"
   },
   {
    "id": "HSLG11-com-1423986",
@@ -1338,10 +1498,26 @@
    ],
    "leitura": [],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "HSLG11-com-1423986",
+    "ticker": "HSLG11",
+    "veredito": "NEUTRO",
+    "manchete": "Rendimento de dezembro corrigido para R$ 0,70 (aviso v2)",
+    "acao": "MANTER",
+    "resumoAviso": "O aviso v2 (14h19) corrige o v1 (R$ 0,65): R$ 0,70 por cota, pagamento em 15/01/2027. Saida da Casas Bahia em 31/01 pressiona a partir de fevereiro.",
+    "texto": "FNET 1423986 corrige o aviso 1423645 (R$ 0,65): rendimento de R$ 0,70 por cota (novembro R$ 0,65; media 12m R$ 0,718), no teto do guidance de R$ 0,65 a R$ 0,70. Risco medio-alto a partir de fevereiro com a saida da Casas Bahia em 31/01. A base proventos_eventos.json ainda traz R$ 0,65 e deve passar ao protocolo 1423986.",
+    "cerrado": "",
+    "advogado": "06: valor vigente e o da v2. CEO: acatado.",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1423986&cvm=true"
+    ],
+    "data": "2026-12-31",
+    "revisao": "2026-12-31"
+   },
    "avisadoEm": "2026-12-30T17:46:07.758Z",
-   "avisadoAppEm": "2026-12-30T17:46:07.758Z"
+   "avisadoAppEm": "2026-12-30T17:46:07.758Z",
+   "analisadoEm": "2026-12-31T23:27:41.346Z"
   },
   {
    "id": "KNSC11-fii-2026-11",
@@ -2183,10 +2359,26 @@
     "Início do documento: GESTOR ADMINISTRADOR E ESCRITURADOR HGLG | PATRIA LOG LOGÍSTICA – FUNDO DE INVESTIMENTO IMOBILIÁRIO FATO RELEVANTE A GENIAL INVESTIMENTOS CORRETORA DE VALORES MOBILIÁRIOS S.A., inscrita no CNPJ/MF sob o nº 27.652.684/0001-62 (“Administradora”), e PATRIA INVESTIMENTOS LTDA, inscrita no CNPJ/MF sob o nº 12.461.756/0001-17 (“Gestora”), na qualidade de, respectivamente, administradora e gestora do PAT…"
    ],
    "sinais": [],
-   "status": "aguardando_analise",
-   "analise": null,
+   "status": "analisado",
+   "analise": {
+    "id": "HGLG11-com-1423302",
+    "ticker": "HGLG11",
+    "veredito": "NEUTRO",
+    "manchete": "Term sheet de coinvestimento em galpoes built to suit (nao vinculante)",
+    "acao": "SEGUIR APORTANDO PELO MOTOR",
+    "resumoAviso": "Fundo assinou em 01/12 term sheet nao vinculante para coinvestir com institucionais em SPEs BTS; CADE em 29/12; sem encargo adicional. Tamanho, retorno e taxas nao informados; gestora nos dois lados, ponto de atencao.",
+    "texto": "Fato Relevante FNET 1423302: term sheet nao vinculante de 01/12 para coinvestimento com investidores institucionais, em veiculo gerido pela Patria, em SPEs de galpoes built to suit em desenvolvimento; edital do CADE em 29/12; sem encargo adicional ao fundo; detalhes no relatorio gerencial de dezembro. Nao informa tamanho, fatia, projetos, inquilinos, retorno, taxa ou assembleia (procurado no documento inteiro). Pouco muda hoje: parceiro na obra pode aliviar caixa e alavancagem (inferencia). Risco novo: mesma gestora dos dois lados, como na fusao LVBI11. Gatilhos: gerencial de dezembro, aprovacao do CADE, alavancagem > 15%, guidance 1S27 < R$ 1,10.",
+    "cerrado": "",
+    "advogado": "06: CALIBRA; nao elevar teto; conflito de gestora igual ao da fusao LVBI11. CEO: acatado.",
+    "fontes": [
+     "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1423302&cvm=true"
+    ],
+    "data": "2026-12-31",
+    "revisao": "2026-12-31"
+   },
    "avisadoEm": "2026-12-30T02:53:18.143Z",
-   "avisadoAppEm": "2026-12-30T02:53:18.143Z"
+   "avisadoAppEm": "2026-12-30T02:53:18.143Z",
+   "analisadoEm": "2026-12-31T23:27:41.346Z"
   },
   {
    "id": "HGBS11-com-1423153",
@@ -7273,9 +7465,9 @@
    "analisadoEm": "2026-12-28T22:35:59.624Z"
   }
  ],
- "atualizadoEm": "2026-12-31T17:50:52.704Z",
+ "atualizadoEm": "2026-12-31T23:27:41.346Z",
  "ultimaVarredura": {
-  "em": "2026-12-31T17:50:52.704Z",
+  "em": "2026-12-31T23:27:41.346Z",
   "ativos": 27,
   "falhas": []
  },
