@@ -2,11 +2,11 @@
  "ticker": "ITSA4",
  "tipo": "acao",
  "cnpj": "61.532.644/0001-15",
- "fonte": "CVM dados abertos - IPE (ipe_cia_aberta_2024.zip, ipe_cia_aberta_2025.zip, ipe_cia_aberta_2026.zip), casado pelo CNPJ",
- "geradoEm": "2026-12-31T17:51:18.739Z",
+ "fonte": "CVM dados abertos - IPE (ipe_cia_aberta_2025.zip, ipe_cia_aberta_2026.zip, ipe_cia_aberta_2027.zip), casado pelo CNPJ",
+ "geradoEm": "2027-01-01T04:00:01.323Z",
  "periodo": {
-  "de": "2024-12-31",
-  "ate": "2026-12-31"
+  "de": "2025-01-01",
+  "ate": "2027-01-01"
  },
  "total": 259,
  "documentos": [
@@ -3119,5 +3119,7 @@
    "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1323472&numSequencia=848198&numVersao=4"
   }
  ],
- "falhas": []
+ "falhas": [
+  "ipe_cia_aberta_2027.zip: HTTP 404"
+ ]
 }
