@@ -70,3 +70,8 @@ Teste feito com User-Agent honesto `HoldingPP-leitor-pdf/1.0`, só leitura, sem 
 - Repassado (ficha `pareceres/especialistas/noticias_2026-12-31.md`): HGLG11 fato relevante coinvestimento em SPEs built to suit, CADE (FNET 1423302, 29/12 23h33); KNRI11 compra dos 30% restantes da Torre Crystal, R$ 294,81 mi (FNET 1425166, 30/12); PETR4 Argonauta/Jubarte (RAD 1605921), subvenções R$ 14,8 bi (1605832), Braskem crédito R$ 2,35 bi (1605973); avisos de rendimento de 30/12 de 12 FIIs (só HSLG11 com valor lido: R$ 0,65, pgto 15/01/2027); HGRE11 liberação de negociação (FNET 1423860); macro: Ibovespa 168.104,04 (+4,33% em 2026), dólar ~R$ 5,73, ata do Fed (imprensa).
 - Não repassar de novo: os protocolos acima e os de 29/12. Pendente: valor por cota dos 11 avisos restantes; Brent/ouro/BTC de 30/12; texto oficial da ata do Fed; B3 volta em 04/01/2027; HSLG11 teve dois avisos (1423645 e 1423986), conferir se o segundo é retificação.
 - Radar de crise: nenhum alerta novo (último 28/12, Cuba). Ferramentas: sem node/python no PATH; leitura via PowerShell.
+
+## 01/01/2027 (18h30, feriado) - varredura
+- Nada novo: comunicados/*.json sem documento datado de 31/12 ou 01/01; resultados.json sem item depois de 31/12 00h56 UTC; radar de crise sem alerta (ultimo 28/12). Ficha: pareceres/especialistas/noticias_2027-01-01.md (novidades vazias).
+- Macro (imprensa, confirmar no oficial): dolar R$ 5,705 e Brent US$ 88,99 em 31/12. B3 volta 04/01/2027. Copom 26-27/01.
+- Continua pendente: CDII11/IFRI11/JURO11 sem lista no comunicados; valor por cota de 11 avisos de 30/12; ata do Fed oficial.
