@@ -23,7 +23,7 @@ pelo `valuation.ps1` a partir do preço do dia — o resto é julgamento do Comi
 | 14 | Setor perene (não commodity / não cíclico) |
 | 15 | Gestão alinhada, sem escândalos nos últimos 5 anos |
 | 16 | **(auto)** P/L < 15 **e** P/VP < 2 (Graham) |
-| 17 | **(auto)** Preço ≤ DCF × 0,80 (margem de segurança de 20%) |
+| 17 | **(auto)** Preço ≤ DCF × (1 − margem dinâmica 10/15/20/25%) — é o que o código faz (correção de rótulo, Esquadro/06, 02/01/2027) |
 
 **Leitura**: ≥ 8 excelente · 7 a 8 compra permitida (se abaixo do teto) · < 7 só manter.
 

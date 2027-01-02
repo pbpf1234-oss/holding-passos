@@ -27,7 +27,11 @@ const pvEf = a => KV(a).pvp ?? null;
 const perfilOf = a => a.perfil || (a.setor === 'Commodity' ? 'ciclica' : 'perene');
 const yAlvo = a => KP(a).yBazin ?? (perfilOf(a) === 'ciclica' ? S.settings.bazinCic : S.settings.bazinPer);
 const bazinOf = a => isAcao(a) ? (KV(a).bazin ?? null) : null;
-const tetoEf = a => a.teto ?? null;
+// Motor novo (dono, 02/01/2027): teto das acoes = a.val.v2 (valuation_v2_aplicar.js, gravado pelo valuation.ps1). Sem v2 = teto antigo.
+// FII: o preco de conforto e referencia, nao teto (acima dele o motor so reduz o peso pelo fator), por isso tetoEf = null nos FIIs com v2.
+const V2 = a => (a && a.val && a.val.v2) || null;
+const tetoEf = a => { const m = V2(a); if (m && m.tipo === 'acao') return m.teto > 0 && !m.emRevisao ? m.teto : null; if (m && m.tipo === 'fii') return null; return a.teto ?? null; };
+const tetoTela = a => { const m = V2(a); if (m && m.tipo === 'acao') return m.teto > 0 && !m.emRevisao ? m.teto : null; if (m && m.tipo === 'fii') return m.precoConforto > 0 ? m.precoConforto : null; return a.teto ?? null; };
 const grahamMg = a => isAcao(a) ? (KV(a).margemGraham ?? null) : null;
 // FIIs: recorrência + duplo P/VP (tudo vem pronto do motor)
 const rendPago = a => a.rendPago ?? KP(a).pagoMensal ?? null;
@@ -170,7 +174,7 @@ function scoreFII(a) {
 }
 function escolas(a) {
   const o = [];
-  if (isAcao(a)) { const g = grahamMg(a); if (g != null) o.push('Graham ' + nf(g, 0) + '%'); const t = tetoEf(a); if (t) o.push('teto ' + (a.teto == null ? 'Bazin ' : '') + nf(t)); if (a.fisher) o.push('moat ' + a.fisher); if (a.roic && a.evebit) o.push('ROIC ' + nf(a.roic, 0) + '%/EV-EBIT ' + nf(a.evebit, 1)); }
+  if (isAcao(a)) { const g = grahamMg(a); if (g != null) o.push('Graham ' + nf(g, 0) + '%'); const t = tetoEf(a); if (t) o.push('teto ' + nf(t)); if (a.fisher) o.push('moat ' + a.fisher); if (a.roic && a.evebit) o.push('ROIC ' + nf(a.roic, 0) + '%/EV-EBIT ' + nf(a.evebit, 1)); }
   else if (isFII(a)) { const y = yRec(a), c = cobertura(a); o.push((highGrade(a) ? 'High Grade ' : '') + tipoFII(a)); if (a.vp > 0) o.push('P/VP real ' + nf(pvEf(a))); if (y != null) o.push('yield rec. ' + nf(y, 1) + '%'); if (pFFO(a)) o.push('P/FFO ' + nf(pFFO(a), 1)); if (c != null) o.push('cobertura ' + nf(c * 100, 0) + '%'); }
   return o.join(' · ');
 }
@@ -410,7 +414,7 @@ function gerarAlertas() {
     }
     if (a.status === ST[2]) out.push({ id: 'f-' + a.id, n: 'danger', t: `${a.ticker}: Perda de Fundamento — Avaliar Venda`, d: 'Peça parecer Bull vs Bear ao Comitê.' });
     else if (a.status === ST[1]) out.push({ id: 'q-' + a.id, n: 'warn', t: `${a.ticker} em Quarentena`, d: 'Bloqueio total: risco real (quebra, fraude, prejuízo crônico ou governança terminal) até o Comitê revisar.' });
-    if (tetoEf(a) && a.preco > tetoEf(a)) out.push({ id: 't-' + a.id, n: 'warn', t: `${a.ticker} acima do preço-teto`, d: `Preço ${nf(a.preco)} > teto ${nf(tetoEf(a))}. Não comprar.` });
+    if (tetoEf(a) && a.preco > tetoEf(a)) out.push({ id: 't-' + a.id, n: 'warn', t: `${a.ticker} acima do preço-teto`, d: `Preço ${nf(a.preco)} > teto ${nf(tetoEf(a))}. O motor reduz o peso dele no aporte.` });
     if (isFII(a) && a.qtd > 0 && descoberto(a)) out.push({ id: 'c-' + a.id, n: 'warn', t: `${a.ticker}: dividendo não coberto pelo recorrente (${nf(cobertura(a) * 100, 0)}%)`, d: 'Parte do rendimento é não recorrente (ganho de capital/giro de CRI).' });
     if (a.nota == null && (a.qtd > 0 && (a.classe === 'acoes' || a.classe === 'fiis'))) out.push({ id: 'n-' + a.id, n: 'info', t: `${a.ticker}: sem Nota do Cerrado`, d: 'Preencha na aba Análise para entrar no ranking.' });
   }
@@ -739,7 +743,7 @@ function abrirAtivo(id) {
   let val = '';
   if ((isAcao(a) || isFII(a)) && a.val && !a.radar) {
     const f = F(a);
-    val = `<h3>Valuation do Comitê</h3><div class="dkp">${k('Nota', f.nota)}${k('Preço-teto', f.teto, 'preço-base ' + f.preco)}${isAcao(a) ? k('DCF (justo)', f.dcf, 'máx. compra ' + f.max) + k('P/L · P/VP', f.pl + ' · ' + f.pvp) + k('Bazin', f.bazin, 'DY 12m ' + f.dy) + k('Graham', f.graham, 'ROE 12m ' + f.roe12) : k('P/VP real', f.pvp, 'VP/cota ' + f.vp) + k('Valor justo', f.dcf, 'máx. compra ' + f.max) + k('Yield recorrente', f.dyRec, 'pago ' + f.dyPago) + k('Cobertura', f.cob, 'vacância ' + f.vac)}</div>`;
+    val = f.v2 ? `<h3>Valuation do Comitê</h3><div class="dkp">${k('Nota', f.nota)}${isAcao(a) ? k('Preço-teto', f.tetoV2, 'preço-base ' + f.preco) + k('Valor justo', f.justoV2, 'faixa ' + f.faixa) + k('Retorno implícito', f.rImp, 'Ke ' + f.keV2) + k('Confiança', f.conf, f.verAnt ? 'antes: ' + f.verAnt : '') : k('Preço de conforto', f.conforto, 'preço-base ' + f.preco) + k(f.rImpLb, f.rImp, 'sobra ' + f.spread) + k('Fator no aporte', f.fator) + k('P/VP real', f.pvp, 'VP/cota ' + f.vp)}</div>${v2HTML(a)}` : `<h3>Valuation do Comitê</h3><div class="dkp">${k('Nota', f.nota)}${k('Preço-teto', f.teto, 'preço-base ' + f.preco)}${isAcao(a) ? k('DCF (justo)', f.dcf, 'máx. compra ' + f.max) + k('P/L · P/VP', f.pl + ' · ' + f.pvp) + k('Bazin', f.bazin, 'DY 12m ' + f.dy) + k('Graham', f.graham, 'ROE 12m ' + f.roe12) : k('P/VP real', f.pvp, 'VP/cota ' + f.vp) + k('Valor justo', f.dcf, 'máx. compra ' + f.max) + k('Yield recorrente', f.dyRec, 'pago ' + f.dyPago) + k('Cobertura', f.cob, 'vacância ' + f.vac)}</div>`;
   }
   const body = `<div class="dh">${logoHTML(a.ticker, 'lg')}<div><b>${esc(a.ticker)}</b><small>${esc(nomeCl)}${a.setor && a.setor !== '—' ? ' · ' + esc(a.setor) : ''}</small></div><div style="margin-left:auto">${badgeHTML(a)}</div></div>
     ${perfilHTML(a.ticker)}
@@ -910,7 +914,7 @@ const COLS = [
   { k: 'nota', n: 'Minha nota', g: 'acoes fiis', v: a => a.nota, f: (x, a) => nf(x, 1) + '/' + (a.notaMax || 10), off: 1 },
   { k: 'graham', n: 'Graham', g: 'acoes', v: a => KV(a).graham, f: x => brl(x), off: 1 },
   { k: 'bazin', n: 'Bazin', g: 'acoes', v: a => KV(a).bazin, f: x => brl(x), off: 1 },
-  { k: 'teto', n: 'Preço-teto', g: 'acoes fiis', v: a => a.teto, f: x => brl(x), off: 1 },
+  { k: 'teto', n: 'Preço-teto / conforto', g: 'acoes fiis', v: a => tetoTela(a), f: x => brl(x), off: 1 },
   { k: 'provRec', n: 'Proventos recebidos', g: 'acoes fiis', v: (a, C) => (C.prov[a.ticker] || {}).rec || null, f: x => brl(x), off: 1 },
   { k: 'roe', n: 'ROE 12m', g: 'acoes', v: a => KP(a).roe12m != null ? KP(a).roe12m * 100 : null, f: x => nf(x, 1) + '%', off: 1 },
   { k: 'payout', n: 'Payout', g: 'acoes', sem: 1 }, { k: 'margens', n: 'Margens', g: 'acoes', sem: 1 }, { k: 'cagr', n: 'CAGR 5 anos', g: 'acoes', sem: 1 },
@@ -2556,13 +2560,17 @@ function lista() {
       const cell = (lb, v) => `<div style="background:var(--card2);border-radius:10px;padding:7px 9px;min-width:0"><small class="mut" style="display:block;font-size:10.5px;line-height:1.25">${lb}</small><b style="font-size:13.5px;font-weight:650">${v}</b></div>`;
       const grid = cs => `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0">${cs.join('')}</div>`;
       if (isAcao(a)) {
-        body = grid([cell('Nota', f.nota), cell('Preço (base Comitê)', f.preco), cell('Preço-teto', f.teto), cell('P/VP', f.pvp)])
-          + grid([cell('DCF (justo)', f.dcf), cell('Máx. compra', f.max), cell('Graham', f.graham), cell('Bazin', f.bazin)])
+        body = (f.v2 ? grid([cell('Nota', f.nota), cell('Preço (base Comitê)', f.preco), cell('Preço-teto', f.tetoV2), cell('Confiança', f.conf)])
+          + grid([cell('Valor justo', f.justoV2), cell('Retorno implícito', f.rImp), cell('Ke exigido', f.keV2), cell('P/VP', f.pvp)])
+          : grid([cell('Nota', f.nota), cell('Preço (base Comitê)', f.preco), cell('Preço-teto', f.teto), cell('P/VP', f.pvp)])
+          + grid([cell('DCF (justo)', f.dcf), cell('Máx. compra', f.max), cell('Graham', f.graham), cell('Bazin', f.bazin)]))
           + grid([cell('Moat (Fisher)', esc(a.fisher || '—')), cell('ROIC', a.roic != null ? nf(a.roic, 1) + '%' : '—'), cell('EV/EBIT', a.evebit != null ? nf(a.evebit, 1) : '—'), cell('Status', esc(a.status))]);
-        info = `P/L ${f.pl} · P/VP ${f.pvp} · Bazin ${f.bazin} (${f.yb}) · Graham ${f.graham} (margem ${f.mgraham}) · DY 12m ${f.dy} · ROE 12m ${f.roe12} · ROE médio 5a ${f.roe5} · margem DCF ${f.margem}${m ? ' · Mágica ' + m.pos + '/' + m.n : ''}`;
+        info = `${f.v2 ? (f.resumoV2 ? esc(f.resumoV2) + '<br>' : '') + '<span class="mut">Método anterior: teto ' + f.tetoAnt + ' · DCF ' + f.dcf + '</span><br>' : ''}P/L ${f.pl} · P/VP ${f.pvp} · Bazin ${f.bazin} (${f.yb}) · Graham ${f.graham} (margem ${f.mgraham}) · DY 12m ${f.dy} · ROE 12m ${f.roe12} · ROE médio 5a ${f.roe5} · margem DCF ${f.margem}${m ? ' · Mágica ' + m.pos + '/' + m.n : ''}`;
       } else {
-        body = grid([cell('Nota', f.nota), cell('Preço (base Comitê)', f.preco), cell('Preço-teto', f.teto), cell('P/VP real', f.pvp)])
-          + grid([cell('VP/cota (oficial)', f.vp), cell('Valor justo', f.dcf), cell('Máx. compra', f.max), cell('Cobertura', f.cob)])
+        body = (f.v2 ? grid([cell('Nota', f.nota), cell('Preço (base Comitê)', f.preco), cell('Preço de conforto', f.conforto), cell('P/VP real', f.pvp)])
+          + grid([cell('VP/cota (oficial)', f.vp), cell(f.rImpLb, f.rImp), cell('Fator no aporte', f.fator), cell('Cobertura', f.cob)])
+          : grid([cell('Nota', f.nota), cell('Preço (base Comitê)', f.preco), cell('Preço-teto', f.teto), cell('P/VP real', f.pvp)])
+          + grid([cell('VP/cota (oficial)', f.vp), cell('Valor justo', f.dcf), cell('Máx. compra', f.max), cell('Cobertura', f.cob)]))
           + grid([cell('Recorrente/mês', f.rec), cell('Não recorr./mês', f.naoRec), cell('Pago/mês', f.pago), cell('Status', esc(a.status))]);
         info = `${highGrade(a) ? '<b style="color:var(--ok)">HIGH GRADE</b> · ' : ''}${tipoFII(a)} · P/VP real ${f.pvp} · P/FFO rec. ${f.pffo} · Yield rec. ${f.dyRec} · Yield pago ${f.dyPago} · Cobertura ${f.cob} · vacância ${f.vac} · margem DCF ${f.margem}`;
       }
@@ -2570,7 +2578,7 @@ function lista() {
     } else {
       body = a.radar ? `<div class="sm mut">Radar anticíclico — sem saldo. ${a.val && a.val.info ? esc(a.val.info) : ''}</div>` : `<div class="g2">${I(a, 'preco', 'Preço atual (' + sym + ')', 4)}${stSel(a)}</div>`;
     }
-    const ver = a.val && a.val.veredito ? `<span class="chip ${verCls(a.val.veredito)}">${esc(String(a.val.veredito).split(/[ (—-]/)[0])}</span>` : a.badge ? badgeHTML(a) : '';
+    const ver = verTxt(a) ? `<span class="chip ${verCls(verTxt(a))}">${esc(verTxt(a).split(/[ (—-]/)[0])}</span>` : a.badge ? badgeHTML(a) : '';
     if (temPagina(a)) { const v = a.val || {}, nt = v.notaFinal != null ? nf(v.notaFinal, 1) : null;
       return `<div class="acard an-linha ${stCls(a.status)}" data-id="${esc(a.id)}"><button class="an-row" data-pg>${logoHTML(a.ticker)}<span class="an-m"><b>${esc(a.ticker)}</b><small>${a.setor && a.setor !== '—' ? esc(a.setor) : esc(cn(a.classe))}${a.qtd ? ' · você tem' : ' · radar'}</small></span><span class="an-v">${ver}${nt ? `<small>nota ${nt}</small>` : ''}</span><span class="an-seta" aria-hidden="true">›</span></button></div>`; }
     return `<div class="acard ${stCls(a.status)} ${over ? 'over' : ''}" data-id="${esc(a.id)}"><details${abertosCerr.has(a.id) ? ' open' : ''}><summary class="ac-s">${logoHTML(a.ticker)}<div class="ac-m"><b>${esc(a.ticker)}</b><small>${a.setor !== '—' ? esc(a.setor) : esc(cn(a.classe))}${a.qtd ? ' · ' + brl(vAt(a)) : ' · radar'}</small></div><div class="ac-r"><b>${a.nota != null ? 'Nota ' + nf(a.nota, 1) : ''}</b>${ver}</div></summary>
@@ -2585,7 +2593,9 @@ function lista() {
   });
 }
 // Painel do Comitê (dados de carteira_dados.json → a.val)
-const verCls = v => /^COMPRAR/.test(v || '') ? 'ok' : /OBSERVA|QUARENT|VENDA/i.test(v || '') ? 'warn' : 'info';
+const verCls = v => /^COMPRAR/.test(v || '') ? 'ok' : /OBSERVA|QUARENT|VENDA|REVIS/i.test(v || '') ? 'warn' : 'info';
+// veredito mostrado: o do motor novo (val.v2) quando existe; senao o antigo
+const verTxt = a => { const m = V2(a), v = m && m.veredito ? m.veredito : (a.val && a.val.veredito) || ''; return String(v).replace(/^MANTER-OBS$/, 'MANTER — OBSERVAÇÃO').replace(/^EM REVISAO/, 'EM REVISÃO'); };
 const pp = v => v == null ? '—' : nf(v * 100, 1) + '%';
 const lis = (t, arr) => (arr = Array.isArray(arr) ? arr : arr ? [arr] : []).length ? `<div class="sm" style="margin-top:6px"><b>${t}</b><ul style="margin:2px 0 0 18px;padding:0">${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
 // Formatação ÚNICA dos números canônicos: topo, linha de resumo e bloco do Comitê usam esta função → não há como divergir.
@@ -2598,13 +2608,52 @@ function F(a) {
     lpa: n(p.lpa), vpa: n(p.vpa), dpa: n(p.dpa), dy: pt(v.dy), roe12: q(p.roe12m), roe5: q(p.roe5a), ke: q(p.ke), g: q(p.g), gIni: q(p.gIni),
     terminal: v.pesoTerminal == null ? '—' : nf(v.pesoTerminal, 0) + '%',
     vp: r(p.vp), dyRec: pt(v.dyRec), dyPago: pt(v.dyPago), cob: v.cobertura == null ? '—' : nf(v.cobertura, 0) + '%', pffo: n(v.pffo, 1), vac: v.vacancia == null ? '—' : nf(v.vacancia, 1) + '%', liq: n(v.liquidezMi, 1),
-    rec: n(p.recMensal, 3), naoRec: n(p.naoRecMensal, 3), pago: n(p.pagoMensal, 3)
+    rec: n(p.recMensal, 3), naoRec: n(p.naoRecMensal, 3), pago: n(p.pagoMensal, 3),
+    ...F2(a, r, q, pt)
   };
+}
+// Campos do motor novo (val.v2), so leitura. Acao: teto, justo, faixa, confianca 0-100. FII: preco de conforto, retorno real implicito, fator.
+function F2(a, r, q, pt) {
+  const m = V2(a), o = { v2: !!m };
+  if (!m) return o;
+  const conf = m.confianca == null ? '—' : (typeof m.confianca === 'number' ? nf(m.confianca, 0) + '/100' : String(m.confianca));
+  o.conf = conf; o.resumoV2 = m.resumo || ''; o.verV2 = m.veredito || '';
+  if (m.tipo === 'acao') {
+    const fx = m.faixa || {};
+    o.tetoV2 = m.emRevisao ? 'em revisão (dado)' : r(m.teto); o.justoV2 = m.emRevisao ? 'em revisão (dado)' : r(m.justo);
+    o.faixa = fx.pessimista == null ? '—' : r(fx.pessimista) + ' · ' + r(fx.base) + ' · ' + r(fx.otimista);
+    o.rImp = m.emRevisao ? '—' : q(m.retornoImplicito); o.keV2 = q(m.ke); o.margemV2 = m.margem == null ? '—' : nf(m.margem * 100, 0) + '%';
+    o.tetoAnt = r(m.tetoAnterior != null ? m.tetoAnterior : a.teto); o.verAnt = m.vereditoAnterior || '';
+  } else {
+    const rr = m.retornoRealImplicito != null ? m.retornoRealImplicito : m.retornoSobrePreco;
+    o.conforto = r(m.precoConforto); o.confFaixa = m.precoConfortoPess == null ? '—' : r(m.precoConfortoPess) + ' · ' + r(m.precoConfortoOtim);
+    o.rImp = q(rr, 2); o.rImpLb = m.retornoRealImplicito != null ? 'Retorno real implícito' : 'Retorno sobre o preço';
+    o.spread = m.spreadLiquidoPp == null ? (m.excessoPp == null ? '—' : nf(m.excessoPp, 1) + ' p.p.') : nf(m.spreadLiquidoPp, 2) + ' p.p.';
+    o.fator = m.travaPvp ? 'travado (P/VP > 1)' : (m.fator == null ? '—' : nf(m.fator, 2) + (m.neutro ? ' (neutro)' : ''));
+  }
+  return o;
+}
+function v2HTML(a) {
+  const m = V2(a); if (!m) return '';
+  const f = F(a), L = [];
+  if (m.tipo === 'acao') {
+    L.push(`<div class="sm"><b>Preço-teto (motor novo):</b> ${f.tetoV2} · valor justo ${f.justoV2} · faixa (pessimista · base · otimista) ${f.faixa} · margem ${f.margemV2} · confiança ${f.conf}</div>`);
+    L.push(`<div class="sm">Retorno que o preço de hoje promete ${f.rImp} · retorno exigido (Ke) ${f.keV2}${m.g != null ? ' · g (nominal) ' + nf(m.g * 100, 1) + '%' : ''}${m.roeSustentavel != null ? ' · ROE sustentável ' + nf(m.roeSustentavel * 100, 1) + '%' : ''}</div>`);
+    if (m.emRevisao) L.push(`<div class="sm" style="color:var(--warn)">Em revisão: o dado ainda não foi confirmado; o motor dá metade do peso até o Comitê aprovar.</div>`);
+    if (m.motivosConfianca && m.motivosConfianca.length) L.push(`<div class="sm mut">Por que essa confiança: ${esc(m.motivosConfianca.join('; '))}</div>`);
+  } else {
+    L.push(`<div class="sm"><b>Preço de conforto:</b> ${f.conforto} (faixa ${f.confFaixa}) · ${f.rImpLb} ${f.rImp} · sobra sobre o Tesouro IPCA+ líquido ${f.spread} · fator no aporte ${f.fator} · confiança ${f.conf}</div>`);
+    if (m.travaPvp) L.push(`<div class="sm" style="color:var(--warn)">${esc(m.trava || 'P/VP acima de 1,00: não recebe aporte (regra do dono).')}</div>`);
+    if (m.neutro && m.motivoNeutro) L.push(`<div class="sm mut">Neutro: ${esc(m.motivoNeutro)}</div>`);
+    if (m.notaProForma) L.push(`<div class="sm mut">${esc(m.notaProForma)}</div>`);
+  }
+  if (m.resumo) L.push(`<div class="sm mut">${esc(m.resumo)}</div>`);
+  return `<div style="margin:6px 0;padding:8px 10px;border-radius:10px;background:var(--card2)">${L.join('')}</div>`;
 }
 function valHTML(a) {
   const v = a.val; if (!v) return '';
   if (a.radar) return `<details style="margin-top:6px" open><summary class="sm">Radar anticíclico ${badgeHTML(a)}</summary><div class="sm" style="margin-top:6px">${v.tese ? `<b>Parecer:</b> ${esc(v.tese)}` : ''}${v.cri ? `<br><b>Composição/risco:</b> ${esc(v.cri)}` : ''}${v.fontes ? `<br><span class="mut">Fontes: ${esc(v.fontes)}</span>` : ''}${v.motivos && v.motivos.length ? `<br><span style="color:var(--warn)">${esc(v.motivos.join('; '))}</span>` : ''}</div></details>`;
-  const ver = v.veredito ? `<span class="chip ${verCls(v.veredito)}">${esc(v.veredito)}</span>` : '';
+  const ver = verTxt(a) ? `<span class="chip ${verCls(verTxt(a))}">${esc(verTxt(a))}</span>` : '';
   const crit = v.criterios ? `<div class="sm" style="margin-top:6px"><b>Diagrama do Cerrado — ${v.pontos}/${v.criterios.length}</b><div style="columns:2;column-gap:12px;margin-top:2px">${v.criterios.map(c => `<div style="color:var(${c.ok ? '--ok' : '--mut'})">${c.ok ? '✔' : '✕'} ${esc(c.c)}</div>`).join('')}</div></div>` : '';
   let nums = '';
   if (isAcao(a)) {
@@ -2623,6 +2672,8 @@ function valHTML(a) {
   } else {
     nums = `<div class="sm">${esc(v.info || '')}${v.investido != null ? ` · investido ${brl(v.investido)} → saldo ${brl(v.saldo)}` : ''}</div>`;
   }
+  if (V2(a) && isFII(a)) nums = nums.replace(/<div class="sm"><b>Valor justo \(Gordon[\s\S]*?<\/div>/, '');   // Gordon bruto fora da tela (recomendação do 04 e do 06)
+  if (V2(a)) nums = v2HTML(a) + `<details style="margin-top:4px"><summary class="sm mut">Método anterior (só consulta)</summary><div style="margin-top:4px">${nums}</div></details>`;
   return `<details style="margin-top:6px"><summary class="sm">Valuation do Comitê ${ver}</summary>
     <div style="margin-top:6px">${v.alertaDados ? `<div class="sm" style="color:var(--bad);margin-bottom:6px"><b>⚠ Dado defasado:</b> ${esc(v.alertaDados)}</div>` : ''}${v.naoConfirmado ? `<div class="sm mut" style="margin-bottom:6px">⚠ Dados não confirmados em RI/CVM (fonte: ${esc(v.fontes || 'secundária')}). Confirmar antes de comprar.</div>` : ''}${nums}${v.tese ? `<div class="sm" style="margin-top:6px"><b>Tese:</b> ${esc(v.tese)}</div>` : ''}${lis('Catalisadores', v.catalisadores)}${lis('Riscos', v.riscos)}${buffettHTML(v)}${crit}
     ${v.motivos && v.motivos.length ? `<div class="sm" style="margin-top:6px;color:var(--warn)">Por que não comprar agora: ${esc(v.motivos.join('; '))}</div>` : ''}${v.obs ? `<div class="sm" style="margin-top:4px;color:var(--warn)">${esc(v.obs)}</div>` : ''}</div></details>`;

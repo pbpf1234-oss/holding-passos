@@ -427,4 +427,7 @@ O 06 citou SAPR4 R$ 381, KLBN4 R$ 193 e BBAS3 R$ 60 como se fossem o motor **atu
 - **Não confirmado:** data de recebimento dos fundamentos na CVM (§10.2, item 3); o valor real da regra do 06 "uma cota ou 1/3 do passo"; tetos de concentração dentro da classe (§10.1, item 3c); o efeito em `carteira_dados.json` se um dia a `qtd` de LVBI11 sair da lista.
 - **Para o Esquadro conferir (sem usar meu código):** (1) contagem 12/15 e a tabela de sensibilidade, rodando o `valuation_v2.js` do 03 com prêmios 0,03/0,04/0,05 e janelas 7/10 (saída em pasta temporária); (2) a curva irr: `g = clamp((r(P) − 9,76%)/(r(T) − 9,76%), 0,10, 1)` com `r(P) = g_nominal + (r₀ − g_nominal) × P₀/P`; (3) `git show <commit>:carteira_dados.json` de cada data da tabela (a) e o retorno das compras até 30/12; (4) as compras de SAPR4/KLBN4/BBAS3 da tabela do §10.4.
 
+## 11. Nota de 02/01/2027 (publicação do motor)
+O motor publicado (`motor_aporte.js`, ver `41_antes_depois_aporte.md`) tem **fallback global**: sem `val.v2` válido em NENHUM ativo o plano é idêntico ao do v1 (`motor_aporte_v1.js`); com v2 ligado, o ativo de `val.v2` inválido (NaN/nulo) **não volta ao v1**: recebe g = piso 0,10, confiança mínima (cf 0,5) e qualidade pura (decisão do CEO, 02/01/2027; nunca pesa mais que válido no piso). Onde este parecer diz que "sem `inp.v2` o plano é idêntico", vale para o protótipo `motor_v2.js` com `inp.v2` ausente, igual ao critério global acima.
+
 ## FIM DO PARECER

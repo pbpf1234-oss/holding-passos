@@ -106,3 +106,17 @@ test('[V2-15] BBAS3: o teto sustentavel fica na faixa do 02 (R$ 13 a 15) quando 
   // forma fechada do 02 (lucro residual de estagio unico): 32,61 x (0,095 - 0,03) / (0,15 - 0,03) = 17,66
   near(32.61 * (0.095 - 0.03) / (0.15 - 0.03), 17.66, 0.01);
 });
+
+test('[V2-16] terminal do lucro residual: soma direta de 5.000 anos de lucro residual bate com o valor terminal (convencao: lucro = ROE x PL do FIM do ano, igual ao FCFE)', () => {
+  for (const o of [{ vpa: 10, roeY: 0.2, roeT: 0.2, ke: 0.15, gi: 0.04, g: 0.04 }, { vpa: 32.61, roeY: 0.059, roeT: 0.104, ke: 0.1579, gi: 0.03, g: 0.03 }]) {
+    const r = M.livro(o); let B = r.linhas[9].plFim, pv = 0;
+    for (let t = 11; t <= 5000; t++) { const ni = o.roeT * B * (1 + o.g), ri = ni - o.ke * B; pv += ri / Math.pow(1 + o.ke, t - 10); B *= 1 + o.g; }
+    // RI do ano N+1 = B_N x (ROE x (1+g) - Ke): o (1+g) ja esta no lucro; Ke incide sobre o PL do INICIO do ano
+    const fechada = r.linhas[9].plFim * (o.roeT * (1 + o.g) - o.ke) / (o.ke - o.g);
+    near(pv, fechada, 1e-6);
+  }
+});
+
+test('[V2-17] tetos dos que usam lucro residual (bancos, seguradoras, holding) = mesmo valor pelo caminho do fluxo (nenhum fica subavaliado no terminal)', () => {
+  for (const t of ['BBAS3', 'BBDC3', 'ITSA4', 'BBSE3', 'PSSA3']) { const a = V2.out.find(x => x.t === t); near(a.memoria.justo, a.memoria.riValor, 1e-7, t); }
+});

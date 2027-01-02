@@ -15,7 +15,9 @@ const MACRO = {
   selic: 0.1375, irRendaFixa: 0.15, prefixado2035: 0.139
 };
 MACRO.rfNominal = (1 + MACRO.ntnbReal) * (1 + MACRO.ipcaLongo) - 1;   // real -> nominal: Ke e g do valuation sao NOMINAIS
-const PREMIO = +(process.argv[2] || 0.04), JANELA = +(process.argv[3] || 10);
+// argumentos de linha de comando so valem quando este arquivo roda sozinho (como modulo, process.argv pertence a quem chamou: era o caminho do carteira_dados.json e virava NaN)
+const CLI = require.main === module;
+const PREMIO = CLI && process.argv[2] !== undefined && isFinite(+process.argv[2]) ? +process.argv[2] : 0.04, JANELA = CLI && process.argv[3] !== undefined && isFinite(+process.argv[3]) ? +process.argv[3] : 10;
 const KE_MIN = 0.135, KE_MAX = 0.18;
 const TIPO = { KLBN4: 'commodity', VALE3: 'commodity', PETR4: 'commodity', BBAS3: 'banco', BBDC3: 'banco', ITSA4: 'holding', PSSA3: 'seguradora', BBSE3: 'seguradora', CMIG4: 'eletrica', EGIE3: 'eletrica', ALUP4: 'eletrica', SAPR4: 'saneamento', WEGE3: 'industria', ABEV3: 'consumo', FLRY3: 'saude' };
 const PERFIL = { KLBN4: 'ciclica', VALE3: 'ciclica', PETR4: 'ciclica', BBAS3: 'ciclica', CMIG4: 'pagadora', ABEV3: 'pagadora', BBDC3: 'pagadora', EGIE3: 'pagadora', FLRY3: 'pagadora', PSSA3: 'pagadora', BBSE3: 'pagadora', SAPR4: 'pagadora', WEGE3: 'crescimento', ITSA4: 'crescimento', ALUP4: 'crescimento' };
@@ -102,7 +104,9 @@ function calcular(a, cur, opc = {}) {
   conf = Math.max(0, conf);
   const notaV2 = nota17(a, preco, maxC), mot = [];
   if (notaV2 < 7) mot.push('nota<7'); if (perfil !== 'crescimento' && !SEM_BAZIN_NO_TETO.has(t) && bazin != null && preco > bazin) mot.push('>Bazin'); if (preco > maxC) mot.push('>DCF-margem'); if (a.status && a.status !== 'Saudável') mot.push('status');
-  const verV2 = DPA_EM_REVISAO.has(t) ? 'EM REVISAO (dado)' : mot.length ? (notaV2 >= 7 ? 'MANTER' : 'MANTER-OBS') : 'COMPRAR';
+  const tetoOk = isFinite(teto) && teto > 0;
+  // COMPRAR so com teto numerico e cotacao <= teto; sem teto numerico = SEM TETO (nunca COMPRAR)
+  const verV2 = !tetoOk ? 'SEM TETO' : DPA_EM_REVISAO.has(t) ? 'EM REVISAO (dado)' : (mot.length || preco > teto) ? (notaV2 >= 7 ? 'MANTER' : 'MANTER-OBS') : 'COMPRAR';
   const gSust = M.gSustentavel(roeS, payNorm);
   return { t, tipo, perfil, moat, preco, ke_atual: a.ke, ke_v2: ke, adj: { rfNominal: MACRO.rfNominal, premio: opc.premio != null ? opc.premio : PREMIO, setor: ADJ_SETOR[tipo], alav: adjAlav, divLiqEbitda: dle },
     roe12, roeNorm, roeP25, roeP75, payNorm, roeS, roeSfinal, roeT, gi, g, gSustentavel: gSust, gSustAlerta: gSust != null && g > gSust + 0.005, projecaoIndividual: !!ov,
@@ -115,7 +119,7 @@ function calcular(a, cur, opc = {}) {
 const out = P.acoes.map(a => calcular(a, C.ativos.find(x => x.ticker === a.ticker)));
 if (require.main === module) {
   fs.mkdirSync(path.join(R, 'saida'), { recursive: true });
-  fs.writeFileSync(path.join(R, 'saida', 'valuation_v2_acoes_p' + PREMIO + '_j' + JANELA + '.json'), JSON.stringify({ geradoEm: new Date().toISOString(), macro: MACRO, premio: PREMIO, janela: JANELA, parametros: M.PARAMETROS, acoes: out.map(o => ({ ...o, memoria: undefined })) }, null, 1));
+  fs.writeFileSync(path.join(R, 'saida', 'valuation_v2_acoes_p' + PREMIO + '_j' + JANELA + '.json'), JSON.stringify({ geradoEm: new Date().toISOString(), macro: MACRO, taxas: 'Ke e g NOMINAIS (g inclui inflacao); NTN-B real convertida por (1+real)x(1+IPCA)-1', premio: PREMIO, janela: JANELA, parametros: M.PARAMETROS, acoes: out.map(o => ({ ...o, memoria: undefined })) }, null, 1));
   if (PREMIO === 0.04 && JANELA === 10) fs.writeFileSync(path.join(R, 'saida', 'memoria_calculo_v2.json'), JSON.stringify(out.map(o => ({ t: o.t, ke: o.ke_v2, vpa: o.vpa, ...o.memoria, margemAtual: o.margemAtual, auditoria: o.auditoria })), null, 1));
   const f = (x, d = 2) => x == null ? '-' : (+x).toFixed(d);
   for (const o of out) console.log([o.t, o.perfil, 'ke ' + f(o.ke_v2 * 100, 1), 'roeS/T ' + f(o.roeS * 100, 1) + '/' + f(o.roeT * 100, 1), 'DCFatual ' + f(o.dcfAtual), 'v2 [' + f(o.vPess) + ' ' + f(o.vBase) + ' ' + f(o.vOtim) + ']', 'marg ' + f(o.margemV2, 2), 'teto ' + f(o.tetoAtual) + '>' + f(o.tetoV2), 'P/teto ' + f(o.precoSobreTetoV2), o.verAtual + '>' + o.verV2, 'conf ' + o.conf, 'VT ' + f(o.pesoVt * 100, 0) + '%', o.auditoria.length ? 'AUD:' + o.auditoria.length : ''].join(' | '));

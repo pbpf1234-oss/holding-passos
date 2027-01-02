@@ -77,3 +77,24 @@ Executou em memória o valuation_v2.js (gravações desligadas), validou a curva
 - **Curva irr:** monotônica não crescente (prova algébrica); amostras BBDC3 0,89, ITSA4 0,59, CMIG4 0,41 batem com a tabela. Os 3 em revisão ficam no piso (não testam a função). Não repetiu a varredura 3.311 × 11 do Prumo.
 - **10.2(a):** os 5 retratos existem (03/12, 10/12, 17/12, 21/12 e o commit de 28/12 com data-base 26/12 — defasagem a explicitar). Os retornos históricos até 30/12 **não foram conferidos** (exigiriam reconstruir a carteira de compras em cada retrato).
 - **10.4:** valores de SAPR4/KLBN4/BBAS3 compatíveis com cotas inteiras × preço; a seleção e os pesos do motor **não foram reproduzidos** de forma independente.
+
+## Conferência do motor de aporte v2 (41_antes_depois_aporte.md), recebida em 02/01/2027 de manhã
+Sem executar o motor nem os testes do Prumo (caminho independente).
+1. **Curva g:** x = ln(P/T) ÷ max(0,10; ln(J/T)); g = exp(−ln4·x) até x = 1; depois max(0,10; 0,25·exp(−ln4·(x−1))). Exemplo T = 10, J = 40: P = 10 → 1; 20 → 0,5; 40 → 0,25; 160 → piso 0,10. Confere e é monotônica não crescente.
+2. **Em revisão:** com os campos reais, 11 das 12 ações com dado dão g = 0,10 e ITSA4 ≈ 0,668 (mediana 0,10). Multiplicadores g × confiança × revisão: SAPR4 0,035; KLBN4 0,03875; BBAS3 0,0325. A regra × 0,5 confere.
+3. **R$ 5.000 normal:** ações R$ 1.679,61; FIIs R$ 1.070,09; Internacional R$ 1.358,21; RF R$ 758,56; BTC R$ 144,37 = R$ 5.010,84 (o motor investe aporte + caixa existente de R$ 10,84; explicar sempre). SAPR4 72,27 → 19,71; KNRI11 158,50 → 0; entram PMLL11 100,24 e JURO11 93,55. Não recalculou a alocação fina (exigiria portar o waterfill/última gota).
+4. **Estrito R$ 50.000:** nenhuma das 15 ações abaixo do teto v2 → nenhuma ação elegível. Compras não acionárias R$ 33.517,93; sobra R$ 16.492,91 (fecha com os R$ 50.010,84). Travas conferem: FIIs no limite da banda de 27%, Internacional 20/12/68, Tesouro IPCA+ 2040 no teto de 10%, BTC na meta de 3%. A sobra é consequência das travas, não dinheiro perdido.
+5. **Sem val.v2:** plano semanticamente idêntico ao v1 quando nenhum ativo tem val.v2 válido.
+
+**Divergência de contrato:** "val.v2 inválido cai no comportamento anterior daquele ativo" só vale se TODOS forem inválidos (v2Auto é global). Num caso misto, o ativo inválido recebe g = mediana, confiança padrão 0,75 e qualidade pura — não o peso v1. Os testes de NaN não cobrem o caso misto. Sugere documentar o fallback global ou proteger por ativo.
+
+**Nota do CEO:** hoje todos os 34 ativos têm val.v2 válido (conferido no carteira_dados.json), então o caso misto não ocorre no plano publicado; pedido ao Prumo corrigir o texto e acrescentar o teste do caso misto.
+
+## Reconferência da versão gravada (val.v2.memoria), 02/01/2027 de manhã — pedida pelo 06
+Amostra confere: PV dos 10 fluxos + PV do valor terminal = justo; VT = fluxo terminal ÷ (Ke − g), descontado 10 anos.
+- BBDC3: fluxo terminal 3,1014; VT 25,24; VP VT 5,83 + VP fluxos 9,28 = justo 15,11; teto 12,09.
+- PETR4: fluxo 4,0435; VT 29,98; 6,80 + 21,70 = 28,50; teto 19,95; faixa 12,48/28,50/37,84.
+- WEGE3: fluxo 1,9139; VT 16,96; 4,09 + 7,31 = 11,40; teto 9,69.
+- CMIG4: fluxo 1,5192; VT 12,21; 2,91 + 6,18 = 9,09; teto 7,27.
+
+Convenção coerente: lucro = ROE × PL do fim; reinvestimento = PL fim − PL início; FCFE = lucro − reinvestimento; Ke nominal. No terminal, lucro(N+1) = ROE × B_N × (1 + g) e Ke remunera B_N, logo RI(N+1) = B_N × (ROE(1 + g) − Ke), como o 03 corrigiu; paridade com o FCFE conceitualmente correta. **O erro do item 3 fica resolvido.** (O Esquadro datou a mensagem 04/02/2027 por engano; recebida em 02/01/2027.)

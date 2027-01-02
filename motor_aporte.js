@@ -1,3 +1,13 @@
+/* motor_aporte.js (v2, 02/01/2027; Prumo; ordem do dono). O motor anterior esta em motor_aporte_v1.js (volta atras: copiar v1 por cima).
+ * REGRAS DO v2 (fallback GLOBAL: ligam so se ALGUM ativo traz val.v2 valido; se nenhum traz, o plano e IDENTICO ao do v1. Com v2 ligado, ativo com val.v2 invalido/NaN = g no PISO 0,10, conf minima 0,5, qualidade pura: nunca pesa mais que valido no piso; nao volta ao v1 so para ele):
+ *  - peso = qualidade PURA^3 (sem P/L, P/VP nem preco-valor, para nao contar preco duas vezes) x fator de risco do consenso x oportunidade x g(preco) x confianca do dado (acoes) | x fator de spread (FIIs)
+ *  - g(preco) das acoes: 1 ate o teto, 0,25 no preco justo, piso 0,10, monotonica e <= 1 (nunca premio); dado em revisao ou sem preco justo = g neutro = MEDIANA do g das acoes com dado (nunca 1,0)
+ *  - acao EM REVISAO (val.v2.revisao): teto 0 e peso x0,5
+ *  - FII: val.v2.fator (0,30 a 1,00; Papel e neutros ja vem do card 04) x trava suave de P/VP do Tijolo; abaixo do teto = P/VP <= 1 e spread >= 1 p.p.
+ * CONTRATO val.v2 (gravado por valuation_v2_aplicar.js, card 03/04):
+ *   acoes: { teto, justo, conf (0-100 = minimo entre as confiancas do 03 e do 02), revisao (bool) }   FIIs: { fator (0,30-1), spreadLiquidoPp ou spreadPP (p.p. sobre a NTN-B liquida; Papel nao traz), neutro (bool) }   qualquer: { fora (bool) }
+ * Modo estrito (so abaixo do teto) + ultima gota (25/12/2026): o que nao couber em acao abaixo do teto vai para as outras classes/Tesouro/BTC dentro das travas.
+ */
 'use strict';
 /* motor_aporte.js - Motor de Aporte POS-APORTE em CASCATA (fonte unica de verdade; usado pelo app.js e pela simulacao do dia 25).
  *
@@ -69,7 +79,12 @@
     const V = a => (a.val && typeof a.val === 'object') ? a.val : {};
     const nfOf = a => { const v = V(a).notaFinal; return v != null ? +v : null; };
     const tipo = a => a.tipoF || (a.setor === 'Papel' ? 'Papel' : 'Tijolo');
-    const ativos = inp.ativos.filter(a => !(a.radar && !(px(a) > 0)) || true);
+    const v2Of = a => (a.val && typeof a.val === 'object' && a.val.v2 && typeof a.val.v2 === 'object') ? a.val.v2 : null;
+    const v2RevOf = m => !!(m && (m.emRevisao != null ? m.emRevisao : m.revisao));
+    const v2Valido = a => { const m = v2Of(a); return !!m && (a.classe === 'acoes' ? (v2RevOf(m) || (+m.teto > 0 && +m.justo > 0)) : a.classe === 'fiis' ? (m.neutro === true || +m.fator > 0) : false); };   // val.v2 NaN/nulo = dado invalido: o ativo cai no comportamento anterior
+    const v2Auto = !inp.v2 && inp.ativos.some(a => v2Valido(a));   // v2 automatico: so liga se algum ativo traz val.v2 valido (sem val.v2 = motor anterior)
+    const foraV2 = a => { const m = v2Of(a); return !!(m && m.fora) || (a.ticker === 'LVBI11' && !(a.qtd > 0)); };   // LVBI11 (fundido no HGLG11) fica fora
+    const ativos = (v2Auto ? inp.ativos.filter(a => !foraV2(a)).map(a => { const m = v2Of(a); return (a.classe === 'acoes' && v2Valido(a)) ? Object.assign({}, a, { teto: v2RevOf(m) ? 0 : +m.teto, justo: +m.justo > 0 ? +m.justo : a.justo }) : a; }) : inp.ativos).filter(a => !(a.radar && !(px(a) > 0)) || true);
     const T = ativos.reduce((s, a) => s + vAt(a), 0);
     const caixa = ativos.filter(a => a.classe === 'caixa').reduce((s, a) => s + vAt(a), 0);
     const Tn = T + A, investivel = A + caixa;
@@ -86,6 +101,56 @@
     const capAx = a => tetoPct(a) / 100 * Tn;
     const fixo = a => V(a).pesoFixo > 0;
     const emCotas = a => LOTE[a.classe] || (a.classe === 'etfs' && a.moeda !== 'USD');   // B3 so vende cota inteira
+    // ===== V2 (Prumo 02/01/2027) =====
+    const V2 = inp.v2 || (v2Auto ? { piso: 0.10, revMult: 0.5, auto: true } : null);
+    const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+    const LAM = Math.log(4), GPISO = V2 && V2.piso != null ? V2.piso : 0.10;
+    const metaA = a => { if (V2 && V2.auto) { const m = v2Of(a); return (m && v2Valido(a)) ? { conf: m.confianca != null ? m.confianca : m.conf, revisao: v2RevOf(m), ok: true } : { ok: false }; } return ((V2 && V2.acoes) || {})[a.ticker] || {}; };
+    function gAcaoBruto(a) {   // null = sem preco justo utilizavel (revisao, DCF invalido, sem teto): neutro pela mediana
+      const p = px(a), T = +a.teto, J = +a.justo;
+      if (metaA(a).revisao || (V2.auto && !metaA(a).ok) || !(p > 0) || !(T > 0) || !(J > T) || V(a).dcfValido === false) return null;
+      if (p <= T) return 1;
+      if (V2.curva === 'irr') { const m = metaA(a); if (m.irr0 == null || m.neutroIrr) return null;   // PETR4 (janela) e SAPR4 (revisao) ficam neutros
+        const gN = +m.gN || 0, rOf = P => gN + Math.max(0, m.irr0 - gN) * m.p0 / P, rT = rOf(T), h = +m.h;   // retorno implicito ao preco P (Gordon: r = g + (r0-g)*P0/P)
+        if (!(rT > h)) return null;
+        return Math.max(GPISO, Math.min(1, (rOf(p) - h) / (rT - h))); }   // 1 no teto, cai com o retorno implicito, piso 0,10 quando o retorno encosta na NTN-B liquida
+      const x = Math.log(p / T) / Math.max(0.10, Math.log(J / T));   // 0 no teto, 1 no preco justo
+      if (x <= 1) return Math.exp(-LAM * x);
+      if (V2.curva === 'pj') { const Je = T * Math.exp(Math.max(0.10, Math.log(J / T))); return Math.max(GPISO, 0.25 * Math.pow(Je / p, Math.log(0.25 / GPISO) / Math.log(2))); }   // acima do justo: decai com P/J (0,25 no justo, piso em 2x o justo)
+      return Math.max(GPISO, 0.25 * Math.exp(-LAM * (x - 1)));
+    }
+    let medG = null;
+    const medianaG = () => { if (medG == null) { const v = ativos.filter(a => a.classe === 'acoes').map(gAcaoBruto).filter(x => x != null).sort((p, q) => p - q); medG = v.length ? (v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2) : 1; } return medG; };
+    const pvpTij = a => { const pv = V(a).pvp != null ? +V(a).pvp : null; return (pv == null || pv <= 1) ? 1 : Math.max(GPISO, Math.exp(-LAM * (pv - 1) / 0.15)); };
+    const fiiMemo = {};
+    function fFii(a) {   // { f, spread, motivo }
+      if (fiiMemo[a.id]) return fiiMemo[a.id];
+      const F = (V2 && V2.fiis) || {}, t = a.ticker, p = px(a); let r;
+      if (V2 && V2.auto) { const m = v2Valido(a) ? v2Of(a) : null; r = (!m || m.neutro || !(+m.fator > 0)) ? { f: 1, spread: null, motivo: 'neutro (sem dado oficial suficiente)' } : { f: clamp(+m.fator, 0.30, 1), spread: (m.spreadPP != null ? +m.spreadPP : m.spreadLiquidoPp != null ? +m.spreadLiquidoPp : null) != null ? (m.spreadPP != null ? +m.spreadPP : +m.spreadLiquidoPp) / 100 : null, motivo: 'fator de spread do card 04' }; }
+      else if ((F.neutros || []).indexOf(t) >= 0) r = { f: 1, spread: null, motivo: 'neutro (sem dado oficial suficiente)' };
+      else if (F.papel && F.papel[t] != null) r = { f: +F.papel[t], spread: null, motivo: 'Papel: fator do card 04 (excesso sobre a NTN-B nominal liquida)' };
+      else {
+        const rec = V(a).premissas && V(a).premissas.recMensal != null ? +V(a).premissas.recMensal : null;
+        if (!(rec > 0) || !(p > 0)) r = { f: 1, spread: null, motivo: 'sem recorrente: neutro' };
+        else {
+          const y = rec * 12 / p, g = (F.gPorFii && F.gPorFii[t] != null) ? +F.gPorFii[t] : (F.gFixo != null ? +F.gFixo : 0.015), ret = (y * (1 + g) + g + 1) / (1 + (F.ipca != null ? F.ipca : 0.04)) - 1, sp = ret - (F.ntnbLiqReal != null ? F.ntnbLiqReal : 0.0555);
+          r = { f: clamp(0.30 + 0.70 * (sp * 100 + 1) / 3, 0.30, 1), spread: sp, retorno: ret, motivo: 'spread liquido de ' + (sp * 100).toFixed(1).replace('.', ',') + ' p.p. sobre a NTN-B liquida' };
+        }
+      }
+      r.f = Math.min(1, r.f) * pvpTij(a); return (fiiMemo[a.id] = r);
+    }
+    const gAcao = a => { if (V2 && V2.semG) return 1; if (V2 && V2.auto && !metaA(a).ok) return GPISO;   // val.v2 invalido com v2 ligado: g = piso (decisao do CEO 02/01/2027)
+      const b = gAcaoBruto(a); return b == null ? Math.min(1, medianaG()) : Math.min(1, b); };
+    const cfAcao = a => { if (V2 && V2.auto && !metaA(a).ok) return 0.5;   // invalido: confianca minima (nunca pesa mais que valido no piso)
+      const c = metaA(a).conf; return c != null ? 0.5 + 0.5 * clamp(+c, 0, 100) / 100 : 0.75; };
+    const nbPura = a => { const p = V(a).buffett && V(a).buffett.pilares; if (!p) return null; const k = ['competencia', 'moat', 'roe_roic', 'ownerEarnings', 'gestao'].map(x => +p[x]).filter(isFinite); return k.length === 5 ? k.reduce((q, x) => q + x, 0) / 5 : null; };
+    const qPuraOf = a => {   // qualidade SEM preco (Cerrado sem 16/17 nas acoes e sem P/VP nos FIIs; Buffett sem precoValor)
+      const cr = V(a).criterios; if (!Array.isArray(cr) || !cr.length) return qOf(a);
+      if (a.classe === 'acoes') { const k = cr.filter(c => !/^P\/L|^Preco <=|^Pre.o <=/i.test(c.c)), n = k.length ? k.filter(c => c.ok).length / k.length * 10 : qOf(a), b = nbPura(a); return b != null ? (b + n) / 2 : n; }
+      const k = cr.filter(c => !/^P\/VP/i.test(c.c)); return k.length ? k.filter(c => c.ok).length / k.length * 13 : qOf(a);
+    };
+    const qualW = a => Math.pow(V2 ? qPuraOf(a) : qOf(a), 3);
+    const pMult = a => !V2 ? 1 : a.classe === 'acoes' ? gAcao(a) * cfAcao(a) * (V2.revMult != null && metaA(a).revisao ? V2.revMult : 1) : a.classe === 'fiis' ? fFii(a).f : 1;
     const fRisco = a => Math.min(1, Math.max(0.05, tetoPct(a) / capAPct));
     // GRADUAL: ativo em oportunidade (acao/FII) compra no maximo a metade do espaco ate o teto por aporte; o resto fica para a proxima rodada
     // o passo nunca fica abaixo do que o ativo ja compraria sem oportunidade (a oportunidade so acrescenta, nao tira)
@@ -152,7 +217,7 @@
       return { ok: r.length === 0, n1ok: r.length === 0, reasons: r };
     }
     // Nivel 1 (Abaixo do Teto) x Nivel 2 (Qualidade Plausivel)
-    const abaixoTeto = a => a.classe === 'acoes' ? (a.teto > 0 && px(a) <= a.teto + 1e-9) : a.classe === 'fiis' ? ((V(a).pvp != null && +V(a).pvp <= 1.0) || (a.teto > 0 && px(a) <= a.teto + 1e-9)) : true;
+    const abaixoTeto = a => (V2 && a.classe === 'fiis') ? ((V(a).pvp != null && +V(a).pvp <= 1.0) && (fFii(a).spread == null || fFii(a).spread >= 0.01)) : a.classe === 'acoes' ? (a.teto > 0 && px(a) <= a.teto + 1e-9) : a.classe === 'fiis' ? ((V(a).pvp != null && +V(a).pvp <= 1.0) || (a.teto > 0 && px(a) <= a.teto + 1e-9)) : true;
     const nivelDe = a => abaixoTeto(a) ? 1 : 2;
 
     // ---------- water-fill continuo (pesos, teto por ativo e por setor) ----------
@@ -217,13 +282,13 @@
     }
 
     function pesosNivel(elig, nivel) {
-      // pesos por Nota Final (FIIs: normalizados por grupo Tijolo 70 / Papel 30); nivel 2 penaliza a distancia acima do teto
+      // pesos = qualidade^3 (Buffett+Cerrado; NAO a Nota Final) x fator de risco do consenso x oportunidade (x fator de preco no v2). FIIs normalizados por grupo Tijolo 70 / Papel 30. O 'nivel' (1/2) e so rotulo: nao muda o peso
       const out = [];
       if (elig.length && elig[0].classe === 'fiis') {
-        const bw = a => Math.pow(qOf(a), 3) * fRisco(a) * opMult(a);
+        const bw = a => qualW(a) * fRisco(a) * opMult(a) * pMult(a);
         const sg = {}; for (const a of elig) sg[tipo(a)] = (sg[tipo(a)] || 0) + bw(a);
         for (const a of elig) out.push({ a, w: (bw(a) / sg[tipo(a)]) * (PCT_GRUPO[tipo(a)] || 30) });
-      } else if (elig.length && elig[0].classe === 'acoes') for (const a of elig) out.push({ a, w: Math.pow(qOf(a), 3) * fRisco(a) * opMult(a) });
+      } else if (elig.length && elig[0].classe === 'acoes') for (const a of elig) out.push({ a, w: qualW(a) * fRisco(a) * opMult(a) * pMult(a) });
       else if (elig.length && elig[0].classe === 'etfs' && elig.some(fixo)) for (const a of elig) out.push({ a, w: +V(a).pesoFixo || 0 });
       else if (elig.length && elig[0].classe === 'etfs') for (const a of elig) out.push({ a, w: (V(a).pesoAnticiclico != null && +V(a).pesoAnticiclico > 0 ? +V(a).pesoAnticiclico : (+a.score > 0 ? +a.score : 1)) * fRisco(a) });
       else for (const a of elig) out.push({ a, w: (V(a).pesoRF != null ? +V(a).pesoRF : 1) * fRisco(a) });
@@ -318,7 +383,7 @@
         return !(a.classe === 'etfs' && temFixo && !fixo(a));
       });
       const desvio = id => ((clsVal[id] || 0) + compras_classe(id)) / Tn * 100 - byId[id].meta;   // negativo = abaixo da meta
-      const prio = a => fixo(a) ? -((ctx.bv[a.id] || 0) / (+V(a).pesoFixo || 1)) : qOf(a) * fRisco(a) * opMult(a);
+      const prio = a => fixo(a) ? -((ctx.bv[a.id] || 0) / (+V(a).pesoFixo || 1)) : V2 ? qualW(a) * fRisco(a) * opMult(a) * pMult(a) : qOf(a) * fRisco(a) * opMult(a);
       let resto = investivel - Object.values(compras).reduce((s, c) => s + c.valor, 0);
       for (let g = 0; g < 2000 && resto > 0.005; g++) {
         let best = null;
@@ -416,6 +481,7 @@
       if (opOn && acima.length && abaixo.length) auditoria.origemOportunidade = 'O dinheiro da oportunidade sai da folga das classes que ficam abaixo da meta, mas dentro da banda (' + abaixo.map(b => nm(b.id) + ' ' + F1(b.posPct) + '% (meta ' + b.meta + '%)').join(', ') + '); ' + acima.map(nm).join(' e ') + (acima.length > 1 ? ' passam' : ' passa') + ' da meta, sem passar do maximo da banda.'; }
     if (auditoria.origemOportunidade) notas.push(auditoria.origemOportunidade);
     const sem = ['acoes', 'fiis', 'etfs'].filter(id => rank[id] && !rank[id].some(x => x.ok)); sem.forEach(id => notas.push((byId[id] || {}).nome + ': nenhum ativo elegivel.'));
+    if (V2) auditoria.v2 = ativos.filter(a => a.classe === 'acoes' || a.classe === 'fiis').map(a => a.classe === 'acoes' ? { ticker: a.ticker, g: +gAcao(a).toFixed(4), neutro: gAcaoBruto(a) == null, conf: metaA(a).conf == null ? null : metaA(a).conf, cf: +cfAcao(a).toFixed(3), q: +qPuraOf(a).toFixed(2), mult: +pMult(a).toFixed(4) } : { ticker: a.ticker, f: +fFii(a).f.toFixed(4), spreadPP: fFii(a).spread == null ? null : +(fFii(a).spread * 100).toFixed(2), q: +qPuraOf(a).toFixed(2), mult: +pMult(a).toFixed(4) });
     auditoria.modo = inp.estrito ? 'estrito' : 'cascata';
     return { A, T, Tn, caixa, investivel, cl, compras: lista, rank, notas, sobra: sobraFinal, gasto, auditoria };
   }

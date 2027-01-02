@@ -298,3 +298,10 @@ $tabela | ForEach-Object {
   $(if ($_.bazin) { '{0:N2}' -f $_.bazin } else { '-' }), $(if ($_.graham) { '{0:N2}' -f $_.graham } else { '-' }), $_.teto, $_.nota, $_.ver
 }
 'Gerado: ' + $outPath
+
+# ---------------- val.v2 (motor novo, 02/01/2027): so ACRESCENTA val.v2; nenhum campo antigo muda ----------------
+$nodeExe = Get-Command node -ErrorAction SilentlyContinue
+if ($nodeExe) {
+  & $nodeExe.Source (Join-Path $PSScriptRoot 'valuation_v2_aplicar.js') $outPath
+  if ($LASTEXITCODE -ne 0) { throw 'valuation_v2_aplicar.js falhou (val.v2 nao gravado)' }
+} else { throw 'node nao encontrado: val.v2 nao gravado' }

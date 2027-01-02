@@ -27,7 +27,7 @@ comprando bons ativos a preços com margem de segurança e reinvestindo os prove
   abaixo da meta. Venda apenas por perda de fundamento (ver `01_POLICY.md`).
 - Caixa e proventos em trânsito não têm meta: são munição para o próximo aporte.
 - **Nota Final (ações)** = 0,30·Buffett + 0,25·Cerrado(17, escala 0–10) + 0,20·Valuation(DCF/Graham) + 0,15·Bazin recorrente + 0,10·Fórmula Mágica.
-  **Peso-Alvo na Classe** = Nota Final ÷ Σ notas do grupo × % do grupo na classe; **Peso-Alvo na Carteira** = Peso-Alvo na Classe × meta da classe.
+  A Nota Final é exibida, mas **o peso no aporte vem do motor** (decisão de 02/01/2027, achado do Prumo/06): peso = qualidade³ × fator de risco do `consenso` × curva de preço do motor novo (× fator de spread nos FIIs); a fórmula antiga "Peso-Alvo = Nota Final ÷ Σ notas" não é usada pelo código e fica só como referência até o Comitê decidir.
 - **Postura de gestor:** para TODO ativo da carteira e do radar (saldo R$ 0,00) os especialistas entregam recomendação convicta
   ("CHEGOU A HORA DE COMPRAR [TICKER] PORQUE..." ou "AGUARDAR [TICKER] PORQUE..."), com composição (ex.: % CDI × % IPCA nos FIIs de papel),
   gatilho do ciclo de juros e potencial de colheita na virada do ciclo.
@@ -104,7 +104,15 @@ Cada especialista roda no **seu próprio card/terminal** (contexto isolado, sem 
 o que **não foi confirmado**, recomendação convicta ("CHEGOU A HORA DE COMPRAR [TICKER] PORQUE..." / "AGUARDAR [TICKER] PORQUE...") e termina com um bloco
 ```json (lido por `aplicar_pareceres.ps1`) e a linha `## FIM DO PARECER`.
 
-### Margem de segurança dinâmica do DCF (ações) — o motor decide
+### Motor novo de precificação (no ar desde 02/01/2027, com o sim do dono: "Vamos botar pro app aí um novo motor")
+Pasta da revisão: `pareceres/revisao_metodologia_2027-01/` (40 = plano, 30b = memória de cálculo, 31 = FIIs, 33/41 = motor de aporte, 35 = Esquadro, 36 = 06).
+- **Ações:** `valuation_v2_motor.js` (método por setor: FCFE/lucro residual, ROE sustentável, faixa pessimista/base/otimista sempre em ordem, confiança 0–100) → `valuation_v2_aplicar.js` grava `val.v2` no `carteira_dados.json` no fim do `valuation.ps1`. Ke = NTN-B real do dia × IPCA longo + prêmio + ajustes, faixa 13,5%–18%; g nominal ≤ 4%. Teto v2 = justo × (1 − margem). COMPRAR só com teto numérico e preço ≤ teto. BBAS3, KLBN4, SAPR4 = **EM REVISÃO** (peso × 0,5 no aporte até o Comitê).
+- **FIIs:** `fiis_v2.js` + `fiis_v2_aplicar.js`: preço de conforto (retorno real líquido da NTN-B + 2 p.p.), retorno real implícito, fator de spread 0,30–1,00 (neutro 1,00 quando o recorrente é incerto). **Trava P/VP > 1,00 do Papel intacta.** O Gordon bruto saiu da tela.
+- **Aporte:** `motor_aporte.js` lê `val.v2` (curva de preço monotônica, piso 0,10; qualidade pura; fator dos FIIs; LVBI11 fora); sem `val.v2` válido em nenhum ativo = comportamento do `motor_aporte_v1.js` (cópia do motor anterior: **voltar atrás = copiar o v1 por cima**). Metas, bandas, 10%/ativo (MUND11 e Tesouro 2032 isentos), 15%/setor, Papel ≤ 40% e última gota: sem mudança.
+- Os campos antigos (`teto`, `dcf`, `precoMaxCompra`, Bazin, Graham) continuam calculados pelo `valuation.ps1` e conferidos pelo `validar_dados.ps1`; o app mostra o antigo só em "Método anterior".
+- Registro de mudanças de premissa: `governanca/mudancas.jsonl` (quem, fonte, antes → depois, motivo, impacto).
+
+### Margem de segurança dinâmica do DCF (ações) — método anterior, ainda calculado
 10% se Nota Buffett ≥ 8,5 **e** moat Forte · 15% se Nota 7,0–8,4 (moat não Fraco) · 25% se cíclica · 20% nos demais (sem moat / nota < 7).
 Preço máximo = DCF × (1 − margem). O piso de 20% continua valendo para FIIs. Limites rígidos: Ke 0,13–0,15; g ≤ 0,04; `gIni` < ROE 12m.
 
@@ -129,7 +137,7 @@ Carrega o PATH explicitamente (Machine+User+MinGit/Git/node) e roda em **duas et
 Depois do `valuation.ps1` e **antes de qualquer commit**, rodar `powershell -NoProfile -ExecutionPolicy Bypass -File validar_dados.ps1`.
 Ele recalcula de forma independente os 15 ativos de ações e os 11 FIIs e compara com `premissas.json`, `carteira_dados.json` e o relatório:
 ticker exato da custódia (KLBN4/SAPR4/ALUP4, **nunca units** KLBN11/SAPR11/ALUP11), LPA 12m, VPA, P/L = preço/LPA, P/VP = preço/VPA,
-Graham = √(22,5×LPA×VPA), Bazin = DPA ÷ DY mínimo (6% perene / 8% cíclica), preço máximo = DCF × (1 − margem dinâmica), teto = min(Bazin, DCF × 0,80),
+Graham = √(22,5×LPA×VPA), Bazin = DPA ÷ DY mínimo (6% perene / 8% cíclica), preço máximo = DCF × (1 − margem dinâmica), teto = min(Bazin, DCF × 0,80) (método anterior; o teto do motor novo está em `val.v2`),
 **ROE 12m (= LPA/VPA) separado do ROE médio 5 anos (`roe5a`)**, nota/checklist do Cerrado, veredito, e as tabelas e o texto do relatório.
 - Saída `ZERO DIVERGENCIAS` (exit 0) é condição para publicar. Qualquer divergência → corrigir a **fonte** (premissas/motor), nunca "ajustar o número na mão".
 - `validar_dados.ps1 -Tabelas` imprime as tabelas markdown canônicas: **colar no relatório em vez de digitar números**.
