@@ -186,9 +186,12 @@
   //   linhas[].dy12m = soma bruta por acao dos ultimos 12 meses (historico oficial; so se a cobertura alcanca 12 meses) / cotacao de hoje; linhas[].yocDetalhe = yield on cost (so para o toque).
   //   Sem cotacao ou sem historico = null (nunca estimar). Percentuais com 4 casas.
   // a janela [lim12, hoje] tem dado OFICIAL em todos os anos que toca? (sem isso o DY de 12 meses fica "sem dado", nunca estimado)
-  function janelaCoberta(cobertura, hist, p, lim12, hoje) {
-    const hp = hist[p] || [], ok = cobertura[p] && Array.isArray(cobertura[p].anosOk) ? cobertura[p].anosOk : null;
-    if (ok) { if (!hp.length) return false; for (let y = +lim12.slice(0, 4); y <= +hoje.slice(0, 4); y++) if (!ok.includes(y)) return false; return true; }
+  const monitorado = lv => !!(lv && Array.isArray(lv.linhas) && lv.linhas.some(l => l && l.chave));
+  // anoMonitorado (virada de ano, 01/01/2027): o ano corrente conta como coberto quando o robo de proventos monitora em tempo real
+  // (livro com eventos do proventos_eventos.json). Sem isso, em janeiro nenhum ativo tinha "ano com dado oficial" e o DY ia a zero.
+  function janelaCoberta(cobertura, hist, p, lim12, hoje, anoMonitorado) {
+    const hp = hist[p] || [], ok = cobertura[p] && Array.isArray(cobertura[p].anosOk) ? cobertura[p].anosOk : null, yHoje = +hoje.slice(0, 4);
+    if (ok) { if (!hp.length) return false; for (let y = +lim12.slice(0, 4); y <= yHoje; y++) if (!ok.includes(y) && !(anoMonitorado && y === yHoje && ok.includes(y - 1))) return false; return true; }
     const cobAno = hp.length ? (cobertura[p] && ehDia(cobertura[p].desde) ? +cobertura[p].desde.slice(0, 4) : Math.min(...hp.map(x => x.ano))) : null;
     return cobAno != null && cobAno + '-01-01' <= lim12;
   }
@@ -315,7 +318,7 @@
       // DY dos ultimos 12 meses (historico oficial, so se a cobertura alcanca 12 meses) e yield on cost (so para o toque)
       const lim12 = somaDias(hoje, -365), hp = hist[p] || [];
       let dy12m = null, dy12mExtra = null, dy12mBase = null;
-      const cobre = janelaCoberta(cobertura, hist, p, lim12, hoje); // todo ano da janela precisa ter dado oficial
+      const cobre = janelaCoberta(cobertura, hist, p, lim12, hoje, monitorado(livro)); // todo ano da janela precisa ter dado oficial
       if (ch && cobre) {
         // JANELA POR DATA-COM (convencao do DY; conferido contra RI/Status Invest/Investidor10): sem data-com usa a data da aprovacao (marcada aproximada), sem as duas o pagamento
         const jan = hp.filter(x => x.dc > lim12 && x.dc <= hoje), semAj = jan.some(x => x.vUso == null), so = jan.filter(x => !x.extra).reduce((s2, x) => s2 + (x.vUso || 0), 0), ex = jan.filter(x => x.extra).reduce((s2, x) => s2 + (x.vUso || 0), 0);
@@ -407,7 +410,7 @@
       // ancora: a lista oficial da B3 (so 2026 marcado oficial) prova que cobre o inicio da janela se traz evento com data-com ate 45 dias antes dele
       const okAnos = cobertura[t] && Array.isArray(cobertura[t].anosOk) ? cobertura[t].anosOk : [];
       const ancora = okAnos.includes(+hoje.slice(0, 4)) && hp.some(x => x.dc <= lim12 && x.dc > somaDias(lim12, -45));
-      if (!janelaCoberta(cobertura, hist, t, lim12, hoje) && !ancora) { semDado.push({ papel: t, classe: a.classe, motivo: hp.length ? 'histórico oficial não cobre todos os anos da janela' : 'sem histórico oficial de proventos' }); continue; }
+      if (!janelaCoberta(cobertura, hist, t, lim12, hoje, monitorado(livro)) && !ancora) { semDado.push({ papel: t, classe: a.classe, motivo: hp.length ? 'histórico oficial não cobre todos os anos da janela' : 'sem histórico oficial de proventos' }); continue; }
       const jan = hp.filter(dentro);
       if (jan.some(x => x.vUso == null)) { semDado.push({ papel: t, classe: a.classe, motivo: 'evento da janela sem valor ajustado' }); continue; }
       const ord = jan.filter(x => !x.extra), ext = jan.filter(x => x.extra);

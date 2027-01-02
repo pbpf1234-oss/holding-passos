@@ -19,3 +19,14 @@ test('[RC-04] sem cotas na data-com: nada a receber; sem posicao: sem texto', ()
   assert.match(P.textoReceber({ ticker: 'X11', tipo: 'RENDIMENTO', valor: 1, dataCom: '2026-12-30' }, { ticker: 'X11', qtd: 2, classe: 'fiis' }, [{ papel: 'X11', data: '2026-12-31', qtd: 2 }], '2027-01-02'), /nada a receber/);
   assert.equal(P.textoReceber({ ticker: 'X11', valor: 1 }, { ticker: 'X11', qtd: 0 }, [], '2027-01-02'), null);
 });
+
+test('[RC-05] virada de ano: DY da carteira nao zera em 1o de janeiro (ano corrente coberto pelo robo em tempo real)', () => {
+  const C = require('../proventos_carteira.js'), PH = require('../proventos_historico.json'), pe = require('../proventos_eventos.json'), d = require('../carteira_dados.json');
+  const pos = d.ativos.map(a => ({ ticker: a.ticker, classe: a.classe, moeda: a.moeda || 'BRL', qtd: +a.qtd || 0, pm: +a.pm || 0 }));
+  const LV = C.montar({ eventos: pe.eventos, movimentos: d.movimentos, creditos: d.proventosB3 || [], ativos: pos, hoje: '2027-01-01' });
+  const cot = Object.fromEntries(d.ativos.filter(a => a.preco > 0).map(a => [a.ticker, a.preco]));
+  const D31 = C.dyCarteira(LV, { historico: PH, hoje: '2026-12-31', ativos: pos, movimentos: d.movimentos, cotacoes: cot });
+  const D01 = C.dyCarteira(LV, { historico: PH, hoje: '2027-01-01', ativos: pos, movimentos: d.movimentos, cotacoes: cot });
+  assert.ok(D31.carteira.dy > 0 && D01.carteira.dy > 0, 'DY nao pode zerar na virada');
+  assert.equal(D01.semDado.length, D31.semDado.length);
+});
