@@ -102,7 +102,12 @@ test('[DY-09] FII recorrente: so fundos com cobertura oficial, limitada a 100%, 
 });
 
 test('[DY-10] base real: FIIs batem com a conta de referencia; KLBN4 zero confirmado; PETR4 sem o extraordinario; SAPR4 sem JCP do 1S26', () => {
-  const P = require('../premissas.json'), pe = require('../proventos_eventos.json'), d = require('../carteira_dados.json'), h = require('../proventos_historico.json'), conf = require('../proventos_dy_confirmacoes.json'), aj = require('../oportunidade_ajustes.json');
+  const P0 = require('../premissas.json'), pe = require('../proventos_eventos.json'), d0 = require('../carteira_dados.json'), h = require('../proventos_historico.json'), conf = require('../proventos_dy_confirmacoes.json'), aj = require('../oportunidade_ajustes.json');
+  // Conta de referencia = carteira de HOJE (29/12/2026). Compras/vendas lancadas depois (ex.: 30/12) mudam a posicao real
+  // e nao podem quebrar este teste (ele trava o robo de proventos): tira os movimentos posteriores e a quantidade deles.
+  const depois = {}; for (const m of P0.movimentos) if (m.data > HOJE) depois[m.papel] = (depois[m.papel] || 0) + (+m.qtd || 0);
+  const P = { ...P0, movimentos: P0.movimentos.filter(m => m.data <= HOJE) };
+  const d = { ...d0, ativos: d0.ativos.map(a => (depois[a.ticker] ? { ...a, qtd: Math.round((a.qtd - depois[a.ticker]) * 1e8) / 1e8 } : a)) };
   const lv = C.montar({ eventos: pe.eventos, movimentos: P.movimentos, creditos: P.proventosB3, ativos: d.ativos, hoje: HOJE });
   const cot = {}; for (const a of d.ativos) if (a.preco > 0) cot[a.ticker] = a.preco;  // preco-base (teste nao depende do cotacoes.json do dia)
   const r = C.dyCarteira(lv, { historico: h, hoje: HOJE, ativos: d.ativos, movimentos: P.movimentos, cotacoes: cot, fx: d.fx, confirmacoes: conf });
