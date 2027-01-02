@@ -259,7 +259,9 @@
 
     const porClasse = {};
     for (const cl of CLASSES) {
-      const conj = new Set([...ok].filter(p => ativoDe[p] && ativoDe[p].classe === cl)); if (!conj.size) continue;
+      // papel incorporado (ex.: LVBI11 -> HGLG11) ja saiu da carteira mas fez parte da classe do destino; sem ele a classe conta o valor recebido como ganho
+      const classeDoGrupo = p => (ativoDe[p] && ativoDe[p].classe) || (grupos[raizDe(p)] || []).map(q => ativoDe[q] && ativoDe[q].classe).find(Boolean) || null;
+      const conj = new Set([...ok].filter(p => classeDoGrupo(p) === cl)); if (!conj.size) continue;
       const g = serieDe(conj); if (g.s < 0) continue;
       const cA = corta(g.cota), cSA = corta(g.cotaSem), iA = acum(corta(g.F)), pA = acum(corta(g.D)), vA = corta(g.V), k0 = Math.max(0, g.s - s);
       porClasse[cl] = { inicio: dias[g.s], cota: cA.map(r6), cotaSem: cSA.map(r6), ganhoSem: vA.map((v, k) => r2(v - iA[k])), valor: vA.map(r2), investido: iA.map(r2), proventosAcum: pA.map(r2), ganho: vA.map((v, k) => r2(v + pA[k] - iA[k])),
