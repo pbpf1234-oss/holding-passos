@@ -25,8 +25,9 @@ test('[RC-05] virada de ano: DY da carteira nao zera em 1o de janeiro (ano corre
   const pos = d.ativos.map(a => ({ ticker: a.ticker, classe: a.classe, moeda: a.moeda || 'BRL', qtd: +a.qtd || 0, pm: +a.pm || 0 }));
   const LV = C.montar({ eventos: pe.eventos, movimentos: d.movimentos, creditos: d.proventosB3 || [], ativos: pos, hoje: '2027-01-01' });
   const cot = Object.fromEntries(d.ativos.filter(a => a.preco > 0).map(a => [a.ticker, a.preco]));
-  const D31 = C.dyCarteira(LV, { historico: PH, hoje: '2026-12-31', ativos: pos, movimentos: d.movimentos, cotacoes: cot });
-  const D01 = C.dyCarteira(LV, { historico: PH, hoje: '2027-01-01', ativos: pos, movimentos: d.movimentos, cotacoes: cot });
+  let conf = null; try { conf = require('../proventos_dy_confirmacoes.json'); } catch (e) { conf = null; } // o app usa as confirmacoes oficiais
+  const D31 = C.dyCarteira(LV, { historico: PH, hoje: '2026-12-31', ativos: pos, movimentos: d.movimentos, cotacoes: cot, confirmacoes: conf });
+  const D01 = C.dyCarteira(LV, { historico: PH, hoje: '2027-01-01', ativos: pos, movimentos: d.movimentos, cotacoes: cot, confirmacoes: conf });
   assert.ok(D31.carteira.dy > 0 && D01.carteira.dy > 0, 'DY nao pode zerar na virada');
   assert.equal(D01.semDado.length, D31.semDado.length);
 });
