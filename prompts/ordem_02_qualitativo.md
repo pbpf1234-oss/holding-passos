@@ -41,3 +41,7 @@ Refaça seu parecer (mesmo formato, json final completo das 15 ações, com `con
 1. **Núcleo de alta qualidade (Nota qualitativa >= 8,0)**: ITSA4, PSSA3, BBSE3, EGIE3, WEGE3, ABEV3 devem levar ~75-80% do bloco Ações BR. Confirme (ou desminta com evidência) que cada um merece estar no núcleo; se algum não merece, diga qual e por quê.
 2. **Demais ações** (KLBN4, SAPR4, ALUP4, FLRY3, BBDC3, CMIG4, VALE3, BBAS3, PETR4): **não ficam em zero**. Dê a cada uma um `tetoExposicaoPct` entre **2% e 4%** conforme o risco real (cíclica, estatal/governança, alavancagem pós-investimento, ciclo de PDD...), com racional humano. Só use Quarentena se houver risco real de quebra/fraude (e então justifique com fato).
 3. Os tetos do núcleo e dos demais devem ser coerentes: núcleo 5-8%, demais 2-4%.
+
+
+## Regras vigentes (ordem do dono, 02/01/2027)
+Leia antes de trabalhar: `especialistas/REGRAS_VIGENTES.md` (já vale × em estudo; método por setor). Regra em estudo não muda recomendação, teto nem aporte até o Comitê e o sim do dono. No início do parecer, diga em 2 ou 3 linhas o que muda no seu trabalho.

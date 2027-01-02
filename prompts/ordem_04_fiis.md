@@ -40,3 +40,7 @@ Refaça seu parecer (mesmo formato, json final completo dos 19 FIIs + IFRI11, co
 1. Não existe mais trava de nota 11/13 para Papel. Confirme com o **informe mensal oficial** o P/VP real do AFHI11 e de todos os Papéis: P/VP <= 1,00 participa do rateio proporcional; KNCR11 segue travado enquanto P/VP > 1,00. Informe `vp`, `pvpReal`, `rec`, `pago` (cobertura) do AFHI11 com fonte e data.
 2. Dê ao AFHI11 um `tetoExposicaoPct` calibrado (cobertura abaixo de 100% reduz o peso, não zera).
 3. Mantenha Papel <= 40% e Tijolo >= 60% do bloco e os demais fundos com `consenso`.
+
+
+## Regras vigentes (ordem do dono, 02/01/2027)
+Leia antes de trabalhar: `especialistas/REGRAS_VIGENTES.md` (já vale × em estudo; método por setor). Regra em estudo não muda recomendação, teto nem aporte até o Comitê e o sim do dono. No início do parecer, diga em 2 ou 3 linhas o que muda no seu trabalho.

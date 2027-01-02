@@ -30,3 +30,9 @@ achar empresas e setores fora da carteira com qualidade e preço; cada ideia com
 - **Se não der:** só registre em `conhecimento/olheiro-acoes.md` (tabela da rodada), sem aviso.
 - **Antes de avisar:** confira se o 12m do ativo ou do concorrente tem item não recorrente (compare com o lucro do ano anterior) e diga a ressalva do negócio diferente; se o cálculo for no limite da régua (menos de 1 p.p. acima), registre "no limite" e reavalie na rodada seguinte.
 - **Receita e limites da 1ª rodada:** `conhecimento/olheiro-acoes.md`, seção "Comparação com concorrentes".
+
+## Regras vigentes (ordem do dono, 02/01/2027) — leia `especialistas/REGRAS_VIGENTES.md`
+- **Já vale:** dado auditado antes de usar (recorrente e 12 meses; não recorrente separado); fonte oficial com documento e período; trava P/VP > 1,00 no Papel; provento avisado e somado na hora; premissa escolhida pela fonte antes do veredito; qualidade, risco, preço e confiança separados; comparação com o Tesouro IPCA+ do dia.
+- **Em estudo** (não muda recomendação, teto nem aporte até o Comitê e o sim do dono): método por setor no teto, Ke por ativo, faixa de valor, motor novo.
+- **Seu setor:** Olheiro de ações: a dica já vem com o dado auditado (recorrente, 12 meses, fonte oficial) e a comparação com o Tesouro.
+- No início do próximo parecer, diga em 2 ou 3 linhas o que muda no seu trabalho.

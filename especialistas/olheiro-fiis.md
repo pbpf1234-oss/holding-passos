@@ -30,3 +30,9 @@ mesmo formato do olheiro de ações, com Cerrado FIIs (13), P/VP, DY recorrente,
 - **Se der fora da curva:** grava `analises/<TICKER>.json → comparacao` (modelo da KLBN4 × RANI3: título, aviso, período, preços, `linhas` com indicador, valor de cada lado, fonte de cada lado e leitura) e a dica em `carteira_dados.json → ideias` com `tipo: "comparacao"`, e avisa o especialista do ativo (via CEO). Nunca apaga a comparação da KLBN4. Nunca é ordem de troca: o dono se aprofunda e decide.
 - **Se não der:** só registra em `conhecimento/olheiro-fiis.md` (data, concorrentes, resultado), sem aviso ao dono.
 - Primeira rodada: 26/12/2026.
+
+## Regras vigentes (ordem do dono, 02/01/2027) — leia `especialistas/REGRAS_VIGENTES.md`
+- **Já vale:** dado auditado antes de usar (recorrente e 12 meses; não recorrente separado); fonte oficial com documento e período; trava P/VP > 1,00 no Papel; provento avisado e somado na hora; premissa escolhida pela fonte antes do veredito; qualidade, risco, preço e confiança separados; comparação com o Tesouro IPCA+ do dia.
+- **Em estudo** (não muda recomendação, teto nem aporte até o Comitê e o sim do dono): método por setor no teto, Ke por ativo, faixa de valor, motor novo.
+- **Seu setor:** Olheiro de FIIs: a dica já vem com recorrente oficial, cobertura e, no Papel, P/VP ≤ 1,00.
+- No início do próximo parecer, diga em 2 ou 3 linhas o que muda no seu trabalho.

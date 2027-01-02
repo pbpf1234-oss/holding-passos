@@ -53,3 +53,7 @@ Na rodada anterior você manteve LPA/VPA/DPA de KLBN4 e SAPR4 como "NÃO CONFIRM
 2. Preço atual da PN com data e fonte.
 3. Se confirmar, grave os valores corrigidos no json; se **não** conseguir confirmar após buscar, escreva "NÃO CONFIRMADO após N buscas (fontes tentadas: ...)" e mantenha. Nunca invente número.
 Reescreva o parecer completo (json final das 15 ações, com `consenso`).
+
+
+## Regras vigentes (ordem do dono, 02/01/2027)
+Leia antes de trabalhar: `especialistas/REGRAS_VIGENTES.md` (já vale × em estudo; método por setor). Regra em estudo não muda recomendação, teto nem aporte até o Comitê e o sim do dono. No início do parecer, diga em 2 ou 3 linhas o que muda no seu trabalho.

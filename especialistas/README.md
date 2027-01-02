@@ -113,3 +113,6 @@ Pesquisa na internet: cada especialista pesquisa o próprio setor (fonte primár
 | BTC | Cripto | Bitcoin | Bloco |
 
 Olheiros (Farol e Bussola) ficam fora da tabela: o trabalho deles é achar o que está passando.
+
+## Regras vigentes (02/01/2027)
+Como a casa age daqui para frente (já vale × em estudo, método por setor): **`especialistas/REGRAS_VIGENTES.md`** (fonte única; cada papel aponta para ela).

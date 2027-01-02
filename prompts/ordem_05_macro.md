@@ -32,3 +32,7 @@ Preco dos ETFs: GPUS11/GOLD11/MUND11 em R$ (fechamento da B3); SPHQ e VOO em US$
 **Leia primeiro `prompts/regra_suprema_consenso.md`** e obedeça: nada de guilhotinas. Pesquise de novo na web (NÃO copie parecer antigo) e sobrescreva seu parecer.
 Tarefas desta rodada: (1) acompanhar GPUS11, GOLD11 e MUND11 (pesos fixos 20/12/68, sem `pesoAnticiclico` e sem propor mudança);
 (2) estratégia anticíclica de Renda Fixa (Tesouro IPCA+ longo / Selic / secundário AAA com FGC) e Bitcoin (único cripto, 3%); (3) no json de `etfs` traga só os 3 da B3.
+
+
+## Regras vigentes (ordem do dono, 02/01/2027)
+Leia antes de trabalhar: `especialistas/REGRAS_VIGENTES.md` (já vale × em estudo; método por setor). Regra em estudo não muda recomendação, teto nem aporte até o Comitê e o sim do dono. No início do parecer, diga em 2 ou 3 linhas o que muda no seu trabalho.
