@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # dispara o robo de proventos na hora quando aparece aviso de provento novo
 
 concurrency:
   group: resultados
@@ -58,3 +59,16 @@ jobs:
         env:
           RESULTADOS_FASE: final
         run: bash resultados_salvar.sh
+
+      - name: Aviso de provento novo -> roda o robo de proventos na hora (dono, 01/01/2027: "anunciou, tem que atualizar nos proventos")
+        if: ${{ always() && github.event.inputs.simulacao != '1' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INICIO: ${{ github.sha }}
+        run: |
+          git fetch -q origin main && git show "$INICIO:resultados.json" > /tmp/res_antes.json 2>/dev/null || echo '{"itens":[]}' > /tmp/res_antes.json
+          git show origin/main:resultados.json > /tmp/res_depois.json
+          n=$(node -e 'const a=new Set((require("/tmp/res_antes.json").itens||[]).map(x=>x.id));console.log((require("/tmp/res_depois.json").itens||[]).filter(x=>x.tipo==="provento"&&!a.has(x.id)).length)')
+          echo "avisos de provento novos: $n"
+          if [ "$n" -gt 0 ]; then gh workflow run proventos.yml --ref main && echo "robo de proventos disparado"; fi

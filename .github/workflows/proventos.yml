@@ -58,3 +58,10 @@ jobs:
         env:
           PROVENTOS_FASE: final
         run: bash proventos_salvar.sh
+
+      - name: Alarme - robo de proventos falhou (ninguem ficava sabendo; 31/12/2026 a 02/01/2027 parado por teste)
+        if: ${{ failure() && github.event.inputs.simulacao != '1' }}
+        run: |
+          curl -s -m 20 -H "Title: Holding PP - robo de proventos falhou" -H "Priority: high" -H "Tags: warning" \
+            -d "A rodada de proventos falhou (testes ou coleta). Proventos novos podem nao aparecer no app ate corrigir. Detalhes: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            "https://ntfy.sh/${NTFY_TOPIC:-holding-paulo-passos-9842}" > /dev/null || true
