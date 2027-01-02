@@ -100,6 +100,10 @@
       const p = px(a), T = +a.teto, J = +a.justo;
       if (metaA(a).revisao || !(p > 0) || !(T > 0) || !(J > T) || V(a).dcfValido === false) return null;
       if (p <= T) return 1;
+      if (V2.curva === 'irr') { const m = metaA(a); if (m.irr0 == null || m.neutroIrr) return null;   // PETR4 (janela) e SAPR4 (revisao) ficam neutros
+        const gN = +m.gN || 0, rOf = P => gN + Math.max(0, m.irr0 - gN) * m.p0 / P, rT = rOf(T), h = +m.h;   // retorno implicito ao preco P (Gordon: r = g + (r0-g)*P0/P)
+        if (!(rT > h)) return null;
+        return Math.max(GPISO, Math.min(1, (rOf(p) - h) / (rT - h))); }   // 1 no teto, cai com o retorno implicito, piso 0,10 quando o retorno encosta na NTN-B liquida
       const x = Math.log(p / T) / Math.max(0.10, Math.log(J / T));   // 0 no teto, 1 no preco justo
       if (x <= 1) return Math.exp(-LAM * x);
       if (V2.curva === 'pj') { const Je = T * Math.exp(Math.max(0.10, Math.log(J / T))); return Math.max(GPISO, 0.25 * Math.pow(Je / p, Math.log(0.25 / GPISO) / Math.log(2))); }   // acima do justo: decai com P/J (0,25 no justo, piso em 2x o justo)
@@ -133,7 +137,7 @@
       const k = cr.filter(c => !/^P\/VP/i.test(c.c)); return k.length ? k.filter(c => c.ok).length / k.length * 13 : qOf(a);
     };
     const qualW = a => Math.pow(V2 ? qPuraOf(a) : qOf(a), 3);
-    const pMult = a => !V2 ? 1 : a.classe === 'acoes' ? gAcao(a) * cfAcao(a) : a.classe === 'fiis' ? fFii(a).f : 1;
+    const pMult = a => !V2 ? 1 : a.classe === 'acoes' ? gAcao(a) * cfAcao(a) * (V2.revMult != null && metaA(a).revisao ? V2.revMult : 1) : a.classe === 'fiis' ? fFii(a).f : 1;
     const fRisco = a => Math.min(1, Math.max(0.05, tetoPct(a) / capAPct));
     // GRADUAL: ativo em oportunidade (acao/FII) compra no maximo a metade do espaco ate o teto por aporte; o resto fica para a proxima rodada
     // o passo nunca fica abaixo do que o ativo ja compraria sem oportunidade (a oportunidade so acrescenta, nao tira)

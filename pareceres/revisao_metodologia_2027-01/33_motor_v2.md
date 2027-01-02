@@ -287,4 +287,144 @@ Como o livro de proventos trata hoje: `qtdEm(movimentos, 'HGLG11', '2026-12-30')
 
 Arquivos (fora do commit, exceto `motor_v2.js`): `saida/revisao_2027-01_prumo/v2/` → `patch2.js`, `sim_v2.js`, `test_g.js`, `frag.js`, `sim_v2_out.json`; `motor_v2.js` na raiz do repositório.
 
+## 10. Rodada 2 (pedidos do 06 em `36_advogado.md`, 02/01/2027): assimetria, teste histórico, LVBI11 e ativos em revisão
+
+Só PROPOSTA e SIMULAÇÃO. Nenhum arquivo de produção alterado; o `motor_v2.js` ganhou duas chaves opcionais (`inp.v2.curva = 'irr'` e `inp.v2.revMult`), desligadas por padrão (o teste "sem `inp.v2` = motor atual" continua verdadeiro). Scripts: `saida/revisao_2027-01_prumo/v2/` (`sim3.js`, `hist.js`, `hist2.js`, `sec10.js`).
+
+### 10.1 Teste de assimetria: o método v2 é pessimista; ele é freio, não seletor
+
+**Contagem.** Com as cotações de hoje e o valor base do 03, **12 das 15 ações** estão acima do justo (abaixo: BBDC3, SAPR4 e BBAS3; as duas últimas com dado em revisão). O 06 contou 13 de 15 (87%): a diferença é o BBAS3, cujo valor base numérico do arquivo do 03 fica acima da cotação, mas que o próprio 03 publica como "em estudo". **Pelo arquivo: 80% (12/15); pela regra do 06 (BBAS3 fora): 87%.** O limiar proposto pelo 06 ("mais de 80%") fica exatamente na fronteira pelo arquivo.
+
+**Sensibilidade (refiz o `valuation_v2.js` do 03 em cópia, só lendo o repositório; os arquivos de sensibilidade de `saida/` tinham sido apagados; o caso 4,0 p.p./10 anos reproduz o arquivo que está lá: vBase, tetoV2 e irr iguais nas 15 ações):**
+
+| Prêmio | Janela | Ações acima do justo | Acima do teto | Retorno implícito mediano | Ke mediano | Com retorno < NTN-B líq. (9,76%) |
+|---|---|---|---|---|---|---|
+| 3,0% | 7 anos | 11 de 15 | 12 de 15 | 12,9% | 14,7% | 4 |
+| 3,0% | 10 anos | 12 de 15 | 13 de 15 | 11,7% | 14,7% | 4 |
+| 4,0% | 7 anos | 11 de 15 | 14 de 15 | 12,9% | 15,7% | 4 |
+| 4,0% | 10 anos | 12 de 15 | 15 de 15 | 11,7% | 15,7% | 4 |
+| 5,0% | 7 anos | 11 de 15 | 14 de 15 | 13,0% | 16,7% | 4 |
+| 5,0% | 10 anos | 12 de 15 | 15 de 15 | 11,7% | 16,7% | 4 |
+
+**Leitura:** em **todos os seis cenários** 11 a 12 ações ficam acima do justo e 12 a 15 acima do teto; o retorno implícito mediano (11,7% a 13,0%) fica **abaixo do Ke mediano (14,7% a 16,7%) e acima da NTN-B líquida (9,76%)**; 4 ações em todos os cenários (no caso 4,0 p.p. / 10 anos, pelo arquivo do 03: WEGE3 6,7%, ABEV3 9,0%, FLRY3 9,0% e EGIE3 9,7%) prometem menos que a NTN-B líquida; não conferi se são as mesmas nos outros cenários. **Divergência com o 06 §2:** ele lista BBAS3 no lugar de EGIE3; no arquivo, BBAS3 tem retorno implícito de 17,6% (dado em revisão) e EGIE3 de 9,7%; ele cita o 30 §6, que não reconferi linha a linha. Ou seja, o resultado "quase tudo caro" **não depende de prêmio nem de janela**, como o 03 §5 e o 06 já diziam. O que o teste **acrescenta**: a mediana do retorno implícito (11,7% a 13,0%) fica só **0,2 a 1,5 p.p. acima da NTN-B nominal bruta** (11,49%) e 1,9 a 3,2 p.p. acima da líquida (9,76%): o mercado paga à ação **bem menos que os 4,0 p.p. de prêmio** que o método exige. Ou o prêmio exigido está alto, ou o crescimento nominal (g ≤ 4%, crescimento real zero) está baixo, ou o mercado está caro; **as três explicações merecem uma linha escrita do Comitê** (06 §2 item 2).
+
+**Freio ou seletor?** Medi quanto do dinheiro de ações troca de ativo por causa do `g` (distância entre o plano com e sem `g`, em % do dinheiro de ações):
+
+| Aporte | Dinheiro de ações que muda de lugar por causa do `g`: curva x | curva pj | curva irr | HHI compras: sem `g` → x → irr | Núcleo (6): sem `g` → x → irr | Ações com retorno < NTN-B líq. (R$): sem `g` → x → irr |
+|---|---|---|---|---|---|---|
+| R$ 900 | 17,6% | 19,8% | 28,3% | 1.390 → 1.399 → 1.483 | 83,3% → 72,2% → 83,1% | 77 → 92 → 47 |
+| R$ 5.000 | 11,5% | 19,4% | 37,7% | 801 → 800 → 930 | 77,5% → 74,6% → 77,6% | 747 → 595 → 280 |
+| R$ 50.000 | 3,5% | 12,5% | 15,2% | 680 → 678 → 676 | 77,2% → 74,6% → 69,7% | 7.372 → 6.976 → 5.686 |
+
+- **Curva x (a do 33 §1, correção mínima do 06):** é **freio**, não seletor. Em R$ 50 mil só 3,5% do dinheiro de ações muda de lugar por causa do `g`; em R$ 5 mil, 11,5% (cota inteira). Quem ganha é o BBDC3 (o único abaixo do justo); quem perde é o que tem `cf`/qualidade pior. Ele protege (ativo de dado ruim não sobe), mas **não ordena** o universo "acima do justo".
+- **Curva pj:** desloca 12,5% (R$ 50 mil) a 19,8% (R$ 900): já abre gradiente, sem mudar o núcleo.
+- **Curva irr (proposta do 06 §2 item 4, em estudo):** `g = clamp((r(P) − h) / (r(T) − h), 0,10, 1)`, com `h` = NTN-B líquida (9,76%), `r(P)` = retorno implícito ao preço `P` pelo Gordon (`r(P) = g_nominal + (r₀ − g_nominal) × P₀/P`, com `r₀`, `P₀` e `g_nominal` do 03 no preço-base do Comitê) e `r(T)` o retorno no teto. Vale 1 no teto, cai com o retorno implícito e bate no piso 0,10 quando o retorno encosta na NTN-B líquida. **Substitui** a curva de preço acima do justo (não soma). PETR4 (janela) e os três em revisão ficam neutros (mediana). **Monotônica: 3.311 preços × 11 ações (0,5× a 6× o teto), 0 violações, máximo 1,000.** Desloca 15,2% (R$ 50 mil) a 37,7% (R$ 5 mil): **é seletor de verdade**.
+
+**O que a curva irr faz no plano (R$ 5.000 e R$ 50.000, valores em R$ por ação):**
+
+| Ação | Retorno implícito (03) | `g` pela curva irr | 5k: sem `g` | 5k: curva x | 5k: curva irr | 50k: sem `g` | 50k: curva x | 50k: curva irr |
+|---|---|---|---|---|---|---|---|---|
+| SAPR4 | 18,2% | 0,10 | 39 | 26 | 20 | 394 | 381 | 263 |
+| BBDC3 | 17,7% | 0,89 | 129 | 194 | 194 | 1.174 | 1.767 | 1.767 |
+| BBAS3 | 17,6% | 0,10 | 0 | 0 | 0 | 60 | 60 | 45 |
+| ITSA4 | 14,6% | 0,59 | 297 | 310 | 722 | 3.896 | 3.896 | 3.896 |
+| CMIG4 | 13,4% | 0,41 | 54 | 44 | 76 | 577 | 555 | 1.590 |
+| VALE3 | 13,0% | 0,31 | 55 | 55 | 55 | 439 | 384 | 877 |
+| PSSA3 | 12,9% | 0,39 | 123 | 164 | 246 | 1.476 | 1.435 | 2.213 |
+| KLBN4 | 11,7% | 0,10 | 0 | 0 | 0 | 204 | 193 | 136 |
+| PETR4 | 11,2% | 0,10 | 0 | 42 | 0 | 211 | 253 | 168 |
+| ALUP4 | 10,4% | 0,10 | 32 | 21 | 11 | 372 | 351 | 245 |
+| BBSE3 | 10,2% | 0,10 | 188 | 225 | 75 | 2.176 | 2.101 | 1.463 |
+| EGIE3 | 9,7% | 0,10 | 158 | 105 | 26 | 1.444 | 1.392 | 972 |
+| FLRY3 | 9,0% | 0,10 | 65 | 43 | 22 | 759 | 716 | 477 |
+| ABEV3 | 9,0% | 0,10 | 240 | 210 | 90 | 2.615 | 2.315 | 1.683 |
+| WEGE3 | 6,7% | 0,10 | 284 | 236 | 142 | 2.554 | 2.554 | 2.554 |
+
+**Efeitos (5k → 50k):** ações com retorno implícito abaixo da NTN-B líquida: R$ 595 → R$ 280 (5k) e R$ 6.976 → R$ 5.686 (50k) em relação à curva x; HHI das compras **800 → 930 em R$ 5 mil (+16%)** e 678 → 676 em R$ 50 mil; núcleo de 6: 74,6% → 77,6% (5k) e 74,6% → 69,7% (50k): **não perde um terço** (gatilho do 06 §9 não acionado). **Risco de leitura:** em R$ 5 mil o ITSA4 recebe R$ 722 de R$ 1.678 (43% do dinheiro de ações) e o BBDC3 R$ 194; são as duas ações cujo retorno implícito tem a **dúvida de dado mais forte** (ITSA4: holding avaliada por participação, preço do ITUB4 datado, 06 A10; BBDC3: LPA × VPA pendente, 06 §9.3). O retorno implícito só é tão bom quanto o DCF do 03.
+
+**Recomendação (LEVAR AO COMITÊ; decisão de desenho):**
+1. **Adotar o teste de assimetria a cada Comitê** (% de ações acima do justo e mediana do retorno implícito contra a NTN-B líquida; gatilho do 06: > 80% por dois Comitês seguidos). Teste pronto em `sim3.js` (bloco "A. assimetria").
+2. **Dizer no `REGRAS_VIGENTES.md` o que o valuation v2 é no motor:** freio de confiança do dado e régua de convicção; **não seleciona** ação quando a classe inteira está acima do justo; a verba da classe é a meta do dono (06 §2 item 3; concordo).
+3. **Curva irr: manter em estudo, não como substituta da curva x por enquanto.** Ela é a única que seleciona, mas concentra R$ 5 mil em ITSA4 e BBDC3 **antes** do 02 e do 03 fecharem as pendências dessas duas. Proposta de ordem: (a) ligar a curva **x** (freio) quando o Comitê aprovar o v2; (b) rodar a **irr** em paralelo por dois Comitês, mostrando "com/sem" na tela "Por que entrou", e só depois decidir; (c) se adotada, com **teto de concentração de um ativo dentro da classe Ações** (ex.: nenhum ativo passa de 25% do dinheiro de ações no aporte; limite a definir pelo Comitê, **não testei**).
+
+### 10.2 Ponto 9: teste histórico. O que deu, o que não dá
+
+**Em uma linha: o teste histórico completo NÃO dá; o que deu é um teste de estabilidade, não de desempenho.** Motivos, por falta de dado da época:
+1. **A carteira existe desde 02/10/2026 (12 semanas).** Três meses de mercado não validam critério de longo prazo (20+ anos); qualquer diferença de retorno abaixo é ruído.
+2. **Só existe retrato versionado do motor a partir de 01/12/2026** (`git log` de `carteira_dados.json` começa no dia 01/12). De 02/10 a 30/11 **não há** nota, teto, consenso nem premissa da época: só cotações (`historico.json`, desde 25/09) e posições (`movimentos`).
+3. **O motor v2 não pode ser rodado com dado da época:** os tetos/justos v2 (03) e os fatores de FII (04) dependem de fundamentos **com data de entrega** (ITR/DFP por data de recebimento na CVM). **Não confirmei que `fundamentos/<T>.json` preserva a data de recebimento** (o 06 M9 já pedia isso); sem ela, usar o lucro de 2025 para decidir em outubro é viés de antevisão. Por isso o v2 só aparece no teste (b) abaixo, **com a régua de hoje**, e isso **não é** um teste histórico do v2.
+4. **O radar e os ETFs de referência não têm série de cotação** em `historico.json` (15 tickers: XPML11, HGRU11, AFHI11, KNCR11, CDII11, JURO11, IFRI11, VEA, IXC, IAU, XLP, VWO e Tesouro IPCA+ 2035/2045/2050); ficam fora do universo dos replays, que é portanto menor que o de hoje (34 a 35 ativos contra 50).
+5. **Oportunidade desligada** (`oportunidade.json` é de hoje, sem histórico); LVBI11 **fora** (pedido do CEO, item 3), e a fração de 0,73 cota do HGLG11 fora (sem rendimento confirmado).
+
+**(a) Com o retrato que existia (git), só motor atual × proporcional** (datas de 03/12 a 28/12; retorno = variação de preço das compras do dia até 30/12, em R$, **sem proventos** e com dólar do dia; 5 datas × 2 aportes):
+
+| Data (commit) | Aporte | Patrimônio pós | HHI das compras: atual / proporcional | Retorno das compras até 30/12: atual / proporcional | Maiores compras do motor atual |
+|---|---|---|---|---|---|
+| 03/12/2026 (510428c) | R$ 900 | R$ 5.389 | 1.921 / 880 | 0,37% / -0,89% | VOO 394, SPHQ 224, KNRI11 148 |
+| 03/12/2026 (510428c) | R$ 5.000 | R$ 9.489 | 862 / 661 | -0,05% / -0,58% | VOO 804, ITSA4 669, SPHQ 634 |
+| 10/12/2026 (d06861d) | R$ 900 | R$ 5.267 | 1.924 / 934 | 3,94% / 2,05% | VOO 387, SPHQ 218, ITSA4 165 |
+| 10/12/2026 (d06861d) | R$ 5.000 | R$ 9.367 | 848 / 660 | 3,18% / 2,36% | VOO 797, ITSA4 662, SPHQ 628 |
+| 17/12/2026 (cbe5804) | R$ 900 | R$ 5.261 | 1.910 / 929 | 2,94% / 2,96% | VOO 381, ITSA4 203, BTLG11 189 |
+| 17/12/2026 (cbe5804) | R$ 5.000 | R$ 9.361 | 845 / 660 | 2,83% / 3,15% | VOO 791, ITSA4 672, BTLG11 566 |
+| 21/12/2026 (4dae81b) | R$ 900 | R$ 5.663 | 2.664 / 1.066 | 1,93% / 1,30% | MUND11 517, GPUS11 252, BTC 115 |
+| 21/12/2026 (4dae81b) | R$ 5.000 | R$ 9.763 | 860 / 684 | 1,55% / 1,22% | MUND11 931, ITSA4 696, BTLG11 580 |
+| 28/12/2026 (d736eab) | R$ 900 | R$ 6.591 | 1.660 / 1.068 | 0,21% / 0,31% | Tesouro IPCA+ 2032 256, MUND11 210, BTLG11 98 |
+| 28/12/2026 (d736eab) | R$ 5.000 | R$ 10.691 | 804 / 693 | 0,24% / 0,27% | Tesouro IPCA+ 2032 866, MUND11 840, ITSA4 373 |
+
+**(b) Posições e cotações de cada data, mas com nota/teto/consenso de HOJE e o v2 com a régua de hoje** (de 05/10 a 21/12; **é uma sensibilidade, não história**: o "atual" aqui usa premissas que não existiam):
+
+| Data | Aporte | Patrimônio pós | HHI das compras: atual / v2 / proporcional | Retorno das compras até 30/12: atual / v2 / proporcional |
+|---|---|---|---|---|
+| 05/10/2026 | R$ 900 | R$ 3.334 | 976 / 921 / 829 | -9,16% / -9,16% / -8,06% |
+| 05/10/2026 | R$ 5.000 | R$ 7.434 | 640 / 651 / 721 | -8,00% / -7,87% / -7,29% |
+| 26/10/2026 | R$ 900 | R$ 4.107 | 1.667 / 1.666 / 1.067 | -2,83% / -3,14% / -3,03% |
+| 26/10/2026 | R$ 5.000 | R$ 8.207 | 882 / 877 / 687 | -2,52% / -2,78% / -3,20% |
+| 12/11/2026 | R$ 900 | R$ 5.037 | 3.921 / 3.921 / 1.123 | -4,40% / -4,40% / -2,24% |
+| 12/11/2026 | R$ 5.000 | R$ 9.137 | 966 / 963 / 707 | -2,32% / -2,45% / -2,11% |
+| 03/12/2026 | R$ 900 | R$ 5.111 | 3.808 / 3.808 / 1.081 | -1,29% / -1,29% / -0,88% |
+| 03/12/2026 | R$ 5.000 | R$ 9.211 | 953 / 944 / 691 | -0,96% / -1,03% / -0,75% |
+| 21/12/2026 | R$ 900 | R$ 5.278 | 3.690 / 3.690 / 1.066 | 1,68% / 1,68% / 1,30% |
+| 21/12/2026 | R$ 5.000 | R$ 9.378 | 1.028 / 1.033 / 684 | 1,33% / 1,32% / 1,22% |
+
+**O que o teste mostra (e não mostra):**
+- **Retorno:** nas dez comparações de (a) o motor atual ganha do proporcional em 6, perde em 2 e empata em 2 (diferença < 0,05 p.p.), com diferenças de até 1,89 p.p. (10/12, R$ 900) e em 8 das 10 abaixo de 1,3 p.p.; em (b) as diferenças entre atual e v2 são ≤ 0,3 p.p. e o proporcional às vezes ganha, às vezes perde. **Não há base para dizer que um motor "acerta mais"**: 12 semanas, um único regime de mercado, e boa parte da diferença vem da fração em ETFs do exterior (VOO/SPHQ nos primeiros retratos), que é câmbio e bolsa americana, não critério.
+- **Estabilidade (o que dá para afirmar):** o motor atual **não quebrou** em nenhum dos 10 retratos reais (todas as ações com `consenso`), gastou o aporte (sobra ≤ R$ 310 em R$ 5.000 e ≤ R$ 4,37 em R$ 900) e o plano v2 de (b) é quase igual ao atual em datas passadas (HHI idêntico em 4 de 10 e até 6% de diferença nas demais; retorno das compras com diferença ≤ 0,31 p.p.), o que confirma o achado do §4.1 (`g` quase não muda o plano).
+- **Concentração em aporte pequeno:** em R$ 900 o HHI das compras do atual vai de 976 a 3.921 (acima de 1.600 em 9 dos 10 retratos das duas tabelas) contra 829 a 1.123 do proporcional; o motivo não é critério de qualidade, é a **classe Internacional** muito abaixo da meta (11% contra 25%): uma ou duas cotas de MUND11/GPUS11 (R$ 100 a R$ 500) já concentram o aporte. Isso é decisão do dono (metas), não do motor.
+- **Se o Comitê quiser o teste longo:** precisa (i) data de recebimento de cada ITR/DFP em `fundamentos/`, (ii) série de cotação dos ativos do radar, (iii) `premissas.json` com data por versão (o git tem desde 01/12/2026). Com isso dá para refazer de 2021 em diante; **sem isso é melhor registrar "não dá"**, como o 06 pediu.
+
+### 10.3 LVBI11 fora de todas as estatísticas
+
+- **Já estava fora** de todas as tabelas do §3 (removido do universo, fusão em 14/12/2026). Conferi de novo: nenhuma tabela, HHI, faixa ou percentual deste parecer inclui o LVBI11, **nem os replays do §10.2**.
+- **No motor em produção:** `carteira_dados.json` ainda traz o ativo LVBI11, com `qtd = 0`; rodei o `motor_aporte.js` atual com ele presente (aporte de R$ 5.000): **compra R$ 0,00 de LVBI11**. O ativo só atrapalha estatística se alguém contar "fundos no universo" (51 com ele, 50 sem). **Ação do CEO:** tirar da lista de FIIs das telas e do `premissas.json` só depois do leilão (regra do 06), mas excluir das estatísticas agora (já é o que faço).
+
+### 10.4 Quanto entraria em SAPR4, KLBN4 e BBAS3 (em revisão no 02) hoje
+
+O 06 citou SAPR4 R$ 381, KLBN4 R$ 193 e BBAS3 R$ 60 como se fossem o motor **atual**; **são do motor v2** (teto 0, `g` neutro). O motor **atual** (o que está no ar) compra **mais**. Valores em R$ (cota inteira; cotas: SAPR4 R$ 6,57, KLBN4 R$ 2,84, BBAS3 R$ 14,92):
+
+| Aporte | Ativo | Cota (R$) | Motor atual (R$) | Motor v2 (teto 0, `g` neutro) | v2 com peso × 0,5 (proposta do 06) | v2 com peso ≈ 0 |
+|---|---|---|---|---|---|---|
+| R$ 900 | SAPR4 | 6,57 | 20 | 26 | 7 | 7 |
+| R$ 900 | KLBN4 | 2,84 | 0 | 0 | 0 | 0 |
+| R$ 900 | BBAS3 | 14,92 | 0 | 0 | 0 | 0 |
+| R$ 900 | **soma** | | **20** (2,2%) | **26** (2,9%) | **7** (0,7%) | **7** |
+| R$ 5.000 | SAPR4 | 6,57 | 72 | 26 | 13 | 0 |
+| R$ 5.000 | KLBN4 | 2,84 | 0 | 0 | 0 | 0 |
+| R$ 5.000 | BBAS3 | 14,92 | 0 | 0 | 0 | 0 |
+| R$ 5.000 | **soma** | | **72** (1,4%) | **26** (0,5%) | **13** (0,3%) | **0** |
+| R$ 50.000 | SAPR4 | 6,57 | 683 | 381 | 197 | 7 |
+| R$ 50.000 | KLBN4 | 2,84 | 222 | 193 | 99 | 0 |
+| R$ 50.000 | BBAS3 | 14,92 | 90 | 60 | 30 | 0 |
+| R$ 50.000 | **soma** | | **994** (2,0%) | **634** (1,3%) | **326** (0,7%) | **7** |
+
+- **Motor atual, R$ 50 mil:** R$ 994 nos três, 5,4% do dinheiro de ações (R$ 18.344) e 2,0% do aporte. Em R$ 5 mil só SAPR4 (R$ 72); em R$ 900, SAPR4 R$ 20 (3 cotas).
+- **O v2 reduz, mas não tira** (R$ 634 em R$ 50 mil): sem Nível 1 e com `g` neutro, o peso ainda é qualidade × `fRisco` × `cf`. Isso **confirma o 06 §5.1**: "em revisão" sem regra única continua comprando.
+- **Com a proposta do 06 (peso × 0,5):** R$ 326 (0,65% do aporte). Não simulei o segundo pedaço da regra ("não passa de uma cota ou de 1/3 do passo, o que for maior"), então o valor real fica entre R$ 326 e R$ 634. Peso ≈ 0 deixa só a cota mínima (R$ 7): seria bloqueio na prática, e a Regra Suprema o proíbe (**DECISÃO DO DONO** se quiser).
+- **Só informar:** a mudança é do Comitê. **Em modo estrito** nenhum dos três entra em nenhum aporte (teto 0).
+
+### 10.5 Pendências e testes desta rodada
+- **Rodei:** `sim3.js` (assimetria, curvas, revisão), `hist.js` e `hist2.js` (replays); `test_g.js` (monotonicidade da curva x: 0 violações; sem `inp.v2` idêntico ao atual); monotonicidade da curva irr (3.311 preços, 0 violações).
+- **Testes propostos (j)–(l), a entrar em `testes/` se o Comitê adotar:** (j) assimetria: % acima do justo e mediana do retorno implícito por Comitê (alarme > 80% duas vezes seguidas); (k) ativo em revisão nunca recebe Nível 1 nem `opMult` e a compra fica abaixo do limite definido pelo Comitê; (l) curva irr monotônica em P e nunca > 1.
+- **Não confirmado:** data de recebimento dos fundamentos na CVM (§10.2, item 3); o valor real da regra do 06 "uma cota ou 1/3 do passo"; tetos de concentração dentro da classe (§10.1, item 3c); o efeito em `carteira_dados.json` se um dia a `qtd` de LVBI11 sair da lista.
+- **Para o Esquadro conferir (sem usar meu código):** (1) contagem 12/15 e a tabela de sensibilidade, rodando o `valuation_v2.js` do 03 com prêmios 0,03/0,04/0,05 e janelas 7/10 (saída em pasta temporária); (2) a curva irr: `g = clamp((r(P) − 9,76%)/(r(T) − 9,76%), 0,10, 1)` com `r(P) = g_nominal + (r₀ − g_nominal) × P₀/P`; (3) `git show <commit>:carteira_dados.json` de cada data da tabela (a) e o retorno das compras até 30/12; (4) as compras de SAPR4/KLBN4/BBAS3 da tabela do §10.4.
+
 ## FIM DO PARECER
