@@ -38,3 +38,25 @@ Refez a equação documentada de FCFE/lucro residual e os tetos **sem executar**
 - **ITSA4 critério 17:** rótulo desatualizado, não bug: a implementação usa margem dinâmica de 15% (limite R$ 13,17) e 12,90 passa.
 
 **Nota do CEO:** esta conferência é da versão da noite. O card 03 já corrigiu depois (30b_memoria_calculo.md): faixas sempre em ordem (PETR4 12,48/28,50/37,84, teto 19,95), pessimista de banco cortando lucro (BBDC3 teto 12,09 dentro de 10,68–18,21) e BBAS3 conciliado com o 02 (teto 12,95, lucro antes do imposto pela conta 3.05). A versão corrigida passa por nova conferência antes da publicação.
+
+## Parecer B — FIIs (31_fiis_v2.md), recebido em 02/01/2027 de manhã
+Recalculou f = clip(0,30; 1; 0,30 + 0,70 × (spread + 1)/3) pelos spreads líquidos declarados no 31.
+
+| FII | spread (p.p.) | fator pela fórmula | fator usado no 33 |
+|---|---|---|---|
+| RBVA11 | +3,3 | 1,00 | 1,00 |
+| HSLG11 | +3,1 | 1,00 | 1,00 |
+| PMLL11 | +2,6 | 1,00 | 1,00 |
+| JSRE11 | +2,4 | 1,00 | 1,00 |
+| BTLG11 | +1,8 | 0,953 | 0,95 |
+| ALZR11 | +1,8 | 0,953 | 0,95 |
+| HGRE11 | +1,8 | 0,953 | 0,95 |
+| XPML11 | +1,4 | 0,860 | 0,87 |
+| HGLG11 | +1,3 | 0,837 | 1,00 (neutro) |
+| HGBS11 | +0,1 | 0,557 | 0,54 |
+| HGRU11 | −0,4 | 0,440 | 0,44 |
+| KNRI11 | −1,3 | 0,30 | 0,30 |
+
+- Em geral confere. XPML11 (0,86 × 0,87) e HGBS11 (0,56 × 0,54) podem vir de spreads internos não arredondados: registrar os spreads com mais casas para reproduzir. HGLG11 é exceção neutra declarada no 31 (recorrente incerto).
+- Papel: HGCR11 1,00, KNSC11 0,81, AFHI11 0,30; KNCR11 ≈ 0,33 mas travado pela regra P/VP; CDII11/JURO11/IFRI11 neutros por falta de composição confirmada. Coerente com o 31.
+- NTN-B líquida: (1 + 7,2%)(1 + 4%) − 1 = 11,488% nominal bruto; com 15% de IR ≈ 9,765% nominal líquido; deflacionado a 4% ≈ 5,54% real líquido. Os 5,55% do parecer são arredondamento.
