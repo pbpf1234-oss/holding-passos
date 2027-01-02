@@ -60,7 +60,7 @@ jobs:
           RESULTADOS_FASE: final
         run: bash resultados_salvar.sh
 
-      - name: Aviso de provento novo -> roda o robo de proventos na hora (dono, 01/01/2027: "anunciou, tem que atualizar nos proventos")
+      - name: Aviso de provento novo - roda o robo de proventos na hora (pedido do dono em 01/01/2027)
         if: ${{ always() && github.event.inputs.simulacao != '1' }}
         continue-on-error: true
         env:
