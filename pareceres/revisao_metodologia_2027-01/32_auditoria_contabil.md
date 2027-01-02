@@ -110,7 +110,7 @@ Ver §6, que é o caso do dono. Resumo do dado: lucro antes do imposto (CVM cons
 ### ABEV3 — aprovada com ressalva
 - **Lucro:** estável (R$ 15 a 16 bi controladores desde 2021). LPA 1,02 = CVM 1,021.
 - **Caixa:** FCL R$ 19,9 bi; após juros financeiros e arrendamentos R$ 15,6 bi. Dividendos R$ 20,5 bi + recompra R$ 1,9 bi > FCL: o caixa líquido caiu R$ 9,5 bi em 2025. **Payout de 2025 = 132% do lucro**; o de 2026 (DPA 0,5313) é 52%: o dividendo sustentável é o de 2026, não o de 2025 (o próprio cadastro diz que 2025 teve extraordinário).
-- **Imposto:** alíquota efetiva **5% · −5% · 1% · 24% · 18%** (2021 a 2025). A fatia baixa vem de incentivos; "parte sustentável do imposto abaixo da DRE" está em "não confirmado" no cadastro. Se a alíquota voltar a 24–30%, o lucro cai 6 a 12%.
+- **Imposto:** alíquota efetiva **5% · −5% · 1% · 24% · 18%** (2021 a 2025). A fatia baixa vem de incentivos; "parte sustentável do imposto abaixo da DRE" está em "não confirmado" no cadastro. Se a alíquota voltar a 24–30%, o lucro cai de 4% a 12%.
 - **Partes relacionadas (dossiê):** o grupo controlador é fornecedor, licenciante e cliente (royalties, contrato BEES de 22/12/2025 não lido): vigiar o preço dessas transações. Auditor: não verificado.
 
 ### BBDC3 — aprovada com ressalva

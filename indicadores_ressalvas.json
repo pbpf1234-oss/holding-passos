@@ -1,6 +1,6 @@
 {
  "versao": "2027-01-02",
- "status": "RASCUNHO do Rigel a partir do 32 e do 36; confirmar a lista com o card 02",
+ "status": "conferido pelo card 02 em 02/01/2027 (texto a texto contra o 32 e o 36)",
  "como_ler": "tipo: emRevisao = o dado está em revisão (chip 'em revisão', nunca bom/ruim); ressalva = o número está certo como conta mas o lucro/dado tem não recorrente (chip '! ressalva', nunca bom/ruim); nota = só texto na folha, não muda o chip. campos = ids de indicadores/<T>.json. O valor continua visível; só o chip muda.",
  "bloqueios": [
   {
@@ -20,7 +20,7 @@
   },
   {
    "campo": "lpaHistorico",
-   "motivo": "O LPA histórico da CVM não é ajustado por bonificação (ações mudaram em WEGE3 2021, CMIG4, ITSA4, EGIE3). O crescimento do lucro (cagrLucro) usa o lucro total dos controladores, não o LPA, e por isso não é afetado.",
+   "motivo": "O LPA histórico da CVM não é ajustado por bonificação, desdobramento ou emissão (ações mudaram em WEGE3 2021, PSSA3 2021, CMIG4 2021–24, ITSA4, BBAS3 2024, EGIE3 2025–26). O crescimento do lucro (cagrLucro) usa o lucro total dos controladores, não o LPA, e por isso não é afetado.",
    "fonte": "32_auditoria_contabil.md §4"
   }
  ],
@@ -54,7 +54,7 @@
      "dpa12"
     ],
     "tipo": "nota",
-    "texto": "O dividendo de 2025 (R$ 20,0 bi, R$ 4,68 por ação) foi cerca de 7,5x o caixa livre e foi pago com dívida; em 2026 o declarado é R$ 2,03 (corte de 57%).",
+    "texto": "O dividendo de 2025 (R$ 20,0 bi, R$ 4,68 por ação) foi cerca de 1,3x o caixa livre e, depois dos R$ 12,7 bi pagos pela Samarco, cerca de 7,5x; foi pago com dívida. Em 2026 o declarado é R$ 2,03 (corte de 57%).",
     "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 VALE3"
    }
   ],
@@ -102,8 +102,16 @@
      "payout"
     ],
     "tipo": "nota",
-    "texto": "Proventos realizados de R$ 0,57 nos 12 meses contra R$ 0,40 esperado pelo Comitê; o banco pagou 25% do lucro em 2026 e disse que pagará só o mínimo legal em 2027.",
+    "texto": "Proventos realizados de R$ 0,57 nos 12 meses contra R$ 0,40 esperado pelo Comitê; o banco paga 25% do lucro em 2026 e, segundo o fato relevante de 11/11/2026, mantém 25% em 2027 condicionado a capital.",
     "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 BBAS3 e §6"
+   },
+   {
+    "campos": [
+     "roe5a"
+    ],
+    "tipo": "emRevisao",
+    "texto": "Em revisão: o ROE médio de 5 anos do cadastro (18,3%) não tem documento e é igual ao da ITSA4. Pela CVM o BBAS3 teve 14,0% (2021–25, patrimônio de fim de ano) ou 14,6% (patrimônio médio).",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §0 e §6.1"
    }
   ],
   "SAPR4": [
@@ -129,6 +137,16 @@
     "tipo": "emRevisao",
     "texto": "Em revisão: o dividendo de 12 meses não está provado (o Bazin antigo vinha de um único semestre). SAPR4 continua pagadora; o valor está sendo conferido no RAD.",
     "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 SAPR4 e §7.3"
+   },
+   {
+    "campos": [
+     "divEbitda",
+     "divPl",
+     "divLiq"
+    ],
+    "tipo": "ressalva",
+    "texto": "A dívida líquida caiu de R$ 4,8 bi para R$ 1,8 bi em 2025 em parte por R$ 3,3 bi de variação de capital de giro que não se repete (o caixa operacional limpo foi de uns R$ 3,8 bi). Não leia a alavancagem baixa como melhora estrutural.",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §3 e §7.3"
    }
   ],
   "PETR4": [
@@ -205,6 +223,14 @@
     "tipo": "ressalva",
     "texto": "Dividendos de cerca de 3,7x o caixa livre; dívida líquida sobre EBITDA subiu de 2,3x para 3,3x.",
     "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 EGIE3"
+   },
+   {
+    "campos": [
+     "roe5a"
+    ],
+    "tipo": "nota",
+    "texto": "O ROE médio de 5 anos (30%) vem de um patrimônio pequeno antes da emissão de ações: o ROE dos últimos 12 meses é 18,5% e as ações subiram 73% em 21 meses (bonificação e oferta de 17/07/2026).",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 EGIE3"
    }
   ],
   "ITSA4": [
@@ -238,7 +264,7 @@
      "mLiquida"
     ],
     "tipo": "ressalva",
-    "texto": "A alíquota efetiva de imposto foi de 5%, −5%, 1%, 24% e 18% (2021 a 2025), por incentivos fiscais; se voltar a 24–30% o lucro cai de 6% a 12%.",
+    "texto": "A alíquota efetiva de imposto foi de 5%, −5%, 1%, 24% e 18% (2021 a 2025), por incentivos fiscais; se voltar a 24–30% o lucro cai de 4% a 12%.",
     "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 ABEV3"
    }
   ],
@@ -252,7 +278,7 @@
      "roe12"
     ],
     "tipo": "ressalva",
-    "texto": "LPA e VPA usam as ações de 30/09/2026; a bonificação de outubro (+5,7%) aumentou as ações depois da data do balanço, e o release mistura bases (LPA antes e VPA depois do aumento). Use P/L e P/VP só como ordem de grandeza.",
+    "texto": "O aumento de capital de R$ 10 bi de outubro de 2026 (+5,7% de ações) veio depois do balanço de 30/09. O release mistura bases: o LPA (R$ 2,46) está sobre as ações de antes e o VPA (R$ 17,76) sobre as de depois; o LPA pro forma sem render o capital novo seria cerca de R$ 2,34. O patrimônio da CVM (R$ 195,05 bi) também difere do release (R$ 188,475 bi) sem explicação. Use P/L e P/VP só como ordem de grandeza.",
     "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 BBDC3"
    }
   ],
@@ -265,6 +291,15 @@
     ],
     "tipo": "nota",
     "texto": "O card 02 explicou a diferença: em dezembro de 2025 a empresa antecipou dividendos de 2026 (3 parcelas extraordinárias de R$ 0,4128), por isso os R$ 0,40 dos últimos 12 meses são baixos; o Comitê usa o recorrente de R$ 1,21.",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 WEGE3"
+   },
+   {
+    "campos": [
+     "roe12",
+     "roe5a"
+    ],
+    "tipo": "nota",
+    "texto": "O patrimônio dos controladores caiu R$ 4,8 bi em 2025 (de R$ 22,2 para R$ 17,4 bi) apesar do lucro de R$ 6,4 bi; a causa (provável conversão cambial) não está confirmada. O ROE de 2025 (36,6%) sai inflado pela base menor; o dos últimos 12 meses é 31,4%.",
     "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 WEGE3"
    }
   ],
@@ -300,6 +335,16 @@
     "tipo": "ressalva",
     "texto": "O lucro societário inclui remuneração de ativo de contrato, que só vira caixa quando a RAP chega; o cadastro cita LPA de R$ 0,70 (regulatório) a R$ 1,19 (societário), sem reconciliação oficial.",
     "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 ALUP4"
+   },
+   {
+    "campos": [
+     "dy12",
+     "dpa12",
+     "payout"
+    ],
+    "tipo": "nota",
+    "texto": "Payout de 21% é o mínimo da série (2022–25: 25% a 50%) por fase de obras e dívida de 3,1x o EBITDA; o adicional de R$ 0,11 de dez/2025 não é recorrente.",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 ALUP4 e §7.5"
    }
   ],
   "HGLG11": [
@@ -309,8 +354,18 @@
      "vpCota"
     ],
     "tipo": "ressalva",
-    "texto": "O P/VP mistura o preço depois da fusão com o LVBI11 com o valor patrimonial do informe anterior à fusão (R$ 166,91, informe de novembro). Não confirmado: reprocessar com o VP do informe posterior a 14/12/2026.",
-    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), 36_advogado.md §9.3 item 11"
+    "texto": "O P/VP mistura o preço depois da fusão com o LVBI11 (14/12/2026) com o valor patrimonial do informe anterior à fusão (R$ 166,91). Não confirmado: reprocessar com o VP do informe posterior.",
+    "fonte": "06_advogado.md §7 (card 06, 02/01/2027) e 36_advogado.md §9.3 item 11; não está no 32"
+   }
+  ],
+  "FLRY3": [
+   {
+    "campos": [
+     "divEbitda"
+    ],
+    "tipo": "nota",
+    "texto": "Dívida líquida sobre EBITDA: 1,46x pela CVM (com arrendamento) e 1,0x no release da empresa (sem arrendamento). São conceitos diferentes, não erro.",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 FLRY3"
    }
   ]
  }
