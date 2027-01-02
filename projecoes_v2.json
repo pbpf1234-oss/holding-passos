@@ -1,0 +1,55 @@
+{
+ "_formato": "Projecao individual do Comite por ativo. anos[t-1] = { g?, roe?, reinvestimento? (R$/acao), fcfe? (R$/acao) }. Campo ausente = projecao automatica. Sem entrada = tudo automatico. So vale no valuation_v2 (paralelo).",
+ "BBAS3": {
+  "status": "PROPOSTA do card 03 (nao aprovada pelo Comite)",
+  "autor": "card 03 (Mesa Acoes Valuation)",
+  "data": "2027-01-02",
+  "fonte": "CVM DFP/ITR (fundamentos/BBAS3.json): ROE 2019-25 = 15.2% 9.5% 12.9% 17.4% 17.6% 14.7% 7.2%; 12m ate 3T26 = 5.9%",
+  "regra": "ROE parte do ROE 12m da CVM (5.9%) e converge em 5 anos ao ROE sustentavel = meio entre o pior ano (7,2%) e a media 2019-25 (13,5%) = 10.4%; g do PL = 3% (cadastro)",
+  "motivo": "O teto atual perpetua o ROE 12m; o ROE sustentavel so se sustenta pelo documento oficial se o capital (CET1 10,80%) e o agro permitirem: confianca baixa",
+  "impacto": "teto do BBAS3 sobe de R$ 4,26 para ~R$ 12 (ver 30b), sem mudar AGUARDAR",
+  "proximaRevisao": "release 4T26 (fev/2027)",
+  "anos": [
+   {
+    "roe": 0.06808,
+    "g": 0.03
+   },
+   {
+    "roe": 0.07698,
+    "g": 0.03
+   },
+   {
+    "roe": 0.08589,
+    "g": 0.03
+   },
+   {
+    "roe": 0.09479,
+    "g": 0.03
+   },
+   {
+    "roe": 0.10369,
+    "g": 0.03
+   },
+   {
+    "roe": 0.10369,
+    "g": 0.03
+   },
+   {
+    "roe": 0.10369,
+    "g": 0.03
+   },
+   {
+    "roe": 0.10369,
+    "g": 0.03
+   },
+   {
+    "roe": 0.10369,
+    "g": 0.03
+   },
+   {
+    "roe": 0.10369,
+    "g": 0.03
+   }
+  ]
+ }
+}
