@@ -199,7 +199,7 @@
   },
   "ontem": null,
   "tempoMedioDeteccaoMin": 6588,
-  "avisosIncertos": 10,
+  "avisosIncertos": 0,
   "falhas": [
    "KLBN4: HTTP 403",
    "CMIG4: HTTP 403",
@@ -271,7 +271,7 @@
      "tipo": "anuncio",
      "classe": "novo",
      "titulo": "KNRI11 - Rendimento anunciado",
-     "status": "enviando",
+     "status": "enviado",
      "rev": "id:BRKNRICTF007|RENDIMENTO|2026-12-30|1#r1"
     }
    ],
@@ -318,7 +318,7 @@
      "tipo": "anuncio",
      "classe": "novo",
      "titulo": "KNSC11 - Rendimento anunciado",
-     "status": "enviando",
+     "status": "enviado",
      "rev": "id:BRKNSCCTF008|RENDIMENTO|2026-12-30|1#r1"
     }
    ],
@@ -365,7 +365,7 @@
      "tipo": "anuncio",
      "classe": "novo",
      "titulo": "RBVA11 - Rendimento anunciado",
-     "status": "enviando",
+     "status": "enviado",
      "rev": "id:BRRBVACTF006|RENDIMENTO|2026-12-30|1#r1"
     }
    ],
@@ -412,7 +412,7 @@
      "tipo": "anuncio",
      "classe": "novo",
      "titulo": "HGBS11 - Rendimento anunciado",
-     "status": "enviando",
+     "status": "enviado",
      "rev": "id:BRHGBSCTF000|RENDIMENTO|2026-12-30|1#r1"
     }
    ],
@@ -459,7 +459,7 @@
      "tipo": "anuncio",
      "classe": "novo",
      "titulo": "HGCR11 - Rendimento anunciado",
-     "status": "enviando",
+     "status": "enviado",
      "rev": "id:BRHGCRCTF000|RENDIMENTO|2026-12-30|1#r1"
     }
    ],
@@ -506,7 +506,7 @@
      "tipo": "anuncio",
      "classe": "novo",
      "titulo": "HGLG11 - Rendimento anunciado",
-     "status": "enviando",
+     "status": "enviado",
      "rev": "id:BRHGLGCTF004|RENDIMENTO|2026-12-30|1#r1"
     }
    ],
@@ -553,7 +553,7 @@
      "tipo": "anuncio",
      "classe": "novo",
      "titulo": "HGRE11 - Rendimento anunciado",
-     "status": "enviando",
+     "status": "enviado",
      "rev": "id:BRHGRECTF006|RENDIMENTO|2026-12-30|1#r1"
     }
    ],
@@ -600,7 +600,7 @@
      "tipo": "anuncio",
      "classe": "novo",
      "titulo": "JSRE11 - Rendimento anunciado",
-     "status": "enviando",
+     "status": "enviado",
      "rev": "id:BRJSRECTF007|RENDIMENTO|2026-12-30|1#r1"
     }
    ],
@@ -647,7 +647,7 @@
      "tipo": "anuncio",
      "classe": "novo",
      "titulo": "PMLL11 - Rendimento anunciado",
-     "status": "enviando",
+     "status": "enviado",
      "rev": "id:BRPMLLCTF005|RENDIMENTO|2026-12-30|1#r1"
     }
    ],
@@ -714,7 +714,7 @@
      "tipo": "atualizacao",
      "classe": "novo",
      "titulo": "HSLG11 - Rendimento atualizado",
-     "status": "enviando",
+     "status": "enviado",
      "rev": "id:BRHSLGCTF009|RENDIMENTO|2026-12-30|1#r2"
     }
    ],
@@ -9790,7 +9790,7 @@
     "KNSC11"
    ],
    "resumo": "Sincronizacao concluida: 3 registro(s) historico(s) importado(s) sem aviso individual (KNSC11) e 9 novo(s) anuncio(s) identificado(s).",
-   "envio": "enviando"
+   "envio": "enviado"
   }
  ],
  "cobertura": {
@@ -11966,7 +11966,7 @@
        "tipo": "anuncio",
        "classe": "novo",
        "titulo": "RBVA11 - Rendimento anunciado",
-       "status": "enviando",
+       "status": "enviado",
        "rev": "id:BRRBVACTF006|RENDIMENTO|2026-12-30|1#r1"
       }
      ],
@@ -12017,7 +12017,7 @@
        "tipo": "anuncio",
        "classe": "novo",
        "titulo": "KNRI11 - Rendimento anunciado",
-       "status": "enviando",
+       "status": "enviado",
        "rev": "id:BRKNRICTF007|RENDIMENTO|2026-12-30|1#r1"
       }
      ],
@@ -12068,7 +12068,7 @@
        "tipo": "anuncio",
        "classe": "novo",
        "titulo": "HGLG11 - Rendimento anunciado",
-       "status": "enviando",
+       "status": "enviado",
        "rev": "id:BRHGLGCTF004|RENDIMENTO|2026-12-30|1#r1"
       }
      ],
@@ -12119,7 +12119,7 @@
        "tipo": "anuncio",
        "classe": "novo",
        "titulo": "JSRE11 - Rendimento anunciado",
-       "status": "enviando",
+       "status": "enviado",
        "rev": "id:BRJSRECTF007|RENDIMENTO|2026-12-30|1#r1"
       }
      ],
@@ -12170,7 +12170,7 @@
        "tipo": "anuncio",
        "classe": "novo",
        "titulo": "HGRE11 - Rendimento anunciado",
-       "status": "enviando",
+       "status": "enviado",
        "rev": "id:BRHGRECTF006|RENDIMENTO|2026-12-30|1#r1"
       }
      ],
@@ -12221,7 +12221,7 @@
        "tipo": "anuncio",
        "classe": "novo",
        "titulo": "PMLL11 - Rendimento anunciado",
-       "status": "enviando",
+       "status": "enviado",
        "rev": "id:BRPMLLCTF005|RENDIMENTO|2026-12-30|1#r1"
       }
      ],
@@ -12336,7 +12336,7 @@
        "tipo": "anuncio",
        "classe": "novo",
        "titulo": "HGBS11 - Rendimento anunciado",
-       "status": "enviando",
+       "status": "enviado",
        "rev": "id:BRHGBSCTF000|RENDIMENTO|2026-12-30|1#r1"
       }
      ],
@@ -12387,7 +12387,7 @@
        "tipo": "anuncio",
        "classe": "novo",
        "titulo": "HGCR11 - Rendimento anunciado",
-       "status": "enviando",
+       "status": "enviado",
        "rev": "id:BRHGCRCTF000|RENDIMENTO|2026-12-30|1#r1"
       }
      ],
@@ -12438,7 +12438,7 @@
        "tipo": "anuncio",
        "classe": "novo",
        "titulo": "KNSC11 - Rendimento anunciado",
-       "status": "enviando",
+       "status": "enviado",
        "rev": "id:BRKNSCCTF008|RENDIMENTO|2026-12-30|1#r1"
       }
      ],
