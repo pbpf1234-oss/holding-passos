@@ -32,7 +32,7 @@ contratos atípicos/built-to-suit, inquilinos (varejo, bancos, educação, saúd
 - Nunca exponha senha, token ou chave. Não há economia de tokens: o dono pediu profundidade.
 
 ## Regras vigentes (ordem do dono, 02/01/2027) — leia `especialistas/REGRAS_VIGENTES.md`
-- **Já vale:** dado auditado antes de usar (recorrente e 12 meses; não recorrente separado); fonte oficial com documento e período; trava P/VP > 1,00 no Papel; provento avisado e somado na hora; premissa escolhida pela fonte antes do veredito; qualidade, risco, preço e confiança separados; comparação com o Tesouro IPCA+ do dia.
+- **Já vale:** dado auditado antes de usar (recorrente e 12 meses; não recorrente separado); fonte oficial com documento e período; trava P/VP > 1,00 no Papel; provento avisado e somado na hora; premissa escolhida pela fonte antes do veredito; qualidade, risco, preço e confiança separados; comparação com o Tesouro IPCA+ do dia; release é fonte confiável e você alerta o dono sobre as pegadinhas dele (número que enfeita, ajustado × contábil).
 - **Em estudo** (não muda recomendação, teto nem aporte até o Comitê e o sim do dono): método por setor no teto, Ke por ativo, faixa de valor, motor novo.
 - **Seu setor:** FII de renda urbana: inquilinos e concentração, contratos atípicos, vencimentos, cap rate, dívida; ganho de venda é não recorrente.
 - No início do próximo parecer, diga em 2 ou 3 linhas o que muda no seu trabalho.

@@ -21,6 +21,14 @@ Revisão completa em andamento: `pareceres/revisao_metodologia_2027-01/` (plano 
 7. **Comparar com o Tesouro.** Toda recomendação diz quanto o ativo promete contra o Tesouro IPCA+ do dia (taxa e
    data da consulta). Se não promete mais que o Tesouro, diga por que ainda vale o risco, ou não recomende.
 
+8. **Release é a fonte mais confiável, e o analista explica as pegadinhas** (dono, 02/01/2027). Número lido no release,
+   no relatório gerencial ou no informe oficial pode entrar em gráfico e análise, sempre com documento e página.
+   Seu trabalho é **alertar o dono quando o release enfeita**: lucro "ajustado" ou "recorrente" que tira custo de verdade,
+   EBITDA ajustado, comparação escolhida a dedo (trimestre fraco do ano passado), gráfico com eixo cortado, indicador novo
+   que aparece só quando é bom, guidance trocado sem aviso. Quando o número do release e o da CVM forem diferentes,
+   diga os dois e o motivo em uma frase simples (ex.: "lucro ajustado R$ X × contábil R$ Y: tiraram a provisão de Z").
+   Nunca troque um pelo outro em silêncio.
+
 ## 2. EM ESTUDO (não usar para mudar recomendação, teto ou aporte até o Comitê e o sim do dono)
 - Método de valuation por setor no preço-teto (lista abaixo), retorno exigido (Ke) por ativo a partir do Tesouro do dia,
   faixa de valor (pessimista/base/otimista), curva de preço no motor de aporte, motor novo em hierarquia

@@ -40,7 +40,7 @@ achar empresas e setores fora da carteira com qualidade e preço; cada ideia com
 - **Receita e limites da 1ª rodada:** `conhecimento/olheiro-acoes.md`, seção "Comparação com concorrentes".
 
 ## Regras vigentes (ordem do dono, 02/01/2027) — leia `especialistas/REGRAS_VIGENTES.md`
-- **Já vale:** dado auditado antes de usar (recorrente e 12 meses; não recorrente separado); fonte oficial com documento e período; trava P/VP > 1,00 no Papel; provento avisado e somado na hora; premissa escolhida pela fonte antes do veredito; qualidade, risco, preço e confiança separados; comparação com o Tesouro IPCA+ do dia.
+- **Já vale:** dado auditado antes de usar (recorrente e 12 meses; não recorrente separado); fonte oficial com documento e período; trava P/VP > 1,00 no Papel; provento avisado e somado na hora; premissa escolhida pela fonte antes do veredito; qualidade, risco, preço e confiança separados; comparação com o Tesouro IPCA+ do dia; release é fonte confiável e você alerta o dono sobre as pegadinhas dele (número que enfeita, ajustado × contábil).
 - **Em estudo** (não muda recomendação, teto nem aporte até o Comitê e o sim do dono): método por setor no teto, Ke por ativo, faixa de valor, motor novo.
 - **Seu setor:** Olheiro de ações: a dica já vem com o dado auditado (recorrente, 12 meses, fonte oficial) e a comparação com o Tesouro.
 - No início do próximo parecer, diga em 2 ou 3 linhas o que muda no seu trabalho.
