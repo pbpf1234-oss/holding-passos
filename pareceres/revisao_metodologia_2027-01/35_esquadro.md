@@ -10,5 +10,31 @@ Gravado pelo CEO a partir das mensagens do Esquadro (o card dele não grava arqu
 - HGLG11 (fração 0,73 em leilão): evidências citadas nos arquivos locais; os documentos primários não foram reabertos pelo Esquadro.
 - Limite: não executou o motor_v2.js; recalculou a curva, os fatores e os totais a partir das fórmulas e tabelas dos pareceres 31 e 33.
 
-## Conferência dos tetos das ações (30), FIIs (31) e perpetuidade (item 3 do complemento do dono)
-Em andamento; será acrescentada aqui quando o Esquadro mandar.
+
+## Parecer A — ações (30_acoes_v2.md, valuation_v2.js, saída p0.04_j10), recebido em 02/01/2027 de manhã
+Refez a equação documentada de FCFE/lucro residual e os tetos **sem executar** o valuation_v2.js. Tetos e bases conferem com a saída p0.04_j10, exceto BBAS3.
+
+| Ticker | pessimista | base | otimista | teto v2 |
+|---|---|---|---|---|
+| KLBN4 | 0,06 | 1,99 | 2,27 | 1,15 |
+| CMIG4 | 7,20 | 9,01 | 10,29 | 7,21 |
+| BBAS3 (saída padrão v2) | 9,02 | 7,42 | 6,43 | 5,00 |
+| WEGE3 | 8,78 | 12,83 | 15,66 | 10,91 |
+| ITSA4 | 9,70 | 10,78 | 11,47 | 9,16 |
+| ABEV3 | 5,58 | 7,30 | 8,57 | 6,21 |
+| BBDC3 | 13,59 | 14,07 | 14,46 | 11,26 |
+| VALE3 | 28,89 | 42,50 | 48,66 | 31,88 |
+| EGIE3 | 10,43 | 13,08 | 14,98 | 10,46 |
+| FLRY3 | 7,21 | 8,91 | 10,16 | 7,13 |
+| PSSA3 | 26,93 | 29,55 | 31,26 | 25,12 |
+| PETR4 | 47,01 | 28,44 | 32,23 | 21,33 |
+| BBSE3 | 22,33 | 24,98 | 26,11 | 21,23 |
+| SAPR4 | 6,39 | 8,14 | 9,40 | 6,51 |
+| ALUP4 | 4,94 | 5,85 | 6,45 | 4,68 |
+
+- **BBDC3:** teto 11,26 abaixo do pessimista 13,59 não é erro aritmético: teto = base 14,07 − margem de 20%; cenário e teto com margem são medidas distintas.
+- **PETR4:** a faixa fora de ordem reproduz as premissas (o "pessimista" conserva o lucro corrente alto); falha de desenho/rótulo, não de conta.
+- **BBAS3:** duas contas misturadas no material: saída padrão do valuation_v2.js (teto 5,00; base 7,42; faixa 9,02/7,42/6,43) × cenário sustentável do card 30 (faixa 9,95/16,03/24,55; teto 12,02). O card 32 é a referência contábil (lucro sustentável ~R$ 17,7 bi; teto indicativo 13–15). A chave "lair" aponta à conta CVM 3.07 (lucro líquido das operações continuadas), não é lucro antes do imposto; o pré-imposto é a 3.05.
+- **ITSA4 critério 17:** rótulo desatualizado, não bug: a implementação usa margem dinâmica de 15% (limite R$ 13,17) e 12,90 passa.
+
+**Nota do CEO:** esta conferência é da versão da noite. O card 03 já corrigiu depois (30b_memoria_calculo.md): faixas sempre em ordem (PETR4 12,48/28,50/37,84, teto 19,95), pessimista de banco cortando lucro (BBDC3 teto 12,09 dentro de 10,68–18,21) e BBAS3 conciliado com o 02 (teto 12,95, lucro antes do imposto pela conta 3.05). A versão corrigida passa por nova conferência antes da publicação.
