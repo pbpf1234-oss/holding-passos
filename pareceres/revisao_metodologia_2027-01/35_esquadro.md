@@ -70,3 +70,10 @@ Conferiu por leitura da equação (sem executar) as funções FCFE e lucro resid
 - Na versão conferida, a saída não trazia a memória anual pedida pelo dono.
 
 **Nota do CEO:** erro do lucro residual enviado ao card 03 para correção antes da publicação; a memória anual já foi acrescentada pelo 03 no `val.v2.memoria` (30b).
+
+## Parecer — seção 10 do 33_motor_v2.md, recebido em 02/01/2027 de manhã
+Executou em memória o valuation_v2.js (gravações desligadas), validou a curva irr por fórmula e os cinco retratos da carteira por `git show`.
+- **10.1:** reproduz 12/15 acima do justo (janela 10 anos) e 11/15 (7 anos) nos 6 cenários de prêmio 3/4/5 p.p.; abaixo da NTN-B líquida (9,7648% nominal) sempre WEGE3, ABEV3, EGIE3 e FLRY3. Sem divergência material.
+- **Curva irr:** monotônica não crescente (prova algébrica); amostras BBDC3 0,89, ITSA4 0,59, CMIG4 0,41 batem com a tabela. Os 3 em revisão ficam no piso (não testam a função). Não repetiu a varredura 3.311 × 11 do Prumo.
+- **10.2(a):** os 5 retratos existem (03/12, 10/12, 17/12, 21/12 e o commit de 28/12 com data-base 26/12 — defasagem a explicitar). Os retornos históricos até 30/12 **não foram conferidos** (exigiriam reconstruir a carteira de compras em cada retrato).
+- **10.4:** valores de SAPR4/KLBN4/BBAS3 compatíveis com cotas inteiras × preço; a seleção e os pesos do motor **não foram reproduzidos** de forma independente.
