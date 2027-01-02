@@ -60,3 +60,13 @@ Recalculou f = clip(0,30; 1; 0,30 + 0,70 × (spread + 1)/3) pelos spreads líqui
 - Em geral confere. XPML11 (0,86 × 0,87) e HGBS11 (0,56 × 0,54) podem vir de spreads internos não arredondados: registrar os spreads com mais casas para reproduzir. HGLG11 é exceção neutra declarada no 31 (recorrente incerto).
 - Papel: HGCR11 1,00, KNSC11 0,81, AFHI11 0,30; KNCR11 ≈ 0,33 mas travado pela regra P/VP; CDII11/JURO11/IFRI11 neutros por falta de composição confirmada. Coerente com o 31.
 - NTN-B líquida: (1 + 7,2%)(1 + 4%) − 1 = 11,488% nominal bruto; com 15% de IR ≈ 9,765% nominal líquido; deflacionado a 4% ≈ 5,54% real líquido. Os 5,55% do parecer são arredondamento.
+
+## Parecer — item 3, perpetuidade (22_complemento_dono.md), recebido em 02/01/2027 de manhã
+Conferiu por leitura da equação (sem executar) as funções FCFE e lucro residual do valuation_v2.js.
+- **FCFE:** fluxo = LPA × (1 − g/ROE), descontado por (1 + Ke)^t; terminal = fluxo de N+1 ÷ (Ke − g), descontado por (1 + Ke)^N. Calendário e desconto corretos; exige Ke > g (garantido pelos limites).
+- **Erro no lucro residual:** o terminal usa (ROE_T − Ke) × B_N ÷ (Ke − g) ÷ (1 + Ke)^N; o lucro residual de N+1 é (ROE_T − Ke) × B_N × (1 + g). **Falta (1 + g) no numerador**: o terminal fica ~3,85% abaixo com g = 4%. Divergência matemática.
+- **Taxas fixas:** explícitas no código mas globais e pouco visíveis na saída: prêmio 4 p.p.; Ke 13,5–18%; ajustes setoriais; spreads de moat 10/5/2 p.p.; inflação 4%; g máximo 4%; horizonte 10 anos com transição a partir do ano 5. Não estão escondidas, mas precisam aparecer como premissas.
+- **Real × nominal:** sem mistura direta (7,2% real + 4% IPCA = 11,488% nominal no Ke; o hurdle líquido aplica IR no nominal e depois deflaciona). Depende de gIni e g serem nominais: declarar essa base junto aos dados.
+- Na versão conferida, a saída não trazia a memória anual pedida pelo dono.
+
+**Nota do CEO:** erro do lucro residual enviado ao card 03 para correção antes da publicação; a memória anual já foi acrescentada pelo 03 no `val.v2.memoria` (30b).
