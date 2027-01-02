@@ -43,6 +43,9 @@ jobs:
           PROVENTOS_ENVIAR: ${{ github.event.inputs.simulacao == '1' && '0' || '1' }}
           # reserva duravel: o robo grava o estado (commit + push) ANTES de cada POST ao ntfy; se o push falhar, nao envia
           PROVENTOS_SALVAR_CMD: bash proventos_salvar.sh
+          # aviso do app (Web Push cifrado, so o aparelho do dono): valor a receber pela quantidade lancada (01/01/2027)
+          LANC_KEY: ${{ secrets.LANC_KEY }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
         run: node proventos.js
 
       - name: Conferencia - todo aviso de provento (CVM/Fundos.NET) tem evento? (avisa no ntfy se faltar; nao derruba o robo)

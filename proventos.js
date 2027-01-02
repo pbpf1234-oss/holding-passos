@@ -90,6 +90,7 @@ async function rodar(opt = {}) {
   const cont = { novos: 0, atrasados: 0, atualizacoes: 0, historicos: 0, avisosEnviados: 0, falhas: 0, semDataOficial: 0 };
   const pend = []; // avisos a enviar: { ev, cls, mud, grupo }
   const alvos = (dados.ativos || []).filter(a => a.qtd > 0 && (a.classe === 'acoes' || a.classe === 'fiis') && !/\s/.test(a.ticker));
+  let movs = []; try { movs = (lerJson(dir, 'premissas.json').movimentos || []); } catch (e) { movs = []; } // so para a quantidade na data-com do aviso do app
   const pausa = () => sleep(opt.pausaMs != null ? opt.pausaMs : 350);
 
   // 1) coleta por ativo
@@ -265,7 +266,8 @@ async function rodar(opt = {}) {
       corpo = (corpo.includes(geral) ? corpo.replace(geral, () => bloco) : corpo.replace(/\nFonte:/, () => '\n' + bloco))
         .replace(/^(Valor[^\n]*?)\.?$/m, '$1 (soma das parcelas).');
     }
-    fila.push({ ps, titulo: m.titulo, corpo, tipo: p0.mud ? 'atualizacao' : 'anuncio', classe: p0.cls && p0.cls.classe, click: ev0.anuncio && ev0.anuncio.link || ev0.link || undefined, ticker: ev0.ticker });
+    fila.push({ ps, titulo: m.titulo, corpo, tipo: p0.mud ? 'atualizacao' : 'anuncio', classe: p0.cls && p0.cls.classe, click: ev0.anuncio && ev0.anuncio.link || ev0.link || undefined, ticker: ev0.ticker,
+      receber: textoReceber(base, at, movs, hoje) });
   }
   // resumo unico da sincronizacao (ativo novo ou primeira execucao): entra na MESMA fila
   if (!simulacao) for (const reg of est.sincronizacoes) if (reg.envio === 'pendente') fila.push({ resumo: true, reg, titulo: 'Holding PP - proventos sincronizados', corpo: reg.resumo, ticker: 'resumo' }); // resumo que nao saiu por falha da reserva
@@ -282,7 +284,7 @@ async function rodar(opt = {}) {
   if (simulacao) {
     for (const f of itensReais) {
       for (const x of f.ps) x.ev.avisos = (x.ev.avisos || []).concat([{ em: agora.toISOString(), tipo: f.tipo, classe: f.classe, titulo: f.titulo, status: 'simulado', rev: revisao(x.ev) }]);
-      log(`\n[SIMULACAO - nao enviado] ${f.titulo}\n${f.corpo}`);
+      log(`\n[SIMULACAO - nao enviado] ${f.titulo}\n${f.corpo}` + (f.receber ? `\n[aviso do app] ${f.receber}` : ''));
     }
   } else if (fila.length) {
     // FASE B: marca TODOS como "enviando", grava e persiste UMA vez ANTES de qualquer POST
@@ -306,6 +308,21 @@ async function rodar(opt = {}) {
       catch (e) { st = e.http ? 'falhou' : 'incerto'; if (!f.resumo) cont.falhas++; falhas.push(`ntfy ${f.ticker}: ${e.message}`); }
       if (f.resumo) { f.reg.envio = st; continue; }
       for (const x of f.ps) { x.ev.avisos[x.ev.avisos.length - 1].status = st; if (st === 'falhou') delete razao[revisao(x.ev)]; else razao[revisao(x.ev)].status = st; }
+    }
+    // FASE C2 (dono, 01/01/2027: "anunciou, tem que chegar no meu celular quanto vou receber"): aviso do APP (Web Push cifrado,
+    // so o aparelho inscrito le) com o valor a receber pela quantidade lancada. O ntfy (topico publico) continua SEM o total.
+    if (!simulacao && opt.push !== false) {
+      const reais = fila.filter(f => !f.resumo && f.receber);
+      if (reais.length) {
+        let push = null; try { push = await require('./resultados.js').prepararPush(opt, dir, log, falhas); } catch (e) { falhas.push('aviso do app (proventos): ' + e.message); }
+        if (push) {
+          for (const f of reais) {
+            const corpoApp = f.receber + '\n\n' + f.corpo.replace(/^(NOVO ANUNCIO|ATUALIZACAO|ANUNCIO|IDENTIFICADO COM ATRASO)\n/, '');
+            try { await push.enviar({ titulo: f.titulo, corpo: corpoApp, it: { id: 'prov-' + (f.ps[0].ev.idFonte || f.ps[0].ev.chave) } }); } catch (e) { falhas.push(`aviso do app ${f.ticker}: ${e.message}`); }
+          }
+          try { await push.fechar(); } catch (e) { falhas.push('aviso do app (proventos): ' + e.message); }
+        }
+      }
     }
     // FASE D: grava os resultados e persiste de novo. Se isto falhar, o remoto fica com "enviando" = incerto na proxima rodada (nunca reenvia)
     salvar(); gravarRazao();
@@ -465,5 +482,24 @@ function montarArquivo(est, ctx, agora, cont, falhas, nAtivos, final) {
     saude, eventos, sincronizacoes: est.sincronizacoes || [], cobertura: est.cobertura, radVistos: est.radVistos, fnetVistos: est.fnetVistos, pdfLidos: est.pdfLidos };
 }
 
-module.exports = { rodar, proximoPregao, proximaExecucao, mudancasRelevantes, carregarEstado, montarArquivo, FERIADOS_B3 };
+// Quanto o dono recebe deste provento: quantidade LANCADA no app na data-com (data-com futura = quantidade de hoje,
+// "se mantiver ate a data-com"). So vai no aviso do app (cifrado); nunca no ntfy publico.
+function textoReceber(ev, at, movs, hoje) {
+  if (!at || !(at.qtd > 0) || !(ev && ev.valor > 0)) return null;
+  const R = require('./proventos_regras.js'), fii = at.classe === 'fiis', un = fii ? 'cota' : 'acao', uns = fii ? 'cotas' : 'acoes';
+  const dc = ev.dataCom || null, futura = !dc || dc >= hoje;
+  let q = +at.qtd;
+  if (!futura) for (const m of movs || []) if (m.papel === at.ticker && m.data > dc) q -= (+m.qtd || 0);
+  q = Math.round(q * 1e8) / 1e8;
+  if (!(q > 0)) return `Voce nao tinha ${uns} de ${at.ticker} na data-com (${R.dataBR(dc)}) pelos lancamentos do app: nada a receber.`;
+  const bl = R.brutoLiquido(ev, hoje) || {}, liq = bl.liquido != null ? bl.liquido : ev.valor, bruto = bl.bruto != null ? bl.bruto : ev.valor;
+  const tot = Math.floor(q * liq * 100 + 1e-9) / 100;
+  const qs = String(q).replace('.', ',');
+  const ir = bl.aliquota > 0 ? ` (liquido de IR; bruto R$ ${R.nf(Math.floor(q * bruto * 100 + 1e-9) / 100, 2)})` : '';
+  return futura
+    ? `Voce vai receber R$ ${R.nf(tot, 2)}${ir}: ${qs} ${q === 1 ? un : uns} x R$ ${R.nfValor(liq)}, se mantiver as ${uns} ate a data-com${dc ? ' (' + R.dataBR(dc) + ')' : ''}.`
+    : `Voce vai receber R$ ${R.nf(tot, 2)}${ir}: ${qs} ${q === 1 ? un : uns} x R$ ${R.nfValor(liq)} (${uns} que voce tinha na data-com, ${R.dataBR(dc)}).`;
+}
+
+module.exports = { textoReceber, rodar, proximoPregao, proximaExecucao, mudancasRelevantes, carregarEstado, montarArquivo, FERIADOS_B3 };
 if (require.main === module) rodar().catch(e => { console.error('ERRO: ' + (e && e.stack || e)); process.exit(1); });
