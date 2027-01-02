@@ -137,3 +137,15 @@ A cada auditoria, repetir as medições com a mesma ferramenta (viewport 360×78
 - Lido em `proventos_carteira.js`: o livro já separa status recebido/a_receber/anunciado e dá `anunciadoLista`. Decisões: verde = recebido, bronze hachurado = anunciado, cinza tracejado = estimativa (forma + cor); estimativa nunca soma ao garantido; só `dataCom` (nunca derivar de data ex); regras (3 de 5 anos, mês fraco <50% da média) ficam no motor, o app só lê.
 - 12 colunas não cabem em 390 px com alvo de toque: grade rola na horizontal dentro do card, ticker fixo, abre no mês atual (coluna 32 px, 50 px no modo R$).
 - Não testado em aparelho nem com dados reais.
+
+## 02/01/2027: aba Indicadores (ação, banco/seguro, FII tijolo e papel)
+- Entregue `pareceres/revisao_metodologia_2027-01/34b_paleta_indicadores.md`. Decisões: chip com símbolo+texto (não bolinha; cor sozinha falha em daltonismo e `--ok`/`--warn` atuais têm 3,4:1); leitura bom/ruim só com régua escrita e com fonte (casa = Cerrado; setor = especialista; história própria); senão "sem referência". Folha: o que é, régua usada, conta com insumos, documento/trimestre/entrega. Selo "de hoje HH:MM" nos indicadores de preço; Comitê fica na Visão geral.
+- Achado: 28 ids de `iBtn` no `pagina_acao.js` não existem em `explicacoes.json` (pvpFii, dyFii, ffo, pffo, wault, vacanciaFisica, cotacao...): o "i" do FII diz "explicação ainda não escrita".
+- Lacunas de dado: ativo/passivo circulante (liquidez corrente), Basileia/inadimplência/eficiência dos bancos, sinistralidade/índice combinado das seguradoras, vacância financeira/WAULT/LTV/spread dos FIIs (só no relatório gerencial). BBAS3/BBSE3/PSSA3 têm EBIT/EBITDA/dívida nulos no `fundamentos` (correto: não se aplica).
+- Coordenado com o Rigel por `maestri ask` (ele propôs bolinha; eu pedi chip). Não testado em aparelho.
+
+## 02/01/2027 (2): Conversa do analista no estilo release (pedido do dono)
+- Entregue `pareceres/revisao_metodologia_2027-01/37_paleta_conversa_release.md` + pilotos `37_piloto_BBAS3_release.json` e `37_piloto_HGLG11_release.json`. Formato: chave `release` em `analises/<T>.json` (capa, destaques t/t e a/a, secoes texto+grafico, fatos com pagina); textos usam tokens `{{m:metrica@periodo:tt}}` (valor vem da base, nunca digitado). Implementa o Rigel em arquivo novo `conversa_release.js` + gancho de ~5 linhas em pagina_acao.js.
+- Achado: `fundamentos/BBAS3.json` campo `lair` de banco vem da conta CVM 3.07 (lucro das operacoes continuadas = DEPOIS do imposto): 3T26 = +R$ 1.771 mi, enquanto o Basalto le no PDF -R$ 832 mi ANTES do imposto (p.17). Nao rotular `lair` como "antes do imposto" em banco.
+- Achado: vacancia fisica HGLG11 2,45% (informe trimestral 30/09) x 2,9% (relatorio nov/26): mostrar as duas com data. Varios `fatos` do BBAS3 sem pagina registrada nos analises (marcados "a conferir").
+- Numeros conferidos: lucro controladores BBAS3 3T26 R$ 981,7 mi (-59,1% t/t, -56,1% a/a); aluguel HGLG11 3T26 R$ 162,0 mi (-15,3% t/t, +36,5% a/a).

@@ -190,12 +190,62 @@
   }
   const dcfValido = a => { const x = KV(a).dcfValido; return typeof x === 'boolean' ? x : null; };   // decidido pelo motor (valuation.ps1)
 
+  // ───────── INDICADORES (02/01/2027, Rigel + Paleta): cálculo nosso a partir de documento oficial, vindo de indicadores/<T>.json ─────────
+  // O app só LÊ e mostra; os de cotação são refeitos por Indicadores.precoDia (rótulo "de hoje"), nunca gravam em val nem mudam o Comitê.
+  const LEITURA = { bom: ['ok', '✓ bom'], atencao: ['warn', '! atenção'], ruim: ['bad', '✗ ruim'], semRef: ['mut', '◌ sem referência'], semDado: ['mut', '◌ sem dado'], naoSeAplica: ['mut', '— não se aplica'] };
+  const EXPL_ID = { dy12: 'dy', dpa12: 'dpa', roe12: 'roe', mLiquida: 'margemLiquida', mEbitda: 'margemEbitda', divEbitda: 'divLiqEbitda', divLiq: 'dividaLiquida' };
+  function valorInd(i) {
+    if (i.unidade === 'texto') return i.texto ? esc(i.texto) : '—';
+    if (!num(i.valor)) return '—';
+    switch (i.unidade) { case 'x': return nf(i.valor, 2) + 'x'; case '%': return nf(i.valor, 1) + '%'; case 'R$': return brl(i.valor); case 'R$ mi': return mi(i.valor); case 'n': return nf(i.valor, 0); default: return nf(i.valor, 2); }
+  }
+  const chipInd = l => { const c = LEITURA[l] || LEITURA.semDado; return `<span class="chip ${c[0]}">${c[1]}</span>`; };
+  const selo = i => i.tipo === 'preco' && i.origemPreco ? `cotação ${esc(i.origemPreco)}` : [i.periodo, i.doc && String(i.doc).replace(/\.zip$/, '')].filter(Boolean).map(esc).join(' · ');
+  function indicadoresHTML(ctx) {
+    const j = ctx.indVivo || ctx.ind; if (!j || !Array.isArray(j.itens)) return '';
+    const grupos = []; j.itens.forEach(i => { let g = grupos.find(x => x.n === (i.grupo || 'Outros')); if (!g) grupos.push(g = { n: i.grupo || 'Outros', l: [] }); g.l.push(i); });
+    const cot = j.precoDia ? `Indicadores de preço com a cotação de hoje (${esc(j.precoDia.rotulo)}); os demais vêm do último documento oficial.` : `Indicadores de preço com o preço-base do Comitê (${esc(dataBaseBR())}); os demais vêm do último documento oficial.`;
+    return `<div class="card"><div class="pa-h2">Indicadores calculados por nós</div><p class="sm mut">${cot} Toque numa linha para ver a conta, o documento e como ler.</p>` +
+      grupos.map(g => `<details open><summary class="pa-h2">${esc(g.n)}</summary>${g.l.map(i => `<button type="button" class="pa-row pa-ind" data-paind2="${esc(i.id)}" style="background:none;border:0;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer"><span>${esc(i.nome)} <small class="mut">${selo(i)}</small></span><b>${i.leitura === 'naoSeAplica' ? '' : valorInd(i)} ${chipInd(i.leitura)}</b></button>`).join('')}</details>`).join('') +
+      `${fonteHTML('Cálculo nosso: CVM (DFP/ITR), Fundos.NET e B3; gerado em ' + esc(String(j.geradoEm || '').slice(0, 10)))}</div>`;
+  }
+  function folhaIndicador(ctx, id) {
+    const j = ctx.indVivo || ctx.ind, i = j && j.itens.find(x => x.id === id); if (!i) return;
+    const ex = ctx.ex && (ctx.ex[id] || ctx.ex[EXPL_ID[id]]), L = (t, x) => x ? `<p><b>${t}</b> ${x}</p>` : '';
+    const faixa = i.faixa ? `${esc(i.faixa.regra)} <small class="mut">(fonte: ${esc(i.faixa.fonte)})</small>` : 'Sem faixa escrita com fonte para este indicador: não classifico como bom ou ruim, só mostro o número.';
+    const insumos = (i.insumos || []).length ? `<ul class="pa-ul">${i.insumos.map(x => `<li><b>${esc(x.rotulo)}:</b> ${esc(x.valor)}<br><small class="mut">${[x.doc, x.conta, x.periodo, x.entregue ? 'entregue em ' + x.entregue : ''].filter(Boolean).map(esc).join(' · ')}</small></li>`).join('')}</ul>` : '';
+    const vivo = i.tipo === 'preco' ? `<p class="sm mut">Indicador de cotação (${esc(i.origemPreco || '')}); não é o valuation do Comitê, que continua na Visão geral.</p>` : '';
+    const html = `<p>${chipInd(i.leitura)} <b>${i.leitura === 'naoSeAplica' ? '' : valorInd(i)}</b></p>` +
+      (ex ? L('O que é:', esc(ex.oQueE || '')) : '') +
+      (i.leitura === 'naoSeAplica' ? L('Por que não se aplica:', esc(i.conta || '')) : (L('A conta:', esc(i.conta || '')) + (i.leitura === 'semDado' && i.naoInforma ? L('Não informado:', 'procurei em ' + esc(i.naoInforma.procurei)) : ''))) +
+      (i.valorAlternativo ? `<p class="sm mut">Valor da base incompleta (não usado): ${esc(nf(i.valorAlternativo.valor, 2))} — ${esc(i.valorAlternativo.fonte)}</p>` : '') +
+      (i.aviso ? `<p class="sm"><b>Atenção:</b> ${esc(i.aviso)}</p>` : '') +
+      (i.leitura !== 'naoSeAplica' ? L('Como ler no setor:', faixa) + (ex && ex.comoLer ? `<p class="sm mut">${esc(ex.comoLer)}</p>` : '') : '') +
+      (insumos ? `<p><b>Números usados e de onde vêm:</b></p>${insumos}` : '') + vivo +
+      `<p class="sm mut">Documento: ${esc([i.doc, i.periodo, i.entregue ? 'entregue em ' + i.entregue : ''].filter(Boolean).join(' · ') || 'cotação e contas acima')}</p>`;
+    const el = sheet(i.nome, html);
+    const tk = sheet.tok, aberta = () => !el.hidden && sheet.tok === tk;
+    if (navPush) navPush(() => { if (aberta()) { const b = el.querySelector('[data-x]'); if (b) b.click(); } }, aberta);
+  }
+  // Conversa no estilo release (Paleta, 02/01/2027): módulo conversa_release.js sob demanda; sem o bloco "release" em analises/<T>.json, a tela antiga de balões continua
+  const relH = () => ({ esc, logoHTML, linhaSVG, barrasSVG, donutSVG, tabelaNums, sheet, navPush, KV, dataBase: () => S && S.dados && S.dados.dataBase });
+  function tentaRelease(ctx) { try { if (ctx.an && ctx.an.release && typeof window !== 'undefined' && window.ConversaRelease) return window.ConversaRelease.html(ctx, relH()); } catch (e) { } return null; }
+  function libRel() {
+    if (typeof window !== 'undefined' && window.ConversaRelease) return Promise.resolve(window.ConversaRelease);
+    return new Promise(ok => { try { const sc = document.createElement('script'); sc.src = 'conversa_release.js?t=' + Math.floor(Date.now() / 300000); sc.onload = () => ok(window.ConversaRelease || null); sc.onerror = () => ok(null); document.head.appendChild(sc); } catch (e) { ok(null); } });
+  }
+  function libInd() {
+    if (typeof window !== 'undefined' && window.Indicadores) return Promise.resolve(window.Indicadores);
+    return new Promise(ok => { try { const sc = document.createElement('script'); sc.src = 'indicadores.js?t=' + Math.floor(Date.now() / 300000); sc.onload = () => ok(window.Indicadores || null); sc.onerror = () => ok(null); document.head.appendChild(sc); } catch (e) { ok(null); } });
+  }
+
   function abaInd(ctx) {
     const { a, f } = ctx, v = KV(a), Fm = F(a), banco = /banc|segur|financ/i.test((a.setor || '') + ' ' + (KV(a).buffett && KV(a).buffett.subsetor || ''));
     const ltm = (f && f.ltm) || {}, ind = (f && f.indicadores) || {};
     const L = (lb, id, val) => `<div class="pa-row"><span>${esc(lb)} ${iBtn(id)}</span><b>${val}</b></div>`;
     const fv = (k, fmt) => { const x = campo(ltm, k) ?? campo(ind[k], 'valor'); return num(x) ? fmt(x) : sd(); };
-    let h = `<div class="card"><details open><summary class="pa-h2">Valuation</summary>${L('P/L', 'pl', Fm.pl)}${L('P/VP', 'pvp', Fm.pvp)}${banco ? '' : L('EV/EBIT', 'evEbit', num(a.evebit) ? nf(a.evebit, 1) : sd())}${L('LPA 12m', 'lpa', 'R$ ' + Fm.lpa)}${L('VPA', 'vpa', 'R$ ' + Fm.vpa)}</details>
+    const novoInd = ctx.ind ? indicadoresHTML(ctx) : '';
+    let h = novoInd || `<div class="card"><details open><summary class="pa-h2">Valuation</summary>${L('P/L', 'pl', Fm.pl)}${L('P/VP', 'pvp', Fm.pvp)}${banco ? '' : L('EV/EBIT', 'evEbit', num(a.evebit) ? nf(a.evebit, 1) : sd())}${L('LPA 12m', 'lpa', 'R$ ' + Fm.lpa)}${L('VPA', 'vpa', 'R$ ' + Fm.vpa)}</details>
       <details open><summary class="pa-h2">Rentabilidade</summary>${L('ROE 12m', 'roe', Fm.roe12)}${L('ROE média 5 anos', 'roe5a', Fm.roe5 + ' (não confirmada)')}${L('ROIC', 'roic', num(a.roic) ? nf(a.roic, 1) + '%' : sd())}${L('Margem líquida', 'margemLiquida', fv('margemLiquida', x => nf(x, 1) + '%'))}${banco ? '' : L('Margem EBITDA', 'margemEbitda', fv('margemEbitda', x => nf(x, 1) + '%'))}</details>
       ${banco ? '<p class="sm mut">Bancos e seguradoras: EV/EBIT e dívida/EBITDA não se aplicam (regra da casa).</p>' : `<details open><summary class="pa-h2">Endividamento</summary>${L('Dív. líq./EBITDA 12m', 'divLiqEbitda', fv('divLiqEbitda', x => nf(x, 2) + 'x'))}${num(ltm.divLiqEbitdaAjustado) ? L('Dív. líq./EBITDA ajustado 12m', 'divLiqEbitda', nf(ltm.divLiqEbitdaAjustado, 2) + 'x') : ''}${L('Dívida líquida', 'dividaLiquida', fv('dividaLiquida', mi))}</details>`}
       <details open><summary class="pa-h2">Dividendos</summary>${L('Dividend yield 12m', 'dy', Fm.dy)}${L('DPA 12m', 'dpa', 'R$ ' + Fm.dpa)}${L('Payout', 'payout', fv('payout', x => nf(x, 0) + '%'))}</details>
@@ -377,6 +427,7 @@
   }
 
   function abaConversa(ctx) {
+    { const rl = tentaRelease(ctx); if (rl) return rl; }
     const an = ctx.an, a = ctx.a;
     if (!an || !an.conversa) return semDadoCard('Conversa do analista', 'A análise de ' + a.ticker + ' ainda não foi escrita pelo especialista.');
     const c = an.conversa, B = (t, cls) => t ? `<div class="pa-msg ${cls || ''}">${esc(t)}</div>` : '';
@@ -429,7 +480,7 @@
 
   function abaIndFii(ctx) {
     const { a, f, cl, an } = ctx, v = KV(a), ms = f && Array.isArray(f.meses) ? f.meses : [];
-    let h = '';
+    let h = ctx.ind ? indicadoresHTML(ctx) : '';
     const vpPts = ms.map(m => [Date.parse(m.mes + '-01'), VV(m.vpCota)]).filter(p => num(p[1]) && p[1] > 0 && isFinite(p[0]));
     const t0 = vpPts.length ? vpPts[Math.max(0, vpPts.length - 60)][0] : 0, pr = serie(cl, a.ticker).filter(p => p[0] >= t0), vp = vpPts.filter(p => p[0] >= t0);
     if (vp.length >= 3 && pr.length >= 3) h += `<div class="card"><div class="pa-h2">Valor patrimonial × preço da cota ${iBtn('vpCota')}</div><div class="pa-leg"><span><i class="pa-l4"></i>Valor patrimonial por cota</span><span><i class="pa-l1"></i>Cotação</span></div>${linhaSVG([{ pts: vp, cls: 'pa-l4' }, { pts: pr, cls: 'pa-l1' }], y => nf(y, 0), 'Valor patrimonial e cotação') || ''}
@@ -632,6 +683,7 @@
       <ul class="pa-check">${cr.map(c => `<li class="${c.ok === true ? 'ok' : c.ok === false ? 'bad' : 'nd'}"><span>${c.ok === true ? '✓' : c.ok === false ? '✗' : '◌'}</span>${esc(c.c)}</li>`).join('')}</ul>${fonteHTML('Mesa 04 e motor do Comitê')}</div>`;
   }
   function abaConversaFii(ctx) {
+    { const rl = tentaRelease(ctx); if (rl) return rl; }
     const an = ctx.an, a = ctx.a;
     if (!an || !an.conversa) return semDadoCard('Conversa do analista', 'A análise de ' + a.ticker + ' ainda não foi escrita pelo especialista.');
     const c = an.conversa, B = (tit, x) => x ? `<div class="pa-msg">${tit ? `<b>${tit}</b> ` : ''}${esc(txt(x))}</div>` : '';
@@ -783,6 +835,7 @@
       ${ph ? `<div class="pa-tiles">${itemFicha('proximoHalving', ph)}</div>` : ''}</div>`;
   }
   function abaConversaX(ctx) {
+    { const rl = tentaRelease(ctx); if (rl) return rl; }
     const an = ctx.an, a = ctx.a;
     if (!an || !an.conversa) return semDadoCard('Conversa do analista', 'A análise de ' + a.ticker + ' ainda não foi escrita pelo especialista.');
     const c = an.conversa, B = (tit, t, cls) => t ? `<div class="pa-msg ${cls || ''}">${tit ? `<b>${tit}</b> ` : ''}${esc(txt(t))}</div>` : '';
@@ -810,12 +863,14 @@
       box.innerHTML = `<div class="pa-top">${logoHTML(a.ticker, 'lg')}<div><b>${esc(a.ticker)}</b><small>${esc(a.nome || '')}${a.setor && a.setor !== '—' ? ' · ' + esc(a.setor) : ''}</small></div><div class="pa-px"><b>${(px => px ? (a.moeda === 'USD' ? 'US$ ' + nf(px, 2) : brl(px)) : sd())(num(a.precoVivo) && a.precoVivo > 0 ? a.precoVivo : num(a.preco) && a.preco > 0 ? a.preco : null)}</b>${a.pesos && num(a.pesos.carteiraAtual) ? `<small>você tem ${nf(a.pesos.carteiraAtual, 1)}% da carteira</small>` : ''}</div></div>
         <nav class="pa-abas" role="tablist">${ABS.map(([k, n]) => `<button role="tab" data-paaba="${k}">${esc(n)}</button>`).join('')}</nav><div class="pa-corpo"><p class="sm mut">Carregando…</p></div>`;
       const T = a.ticker;
-      const [f, cl, an, ex, ev, co, ag] = await Promise.all([carregar('fundamentos/' + T + '.json'), carregar('cotacoes_longas.json'), carregar('analises/' + T + '.json'), carregar('explicacoes.json'), carregar('proventos_eventos.json'), carregar('comunicados/' + T + '.json'), carregar('agenda_eventos.json')]);
+      const [f, cl, an, ex, ev, co, ag, ind] = await Promise.all([carregar('fundamentos/' + T + '.json'), carregar('cotacoes_longas.json'), carregar('analises/' + T + '.json'), carregar('explicacoes.json'), carregar('proventos_eventos.json'), carregar('comunicados/' + T + '.json'), carregar('agenda_eventos.json'), (fii || (!etf && !btc)) ? carregar('indicadores/' + T + '.json') : null]);
       const xc = etf ? await carregar('exterior_composicao.json') : null;
       const fm = !fii && !etf && !btc ? await carregar('formula_magica_livro.json') : null;
       if (perfisCarregar) { try { perfisCarregar(); } catch (e) { } }
       const seguro = (fn, x) => { try { return fn(x); } catch (e) { return null; } };
       const ctx = { a, f: seguro(norm, f), cl: seguro(normCot, cl), an, ex, ev, co, ag, xc, fm, aba: abaIni || 'geral', perCot: 1, perComp: 5, indSel: 'lucro' };
+      if (ind && Array.isArray(ind.itens)) { ctx.ind = ind; const lib = await libInd(); if (lib && num(a.precoVivo) && a.precoVivo > 0) ctx.indVivo = seguro(x => lib.precoDia(ind, a.precoVivo, a.precoVivoEm || null), 0); }
+      if (an && an.release) await libRel();
       if (etf || btc) seguro(refsDe, ctx);
       const corpo = $('.pa-corpo', box), nav = $('.pa-abas', box), topo = box.closest('.addpg') && $('.add-top', box.closest('.addpg'));
       if (topo) nav.style.top = topo.offsetHeight + 'px';   // abas grudam logo abaixo do cabeçalho (não cobrem o Voltar)
@@ -825,11 +880,13 @@
         corpo.innerHTML = h;
       };
       box.onclick = e => {
-        const t = e.target.closest('[data-paaba],[data-per],[data-pacomp],[data-paind],[data-pai],[data-pacg],[data-pacmais],[data-paim],[data-paportmais],[data-paprovmais],[data-pacmpmais]'); if (!t) return;
+        const t = e.target.closest('[data-paaba],[data-per],[data-pacomp],[data-paind],[data-pai],[data-pacg],[data-pacmais],[data-paim],[data-paportmais],[data-paprovmais],[data-pacmpmais],[data-paind2],[data-parel]'); if (!t) return;
         if (t.getAttribute('aria-disabled') === 'true') return;
         if (t.dataset.paaba) { ctx.aba = t.dataset.paaba; pintar(); box.parentElement && (box.parentElement.scrollTop = 0); return; }
         if (t.dataset.per) { ctx.perCot = +t.dataset.per; pintar(); return; }
         if (t.dataset.pacomp) { ctx.perComp = +t.dataset.pacomp; pintar(); return; }
+        if (t.dataset.parel) { if (window.ConversaRelease && window.ConversaRelease.clique(ctx, relH(), t)) pintar(); return; }
+        if (t.dataset.paind2) { folhaIndicador(ctx, t.dataset.paind2); return; }
         if (t.dataset.paind) { ctx.indSel = t.dataset.paind; pintar(); return; }
         if (t.dataset.pacg) { ctx.comGrupo = t.dataset.pacg; ctx.comLim = 20; pintar(); return; }
         if (t.dataset.paim != null) { folhaImovel(ctx, +t.dataset.paim); return; }
@@ -845,5 +902,5 @@
       pintar();
     });
   }
-  window.PaginaAcao = { abrir, _t: { ABAS_ETF, RENDER_ETF, ABAS_BTC, RENDER_BTC, mapaP, emReais, refsDe, linkDoc, ABAS_FII, RENDER_FII, enderecoOficial, imovelCVM, ehPapel, itensPort, linhaSVG, barrasSVG, retornoPeriodo, indiceAcum, serie, mi, norm, normCot, anual, mesAdd, fimComum, retPreco, retIndice, curvaPreco, curvaIndice, urlOk, ini: H => ({ getJSON, nf, brl, esc, F, KV, KP, S, sheet, pgAbrir, logoHTML, perfilHTML, perfisCarregar, donutSVG, $, $$ } = H) } };
+  window.PaginaAcao = { abrir, _t: { tentaRelease, relH, indicadoresHTML, folhaIndicador, valorInd, ABAS_ETF, RENDER_ETF, ABAS_BTC, RENDER_BTC, mapaP, emReais, refsDe, linkDoc, ABAS_FII, RENDER_FII, enderecoOficial, imovelCVM, ehPapel, itensPort, linhaSVG, barrasSVG, retornoPeriodo, indiceAcum, serie, mi, norm, normCot, anual, mesAdd, fimComum, retPreco, retIndice, curvaPreco, curvaIndice, urlOk, ini: H => ({ getJSON, nf, brl, esc, F, KV, KP, S, sheet, pgAbrir, logoHTML, perfilHTML, perfisCarregar, donutSVG, $, $$ } = H) } };
 })();

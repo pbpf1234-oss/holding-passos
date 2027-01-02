@@ -1,0 +1,309 @@
+{
+ "ticker": "JURO11",
+ "classe": "fiis",
+ "tipo": "papel",
+ "geradoEm": "2027-01-02T02:00:04.667Z",
+ "baseComite": {
+  "preco": 93.55,
+  "data": "2026-12-29"
+ },
+ "regras": "Cálculo nosso a partir de documento oficial (CVM, Fundos.NET). Indicador de preço = cotação do rótulo; nunca grava em val. bom/atenção/ruim só com faixa que tenha fonte escrita (indicadores_faixas.json).",
+ "base": {
+  "vpCota": null,
+  "dpa12m": null,
+  "docs": {
+   "vp": null
+  },
+  "tipoEv": "naoSeAplica"
+ },
+ "itens": [
+  {
+   "id": "pvp",
+   "nome": "P/VP",
+   "grupo": "Preço e rendimento",
+   "valor": null,
+   "unidade": "x",
+   "leitura": "semDado",
+   "conta": null,
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": {
+    "bom": {
+     "op": "<=",
+     "v": 1
+    },
+    "ruim": null,
+    "senao": "atencao",
+    "regra": "P/VP real ate 1,00 (FII de papel com P/VP acima de 1,00 nao recebe aporte: trava do dono)",
+    "fonte": "03_DIAGRAMA_CERRADO.md, FIIs criterio 13; CLAUDE.md (trava P/VP > 1,00 do Papel)",
+    "setorGrupo": "fiis"
+   },
+   "naoInforma": {
+    "procurei": "informe mensal da CVM: valor patrimonial por cota do último mês"
+   },
+   "tipo": "balanco"
+  },
+  {
+   "id": "dy12",
+   "nome": "Rendimento 12m (yield)",
+   "grupo": "Preço e rendimento",
+   "valor": null,
+   "unidade": "%",
+   "leitura": "semDado",
+   "conta": null,
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": {
+    "procurei": "proventos_eventos.json (Fundos.NET): nenhum rendimento aprovado nos últimos 12 meses"
+   },
+   "tipo": "balanco"
+  },
+  {
+   "id": "dpa12",
+   "nome": "Rendimentos por cota 12m",
+   "grupo": "Preço e rendimento",
+   "valor": null,
+   "unidade": "R$",
+   "leitura": "semDado",
+   "conta": null,
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": {
+    "procurei": "proventos_eventos.json (Fundos.NET)"
+   },
+   "tipo": "balanco"
+  },
+  {
+   "id": "vpCota",
+   "nome": "Valor patrimonial por cota",
+   "grupo": "Preço e rendimento",
+   "valor": null,
+   "unidade": "R$",
+   "leitura": "semDado",
+   "conta": null,
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": {
+    "procurei": "informe mensal da CVM"
+   },
+   "tipo": "balanco"
+  },
+  {
+   "id": "cobertura",
+   "nome": "Cobertura pelo resultado contábil",
+   "grupo": "Preço e rendimento",
+   "valor": null,
+   "unidade": "%",
+   "leitura": "semDado",
+   "conta": null,
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": {
+    "procurei": "informe trimestral da CVM (não traz este fundo)"
+   },
+   "tipo": "balanco"
+  },
+  {
+   "id": "recorrente",
+   "nome": "Rendimento recorrente",
+   "grupo": "Preço e rendimento",
+   "valor": null,
+   "unidade": "R$",
+   "leitura": "semDado",
+   "conta": null,
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": {
+    "procurei": "informe trimestral/mensal estruturado da CVM não separa o recorrente; fonte é o relatório gerencial do Fundos.NET (oportunidade_ajustes.json guarda os conferidos)"
+   },
+   "tipo": "balanco"
+  },
+  {
+   "id": "vacFisica",
+   "nome": "Vacância física",
+   "grupo": "Imóveis e contratos",
+   "valor": null,
+   "unidade": null,
+   "leitura": "naoSeAplica",
+   "conta": "Fundo de papel: o ativo são CRI/recebíveis, não imóveis físicos.",
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "vacFin",
+   "nome": "Vacância financeira",
+   "grupo": "Imóveis e contratos",
+   "valor": null,
+   "unidade": null,
+   "leitura": "naoSeAplica",
+   "conta": "Fundo de papel: o ativo são CRI/recebíveis, não imóveis físicos.",
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "prazoContratos",
+   "nome": "Contratos vencendo em 12 meses",
+   "grupo": "Imóveis e contratos",
+   "valor": null,
+   "unidade": null,
+   "leitura": "naoSeAplica",
+   "conta": "Fundo de papel: o ativo são CRI/recebíveis, não imóveis físicos.",
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "capRate",
+   "nome": "Cap rate",
+   "grupo": "Imóveis e contratos",
+   "valor": null,
+   "unidade": null,
+   "leitura": "naoSeAplica",
+   "conta": "Fundo de papel: o ativo são CRI/recebíveis, não imóveis físicos.",
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "concImovel",
+   "nome": "Maior imóvel na receita",
+   "grupo": "Imóveis e contratos",
+   "valor": null,
+   "unidade": null,
+   "leitura": "naoSeAplica",
+   "conta": "Fundo de papel: o ativo são CRI/recebíveis, não imóveis físicos.",
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "indexador",
+   "nome": "Indexador (composição)",
+   "grupo": "Risco e estrutura",
+   "valor": null,
+   "unidade": "texto",
+   "leitura": "semDado",
+   "conta": null,
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": {
+    "procurei": "fii_indexadores.json (relatório gerencial): fundo sem composição levantada"
+   },
+   "tipo": "balanco"
+  },
+  {
+   "id": "spread",
+   "nome": "Spread sobre o Tesouro",
+   "grupo": "Risco e estrutura",
+   "valor": null,
+   "unidade": "%",
+   "leitura": "semDado",
+   "conta": null,
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": {
+    "procurei": "relatório gerencial (taxa média da carteira) — não está nos informes estruturados da CVM"
+   },
+   "tipo": "balanco"
+  },
+  {
+   "id": "ltv",
+   "nome": "LTV da carteira de CRI",
+   "grupo": "Risco e estrutura",
+   "valor": null,
+   "unidade": "%",
+   "leitura": "semDado",
+   "conta": null,
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": {
+    "procurei": "relatório gerencial do fundo — não está nos informes estruturados da CVM"
+   },
+   "tipo": "balanco"
+  },
+  {
+   "id": "inadimplencia",
+   "nome": "Inadimplência",
+   "grupo": "Risco e estrutura",
+   "valor": null,
+   "unidade": "%",
+   "leitura": "semDado",
+   "conta": null,
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": {
+    "procurei": "relatório gerencial do fundo — não está nos informes estruturados da CVM"
+   },
+   "tipo": "balanco"
+  },
+  {
+   "id": "passivoAtivo",
+   "nome": "Passivos sobre o ativo total",
+   "grupo": "Risco e estrutura",
+   "valor": null,
+   "unidade": "%",
+   "leitura": "semDado",
+   "conta": null,
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": {
+    "procurei": "informe mensal da CVM: patrimônio e ativo total"
+   },
+   "tipo": "balanco"
+  }
+ ]
+}

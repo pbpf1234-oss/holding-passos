@@ -1,0 +1,360 @@
+{
+ "ticker": "HGRU11",
+ "classe": "fiis",
+ "tipo": "tijolo",
+ "geradoEm": "2027-01-02T02:00:04.667Z",
+ "baseComite": {
+  "preco": 119.3,
+  "data": "2026-12-29"
+ },
+ "regras": "Cálculo nosso a partir de documento oficial (CVM, Fundos.NET). Indicador de preço = cotação do rótulo; nunca grava em val. bom/atenção/ruim só com faixa que tenha fonte escrita (indicadores_faixas.json).",
+ "base": {
+  "vpCota": 127.388533698307,
+  "dpa12m": null,
+  "docs": {
+   "vp": {
+    "doc": "inf_mensal_fii_2026.zip",
+    "periodo": "2026-11",
+    "entregue": null
+   }
+  },
+  "tipoEv": "naoSeAplica"
+ },
+ "itens": [
+  {
+   "id": "pvp",
+   "nome": "P/VP",
+   "grupo": "Preço e rendimento",
+   "valor": 0.9365,
+   "unidade": "x",
+   "leitura": "bom",
+   "conta": "R$ 119,30 ÷ valor patrimonial por cota R$ 127,39 = 0,94",
+   "insumos": [
+    {
+     "rotulo": "Preço da ação",
+     "valor": "R$ 119,30",
+     "doc": "cotação",
+     "conta": "cotação base do Comitê (2026-12-29)",
+     "periodo": null,
+     "entregue": null
+    },
+    {
+     "rotulo": "Valor patrimonial por cota",
+     "valor": "R$ 127,39",
+     "doc": "inf_mensal_fii_2026.zip",
+     "conta": "Valor_Patrimonial_Cotas (informe mensal)",
+     "periodo": "2026-11",
+     "entregue": null
+    }
+   ],
+   "doc": "cotação",
+   "periodo": null,
+   "entregue": null,
+   "faixa": {
+    "bom": {
+     "op": "<=",
+     "v": 1
+    },
+    "ruim": null,
+    "senao": "atencao",
+    "regra": "P/VP real ate 1,00 (FII de papel com P/VP acima de 1,00 nao recebe aporte: trava do dono)",
+    "fonte": "03_DIAGRAMA_CERRADO.md, FIIs criterio 13; CLAUDE.md (trava P/VP > 1,00 do Papel)",
+    "setorGrupo": "fiis"
+   },
+   "naoInforma": null,
+   "tipo": "preco",
+   "origemPreco": "base do Comitê (2026-12-29)"
+  },
+  {
+   "id": "dy12",
+   "nome": "Rendimento 12m (yield)",
+   "grupo": "Preço e rendimento",
+   "valor": null,
+   "unidade": "%",
+   "leitura": "semDado",
+   "conta": null,
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": {
+    "procurei": "proventos_eventos.json (Fundos.NET): nenhum rendimento aprovado nos últimos 12 meses"
+   },
+   "tipo": "balanco"
+  },
+  {
+   "id": "dpa12",
+   "nome": "Rendimentos por cota 12m",
+   "grupo": "Preço e rendimento",
+   "valor": null,
+   "unidade": "R$",
+   "leitura": "semDado",
+   "conta": null,
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": {
+    "procurei": "proventos_eventos.json (Fundos.NET)"
+   },
+   "tipo": "balanco"
+  },
+  {
+   "id": "vpCota",
+   "nome": "Valor patrimonial por cota",
+   "grupo": "Preço e rendimento",
+   "valor": 127.3885,
+   "unidade": "R$",
+   "leitura": "semRef",
+   "conta": "patrimônio líquido R$ 3,21 bi ÷ cotas emitidas 25.214.204 = R$ 127,39",
+   "insumos": [
+    {
+     "rotulo": "Valor patrimonial por cota",
+     "valor": "R$ 127,39",
+     "doc": "inf_mensal_fii_2026.zip",
+     "conta": "Valor_Patrimonial_Cotas",
+     "periodo": "2026-11",
+     "entregue": null
+    }
+   ],
+   "doc": "inf_mensal_fii_2026.zip",
+   "periodo": "2026-11",
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "cobertura",
+   "nome": "Cobertura pelo resultado contábil",
+   "grupo": "Preço e rendimento",
+   "valor": 90.4,
+   "unidade": "%",
+   "leitura": "semRef",
+   "conta": "resultado líquido contábil do trimestre R$ 64,0 mi ÷ rendimentos declarados R$ 70,8 mi = 90%. Leitura contábil da CVM; o recorrente (sem venda de ativo e ganho de capital) está no relatório gerencial.",
+   "insumos": [
+    {
+     "rotulo": "Resultado líquido contábil",
+     "valor": "R$ 64,0 mi",
+     "doc": "inf_trimestral_fii_2026.zip",
+     "conta": "Resultado_Trimestral_Liquido",
+     "periodo": "3T26",
+     "entregue": null
+    },
+    {
+     "rotulo": "Rendimentos declarados",
+     "valor": "R$ 70,8 mi",
+     "doc": "inf_trimestral_fii_2026.zip",
+     "conta": "Total_Rendimentos_Declarados",
+     "periodo": "3T26",
+     "entregue": null
+    }
+   ],
+   "doc": "inf_trimestral_fii_2026.zip",
+   "periodo": "3T26",
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "recorrente",
+   "nome": "Rendimento recorrente",
+   "grupo": "Preço e rendimento",
+   "valor": null,
+   "unidade": "R$",
+   "leitura": "semDado",
+   "conta": null,
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": {
+    "procurei": "informe trimestral/mensal estruturado da CVM não separa o recorrente; fonte é o relatório gerencial do Fundos.NET (oportunidade_ajustes.json guarda os conferidos)"
+   },
+   "tipo": "balanco"
+  },
+  {
+   "id": "vacFisica",
+   "nome": "Vacância física",
+   "grupo": "Imóveis e contratos",
+   "valor": 0.81,
+   "unidade": "%",
+   "leitura": "bom",
+   "conta": "média da vacância dos 98 imóveis ponderada pela área (598.745 m²) = 0,8%",
+   "insumos": [
+    {
+     "rotulo": "Vacância ponderada pela área",
+     "valor": "0,8%",
+     "doc": "inf_trimestral_fii_2026.zip",
+     "conta": "imóveis: Vacância e Área",
+     "periodo": "3T26",
+     "entregue": null
+    }
+   ],
+   "doc": "inf_trimestral_fii_2026.zip",
+   "periodo": "3T26",
+   "entregue": null,
+   "faixa": {
+    "bom": {
+     "op": "<",
+     "v": 10
+    },
+    "ruim": null,
+    "senao": "atencao",
+    "regra": "Vacancia fisica abaixo de 10%",
+    "fonte": "03_DIAGRAMA_CERRADO.md, FIIs criterio 5, regra da casa",
+    "setorGrupo": "fiis"
+   },
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "vacFin",
+   "nome": "Vacância financeira",
+   "grupo": "Imóveis e contratos",
+   "valor": null,
+   "unidade": "%",
+   "leitura": "semDado",
+   "conta": null,
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": {
+    "procurei": "informe trimestral da CVM traz só a vacância física; a financeira está no relatório gerencial"
+   },
+   "tipo": "balanco"
+  },
+  {
+   "id": "prazoContratos",
+   "nome": "Receita com contrato vencendo em 12 meses",
+   "grupo": "Imóveis e contratos",
+   "valor": 0.2,
+   "unidade": "%",
+   "leitura": "semRef",
+   "conta": "soma dos contratos com vencimento até 12 meses: 0,2% da receita do fundo (acima de 36 meses: 72,8%). Prazo médio exato (WALT) não é informado no informe da CVM.",
+   "insumos": [
+    {
+     "rotulo": "Vencimento dos contratos (% da receita)",
+     "valor": "0,2%",
+     "doc": "inf_trimestral_fii_2026.zip",
+     "conta": "Vencimento_Contratos",
+     "periodo": "3T26",
+     "entregue": null
+    }
+   ],
+   "doc": "inf_trimestral_fii_2026.zip",
+   "periodo": "3T26",
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "concImovel",
+   "nome": "Maior imóvel na receita",
+   "grupo": "Imóveis e contratos",
+   "valor": 5.5,
+   "unidade": "%",
+   "leitura": "semRef",
+   "conta": "IBMEC - RJ: 5,5% da receita do fundo (98 imóveis no informe)",
+   "insumos": [
+    {
+     "rotulo": "Receita do imóvel no fundo",
+     "valor": "5,5%",
+     "doc": "inf_trimestral_fii_2026.zip",
+     "conta": "imóvel: % das receitas do FII",
+     "periodo": "2026-09-30",
+     "entregue": null
+    }
+   ],
+   "doc": "inf_trimestral_fii_2026.zip",
+   "periodo": "2026-09-30",
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "capRate",
+   "nome": "Cap rate",
+   "grupo": "Imóveis e contratos",
+   "valor": null,
+   "unidade": "%",
+   "leitura": "semDado",
+   "conta": null,
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": {
+    "procurei": "informe trimestral da CVM não traz NOI nem avaliação por imóvel; relatório gerencial/laudo de avaliação ainda não lidos"
+   },
+   "tipo": "balanco"
+  },
+  {
+   "id": "passivoAtivo",
+   "nome": "Passivos sobre o ativo total",
+   "grupo": "Risco e estrutura",
+   "valor": 9.8,
+   "unidade": "%",
+   "leitura": "semRef",
+   "conta": "1 − patrimônio líquido R$ 3,21 bi ÷ ativo total R$ 3,56 bi = 9,8%. Inclui rendimentos a distribuir e contas a pagar, não só dívida.",
+   "insumos": [
+    {
+     "rotulo": "Patrimônio líquido",
+     "valor": "R$ 3,21 bi",
+     "doc": "inf_mensal_fii_2026.zip",
+     "conta": "Patrimonio_Liquido",
+     "periodo": "2026-11",
+     "entregue": null
+    },
+    {
+     "rotulo": "Ativo total",
+     "valor": "R$ 3,56 bi",
+     "doc": "inf_mensal_fii_2026.zip",
+     "conta": "Total_Ativo",
+     "periodo": "2026-11",
+     "entregue": null
+    }
+   ],
+   "doc": "inf_mensal_fii_2026.zip",
+   "periodo": "2026-11",
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "cotistas",
+   "nome": "Cotistas",
+   "grupo": "Risco e estrutura",
+   "valor": 238317,
+   "unidade": "n",
+   "leitura": "semRef",
+   "conta": "238.317 cotistas no informe mensal de 2026-11",
+   "insumos": [
+    {
+     "rotulo": "Cotistas",
+     "valor": "238.317",
+     "doc": "inf_mensal_fii_2026.zip",
+     "conta": "Total_Numero_Cotistas",
+     "periodo": "2026-11",
+     "entregue": null
+    }
+   ],
+   "doc": "inf_mensal_fii_2026.zip",
+   "periodo": "2026-11",
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  }
+ ]
+}

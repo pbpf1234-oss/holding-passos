@@ -1,0 +1,871 @@
+{
+ "ticker": "SAPR4",
+ "classe": "acoes",
+ "tipo": "industrial",
+ "geradoEm": "2027-01-02T02:00:04.667Z",
+ "baseComite": {
+  "preco": 6.57,
+  "data": "2026-12-29"
+ },
+ "regras": "Cálculo nosso a partir de documento oficial (CVM, Fundos.NET). Indicador de preço = cotação do rótulo; nunca grava em val. bom/atenção/ruim só com faixa que tenha fonte escrita (indicadores_faixas.json).",
+ "base": {
+  "lpa": 0.338393,
+  "vpa": 8.209609,
+  "dpa12m": null,
+  "acoes": 1511205519,
+  "dividaLiquida": 2422181000,
+  "nci": null,
+  "ebit12m": 2179232000,
+  "ebitda12m": 2872408000,
+  "tipoEv": "ok",
+  "duasClasses": true,
+  "docs": {
+   "lpa": {
+    "rotulo": "LPA",
+    "valor": "0,34",
+    "doc": null,
+    "conta": "lucro dos controladores / acoes em circulacao (ON+PN) na data-base",
+    "periodo": "3T26 (12 meses até 2026-09-30)",
+    "entregue": null
+   },
+   "vpa": {
+    "rotulo": "VPA",
+    "valor": "8,21",
+    "doc": null,
+    "conta": "patrimonio dos controladores / acoes em circulacao (ON+PN) na data-base",
+    "periodo": "3T26 (12 meses até 2026-09-30)",
+    "entregue": null
+   },
+   "acoes": null,
+   "div": {
+    "rotulo": "Dívida líquida",
+    "valor": "2.422.181.000,00",
+    "doc": null,
+    "conta": "divida bruta - caixa e aplicacoes financeiras circulantes",
+    "periodo": "3T26 (12 meses até 2026-09-30)",
+    "entregue": null
+   },
+   "nci": null,
+   "ebitda": {
+    "rotulo": "EBITDA",
+    "valor": "2.872.408.000,00",
+    "doc": null,
+    "conta": "EBIT (DRE 3.05) + depreciacao e amortizacao (DFC)",
+    "periodo": "3T26 (12 meses até 2026-09-30)",
+    "entregue": null
+   },
+   "ebit": {
+    "rotulo": "EBIT",
+    "valor": "2.179.232.000,00",
+    "doc": "dfp_cia_aberta_2025.zip",
+    "conta": "3.05 Resultado Antes do Resultado Financeiro e dos Tributos",
+    "periodo": "3T26 (12 meses até 2026-09-30)",
+    "entregue": "2026-11-12"
+   }
+  }
+ },
+ "itens": [
+  {
+   "id": "pl",
+   "nome": "P/L",
+   "grupo": "Valuation",
+   "valor": 19.4153,
+   "unidade": "x",
+   "leitura": "atencao",
+   "conta": "R$ 6,57 ÷ LPA 12m R$ 0,34 = 19,4",
+   "insumos": [
+    {
+     "rotulo": "Preço da ação",
+     "valor": "R$ 6,57",
+     "doc": "cotação",
+     "conta": "cotação base do Comitê (2026-12-29)",
+     "periodo": null,
+     "entregue": null
+    },
+    {
+     "rotulo": "LPA 12 meses",
+     "valor": "R$ 0,34",
+     "doc": null,
+     "conta": "lucro dos controladores / acoes em circulacao (ON+PN) na data-base",
+     "periodo": "3T26 (12 meses até 2026-09-30)",
+     "entregue": null
+    }
+   ],
+   "doc": "cotação",
+   "periodo": null,
+   "entregue": null,
+   "faixa": {
+    "bom": {
+     "op": "<",
+     "v": 15
+    },
+    "ruim": null,
+    "senao": "atencao",
+    "regra": "P/L abaixo de 15",
+    "fonte": "03_DIAGRAMA_CERRADO.md, criterio 16 (Graham: P/L < 15 e P/VP < 2), regra da casa",
+    "setorGrupo": "todos"
+   },
+   "naoInforma": null,
+   "tipo": "preco",
+   "origemPreco": "base do Comitê (2026-12-29)"
+  },
+  {
+   "id": "pvp",
+   "nome": "P/VP",
+   "grupo": "Valuation",
+   "valor": 0.8003,
+   "unidade": "x",
+   "leitura": "bom",
+   "conta": "R$ 6,57 ÷ VPA R$ 8,21 = 0,80",
+   "insumos": [
+    {
+     "rotulo": "Preço da ação",
+     "valor": "R$ 6,57",
+     "doc": "cotação",
+     "conta": "cotação base do Comitê (2026-12-29)",
+     "periodo": null,
+     "entregue": null
+    },
+    {
+     "rotulo": "VPA (patrimônio dos controladores ÷ ações)",
+     "valor": "R$ 8,21",
+     "doc": null,
+     "conta": "patrimonio dos controladores / acoes em circulacao (ON+PN) na data-base",
+     "periodo": "3T26 (12 meses até 2026-09-30)",
+     "entregue": null
+    }
+   ],
+   "doc": "cotação",
+   "periodo": null,
+   "entregue": null,
+   "faixa": {
+    "bom": {
+     "op": "<",
+     "v": 2
+    },
+    "ruim": null,
+    "senao": "atencao",
+    "regra": "P/VP abaixo de 2",
+    "fonte": "03_DIAGRAMA_CERRADO.md, criterio 16 (Graham: P/L < 15 e P/VP < 2), regra da casa",
+    "setorGrupo": "todos"
+   },
+   "naoInforma": null,
+   "tipo": "preco",
+   "origemPreco": "base do Comitê (2026-12-29)"
+  },
+  {
+   "id": "evEbitda",
+   "nome": "EV/EBITDA",
+   "grupo": "Valuation",
+   "valor": 4.2998,
+   "unidade": "x",
+   "leitura": "semRef",
+   "conta": "Valor de mercado R$ 9,93 bi + dívida líquida R$ 2,42 bi + não controladores R$ 0,00 = EV R$ 12,35 bi. Aproximação: usa o preço da classe cotada para todas as ações (ON + PN). ÷ EBITDA 12m R$ 2,87 bi = 4,3",
+   "insumos": [
+    {
+     "rotulo": "Preço da ação",
+     "valor": "R$ 6,57",
+     "doc": "cotação",
+     "conta": "cotação base do Comitê (2026-12-29)",
+     "periodo": null,
+     "entregue": null
+    },
+    {
+     "rotulo": "Ações em circulação",
+     "valor": "1.511.205.519",
+     "doc": null,
+     "conta": "composição do capital (menos tesouraria)",
+     "periodo": null,
+     "entregue": null
+    },
+    {
+     "rotulo": "Dívida líquida",
+     "valor": "R$ 2,42 bi",
+     "doc": null,
+     "conta": "divida bruta - caixa e aplicacoes financeiras circulantes",
+     "periodo": "3T26 (12 meses até 2026-09-30)",
+     "entregue": null
+    },
+    {
+     "rotulo": "Participação de não controladores",
+     "valor": "R$ 0,00",
+     "doc": null,
+     "conta": null,
+     "periodo": null,
+     "entregue": null
+    },
+    {
+     "rotulo": "EBITDA 12 meses",
+     "valor": "R$ 2,87 bi",
+     "doc": null,
+     "conta": "EBIT (DRE 3.05) + depreciacao e amortizacao (DFC)",
+     "periodo": "3T26 (12 meses até 2026-09-30)",
+     "entregue": null
+    }
+   ],
+   "doc": "cotação",
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "preco",
+   "origemPreco": "base do Comitê (2026-12-29)"
+  },
+  {
+   "id": "evEbit",
+   "nome": "EV/EBIT",
+   "grupo": "Valuation",
+   "valor": 5.6675,
+   "unidade": "x",
+   "leitura": "semRef",
+   "conta": "Valor de mercado R$ 9,93 bi + dívida líquida R$ 2,42 bi + não controladores R$ 0,00 = EV R$ 12,35 bi. Aproximação: usa o preço da classe cotada para todas as ações (ON + PN). ÷ EBIT 12m R$ 2,18 bi = 5,7",
+   "insumos": [
+    {
+     "rotulo": "Preço da ação",
+     "valor": "R$ 6,57",
+     "doc": "cotação",
+     "conta": "cotação base do Comitê (2026-12-29)",
+     "periodo": null,
+     "entregue": null
+    },
+    {
+     "rotulo": "Ações em circulação",
+     "valor": "1.511.205.519",
+     "doc": null,
+     "conta": "composição do capital (menos tesouraria)",
+     "periodo": null,
+     "entregue": null
+    },
+    {
+     "rotulo": "Dívida líquida",
+     "valor": "R$ 2,42 bi",
+     "doc": null,
+     "conta": "divida bruta - caixa e aplicacoes financeiras circulantes",
+     "periodo": "3T26 (12 meses até 2026-09-30)",
+     "entregue": null
+    },
+    {
+     "rotulo": "Participação de não controladores",
+     "valor": "R$ 0,00",
+     "doc": null,
+     "conta": null,
+     "periodo": null,
+     "entregue": null
+    },
+    {
+     "rotulo": "EBIT 12 meses",
+     "valor": "R$ 2,18 bi",
+     "doc": "dfp_cia_aberta_2025.zip",
+     "conta": "3.05 Resultado Antes do Resultado Financeiro e dos Tributos",
+     "periodo": "3T26 (12 meses até 2026-09-30)",
+     "entregue": "2026-11-12"
+    }
+   ],
+   "doc": "cotação",
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "preco",
+   "origemPreco": "base do Comitê (2026-12-29)"
+  },
+  {
+   "id": "lpa",
+   "nome": "LPA 12m",
+   "grupo": "Valuation",
+   "valor": 0.3384,
+   "unidade": "R$",
+   "leitura": "semRef",
+   "conta": "lucro dos controladores 12m R$ 511,4 mi ÷ 1.511.205.519 ações em circulação = R$ 0,34",
+   "insumos": [
+    {
+     "rotulo": "Lucro dos controladores 12m",
+     "valor": "R$ 511,4 mi",
+     "doc": "dfp_cia_aberta_2025.zip",
+     "conta": "3.11 Lucro/Prejuízo do Período",
+     "periodo": "3T26 (12 meses até 2026-09-30)",
+     "entregue": "2026-11-12"
+    }
+   ],
+   "doc": "dfp_cia_aberta_2025.zip",
+   "periodo": "3T26 (12 meses até 2026-09-30)",
+   "entregue": "2026-11-12",
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "vpa",
+   "nome": "VPA",
+   "grupo": "Valuation",
+   "valor": 8.2096,
+   "unidade": "R$",
+   "leitura": "semRef",
+   "conta": "patrimônio dos controladores R$ 12,41 bi ÷ 1.511.205.519 ações = R$ 8,21",
+   "insumos": [
+    {
+     "rotulo": "Patrimônio dos controladores",
+     "valor": "R$ 12,41 bi",
+     "doc": "itr_cia_aberta_2026.zip",
+     "conta": "2.03 Patrimônio Líquido",
+     "periodo": "3T26 (12 meses até 2026-09-30)",
+     "entregue": "2026-11-12"
+    }
+   ],
+   "doc": "itr_cia_aberta_2026.zip",
+   "periodo": "3T26 (12 meses até 2026-09-30)",
+   "entregue": "2026-11-12",
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "roe12",
+   "nome": "ROE 12m",
+   "grupo": "Rentabilidade",
+   "valor": 4.12,
+   "unidade": "%",
+   "leitura": "semRef",
+   "conta": "lucro dos controladores 12m R$ 511,4 mi ÷ patrimônio dos controladores R$ 12,41 bi = 4,1%",
+   "insumos": [
+    {
+     "rotulo": "Lucro dos controladores 12m",
+     "valor": "R$ 511,4 mi",
+     "doc": "dfp_cia_aberta_2025.zip",
+     "conta": "3.11 Lucro/Prejuízo do Período",
+     "periodo": "3T26 (12 meses até 2026-09-30)",
+     "entregue": "2026-11-12"
+    },
+    {
+     "rotulo": "Patrimônio dos controladores (fim do período)",
+     "valor": "R$ 12,41 bi",
+     "doc": "itr_cia_aberta_2026.zip",
+     "conta": "2.03 Patrimônio Líquido",
+     "periodo": "3T26 (12 meses até 2026-09-30)",
+     "entregue": "2026-11-12"
+    }
+   ],
+   "doc": "dfp_cia_aberta_2025.zip",
+   "periodo": "3T26 (12 meses até 2026-09-30)",
+   "entregue": "2026-11-12",
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "roe5a",
+   "nome": "ROE médio 5 anos",
+   "grupo": "Rentabilidade",
+   "valor": 14.94,
+   "unidade": "%",
+   "leitura": "atencao",
+   "conta": "média do ROE de 2021 a 2025: 15,0% · 13,1% · 15,4% · 14,3% · 16,8% = 14,9%",
+   "insumos": [
+    {
+     "rotulo": "ROE 2021",
+     "valor": "15,0%",
+     "doc": null,
+     "conta": "lucro dos controladores / patrimonio dos controladores no fim do periodo",
+     "periodo": "DFP 2021",
+     "entregue": null
+    },
+    {
+     "rotulo": "ROE 2022",
+     "valor": "13,1%",
+     "doc": null,
+     "conta": "lucro dos controladores / patrimonio dos controladores no fim do periodo",
+     "periodo": "DFP 2022",
+     "entregue": null
+    },
+    {
+     "rotulo": "ROE 2023",
+     "valor": "15,4%",
+     "doc": null,
+     "conta": "lucro dos controladores / patrimonio dos controladores no fim do periodo",
+     "periodo": "DFP 2023",
+     "entregue": null
+    },
+    {
+     "rotulo": "ROE 2024",
+     "valor": "14,3%",
+     "doc": null,
+     "conta": "lucro dos controladores / patrimonio dos controladores no fim do periodo",
+     "periodo": "DFP 2024",
+     "entregue": null
+    },
+    {
+     "rotulo": "ROE 2025",
+     "valor": "16,8%",
+     "doc": null,
+     "conta": "lucro dos controladores / patrimonio dos controladores no fim do periodo",
+     "periodo": "DFP 2025",
+     "entregue": null
+    }
+   ],
+   "doc": null,
+   "periodo": "DFP 2021",
+   "entregue": null,
+   "faixa": {
+    "bom": {
+     "op": ">",
+     "v": 15
+    },
+    "ruim": null,
+    "senao": "atencao",
+    "regra": "ROE medio de 5 anos acima de 15%",
+    "fonte": "03_DIAGRAMA_CERRADO.md, criterio 1, regra da casa",
+    "setorGrupo": "todos"
+   },
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "roic",
+   "nome": "ROIC",
+   "grupo": "Rentabilidade",
+   "valor": 9.7,
+   "unidade": "%",
+   "leitura": "semRef",
+   "conta": "EBIT x (1 - 34% aliquota nominal IRPJ+CSLL) / (patrimonio consolidado + divida liquida) no fim do periodo",
+   "insumos": [
+    {
+     "rotulo": "ROIC (fundamentos.js)",
+     "valor": "9,7%",
+     "doc": null,
+     "conta": "EBIT x (1 - 34% aliquota nominal IRPJ+CSLL) / (patrimonio consolidado + divida liquida) no fim do periodo",
+     "periodo": "3T26 (12 meses até 2026-09-30)",
+     "entregue": null
+    }
+   ],
+   "doc": null,
+   "periodo": "3T26 (12 meses até 2026-09-30)",
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "mBruta",
+   "nome": "Margem bruta",
+   "grupo": "Margens",
+   "valor": 57.23,
+   "unidade": "%",
+   "leitura": "semRef",
+   "conta": "lucro bruto R$ 4,39 bi ÷ receita R$ 7,68 bi = 57,2%",
+   "insumos": [
+    {
+     "rotulo": "Receita 12m",
+     "valor": "R$ 7,68 bi",
+     "doc": "dfp_cia_aberta_2025.zip",
+     "conta": "3.01 Receita de Venda de Bens e/ou Serviços",
+     "periodo": "3T26 (12 meses até 2026-09-30)",
+     "entregue": "2026-11-12"
+    },
+    {
+     "rotulo": "Margem bruta",
+     "valor": "57,2%",
+     "doc": null,
+     "conta": "lucro bruto / receita",
+     "periodo": "3T26 (12 meses até 2026-09-30)",
+     "entregue": null
+    }
+   ],
+   "doc": "dfp_cia_aberta_2025.zip",
+   "periodo": "3T26 (12 meses até 2026-09-30)",
+   "entregue": "2026-11-12",
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "mEbitda",
+   "nome": "Margem EBITDA",
+   "grupo": "Margens",
+   "valor": 37.41,
+   "unidade": "%",
+   "leitura": "semRef",
+   "conta": "EBITDA R$ 2,87 bi ÷ receita R$ 7,68 bi = 37,4%",
+   "insumos": [
+    {
+     "rotulo": "Receita 12m",
+     "valor": "R$ 7,68 bi",
+     "doc": "dfp_cia_aberta_2025.zip",
+     "conta": "3.01 Receita de Venda de Bens e/ou Serviços",
+     "periodo": "3T26 (12 meses até 2026-09-30)",
+     "entregue": "2026-11-12"
+    },
+    {
+     "rotulo": "Margem EBITDA",
+     "valor": "37,4%",
+     "doc": null,
+     "conta": "EBITDA / receita",
+     "periodo": "3T26 (12 meses até 2026-09-30)",
+     "entregue": null
+    }
+   ],
+   "doc": "dfp_cia_aberta_2025.zip",
+   "periodo": "3T26 (12 meses até 2026-09-30)",
+   "entregue": "2026-11-12",
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "mEbit",
+   "nome": "Margem EBIT",
+   "grupo": "Margens",
+   "valor": 28.38,
+   "unidade": "%",
+   "leitura": "semRef",
+   "conta": "EBIT R$ 2,18 bi ÷ receita R$ 7,68 bi = 28,4%",
+   "insumos": [
+    {
+     "rotulo": "Receita 12m",
+     "valor": "R$ 7,68 bi",
+     "doc": "dfp_cia_aberta_2025.zip",
+     "conta": "3.01 Receita de Venda de Bens e/ou Serviços",
+     "periodo": "3T26 (12 meses até 2026-09-30)",
+     "entregue": "2026-11-12"
+    },
+    {
+     "rotulo": "Margem EBIT",
+     "valor": "28,4%",
+     "doc": null,
+     "conta": "EBIT / receita",
+     "periodo": "3T26 (12 meses até 2026-09-30)",
+     "entregue": null
+    }
+   ],
+   "doc": "dfp_cia_aberta_2025.zip",
+   "periodo": "3T26 (12 meses até 2026-09-30)",
+   "entregue": "2026-11-12",
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "mLiquida",
+   "nome": "Margem líquida (controladores)",
+   "grupo": "Margens",
+   "valor": 6.66,
+   "unidade": "%",
+   "leitura": "atencao",
+   "conta": "lucro dos controladores R$ 511,4 mi ÷ receita R$ 7,68 bi = 6,7%",
+   "insumos": [
+    {
+     "rotulo": "Receita 12m",
+     "valor": "R$ 7,68 bi",
+     "doc": "dfp_cia_aberta_2025.zip",
+     "conta": "3.01 Receita de Venda de Bens e/ou Serviços",
+     "periodo": "3T26 (12 meses até 2026-09-30)",
+     "entregue": "2026-11-12"
+    },
+    {
+     "rotulo": "Margem líquida (controladores)",
+     "valor": "6,7%",
+     "doc": null,
+     "conta": "lucro dos controladores / receita",
+     "periodo": "3T26 (12 meses até 2026-09-30)",
+     "entregue": null
+    }
+   ],
+   "doc": "dfp_cia_aberta_2025.zip",
+   "periodo": "3T26 (12 meses até 2026-09-30)",
+   "entregue": "2026-11-12",
+   "faixa": {
+    "bom": {
+     "op": ">",
+     "v": 10
+    },
+    "ruim": null,
+    "senao": "atencao",
+    "regra": "Margem liquida acima de 10%",
+    "fonte": "03_DIAGRAMA_CERRADO.md, criterio 2, regra da casa",
+    "setorGrupo": "todos"
+   },
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "divEbitda",
+   "nome": "Dív. líquida/EBITDA",
+   "grupo": "Endividamento",
+   "valor": 0.84,
+   "unidade": "x",
+   "leitura": "bom",
+   "conta": "dívida líquida R$ 2,42 bi ÷ EBITDA 12m R$ 2,87 bi = 0,84x",
+   "insumos": [
+    {
+     "rotulo": "Dívida líquida",
+     "valor": "R$ 2,42 bi",
+     "doc": null,
+     "conta": "divida bruta - caixa e aplicacoes financeiras circulantes",
+     "periodo": "3T26 (12 meses até 2026-09-30)",
+     "entregue": null
+    },
+    {
+     "rotulo": "EBITDA 12m",
+     "valor": "R$ 2,87 bi",
+     "doc": null,
+     "conta": "EBIT (DRE 3.05) + depreciacao e amortizacao (DFC)",
+     "periodo": "3T26 (12 meses até 2026-09-30)",
+     "entregue": null
+    }
+   ],
+   "doc": null,
+   "periodo": "3T26 (12 meses até 2026-09-30)",
+   "entregue": null,
+   "faixa": {
+    "bom": {
+     "op": "<",
+     "v": 2.5
+    },
+    "ruim": null,
+    "senao": "atencao",
+    "regra": "Divida liquida/EBITDA abaixo de 2,5x",
+    "fonte": "03_DIAGRAMA_CERRADO.md, criterio 3, regra da casa",
+    "setorGrupo": "todos"
+   },
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "divPl",
+   "nome": "Dív. líquida/patrimônio",
+   "grupo": "Endividamento",
+   "valor": 0.195,
+   "unidade": "x",
+   "leitura": "semRef",
+   "conta": "dívida líquida R$ 2,42 bi ÷ patrimônio consolidado R$ 12,41 bi = 0,20x",
+   "insumos": [
+    {
+     "rotulo": "Dívida líquida",
+     "valor": "R$ 2,42 bi",
+     "doc": null,
+     "conta": "divida bruta - caixa e aplicacoes financeiras circulantes",
+     "periodo": "3T26 (12 meses até 2026-09-30)",
+     "entregue": null
+    },
+    {
+     "rotulo": "Patrimônio consolidado",
+     "valor": "R$ 12,41 bi",
+     "doc": "itr_cia_aberta_2026.zip",
+     "conta": "2.03 Patrimônio Líquido",
+     "periodo": "3T26 (12 meses até 2026-09-30)",
+     "entregue": "2026-11-12"
+    }
+   ],
+   "doc": "itr_cia_aberta_2026.zip",
+   "periodo": "3T26 (12 meses até 2026-09-30)",
+   "entregue": "2026-11-12",
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "divLiq",
+   "nome": "Dívida líquida",
+   "grupo": "Endividamento",
+   "valor": 2422.2,
+   "unidade": "R$ mi",
+   "leitura": "semRef",
+   "conta": "dívida bruta R$ 7,31 bi − caixa e aplicações R$ 4,88 bi = R$ 2,42 bi",
+   "insumos": [
+    {
+     "rotulo": "Dívida bruta",
+     "valor": "R$ 7,31 bi",
+     "doc": "itr_cia_aberta_2026.zip",
+     "conta": "2.01.04 + 2.02.01 Empréstimos e Financiamentos, circulante + nao circulante; inclui debentures e arrendamento quando a empresa os lanca ai",
+     "periodo": "3T26 (12 meses até 2026-09-30)",
+     "entregue": "2026-11-12"
+    },
+    {
+     "rotulo": "Caixa e aplicações circulantes",
+     "valor": "R$ 4,88 bi",
+     "doc": "itr_cia_aberta_2026.zip",
+     "conta": "1.01.01 Caixa e Equivalentes de Caixa",
+     "periodo": "3T26 (12 meses até 2026-09-30)",
+     "entregue": "2026-11-12"
+    }
+   ],
+   "doc": "itr_cia_aberta_2026.zip",
+   "periodo": "3T26 (12 meses até 2026-09-30)",
+   "entregue": "2026-11-12",
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "liqCorrente",
+   "nome": "Liquidez corrente",
+   "grupo": "Endividamento",
+   "valor": 1.571,
+   "unidade": "x",
+   "leitura": "semRef",
+   "conta": "ativo circulante R$ 6,48 bi ÷ passivo circulante R$ 4,12 bi = 1,57x",
+   "insumos": [
+    {
+     "rotulo": "Ativo circulante (1.01)",
+     "valor": "R$ 6,48 bi",
+     "doc": "itr_cia_aberta_2026.zip",
+     "conta": "1.01 Ativo Circulante",
+     "periodo": "3T26",
+     "entregue": "2026-11-12"
+    },
+    {
+     "rotulo": "Passivo circulante (2.01)",
+     "valor": "R$ 4,12 bi",
+     "doc": "itr_cia_aberta_2026.zip",
+     "conta": "2.01 Passivo Circulante",
+     "periodo": "3T26",
+     "entregue": "2026-11-12"
+    }
+   ],
+   "doc": "itr_cia_aberta_2026.zip",
+   "periodo": "3T26",
+   "entregue": "2026-11-12",
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "dy12",
+   "nome": "Dividend yield 12m",
+   "grupo": "Dividendos",
+   "valor": null,
+   "unidade": "%",
+   "leitura": "semDado",
+   "conta": "A base de proventos anunciados (B3/Fundos.NET) soma R$ 0,11 em 12 meses e o Comitê usa R$ 0,09: diferença de 26%. Uma das duas está incompleta (a coleta da B3 respondeu erro 403). Sem decidir qual vale, o indicador fica sem dado. O valuation do Comitê não muda.",
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": {
+    "procurei": "proventos_eventos.json × premissas do Comitê (divergem)"
+   },
+   "tipo": "preco",
+   "valorAlternativo": {
+    "valor": 1.71,
+    "fonte": "proventos_eventos.json, incompleto"
+   },
+   "origemPreco": "base do Comitê (2026-12-29)"
+  },
+  {
+   "id": "dpa12",
+   "nome": "Proventos por ação 12m",
+   "grupo": "Dividendos",
+   "valor": null,
+   "unidade": "R$",
+   "leitura": "semDado",
+   "conta": "A base de proventos anunciados (B3/Fundos.NET) soma R$ 0,11 em 12 meses e o Comitê usa R$ 0,09: diferença de 26%. Uma das duas está incompleta (a coleta da B3 respondeu erro 403). Sem decidir qual vale, o indicador fica sem dado. O valuation do Comitê não muda.",
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": {
+    "procurei": "proventos_eventos.json × Comitê (divergem)"
+   },
+   "tipo": "balanco",
+   "valorAlternativo": {
+    "valor": 0.1125,
+    "fonte": "proventos_eventos.json, incompleto"
+   },
+   "aviso": "A base de proventos anunciados (B3/Fundos.NET) soma R$ 0,11 em 12 meses e o Comitê usa R$ 0,09: diferença de 26%. Uma das duas está incompleta (a coleta da B3 respondeu erro 403). Sem decidir qual vale, o indicador fica sem dado. O valuation do Comitê não muda."
+  },
+  {
+   "id": "payout",
+   "nome": "Payout 12m",
+   "grupo": "Dividendos",
+   "valor": null,
+   "unidade": "%",
+   "leitura": "semDado",
+   "conta": null,
+   "insumos": [
+    {
+     "rotulo": "LPA 12m",
+     "valor": "R$ 0,34",
+     "doc": null,
+     "conta": "lucro dos controladores / acoes em circulacao (ON+PN) na data-base",
+     "periodo": "3T26 (12 meses até 2026-09-30)",
+     "entregue": null
+    }
+   ],
+   "doc": null,
+   "periodo": "3T26 (12 meses até 2026-09-30)",
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": {
+    "procurei": "proventos anunciados × Comitê (divergem)"
+   },
+   "tipo": "balanco"
+  },
+  {
+   "id": "cagrReceita",
+   "nome": "Crescimento da receita (5 anos)",
+   "grupo": "Crescimento 5 anos",
+   "valor": 8.47,
+   "unidade": "%",
+   "leitura": "semRef",
+   "conta": "(R$ 7,21 bi em 2025 ÷ R$ 4,80 bi em 2020)^(1/5) − 1 = 8,5% ao ano",
+   "insumos": [
+    {
+     "rotulo": "receita 2020",
+     "valor": "R$ 4,80 bi",
+     "doc": "DFP 2020",
+     "conta": "receita",
+     "periodo": "DFP 2020",
+     "entregue": null
+    },
+    {
+     "rotulo": "receita 2025",
+     "valor": "R$ 7,21 bi",
+     "doc": "DFP 2025",
+     "conta": "receita",
+     "periodo": "DFP 2025",
+     "entregue": null
+    }
+   ],
+   "doc": "DFP 2020",
+   "periodo": "DFP 2020–2025",
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "cagrLucro",
+   "nome": "Crescimento do lucro (5 anos)",
+   "grupo": "Crescimento 5 anos",
+   "valor": 15.85,
+   "unidade": "%",
+   "leitura": "semRef",
+   "conta": "(R$ 2,08 bi em 2025 ÷ R$ 996,3 mi em 2020)^(1/5) − 1 = 15,9% ao ano",
+   "insumos": [
+    {
+     "rotulo": "lucro dos controladores 2020",
+     "valor": "R$ 996,3 mi",
+     "doc": "DFP 2020",
+     "conta": "lucro dos controladores",
+     "periodo": "DFP 2020",
+     "entregue": null
+    },
+    {
+     "rotulo": "lucro dos controladores 2025",
+     "valor": "R$ 2,08 bi",
+     "doc": "DFP 2025",
+     "conta": "lucro dos controladores",
+     "periodo": "DFP 2025",
+     "entregue": null
+    }
+   ],
+   "doc": "DFP 2020",
+   "periodo": "DFP 2020–2025",
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  }
+ ]
+}

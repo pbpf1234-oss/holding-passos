@@ -1,0 +1,92 @@
+{
+  "ticker": "BBAS3",
+  "_nota": "PILOTO de desenho (Paleta, 02/01/2027). Este e o bloco que iria em analises/BBAS3.json sob a chave 'release'. Numeros da base NAO sao escritos aqui: so ids (o modulo le fundamentos/BBAS3.json, cotacoes_longas.json, proventos_eventos.json). Numeros que a base nao tem vao em 'fatos', cada um com documento e pagina. Textos reaproveitam o que o Basalto ja escreveu em analises/BBAS3.json (26 e 28/12/2026); nenhuma afirmacao nova.",
+  "release": {
+    "versao": 1,
+    "periodo": "3T26",
+    "tipo": "acao-banco",
+    "autor": "Basalto (especialista de Bancos)",
+    "data": "2026-12-28",
+    "capa": {
+      "titulo": "Banco do Brasil, 3T26: o lucro caiu mais de metade e o agro segue pesando",
+      "veredito": { "origem": "comite", "campo": "veredito" },
+      "resumo": "Lucro dos acionistas de {{m:lucroControladores@3T26}}, o menor em 11 trimestres ({{m:lucroControladores@3T26:tt}} sobre o 2T26 e {{m:lucroControladores@3T26:aa}} sobre o 3T25). A receita de intermediação ficou quase parada. O que piorou foi o custo do crédito, a inadimplência e o capital."
+    },
+    "destaques": [
+      { "metrica": "lucroControladores", "periodo": "3T26", "rotulo": "Lucro dos acionistas", "var": ["tt", "aa"], "sentido": "alta-boa" },
+      { "metrica": "receita", "periodo": "3T26", "rotulo": "Receita de intermediação financeira", "var": ["tt", "aa"], "sentido": "alta-boa" },
+      { "fato": "npl90_3T26", "rotulo": "Inadimplência acima de 90 dias", "var": ["tt", "aa"], "sentido": "alta-ruim", "comparar": { "tt": "npl90_2T26", "aa": "npl90_3T25" } },
+      { "fato": "cet1_3T26", "rotulo": "Capital principal (CET1)", "var": ["tt", "aa"], "sentido": "alta-boa", "comparar": { "tt": "cet1_2T26", "aa": "cet1_3T25" } }
+    ],
+    "fatos": [
+      { "id": "npl90_3T26", "valor": 6.08, "unidade": "%", "periodo": "3T26", "doc": "BB, Sumário do Resultado 3T26", "pagina": "2 e 3", "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1589018&numSequencia=1113724&numVersao=2", "entregue": "2026-11-13", "lidoEm": "2026-12-26" },
+      { "id": "npl90_2T26", "valor": 5.61, "unidade": "%", "periodo": "2T26", "doc": "BB, Sumário do Resultado 3T26 (comparativo)", "pagina": "2 e 3", "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1589018&numSequencia=1113724&numVersao=2", "entregue": "2026-11-13", "lidoEm": "2026-12-26" },
+      { "id": "npl90_3T25", "valor": 4.51, "unidade": "%", "periodo": "3T25", "doc": "BB, Sumário do Resultado 3T26 (comparativo)", "pagina": "2 e 3", "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1589018&numSequencia=1113724&numVersao=2", "entregue": "2026-11-13", "lidoEm": "2026-12-26" },
+      { "id": "npl90_1T26", "valor": 5.05, "unidade": "%", "periodo": "1T26", "doc": "BB, Análise do Desempenho 1T26", "pagina": "13", "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1521600&numSequencia=1046306&numVersao=1", "entregue": "2026-05-13", "lidoEm": "2026-12-28" },
+      { "id": "cet1_3T26", "valor": 10.80, "unidade": "%", "periodo": "3T26", "doc": "BB, Sumário do Resultado 3T26", "pagina": "3", "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1589018&numSequencia=1113724&numVersao=2", "entregue": "2026-11-13", "lidoEm": "2026-12-26" },
+      { "id": "cet1_2T26", "valor": 11.27, "unidade": "%", "periodo": "2T26", "doc": "BB, Sumário do Resultado 3T26 (comparativo)", "pagina": "3", "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1589018&numSequencia=1113724&numVersao=2", "entregue": "2026-11-13", "lidoEm": "2026-12-26" },
+      { "id": "cet1_3T25", "valor": 11.16, "unidade": "%", "periodo": "3T25", "doc": "BB, Sumário do Resultado 3T26 (comparativo)", "pagina": "3", "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1589018&numSequencia=1113724&numVersao=2", "entregue": "2026-11-13", "lidoEm": "2026-12-26" },
+      { "id": "cet1_1T26", "valor": 11.59, "unidade": "%", "periodo": "1T26", "doc": "BB, Análise do Desempenho 1T26", "pagina": "13", "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1521600&numSequencia=1046306&numVersao=1", "entregue": "2026-05-13", "lidoEm": "2026-12-28" },
+      { "id": "cob_3T26", "valor": 137.76, "unidade": "%", "periodo": "3T26", "doc": "BB, Sumário do Resultado 3T26", "pagina": "3", "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1589018&numSequencia=1113724&numVersao=2", "entregue": "2026-11-13", "lidoEm": "2026-12-26" },
+      { "id": "cob_2T26", "valor": 148.5, "unidade": "%", "periodo": "2T26", "doc": "BB, Análise do Desempenho 2T26 (v2)", "pagina": "13", "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1558772&numSequencia=1083478&numVersao=2", "entregue": "2026-08-17", "lidoEm": "2026-12-28" },
+      { "id": "cob_1T26", "valor": 158.4, "unidade": "%", "periodo": "1T26", "doc": "BB, Análise do Desempenho 1T26", "pagina": "13", "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1521600&numSequencia=1046306&numVersao=1", "entregue": "2026-05-13", "lidoEm": "2026-12-28" },
+      { "id": "cob_3T25", "valor": 174.27, "unidade": "%", "periodo": "3T25", "doc": "BB, Sumário do Resultado 3T26 (comparativo)", "pagina": "3", "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1589018&numSequencia=1113724&numVersao=2", "entregue": "2026-11-13", "lidoEm": "2026-12-26" },
+      { "id": "imposto_1T26", "valor": 1101, "unidade": "R$ mi", "periodo": "1T26", "doc": "BB, Análise do Desempenho 1T26 (imposto de renda positivo = a favor do banco)", "pagina": "a conferir (o 37 não tem a página exata do 1T26)", "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1521600&numSequencia=1046306&numVersao=1", "entregue": "2026-05-13", "lidoEm": "2026-12-28" },
+      { "id": "imposto_2T26", "valor": 258, "unidade": "R$ mi", "periodo": "2T26", "doc": "BB, Análise do Desempenho 2T26 (v2)", "pagina": "a conferir", "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1558772&numSequencia=1083478&numVersao=2", "entregue": "2026-08-17", "lidoEm": "2026-12-28" },
+      { "id": "imposto_3T26", "valor": 3124, "unidade": "R$ mi", "periodo": "3T26", "doc": "BB, Análise do Desempenho 3T26 (v2)", "pagina": "17", "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1589018&numSequencia=1113724&numVersao=2", "entregue": "2026-11-13", "lidoEm": "2026-12-28" },
+      { "id": "antesImposto_3T26", "valor": -832, "unidade": "R$ mi", "periodo": "3T26", "doc": "BB, Análise do Desempenho 3T26 (v2)", "pagina": "17", "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1589018&numSequencia=1113724&numVersao=2", "entregue": "2026-11-13", "lidoEm": "2026-12-28" },
+      { "id": "guidance_2026_orig", "valor": "R$ 22 a 26 bi", "unidade": "texto", "periodo": "2026", "doc": "BB, Análise do Desempenho 1T26", "pagina": "14", "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1521600&numSequencia=1046306&numVersao=1", "entregue": "2026-05-13", "lidoEm": "2026-12-28" },
+      { "id": "guidance_2026_1T26", "valor": "R$ 18 a 22 bi", "unidade": "texto", "periodo": "2026", "doc": "BB, Análise do Desempenho 1T26", "pagina": "14", "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1521600&numSequencia=1046306&numVersao=1", "entregue": "2026-05-13", "lidoEm": "2026-12-28" },
+      { "id": "guidance_2026_3T26", "valor": "R$ 9 a 11 bi", "unidade": "texto", "periodo": "2026", "doc": "BB, Análise do Desempenho 3T26 (v2)", "pagina": "a conferir", "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1589018&numSequencia=1113724&numVersao=2", "entregue": "2026-11-13", "lidoEm": "2026-12-28" }
+    ],
+    "secoes": [
+      {
+        "id": "s1", "titulo": "O resultado do trimestre", "layout": "texto+grafico",
+        "texto": [
+          "O lucro que ficou com os acionistas foi de {{m:lucroControladores@3T26}} no 3T26, contra {{m:lucroControladores@2T26}} no 2T26 e {{m:lucroControladores@3T25}} no 3T25. É o menor dos últimos 11 trimestres.",
+          "O release do banco (11/11/2026) fala em lucro ajustado de R$ 1,27 bi e contábil de R$ 1,216 bi, números que diferem do da CVM porque a CVM aqui é conta derivada dos acumulados. O Basalto não conciliou a diferença."
+        ],
+        "grafico": { "id": "g1", "tipo": "barras", "metrica": "lucroControladores", "janela": "11T", "destacar": "3T26", "titulo": "Lucro dos controladores por trimestre", "fonte": "base" }
+      },
+      {
+        "id": "s2", "titulo": "A receita quase não mexeu; o que pesou foi o custo", "layout": "texto+grafico",
+        "texto": [
+          "A receita de intermediação financeira foi de {{m:receita@3T26}} ({{m:receita@3T26:tt}} sobre o 2T26 e {{m:receita@3T26:aa}} sobre o 3T25). O problema não está na entrada de dinheiro, está no custo do crédito: R$ 21,2 bi no 3T26, 82% da margem financeira bruta (R$ 26,0 bi), segundo o relatório do banco."
+        ],
+        "grafico": { "id": "g2", "tipo": "barras", "metrica": "receita", "janela": "11T", "destacar": "3T26", "titulo": "Receita de intermediação financeira por trimestre", "fonte": "base" },
+        "nota": "Custo do crédito e margem financeira bruta vêm do relatório do banco e ainda não estão como fato estruturado (faltam documento e página por trimestre). Entram no texto sem gráfico até o Basalto cadastrá-los em 'fatos'."
+      },
+      {
+        "id": "s3", "titulo": "O lucro só existe por causa do imposto", "layout": "texto+grafico",
+        "texto": [
+          "No 3T26 o resultado antes do imposto foi de {{f:antesImposto_3T26}} e o imposto de renda foi positivo em {{f:imposto_3T26}}, a favor do banco. Sem esse crédito fiscal o trimestre teria sido de prejuízo antes do pagamento de imposto."
+        ],
+        "grafico": { "id": "g3", "tipo": "barras", "fatos": ["imposto_1T26", "imposto_2T26", "imposto_3T26"], "titulo": "Imposto de renda a favor do banco (R$ mi)", "fonte": "pdf", "aviso": "Lido do PDF pelo especialista; 1T26 e 2T26 com página a conferir." }
+      },
+      {
+        "id": "s4", "titulo": "Crédito e capital: os quatro números pioraram", "layout": "grade-de-linhas",
+        "texto": ["A inadimplência acima de 90 dias subiu de {{f:npl90_3T25}} para {{f:npl90_3T26}} em um ano; a cobertura caiu de {{f:cob_3T25}} para {{f:cob_3T26}}; o capital principal foi de {{f:cet1_3T25}} para {{f:cet1_3T26}}."],
+        "graficos": [
+          { "id": "g4a", "tipo": "linha", "fatos": ["npl90_1T26", "npl90_2T26", "npl90_3T26"], "titulo": "Inadimplência 90 dias (%)", "fonte": "pdf" },
+          { "id": "g4b", "tipo": "linha", "fatos": ["cob_1T26", "cob_2T26", "cob_3T26"], "titulo": "Cobertura (%)", "fonte": "pdf" },
+          { "id": "g4c", "tipo": "linha", "fatos": ["cet1_1T26", "cet1_2T26", "cet1_3T26"], "titulo": "Capital principal (%)", "fonte": "pdf" }
+        ]
+      },
+      {
+        "id": "s5", "titulo": "A cotação reagiu com atraso", "layout": "texto+grafico",
+        "texto": ["A ação foi de {{m:cotacao@2026-09}} em setembro para {{m:cotacao@2026-12}} em dezembro ({{m:cotacao@2026-12:vs:2026-09}}). Em 12 meses, vale {{m:cotacao@2026-12:vs:2025-12}} do preço de dezembro de 2025. A causa da queda de dezembro não foi confirmada em fonte oficial."],
+        "grafico": { "id": "g5", "tipo": "linha", "metrica": "cotacao", "janela": "24M", "titulo": "Cotação, fim de cada mês", "fonte": "base" }
+      },
+      {
+        "id": "s6", "titulo": "Dividendos no mínimo", "layout": "texto+grafico",
+        "texto": ["O banco pagou 25% do lucro em 2026 (caiu dos 30% anunciados em janeiro) e disse que pagará só o mínimo legal em 2027. Nos últimos 12 meses, os proventos anunciados somam {{m:proventos12m}} por ação (JCP bruto; 17,5% de IR na fonte)."],
+        "grafico": { "id": "g6", "tipo": "barras", "metrica": "proventosPorData", "janela": "12M", "titulo": "Proventos anunciados por data-com (R$ por ação)", "fonte": "base" }
+      }
+    ],
+    "fecho": {
+      "oQueFazer": { "origem": "analises", "campo": "conversa.oQueFazer" },
+      "gatilhos": "Quarentena se o Tesouro colocar dinheiro novo, se o capital principal cair abaixo de 10,0% ou se o lucro antes do imposto for negativo no 4T26 e no 1T27. O teto sobe para 2% se o agro melhorar e o capital ficar acima de 11%.",
+      "naoConfirmado": { "origem": "analises", "campo": "naoConfirmado" }
+    }
+  }
+}

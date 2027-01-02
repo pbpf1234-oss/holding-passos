@@ -1,0 +1,89 @@
+{
+  "ticker": "HGLG11",
+  "_nota": "PILOTO de desenho (Paleta, 02/01/2027). Bloco 'release' que iria em analises/HGLG11.json. Valores da base = so ids (fundamentos/HGLG11.json: meses[] e trimestres[]; cotacoes_longas.json; proventos_eventos.json). Arrays que o Patria Log ja tem estruturados em analises/HGLG11.json (contratos, locatariosFundo, porEstado) entram por 'analise:' (campo). Numeros soltos do relatorio gerencial entram em 'fatos' com pagina. Textos reaproveitam o que o especialista de logistica ja escreveu (28/12/2026).",
+  "release": {
+    "versao": 1,
+    "periodo": "nov/26",
+    "tipo": "fii-tijolo",
+    "autor": "especialista de FIIs de logística",
+    "data": "2026-12-28",
+    "capa": {
+      "titulo": "HGLG11, novembro de 2026: galpão barato em relação ao patrimônio, com a fusão ainda por digerir",
+      "veredito": { "origem": "comite", "campo": "veredito" },
+      "resumo": "A cota fecha a {{m:cotacao@2026-12}} e o valor patrimonial é {{m:vpCota@2026-11}}: o P/VP fica em {{m:pvp@2026-11}}. O fundo paga R$ 1,17 por cota por mês, mais do que o resultado recorrente estimado. A fusão com o LVBI11 trouxe 25,2% mais cotas."
+    },
+    "destaques": [
+      { "metrica": "vpCota", "periodo": "2026-11", "rotulo": "Valor patrimonial por cota", "var": ["mm", "aa"], "sentido": "alta-boa" },
+      { "metrica": "pvp", "periodo": "2026-11", "rotulo": "P/VP (cota ÷ valor patrimonial)", "var": ["mm", "aa"] },
+      { "metrica": "cotistas", "periodo": "2026-11", "rotulo": "Cotistas", "var": ["mm", "aa"] },
+      { "metrica": "vacanciaFisicaPonderada", "periodo": "3T26", "rotulo": "Vacância física (informe trimestral)", "var": ["tt", "aa"], "sentido": "alta-ruim" }
+    ],
+    "fatos": [
+      { "id": "rend_mensal", "valor": 1.17, "unidade": "R$ por cota", "periodo": "nov/26", "doc": "Relatório gerencial HGLG11, nov/26 (Fundos.NET 1407904)", "pagina": "a conferir", "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904", "entregue": "a conferir", "lidoEm": "2026-12-28" },
+      { "id": "vac_fisica_rel", "valor": 2.9, "unidade": "%", "periodo": "nov/26", "doc": "Relatório gerencial HGLG11, nov/26", "pagina": "5", "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904", "entregue": "a conferir", "lidoEm": "2026-12-28" },
+      { "id": "vac_fin_rel", "valor": 4.2, "unidade": "%", "periodo": "nov/26", "doc": "Relatório gerencial HGLG11, nov/26", "pagina": "5", "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904", "entregue": "a conferir", "lidoEm": "2026-12-28" },
+      { "id": "vac_fin_ant", "valor": 3.2, "unidade": "%", "periodo": "mês anterior (out/26)", "doc": "Relatório gerencial HGLG11, nov/26", "pagina": "5", "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904", "entregue": "a conferir", "lidoEm": "2026-12-28" },
+      { "id": "recorrente_comite", "valor": 1.04, "unidade": "R$ por cota", "periodo": "mensal (estimativa)", "doc": "Estimativa do Comitê/especialista, não número do documento", "pagina": "-", "url": null, "entregue": "2026-12-28", "lidoEm": "2026-12-28", "estimado": true },
+      { "id": "alavancagem", "valor": 12.5, "unidade": "%", "periodo": "nov/26", "doc": "Relatório gerencial HGLG11, nov/26", "pagina": "13", "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904", "entregue": "a conferir", "lidoEm": "2026-12-28" },
+      { "id": "taxa_adm", "valor": 0.6, "unidade": "% a.a.", "periodo": "nov/26", "doc": "Relatório gerencial HGLG11, nov/26", "pagina": "a conferir", "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1407904", "entregue": "a conferir", "lidoEm": "2026-12-28" },
+      { "id": "cotas_novas_fusao", "valor": "11,79 milhões (+25,2%)", "unidade": "texto", "periodo": "14/12/2026", "doc": "Fato Relevante da incorporação do LVBI11", "pagina": "-", "url": null, "entregue": "2026-12-14", "lidoEm": "2026-12-28" }
+    ],
+    "secoes": [
+      {
+        "id": "s1", "titulo": "Preço × patrimônio", "layout": "texto+grafico",
+        "texto": [
+          "O valor patrimonial por cota do informe mensal de novembro é de {{m:vpCota@2026-11}} ({{m:vpCota@2026-11:mm}} sobre outubro e {{m:vpCota@2026-11:aa}} sobre novembro de 2025). A cota fecha dezembro a {{m:cotacao@2026-12}}. O P/VP do mês (cota de novembro ÷ valor patrimonial de novembro) foi de {{m:pvp@2026-11}}.",
+          "Cota abaixo da linha do valor patrimonial quer dizer que o mercado paga menos do que os ativos valem nos livros. O relatório traz o IFIX inteiro a 0,86 do valor patrimonial."
+        ],
+        "grafico": { "id": "g1", "tipo": "duas-linhas", "metricas": ["vpCota", "cotacao"], "janela": "60M", "titulo": "Valor patrimonial × cotação, fim de cada mês", "fonte": "base" }
+      },
+      {
+        "id": "s2", "titulo": "O aluguel que o fundo recebe", "layout": "texto+grafico",
+        "texto": [
+          "A receita de aluguel do 3T26 foi de {{m:receitaAluguelFinanceiro@3T26}} ({{m:receitaAluguelFinanceiro@3T26:tt}} sobre o 2T26 e {{m:receitaAluguelFinanceiro@3T26:aa}} sobre o 3T25). O número do 2T26 é o maior dos 9 trimestres do gráfico; o documento da CVM não explica o porquê e o especialista não confirmou se houve item não recorrente.",
+          "O número de imóveis passou de {{m:nImoveis@3T25}} (3T25) para {{m:nImoveis@3T26}} (3T26)."
+        ],
+        "grafico": { "id": "g2", "tipo": "barras", "metrica": "receitaAluguelFinanceiro", "janela": "9T", "destacar": "3T26", "titulo": "Receita de aluguel por trimestre", "fonte": "base" }
+      },
+      {
+        "id": "s3", "titulo": "Rendimento: o que o cotista recebe", "layout": "texto+grafico",
+        "texto": [
+          "O fundo anunciou R$ 1,17 por cota todo mês de julho a dezembro ({{m:rendimentoPorData@12}}). O rendimento pago fica acima do recorrente estimado pelo Comitê (R$ 1,04; piso de R$ 0,84 sem o repasse de R$ 0,47 das SPEs). Isso é estimativa, não número do documento.",
+          "Rendimento de FII é isento de IR para pessoa física nas condições da lei."
+        ],
+        "grafico": { "id": "g3", "tipo": "barras", "metrica": "proventosPorData", "janela": "12M", "titulo": "Rendimento anunciado por cota, por data-com", "fonte": "base" },
+        "selo": "estimado-na-linha-do-recorrente"
+      },
+      {
+        "id": "s4", "titulo": "Quem paga o aluguel", "layout": "texto+grafico",
+        "texto": ["O relatório abre só os 7 maiores grupos de locatários, pelo peso na receita contratada potencial de novembro: Mercado Livre lidera. Os demais respondem por 62%. A composição consolidada depois da fusão só sai no relatório de dezembro."],
+        "graficos": [ { "id": "g4", "tipo": "barras-horizontais", "analise": "locatariosFundo", "somenteComCampo": "nome", "excluirRotulos": ["Outros (demais locatários)"], "legendaResto": "Os demais locatários somam 62% da receita e ficam fora das barras para não esconder os maiores.", "campoRotulo": "nome", "campoValor": "pctReceita", "titulo": "Maiores locatários (% da receita contratada potencial, nov/26)", "fonte": "analise" }, { "id": "g4b", "tipo": "barras-horizontais", "analise": "locatariosFundo", "somenteComCampo": "setor", "campoRotulo": "setor", "campoValor": "pctReceita", "titulo": "Receita por setor do locatário (%, nov/26)", "fonte": "analise" } ]
+      },
+      {
+        "id": "s5", "titulo": "Contratos: prazo e reajuste", "layout": "texto+grafico",
+        "texto": ["88% da receita é corrigida pelo IPCA e 12% pelo IGP-M. O prazo médio (WAULT, que o relatório chama de WALE) é de 3,9 anos, abaixo do 5 anos da régua da casa; 60% da receita vence de 2030 em diante e 17% em 2027."],
+        "graficos": [
+          { "id": "g5a", "tipo": "barras", "analise": "contratos.vencimentos", "campoRotulo": "ano", "campoValor": "pctReceita", "titulo": "Vencimento dos contratos (% da receita)", "fonte": "analise" },
+          { "id": "g5b", "tipo": "rosca", "analise": "contratos.indices", "campoRotulo": "indice", "campoValor": "pctReceita", "titulo": "Reajuste por índice (% da receita)", "fonte": "analise" }
+        ]
+      },
+      {
+        "id": "s6", "titulo": "Onde estão os imóveis", "layout": "texto+grafico",
+        "texto": ["41 imóveis, 189 locatários e 2.275.227 m² de ABL em 8 estados, com São Paulo pesando mais da metade da área (antes de incorporar o LVBI11)."],
+        "grafico": { "id": "g6", "tipo": "barras-horizontais", "analise": "porEstado", "campoRotulo": "uf", "campoValor": "ablPct", "titulo": "Área bruta locável por estado (%)", "fonte": "analise" }
+      },
+      {
+        "id": "s7", "titulo": "Vacância e risco", "layout": "grade-de-numeros",
+        "texto": ["O informe trimestral mostra vacância física de {{m:vacanciaFisicaPonderada@3T26}} em 30/09/2026. O relatório gerencial de novembro mostra {{f:vac_fisica_rel}} (física) e {{f:vac_fin_rel}} (financeira, contra {{f:vac_fin_ant}} no mês anterior). São datas e bases diferentes: o especialista projeta vacância física de 3,3% em dezembro e 3,5% em março. A alavancagem é de {{f:alavancagem}} do ativo."],
+        "graficos": [
+          { "id": "g7", "tipo": "linha", "metrica": "vacanciaFisicaPonderada", "janela": "9T", "titulo": "Vacância física, informe trimestral", "fonte": "base" }
+        ]
+      }
+    ],
+    "fecho": {
+      "oQueFazer": { "origem": "analises", "campo": "conversa.oQueFazer" },
+      "gatilhos": "Vem da conversa do especialista (primeiro corte da Selic, guidance de 2027 e relatório de dezembro com a carteira consolidada).",
+      "naoConfirmado": { "origem": "analises", "campo": "naoConfirmado" }
+    }
+  }
+}

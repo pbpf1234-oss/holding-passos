@@ -1,0 +1,510 @@
+{
+ "ticker": "HGCR11",
+ "classe": "fiis",
+ "tipo": "papel",
+ "geradoEm": "2027-01-02T02:00:04.667Z",
+ "baseComite": {
+  "preco": 89.53,
+  "data": "2026-12-29"
+ },
+ "regras": "Cálculo nosso a partir de documento oficial (CVM, Fundos.NET). Indicador de preço = cotação do rótulo; nunca grava em val. bom/atenção/ruim só com faixa que tenha fonte escrita (indicadores_faixas.json).",
+ "base": {
+  "vpCota": 98.7373727810666,
+  "dpa12m": 11.7,
+  "docs": {
+   "vp": {
+    "doc": "inf_mensal_fii_2026.zip",
+    "periodo": "2026-11",
+    "entregue": null
+   }
+  },
+  "tipoEv": "naoSeAplica"
+ },
+ "itens": [
+  {
+   "id": "pvp",
+   "nome": "P/VP",
+   "grupo": "Preço e rendimento",
+   "valor": 0.9067,
+   "unidade": "x",
+   "leitura": "bom",
+   "conta": "R$ 89,53 ÷ valor patrimonial por cota R$ 98,74 = 0,91",
+   "insumos": [
+    {
+     "rotulo": "Preço da ação",
+     "valor": "R$ 89,53",
+     "doc": "cotação",
+     "conta": "cotação base do Comitê (2026-12-29)",
+     "periodo": null,
+     "entregue": null
+    },
+    {
+     "rotulo": "Valor patrimonial por cota",
+     "valor": "R$ 98,74",
+     "doc": "inf_mensal_fii_2026.zip",
+     "conta": "Valor_Patrimonial_Cotas (informe mensal)",
+     "periodo": "2026-11",
+     "entregue": null
+    }
+   ],
+   "doc": "cotação",
+   "periodo": null,
+   "entregue": null,
+   "faixa": {
+    "bom": {
+     "op": "<=",
+     "v": 1
+    },
+    "ruim": null,
+    "senao": "atencao",
+    "regra": "P/VP real ate 1,00 (FII de papel com P/VP acima de 1,00 nao recebe aporte: trava do dono)",
+    "fonte": "03_DIAGRAMA_CERRADO.md, FIIs criterio 13; CLAUDE.md (trava P/VP > 1,00 do Papel)",
+    "setorGrupo": "fiis"
+   },
+   "naoInforma": null,
+   "tipo": "preco",
+   "origemPreco": "base do Comitê (2026-12-29)"
+  },
+  {
+   "id": "dy12",
+   "nome": "Rendimento 12m (yield)",
+   "grupo": "Preço e rendimento",
+   "valor": 13.0682,
+   "unidade": "%",
+   "leitura": "semRef",
+   "conta": "R$ 11,70 de rendimentos nos últimos 12 meses ÷ R$ 89,53 = 13,07%",
+   "insumos": [
+    {
+     "rotulo": "Rendimentos anunciados em 12 meses",
+     "valor": "R$ 11,70",
+     "doc": "Fundos.NET (B3)",
+     "conta": "soma dos rendimentos com data-com nos últimos 12 meses",
+     "periodo": null,
+     "entregue": null
+    },
+    {
+     "rotulo": "Preço da ação",
+     "valor": "R$ 89,53",
+     "doc": "cotação",
+     "conta": "cotação base do Comitê (2026-12-29)",
+     "periodo": null,
+     "entregue": null
+    }
+   ],
+   "doc": "Fundos.NET (B3)",
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "preco",
+   "origemPreco": "base do Comitê (2026-12-29)"
+  },
+  {
+   "id": "dpa12",
+   "nome": "Rendimentos por cota 12m",
+   "grupo": "Preço e rendimento",
+   "valor": 11.7,
+   "unidade": "R$",
+   "leitura": "semRef",
+   "conta": "soma de 12 rendimento(s) com data-com entre 2025-12-29 e 2026-12-29 = R$ 11,70",
+   "insumos": [
+    {
+     "rotulo": "Rendimento com data-com 2026-11-30",
+     "valor": "R$ 1,0000",
+     "doc": "Fundos.NET (B3)",
+     "conta": "protocolo 1397200",
+     "periodo": null,
+     "entregue": "2026-11-30"
+    },
+    {
+     "rotulo": "Rendimento com data-com 2026-10-30",
+     "valor": "R$ 1,0000",
+     "doc": "Fundos.NET (B3)",
+     "conta": "protocolo 1365804",
+     "periodo": null,
+     "entregue": "2026-10-30"
+    },
+    {
+     "rotulo": "Rendimento com data-com 2026-09-30",
+     "valor": "R$ 1,0000",
+     "doc": "Fundos.NET (B3)",
+     "conta": "protocolo 1336016",
+     "periodo": null,
+     "entregue": "2026-09-30"
+    },
+    {
+     "rotulo": "Rendimento com data-com 2026-08-31",
+     "valor": "R$ 1,0000",
+     "doc": "Fundos.NET (B3)",
+     "conta": "protocolo 1305804",
+     "periodo": null,
+     "entregue": "2026-08-31"
+    },
+    {
+     "rotulo": "Rendimento com data-com 2026-07-31",
+     "valor": "R$ 1,0000",
+     "doc": null,
+     "conta": null,
+     "periodo": null,
+     "entregue": null
+    },
+    {
+     "rotulo": "Rendimento com data-com 2026-06-30",
+     "valor": "R$ 0,9500",
+     "doc": null,
+     "conta": null,
+     "periodo": null,
+     "entregue": null
+    },
+    {
+     "rotulo": "Rendimento com data-com 2026-05-29",
+     "valor": "R$ 0,9500",
+     "doc": null,
+     "conta": null,
+     "periodo": null,
+     "entregue": null
+    },
+    {
+     "rotulo": "Rendimento com data-com 2026-04-30",
+     "valor": "R$ 0,9500",
+     "doc": null,
+     "conta": null,
+     "periodo": null,
+     "entregue": null
+    },
+    {
+     "rotulo": "Rendimento com data-com 2026-03-31",
+     "valor": "R$ 0,9500",
+     "doc": null,
+     "conta": null,
+     "periodo": null,
+     "entregue": null
+    },
+    {
+     "rotulo": "Rendimento com data-com 2026-02-27",
+     "valor": "R$ 0,9500",
+     "doc": null,
+     "conta": null,
+     "periodo": null,
+     "entregue": null
+    },
+    {
+     "rotulo": "Rendimento com data-com 2026-01-30",
+     "valor": "R$ 0,9500",
+     "doc": null,
+     "conta": null,
+     "periodo": null,
+     "entregue": null
+    },
+    {
+     "rotulo": "Rendimento com data-com 2025-12-30",
+     "valor": "R$ 1,0000",
+     "doc": null,
+     "conta": null,
+     "periodo": null,
+     "entregue": null
+    }
+   ],
+   "doc": "Fundos.NET (B3)",
+   "periodo": null,
+   "entregue": "2026-11-30",
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "vpCota",
+   "nome": "Valor patrimonial por cota",
+   "grupo": "Preço e rendimento",
+   "valor": 98.7374,
+   "unidade": "R$",
+   "leitura": "semRef",
+   "conta": "patrimônio líquido R$ 1,52 bi ÷ cotas emitidas 15.418.106 = R$ 98,74",
+   "insumos": [
+    {
+     "rotulo": "Valor patrimonial por cota",
+     "valor": "R$ 98,74",
+     "doc": "inf_mensal_fii_2026.zip",
+     "conta": "Valor_Patrimonial_Cotas",
+     "periodo": "2026-11",
+     "entregue": null
+    }
+   ],
+   "doc": "inf_mensal_fii_2026.zip",
+   "periodo": "2026-11",
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "cobertura",
+   "nome": "Cobertura pelo resultado contábil",
+   "grupo": "Preço e rendimento",
+   "valor": 143.1,
+   "unidade": "%",
+   "leitura": "semRef",
+   "conta": "resultado líquido contábil do trimestre R$ 66,2 mi ÷ rendimentos declarados R$ 46,3 mi = 143%. Leitura contábil da CVM; o recorrente (sem venda de ativo e ganho de capital) está no relatório gerencial.",
+   "insumos": [
+    {
+     "rotulo": "Resultado líquido contábil",
+     "valor": "R$ 66,2 mi",
+     "doc": "inf_trimestral_fii_2026.zip",
+     "conta": "Resultado_Trimestral_Liquido",
+     "periodo": "3T26",
+     "entregue": null
+    },
+    {
+     "rotulo": "Rendimentos declarados",
+     "valor": "R$ 46,3 mi",
+     "doc": "inf_trimestral_fii_2026.zip",
+     "conta": "Total_Rendimentos_Declarados",
+     "periodo": "3T26",
+     "entregue": null
+    }
+   ],
+   "doc": "inf_trimestral_fii_2026.zip",
+   "periodo": "3T26",
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "recorrente",
+   "nome": "Rendimento recorrente",
+   "grupo": "Preço e rendimento",
+   "valor": null,
+   "unidade": "R$",
+   "leitura": "semDado",
+   "conta": null,
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": {
+    "procurei": "informe trimestral/mensal estruturado da CVM não separa o recorrente; fonte é o relatório gerencial do Fundos.NET (oportunidade_ajustes.json guarda os conferidos)"
+   },
+   "tipo": "balanco"
+  },
+  {
+   "id": "vacFisica",
+   "nome": "Vacância física",
+   "grupo": "Imóveis e contratos",
+   "valor": null,
+   "unidade": null,
+   "leitura": "naoSeAplica",
+   "conta": "Fundo de papel: o ativo são CRI/recebíveis, não imóveis físicos.",
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "vacFin",
+   "nome": "Vacância financeira",
+   "grupo": "Imóveis e contratos",
+   "valor": null,
+   "unidade": null,
+   "leitura": "naoSeAplica",
+   "conta": "Fundo de papel: o ativo são CRI/recebíveis, não imóveis físicos.",
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "prazoContratos",
+   "nome": "Contratos vencendo em 12 meses",
+   "grupo": "Imóveis e contratos",
+   "valor": null,
+   "unidade": null,
+   "leitura": "naoSeAplica",
+   "conta": "Fundo de papel: o ativo são CRI/recebíveis, não imóveis físicos.",
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "capRate",
+   "nome": "Cap rate",
+   "grupo": "Imóveis e contratos",
+   "valor": null,
+   "unidade": null,
+   "leitura": "naoSeAplica",
+   "conta": "Fundo de papel: o ativo são CRI/recebíveis, não imóveis físicos.",
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "concImovel",
+   "nome": "Maior imóvel na receita",
+   "grupo": "Imóveis e contratos",
+   "valor": null,
+   "unidade": null,
+   "leitura": "naoSeAplica",
+   "conta": "Fundo de papel: o ativo são CRI/recebíveis, não imóveis físicos.",
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "indexador",
+   "nome": "Indexador (composição)",
+   "grupo": "Risco e estrutura",
+   "valor": null,
+   "unidade": "texto",
+   "leitura": "semRef",
+   "conta": "composição da carteira informada pelo gestor em 2026-11-30: IPCA 81,9% · CDI 15,6% · Prefixado 2,4% · IGP-M 0,2%. Base: carteira de CRI.",
+   "insumos": [
+    {
+     "rotulo": "Relatório gerencial",
+     "valor": "2026-11-30",
+     "doc": "Relatório gerencial nov/2026 (Pátria Recebíveis Imobiliários, entregue no Fundos.NET em 10/12/2026)",
+     "conta": "composição por indexador",
+     "periodo": "2026-11-30",
+     "entregue": null
+    }
+   ],
+   "doc": "Relatório gerencial nov/2026 (Pátria Recebíveis Imobiliários, entregue no Fundos.NET em 10/12/2026)",
+   "periodo": "2026-11-30",
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco",
+   "texto": "IPCA 81,9% · CDI 15,6% · Prefixado 2,4% · IGP-M 0,2%"
+  },
+  {
+   "id": "spread",
+   "nome": "Spread sobre o Tesouro",
+   "grupo": "Risco e estrutura",
+   "valor": null,
+   "unidade": "%",
+   "leitura": "semDado",
+   "conta": null,
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": {
+    "procurei": "relatório gerencial (taxa média da carteira) — não está nos informes estruturados da CVM"
+   },
+   "tipo": "balanco"
+  },
+  {
+   "id": "ltv",
+   "nome": "LTV da carteira de CRI",
+   "grupo": "Risco e estrutura",
+   "valor": null,
+   "unidade": "%",
+   "leitura": "semDado",
+   "conta": null,
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": {
+    "procurei": "relatório gerencial do fundo — não está nos informes estruturados da CVM"
+   },
+   "tipo": "balanco"
+  },
+  {
+   "id": "inadimplencia",
+   "nome": "Inadimplência",
+   "grupo": "Risco e estrutura",
+   "valor": null,
+   "unidade": "%",
+   "leitura": "semDado",
+   "conta": null,
+   "insumos": [],
+   "doc": null,
+   "periodo": null,
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": {
+    "procurei": "relatório gerencial do fundo — não está nos informes estruturados da CVM"
+   },
+   "tipo": "balanco"
+  },
+  {
+   "id": "passivoAtivo",
+   "nome": "Passivos sobre o ativo total",
+   "grupo": "Risco e estrutura",
+   "valor": 1.06,
+   "unidade": "%",
+   "leitura": "semRef",
+   "conta": "1 − patrimônio líquido R$ 1,52 bi ÷ ativo total R$ 1,54 bi = 1,1%. Inclui rendimentos a distribuir e contas a pagar, não só dívida.",
+   "insumos": [
+    {
+     "rotulo": "Patrimônio líquido",
+     "valor": "R$ 1,52 bi",
+     "doc": "inf_mensal_fii_2026.zip",
+     "conta": "Patrimonio_Liquido",
+     "periodo": "2026-11",
+     "entregue": null
+    },
+    {
+     "rotulo": "Ativo total",
+     "valor": "R$ 1,54 bi",
+     "doc": "inf_mensal_fii_2026.zip",
+     "conta": "Total_Ativo",
+     "periodo": "2026-11",
+     "entregue": null
+    }
+   ],
+   "doc": "inf_mensal_fii_2026.zip",
+   "periodo": "2026-11",
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  },
+  {
+   "id": "cotistas",
+   "nome": "Cotistas",
+   "grupo": "Risco e estrutura",
+   "valor": 103804,
+   "unidade": "n",
+   "leitura": "semRef",
+   "conta": "103.804 cotistas no informe mensal de 2026-11",
+   "insumos": [
+    {
+     "rotulo": "Cotistas",
+     "valor": "103.804",
+     "doc": "inf_mensal_fii_2026.zip",
+     "conta": "Total_Numero_Cotistas",
+     "periodo": "2026-11",
+     "entregue": null
+    }
+   ],
+   "doc": "inf_mensal_fii_2026.zip",
+   "periodo": "2026-11",
+   "entregue": null,
+   "faixa": null,
+   "naoInforma": null,
+   "tipo": "balanco"
+  }
+ ]
+}

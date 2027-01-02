@@ -1,0 +1,15 @@
+{
+ "versao": "2027-01-02",
+ "aviso": "Faixa de bom/atencao/ruim so existe com fonte escrita. Hoje so ha as regras da casa (03_DIAGRAMA_CERRADO.md). Faixas por setor: o especialista do setor acrescenta uma entrada com 'tipos' ou 'setorGrupo' e fonte; sem fonte o modulo ignora (chip 'sem referencia').",
+ "faixas": {
+  "pl": [{"tipos": ["industrial", "banco", "seguradora", "holding"], "bom": {"op": "<", "v": 15}, "senao": "atencao", "regra": "P/L abaixo de 15", "fonte": "03_DIAGRAMA_CERRADO.md, criterio 16 (Graham: P/L < 15 e P/VP < 2), regra da casa", "setorGrupo": "todos"}],
+  "pvp": [
+   {"tipos": ["industrial", "banco", "seguradora", "holding"], "bom": {"op": "<", "v": 2}, "senao": "atencao", "regra": "P/VP abaixo de 2", "fonte": "03_DIAGRAMA_CERRADO.md, criterio 16 (Graham: P/L < 15 e P/VP < 2), regra da casa", "setorGrupo": "todos"},
+   {"tipos": ["fii"], "bom": {"op": "<=", "v": 1}, "senao": "atencao", "regra": "P/VP real ate 1,00 (FII de papel com P/VP acima de 1,00 nao recebe aporte: trava do dono)", "fonte": "03_DIAGRAMA_CERRADO.md, FIIs criterio 13; CLAUDE.md (trava P/VP > 1,00 do Papel)", "setorGrupo": "fiis"}
+  ],
+  "roe5a": [{"tipos": ["industrial", "banco", "seguradora", "holding"], "bom": {"op": ">", "v": 15}, "senao": "atencao", "regra": "ROE medio de 5 anos acima de 15%", "fonte": "03_DIAGRAMA_CERRADO.md, criterio 1, regra da casa", "setorGrupo": "todos"}],
+  "mLiquida": [{"tipos": ["industrial"], "bom": {"op": ">", "v": 10}, "senao": "atencao", "regra": "Margem liquida acima de 10%", "fonte": "03_DIAGRAMA_CERRADO.md, criterio 2, regra da casa", "setorGrupo": "todos"}],
+  "divEbitda": [{"tipos": ["industrial"], "bom": {"op": "<", "v": 2.5}, "senao": "atencao", "regra": "Divida liquida/EBITDA abaixo de 2,5x", "fonte": "03_DIAGRAMA_CERRADO.md, criterio 3, regra da casa", "setorGrupo": "todos"}],
+  "vacFisica": [{"tipos": ["fii"], "bom": {"op": "<", "v": 10}, "senao": "atencao", "regra": "Vacancia fisica abaixo de 10%", "fonte": "03_DIAGRAMA_CERRADO.md, FIIs criterio 5, regra da casa", "setorGrupo": "fiis"}]
+ }
+}
