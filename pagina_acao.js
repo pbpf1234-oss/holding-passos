@@ -199,6 +199,19 @@
     if (!num(i.valor)) return '—';
     switch (i.unidade) { case 'x': return nf(i.valor, 2) + 'x'; case '%': return nf(i.valor, 1) + '%'; case 'R$': return brl(i.valor); case 'R$ mi': return mi(i.valor); case 'n': return nf(i.valor, 0); default: return nf(i.valor, 2); }
   }
+  // Ressalvas da auditoria (indicadores_ressalvas.json, do 32 do card 02 e do 36 do 06; 02/01/2027): no campo com ressalva o chip NUNCA é bom/ruim; o valor continua visível e a folha mostra o texto
+  LEITURA.ressalva = ['warn', '! ressalva']; LEITURA.emRevisao = ['warn', '! em revisão'];
+  function aplicarRessalvas(j, R, ticker) {
+    const lista = R && R.ressalvas && R.ressalvas[ticker]; if (!j || !Array.isArray(j.itens) || !Array.isArray(lista) || !lista.length) return j;
+    const itens = j.itens.map(i => {
+      const ms = lista.filter(r => (r.campos || []).indexOf(i.id) >= 0); if (!ms.length) return i;
+      const forte = ms.find(r => r.tipo === 'emRevisao') || ms.find(r => r.tipo === 'ressalva');
+      const o = Object.assign({}, i, { ressalvas: ms.map(r => ({ tipo: r.tipo, texto: r.texto, fonte: r.fonte })) });
+      if (forte && ['bom', 'atencao', 'ruim'].indexOf(i.leitura) >= 0) { o.leituraOriginal = i.leitura; o.leitura = forte.tipo; }
+      return o;
+    });
+    return Object.assign({}, j, { itens });
+  }
   const chipInd = l => { const c = LEITURA[l] || LEITURA.semDado; return `<span class="chip ${c[0]}">${c[1]}</span>`; };
   const selo = i => i.tipo === 'preco' && i.origemPreco ? `cotação ${esc(i.origemPreco)}` : [i.periodo, i.doc && String(i.doc).replace(/\.zip$/, '')].filter(Boolean).map(esc).join(' · ');
   function indicadoresHTML(ctx) {
@@ -220,6 +233,8 @@
       (i.leitura === 'naoSeAplica' ? L('Por que não se aplica:', esc(i.conta || '')) : (L('A conta:', esc(i.conta || '')) + (i.leitura === 'semDado' && i.naoInforma ? L('Não informado:', 'procurei em ' + esc(i.naoInforma.procurei)) : ''))) +
       (i.valorAlternativo ? `<p class="sm mut">Valor da base incompleta (não usado): ${esc(nf(i.valorAlternativo.valor, 2))} — ${esc(i.valorAlternativo.fonte)}</p>` : '') +
       (i.aviso ? `<p class="sm"><b>Atenção:</b> ${esc(i.aviso)}</p>` : '') +
+      (i.ressalvas || []).map(r => `<p class="sm" style="border-left:3px solid var(--warn,#b7791f);padding-left:8px"><b>${r.tipo === 'emRevisao' ? 'Em revisão' : r.tipo === 'ressalva' ? 'Ressalva' : 'Nota'} da auditoria:</b> ${esc(r.texto)}<br><small class="mut">Fonte: ${esc(r.fonte)}</small></p>`).join('') +
+      (i.leituraOriginal ? `<p class="sm mut">A faixa escrita da casa diria "${esc((LEITURA[i.leituraOriginal] || [0, ''])[1].replace(/^\S+ /, ''))}", mas o dado está com ressalva: não classifico como bom ou ruim.</p>` : '') +
       (i.leitura !== 'naoSeAplica' ? L('Como ler no setor:', faixa) + (ex && ex.comoLer ? `<p class="sm mut">${esc(ex.comoLer)}</p>` : '') : '') +
       (insumos ? `<p><b>Números usados e de onde vêm:</b></p>${insumos}` : '') + vivo +
       `<p class="sm mut">Documento: ${esc([i.doc, i.periodo, i.entregue ? 'entregue em ' + i.entregue : ''].filter(Boolean).join(' · ') || 'cotação e contas acima')}</p>`;
@@ -870,6 +885,7 @@
       const seguro = (fn, x) => { try { return fn(x); } catch (e) { return null; } };
       const ctx = { a, f: seguro(norm, f), cl: seguro(normCot, cl), an, ex, ev, co, ag, xc, fm, aba: abaIni || 'geral', perCot: 1, perComp: 5, indSel: 'lucro' };
       if (ind && Array.isArray(ind.itens)) { ctx.ind = ind; const lib = await libInd(); if (lib && num(a.precoVivo) && a.precoVivo > 0) ctx.indVivo = seguro(x => lib.precoDia(ind, a.precoVivo, a.precoVivoEm || null), 0); }
+      if (ctx.ind) { const R = await carregar('indicadores_ressalvas.json'); if (R) { ctx.ind = seguro(x => aplicarRessalvas(ctx.ind, R, T), 0) || ctx.ind; if (ctx.indVivo) ctx.indVivo = seguro(x => aplicarRessalvas(ctx.indVivo, R, T), 0) || ctx.indVivo; } }
       if (an && an.release) await libRel();
       if (etf || btc) seguro(refsDe, ctx);
       const corpo = $('.pa-corpo', box), nav = $('.pa-abas', box), topo = box.closest('.addpg') && $('.add-top', box.closest('.addpg'));
@@ -902,5 +918,5 @@
       pintar();
     });
   }
-  window.PaginaAcao = { abrir, _t: { tentaRelease, relH, indicadoresHTML, folhaIndicador, valorInd, ABAS_ETF, RENDER_ETF, ABAS_BTC, RENDER_BTC, mapaP, emReais, refsDe, linkDoc, ABAS_FII, RENDER_FII, enderecoOficial, imovelCVM, ehPapel, itensPort, linhaSVG, barrasSVG, retornoPeriodo, indiceAcum, serie, mi, norm, normCot, anual, mesAdd, fimComum, retPreco, retIndice, curvaPreco, curvaIndice, urlOk, ini: H => ({ getJSON, nf, brl, esc, F, KV, KP, S, sheet, pgAbrir, logoHTML, perfilHTML, perfisCarregar, donutSVG, $, $$ } = H) } };
+  window.PaginaAcao = { abrir, _t: { aplicarRessalvas, chipInd, tentaRelease, relH, indicadoresHTML, folhaIndicador, valorInd, ABAS_ETF, RENDER_ETF, ABAS_BTC, RENDER_BTC, mapaP, emReais, refsDe, linkDoc, ABAS_FII, RENDER_FII, enderecoOficial, imovelCVM, ehPapel, itensPort, linhaSVG, barrasSVG, retornoPeriodo, indiceAcum, serie, mi, norm, normCot, anual, mesAdd, fimComum, retPreco, retIndice, curvaPreco, curvaIndice, urlOk, ini: H => ({ getJSON, nf, brl, esc, F, KV, KP, S, sheet, pgAbrir, logoHTML, perfilHTML, perfisCarregar, donutSVG, $, $$ } = H) } };
 })();

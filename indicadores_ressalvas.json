@@ -1,0 +1,317 @@
+{
+ "versao": "2027-01-02",
+ "status": "RASCUNHO do Rigel a partir do 32 e do 36; confirmar a lista com o card 02",
+ "como_ler": "tipo: emRevisao = o dado está em revisão (chip 'em revisão', nunca bom/ruim); ressalva = o número está certo como conta mas o lucro/dado tem não recorrente (chip '! ressalva', nunca bom/ruim); nota = só texto na folha, não muda o chip. campos = ids de indicadores/<T>.json. O valor continua visível; só o chip muda.",
+ "bloqueios": [
+  {
+   "campo": "lair",
+   "motivo": "Em banco, o campo lair do fundamentos.js vem da conta 3.07 (lucro líquido, DEPOIS do imposto), e ir vem zerado; o certo é a conta 3.05. Nenhum indicador de banco usa estes campos.",
+   "fonte": "36_advogado.md §9.3 item 8; 37 (achado da Paleta)"
+  },
+  {
+   "campo": "ir",
+   "motivo": "Em banco, ir vem zerado no fundamentos.js.",
+   "fonte": "36_advogado.md §9.3 item 8"
+  },
+  {
+   "campo": "proventosDeclarados",
+   "motivo": "Vem zerado para a VALE3 em todos os anos (erro de extração). Nenhum indicador usa este campo: payout usa proventos anunciados ÷ LPA.",
+   "fonte": "32_auditoria_contabil.md §4 VALE3"
+  },
+  {
+   "campo": "lpaHistorico",
+   "motivo": "O LPA histórico da CVM não é ajustado por bonificação (ações mudaram em WEGE3 2021, CMIG4, ITSA4, EGIE3). O crescimento do lucro (cagrLucro) usa o lucro total dos controladores, não o LPA, e por isso não é afetado.",
+   "fonte": "32_auditoria_contabil.md §4"
+  }
+ ],
+ "ressalvas": {
+  "VALE3": [
+   {
+    "campos": [
+     "pl",
+     "lpa",
+     "roe12",
+     "roic",
+     "mLiquida",
+     "mEbit",
+     "evEbit"
+    ],
+    "tipo": "ressalva",
+    "texto": "O lucro de 12 meses da CVM contém o 4T25 de −R$ 23,2 bi (baixa contábil do níquel e imposto diferido): não é recorrente. Por isso o P/L daqui (perto de 100x) não é comparável ao do Comitê, que usa LPA de R$ 5,08 (mediana de 10 anos). Os três últimos trimestres foram de R$ 10,0 bi, R$ 6,8 bi e R$ 6,4 bi e estão em queda.",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 VALE3"
+   },
+   {
+    "campos": [
+     "payout"
+    ],
+    "tipo": "emRevisao",
+    "texto": "Payout em revisão: o LPA de 12 meses é não recorrente (payout de quase 400% é artefato) e o campo de proventos declarados da CVM vem zerado para a VALE3 (erro de extração do fundamentos.js). Só vale com LPA recorrente.",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 VALE3 e 36_advogado.md §9.3 item 8"
+   },
+   {
+    "campos": [
+     "dy12",
+     "dpa12"
+    ],
+    "tipo": "nota",
+    "texto": "O dividendo de 2025 (R$ 20,0 bi, R$ 4,68 por ação) foi cerca de 7,5x o caixa livre e foi pago com dívida; em 2026 o declarado é R$ 2,03 (corte de 57%).",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 VALE3"
+   }
+  ],
+  "KLBN4": [
+   {
+    "campos": [
+     "pl",
+     "lpa",
+     "roe12",
+     "roic",
+     "mLiquida",
+     "mEbit",
+     "evEbit"
+    ],
+    "tipo": "emRevisao",
+    "texto": "Em revisão: o lucro de 12 meses não mede o negócio. O 1T26 teve prejuízo de R$ 530 mi para os controladores (operação perdeu dinheiro), e 85% do lucro consolidado fica com os não controladores. P/L perto de 250x é artefato da janela, não sinal de ação cara.",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 KLBN4 e §7.2"
+   },
+   {
+    "campos": [
+     "divEbitda"
+    ],
+    "tipo": "ressalva",
+    "texto": "Três conceitos de dívida sobre EBITDA, todos acima de 3x: 5,1x (contábil de 12 meses), 3,6x (ajustado da CVM) e 3,3x (release da empresa).",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 KLBN4"
+   }
+  ],
+  "BBAS3": [
+   {
+    "campos": [
+     "pl",
+     "lpa",
+     "roe12",
+     "vpa",
+     "pvp"
+    ],
+    "tipo": "emRevisao",
+    "texto": "Em revisão: 93% do lucro de 9M26 veio de crédito de imposto (imposto positivo de R$ 7,6 bi sobre lucro antes do imposto de R$ 0,58 bi). No 3T26 isolado o resultado antes do imposto foi de −R$ 2,15 bi. O VPA também diverge (R$ 31,63 no cadastro × R$ 32,61 na CVM).",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 BBAS3 e §6"
+   },
+   {
+    "campos": [
+     "dy12",
+     "dpa12",
+     "payout"
+    ],
+    "tipo": "nota",
+    "texto": "Proventos realizados de R$ 0,57 nos 12 meses contra R$ 0,40 esperado pelo Comitê; o banco pagou 25% do lucro em 2026 e disse que pagará só o mínimo legal em 2027.",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 BBAS3 e §6"
+   }
+  ],
+  "SAPR4": [
+   {
+    "campos": [
+     "pl",
+     "lpa",
+     "roe12",
+     "vpa",
+     "pvp",
+     "roic"
+    ],
+    "tipo": "emRevisao",
+    "texto": "Em revisão: o 12m tem uma perda no 2T26 e não tem o ganho do 1T25; o lucro ajustado da empresa não reconcilia com o da CVM (LPA R$ 1,21 ajustado × R$ 0,34 na CVM).",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 SAPR4 e §7.3"
+   },
+   {
+    "campos": [
+     "dy12",
+     "dpa12",
+     "payout"
+    ],
+    "tipo": "emRevisao",
+    "texto": "Em revisão: o dividendo de 12 meses não está provado (o Bazin antigo vinha de um único semestre). SAPR4 continua pagadora; o valor está sendo conferido no RAD.",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 SAPR4 e §7.3"
+   }
+  ],
+  "PETR4": [
+   {
+    "campos": [
+     "pl",
+     "lpa",
+     "roe12",
+     "roic",
+     "mLiquida",
+     "mEbit",
+     "evEbit"
+    ],
+    "tipo": "ressalva",
+    "texto": "O lucro de 12 meses (R$ 140 bi) é pico de ciclo: 2T26 R$ 52,4 bi e 3T26 R$ 39,8 bi, contra R$ 36,6 bi em 2024. Um P/L baixo aqui não é sinal de ação barata; o Comitê usa LPA de R$ 7,91 (média 2024–25).",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 PETR4"
+   },
+   {
+    "campos": [
+     "dy12",
+     "dpa12",
+     "payout"
+    ],
+    "tipo": "nota",
+    "texto": "Os R$ 5,11 de proventos em 12 meses são o ordinário de R$ 3,89 mais um extraordinário de R$ 1,21 (data-com 07/12/2026), que não é recorrente. O dividendo foi cerca de 157% do caixa livre depois de arrendamentos e juros.",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 PETR4"
+   }
+  ],
+  "CMIG4": [
+   {
+    "campos": [
+     "pl",
+     "lpa",
+     "roe12",
+     "mLiquida"
+    ],
+    "tipo": "ressalva",
+    "texto": "Dois trimestres destoam do patamar normal (4T25 R$ 1.875 mi e 3T26 R$ 1.717 mi): o LPA contábil de 12 meses é R$ 1,93 e o recorrente do Comitê é R$ 1,41.",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 CMIG4"
+   },
+   {
+    "campos": [
+     "dy12",
+     "dpa12",
+     "payout",
+     "divEbitda"
+    ],
+    "tipo": "ressalva",
+    "texto": "Dividendos de R$ 4,0 bi pagos com dívida em 2025 (caixa livre de −R$ 2,4 bi); dívida líquida sobre EBITDA foi de 0,9x para 2,0x.",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 CMIG4"
+   }
+  ],
+  "EGIE3": [
+   {
+    "campos": [
+     "pl",
+     "lpa",
+     "roe12",
+     "mLiquida",
+     "vpa",
+     "pvp"
+    ],
+    "tipo": "ressalva",
+    "texto": "O 2T26 tem ganho financeiro de cerca de R$ 1,2 bi não recorrente (lucro contábil de 12 meses R$ 3,94 bi × ajustado do release R$ 2,93 bi, LPA 2,07). A oferta de ações de 17/07/2026 (+24%) mudou o número de ações: LPA e VPA mudam de base.",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 EGIE3"
+   },
+   {
+    "campos": [
+     "dy12",
+     "dpa12",
+     "payout",
+     "divEbitda"
+    ],
+    "tipo": "ressalva",
+    "texto": "Dividendos de cerca de 3,7x o caixa livre; dívida líquida sobre EBITDA subiu de 2,3x para 3,3x.",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 EGIE3"
+   }
+  ],
+  "ITSA4": [
+   {
+    "campos": [
+     "pl",
+     "lpa",
+     "roe12"
+    ],
+    "tipo": "ressalva",
+    "texto": "O lucro do 12m inclui ganhos não recorrentes já identificados (êxito judicial da Itautec de R$ 851 mi e efeito contábil da Aegea de R$ 182 mi). O LPA do Comitê (R$ 1,63) é o recorrente.",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 ITSA4"
+   },
+   {
+    "campos": [
+     "payout",
+     "dy12",
+     "dpa12"
+    ],
+    "tipo": "nota",
+    "texto": "Em 2025 a holding pagou 115% do lucro, incluindo um extraordinário de dezembro; o dividendo ordinário é 22% do lucro.",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 ITSA4"
+   }
+  ],
+  "ABEV3": [
+   {
+    "campos": [
+     "pl",
+     "lpa",
+     "roe12",
+     "mLiquida"
+    ],
+    "tipo": "ressalva",
+    "texto": "A alíquota efetiva de imposto foi de 5%, −5%, 1%, 24% e 18% (2021 a 2025), por incentivos fiscais; se voltar a 24–30% o lucro cai de 6% a 12%.",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 ABEV3"
+   }
+  ],
+  "BBDC3": [
+   {
+    "campos": [
+     "pl",
+     "pvp",
+     "lpa",
+     "vpa",
+     "roe12"
+    ],
+    "tipo": "ressalva",
+    "texto": "LPA e VPA usam as ações de 30/09/2026; a bonificação de outubro (+5,7%) aumentou as ações depois da data do balanço, e o release mistura bases (LPA antes e VPA depois do aumento). Use P/L e P/VP só como ordem de grandeza.",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 BBDC3"
+   }
+  ],
+  "WEGE3": [
+   {
+    "campos": [
+     "dy12",
+     "dpa12",
+     "payout"
+    ],
+    "tipo": "nota",
+    "texto": "O card 02 explicou a diferença: em dezembro de 2025 a empresa antecipou dividendos de 2026 (3 parcelas extraordinárias de R$ 0,4128), por isso os R$ 0,40 dos últimos 12 meses são baixos; o Comitê usa o recorrente de R$ 1,21.",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 WEGE3"
+   }
+  ],
+  "BBSE3": [
+   {
+    "campos": [
+     "roe12",
+     "roe5a"
+    ],
+    "tipo": "ressalva",
+    "texto": "O ROE de 68% a 87% não é retorno do negócio: é a distribuição quase total do lucro sobre um patrimônio pequeno.",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 BBSE3"
+   }
+  ],
+  "PSSA3": [
+   {
+    "campos": [
+     "pl",
+     "lpa"
+    ],
+    "tipo": "nota",
+    "texto": "O LPA do Comitê (R$ 4,41) é o ritmo recorrente do 3T26 anualizado; o de 12 meses da CVM (R$ 5,82) inclui trimestres mais fortes.",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 PSSA3"
+   }
+  ],
+  "ALUP4": [
+   {
+    "campos": [
+     "pl",
+     "lpa",
+     "roe12"
+    ],
+    "tipo": "ressalva",
+    "texto": "O lucro societário inclui remuneração de ativo de contrato, que só vira caixa quando a RAP chega; o cadastro cita LPA de R$ 0,70 (regulatório) a R$ 1,19 (societário), sem reconciliação oficial.",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), §4 ALUP4"
+   }
+  ],
+  "HGLG11": [
+   {
+    "campos": [
+     "pvp",
+     "vpCota"
+    ],
+    "tipo": "ressalva",
+    "texto": "O P/VP mistura o preço depois da fusão com o LVBI11 com o valor patrimonial do informe anterior à fusão (R$ 166,91, informe de novembro). Não confirmado: reprocessar com o VP do informe posterior a 14/12/2026.",
+    "fonte": "32_auditoria_contabil.md (card 02, 02/01/2027), 36_advogado.md §9.3 item 11"
+   }
+  ]
+ }
+}

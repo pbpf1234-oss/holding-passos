@@ -1,6 +1,6 @@
 'use strict';
-const V = 'hpp-v104';
-const SHELL = ['./', 'index.html', 'styles.css', 'proventos_regras.js', 'proventos_carteira.js', 'rentabilidade.js', 'imposto_renda.js', 'pdf_simples.js', 'lanc_canal.js', 'pagina_acao.js', 'conversa_release.js', 'indicadores.js', 'app.js', 'motor_aporte.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/logo.svg', 'fonts/inter-latin-wght-normal.woff2'];
+const V = 'hpp-v105';
+const SHELL = ['./', 'index.html', 'styles.css', 'proventos_regras.js', 'proventos_carteira.js', 'rentabilidade.js', 'imposto_renda.js', 'pdf_simples.js', 'lanc_canal.js', 'pagina_acao.js', 'conversa_release.js', 'indicadores.js', 'indicadores_ressalvas.json', 'app.js', 'motor_aporte.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/logo.svg', 'fonts/inter-latin-wght-normal.woff2'];
 // Dados dos robôs: rede primeiro (sempre a versão mais nova), cópia em cache só para uso offline
 const DADOS = { 'cotacoes.json': '/__cotacoes', 'carteira_dados.json': '/__carteira', 'proventos_eventos.json': '/__proveventos', 'resultados.json': '/__resultados', 'historico.json': '/__historico', 'exterior_composicao.json': '/__exterior', 'proventos_cadastro.json': '/__cadastro', 'perfis.json': '/__perfis', 'fii_indexadores.json': '/__fiiix', 'carteiras_recomendadas.json': '/__carteirasrec', 'oportunidade.json': '/__oportunidade' };
 const ICON = 'icons/icon-192.png';
