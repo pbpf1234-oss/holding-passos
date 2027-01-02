@@ -64,8 +64,12 @@
     for (const ev of eventosValidos(eventos)) {
       const c = conc[ev.ticker];
       if (!c || !c.temHistorico) { if (RENDA.has(classeDe[ev.ticker])) naoConfirmados.add(ev.ticker); continue; }
-      const qtd = qtdEm(movs, ev.ticker, ev.dataCom);
-      if (!(qtd > 0)) continue; // nao tinha o ativo na data-com: o provento nao e dele
+      const qtdTotal = qtdEm(movs, ev.ticker, ev.dataCom);
+      // Fracao de acao/cota da B3 (ex.: 0,73 cota de HGLG11 da incorporacao do LVBI11) vai a leilao e NAO recebe provento:
+      // so as unidades inteiras entram; a fracao fica como "a confirmar no extrato da B3", nunca somada (Prumo + CEO, 02/01/2027).
+      const clsB3 = classeDe[ev.ticker] || ev.classeAtivo, soInteiras = clsB3 === 'acoes' || clsB3 === 'fiis';
+      const qtd = soInteiras ? Math.floor(qtdTotal + 1e-9) : qtdTotal, qtdFracao = soInteiras ? Math.round((qtdTotal - qtd) * 1e8) / 1e8 : 0;
+      if (!(qtd > 0)) continue; // nao tinha o ativo na data-com (ou so a fracao): o provento nao e dele
       const tipo = tipoN(ev.tipo), pg = ev.pagamento || {}, dataPg = ehDia(pg.data) ? pg.data : null;
       const bl = PR && PR.brutoLiquido ? PR.brutoLiquido(ev, hoje) : { bruto: ev.valor, liquido: ev.valor, aliquota: 0 };
       const unBruto = bl ? bl.bruto : ev.valor; // fonte que informa so o liquido: bruto desconhecido (null), nunca igual ao liquido
@@ -84,7 +88,7 @@
       const l = { chave: ev.chave || null, papel: ev.ticker, classe: classeDe[ev.ticker] || ev.classeAtivo || null, tipo, dataCom: ev.dataCom,
         pagamento: dataPg, pagamentoTipo: pg.tipo || 'indefinido', parcela: ev.parcela || 1, parcelas: ev.parcelas || 1,
         qtd, porUnidade: unBruto != null ? unBruto : unLiq, bruto, liquido, liquidoCalculado: liquido, aliquota: aliq, qtdPrevisao: futuro, extraordinario: !!ev.extraordinario,
-        liquidoEstimado: liqEstimado, amortizacao, qtdConfirmada: c.ok, fonte: ev.fonte || null,
+        liquidoEstimado: liqEstimado, amortizacao, qtdConfirmada: c.ok, fonte: ev.fonte || null, qtdFracao: qtdFracao > 0 ? qtdFracao : undefined,
         status: futuro ? 'anunciado' : dataPg && dataPg <= hoje ? 'recebido' : 'a_receber', conferidoB3: false };
       // credito da B3: mesmo papel, ate 5 dias do pagamento e valor a 2 centavos (o extrato arredonda)
       const k = cred.find(x => !x.usado && x.papel === l.papel && dataPg && Math.abs(difDias(x.data, dataPg)) <= 5 && Math.abs(x.valor - (l.liquido || 0)) <= 0.02 + 0.005 * qtd);

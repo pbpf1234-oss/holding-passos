@@ -491,6 +491,7 @@ function textoReceber(ev, at, movs, hoje) {
   let q = +at.qtd;
   if (!futura) for (const m of movs || []) if (m.papel === at.ticker && m.data > dc) q -= (+m.qtd || 0);
   q = Math.round(q * 1e8) / 1e8;
+  q = Math.floor(q + 1e-9); // fracao de acao/cota da B3 vai a leilao e nao recebe provento (ex.: HGLG11 da incorporacao)
   if (!(q > 0)) return `Voce nao tinha ${uns} de ${at.ticker} na data-com (${R.dataBR(dc)}) pelos lancamentos do app: nada a receber.`;
   const bl = R.brutoLiquido(ev, hoje) || {}, liq = bl.liquido != null ? bl.liquido : ev.valor, bruto = bl.bruto != null ? bl.bruto : ev.valor;
   const tot = Math.floor(q * liq * 100 + 1e-9) / 100;

@@ -31,3 +31,13 @@ test('[RC-05] virada de ano: DY da carteira nao zera em 1o de janeiro (ano corre
   assert.ok(D31.carteira.dy > 0 && D01.carteira.dy > 0, 'DY nao pode zerar na virada');
   assert.equal(D01.semDado.length, D31.semDado.length);
 });
+
+test('[RC-06] fracao de cota da B3 (incorporacao) vai a leilao: provento so sobre as cotas inteiras', () => {
+  const C = require('../proventos_carteira.js');
+  const ev = [{ chave: 'x', ticker: 'HGLG11', tipo: 'RENDIMENTO', valor: 1.17, dataCom: '2026-12-30', pagamento: { data: '2027-01-15', tipo: 'exata' }, classeAtivo: 'fiis' }];
+  const movs = [{ data: '2026-10-02', papel: 'HGLG11', qtd: 1 }, { data: '2026-12-16', papel: 'HGLG11', qtd: 0.73 }];
+  const LV = C.montar({ eventos: ev, movimentos: movs, creditos: [], ativos: [{ ticker: 'HGLG11', classe: 'fiis', qtd: 1.73, pm: 141.17 }], hoje: '2027-01-02' });
+  const l = LV.linhas.find(x => x.papel === 'HGLG11');
+  assert.equal(l.qtd, 1); assert.equal(l.liquido, 1.17); assert.equal(l.qtdFracao, 0.73);
+  assert.match(P.textoReceber({ ticker: 'HGLG11', valor: 1.17, dataCom: '2027-01-30' }, { ticker: 'HGLG11', qtd: 1.73, classe: 'fiis' }, [], '2027-01-02'), /R\$ 1,17: 1 cota /);
+});
